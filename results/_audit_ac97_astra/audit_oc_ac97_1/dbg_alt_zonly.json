@@ -1,0 +1,14 @@
+[
+ [
+  "        reset = not int(d.rst_i.value)\n",
+  "        reset = (not int(d.rst_i.value)) if d.rst_i.value.is_resolvable else True\n"
+ ],
+ [
+  "    for unused in range(6):\n        last = await b.frame()\n        assert last[1] == (1 << 19) | (0x59 << 12)\n        assert last[2] == 0x24e70\n",
+  "    for index in range(6):\n        last = await b.frame()\n        assert last[1] == ((1 << 19) | (0x59 << 12) if index else 0x27 << 12)\n        assert last[2] == (0x24e70 if index else 0xc39a0)\n"
+ ],
+ [
+  "    for unused in range(4):\n        last = await b.frame()\n        assert last[1] == 0x12000\n        assert last[2] == 0xe7310\n",
+  "    for index in range(4):\n        last = await b.frame()\n        assert last[1] == (0x12000 if index else (1 << 19) | (0x59 << 12))\n        assert last[2] == (0xe7310 if index else 0x24e70)\n"
+ ]
+]

@@ -1,0 +1,4 @@
+GOLDEN ic1_int_set[2] (i4 overrun source) is 1 at cycle 48220 (writes4=30 pops=11379)
+MISMATCH cycle 48222: output int_o mutant=00000000 golden=00000001 (wb_addr_i=60 cyc=0 stb=0 we=1)
+END cycle=48271 mismatch=1 golden_set_cycle=48220 writes4=30 pops=11389
+tb_s2.v:147: $finish called at 48271000 (10ps)

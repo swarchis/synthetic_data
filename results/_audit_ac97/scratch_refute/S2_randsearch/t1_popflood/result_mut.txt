@@ -1,0 +1,3 @@
+run 0 cycle 19664: output int_o = 0x0, expected 0x1; inputs {'rst_i': 1, 'wb_sel_i': 12, 'dma_ack_i': 0, 'bit_clk_pad_i': 1, 'sdata_pad_i': 1, 'wb_cyc_i': 1, 'wb_stb_i': 1, 'wb_we_i': 0, 'wb_addr_i': 60, 'wb_data_i': 2771297492}
+{"status": "fail", "passed": [], "failed": ["default:diff_run_0"]}
+elapsed_s=23

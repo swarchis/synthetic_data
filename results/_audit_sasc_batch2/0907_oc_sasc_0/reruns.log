@@ -1,0 +1,37 @@
+## original suite, failure_context.py
+=== oc_sasc#0 :: exercise_controller  status=fail  frames=[221, 200, 190]
+     ValueError: Cannot convert Logic('X') to int
+    --- line 221
+  217      m = Model(dut)
+  218      rng = Random(73492)
+  219  
+  220      # Let all unreset pipeline registers settle before checking outputs.
+  221>     await idle(m, 100, rst=0)
+    --- line 190
+  186              expected_full = int(n["twp"] == n["trp"] and n["tgb"])
+  187              expected_empty = int(n["rwp"] == n["rrp"] and not n["rgb"])
+  188              assert int(d.full_o.value) == expected_full, ("full", self.cycle)
+  189              assert int(d.empty_o.value) == expected_empty, ("empty", self.cycle)
+  190>             assert int(d.rts_o.value) == n["rts"], ("rts", self.cycle)
+
+## patch_rerun.py with patches.json
+pass  oc_sasc#0        exercise_controller                      2 patch(es)
+
+1/1 failing tests pass on golden after their patches
+
+## diag: original suite, only the cycle-1 check skipped, DUT state printed (diag_skip_cycle1_only.json)
+STATUS pass
+    10.00ns INFO     cocotb.sasc_sys                    DIAG cycle=1 rst=0 rts_o=X gb=0 wp=00 rp=00 full_o=0 empty_o=1 txd_o=1
+    20.00ns INFO     cocotb.sasc_sys                    DIAG cycle=2 rst=0 rts_o=0 gb=0 wp=00 rp=00 full_o=0 empty_o=1 txd_o=1
+    30.00ns INFO     cocotb.sasc_sys                    DIAG cycle=3 rst=0 rts_o=0 gb=0 wp=00 rp=00 full_o=0 empty_o=1 txd_o=1
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+
+## diag: patched suite, what it checks (diag_counts.json)
+STATUS pass
+322580.00ns INFO     cocotb.sasc_sys                    DIAGCOUNT bit_cycles=64 {'checked_cycles': 32158, 'dout_checks': 30682, 'tx_loads': 13, 'rx_writes': 16, 'rx_drops': 3, 'rts_1': 2515, 'full_1': 4952, 'txd_0': 4480, 'empty_0': 25075}
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+
+## diag: patched suite on tasks/t_02de34460d/buggy.v
+STATUS fail
+                                                        AssertionError: ('empty', 1565)
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **

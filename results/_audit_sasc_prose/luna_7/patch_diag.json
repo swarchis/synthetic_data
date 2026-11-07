@@ -1,0 +1,12 @@
+{
+ "oc_sasc#7|serial_fifo_loopback": [
+  [
+   "    await settle(dut, 20)\n\n    # With loopback disabled and the external line idle, a transmitted frame",
+   "    await settle(dut, 20)\n    _diag = {\"ce\": 0, \"x4\": 0, \"txd0\": 0, \"brclr0\": 0, \"brcnt_nz\": 0, \"cycles\": 0}\n    async def _mon():\n        while True:\n            await RisingEdge(dut.clk)\n            _diag[\"cycles\"] += 1\n            _diag[\"ce\"] += int(dut.brg.sio_ce.value)\n            _diag[\"x4\"] += int(dut.brg.sio_ce_x4.value)\n            _diag[\"txd0\"] += int(dut.txd_o.value) == 0\n            _diag[\"brclr0\"] += int(dut.brg.br_clr.value) == 0\n            _diag[\"brcnt_nz\"] += int(dut.brg.br_cnt.value) != 0\n    cocotb.start_soon(_mon())\n\n    # With loopback disabled and the external line idle, a transmitted frame"
+  ],
+  [
+   "    for value in (0x00, 0x96, 0x3C, 0xE1):\n        await push_tx(dut, value)\n    await settle(dut, 4)\n    assert int(dut.full_o.value) == 1",
+   "    for value in (0x00, 0x96, 0x3C):\n        await push_tx(dut, value)\n    await settle(dut, 4)\n    assert int(dut.full_o.value) == 1, \"0xA5 + 3 bytes should fill the TX FIFO\"\n    assert int(dut.u0.tx_fifo.dout.value) == 0xA5, \"oldest TX entry should still be 0xA5\"\n    await push_tx(dut, 0xE1)\n    await settle(dut, 4)\n    assert int(dut.u0.tx_fifo.wp.value) == 1 and int(dut.u0.tx_fifo.rp.value) == 0 and int(dut.u0.tx_fifo.gb.value) == 1, \"5th write\"\n    assert int(dut.full_o.value) == 0, \"overflowed FIFO reads not full\"\n    dut._log.info(\"DIAG %s\", _diag)\n    assert _diag[\"cycles\"] > 1200 and _diag[\"ce\"] == 0 and _diag[\"x4\"] == 0 and _diag[\"txd0\"] == 0 and _diag[\"brclr0\"] == 0 and _diag[\"brcnt_nz\"] == 0, str(_diag)\n    return"
+  ]
+ ]
+}

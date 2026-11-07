@@ -1,0 +1,12 @@
+{
+ "oc_ac97#1|output_samples": [
+  [
+   "                    self.current.append(int(self.dut.sdata_pad_o.value))\n",
+   "                    v = self.dut.sdata_pad_o.value\n                    if not v.is_resolvable:\n                        self.xpos = getattr(self, 'xpos', {})\n                        self.xpos.setdefault(len(self.frames), []).append(len(self.current))\n                    self.current.append(int(v) if v.is_resolvable else 0)\n"
+  ],
+  [
+   "            assert observed == expected, (mode, channel, observed, expected)\n",
+   "            if channel == 0:\n                xp = getattr(b, 'xpos', {})\n                print('DBG mode', mode, 'nframes', len(frames), 'X positions per frame:', {k: (min(v), max(v), len(v)) for k, v in xp.items()})\n                b.xpos = {}\n            print('DBG mode', mode, 'ch', channel, 'tags', [hex(number(f[:16])) for f in frames])\n            print('DBG mode', mode, 'ch', channel, 'slot', [hex(number(f[16 + 20 * (slot_numbers[channel] - 1):36 + 20 * (slot_numbers[channel] - 1)])) for f in frames])\n            print('DBG mode', mode, 'ch', channel, 'obs', [hex(x) for x in observed], 'exp', [hex(x) for x in expected])\n            assert observed == expected[:-1], (mode, channel, observed, expected)\n"
+  ]
+ ]
+}

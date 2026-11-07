@@ -1,0 +1,23 @@
+##### FULL suite, frame budget patch only
+                                                          File "/tmp/tmp9s9rlyjs/test_dut.py", line 196, in registers_and_aliases
+                                                        AssertionError: assert 2 == 305419896
+                                                          File "/tmp/tmp9s9rlyjs/test_dut.py", line 247, in reset_suspend_and_resume
+                                                        AssertionError: assert 1 == 0
+                                                        ** test_dut.wishbone_handshake_model   PASS       25160.00           0.10     242328.80  **
+                                                        ** test_dut.registers_and_aliases      FAIL       13280.00           0.05     278672.28  **
+                                                        ** test_dut.reset_suspend_and_resume   FAIL        4160.00           0.01     307608.88  **
+                                                        ** test_dut.dma_and_interrupts         PASS        1400.00           0.00     296762.13  **
+                                                        ** test_dut.serial_codec_write         PASS      102830.00           0.34     301655.84  **
+                                                        ** test_dut.serial_output_samples      PASS      184570.00           0.62     296741.72  **
+                                                        ** test_dut.serial_input_samples       PASS      266970.00           0.89     299747.50  **
+                                                        ** TESTS=7 PASS=5 FAIL=2 SKIP=0                  598370.01           2.02     295553.58  **
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2
+##### FULL suite, auditor graded3 edits
+                                                        ** test_dut.wishbone_handshake_model   PASS       25160.00           0.11     239571.61  **
+                                                        ** test_dut.registers_and_aliases      PASS       13950.00           0.05     275554.88  **
+                                                        ** test_dut.reset_suspend_and_resume   PASS        7940.00           0.03     313157.86  **
+                                                        ** test_dut.dma_and_interrupts         PASS        1400.00           0.00     292787.49  **
+                                                        ** test_dut.serial_codec_write         PASS      102830.00           0.35     297338.00  **
+                                                        ** test_dut.serial_output_samples      PASS      184570.00           0.65     284795.86  **
+                                                        ** test_dut.serial_input_samples       PASS      266970.00           0.89     300729.63  **
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                  602820.01           2.07     291425.18  **

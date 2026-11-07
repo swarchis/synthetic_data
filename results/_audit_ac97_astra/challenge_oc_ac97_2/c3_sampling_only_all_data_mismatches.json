@@ -1,0 +1,34 @@
+[
+ [
+  "            if self.model is not None:\n                self.model.before(d)\n\n            await Timer(5, unit=\"ns\")\n            d.clk_i.value = 1\n",
+  "            await Timer(5, unit=\"ns\")\n            if self.model is not None:\n                self.model.before(d)\n            d.clk_i.value = 1\n"
+ ],
+ [
+  "def disabled_config_data(rng):\n",
+  "PHASE = ['init']\n\n\ndef disabled_config_data(rng):\n"
+ ],
+ [
+  "    # Free-running registered read data, aliases, and the retained mux selector.\n",
+  "    PHASE[0] = 'alias'\n    # Free-running registered read data, aliases, and the retained mux selector.\n"
+ ],
+ [
+  "    for iteration in range(1900):\n",
+  "    for iteration in range(1900):\n        PHASE[0] = 'random it=%d' % iteration\n"
+ ],
+ [
+  "    dut.rst_i.value = 1\n    dut.wb_cyc_i.value = 0\n    dut.wb_stb_i.value = 0\n    await b.tick(5)\n",
+  "    PHASE[0] = 'final'\n    dut.rst_i.value = 1\n    dut.wb_cyc_i.value = 0\n    dut.wb_stb_i.value = 0\n    await b.tick(5)\n"
+ ],
+ [
+  "    def before(self, d):\n        reset = not int(d.rst_i.value)\n",
+  "    def before(self, d):\n        self.hist = (getattr(self, 'hist', []) + ['%s adr=%08x(bits4:2=%d) rst=%s' % (PHASE[0], int(d.wb_addr_i.value), (int(d.wb_addr_i.value) >> 2) & 7, d.rst_i.value)])[-4:]\n        reset = not int(d.rst_i.value)\n"
+ ],
+ [
+  "        assert int(d.wb_data_o.value) == self.expected_data, (\n            f\"Registered read mismatch: expected {self.expected_data:08x}, \"\n            f\"got {int(d.wb_data_o.value):08x}\"\n        )\n",
+  "        if int(d.wb_data_o.value) != self.expected_data:\n            for h in self.hist: print('DBG hist', h, flush=True)\n            print('DBG DATA-MISMATCH phase=%s sel=%d exp(follow)=%08x got=%08x' % (PHASE[0], self.selector, self.expected_data, int(d.wb_data_o.value)), flush=True)\n"
+ ],
+ [
+  "    def check(self, d):\n",
+  "    def check(self, d):\n        self.nchk = getattr(self, 'nchk', 0) + 1\n        if PHASE[0] == 'final' and self.nchk % 1 == 0 and getattr(self, 'printed', 0) == 0:\n            self.printed = 1\n            print('DBG reached final phase after %d checks' % self.nchk, flush=True)\n"
+ ]
+]

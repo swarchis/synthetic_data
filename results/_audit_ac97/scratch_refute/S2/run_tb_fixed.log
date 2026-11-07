@@ -1,0 +1,82 @@
+===== OFF=-7
+config done at cycle 104
+k0 of frame 1 = 406
+final pop starts at 1423 (OFF -7)
+k0 of frame 2 = 406
+INTS read (golden view) = 00800000 at cycle 1448
+END cycle 1453 mismatches=0
+tb_fixed.v:117: $finish called at 1453500 (10ps)
+===== OFF=-6
+config done at cycle 104
+k0 of frame 1 = 406
+final pop starts at 1424 (OFF -6)
+k0 of frame 2 = 406
+INTS read (golden view) = 00800000 at cycle 1449
+END cycle 1454 mismatches=0
+tb_fixed.v:117: $finish called at 1454500 (10ps)
+===== OFF=-5
+config done at cycle 104
+k0 of frame 1 = 406
+final pop starts at 1425 (OFF -5)
+k0 of frame 2 = 406
+MISMATCH cycle 1433: int_o g=1 m=0  wb_data_o g=000fffff m=000fffff  wb_ack_o g=0 m=0  dma_req g=000 m=000
+MISMATCH cycle 1434: int_o g=1 m=0  wb_data_o g=000fffff m=000fffff  wb_ack_o g=0 m=0  dma_req g=000 m=000
+MISMATCH cycle 1435: int_o g=1 m=0  wb_data_o g=000fffff m=000fffff  wb_ack_o g=0 m=0  dma_req g=000 m=000
+MISMATCH cycle 1436: int_o g=1 m=0  wb_data_o g=000fffff m=000fffff  wb_ack_o g=0 m=0  dma_req g=000 m=000
+MISMATCH cycle 1437: int_o g=1 m=0  wb_data_o g=000fffff m=000fffff  wb_ack_o g=0 m=0  dma_req g=000 m=000
+INTS read (golden view) = 02800000 at cycle 1450
+END cycle 1455 mismatches=5
+tb_fixed.v:117: $finish called at 1455500 (10ps)
+===== OFF=-4
+config done at cycle 104
+k0 of frame 1 = 406
+final pop starts at 1426 (OFF -4)
+k0 of frame 2 = 406
+MISMATCH cycle 1433: int_o g=1 m=0  wb_data_o g=000fffff m=000fffff  wb_ack_o g=0 m=0  dma_req g=000 m=000
+MISMATCH cycle 1434: int_o g=1 m=0  wb_data_o g=000fffff m=000fffff  wb_ack_o g=0 m=0  dma_req g=000 m=000
+MISMATCH cycle 1435: int_o g=1 m=0  wb_data_o g=000fffff m=000fffff  wb_ack_o g=0 m=0  dma_req g=000 m=000
+MISMATCH cycle 1436: int_o g=1 m=0  wb_data_o g=000fffff m=000fffff  wb_ack_o g=0 m=0  dma_req g=000 m=000
+MISMATCH cycle 1437: int_o g=1 m=0  wb_data_o g=000fffff m=000fffff  wb_ack_o g=0 m=0  dma_req g=000 m=000
+INTS read (golden view) = 02800000 at cycle 1451
+END cycle 1456 mismatches=5
+tb_fixed.v:117: $finish called at 1456500 (10ps)
+===== OFF=-3
+config done at cycle 104
+k0 of frame 1 = 406
+final pop starts at 1427 (OFF -3)
+k0 of frame 2 = 406
+INTS read (golden view) = 00800000 at cycle 1452
+END cycle 1457 mismatches=0
+tb_fixed.v:117: $finish called at 1457500 (10ps)
+===== OFF=-2
+config done at cycle 104
+k0 of frame 1 = 406
+final pop starts at 1428 (OFF -2)
+k0 of frame 2 = 1430
+INTS read (golden view) = 00800000 at cycle 1453
+END cycle 1458 mismatches=0
+tb_fixed.v:117: $finish called at 1458500 (10ps)
+===== trace OFF=-4
+cyc 1418 bclk=0 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1419 bclk=0 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1420 bclk=1 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1421 bclk=1 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1422 bclk=0 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1423 bclk=0 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1424 bclk=1 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1425 bclk=1 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1426 bclk=0 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1427 bclk=0 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1428 bclk=1 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=1 | wp=2 rp=4 n=5 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1429 bclk=1 iv4_s=0 | fe_r=0 en_l=1 en_l2=0 i4_we=0 i4_re=0 | wp=2 rp=5 n=4 full=0 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1430 bclk=0 iv4_s=1 | fe_r=0 en_l=1 en_l2=0 i4_we=1 i4_re=0 | wp=2 rp=5 n=4 full=1 | ovr_src g=0 m=0 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1431 bclk=0 iv4_s=1 | fe_r=0 en_l=1 en_l2=1 i4_we=0 i4_re=0 | wp=4 rp=5 n=5 full=1 | ovr_src g=1 m=1 | INTS[25] g=0 m=0 | int_o g=0 m=0
+cyc 1432 bclk=1 iv4_s=1 | fe_r=0 en_l=1 en_l2=1 i4_we=0 i4_re=0 | wp=4 rp=5 n=5 full=0 | ovr_src g=1 m=1 | INTS[25] g=1 m=0 | int_o g=0 m=0
+cyc 1433 bclk=1 iv4_s=1 | fe_r=0 en_l=1 en_l2=1 i4_we=0 i4_re=0 | wp=4 rp=5 n=5 full=0 | ovr_src g=1 m=1 | INTS[25] g=1 m=0 | int_o g=1 m=0
+cyc 1434 bclk=0 iv4_s=1 | fe_r=0 en_l=1 en_l2=1 i4_we=0 i4_re=0 | wp=4 rp=5 n=5 full=0 | ovr_src g=1 m=1 | INTS[25] g=1 m=0 | int_o g=1 m=0
+cyc 1435 bclk=0 iv4_s=1 | fe_r=0 en_l=1 en_l2=1 i4_we=0 i4_re=0 | wp=4 rp=5 n=5 full=0 | ovr_src g=1 m=1 | INTS[25] g=1 m=0 | int_o g=1 m=0
+cyc 1436 bclk=1 iv4_s=1 | fe_r=0 en_l=1 en_l2=1 i4_we=0 i4_re=0 | wp=4 rp=5 n=5 full=0 | ovr_src g=1 m=1 | INTS[25] g=1 m=0 | int_o g=1 m=0
+cyc 1437 bclk=1 iv4_s=1 | fe_r=0 en_l=1 en_l2=1 i4_we=0 i4_re=0 | wp=4 rp=5 n=5 full=0 | ovr_src g=1 m=1 | INTS[25] g=1 m=0 | int_o g=1 m=0
+cyc 1438 bclk=0 iv4_s=1 | fe_r=0 en_l=1 en_l2=1 i4_we=0 i4_re=0 | wp=4 rp=5 n=5 full=0 | ovr_src g=1 m=1 | INTS[25] g=1 m=0 | int_o g=1 m=0
+cyc 1439 bclk=0 iv4_s=1 | fe_r=0 en_l=1 en_l2=1 i4_we=0 i4_re=0 | wp=4 rp=5 n=5 full=0 | ovr_src g=1 m=1 | INTS[25] g=1 m=0 | int_o g=1 m=0
+cyc 1440 bclk=1 iv4_s=1 | fe_r=0 en_l=1 en_l2=1 i4_we=0 i4_re=0 | wp=4 rp=5 n=5 full=0 | ovr_src g=1 m=1 | INTS[25] g=1 m=0 | int_o g=1 m=0

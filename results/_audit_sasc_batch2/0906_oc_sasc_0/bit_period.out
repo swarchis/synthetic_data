@@ -1,0 +1,4 @@
+(a) prose transcription, div0=3 div1=3: oversampling tick spacing [15], bit tick spacing [60]
+(b) suite's own TxModel,  div0=3 div1=3: bit tick spacing [60]
+(c) suite's send_external: period = 80 cycles per bit
+    4*(div0+2)*div1 = 60;  4*(div0+2)*(div1+1) = 80

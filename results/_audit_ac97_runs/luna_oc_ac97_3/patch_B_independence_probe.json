@@ -1,0 +1,8 @@
+{
+ "oc_ac97#3|wishbone_registers_and_reset": [
+  [
+   "    assert (await read_word(dut, 4)) == (0x80250000 | 0xBEEF)\n",
+   "    assert (await read_word(dut, 4)) == 0x80250000\n    await write_word(dut, 4, 0x80251234)\n    assert (await read_word(dut, 4)) == 0x80250000\n    await write_word(dut, 4, 0x0025FFFF)\n    assert (await read_word(dut, 4)) == 0x00250000\n    return\n"
+  ]
+ ]
+}

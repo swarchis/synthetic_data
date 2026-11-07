@@ -1,0 +1,21 @@
+30095.00ns INFO     cocotb.sasc_sys                    PROBE A div0=0 div1=0 held since reset: {'x4': 0, 'bit_ticks': 0, 'txd_changes': 0, 'rx_byte': None, 'rx_after_cycles': None}
+61190.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k= 0: {'x4': 1373, 'bit_ticks': 343, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 413}
+92300.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k= 1: {'x4': 1500, 'bit_ticks': 375, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 157}
+123420.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k= 2: {'x4': 1500, 'bit_ticks': 375, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 156}
+154550.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k= 3: {'x4': 1373, 'bit_ticks': 343, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 411}
+185690.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k= 4: {'x4': 1500, 'bit_ticks': 375, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 155}
+216840.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k= 5: {'x4': 1500, 'bit_ticks': 375, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 154}
+248000.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k= 6: {'x4': 1373, 'bit_ticks': 344, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 409}
+279170.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k= 7: {'x4': 1500, 'bit_ticks': 375, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 153}
+310350.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k= 8: {'x4': 1500, 'bit_ticks': 375, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 160}
+341540.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k= 9: {'x4': 1373, 'bit_ticks': 343, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 415}
+372740.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k=10: {'x4': 1500, 'bit_ticks': 375, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 159}
+403950.00ns INFO     cocotb.sasc_sys                    PROBE B div0=0, div1 1->0 while running, phase k=11: {'x4': 1500, 'bit_ticks': 375, 'txd_changes': 8, 'rx_byte': '0xff', 'rx_after_cycles': 158}
+435045.00ns INFO     cocotb.sasc_sys                    PROBE C div0=1, div1 1->0 while running, phase k=0: {'x4': 2, 'bit_ticks': 0, 'txd_changes': 0, 'rx_byte': None, 'rx_after_cycles': None}
+466155.00ns INFO     cocotb.sasc_sys                    PROBE C div0=1, div1 1->0 while running, phase k=1: {'x4': 0, 'bit_ticks': 0, 'txd_changes': 0, 'rx_byte': None, 'rx_after_cycles': None}
+497275.00ns INFO     cocotb.sasc_sys                    PROBE C div0=1, div1 1->0 while running, phase k=2: {'x4': 1, 'bit_ticks': 0, 'txd_changes': 0, 'rx_byte': None, 'rx_after_cycles': None}
+528405.00ns INFO     cocotb.sasc_sys                    PROBE C div0=1, div1 1->0 while running, phase k=3: {'x4': 1, 'bit_ticks': 0, 'txd_changes': 0, 'rx_byte': None, 'rx_after_cycles': None}
+** test_div1_zero.a_div1_zero_since_reset                    PASS       30095.00           0.05     597798.60  **
+** test_div1_zero.b_div1_zero_entered_while_running_div0_0   PASS      373855.00           0.60     624873.38  **
+** test_div1_zero.c_div1_zero_entered_while_running_div0_1   PASS      124455.00           0.20     608697.12  **
+** TESTS=3 PASS=3 FAIL=0 SKIP=0                                        528405.00           0.85     619019.53  **

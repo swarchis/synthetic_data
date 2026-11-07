@@ -1,0 +1,22 @@
+[
+ [
+  "            if self.model is not None:\n                self.model.before(d)\n\n            await Timer(5, unit=\"ns\")\n            d.clk_i.value = 1\n",
+  "            await Timer(5, unit=\"ns\")\n            if self.model is not None:\n                self.model.before(d)\n            d.clk_i.value = 1\n"
+ ],
+ [
+  "        self.reg = [0] * 7\n        self.selector = 0\n",
+  "        self.reg = [0] * 7\n        self.selector = 0\n        self.held = 0\n"
+ ],
+ [
+  "        if index != 7:\n            self.selector = index\n\n        readable = self.reg[:]\n        readable[0] = int(d.suspended_o.value) << 1\n        self.expected_data = readable[self.selector]\n",
+  "        if index != 7:\n            self.selector = index\n            readable = self.reg[:]\n            readable[0] = int(d.suspended_o.value) << 1\n            self.held = readable[self.selector]\n        self.expected_data = self.held\n"
+ ],
+ [
+  "    def check(self, d):\n        assert int(d.wb_ack_o.value) == self.ack, \"Wishbone handshake mismatch\"\n",
+  "    def check(self, d):\n        if ((int(d.wb_addr_i.value) >> 2) & 7) != 7:\n            readable = self.reg[:]\n            readable[0] = int(d.suspended_o.value) << 1\n            self.held = readable[(int(d.wb_addr_i.value) >> 2) & 7]\n        assert int(d.wb_ack_o.value) == self.ack, \"Wishbone handshake mismatch\"\n"
+ ],
+ [
+  "                        (self.tx_acc << 1) | int(d.sdata_pad_o.value)\n",
+  "                        (self.tx_acc << 1) | (int(d.sdata_pad_o.value) if d.sdata_pad_o.value.is_resolvable else 0)\n"
+ ]
+]

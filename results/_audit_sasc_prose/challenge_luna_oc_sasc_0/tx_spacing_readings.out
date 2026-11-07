@@ -1,0 +1,8 @@
+verified Model, suite stimulus: frame-start spacing in bit times [10.0, 10.0, 10.0]
+start-bit spacing on txd_o (bit times); suite assumed 11
+   LITERAL PROSE                                                      [10.0, 10.0, 10.0]
+   busy from this cycle's counter                                     [10.0, 10.0, 10.0]
+   request from this cycle's values                                   [10.0, 10.0, 10.0]
+   both of the above                                                  [10.0, 10.0, 10.0]
+   txd_o takes new frame's low bit on a start edge                    [9.0, 1.0, 9.0, 1.0, 10.0]
+   'busy' also covers the stop bit (contradicts the busy definition)  [11.0, 11.0, 11.0]

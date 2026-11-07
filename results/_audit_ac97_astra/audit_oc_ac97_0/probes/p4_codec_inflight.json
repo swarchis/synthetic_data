@@ -1,0 +1,6 @@
+[["        self.d.rst_i.value = 1\n        self.rst = 1\n",
+  "        self.d.rst_i.value = 1\n        print(f\"DBG readback right after writing rst_i=1: {self.d.rst_i.value} cyc={self.cycles}\", flush=True)\n        self.rst = 1\n"],
+ ["    await b.write(4, 0xffa61234)\n    saw_read = False\n",
+  "    await b.write(4, 0xffa61234)\n    print(f\"DBG CRAC read-command write returned at cyc={b.cycles} bench_counter={b.counter} (write edge 3 cycles earlier)\", flush=True)\n    saw_read = False\n"],
+ ["        assert values[1] == 0xa6000\n",
+  "        print(f\"DBG frame after CRAC write: tag={values[0]:04x} slot1={values[1]:05x} slot2={values[2]:05x} cyc={b.cycles}\", flush=True)\n        if values[1] != 0xa6000: continue\n"]]

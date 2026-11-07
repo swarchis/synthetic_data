@@ -1,0 +1,26 @@
+[
+ [
+  "        (4, 0xA5C39E72, 0xA5C39E72),\n",
+  "        (4, 0xA4C29E72, 0xA4C29E72),\n"
+ ],
+ [
+  "    await b.write(24, 0xFFFFFFFF)\n    assert await b.read(24) == 0\n",
+  "    await b.write(24, 0xFFFFFFFF)\n    _v = await b.read(24)\n    print('DBG A INTS read after write24 = %#x' % _v, flush=True)\n    assert _v == 0\n"
+ ],
+ [
+  "    assert int(dut.wb_data_o.value) == 0xA5C39E72\n    dut.wb_addr_i.value = 28\n",
+  "    assert int(dut.wb_data_o.value) == 0xA4C29E72\n    dut.wb_addr_i.value = 28\n"
+ ],
+ [
+  "    assert int(dut.wb_data_o.value) == 0xA5C39E72\n    dut.wb_addr_i.value = 8\n",
+  "    assert int(dut.wb_data_o.value) == 0xA4C29E72\n    dut.wb_addr_i.value = 8\n"
+ ],
+ [
+  "    assert await b.read(0x64) == 0x1FFFFFFF\n",
+  "    _v = await b.read(0x64)\n    print('DBG A read(0x64) = %#x' % _v, flush=True)\n    assert _v == 0xA4C29E72\n    _v = await b.read(0x74)\n    print('DBG A read(0x74) = %#x' % _v, flush=True)\n    assert _v == 0x1FFFFFFF\n"
+ ],
+ [
+  "    assert await b.read(4) == 0xA5C39E72\n",
+  "    assert await b.read(4) == 0xA4C29E72\n    print('DBG A reached end-of-bus section', flush=True)\n"
+ ]
+]

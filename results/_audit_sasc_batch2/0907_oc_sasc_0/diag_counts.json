@@ -1,0 +1,16 @@
+{
+ "oc_sasc#0|exercise_controller": [
+  [
+   "        self.cycle = 0\n",
+   "        self.cycle = 0\n        self.cnt = {'checked_cycles': 0, 'dout_checks': 0, 'tx_loads': 0, 'rx_writes': 0, 'rx_drops': 0, 'rts_1': 0, 'full_1': 0, 'txd_0': 0, 'empty_0': 0}\n"
+  ],
+  [
+   "        if check:\n",
+   "        if check:\n            self.cnt['checked_cycles'] += 1\n            self.cnt['tx_loads'] += bool(load_e)\n            self.cnt['rx_writes'] += bool(rxwe)\n            self.cnt['rx_drops'] += bool(s['valid'] and not s['valid_r'] and rxfull)\n            self.cnt['rts_1'] += n['rts']\n            self.cnt['full_1'] += int(n['twp'] == n['trp'] and n['tgb'])\n            self.cnt['txd_0'] += int(n['txd'] == 0)\n            self.cnt['empty_0'] += int(not (n['rwp'] == n['rrp'] and not n['rgb']))\n            self.cnt['dout_checks'] += self.rxmem[n['rrp']] is not None\n"
+  ],
+  [
+   "            changes[\"rst\"] = 1\n        await m.step(**changes)\n",
+   "            changes[\"rst\"] = 1\n        await m.step(**changes)\n    dut._log.info(f'DIAGCOUNT bit_cycles={bit_cycles} {m.cnt}')\n"
+  ]
+ ]
+}

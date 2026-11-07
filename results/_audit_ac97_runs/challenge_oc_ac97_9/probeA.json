@@ -1,0 +1,8 @@
+{
+ "oc_ac97#9|cold_reset_suspend_resume": [
+  [
+   "    await b.write(0, 1)\n",
+   "    log = []\n    def snap(tag):\n        log.append('%s ack=%s rf_we=%s rst_force=%s ps=%d cnt=%d pad=%s' % (tag, dut.wb_ack_o.value, dut.u12.rf_we.value, dut.u13.ac97_rst_force.value, int(dut.u26.ps_cnt.value), int(dut.u26.cnt.value), dut.ac97_reset_pad_o_.value))\n    snap('before')\n    dut.wb_addr_i.value = 0\n    dut.wb_data_i.value = 1\n    dut.wb_sel_i.value = 15\n    dut.wb_we_i.value = 1\n    dut.wb_cyc_i.value = 1\n    dut.wb_stb_i.value = 1\n    for k in range(3):\n        await b.tick()\n        snap('E%d' % (k + 1))\n    dut.wb_cyc_i.value = 0\n    dut.wb_stb_i.value = 0\n    dut.wb_we_i.value = 0\n    await b.tick()\n    snap('E4 (write() returns here)')\n    for k in range(1, 205):\n        await b.tick()\n        if k <= 3 or k >= 196 or k % 50 in (49, 0, 1):\n            snap('E4+%d' % k)\n    open('/work/results/_audit_ac97_runs/challenge_oc_ac97_9/probeA.txt', 'w').write('\\n'.join(log) + '\\n')\n    return\n"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "oc_sasc#6|exercise_controller": [
+    ["    await step(dut, model, 60, rxd=0)\n", "    await step(dut, model, 40, rxd=0)\n"],
+    ["        await step(dut, model, 60, rxd=(byte >> bit) & 1)\n", "        await step(dut, model, 40, rxd=(byte >> bit) & 1)\n"],
+    ["    await step(dut, model, 60, rxd=stop)\n", "    await step(dut, model, 40, rxd=stop)\n"]
+  ]
+}

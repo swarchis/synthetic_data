@@ -1,0 +1,8 @@
+{
+ "oc_ac97#6|register_access_and_address_decode": [
+  [
+   "    assert await wb_access(dut, 8) == 0\n",
+   "    assert await wb_access(dut, 8) == 2  # CSR bit 1 = suspended_o, already 1 (bit clock idle since reset)\n"
+  ]
+ ]
+}

@@ -1,0 +1,4 @@
+SUMMARY seed=105 cycles=400000 polA=0 polB=1 polC=1 quiet=1500 pBmask=127 mismatches=0
+COVER resets A=0 B=153 C=191 | posedges_in_reset_with_rdd1_diff=282
+COVER E1=345 E1_mut_rdd1=1:165 E1_rdd1_diff:166 E1_mut_rdd1&valid_pe:14
+COVER crac_rd_cmds=377 crac_wr_cmds=129 rd_done=36 wr_done=102 golden_rdd1_clears_crac_rd=72 crac_reads=170 ints_reads=167 state_diffs_after_E1=0

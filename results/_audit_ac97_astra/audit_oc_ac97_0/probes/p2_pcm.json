@@ -1,0 +1,4 @@
+[["        out = unpack(tx)\n        incoming = unpack(rx)\n",
+  "        out = unpack(tx)\n        incoming = unpack(rx)\n        print(f\"DBG frame {frame_index} cyc={b.cycles} cnt={b.counter} tag={out[0]:04x} slots={[hex(out[s]) for s in slots]} rx0={incoming[0]:04x} exp={[[hex(x) for x in q] for q in expected]}\", flush=True)\n"],
+ ["    assert all(not q for q in expected), \"Enabled output samples were not transmitted\"",
+  "    for unused in range(3):\n        tx, rx = await b.frame()\n        out = unpack(tx)\n        print(f\"DBG extra cyc={b.cycles} tag={out[0]:04x} slots={[hex(out[s]) for s in slots]}\", flush=True)\n    assert all(not q for q in expected), \"Enabled output samples were not transmitted\""]]

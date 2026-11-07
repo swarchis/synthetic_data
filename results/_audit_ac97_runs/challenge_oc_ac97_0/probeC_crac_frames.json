@@ -1,0 +1,26 @@
+[
+ [
+  "        if out_tag & 0x1000:\n",
+  "        if (out_tag & 0x1000) == 0:\n"
+ ],
+ [
+  "    await b.write(16, 0x0035CAFE)\n    start = len(b.frames)\n",
+  "    print('DBG W pre-write: tick=%d cnt=%d frames=%d cur=%s' % (b.ticks, int(dut.u2.cnt.value), len(b.frames), None if b.current_frame is None else len(b.current_frame)), flush=True)\n    _orig_step = b.step\n    async def _tstep(count=1):\n        for _k in range(count):\n            await _orig_step()\n            print('DBG W step tick=%d cnt=%d ld=%s ack=%s crac_r=%s crac_wdata=%s sout_slt1=%s sout_slt2=%s' % (b.ticks, int(dut.u2.cnt.value), dut.u2.ld.value, dut.wb_ack_o.value, dut.u13.crac_r.value, dut.u13.crac_dout_r.value, hex(int(dut.u0.slt1_r.value)), hex(int(dut.u0.slt2_r.value))), flush=True)\n    b.step = _tstep\n    await b.write(16, 0x0035CAFE)\n    del b.step\n    start = len(b.frames)\n    print('DBG W post-write: tick=%d cnt=%d frames=%d cur=%s start=%d' % (b.ticks, int(dut.u2.cnt.value), len(b.frames), None if b.current_frame is None else len(b.current_frame), start), flush=True)\n"
+ ],
+ [
+  "    found_write = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n",
+  "    found_write = False\n    for _n, _bits in enumerate(b.frames[start:]):\n        _t, _s = decode_frame(_bits)\n        print('DBG W frame[start+%d] tag=%04x s1=%05x s2=%05x' % (_n, _t, _s[0], _s[1]), flush=True)\n    for bits in b.frames[start + 1:]:\n        out_tag, slots = decode_frame(bits)\n"
+ ],
+ [
+  "    await b.write(16, 0x8049D00D)\n    start = len(b.frames)\n",
+  "    print('DBG R pre-write: tick=%d cnt=%d frames=%d cur=%s' % (b.ticks, int(dut.u2.cnt.value), len(b.frames), None if b.current_frame is None else len(b.current_frame)), flush=True)\n    _orig_step = b.step\n    async def _tstep(count=1):\n        for _k in range(count):\n            await _orig_step()\n            print('DBG R step tick=%d cnt=%d ld=%s ack=%s crac_r=%s crac_wdata=%s sout_slt1=%s sout_slt2=%s' % (b.ticks, int(dut.u2.cnt.value), dut.u2.ld.value, dut.wb_ack_o.value, dut.u13.crac_r.value, dut.u13.crac_dout_r.value, hex(int(dut.u0.slt1_r.value)), hex(int(dut.u0.slt2_r.value))), flush=True)\n    b.step = _tstep\n    await b.write(16, 0x8049D00D)\n    del b.step\n    start = len(b.frames)\n    print('DBG R post-write: tick=%d cnt=%d frames=%d cur=%s start=%d' % (b.ticks, int(dut.u2.cnt.value), len(b.frames), None if b.current_frame is None else len(b.current_frame), start), flush=True)\n"
+ ],
+ [
+  "    found_read = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n",
+  "    found_read = False\n    for _n, _bits in enumerate(b.frames[start:]):\n        _t, _s = decode_frame(_bits)\n        print('DBG R frame[start+%d] tag=%04x s1=%05x s2=%05x' % (_n, _t, _s[0], _s[1]), flush=True)\n    for bits in b.frames[start + 1:]:\n        out_tag, slots = decode_frame(bits)\n"
+ ],
+ [
+  "    assert await b.read(16) == 0x8049ABCD\n    assert (await b.read(24)) & 1\n",
+  "    _c = await b.read(16)\n    _i = await b.read(24)\n    print('DBG end CRAC=%#x INTS=%#x' % (_c, _i), flush=True)\n    assert _c == 0x8049ABCD\n    assert _i & 1\n"
+ ]
+]

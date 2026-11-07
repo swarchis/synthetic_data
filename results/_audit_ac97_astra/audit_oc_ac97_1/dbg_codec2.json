@@ -1,0 +1,30 @@
+[
+ [
+  "        d = self.d\n        reset = not int(d.rst_i.value)\n\n        # Bit edges are three ns before system rising edges. Each bit-clock\n        # half-period is four complete system periods.\n        await Timer(2, unit=\"ns\")\n",
+  "        d = self.d\n\n        # Bit edges are three ns before system rising edges. Each bit-clock\n        # half-period is four complete system periods.\n        await Timer(2, unit=\"ns\")\n        reset = not int(d.rst_i.value)\n"
+ ],
+ [
+  "    for unused in range(6):\n        last = await b.frame()\n        assert last[1] == (1 << 19) | (0x59 << 12)\n        assert last[2] == 0x24e70\n",
+  "    for index in range(6):\n        last = await b.frame()\n        assert last[1] == ((1 << 19) | (0x59 << 12) if index else 0x27 << 12)\n        assert last[2] == (0x24e70 if index else 0xc39a0)\n"
+ ],
+ [
+  "    for unused in range(4):\n        last = await b.frame()\n        assert last[1] == 0x12000\n        assert last[2] == 0xe7310\n",
+  "    for index in range(4):\n        last = await b.frame()\n        assert last[1] == (0x12000 if index else (1 << 19) | (0x59 << 12))\n        assert last[2] == (0xe7310 if index else 0x24e70)\n"
+ ],
+ [
+  "    await b.write(4, 0x80000000 | (0x59 << 16) | 0x24e7)\n",
+  "    print('DBG ' + '%s n=%d model_c=%d dut_cnt=%d frames_done=%d bits_in_flight=%s' % ('before CRAC read-cmd write', b.n, b.c, int(b.d.u2.cnt.value), len(b.frames), None if b.tx_bits is None else len(b.tx_bits)), flush=True)\n    await b.write(4, 0x80000000 | (0x59 << 16) | 0x24e7)\n    print('DBG ' + '%s n=%d model_c=%d dut_cnt=%d frames_done=%d bits_in_flight=%s' % ('after CRAC read-cmd write', b.n, b.c, int(b.d.u2.cnt.value), len(b.frames), None if b.tx_bits is None else len(b.tx_bits)), flush=True)\n"
+ ],
+ [
+  "    await b.write(4, (0x12 << 16) | 0xe731)\n",
+  "    print('DBG ' + '%s n=%d model_c=%d dut_cnt=%d frames_done=%d bits_in_flight=%s' % ('before CRAC write-cmd write', b.n, b.c, int(b.d.u2.cnt.value), len(b.frames), None if b.tx_bits is None else len(b.tx_bits)), flush=True)\n    await b.write(4, (0x12 << 16) | 0xe731)\n    print('DBG ' + '%s n=%d model_c=%d dut_cnt=%d frames_done=%d bits_in_flight=%s' % ('after CRAC write-cmd write', b.n, b.c, int(b.d.u2.cnt.value), len(b.frames), None if b.tx_bits is None else len(b.tx_bits)), flush=True)\n"
+ ],
+ [
+  "        assert last[1] == ((1 << 19) | (0x59 << 12) if index else 0x27 << 12)\n",
+  "        print('DBG read-cmd frame %d: tag=%#x slot1=%#x slot2=%#x' % (index, last[0], last[1], last[2]), flush=True)\n        assert last[1] == ((1 << 19) | (0x59 << 12) if index else 0x27 << 12)\n"
+ ],
+ [
+  "        assert last[1] == (0x12000 if index else (1 << 19) | (0x59 << 12))\n",
+  "        print('DBG write-cmd frame %d: tag=%#x slot1=%#x slot2=%#x' % (index, last[0], last[1], last[2]), flush=True)\n        assert last[1] == (0x12000 if index else (1 << 19) | (0x59 << 12))\n"
+ ]
+]

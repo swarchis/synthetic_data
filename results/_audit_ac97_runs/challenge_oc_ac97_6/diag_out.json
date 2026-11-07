@@ -1,0 +1,8 @@
+{
+ "oc_ac97#6|output_fifo_serial_samples": [
+  [
+   "    assert observed == list(samples)",
+   "    info = []\n    for frame in link.frames:\n        if \"x\" in frame or \"z\" in frame:\n            info.append(\"X:\" + \"\".join(frame[:16]))\n            continue\n        info.append((hex(field(frame, 0, 16)), hex(field(frame, 56, 20))))\n    assert False, \"DIAG \" + repr(info)"
+  ]
+ ]
+}

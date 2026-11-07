@@ -1,0 +1,16 @@
+{
+ "oc_ac97#9|audio_fifo_frames": [
+  [
+   "    slot_numbers = [3, 4, 6, 7, 8, 9]\n",
+   "    for k, frame in enumerate(frames):\n        dut._log.info('PROBE frame %d tag=%04x s1=%05x s2=%05x s3=%05x s4=%05x s6=%05x s7=%05x s8=%05x s9=%05x', k, slot(frame,0), slot(frame,1), slot(frame,2), slot(frame,3), slot(frame,4), slot(frame,6), slot(frame,7), slot(frame,8), slot(frame,9))\n    dut._log.info('PROBE samples %s', [[hex(v) for v in p] for p in samples])\n    slot_numbers = [3, 4, 6, 7, 8, 9]\n"
+  ],
+  [
+   "        assert observed == samples[channel]\n",
+   "        dut._log.info('PROBE ch %d observed %s', channel, [hex(v) for v in observed])\n"
+  ],
+  [
+   "            assert await b.read(0x38 + 4 * channel) == received[channel]\n",
+   "            v = await b.read(0x38 + 4 * channel)\n            dut._log.info('PROBE in ch %d read %x expect %x', channel, v, received[channel])\n"
+  ]
+ ]
+}

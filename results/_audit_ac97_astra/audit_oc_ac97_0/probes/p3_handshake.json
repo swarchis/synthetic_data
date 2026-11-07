@@ -1,0 +1,4 @@
+[["            assert int(d.wb_err_o.value) == 0, \"Wishbone error must stay low\"\n",
+  "            assert int(d.wb_err_o.value) == 0, \"Wishbone error must stay low\"\n            if getattr(self, 'dbg', False) and (self.counter in (0, 1, 2) or (self.counter == 255 and self.bit)):\n                print(f\"DBG cyc={self.cycles} cnt={self.counter} bit={self.bit} valid_s={d.u14.valid.value} o4_empty={d.u4.empty.value} o4_fe_r={d.u14.u1.full_empty_r.value} o4_en_l={d.u14.u1.en_out_l.value} o4_rp={int(d.u4.rp.value)} o4_wp={int(d.u4.wp.value)} ld={d.u2.ld.value}\", flush=True)\n"],
+ ["        tx, rx = await b.frame()\n        assert tx is not None, \"Initialized output frame contains unknown bits\"\n",
+  "        b.dbg = frame_index in (2, 3)\n        tx, rx = await b.frame()\n        assert tx is not None, \"Initialized output frame contains unknown bits\"\n"]]

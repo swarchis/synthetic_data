@@ -1,0 +1,4 @@
+[
+  ["                if self.frame_id >= 0:\n                    self.tx_acc = (\n",
+   "                if self.frame_id >= 0 and not d.sdata_pad_o.value.is_resolvable:\n                    print('DBG X sdata frame=%d counter=%d j=%d' % (self.frame_id, self.counter, (self.counter - 2) & 255), flush=True)\n                if self.frame_id >= 0:\n                    self.tx_acc = (\n"]
+]

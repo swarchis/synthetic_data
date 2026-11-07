@@ -1,0 +1,18 @@
+[
+ [
+  "                        (self.tx_acc << 1) | int(d.sdata_pad_o.value)\n",
+  "                        (self.tx_acc << 1) | (int(d.sdata_pad_o.value) if d.sdata_pad_o.value.is_resolvable else 0)\n"
+ ],
+ [
+  "                if self.frame_id >= 0:\n                    self.tx_acc = (\n",
+  "                if self.frame_id >= 0 and not d.sdata_pad_o.value.is_resolvable:\n                    XBITS.append((self.frame_id, (self.counter - 2) & 255))\n                if self.frame_id >= 0:\n                    self.tx_acc = (\n"
+ ],
+ [
+  "def unpack_frame(value):\n",
+  "XBITS = []\n\n\ndef unpack_frame(value):\n"
+ ],
+ [
+  "    await b.end_frame()\n    await b.end_frame()\n    b.link = False\n",
+  "    await b.end_frame()\n    await b.end_frame()\n    print('DBG XBITS frames=%s j=%s..%s count=%d' % (sorted(set(f for f, j in XBITS)), min(j for f, j in XBITS) if XBITS else None, max(j for f, j in XBITS) if XBITS else None, len(XBITS)), flush=True)\n    b.link = False\n"
+ ]
+]

@@ -1,0 +1,68 @@
+=== oc_ac97#1 :: wishbone_registers_and_decode  status=fail  frames=[82]
+     AssertionError: assert 52719 == 65244
+    --- line 82
+   52  
+   53  async def wb_write(dut, word, data, address=None):
+   54      await wb_transfer(dut, word, write=True, data=data, address=address)
+   55  
+   56  
+   57  async def wb_read(dut, word, address=None):
+   58      return await wb_transfer(dut, word, address=address)
+   59  
+   60  
+   61  @test()
+   62  async def wishbone_registers_and_decode(dut):
+   63      await start(dut)
+   64      await ClockCycles(dut.clk_i, 8)
+   65  
+   66      assert await wb_read(dut, 1) == 0
+   67      assert await wb_read(dut, 2) == 0
+   68      assert await wb_read(dut, 3) == 0
+   69      assert await wb_read(dut, 5) == 0
+   70      assert await wb_read(dut, 6) == 0
+   71  
+   72      occ0 = 0xA5C37E19
+   73      occ1 = 0xFEDC
+   74      icc = 0xD23456
+   75      intm = 0x1234567
+   76      await wb_write(dut, 1, occ0)
+   77      await wb_write(dut, 2, 0x89ABCDEF)
+   78      await wb_write(dut, 3, 0xFED23456)
+   79      await wb_write(dut, 5, 0xF1234567)
+   80  
+   81      assert await wb_read(dut, 1) == occ0
+   82>     assert await wb_read(dut, 2) == occ1
+=== oc_ac97#1 :: threshold_two_does_not_use_empty_edge_flag  status=fail  frames=[181]
+     AssertionError: assert 1 == 0
+    --- line 181
+  151  
+  152      # A DMA acknowledge clears the registered request; when removed, a
+  153      # still-active request is raised again.
+  154      await FallingEdge(dut.clk_i)
+  155      dut.dma_ack_i.value = 1
+  156      await ClockCycles(dut.clk_i, 4)
+  157      assert (int(dut.dma_req_o.value) & 0x1) == 0
+  158  
+  159      await FallingEdge(dut.clk_i)
+  160      dut.dma_ack_i.value = 0
+  161      await ClockCycles(dut.clk_i, 5)
+  162      assert (int(dut.dma_req_o.value) & 0x1) == 1
+  163  
+  164      await wb_write(dut, 5, 0)
+  165      await ClockCycles(dut.clk_i, 4)
+  166      assert int(dut.int_o.value) == 0
+  167  
+  168  
+  169  @test()
+  170  async def threshold_two_does_not_use_empty_edge_flag(dut):
+  171      await start(dut)
+  172      await ClockCycles(dut.clk_i, 16)
+  173  
+  174      # EN=1 and TH=2. With no FIFO traffic its status is 3; TH=2 only
+  175      # asserts for status zero, even though the output FIFO is empty.
+  176      await wb_write(dut, 1, 0x00000021)
+  177      await wb_write(dut, 5, 1 << 2)
+  178      await ClockCycles(dut.clk_i, 12)
+  179  
+  180      assert (int(dut.dma_req_o.value) & 0x1) == 0
+  181>     assert int(dut.int_o.value) == 0

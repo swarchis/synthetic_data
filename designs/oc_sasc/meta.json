@@ -1,0 +1,10 @@
+{
+  "name": "oc_sasc",
+  "description": "OpenCores SASC simple asynchronous serial controller (Rudolf Usselmann): 8N1 transmit and receive, 4-entry FIFOs, CTS/RTS flow control, two-stage baud generator with 4x tick, DPLL receive clock recovery, plus an in-house top with internal loopback",
+  "source": "https://github.com/freecores/sasc @ af5b8ec (rtl/verilog) + in-house sasc_sys",
+  "license": "OpenCores SASC: Rudolf Usselmann's permissive notice (use and distribution without restriction, notice kept; see NOTICE.md). In-house sasc_sys: owned by rtl-env founders.",
+  "created": "2026-11-06",
+  "kind": "multi_module",
+  "top": "sasc_sys",
+  "build": {"presample_per_op": 25, "multi_k": [2, 3, 4], "multi_per_k": 10, "multi_cross_module": true, "holes_per_kind": 4, "timeout": 150}
+}

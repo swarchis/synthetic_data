@@ -1,0 +1,12 @@
+DESIGN golden PATCHES ['results/_audit_sasc_batch2/challenge_0907_oc_sasc_0/diag_probe_xtolerant.json']
+STATUS pass
+FIRST_ERROR 
+    5.00ns INFO     cocotb.sasc_sys                    PRE edge1 rst=0 rx.gb=X rx.wp=00 rx.rp=00 rx.full=X rts_o=X
+    10.00ns INFO     cocotb.sasc_sys                    POST edge1 rst=0 rx.gb=0 rx.wp=00 rx.rp=00 rts_o=X model_rts=0 full_o=0 empty_o=1 txd_o=1
+    15.00ns INFO     cocotb.sasc_sys                    PRE edge2 rst=0 rx.gb=0 rx.wp=00 rx.rp=00 rx.full=0 rts_o=X
+    20.00ns INFO     cocotb.sasc_sys                    POST edge2 rst=0 rx.gb=0 rx.wp=00 rx.rp=00 rts_o=0 model_rts=0 full_o=0 empty_o=1 txd_o=1
+    25.00ns INFO     cocotb.sasc_sys                    PRE edge3 rst=0 rx.gb=0 rx.wp=00 rx.rp=00 rx.full=0 rts_o=0
+    30.00ns INFO     cocotb.sasc_sys                    POST edge3 rst=0 rx.gb=0 rx.wp=00 rx.rp=00 rts_o=0 model_rts=0 full_o=0 empty_o=1 txd_o=1
+    322580.00ns INFO     cocotb.sasc_sys                    XLOG [(1, 'rts', 'X', 0)]
+    322580.00ns INFO     cocotb.sasc_sys                    RSTLOG [(14059, ('0', '00', '00', '0', 0), '0', 0), (18159, ('0', '00', '00', '0', 0), '0', 0), (23459, ('0', '00', '00', '0', 0), '0', 0), (28759, ('0', '00', '00', '0', 0), '0', 0)]
+    322580.00ns INFO     cocotb.sasc_sys                    NCHK 129031 cycles=32258

@@ -1,0 +1,12 @@
+{
+ "oc_ac97#9|cold_reset_suspend_resume": [
+  [
+   "    for unused in range(199):\n",
+   "    for unused in range(200):\n"
+  ],
+  [
+   "        if int(dut.sync_pad_o.value) == 0:\n",
+   "        dut._log.info('PROBE cyc=%d sync_pad_o=%s sync_beat=%s sync_resume=%s res_cnt=%s susp=%s bit_clk=%s', b.cycles, dut.sync_pad_o.value, dut.u2.sync_beat.value, dut.u2.sync_resume.value, dut.u2.res_cnt.value, dut.suspended_o.value, dut.bit_clk_pad_i.value)\n        if str(dut.sync_pad_o.value) != '1':\n"
+  ]
+ ]
+}

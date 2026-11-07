@@ -1,0 +1,16 @@
+##### probe_a
+  2101.00ns INFO     cocotb.sasc_sys                    PROBE test1 replay div0=1 div1=0: {'cycles_after_reset': 203, 'br_clr_values': [1], 'br_clr_rises': 0, 'oversampling_ticks': 0, 'bit_ticks': 0, 'bit_tick_spacing': [], 'txf_empty_r_values': [1], 'txd_o_values': [1], 'full_o_values': [0]}
+  2101.00ns INFO     cocotb.sasc_sys                    PROBE test1 div1=0: txd_o==0 seen in the 100-cycle window at iteration None
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               2101.00           0.00     442420.57  **
+##### probe_b
+  2161.00ns INFO     cocotb.sasc_sys                    PROBE test2 replay div0=1 div1=0: {'cycles_after_reset': 209, 'br_clr_values': [1], 'br_clr_rises': 0, 'oversampling_ticks': 0, 'bit_ticks': 0, 'bit_tick_spacing': [], 'txf_empty_r_values': [1], 'txd_o_values': [1], 'full_o_values': [0, 1]}
+  2161.00ns INFO     cocotb.sasc_sys                    PROBE test2 div1=0: full_o after 4 writes=1; full_o==0 seen in the 120-cycle window at iteration None
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               2161.00           0.00     434259.08  **
+##### probe_c
+  1521.00ns INFO     cocotb.sasc_sys                    PROBE test1 replay div0=1 div1=1: {'cycles_after_reset': 145, 'br_clr_values': [0, 1], 'br_clr_rises': 24, 'oversampling_ticks': 24, 'bit_ticks': 6, 'bit_tick_spacing': [24], 'txf_empty_r_values': [0, 1], 'txd_o_values': [0, 1], 'full_o_values': [0]}
+  1521.00ns INFO     cocotb.sasc_sys                    PROBE test1 div1=1: txd_o==0 seen in the 100-cycle window at iteration 41
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               1521.00           0.00     452942.52  **
+##### probe_d
+  1041.00ns INFO     cocotb.sasc_sys                    PROBE test2 replay div0=1 div1=1: {'cycles_after_reset': 97, 'br_clr_values': [0, 1], 'br_clr_rises': 16, 'oversampling_ticks': 16, 'bit_ticks': 4, 'bit_tick_spacing': [24], 'txf_empty_r_values': [0, 1], 'txd_o_values': [1], 'full_o_values': [0, 1]}
+  1041.00ns INFO     cocotb.sasc_sys                    PROBE test2 div1=1: full_o after 4 writes=1; full_o==0 seen in the 120-cycle window at iteration 7
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               1041.00           0.00     413889.02  **

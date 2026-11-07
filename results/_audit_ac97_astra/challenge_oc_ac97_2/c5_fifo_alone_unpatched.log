@@ -1,0 +1,5 @@
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+                                                        ** test_dut.fifo_thresholds_dma_and_sticky_interrupts   FAIL        2420.00           0.01     287026.00  **
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                                     2420.00           0.01     269481.51  **
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

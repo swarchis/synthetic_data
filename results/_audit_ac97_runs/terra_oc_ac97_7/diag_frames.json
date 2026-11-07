@@ -1,0 +1,8 @@
+{
+ "oc_ac97#7|serial_samples_and_slots": [
+  [
+   "    assert len(seen3) >= 4\n",
+   "    assert False, \"DIAG \" + \" \".join(\"%04x/%05x/%05x/%05x\" % (s[0], s[3], s[4], s[6]) for s in decoded)\n"
+  ]
+ ]
+}

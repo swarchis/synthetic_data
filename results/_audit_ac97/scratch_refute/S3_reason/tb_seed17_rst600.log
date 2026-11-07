@@ -1,0 +1,9 @@
+GOLDEN_X_ONLY t=3966000 cycle=397 rst_i=0 sdata_pad_o golden=0000000X mutant=00000000
+GOLDEN_X_ONLY t=3976000 cycle=398 rst_i=0 sdata_pad_o golden=0000000X mutant=00000000
+GOLDEN_X_ONLY t=3986000 cycle=399 rst_i=0 sdata_pad_o golden=0000000X mutant=00000000
+RESULT seed=17 ncyc=250000 init_rst=600 posedges_in_first_reset=300 cmp_cycles=249999
+RESULT outputs: defined_mismatch=0 (mutant_X_where_golden_defined=0) golden_X_only_diffs=114 sdata_golden_X_mutant_def=114 (after_reset_deassert=0) first_gx_t=3966 last_gx_t=5096 last_gx_after_rst_t=-1
+RESULT internal: loads=338 consecutive_ld=0 ld_X_or_differs=0 shift_edges=63997 same=63940 goldenX_mut0=57 goldenX_mut1=0 goldenX_mutX=0 BAD=0
+RESULT after_first_load: slt0to9_mismatch_edges=0 golden_slt10to12_nonzero_edges=0 mutant_slt10_differs_edges=0 mutant_slt10[19]_nonzero_at_shift=0
+RESULT coverage: resets=103 resets_with_ld1=15 resets_with_cnt0=6 resets_coincident_bitclk_rise=22 coincident_and_ld1=0 targeted_stops=11 suspends=105 wb_xfers=81181 o9_pushes=20322 loads_slot9_nonzero=19 loads_slot9_lsb1=12 max_wb_hold=2
+tb_s3.v:170: $finish called at 2499997000 (1ps)

@@ -1,0 +1,12 @@
+{
+  "oc_ac97#12|registers_and_aliases": [
+    ["    assert await b.access(0x183) == 0x12345678\n", "    assert await b.access(0x183) == 2\n"]
+  ],
+  "oc_ac97#12|reset_suspend_and_resume": [
+    ["    await b.write(0, 1)\n    await b.tick()\n    assert int(dut.ac97_reset_pad_o_.value) == 0\n    for unused in range(200):\n", "    await b.write(0, 1)\n    await b.tick()\n    assert int(dut.ac97_reset_pad_o_.value) == 0\n    for unused in range(199):\n"]
+  ],
+  "oc_ac97#12|serial_output_samples": [
+    ["        for unused in range(2200):\n", "        for unused in range(4400):\n"],
+    ["                bits.append(int(self.dut.sdata_pad_o.value))\n", "                v = self.dut.sdata_pad_o.value\n                bits.append(int(v) if (v.is_resolvable or not 36 <= len(bits) < 52) else 0)\n"]
+  ]
+}

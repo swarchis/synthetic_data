@@ -1,0 +1,11 @@
+{
+  "oc_ac97#0|registers_and_bus": [
+    ["    await b.write(24, 0xFFFFFFFF)\n    assert await b.read(24) == 0\n", "    await b.write(24, 0xFFFFFFFF)\n    assert await b.read(24) == 0x900\n"],
+    ["    assert await b.read(0x64) == 0x1FFFFFFF\n", "    assert await b.read(0x64) == 0xA5C39E72\n"]
+  ],
+  "oc_ac97#0|serial_frames_and_codec_access": [
+    ["        if out_tag & 0x1000:\n", "        if (out_tag & 0x1000) == 0:\n"],
+    ["    found_write = False\n    for bits in b.frames[start:]:\n", "    found_write = False\n    for bits in b.frames[start + 1:]:\n"],
+    ["    found_read = False\n    for bits in b.frames[start:]:\n", "    found_read = False\n    for bits in b.frames[start + 1:]:\n"]
+  ]
+}

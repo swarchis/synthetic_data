@@ -1,0 +1,21 @@
+div0=0 div1=0, 600 cycles after reset release, 200 random power-up states
+  R0 literal    oversampling ticks [0]  bit ticks [0]  bit-tick spacing []  first bit tick at []
+  R1 flags_rst  oversampling ticks [1]  bit ticks [0]  bit-tick spacing []  first bit tick at []
+  R2 when_both  oversampling ticks [0]  bit ticks [0]  bit-tick spacing []  first bit tick at []
+  R3 became     oversampling ticks [0]  bit ticks [0]  bit-tick spacing []  first bit tick at []
+  R4 same_cyc   oversampling ticks [0]  bit ticks [0]  bit-tick spacing []  first bit tick at []
+  R5 rise_lvl   oversampling ticks [600]  bit ticks [149]  bit-tick spacing [4]  first bit tick at [5]
+div0=0 div1=1, 600 cycles after reset release, 200 random power-up states
+  R0 literal    oversampling ticks [199]  bit ticks [49]  bit-tick spacing [12]  first bit tick at [13]
+  R1 flags_rst  oversampling ticks [199]  bit ticks [49]  bit-tick spacing [12]  first bit tick at [13]
+  R2 when_both  oversampling ticks [199]  bit ticks [49]  bit-tick spacing [12]  first bit tick at [13]
+  R3 became     oversampling ticks [85]  bit ticks [21]  bit-tick spacing [16]  first bit tick at [273]
+  R4 same_cyc   oversampling ticks [299]  bit ticks [74]  bit-tick spacing [8]  first bit tick at [9]
+  R5 rise_lvl   oversampling ticks [199]  bit ticks [49]  bit-tick spacing [12]  first bit tick at [13]
+readings that tick at div0=div1=0: cycles after release until the 11th bit tick (40000-cycle run)
+  R0 literal    [None]
+  R1 flags_rst  [None]
+  R2 when_both  [None]
+  R3 became     [22873]
+  R4 same_cyc   [None]
+  R5 rise_lvl   [45]

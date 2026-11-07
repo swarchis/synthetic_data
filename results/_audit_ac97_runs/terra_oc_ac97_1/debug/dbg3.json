@@ -1,0 +1,16 @@
+{
+ "oc_ac97#1|output_samples": [
+  [
+   "                    self.current.append(int(self.dut.sdata_pad_o.value))\n",
+   "                    v = self.dut.sdata_pad_o.value\n                    if not v.is_resolvable:\n                        pass\n                    self.current.append(int(v) if v.is_resolvable else 0)\n"
+  ],
+  [
+   "        self.ack = int(self.dut.wb_ack_o.value)\n",
+   "        self.ack = int(self.dut.wb_ack_o.value)\n        d = self.dut\n        if int(d.u3.rp.value) in (7, 8) and getattr(self, 'dbgn', 0) < 200 and (int(d.u2.cnt.value) <= 2 or int(d.u2.cnt.value) >= 254 or 56 <= int(d.u2.cnt.value) <= 60):\n            self.dbgn = getattr(self, 'dbgn', 0) + 1\n            print('DBG clk-rise t+1ns cnt', int(d.u2.cnt.value), 'valid', d.u2.valid.value, 'valid_s1', d.valid_s1.value, 'valid_s(g)', d.valid_s.value,\n                  'empty', d.u3.empty.value, 'fe_r', d.u14.u0.full_empty_r.value, 'en_l', d.u14.u0.en_out_l.value, 'en_l2', d.u14.u0.en_out_l2.value,\n                  'rp', int(d.u3.rp.value), 'wp', int(d.u3.wp.value), 'ld', d.u2.ld.value, 'slt0_r', hex(int(d.u0.slt0_r.value)), 'slt3', hex(int(d.u3.dout.value)))\n"
+  ],
+  [
+   "            if self.capture:\n",
+   "            if getattr(self, 'dbgn', 0) and getattr(self, 'dbgn', 0) < 200 and int(self.dut.u2.cnt.value) <= 2:\n                print('DBG BIT-RISE t+1ns cnt', int(self.dut.u2.cnt.value), 'slt0_r(tag just loaded)', hex(int(self.dut.u0.slt0_r.value)), 'slt3_r', hex(int(self.dut.u0.slt3_r.value)))\n            if self.capture:\n"
+  ]
+ ]
+}

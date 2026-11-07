@@ -1,0 +1,8 @@
+{
+ "oc_ac97#5|serial_frames_codec_access_and_input_fifos": [
+  [
+   "                self.frame_bits.append(int(d.sdata_pad_o.value))",
+   "                _v = d.sdata_pad_o.value\n                if not _v.is_resolvable:\n                    raise AssertionError('PROBE X at j=%d counter=%d frame_bits_so_far=%s' % (j, self.counter, ''.join(map(str,self.frame_bits))))\n                self.frame_bits.append(int(_v))"
+  ]
+ ]
+}

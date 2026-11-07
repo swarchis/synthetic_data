@@ -1,0 +1,60 @@
+=== period 80 cycles per bit: checked value per model vs golden RTL
+line   cyc sig      suite_wants   rtl verified   prose1   prose2   prose3
+ 225   412 empty_o            1     1        1        1        1        1
+ 226   412 rts_o              0     0        0        0        0        0
+ 231  1452 empty_o            0     0        0        0        0        0
+ 231  2492 empty_o            0     0        0        0        0        0
+ 231  3532 empty_o            0     0        0        0        0        0
+ 231  4572 empty_o            0     0        0        0        0        0
+ 233  4576 rts_o              1     1        1        1        1        1
+ 237  5616 rts_o              1     1        1        1        1        1
+ 239  5616 empty_o            0     0        0        0        0        0
+ 239  5616 dout_o             0     0        0        0        0        0
+ 241  5617 rts_o              1     1        1        1        1        1
+ 243  5618 rts_o              0     0        0        0        0        0
+ 248  6662 rts_o              1     1        1        1        1        1
+ 250  6662 empty_o            0     0        0        0        0        0
+ 250  6662 dout_o           165   165      165      165      165      165
+ 250  6663 empty_o            0     0        0        0        0        0
+ 250  6663 dout_o           129     1        1        1        1        1  <- suite expects otherwise
+ 250  6664 empty_o            0     0        0        0        0        0
+ 250  6664 dout_o           126   252      252      252      252      252  <- suite expects otherwise
+ 250  6665 empty_o            0     0        0        0        0        0
+ 250  6665 dout_o           195   131      131      131      131      131  <- suite expects otherwise
+ 252  6667 empty_o            1     1        1        1        1        1
+ 253  6667 rts_o              0     0        0        0        0        0
+ 257  7707 empty_o            0     0        0        0        0        0
+ 257  7707 dout_o           210    68       68       68       68       68  <- suite expects otherwise
+ 259  7709 empty_o            1     1        1        1        1        1
+model/RTL disagreements at checked points: 0
+
+=== period 60 cycles per bit: checked value per model vs golden RTL
+line   cyc sig      suite_wants   rtl verified   prose1   prose2   prose3
+ 225   412 empty_o            1     1        1        1        1        1
+ 226   412 rts_o              0     0        0        0        0        0
+ 231  1252 empty_o            0     0        0        0        0        0
+ 231  2092 empty_o            0     0        0        0        0        0
+ 231  2932 empty_o            0     0        0        0        0        0
+ 231  3772 empty_o            0     0        0        0        0        0
+ 233  3776 rts_o              1     1        1        1        1        1
+ 237  4616 rts_o              1     1        1        1        1        1
+ 239  4616 empty_o            0     0        0        0        0        0
+ 239  4616 dout_o             0     0        0        0        0        0
+ 241  4617 rts_o              1     1        1        1        1        1
+ 243  4618 rts_o              0     0        0        0        0        0
+ 248  5462 rts_o              1     1        1        1        1        1
+ 250  5462 empty_o            0     0        0        0        0        0
+ 250  5462 dout_o           165   165      165      165      165      165
+ 250  5463 empty_o            0     0        0        0        0        0
+ 250  5463 dout_o           129   129      129      129      129      129
+ 250  5464 empty_o            0     0        0        0        0        0
+ 250  5464 dout_o           126   126      126      126      126      126
+ 250  5465 empty_o            0     0        0        0        0        0
+ 250  5465 dout_o           195   195      195      195      195      195
+ 252  5467 empty_o            1     1        1        1        1        1
+ 253  5467 rts_o              0     0        0        0        0        0
+ 257  6307 empty_o            0     0        0        0        0        0
+ 257  6307 dout_o           210   210      210      210      210      210
+ 259  6309 empty_o            1     1        1        1        1        1
+model/RTL disagreements at checked points: 0
+

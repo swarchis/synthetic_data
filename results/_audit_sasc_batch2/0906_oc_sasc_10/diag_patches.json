@@ -1,0 +1,14 @@
+{
+ "oc_sasc#10|receive_different_baud_and_stop_bits": [
+  [
+   "            await b.send_rx(byte, period, stop=stop)\n            await b.pop_rx(byte)",
+   "            await b.send_rx(byte, period, stop=stop)\n            dut._log.info('DIAG div=%d,%d period=%d byte=%02x stop=%d empty=%s dout=%s rts=%s' % (div0, div1, period, byte, stop, dut.empty_o.value, dut.dout_o.value, dut.rts_o.value))\n            await b.pop_rx(byte)"
+  ]
+ ],
+ "oc_sasc#10|transmit_fifo_wrap_and_reset": [
+  [
+   "    dut.rst.value = 0\n    await Timer(1, unit=\"ns\")\n    assert int(dut.full_o.value) == 0\n",
+   "    dut.rst.value = 0\n    await Timer(1, unit=\"ns\")\n    dut._log.info('DIAG after async reset: full_o=%s empty_o=%s clk=%s' % (dut.full_o.value, dut.empty_o.value, dut.clk.value))\n    await b.step(1)\n    dut._log.info('DIAG after one edge in reset: full_o=%s empty_o=%s' % (dut.full_o.value, dut.empty_o.value))\n    assert int(dut.full_o.value) == 0\n"
+  ]
+ ]
+}

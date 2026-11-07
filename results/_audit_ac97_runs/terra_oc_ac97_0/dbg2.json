@@ -1,0 +1,4 @@
+[
+  ["    await b.write(0x20, 0xABC54321)\n    start = len(b.frames)\n",
+   "    await b.write(0x20, 0xABC54321)\n    start = len(b.frames)\n    for _i in range(2048 * 2):\n        await b.step()\n        u = dut.u14.u0\n        cnt = int(dut.u2.cnt.value)\n        if cnt in (57, 58, 59, 60, 61, 255, 0, 1, 2) or int(dut.u3.re.value):\n            print('DBG tick=%d cnt=%d bit=%s valid=%s valid_s=%s fe_r=%s en_l=%s en_l2=%s re=%s empty=%s wp=%s rp=%s crdy=%s ld=%s slt0_r=%s dout=%s' % (b.ticks, cnt, dut.bit_clk_pad_i.value, dut.u2.valid.value, dut.valid_s.value, u.full_empty_r.value, u.en_out_l.value, u.en_out_l2.value, dut.u3.re.value, dut.u3.empty.value, dut.u3.wp.value, dut.u3.rp.value, dut.u14.in_slt0.value, dut.u2.ld.value, dut.u0.slt0_r.value, dut.u3.dout.value), flush=True)\n"]
+]

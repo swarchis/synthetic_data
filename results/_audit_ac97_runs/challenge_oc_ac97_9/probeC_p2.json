@@ -1,0 +1,16 @@
+{
+ "oc_ac97#9|audio_fifo_frames": [
+  [
+   "        if self.bit_running and self.cycles % 2 == 0:\n",
+   "        if self.bit_running:\n"
+  ],
+  [
+   "        for unused in range((count + 2) * 1100):\n",
+   "        for unused in range((count + 2) * 3300):\n"
+  ],
+  [
+   "    slot_numbers = [3, 4, 6, 7, 8, 9]\n",
+   "    with open('/work/results/_audit_ac97_runs/challenge_oc_ac97_9/frames_p2.txt', 'w') as fh:\n        for k, frame in enumerate(frames):\n            fh.write('FRAME %d tag=%04x s3=%05x s4=%05x s6=%05x s7=%05x s8=%05x s9=%05x\\n' % (k, slot(frame, 0), slot(frame, 3), slot(frame, 4), slot(frame, 6), slot(frame, 7), slot(frame, 8), slot(frame, 9)))\n    slot_numbers = [3, 4, 6, 7, 8, 9]\n"
+  ]
+ ]
+}

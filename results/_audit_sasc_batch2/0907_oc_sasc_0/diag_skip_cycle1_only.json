@@ -1,0 +1,8 @@
+{
+ "oc_sasc#0|exercise_controller": [
+  [
+   "        if check:\n",
+   "        if self.cycle <= 3:\n            u = self.dut.u0.rx_fifo\n            self.dut._log.info(f'DIAG cycle={self.cycle} rst={i[\"rst\"]} rts_o={self.dut.rts_o.value} gb={u.gb.value} wp={u.wp.value} rp={u.rp.value} full_o={self.dut.full_o.value} empty_o={self.dut.empty_o.value} txd_o={self.dut.txd_o.value}')\n        if check and self.cycle != 1:\n"
+  ]
+ ]
+}

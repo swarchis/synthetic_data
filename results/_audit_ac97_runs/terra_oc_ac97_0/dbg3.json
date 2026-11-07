@@ -1,0 +1,7 @@
+[
+  ["        if out_tag & 0x1000:\n", "        if (out_tag & 0x1000) == 0:\n"],
+  ["    await b.write(16, 0x0035CAFE)\n    start = len(b.frames)\n",
+   "    print('DBG before CRAC write: ticks=%d cnt=%d frames=%d cur=%s' % (b.ticks, int(dut.u2.cnt.value), len(b.frames), None if b.current_frame is None else len(b.current_frame)), flush=True)\n    await b.write(16, 0x0035CAFE)\n    start = len(b.frames)\n    print('DBG after CRAC write: ticks=%d cnt=%d frames=%d cur=%s' % (b.ticks, int(dut.u2.cnt.value), len(b.frames), None if b.current_frame is None else len(b.current_frame)), flush=True)\n"],
+  ["    found_write = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n",
+   "    found_write = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n        print('DBG W tag=%04x s1=%05x s2=%05x' % (out_tag, slots[0], slots[1]), flush=True)\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n"]
+]

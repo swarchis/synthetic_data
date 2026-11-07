@@ -1,0 +1,8 @@
+{
+ "oc_ac97#7|serial_samples_and_slots": [
+  [
+   "        dut.bit_clk_pad_i.value = 1\n        await Timer(40, unit=\"ns\")\n        dut.bit_clk_pad_i.value = 0\n        await Timer(40, unit=\"ns\")\n",
+   "        dut.bit_clk_pad_i.value = 1\n        await Timer(15, unit=\"ns\")\n        dut.bit_clk_pad_i.value = 0\n        await Timer(15, unit=\"ns\")\n"
+  ]
+ ]
+}

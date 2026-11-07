@@ -1,0 +1,8 @@
+{
+ "oc_ac97#5|serial_frames_codec_access_and_input_fifos": [
+  [
+   "                self.frame_bits.append(int(d.sdata_pad_o.value))",
+   "                _v = d.sdata_pad_o.value\n                # Slot 2 bits 19:4 (frame bits 36..51) carry the CRAC write-data register,\n                # which has no reset and is unknown until the first CRAC write.\n                self.frame_bits.append(None if (36 <= j <= 51 and not _v.is_resolvable) else int(_v))"
+  ]
+ ]
+}

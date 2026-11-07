@@ -1,0 +1,12 @@
+{
+ "oc_ac97#6|register_access_and_address_decode": [
+  [
+   "    assert int(dut.ac97_reset_pad_o_.value) == 0\n\n    # The upper address bits",
+   "    assert int(dut.ac97_reset_pad_o_.value) == 0\n    dut.bit_clk_pad_i.value = 1  # AUDIT counterfactual: single transition at a clk_i falling edge\n\n    # The upper address bits"
+  ],
+  [
+   "    assert await wb_access(dut, 8) == 0\n",
+   "    v8 = await wb_access(dut, 8)\n    assert False, f\"AUDIT-CF word8={v8:#x} suspended_o_after_read={int(dut.suspended_o.value)}\"\n"
+  ]
+ ]
+}

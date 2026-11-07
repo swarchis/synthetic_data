@@ -1,0 +1,5 @@
+SUMMARY mode=1 seed=22 cycles=250000 out_mismatches=0 handshake_mismatches=0
+SUMMARY golden: rf_we=1 cycles 12256, re=1 cycles 19929, re&rf_we==1 cycles 0, (re!=0 && rf_we!=0) cycles 0
+SUMMARY min gap rf_we->re 1 cycles; gap=1: 1436, gap=2: 912, gap=3: 882
+SUMMARY master: acks 0, aborts 0, write(word<8)->read back-to-back 0, resets 8 (reset cycles 15)
+tb_s4.v:180: $finish called at 2500000000 (1ps)

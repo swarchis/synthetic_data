@@ -1,0 +1,12 @@
+B1_storm_short 11 +cycles=300000 +rst_ppm=5000 +rst_max=2 +hlo=1 +hhi=2
+B1_storm_short 12 +cycles=300000 +rst_ppm=5000 +rst_max=2 +hlo=1 +hhi=2
+B2_tgt_smart_fast 13 +cycles=300000 +tgt_ppm=50000 +smart_pct=80 +hlo=1 +hhi=1 +stop_ppm=0
+B2_tgt_smart_fast 14 +cycles=300000 +tgt_ppm=50000 +smart_pct=80 +hlo=1 +hhi=1 +stop_ppm=0
+B3_tgt_mixed 15 +cycles=300000 +tgt_ppm=20000 +smart_pct=50 +hlo=1 +hhi=6 +retime_ppm=20000
+B3_tgt_mixed 16 +cycles=300000 +tgt_ppm=20000 +smart_pct=50 +hlo=1 +hhi=6 +retime_ppm=20000
+B4_smart_all 17 +cycles=300000 +tgt_ppm=100000 +smart_pct=100 +hlo=1 +hhi=3 +stop_ppm=500 +stop_lo=2 +stop_hi=60
+B4_smart_all 18 +cycles=300000 +tgt_ppm=100000 +smart_pct=100 +hlo=2 +hhi=4 +stop_ppm=0
+B5_reads_complete 19 +cycles=300000 +w_rdcmd=1 +w_wrcmd=1 +w_ints=6 +w_cracrd=6 +idle_ppm=700000 +tgt_ppm=3000 +smart_pct=70 +rst_ppm=50 +hlo=1 +hhi=2 +stop_ppm=0
+B5_reads_complete 20 +cycles=300000 +w_rdcmd=1 +w_wrcmd=1 +w_ints=6 +w_cracrd=6 +idle_ppm=700000 +tgt_ppm=3000 +smart_pct=70 +rst_ppm=50 +hlo=1 +hhi=2 +stop_ppm=0
+B6_stops_tgt 21 +cycles=300000 +tgt_ppm=30000 +smart_pct=50 +stop_ppm=5000 +stop_lo=1 +stop_hi=40 +hlo=1 +hhi=3
+B6_stops_tgt 22 +cycles=300000 +tgt_ppm=30000 +smart_pct=50 +stop_ppm=5000 +stop_lo=1 +stop_hi=40 +hlo=1 +hhi=3

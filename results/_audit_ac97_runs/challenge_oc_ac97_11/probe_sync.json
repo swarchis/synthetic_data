@@ -1,0 +1,22 @@
+[
+ [
+  "import cocotb\n",
+  "import cocotb\nfrom cocotb.utils import get_sim_time\n"
+ ],
+ [
+  "async def cold_reset_and_suspend(dut):\n    await initialize(dut)\n",
+  "async def cold_reset_and_suspend(dut):\n    await initialize(dut)\n    dut._log.info(f'PROBEA_after_init t={get_sim_time(\"ns\")} sync_pad_o={dut.sync_pad_o.value} sync_beat={dut.u2.sync_beat.value} sync_resume={dut.u2.sync_resume.value} res_cnt={dut.u2.res_cnt.value} cnt={dut.u2.cnt.value} bclk={dut.bit_clk_pad_i.value} susp={dut.suspended_o.value}')\n"
+ ],
+ [
+  "    await wb_write(dut, 0, 2)\n",
+  "    dut._log.info(f'PROBEB_before_resume t={get_sim_time(\"ns\")} sync_pad_o={dut.sync_pad_o.value} sync_beat={dut.u2.sync_beat.value} sync_resume={dut.u2.sync_resume.value} res_cnt={dut.u2.res_cnt.value} cnt={dut.u2.cnt.value} bclk={dut.bit_clk_pad_i.value} susp={dut.suspended_o.value}')\n    await wb_write(dut, 0, 2)\n    dut._log.info(f'PROBEC_after_resume_write t={get_sim_time(\"ns\")} sync_pad_o={dut.sync_pad_o.value} sync_beat={dut.u2.sync_beat.value} sync_resume={dut.u2.sync_resume.value} res_cnt={dut.u2.res_cnt.value} cnt={dut.u2.cnt.value} bclk={dut.bit_clk_pad_i.value} susp={dut.suspended_o.value}')\n"
+ ],
+ [
+  "    await tick(dut, 320)\n",
+  "    await tick(dut, 320)\n    dut._log.info(f'PROBED_after_320 t={get_sim_time(\"ns\")} sync_pad_o={dut.sync_pad_o.value} sync_beat={dut.u2.sync_beat.value} sync_resume={dut.u2.sync_resume.value} res_cnt={dut.u2.res_cnt.value} cnt={dut.u2.cnt.value} bclk={dut.bit_clk_pad_i.value} susp={dut.suspended_o.value}')\n"
+ ],
+ [
+  "    dut.bit_clk_pad_i.value = 1\n    await tick(dut, 8)\n",
+  "    dut.bit_clk_pad_i.value = 1\n    dut._log.info(f'PROBEE_bclk_rise t={get_sim_time(\"ns\")} sync_pad_o={dut.sync_pad_o.value} sync_beat={dut.u2.sync_beat.value} sync_resume={dut.u2.sync_resume.value} res_cnt={dut.u2.res_cnt.value} cnt={dut.u2.cnt.value} bclk={dut.bit_clk_pad_i.value} susp={dut.suspended_o.value}')\n    await tick(dut, 8)\n    dut._log.info(f'PROBEF_after8 t={get_sim_time(\"ns\")} sync_pad_o={dut.sync_pad_o.value} sync_beat={dut.u2.sync_beat.value} sync_resume={dut.u2.sync_resume.value} res_cnt={dut.u2.res_cnt.value} cnt={dut.u2.cnt.value} bclk={dut.bit_clk_pad_i.value} susp={dut.suspended_o.value}')\n"
+ ]
+]

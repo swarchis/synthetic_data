@@ -1,0 +1,8 @@
+{
+ "oc_sasc#5|receive_and_loopback": [
+  [
+   "        b.rxd = 0\n        await b.cycle(60)\n        for bit in range(8):\n            b.rxd = (value >> bit) & 1\n            await b.cycle(60)\n        b.rxd = stop\n        await b.cycle(60)\n",
+   "        b.rxd = 0\n        await b.cycle(40)\n        for bit in range(8):\n            b.rxd = (value >> bit) & 1\n            await b.cycle(40)\n        b.rxd = stop\n        await b.cycle(40)\n"
+  ]
+ ]
+}

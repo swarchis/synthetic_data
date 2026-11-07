@@ -1,0 +1,6 @@
+[
+ [
+  "        reset = not int(d.rst_i.value)\n",
+  "        reset = (not int(d.rst_i.value)) if d.rst_i.value.is_resolvable else True\n"
+ ]
+]

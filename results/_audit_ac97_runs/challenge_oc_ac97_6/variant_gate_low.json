@@ -1,0 +1,8 @@
+{
+ "oc_ac97#6|input_fifo_serial_samples": [
+  [
+   "    # i3: 16-bit packed; i4: 18-bit; i6: 20-bit.\n    await wb_write(dut, 12, 0x00090501)",
+   "    # i3: 16-bit packed; i4: 18-bit; i6: 20-bit.\n    for _ in range(200):\n        if 2 <= link.c <= 8:\n            break\n        await Timer(20, unit=\"ns\")\n    assert 2 <= link.c <= 8\n    await wb_write(dut, 12, 0x00090501)\n    assert link.c <= 12, link.c"
+  ]
+ ]
+}

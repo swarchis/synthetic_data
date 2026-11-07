@@ -1,0 +1,25 @@
+######## control_identity
+fail  oc_sasc#0        transmit_fifo_and_cts                    1 patch(es)
+                                                                   assert samples[sample_index] == ((byte >> bit_index) & 1), (
+                                                               AssertionError: frame 0, data bit 0 was incorrect
+                                                               assert 0 == ((53 >> 0) & 1)
+fail  oc_sasc#0        receive_uart_bytes                       1 patch(es)
+                                                                   assert int(dut.dout_o.value) == byte
+                                                               AssertionError: assert 69 == 165
+0/2 failing tests pass on golden after their patches
+######## patches_bit16
+fail  oc_sasc#0        transmit_fifo_and_cts                    1 patch(es)
+                                                                   assert samples[sample_index] == ((byte >> bit_index) & 1), (
+                                                               AssertionError: frame 1, data bit 0 was incorrect
+                                                               assert 1 == ((166 >> 0) & 1)
+pass  oc_sasc#0        receive_uart_bytes                       1 patch(es)
+1/2 failing tests pass on golden after their patches
+######## patches_bit16_spacing10
+pass  oc_sasc#0        transmit_fifo_and_cts                    2 patch(es)
+1/1 failing tests pass on golden after their patches
+######## patches_spacing10_only
+fail  oc_sasc#0        transmit_fifo_and_cts                    1 patch(es)
+                                                                   assert samples[sample_index] == ((byte >> bit_index) & 1), (
+                                                               AssertionError: frame 0, data bit 0 was incorrect
+                                                               assert 0 == ((53 >> 0) & 1)
+0/1 failing tests pass on golden after their patches

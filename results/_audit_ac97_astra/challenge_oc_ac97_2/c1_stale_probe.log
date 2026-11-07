@@ -1,0 +1,12 @@
+DBG before  n=1 cyc=0 stb=0 we=0 adr=00000000000000000000000000000000
+DBG at-edge n=1 cyc=1 stb=1 we=1 adr=00000000000000000000000000000100
+DBG check   n=1 dut_ack=0 model_ack=0
+DBG before  n=2 cyc=1 stb=1 we=1 adr=00000000000000000000000000000100
+DBG at-edge n=2 cyc=1 stb=1 we=1 adr=00000000000000000000000000000100
+DBG check   n=2 dut_ack=1 model_ack=0
+                                                            assert int(d.wb_ack_o.value) == self.ack, "Wishbone handshake mismatch"
+                                                        AssertionError: Wishbone handshake mismatch
+                                                        assert 1 == 0
+                                                        ** test_dut.wishbone_registers_and_handshake   FAIL         150.00           0.00     165837.48  **
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                             150.00           0.00     104193.80  **
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

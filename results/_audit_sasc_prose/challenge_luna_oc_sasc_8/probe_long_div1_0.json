@@ -1,0 +1,8 @@
+{
+ "oc_sasc#8|reset_and_loopback_byte": [
+  [
+   "    await wait_cycles(dut, 600)\n",
+   "    _tl = 0\n    _first = -1\n    for _i in range(20000):\n        await FallingEdge(dut.clk)\n        if int(dut.txd_o.value) == 0:\n            _tl += 1\n            if _first < 0:\n                _first = _i\n    assert False, f\"PROBE20000 txd_low={_tl} first_low={_first} empty_o={int(dut.empty_o.value)} full_o={int(dut.full_o.value)}\"\n"
+  ]
+ ]
+}

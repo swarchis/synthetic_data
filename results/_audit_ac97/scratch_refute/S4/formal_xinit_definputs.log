@@ -1,0 +1,837 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `xinit_definputs.ys' --
+
+1. Executing Verilog-2005 frontend: wbif_golden.v
+Parsing Verilog input from `wbif_golden.v' to AST representation.
+Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+Warning: Encountered `full_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `full_case' attribute or the SystemVerilog `unique' or `unique0' keywords is recommended!
+Generating RTLIL representation for module `\ac97_wb_if'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: wbif_mutant.v
+Parsing Verilog input from `wbif_mutant.v' to AST representation.
+Generating RTLIL representation for module `\ac97_wb_if_m'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: miter.v
+Parsing Verilog input from `miter.v' to AST representation.
+Generating RTLIL representation for module `\miter'.
+Successfully finished Verilog frontend.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \ac97_wb_if_m
+Used module:     \ac97_wb_if
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \ac97_wb_if_m
+Used module:     \ac97_wb_if
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 32 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:120$148'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:117$145'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:114$142'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:111$139'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:108$136'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:105$133'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:102$130'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:99$127'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:96$124'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:93$121'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:90$115'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:85$106'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:82$99'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:75$86'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:72$78'.
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:64$77'.
+     1/1: $0\wb_data_o[31:0]
+Creating decoders for process `\ac97_wb_if_m.$proc$wbif_mutant.v:61$76'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:121$73'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:118$70'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:115$67'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:112$64'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:109$61'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:106$58'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:103$55'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:100$52'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:97$49'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:94$46'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:91$40'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:86$31'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:83$24'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:76$11'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:73$3'.
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:65$2'.
+     1/1: $0\wb_data_o[31:0]
+Creating decoders for process `\ac97_wb_if.$proc$wbif_golden.v:62$1'.
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ac97_wb_if_m.\i6_re' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:120$148'.
+  created $dff cell `$procdff$162' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\i4_re' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:117$145'.
+  created $dff cell `$procdff$163' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\i3_re' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:114$142'.
+  created $dff cell `$procdff$164' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\o9_we' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:111$139'.
+  created $dff cell `$procdff$165' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\o8_we' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:108$136'.
+  created $dff cell `$procdff$166' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\o7_we' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:105$133'.
+  created $dff cell `$procdff$167' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\o6_we' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:102$130'.
+  created $dff cell `$procdff$168' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\o4_we' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:99$127'.
+  created $dff cell `$procdff$169' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\o3_we' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:96$124'.
+  created $dff cell `$procdff$170' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\rf_we' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:93$121'.
+  created $dff cell `$procdff$171' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\wb_ack_o' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:90$115'.
+  created $dff cell `$procdff$172' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\we2' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:85$106'.
+  created $dff cell `$procdff$173' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\we1' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:82$99'.
+  created $dff cell `$procdff$174' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\re2' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:75$86'.
+  created $dff cell `$procdff$175' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\re1' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:72$78'.
+  created $dff cell `$procdff$176' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\wb_data_o' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:64$77'.
+  created $dff cell `$procdff$177' with positive edge clock.
+Creating register for signal `\ac97_wb_if_m.\dout' using process `\ac97_wb_if_m.$proc$wbif_mutant.v:61$76'.
+  created $dff cell `$procdff$178' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\i6_re' using process `\ac97_wb_if.$proc$wbif_golden.v:121$73'.
+  created $dff cell `$procdff$179' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\i4_re' using process `\ac97_wb_if.$proc$wbif_golden.v:118$70'.
+  created $dff cell `$procdff$180' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\i3_re' using process `\ac97_wb_if.$proc$wbif_golden.v:115$67'.
+  created $dff cell `$procdff$181' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o9_we' using process `\ac97_wb_if.$proc$wbif_golden.v:112$64'.
+  created $dff cell `$procdff$182' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o8_we' using process `\ac97_wb_if.$proc$wbif_golden.v:109$61'.
+  created $dff cell `$procdff$183' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o7_we' using process `\ac97_wb_if.$proc$wbif_golden.v:106$58'.
+  created $dff cell `$procdff$184' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o6_we' using process `\ac97_wb_if.$proc$wbif_golden.v:103$55'.
+  created $dff cell `$procdff$185' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o4_we' using process `\ac97_wb_if.$proc$wbif_golden.v:100$52'.
+  created $dff cell `$procdff$186' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o3_we' using process `\ac97_wb_if.$proc$wbif_golden.v:97$49'.
+  created $dff cell `$procdff$187' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\rf_we' using process `\ac97_wb_if.$proc$wbif_golden.v:94$46'.
+  created $dff cell `$procdff$188' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\wb_ack_o' using process `\ac97_wb_if.$proc$wbif_golden.v:91$40'.
+  created $dff cell `$procdff$189' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\we2' using process `\ac97_wb_if.$proc$wbif_golden.v:86$31'.
+  created $dff cell `$procdff$190' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\we1' using process `\ac97_wb_if.$proc$wbif_golden.v:83$24'.
+  created $dff cell `$procdff$191' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\re2' using process `\ac97_wb_if.$proc$wbif_golden.v:76$11'.
+  created $dff cell `$procdff$192' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\re1' using process `\ac97_wb_if.$proc$wbif_golden.v:73$3'.
+  created $dff cell `$procdff$193' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\wb_data_o' using process `\ac97_wb_if.$proc$wbif_golden.v:65$2'.
+  created $dff cell `$procdff$194' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\dout' using process `\ac97_wb_if.$proc$wbif_golden.v:62$1'.
+  created $dff cell `$procdff$195' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:120$148'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:117$145'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:114$142'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:111$139'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:108$136'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:105$133'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:102$130'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:99$127'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:96$124'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:93$121'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:90$115'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:85$106'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:82$99'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:75$86'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:72$78'.
+Found and cleaned up 1 empty switch in `\ac97_wb_if_m.$proc$wbif_mutant.v:64$77'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:64$77'.
+Removing empty process `ac97_wb_if_m.$proc$wbif_mutant.v:61$76'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:121$73'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:118$70'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:115$67'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:112$64'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:109$61'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:106$58'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:103$55'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:100$52'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:97$49'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:94$46'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:91$40'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:86$31'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:83$24'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:76$11'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:73$3'.
+Found and cleaned up 1 empty switch in `\ac97_wb_if.$proc$wbif_golden.v:65$2'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:65$2'.
+Removing empty process `ac97_wb_if.$proc$wbif_golden.v:62$1'.
+Cleaned up 2 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+Optimizing module ac97_wb_if_m.
+<suppressed ~2 debug messages>
+Optimizing module ac97_wb_if.
+<suppressed ~2 debug messages>
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+Optimizing module ac97_wb_if_m.
+Optimizing module ac97_wb_if.
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Finding unused cells or wires in module \ac97_wb_if_m..
+Finding unused cells or wires in module \ac97_wb_if..
+Removed 0 unused cells and 41 unused wires.
+<suppressed ~3 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module ac97_wb_if...
+Checking module ac97_wb_if_m...
+Checking module miter...
+Found and reported 0 problems.
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ac97_wb_if.
+Optimizing module ac97_wb_if_m.
+Optimizing module miter.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ac97_wb_if'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\ac97_wb_if_m'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\miter'.
+Removed a total of 15 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ac97_wb_if..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ac97_wb_if_m..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ac97_wb_if.
+  Optimizing cells in module \ac97_wb_if_m.
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ac97_wb_if'.
+Finding identical cells in module `\ac97_wb_if_m'.
+Finding identical cells in module `\miter'.
+Removed a total of 0 cells.
+
+4.6.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ac97_wb_if..
+Finding unused cells or wires in module \ac97_wb_if_m..
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~2 debug messages>
+
+4.6.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ac97_wb_if.
+Optimizing module ac97_wb_if_m.
+Optimizing module miter.
+
+4.6.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ac97_wb_if..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ac97_wb_if_m..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+4.6.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ac97_wb_if.
+  Optimizing cells in module \ac97_wb_if_m.
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+4.6.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ac97_wb_if'.
+Finding identical cells in module `\ac97_wb_if_m'.
+Finding identical cells in module `\miter'.
+Removed a total of 0 cells.
+
+4.6.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ac97_wb_if..
+Finding unused cells or wires in module \ac97_wb_if_m..
+Finding unused cells or wires in module \miter..
+
+4.6.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ac97_wb_if.
+Optimizing module ac97_wb_if_m.
+Optimizing module miter.
+
+4.6.14. Finished OPT passes. (There is nothing left to do.)
+
+4.7. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if.$lt$wbif_golden.v:81$22 ($lt).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if.$eq$wbif_golden.v:98$50 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if.$eq$wbif_golden.v:101$53 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if.$eq$wbif_golden.v:104$56 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if.$eq$wbif_golden.v:107$59 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if.$eq$wbif_golden.v:110$62 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if.$eq$wbif_golden.v:113$65 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if.$eq$wbif_golden.v:116$68 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if.$eq$wbif_golden.v:119$71 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if_m.$lt$wbif_mutant.v:80$97 ($lt).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if_m.$eq$wbif_mutant.v:97$125 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if_m.$eq$wbif_mutant.v:100$128 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if_m.$eq$wbif_mutant.v:103$131 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if_m.$eq$wbif_mutant.v:106$134 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if_m.$eq$wbif_mutant.v:109$137 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if_m.$eq$wbif_mutant.v:112$140 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if_m.$eq$wbif_mutant.v:115$143 ($eq).
+Removed top 1 bits (of 5) from port B of cell ac97_wb_if_m.$eq$wbif_mutant.v:118$146 ($eq).
+
+4.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ac97_wb_if..
+Finding unused cells or wires in module \ac97_wb_if_m..
+Finding unused cells or wires in module \miter..
+
+4.9. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.10. Executing OPT pass (performing simple optimizations).
+
+4.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ac97_wb_if.
+Optimizing module ac97_wb_if_m.
+Optimizing module miter.
+
+4.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ac97_wb_if'.
+Finding identical cells in module `\ac97_wb_if_m'.
+Finding identical cells in module `\miter'.
+Removed a total of 0 cells.
+
+4.10.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ac97_wb_if..
+Finding unused cells or wires in module \ac97_wb_if_m..
+Finding unused cells or wires in module \miter..
+
+4.10.4. Finished fast OPT passes.
+
+4.11. Printing statistics.
+
+=== ac97_wb_if ===
+
+   Number of wires:                 85
+   Number of wire bits:            370
+   Number of public wires:          34
+   Number of public wire bits:     288
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 71
+     $and                           36
+     $dff                           17
+     $eq                             9
+     $logic_not                      5
+     $lt                             1
+     $not                            1
+     $or                             1
+     $pmux                           1
+
+=== ac97_wb_if_m ===
+
+   Number of wires:                 86
+   Number of wire bits:            371
+   Number of public wires:          34
+   Number of public wire bits:     288
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 72
+     $and                           36
+     $dff                           17
+     $eq                             9
+     $logic_not                      6
+     $lt                             1
+     $not                            1
+     $or                             1
+     $pmux                           1
+
+=== miter ===
+
+   Number of wires:                 45
+   Number of wire bits:            364
+   Number of public wires:          45
+   Number of public wire bits:     364
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     $ne                             1
+     ac97_wb_if                      1
+     ac97_wb_if_m                    1
+
+=== design hierarchy ===
+
+   miter                             1
+     ac97_wb_if                      1
+     ac97_wb_if_m                    1
+
+   Number of wires:                216
+   Number of wire bits:           1105
+   Number of public wires:         113
+   Number of public wire bits:     940
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                144
+     $and                           72
+     $dff                           34
+     $eq                            18
+     $logic_not                     11
+     $lt                             2
+     $ne                             1
+     $not                            2
+     $or                             2
+     $pmux                           2
+
+4.12. Executing CHECK pass (checking for obvious problems).
+Checking module ac97_wb_if...
+Checking module ac97_wb_if_m...
+Checking module miter...
+Found and reported 0 problems.
+
+5. Executing FLATTEN pass (flatten design).
+Deleting now unused module ac97_wb_if.
+Deleting now unused module ac97_wb_if_m.
+<suppressed ~2 debug messages>
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+7. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \rst
+Import def constraint for this timestep: \clk
+Import def constraint for this timestep: \wb_we_i
+Import def constraint for this timestep: \wb_stb_i
+Import def constraint for this timestep: \wb_cyc_i
+Import def constraint for this timestep: \wb_sel_i
+Import def constraint for this timestep: \wb_data_i
+Import def constraint for this timestep: \wb_addr_i
+Import def constraint for this timestep: \i3_din
+Import def constraint for this timestep: \rf_din
+Import def constraint for this timestep: \i6_din
+Import def constraint for this timestep: \i4_din
+Imported 144 cells to SAT database.
+Import proof-constraint: \g.re1 = \m.re1
+Import proof-constraint: \g.re2 = \m.re2
+Import proof-constraint: \g.we1 = \m.we1
+Import proof-constraint: \g.we2 = \m.we2
+Import proof-constraint: \g.rf_we = \m.rf_we
+Import proof-constraint: \g.wb_ack_o = \m.wb_ack_o
+Import proof-constraint: \g.wb_data_o = \m.wb_data_o
+Import proof-constraint: \g.dout = \m.dout
+Import proof-constraint: \g.o3_we = \m.o3_we
+Import proof-constraint: \g.o4_we = \m.o4_we
+Import proof-constraint: \g.o6_we = \m.o6_we
+Import proof-constraint: \g.o7_we = \m.o7_we
+Import proof-constraint: \g.o8_we = \m.o8_we
+Import proof-constraint: \g.o9_we = \m.o9_we
+Import proof-constraint: \g.i3_re = \m.i3_re
+Import proof-constraint: \g.i4_re = \m.i4_re
+Import proof-constraint: \g.i6_re = \m.i6_re
+Import proof-constraint: \g_rf_re = \m_rf_re
+Import proof-constraint: \g_adr = \m_adr
+Import proof-constraint: \g_err = \m_err
+Final proof equation: { \g_err \g_adr \g_rf_re \g.i6_re \g.i4_re \g.i3_re \g.o9_we \g.o8_we \g.o7_we \g.o6_we \g.o4_we \g.o3_we \g.dout \g.wb_data_o \g.wb_ack_o \g.rf_we \g.we2 \g.we1 \g.re2 \g.re1 } = { \m_err \m_adr \m_rf_re \m.i6_re \m.i4_re \m.i3_re \m.o9_we \m.o8_we \m.o7_we \m.o6_we \m.o4_we \m.o3_we \m.dout \m.wb_data_o \m.wb_ack_o \m.rf_we \m.we2 \m.we1 \m.re2 \m.re1 }
+
+** Trying induction with length 1 **
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \rst
+Import def constraint for this timestep: \clk
+Import def constraint for this timestep: \wb_we_i
+Import def constraint for this timestep: \wb_stb_i
+Import def constraint for this timestep: \wb_cyc_i
+Import def constraint for this timestep: \wb_sel_i
+Import def constraint for this timestep: \wb_data_i
+Import def constraint for this timestep: \wb_addr_i
+Import def constraint for this timestep: \i3_din
+Import def constraint for this timestep: \rf_din
+Import def constraint for this timestep: \i6_din
+Import def constraint for this timestep: \i4_din
+Imported 144 cells to SAT database.
+Final init constraint equation: { \m.dout \m.wb_data_o \m.re1 \m.re2 \m.we1 \m.we2 \m.wb_ack_o \m.rf_we \m.o3_we \m.o4_we \m.o6_we \m.o7_we \m.o8_we \m.o9_we \m.i3_re \m.i4_re \m.i6_re \g.dout \g.wb_data_o \g.re1 \g.re2 \g.we1 \g.we2 \g.wb_ack_o \g.rf_we \g.o3_we \g.o4_we \g.o6_we \g.o7_we \g.o8_we \g.o9_we \g.i3_re \g.i4_re \g.i6_re } = 158'x
+Import proof-constraint: \g.re1 = \m.re1
+Import proof-constraint: \g.re2 = \m.re2
+Import proof-constraint: \g.we1 = \m.we1
+Import proof-constraint: \g.we2 = \m.we2
+Import proof-constraint: \g.rf_we = \m.rf_we
+Import proof-constraint: \g.wb_ack_o = \m.wb_ack_o
+Import proof-constraint: \g.wb_data_o = \m.wb_data_o
+Import proof-constraint: \g.dout = \m.dout
+Import proof-constraint: \g.o3_we = \m.o3_we
+Import proof-constraint: \g.o4_we = \m.o4_we
+Import proof-constraint: \g.o6_we = \m.o6_we
+Import proof-constraint: \g.o7_we = \m.o7_we
+Import proof-constraint: \g.o8_we = \m.o8_we
+Import proof-constraint: \g.o9_we = \m.o9_we
+Import proof-constraint: \g.i3_re = \m.i3_re
+Import proof-constraint: \g.i4_re = \m.i4_re
+Import proof-constraint: \g.i6_re = \m.i6_re
+Import proof-constraint: \g_rf_re = \m_rf_re
+Import proof-constraint: \g_adr = \m_adr
+Import proof-constraint: \g_err = \m_err
+Final proof equation: { \g_err \g_adr \g_rf_re \g.i6_re \g.i4_re \g.i3_re \g.o9_we \g.o8_we \g.o7_we \g.o6_we \g.o4_we \g.o3_we \g.dout \g.wb_data_o \g.wb_ack_o \g.rf_we \g.we2 \g.we1 \g.re2 \g.re1 } = { \m_err \m_adr \m_rf_re \m.i6_re \m.i4_re \m.i3_re \m.o9_we \m.o8_we \m.o7_we \m.o6_we \m.o4_we \m.o3_we \m.dout \m.wb_data_o \m.wb_ack_o \m.rf_we \m.we2 \m.we1 \m.re2 \m.re1 }
+
+[base case 1] Solving problem with 6197 variables and 16208 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \rst
+Import def constraint for this timestep: \clk
+Import def constraint for this timestep: \wb_we_i
+Import def constraint for this timestep: \wb_stb_i
+Import def constraint for this timestep: \wb_cyc_i
+Import def constraint for this timestep: \wb_sel_i
+Import def constraint for this timestep: \wb_data_i
+Import def constraint for this timestep: \wb_addr_i
+Import def constraint for this timestep: \i3_din
+Import def constraint for this timestep: \rf_din
+Import def constraint for this timestep: \i6_din
+Import def constraint for this timestep: \i4_din
+Imported 144 cells to SAT database.
+Import proof-constraint: \g.re1 = \m.re1
+Import proof-constraint: \g.re2 = \m.re2
+Import proof-constraint: \g.we1 = \m.we1
+Import proof-constraint: \g.we2 = \m.we2
+Import proof-constraint: \g.rf_we = \m.rf_we
+Import proof-constraint: \g.wb_ack_o = \m.wb_ack_o
+Import proof-constraint: \g.wb_data_o = \m.wb_data_o
+Import proof-constraint: \g.dout = \m.dout
+Import proof-constraint: \g.o3_we = \m.o3_we
+Import proof-constraint: \g.o4_we = \m.o4_we
+Import proof-constraint: \g.o6_we = \m.o6_we
+Import proof-constraint: \g.o7_we = \m.o7_we
+Import proof-constraint: \g.o8_we = \m.o8_we
+Import proof-constraint: \g.o9_we = \m.o9_we
+Import proof-constraint: \g.i3_re = \m.i3_re
+Import proof-constraint: \g.i4_re = \m.i4_re
+Import proof-constraint: \g.i6_re = \m.i6_re
+Import proof-constraint: \g_rf_re = \m_rf_re
+Import proof-constraint: \g_adr = \m_adr
+Import proof-constraint: \g_err = \m_err
+Final proof equation: { \g_err \g_adr \g_rf_re \g.i6_re \g.i4_re \g.i3_re \g.o9_we \g.o8_we \g.o7_we \g.o6_we \g.o4_we \g.o3_we \g.dout \g.wb_data_o \g.wb_ack_o \g.rf_we \g.we2 \g.we1 \g.re2 \g.re1 } = { \m_err \m_adr \m_rf_re \m.i6_re \m.i4_re \m.i3_re \m.o9_we \m.o8_we \m.o7_we \m.o6_we \m.o4_we \m.o3_we \m.dout \m.wb_data_o \m.wb_ack_o \m.rf_we \m.we2 \m.we1 \m.re2 \m.re1 }
+
+[induction step 1] Solving problem with 12924 variables and 33774 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                     Dec       Hex                                 Bin
+  ---- ----------------------- ----------- --------- -----------------------------------
+  init \g.dout                          --        --    1x0x1x0001001x1x0x0x100xxxx0xxx1
+  init \g.i3_re                          0         0                                   0
+  init \g.i4_re                         --        --                                   x
+  init \g.i6_re                          0         0                                   0
+  init \g.o3_we                         --        --                                   x
+  init \g.o4_we                         --        --                                   x
+  init \g.o6_we                         --        --                                   x
+  init \g.o7_we                         --        --                                   x
+  init \g.o8_we                          1         1                                   1
+  init \g.o9_we                          0         0                                   0
+  init \g.re1                           --        --                                   x
+  init \g.re2                           --        --                                   x
+  init \g.rf_we                          1         1                                   1
+  init \g.wb_ack_o                      --        --                                   x
+  init \g.wb_data_o                     --        --    100x0x0x1x0x1x111x0x1x1x0x010x1x
+  init \g.we1                           --        --                                   x
+  init \g.we2                           --        --                                   x
+  init \m.dout                          --        --    1x0x1x0001001x1x0x0x100xxxx0xxx1
+  init \m.i3_re                          0         0                                   0
+  init \m.i4_re                         --        --                                   x
+  init \m.i6_re                          0         0                                   0
+  init \m.o3_we                         --        --                                   x
+  init \m.o4_we                         --        --                                   x
+  init \m.o6_we                         --        --                                   x
+  init \m.o7_we                         --        --                                   x
+  init \m.o8_we                          1         1                                   1
+  init \m.o9_we                          0         0                                   0
+  init \m.re1                           --        --                                   x
+  init \m.re2                           --        --                                   x
+  init \m.rf_we                          1         1                                   1
+  init \m.wb_ack_o                      --        --                                   x
+  init \m.wb_data_o                     --        --    100x0x0x1x0x1x111x0x1x1x0x010x1x
+  init \m.we1                           --        --                                   x
+  init \m.we2                           --        --                                   x
+  ---- ----------------------- ----------- --------- -----------------------------------
+     1 \g.dout                          --        --    1x0x1x0001001x1x0x0x100xxxx0xxx1
+     1 \g.i3_re                          0         0                                   0
+     1 \g.i4_re                         --        --                                   x
+     1 \g.i6_re                          0         0                                   0
+     1 \g.o3_we                         --        --                                   x
+     1 \g.o4_we                         --        --                                   x
+     1 \g.o6_we                         --        --                                   x
+     1 \g.o7_we                         --        --                                   x
+     1 \g.o8_we                          1         1                                   1
+     1 \g.o9_we                          0         0                                   0
+     1 \g.re1                           --        --                                   x
+     1 \g.re2                           --        --                                   x
+     1 \g.rf_re                         --        --                                   x
+     1 \g.rf_we                          1         1                                   1
+     1 \g.wb_ack_o                      --        --                                   x
+     1 \g.wb_data_o                     --        --    100x0x0x1x0x1x111x0x1x1x0x010x1x
+     1 \g.we1                           --        --                                   x
+     1 \g.we2                           --        --                                   x
+     1 \i3_din                           0         0    00000000000000000000000000000000
+     1 \i4_din                 -2113929216  82000000    10000010000000000000000000000000
+     1 \i6_din                 -1040187392  c2000000    11000010000000000000000000000000
+     1 \m.dout                          --        --    1x0x1x0001001x1x0x0x100xxxx0xxx1
+     1 \m.i3_re                          0         0                                   0
+     1 \m.i4_re                         --        --                                   x
+     1 \m.i6_re                          0         0                                   0
+     1 \m.o3_we                         --        --                                   x
+     1 \m.o4_we                         --        --                                   x
+     1 \m.o6_we                         --        --                                   x
+     1 \m.o7_we                         --        --                                   x
+     1 \m.o8_we                          1         1                                   1
+     1 \m.o9_we                          0         0                                   0
+     1 \m.re1                           --        --                                   x
+     1 \m.re2                           --        --                                   x
+     1 \m.rf_re                         --        --                                   x
+     1 \m.rf_we                          1         1                                   1
+     1 \m.wb_ack_o                      --        --                                   x
+     1 \m.wb_data_o                     --        --    100x0x0x1x0x1x111x0x1x1x0x010x1x
+     1 \m.we1                           --        --                                   x
+     1 \m.we2                           --        --                                   x
+     1 \rf_din                    34078720   2080000    00000010000010000000000000000000
+     1 \wb_addr_i [31:29]                4         4                                 100
+     1 \wb_addr_i [6:2]                  0         0                               00000
+     1 \wb_cyc_i                         1         1                                   1
+     1 \wb_data_i              -1465210198  a8aaaaaa    10101000101010101010101010101010
+     1 \wb_stb_i                         1         1                                   1
+     1 \wb_we_i                          0         0                                   0
+  ---- ----------------------- ----------- --------- -----------------------------------
+     2 \g.dout                 -1465210198  a8aaaaaa    10101000101010101010101010101010
+     2 \g.i3_re                          0         0                                   0
+     2 \g.i4_re                          0         0                                   0
+     2 \g.i6_re                          0         0                                   0
+     2 \g.o3_we                          0         0                                   0
+     2 \g.o4_we                          0         0                                   0
+     2 \g.o6_we                          0         0                                   0
+     2 \g.o7_we                          0         0                                   0
+     2 \g.o8_we                          0         0                                   0
+     2 \g.o9_we                          0         0                                   0
+     2 \g.re1                            0         0                                   0
+     2 \g.re2                           --        --                                   x
+     2 \g.rf_re                          0         0                                   0
+     2 \g.rf_we                          0         0                                   0
+     2 \g.wb_ack_o                      --        --                                   x
+     2 \g.wb_data_o               34078720   2080000    00000010000010000000000000000000
+     2 \g.we1                            0         0                                   0
+     2 \g.we2                            0         0                                   0
+     2 \i3_din                           0         0    00000000000000000000000000000000
+     2 \i4_din                           0         0    00000000000000000000000000000000
+     2 \i6_din                           0         0    00000000000000000000000000000000
+     2 \m.dout                 -1465210198  a8aaaaaa    10101000101010101010101010101010
+     2 \m.i3_re                          0         0                                   0
+     2 \m.i4_re                          0         0                                   0
+     2 \m.i6_re                          0         0                                   0
+     2 \m.o3_we                          0         0                                   0
+     2 \m.o4_we                          0         0                                   0
+     2 \m.o6_we                          0         0                                   0
+     2 \m.o7_we                          0         0                                   0
+     2 \m.o8_we                          0         0                                   0
+     2 \m.o9_we                          0         0                                   0
+     2 \m.re1                            0         0                                   0
+     2 \m.re2                            0         0                                   0
+     2 \m.rf_re                          0         0                                   0
+     2 \m.rf_we                          0         0                                   0
+     2 \m.wb_ack_o                      --        --                                   x
+     2 \m.wb_data_o               34078720   2080000    00000010000010000000000000000000
+     2 \m.we1                            0         0                                   0
+     2 \m.we2                            0         0                                   0
+     2 \rf_din                           0         0    00000000000000000000000000000000
+     2 \wb_addr_i [31:29]                1         1                                 001
+     2 \wb_addr_i [6:2]                 17        11                               10001
+     2 \wb_cyc_i                         0         0                                   0
+     2 \wb_data_i                        0         0    00000000000000000000000000000000
+     2 \wb_stb_i                         1         1                                   1
+     2 \wb_we_i                          1         1                                   1
+
+** Trying induction with length 2 **
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \rst
+Import def constraint for this timestep: \clk
+Import def constraint for this timestep: \wb_we_i
+Import def constraint for this timestep: \wb_stb_i
+Import def constraint for this timestep: \wb_cyc_i
+Import def constraint for this timestep: \wb_sel_i
+Import def constraint for this timestep: \wb_data_i
+Import def constraint for this timestep: \wb_addr_i
+Import def constraint for this timestep: \i3_din
+Import def constraint for this timestep: \rf_din
+Import def constraint for this timestep: \i6_din
+Import def constraint for this timestep: \i4_din
+Imported 144 cells to SAT database.
+Import proof-constraint: \g.re1 = \m.re1
+Import proof-constraint: \g.re2 = \m.re2
+Import proof-constraint: \g.we1 = \m.we1
+Import proof-constraint: \g.we2 = \m.we2
+Import proof-constraint: \g.rf_we = \m.rf_we
+Import proof-constraint: \g.wb_ack_o = \m.wb_ack_o
+Import proof-constraint: \g.wb_data_o = \m.wb_data_o
+Import proof-constraint: \g.dout = \m.dout
+Import proof-constraint: \g.o3_we = \m.o3_we
+Import proof-constraint: \g.o4_we = \m.o4_we
+Import proof-constraint: \g.o6_we = \m.o6_we
+Import proof-constraint: \g.o7_we = \m.o7_we
+Import proof-constraint: \g.o8_we = \m.o8_we
+Import proof-constraint: \g.o9_we = \m.o9_we
+Import proof-constraint: \g.i3_re = \m.i3_re
+Import proof-constraint: \g.i4_re = \m.i4_re
+Import proof-constraint: \g.i6_re = \m.i6_re
+Import proof-constraint: \g_rf_re = \m_rf_re
+Import proof-constraint: \g_adr = \m_adr
+Import proof-constraint: \g_err = \m_err
+Final proof equation: { \g_err \g_adr \g_rf_re \g.i6_re \g.i4_re \g.i3_re \g.o9_we \g.o8_we \g.o7_we \g.o6_we \g.o4_we \g.o3_we \g.dout \g.wb_data_o \g.wb_ack_o \g.rf_we \g.we2 \g.we1 \g.re2 \g.re1 } = { \m_err \m_adr \m_rf_re \m.i6_re \m.i4_re \m.i3_re \m.o9_we \m.o8_we \m.o7_we \m.o6_we \m.o4_we \m.o3_we \m.dout \m.wb_data_o \m.wb_ack_o \m.rf_we \m.we2 \m.we1 \m.re2 \m.re1 }
+
+[base case 2] Solving problem with 14980 variables and 40256 clauses..
+Base case for induction length 2 proven.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \rst
+Import def constraint for this timestep: \clk
+Import def constraint for this timestep: \wb_we_i
+Import def constraint for this timestep: \wb_stb_i
+Import def constraint for this timestep: \wb_cyc_i
+Import def constraint for this timestep: \wb_sel_i
+Import def constraint for this timestep: \wb_data_i
+Import def constraint for this timestep: \wb_addr_i
+Import def constraint for this timestep: \i3_din
+Import def constraint for this timestep: \rf_din
+Import def constraint for this timestep: \i6_din
+Import def constraint for this timestep: \i4_din
+Imported 144 cells to SAT database.
+Import proof-constraint: \g.re1 = \m.re1
+Import proof-constraint: \g.re2 = \m.re2
+Import proof-constraint: \g.we1 = \m.we1
+Import proof-constraint: \g.we2 = \m.we2
+Import proof-constraint: \g.rf_we = \m.rf_we
+Import proof-constraint: \g.wb_ack_o = \m.wb_ack_o
+Import proof-constraint: \g.wb_data_o = \m.wb_data_o
+Import proof-constraint: \g.dout = \m.dout
+Import proof-constraint: \g.o3_we = \m.o3_we
+Import proof-constraint: \g.o4_we = \m.o4_we
+Import proof-constraint: \g.o6_we = \m.o6_we
+Import proof-constraint: \g.o7_we = \m.o7_we
+Import proof-constraint: \g.o8_we = \m.o8_we
+Import proof-constraint: \g.o9_we = \m.o9_we
+Import proof-constraint: \g.i3_re = \m.i3_re
+Import proof-constraint: \g.i4_re = \m.i4_re
+Import proof-constraint: \g.i6_re = \m.i6_re
+Import proof-constraint: \g_rf_re = \m_rf_re
+Import proof-constraint: \g_adr = \m_adr
+Import proof-constraint: \g_err = \m_err
+Final proof equation: { \g_err \g_adr \g_rf_re \g.i6_re \g.i4_re \g.i3_re \g.o9_we \g.o8_we \g.o7_we \g.o6_we \g.o4_we \g.o3_we \g.dout \g.wb_data_o \g.wb_ack_o \g.rf_we \g.we2 \g.we1 \g.re2 \g.re1 } = { \m_err \m_adr \m_rf_re \m.i6_re \m.i4_re \m.i3_re \m.o9_we \m.o8_we \m.o7_we \m.o6_we \m.o4_we \m.o3_we \m.dout \m.wb_data_o \m.wb_ack_o \m.rf_we \m.we2 \m.we1 \m.re2 \m.re1 }
+
+[induction step 2] Solving problem with 23288 variables and 62722 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: f07ce8e793, CPU: user 0.47s system 0.01s, MEM: 36.05 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 81% 1x sat (0 sec), 5% 6x opt_clean (0 sec), ...

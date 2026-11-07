@@ -1,0 +1,28 @@
+literal transcription vs verified Model, div0 0..7 x div1 1..7 (14040 ticks): IDENTICAL tick times
+   verified Model at div0=2 div1=1: x4 spacing [4], bit spacing [16]
+   verified Model at div0=1 div1=1: x4 spacing [6], bit spacing [24]
+   verified Model at div0=0 div1=2: x4 spacing [6], bit spacing [24]
+
+div0=2 div1=1 (suite setting); suite assumed BIT_CYCLES = 24
+ s1_late  s2_late  s2_gated | x4 spacing | bit spacing | note
+    True     True     False |        [4] |        [16] | LITERAL PROSE
+    True     True      True |        [8] |        [32] | gates stage-2 clear by stage 1
+    True    False     False |        [4] |        [16] | ignores 'follow' for stage 2
+    True    False      True |        [8] |        [32] | ignores 'follow' for stage 2; gates stage-2 clear by stage 1
+   False     True     False |        [6] |        [24] | ignores 'follow' for stage 1  <== 24
+   False     True      True |        [6] |        [24] | ignores 'follow' for stage 1; gates stage-2 clear by stage 1  <== 24
+   False    False     False |        [3] |        [12] | ignores 'follow' for stage 1; ignores 'follow' for stage 2
+   False    False      True |        [6] |        [24] | ignores 'follow' for stage 1; ignores 'follow' for stage 2; gates stage-2 clear by stage 1  <== 24
+    True     True       ALL |       [12] |        [48] | stage 2 clocked by stage-1 pulses
+    True    False       ALL |        [8] |        [32] | stage 2 clocked by stage-1 pulses
+   False     True       ALL |        [9] |        [36] | stage 2 clocked by stage-1 pulses; ignores follow for stage 1
+   False    False       ALL |        [6] |        [24] | stage 2 clocked by stage-1 pulses; ignores follow for stage 1  <== 24
+   cross-check vs another challenger's grid at div0=2 div1=2 (expects literal 32, gate=clear 48, gate=all 64): [32] [48] [64]
+
+literal prose bit period vs closed forms 4*(div0+2)*div1 and 4*(div0+1)*(div1+1):
+  div0=2 div1=1: prose [16]  4(d0+2)d1=16  4(d0+1)(d1+1)=24
+  div0=1 div1=1: prose [24]  4(d0+2)d1=12  4(d0+1)(d1+1)=16
+  div0=2 div1=2: prose [32]  4(d0+2)d1=32  4(d0+1)(d1+1)=36
+  div0=4 div1=3: prose [72]  4(d0+2)d1=72  4(d0+1)(d1+1)=80
+  div0=0 div1=2: prose [24]  4(d0+2)d1=16  4(d0+1)(d1+1)=12
+  div0=3 div1=1: prose [20]  4(d0+2)d1=20  4(d0+1)(d1+1)=32

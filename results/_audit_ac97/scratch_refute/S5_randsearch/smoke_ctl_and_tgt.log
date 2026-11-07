@@ -1,0 +1,9 @@
+== control (crac_rd no reset), random resets
+MISMATCH t=11100 cyc=10 sdata_pad_o: mutant=0000000X golden=00000000 rst_i=1
+MISMATCH t=11600 cyc=11 sdata_pad_o: mutant=0000000X golden=00000000 rst_i=1
+MISMATCH t=12100 cyc=11 sdata_pad_o: mutant=0000000X golden=00000000 rst_i=1
+MISMATCH t=12600 cyc=12 sdata_pad_o: mutant=0000000X golden=00000000 rst_i=1
+MISMATCH t=767100 cyc=766 sdata_pad_o: mutant=00000001 golden=00000000 rst_i=1
+RESULT seed=1 cycles=60000 mismatches=22014 | resets=17 targeted=0 rst_while_rdd1=2 rst_while_crac_rd=17 rst_while_rdd2or3=9 | releases=18 smart_rel_on_vpe=0 rel_with_stale_rdd1=0 prop_attempt(rdd1&valid_pe,first edge)=0 stale_rdd1_with_rd_set=0 | rdd1_persist_after_first_edge=1905 internal_cra_diffs=28548 | rd_cmds=4773 rd_done=30 wr_done=63 acks=18048 susp_cycles=2322
+== S5 mutant, targeted resets + smart release
+RESULT seed=2 cycles=60000 mismatches=0 | resets=140 targeted=126 rst_while_rdd1=128 rst_while_crac_rd=140 rst_while_rdd2or3=128 | releases=141 smart_rel_on_vpe=86 rel_with_stale_rdd1=128 prop_attempt(rdd1&valid_pe,first edge)=83 stale_rdd1_with_rd_set=0 | rdd1_persist_after_first_edge=0 internal_cra_diffs=0 | rd_cmds=4801 rd_done=0 wr_done=98 acks=17917 susp_cycles=172

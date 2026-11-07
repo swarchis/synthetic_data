@@ -1,0 +1,25 @@
+div0 = 3, div1 = 3 (suite Bench defaults); the suite drives external bits of 80 cycles
+
+  s1=late s2=late gate=none : oversampling-tick spacing [15], bit-tick spacing [60]   <- literal text
+  s1=late s2=late gate=clear: oversampling-tick spacing [20], bit-tick spacing [80]   <- gives the suite's 80
+  s1=late s2=late gate=all  : oversampling-tick spacing [25], bit-tick spacing [100]
+  s1=late s2=same gate=none : oversampling-tick spacing [15], bit-tick spacing [60]   (contradicts an explicit 'follow a cycle' sentence)
+  s1=late s2=same gate=clear: oversampling-tick spacing [20], bit-tick spacing [80]   <- gives the suite's 80   (contradicts an explicit 'follow a cycle' sentence)
+  s1=late s2=same gate=all  : oversampling-tick spacing [20], bit-tick spacing [80]   <- gives the suite's 80   (contradicts an explicit 'follow a cycle' sentence)
+  s1=same s2=late gate=none : oversampling-tick spacing [12], bit-tick spacing [48]   (contradicts an explicit 'follow a cycle' sentence)
+  s1=same s2=late gate=clear: oversampling-tick spacing [16], bit-tick spacing [64]   (contradicts an explicit 'follow a cycle' sentence)
+  s1=same s2=late gate=all  : oversampling-tick spacing [20], bit-tick spacing [80]   <- gives the suite's 80   (contradicts an explicit 'follow a cycle' sentence)
+  s1=same s2=same gate=none : oversampling-tick spacing [12], bit-tick spacing [48]   (contradicts an explicit 'follow a cycle' sentence)
+  s1=same s2=same gate=clear: oversampling-tick spacing [16], bit-tick spacing [64]   (contradicts an explicit 'follow a cycle' sentence)
+  s1=same s2=same gate=all  : oversampling-tick spacing [16], bit-tick spacing [64]   (contradicts an explicit 'follow a cycle' sentence)
+
+  verified RTL cycle model: oversampling-tick spacing [15], bit-tick spacing [60]
+
+Literal text vs verified model over div0 0..7 x div1 1..7 (bit-tick spacing):
+  identical (oversampling and bit-tick spacing) in 56/56 settings; differing: []
+
+Closed forms at div0 = div1 = 3:
+  4*(div0+2)*div1        = 60
+  4*(div0+2)*(div1+1)    = 80
+  4*(div0+1)*(div1+1)    = 64
+  4*(div0+2)*(div1+2)    = 100

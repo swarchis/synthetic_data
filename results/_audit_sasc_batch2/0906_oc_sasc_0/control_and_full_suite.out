@@ -1,0 +1,11 @@
+fail  oc_sasc#0        external_receive_fifo_and_framing        1 patch(es)
+                                                     File "/tmp/tmptzlo1vzz/test_dut.py", line 214, in pop_and_check
+                                                                   assert int(b.dut.dout_o.value) == value, "RX FIFO byte mismatch"
+                                                               AssertionError: RX FIFO byte mismatch
+                                                               assert 1 == 129
+                                                                +  where 1 = int(LogicArray('00000001', Range(7, 'downto', 0)))
+                                                                +    where LogicArray
+
+0/1 failing tests pass on golden after their patches
+unpatched status=fail passed=['transmitter_and_fifo_cycle_model', 'loopback_and_flow_control', 'receive_empty_reads_advance_pointer'] failed=['external_receive_fifo_and_framing']
+patched   status=pass passed=['transmitter_and_fifo_cycle_model', 'external_receive_fifo_and_framing', 'loopback_and_flow_control', 'receive_empty_reads_advance_pointer'] failed=[]

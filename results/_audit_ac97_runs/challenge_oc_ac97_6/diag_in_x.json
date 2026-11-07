@@ -1,0 +1,12 @@
+{
+ "oc_ac97#6|input_fifo_serial_samples": [
+  [
+   "    assert await wb_read(dut, 0x38) == 0xabcdabcd\n    assert await wb_read(dut, 0x3c) == (sample >> 2)\n    assert await wb_read(dut, 0x40) == sample",
+   "    vals = []\n    for a in (0x38, 0x38, 0x3c, 0x3c, 0x40, 0x40):\n        r = await wb_read(dut, a)\n        vals.append(hex(r) if isinstance(r, int) else r)\n    assert False, \"DIAG \" + repr(vals)"
+  ],
+  [
+   "        result = int(dut.wb_data_o.value)",
+   "        v = dut.wb_data_o.value\n        result = int(v) if v.is_resolvable else str(v)"
+  ]
+ ]
+}

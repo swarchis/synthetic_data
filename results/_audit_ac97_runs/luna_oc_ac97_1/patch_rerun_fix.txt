@@ -1,0 +1,15 @@
+fail  oc_ac97#1        wishbone_registers_and_decode            1 patch(es)
+       
+                                                                 File "/tmp/tmpwcxgy5vd/test_dut.py", line 84, in wishbone_registers_and_decode
+                                                                   assert await wb_read(dut, 5) == intm
+                                                               AssertionError: assert 287524199 == 19088743
+          535.00ns INFO     cocotb.regression                  ************************************************************************************************
+                                                               ** TEST                                    STATUS  SIM 
+fail  oc_ac97#1        threshold_two_does_not_use_empty_edge_flag 1 patch(es)
+                                                       File "/tmp/tmp_6ukqbd6/test_dut.py", line 182, in threshold_two_does_not_use_empty_edge_flag
+                                                                   assert await wb_read(dut, 6) == 0
+                                                               AssertionError: assert 4 == 0
+          425.00ns INFO     cocotb.regression                  *************************************************************************************************************
+                                                               ** TEST                                                 S
+
+0/2 failing tests pass on golden after their patches

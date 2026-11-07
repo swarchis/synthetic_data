@@ -1,0 +1,8 @@
+{
+ "oc_ac97#10|cold_reset_and_suspend": [
+  [
+   "    await Clock(dut.bit_clk_pad_i, 80, unit=\"ns\").start()\n",
+   "    while True:\n        dut.bit_clk_pad_i.value = 1\n        await Timer(40, unit=\"ns\")\n        dut.bit_clk_pad_i.value = 0\n        await Timer(40, unit=\"ns\")\n"
+  ]
+ ]
+}

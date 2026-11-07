@@ -1,0 +1,7 @@
+RESULT FAIL registers_reset_and_power_management
+  frame line 157: await b.step()
+  frame line 68: assert int(d.sync_pad_o.value) == expected_sync, "SYNC frame timing"
+  ERR AssertionError: SYNC frame timing
+DBG cyc=4 bench_read_rst=0 rst_after_1ns=0 bench_cnt_before=255 bench_cnt_after=255 rtl_cnt_after=255 sync=0
+DBG cyc=12 bench_read_rst=0 rst_after_1ns=1 bench_cnt_before=255 bench_cnt_after=255 rtl_cnt_after=0 sync=0
+DBG cyc=20 bench_read_rst=1 rst_after_1ns=1 bench_cnt_before=255 bench_cnt_after=0 rtl_cnt_after=1 sync=1

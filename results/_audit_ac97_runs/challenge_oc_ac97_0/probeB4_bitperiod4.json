@@ -1,0 +1,14 @@
+[
+ [
+  "            if self.run_bit_clock and self.ticks % 4 == 0:\n",
+  "            if self.run_bit_clock and self.ticks % 2 == 0:\n"
+ ],
+ [
+  "    found_sample = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n",
+  "    found_sample = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n        print('DBG frame tag=%04x s3=%05x' % (out_tag, slots[2]), flush=True)\n"
+ ],
+ [
+  "    assert found_sample\n",
+  "    print('DBG found_sample=%s' % found_sample, flush=True)\n    assert False, 'stop after probe'\n"
+ ]
+]

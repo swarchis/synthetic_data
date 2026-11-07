@@ -1,0 +1,14 @@
+{
+ "oc_ac97#1|wishbone_registers_and_decode": [
+  [
+   "    assert await wb_read(dut, 2) == occ1",
+   "    _v = await wb_read(dut, 2)\n    assert False, f'DIAG read_word2={_v:#010x} occ1_r={int(dut.u13.occ1_r.value):#06x} written=0x89ABCDEF written_low16={0x89ABCDEF & 0xFFFF:#06x} written_high16={0x89ABCDEF >> 16:#06x} model_expected={occ1:#06x}'"
+  ]
+ ],
+ "oc_ac97#1|threshold_two_does_not_use_empty_edge_flag": [
+  [
+   "    assert int(dut.int_o.value) == 0\n    assert await wb_read(dut, 6) == 0",
+   "    assert False, f'DIAG int_o={dut.int_o.value} intm_r={int(dut.u13.intm_r.value):#x} ints_r={int(dut.u13.ints_r.value):#x} oc0_cfg={int(dut.u13.occ0_r.value) & 0xFF:#04x} (EN={int(dut.u13.occ0_r.value) & 1} TH={(int(dut.u13.occ0_r.value) >> 4) & 3} DMA={(int(dut.u13.occ0_r.value) >> 6) & 1}) o3_empty={dut.u3.empty.value} o3_status={dut.u3.status.value} o3_wp={dut.u3.wp.value} o3_rp={dut.u3.rp.value} o3_full={dut.u3.full.value} o3_int_set={dut.u17.int_set.value} bit_clk={dut.bit_clk_pad_i.value}'"
+  ]
+ ]
+}

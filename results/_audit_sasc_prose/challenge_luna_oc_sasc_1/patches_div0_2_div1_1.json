@@ -1,0 +1,14 @@
+{
+ "oc_sasc#1|reset_and_transmit_frame": [
+  [
+   "\"\"\"Check reset status, CTS gating, and the serial waveform for one byte.\"\"\"\n    await start(dut, div0=1, div1=0)",
+   "\"\"\"Check reset status, CTS gating, and the serial waveform for one byte.\"\"\"\n    await start(dut, div0=2, div1=1)"
+  ]
+ ],
+ "oc_sasc#1|transmit_fifo_full_and_cts": [
+  [
+   "\"\"\"Check four-entry transmit FIFO capacity and that CTS holds queued data.\"\"\"\n    await start(dut, div0=1, div1=0)",
+   "\"\"\"Check four-entry transmit FIFO capacity and that CTS holds queued data.\"\"\"\n    await start(dut, div0=2, div1=1)"
+  ]
+ ]
+}

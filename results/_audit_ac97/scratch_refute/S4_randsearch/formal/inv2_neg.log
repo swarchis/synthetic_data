@@ -1,0 +1,271 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `inv2_neg.ys' --
+
+1. Executing Verilog-2005 frontend: wb_inv.v
+Parsing Verilog input from `wb_inv.v' to AST representation.
+Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+Warning: Encountered `full_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `full_case' attribute or the SystemVerilog `unique' or `unique0' keywords is recommended!
+Generating RTLIL representation for module `\wb_inv'.
+Successfully finished Verilog frontend.
+
+2. Executing PROC pass (convert processes to netlists).
+
+2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 16 assignments to connections.
+
+2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~1 debug messages>
+
+2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:127$83'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:124$80'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:121$77'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:118$74'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:115$71'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:112$68'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:109$65'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:106$62'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:103$59'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:100$56'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:97$50'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:92$41'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:89$34'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:82$21'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:79$13'.
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:71$12'.
+     1/1: $0\wb_data_o[31:0]
+Creating decoders for process `\wb_inv.$proc$wb_inv.v:68$11'.
+
+2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\wb_inv.\i6_re' using process `\wb_inv.$proc$wb_inv.v:127$83'.
+  created $dff cell `$procdff$91' with positive edge clock.
+Creating register for signal `\wb_inv.\i4_re' using process `\wb_inv.$proc$wb_inv.v:124$80'.
+  created $dff cell `$procdff$92' with positive edge clock.
+Creating register for signal `\wb_inv.\i3_re' using process `\wb_inv.$proc$wb_inv.v:121$77'.
+  created $dff cell `$procdff$93' with positive edge clock.
+Creating register for signal `\wb_inv.\o9_we' using process `\wb_inv.$proc$wb_inv.v:118$74'.
+  created $dff cell `$procdff$94' with positive edge clock.
+Creating register for signal `\wb_inv.\o8_we' using process `\wb_inv.$proc$wb_inv.v:115$71'.
+  created $dff cell `$procdff$95' with positive edge clock.
+Creating register for signal `\wb_inv.\o7_we' using process `\wb_inv.$proc$wb_inv.v:112$68'.
+  created $dff cell `$procdff$96' with positive edge clock.
+Creating register for signal `\wb_inv.\o6_we' using process `\wb_inv.$proc$wb_inv.v:109$65'.
+  created $dff cell `$procdff$97' with positive edge clock.
+Creating register for signal `\wb_inv.\o4_we' using process `\wb_inv.$proc$wb_inv.v:106$62'.
+  created $dff cell `$procdff$98' with positive edge clock.
+Creating register for signal `\wb_inv.\o3_we' using process `\wb_inv.$proc$wb_inv.v:103$59'.
+  created $dff cell `$procdff$99' with positive edge clock.
+Creating register for signal `\wb_inv.\rf_we' using process `\wb_inv.$proc$wb_inv.v:100$56'.
+  created $dff cell `$procdff$100' with positive edge clock.
+Creating register for signal `\wb_inv.\wb_ack_o' using process `\wb_inv.$proc$wb_inv.v:97$50'.
+  created $dff cell `$procdff$101' with positive edge clock.
+Creating register for signal `\wb_inv.\we2' using process `\wb_inv.$proc$wb_inv.v:92$41'.
+  created $dff cell `$procdff$102' with positive edge clock.
+Creating register for signal `\wb_inv.\we1' using process `\wb_inv.$proc$wb_inv.v:89$34'.
+  created $dff cell `$procdff$103' with positive edge clock.
+Creating register for signal `\wb_inv.\re2' using process `\wb_inv.$proc$wb_inv.v:82$21'.
+  created $dff cell `$procdff$104' with positive edge clock.
+Creating register for signal `\wb_inv.\re1' using process `\wb_inv.$proc$wb_inv.v:79$13'.
+  created $dff cell `$procdff$105' with positive edge clock.
+Creating register for signal `\wb_inv.\wb_data_o' using process `\wb_inv.$proc$wb_inv.v:71$12'.
+  created $dff cell `$procdff$106' with positive edge clock.
+Creating register for signal `\wb_inv.\dout' using process `\wb_inv.$proc$wb_inv.v:68$11'.
+  created $dff cell `$procdff$107' with positive edge clock.
+
+2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `wb_inv.$proc$wb_inv.v:127$83'.
+Removing empty process `wb_inv.$proc$wb_inv.v:124$80'.
+Removing empty process `wb_inv.$proc$wb_inv.v:121$77'.
+Removing empty process `wb_inv.$proc$wb_inv.v:118$74'.
+Removing empty process `wb_inv.$proc$wb_inv.v:115$71'.
+Removing empty process `wb_inv.$proc$wb_inv.v:112$68'.
+Removing empty process `wb_inv.$proc$wb_inv.v:109$65'.
+Removing empty process `wb_inv.$proc$wb_inv.v:106$62'.
+Removing empty process `wb_inv.$proc$wb_inv.v:103$59'.
+Removing empty process `wb_inv.$proc$wb_inv.v:100$56'.
+Removing empty process `wb_inv.$proc$wb_inv.v:97$50'.
+Removing empty process `wb_inv.$proc$wb_inv.v:92$41'.
+Removing empty process `wb_inv.$proc$wb_inv.v:89$34'.
+Removing empty process `wb_inv.$proc$wb_inv.v:82$21'.
+Removing empty process `wb_inv.$proc$wb_inv.v:79$13'.
+Found and cleaned up 1 empty switch in `\wb_inv.$proc$wb_inv.v:71$12'.
+Removing empty process `wb_inv.$proc$wb_inv.v:71$12'.
+Removing empty process `wb_inv.$proc$wb_inv.v:68$11'.
+Cleaned up 1 empty switch.
+
+2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module wb_inv.
+<suppressed ~2 debug messages>
+
+3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \wb_inv..
+Removed 0 unused cells and 22 unused wires.
+<suppressed ~1 debug messages>
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 89 cells to SAT database.
+No constraints for initial state found.
+
+Import proof-constraint: \bad2 = 1'0
+Final proof equation: \bad2 = 1'0
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 89 cells to SAT database.
+Import proof-constraint: \bad2 = 1'0
+Final proof equation: \bad2 = 1'0
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 89 cells to SAT database.
+Import proof-constraint: \bad2 = 1'0
+Final proof equation: \bad2 = 1'0
+Import show expression: \o3_we
+Import show expression: \o4_we
+Import show expression: \o6_we
+Import show expression: \o7_we
+Import show expression: \o8_we
+Import show expression: \o9_we
+Import show expression: \i3_re
+Import show expression: \i4_re
+Import show expression: \i6_re
+Import show expression: \dout
+Import show expression: \wb_data_o
+Import show expression: \re1
+Import show expression: \re2
+Import show expression: \we1
+Import show expression: \we2
+Import show expression: \wb_ack_o
+Import show expression: \rf_we
+
+Solving problem with 3568 variables and 8175 clauses..
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Time Signal Name             Dec       Hex                                 Bin
+  ---- --------------- ----------- --------- -----------------------------------
+  init \dout                     0         0    00000000000000000000000000000000
+  init \i3_re                    0         0                                   0
+  init \i4_re                    0         0                                   0
+  init \i6_re                    0         0                                   0
+  init \o3_we                    0         0                                   0
+  init \o4_we                    0         0                                   0
+  init \o6_we                    0         0                                   0
+  init \o7_we                    0         0                                   0
+  init \o8_we                    0         0                                   0
+  init \o9_we                    0         0                                   0
+  init \re1                      1         1                                   1
+  init \re2                      0         0                                   0
+  init \rf_we                    1         1                                   1
+  init \wb_ack_o                 1         1                                   1
+  init \wb_data_o                0         0    00000000000000000000000000000000
+  init \we1                      0         0                                   0
+  init \we2                      0         0                                   0
+  ---- --------------- ----------- --------- -----------------------------------
+     1 \dout                     0         0    00000000000000000000000000000000
+     1 \i3_re                    0         0                                   0
+     1 \i4_re                    0         0                                   0
+     1 \i6_re                    0         0                                   0
+     1 \o3_we                    0         0                                   0
+     1 \o4_we                    0         0                                   0
+     1 \o6_we                    0         0                                   0
+     1 \o7_we                    0         0                                   0
+     1 \o8_we                    0         0                                   0
+     1 \o9_we                    0         0                                   0
+     1 \re1                      1         1                                   1
+     1 \re2                      0         0                                   0
+     1 \rf_we                    1         1                                   1
+     1 \wb_ack_o                 1         1                                   1
+     1 \wb_data_o                0         0    00000000000000000000000000000000
+     1 \we1                      0         0                                   0
+     1 \we2                      0         0                                   0
+  ---- --------------- ----------- --------- -----------------------------------
+     2 \dout                     0         0    00000000000000000000000000000000
+     2 \i3_re                    0         0                                   0
+     2 \i4_re                    0         0                                   0
+     2 \i6_re                    0         0                                   0
+     2 \o3_we                    0         0                                   0
+     2 \o4_we                    0         0                                   0
+     2 \o6_we                    0         0                                   0
+     2 \o7_we                    0         0                                   0
+     2 \o8_we                    0         0                                   0
+     2 \o9_we                    0         0                                   0
+     2 \re1                      0         0                                   0
+     2 \re2                      1         1                                   1
+     2 \rf_we                    0         0                                   0
+     2 \wb_ack_o                 0         0                                   0
+     2 \wb_data_o                0         0    00000000000000000000000000000000
+     2 \we1                      0         0                                   0
+     2 \we2                      0         0                                   0
+  ---- --------------- ----------- --------- -----------------------------------
+     3 \dout                     0         0    00000000000000000000000000000000
+     3 \i3_re                    0         0                                   0
+     3 \i4_re                    0         0                                   0
+     3 \i6_re                    0         0                                   0
+     3 \o3_we                    0         0                                   0
+     3 \o4_we                    0         0                                   0
+     3 \o6_we                    0         0                                   0
+     3 \o7_we                    0         0                                   0
+     3 \o8_we                    0         0                                   0
+     3 \o9_we                    0         0                                   0
+     3 \re1                      0         0                                   0
+     3 \re2                      0         0                                   0
+     3 \rf_we                    0         0                                   0
+     3 \wb_ack_o                 0         0                                   0
+     3 \wb_data_o                0         0    00000000000000000000000000000000
+     3 \we1                      1         1                                   1
+     3 \we2                      0         0                                   0
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: 3a1a992d62, CPU: user 0.05s system 0.01s, MEM: 12.57 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 67% 1x sat (0 sec), 11% 2x read_verilog (0 sec), ...

@@ -1,0 +1,28 @@
+{
+ "oc_sasc#0|exercise_controller": [
+  [
+   "class Model:\n",
+   "XLOG = []\nRSTLOG = []\n\n\nclass Model:\n"
+  ],
+  [
+   "        self.cycle = 0\n",
+   "        self.cycle = 0\n        self.prev_rst = None\n        self.nchk = 0\n"
+  ],
+  [
+   "        await Timer(5, unit=\"ns\")\n        d.clk.value = 1\n",
+   "        await Timer(5, unit=\"ns\")\n        _u = d.u0.rx_fifo\n        if self.cycle < 3:\n            d._log.info(f\"PRE edge{self.cycle + 1} rst={i['rst']} rx.gb={_u.gb.value} rx.wp={_u.wp.value} rx.rp={_u.rp.value} rx.full={_u.full.value} rts_o={d.rts_o.value}\")\n        self._first_rst = (i[\"rst\"] == 0 and self.prev_rst == 1)\n        if self._first_rst:\n            self._pre = (str(_u.gb.value), str(_u.wp.value), str(_u.rp.value), str(_u.full.value), self.s[\"rgb\"])\n        self.prev_rst = i[\"rst\"]\n        d.clk.value = 1\n"
+  ],
+  [
+   "        self.cycle += 1\n        await Timer(5, unit=\"ns\")\n",
+   "        self.cycle += 1\n        await Timer(5, unit=\"ns\")\n        if self.cycle <= 3:\n            d._log.info(f\"POST edge{self.cycle} rst={i['rst']} rx.gb={d.u0.rx_fifo.gb.value} rx.wp={d.u0.rx_fifo.wp.value} rx.rp={d.u0.rx_fifo.rp.value} rts_o={d.rts_o.value} model_rts={n['rts']} full_o={d.full_o.value} empty_o={d.empty_o.value} txd_o={d.txd_o.value}\")\n        if self._first_rst:\n            RSTLOG.append((self.cycle, self._pre, str(d.rts_o.value), n[\"rts\"]))\n"
+  ],
+  [
+   "            assert int(d.full_o.value) == expected_full, (\"full\", self.cycle)\n            assert int(d.empty_o.value) == expected_empty, (\"empty\", self.cycle)\n            assert int(d.rts_o.value) == n[\"rts\"], (\"rts\", self.cycle)\n            assert int(d.txd_o.value) == n[\"txd\"], (\"txd\", self.cycle)\n",
+   "            for _nm, _sig, _exp in ((\"full\", d.full_o, expected_full), (\"empty\", d.empty_o, expected_empty), (\"rts\", d.rts_o, n[\"rts\"]), (\"txd\", d.txd_o, n[\"txd\"])):\n                try:\n                    _got = int(_sig.value)\n                except ValueError:\n                    XLOG.append((self.cycle, _nm, str(_sig.value), _exp))\n                    continue\n                self.nchk += 1\n                assert _got == _exp, (_nm, self.cycle, _got, _exp)\n"
+  ],
+  [
+   "            changes[\"rst\"] = 1\n        await m.step(**changes)\n",
+   "            changes[\"rst\"] = 1\n        await m.step(**changes)\n    dut._log.info(f\"XLOG {XLOG}\")\n    dut._log.info(f\"RSTLOG {RSTLOG}\")\n    dut._log.info(f\"NCHK {m.nchk} cycles={m.cycle}\")\n"
+  ]
+ ]
+}

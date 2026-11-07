@@ -1,0 +1,4 @@
+[
+  ["    found_sample = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n",
+   "    found_sample = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n        print('DBG tag=%04x s1=%05x s2=%05x s3=%05x s4=%05x' % (out_tag, slots[0], slots[1], slots[2], slots[3]), flush=True)\n"]
+]

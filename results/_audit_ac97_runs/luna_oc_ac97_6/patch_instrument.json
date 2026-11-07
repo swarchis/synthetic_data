@@ -1,0 +1,12 @@
+{
+ "oc_ac97#6|register_access_and_address_decode": [
+  [
+   "    assert int(dut.ac97_reset_pad_o_.value) == 0\n\n    # The upper address bits",
+   "    assert int(dut.ac97_reset_pad_o_.value) == 0\n    audit = {\"edge\": 0, \"susp_rise\": None, \"susp_trace\": []}\n    async def _audit_mon():\n        while True:\n            await RisingEdge(dut.clk_i)\n            audit[\"edge\"] += 1\n            await ReadOnly()\n            try:\n                s = int(dut.suspended_o.value)\n            except ValueError:\n                s = \"X\"\n            if audit[\"edge\"] <= 40:\n                audit[\"susp_trace\"].append(s)\n            if audit[\"susp_rise\"] is None and s == 1:\n                audit[\"susp_rise\"] = audit[\"edge\"]\n    cocotb.start_soon(_audit_mon())\n\n    # The upper address bits"
+  ],
+  [
+   "    assert await wb_access(dut, 8) == 0\n",
+   "    s_before = int(dut.suspended_o.value)\n    e_before = audit[\"edge\"]\n    v8 = await wb_access(dut, 8)\n    assert False, (f\"AUDIT word8={v8:#x} suspended_o_before_read={s_before} \"\n                   f\"edges_after_rst_release_at_read_start={e_before} edges_at_read_end={audit['edge']} \"\n                   f\"first_edge_with_suspended_o_1={audit['susp_rise']} trace_edges1to40={audit['susp_trace']}\")\n"
+  ]
+ ]
+}

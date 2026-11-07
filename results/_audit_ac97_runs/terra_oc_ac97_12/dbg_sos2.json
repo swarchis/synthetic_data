@@ -1,0 +1,4 @@
+[
+  ["        for unused in range(2200):\n", "        for unused in range(4400):\n"],
+  ["                bits.append(int(self.dut.sdata_pad_o.value))\n", "                v = self.dut.sdata_pad_o.value\n                bits.append(int(v) if (v.is_resolvable or not 36 <= len(bits) < 52) else 0)\n"]
+]

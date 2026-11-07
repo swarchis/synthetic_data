@@ -1,0 +1,11 @@
+{
+  "oc_ac97#3|reset_and_suspend": [
+    ["data = int(d.sdata_pad_o.value)", "data = d.sdata_pad_o.value"]
+  ],
+  "oc_ac97#3|serial_output_fifo": [
+    ["data = int(dut.sdata_pad_o.value)", "data = dut.sdata_pad_o.value"],
+    ["for frame in frames:", "for frame in [[int(bit) for bit in f] for f in frames[1:]]:"],
+    ["expected = []", "expected = [0]"],
+    ["assert samples == expected", "assert samples == expected[:-1]"]
+  ]
+}

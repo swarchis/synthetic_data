@@ -1,0 +1,12 @@
+{
+ "oc_sasc#6|serial_and_fifo_model": [
+  [
+   "        expected = model_edge(self.model, inputs, actual_tx)\n",
+   "        if self.cycle in (9447, 9448):\n            f = d.u0.rx_fifo\n            self.dg = getattr(self, 'dg', '') + ' pre%d rst%d rtl_wp_rp_gb_full=%d%d%d%d rts%d mdl_rw_rr_rwrap=%d%d%d' % (self.cycle + 1, int(d.rst.value), int(f.wp.value), int(f.rp.value), int(f.gb.value), int(f.full.value), int(d.rts_o.value), self.model['rw'], self.model['rr'], self.model['rwrap'])\n        expected = model_edge(self.model, inputs, actual_tx)\n"
+  ],
+  [
+   "        self.cycle += 1\n",
+   "        self.cycle += 1\n        if self.cycle in (9448, 9449):\n            f = d.u0.rx_fifo\n            self.dg = self.dg + ' post%d rtl_wp_rp_gb_full=%d%d%d%d rts%d exp_rts%d' % (self.cycle, int(f.wp.value), int(f.rp.value), int(f.gb.value), int(f.full.value), int(d.rts_o.value), expected['rts'])\n        if self.cycle == 9449:\n            assert False, 'DIAG' + self.dg\n"
+  ]
+ ]
+}

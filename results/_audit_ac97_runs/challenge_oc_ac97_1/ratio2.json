@@ -1,0 +1,16 @@
+{
+ "oc_ac97#1|output_samples": [
+  [
+   "        if self.run_bit and self.n % 2 == 0:\n",
+   "        if self.run_bit:\n"
+  ],
+  [
+   "                    self.current.append(int(self.dut.sdata_pad_o.value))\n",
+   "                    v = self.dut.sdata_pad_o.value\n                    self.current.append(int(v) if v.is_resolvable else 'x')\n"
+  ],
+  [
+   "            assert observed == expected, (mode, channel, observed, expected)\n",
+   "            print('DBG ratio2 mode', mode, 'ch', channel, 'nframes', len(frames), 'nobs', len(observed), 'nexp', len(expected), 'tags', [hex(number(f[:16])) for f in frames][:14])\n            assert observed == expected, (mode, channel, observed, expected)\n"
+  ]
+ ]
+}

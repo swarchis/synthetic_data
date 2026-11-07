@@ -1,0 +1,35 @@
+PROBE T1(cts held, div0=0 div1=0) cyc   0 rst=0 ps=0 ps_clr=x br_cnt=0 br_clr=x x4_r=x x4_t=x x4=x cnt=0 ce_r=x ce=x txd=1 full=0 rts=x
+PROBE T1(cts held, div0=0 div1=0) cyc   1 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=x x4_t=x x4=x cnt=0 ce_r=1 ce=x txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc   2 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=x x4=x cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc   3 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=x cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc   4 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc   5 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc   6 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc   7 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc   8 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc   9 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc  10 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc  11 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc  12 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=1 rts=0
+PROBE T1(cts held, div0=0 div1=0) cyc  13 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=1 rts=0
+PROBE T1(cts held, div0=0 div1=0) ... last: cyc3211 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=1 rts=0
+PROBE T1(cts held, div0=0 div1=0) TOTALS after reset release (3212 cycles logged): oversampling ticks=0 bit ticks=0 cycles with br_clr=0: 0 frame starts=0 txd_o toggles=0 rts_o ever 1=0
+PROBE T2(div0=0 div1=0) cyc   0 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc   1 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc   2 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc   3 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc   4 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc   5 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc   6 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc   7 rst=0 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc   8 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc   9 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc  10 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc  11 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=0 rts=0
+PROBE T2(div0=0 div1=0) cyc  12 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=1 rts=0
+PROBE T2(div0=0 div1=0) cyc  13 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=1 rts=0
+PROBE T2(div0=0 div1=0) ... last: cyc3111 rst=1 ps=0 ps_clr=1 br_cnt=0 br_clr=1 x4_r=1 x4_t=0 x4=0 cnt=0 ce_r=1 ce=0 txd=1 full=1 rts=0
+PROBE T2(div0=0 div1=0) TOTALS after reset release (3112 cycles logged): oversampling ticks=0 bit ticks=0 cycles with br_clr=0: 0 frame starts=0 txd_o toggles=0 rts_o ever 1=0
+                                                        ** test_dut.probe_test1_sequence   PASS       32120.00           0.12     273093.06  **
+                                                        ** test_dut.probe_test2_sequence   PASS       31130.00           0.11     280778.24  **
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0               63250.00           0.23     276483.95  **

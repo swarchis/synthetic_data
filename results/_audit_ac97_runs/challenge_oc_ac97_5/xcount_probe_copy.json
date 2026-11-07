@@ -1,0 +1,20 @@
+{
+ "oc_ac97#5|serial_frames_codec_access_and_input_fifos": [
+  [
+   "                self.frame_bits.append(int(d.sdata_pad_o.value))",
+   "                _v = d.sdata_pad_o.value\n                if not _v.is_resolvable:\n                    XLOG.append((self.call, self.fidx, j))\n                self.frame_bits.append(None if not _v.is_resolvable else int(_v))\n                if j == 255:\n                    self.fidx += 1"
+  ],
+  [
+   "        complete = []\n",
+   "        complete = []\n        self.call = getattr(self, 'call', -1) + 1\n        self.fidx = 0\n"
+  ],
+  [
+   "import cocotb\n",
+   "import cocotb\nXLOG = []\n_E = AssertionError\n"
+  ],
+  [
+   "                % (channel, value, expected[channel])\n            )\n",
+   "                % (channel, value, expected[channel])\n            )\n    from collections import Counter\n    js = sorted(set(j for _,_,j in XLOG)); raise _E('PROBE n=%d frames=%s jmin=%d jmax=%d njs=%d' % (len(XLOG), sorted(set((c,f) for c,f,_ in XLOG)), js[0], js[-1], len(js)))\n"
+  ]
+ ]
+}

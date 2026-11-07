@@ -1,0 +1,30 @@
+div0=2 div1=2 (the suite's settings); the suite assumes a 48-cycle bit
+
+  s1=late s2=late gate=none : rise spacing [8], bit-tick spacing [32]   <- literal reading
+  s1=late s2=late gate=clear: rise spacing [12], bit-tick spacing [48]   <- gives the suite's 48
+  s1=late s2=late gate=all  : rise spacing [16], bit-tick spacing [64]
+  s1=late s2=comb gate=none : rise spacing [8], bit-tick spacing [32]
+  s1=late s2=comb gate=clear: rise spacing [12], bit-tick spacing [48]   <- gives the suite's 48
+  s1=late s2=comb gate=all  : rise spacing [12], bit-tick spacing [48]   <- gives the suite's 48
+  s1=comb s2=late gate=none : rise spacing [9], bit-tick spacing [36]
+  s1=comb s2=late gate=clear: rise spacing [9], bit-tick spacing [36]
+  s1=comb s2=late gate=all  : rise spacing [12], bit-tick spacing [48]   <- gives the suite's 48
+  s1=comb s2=comb gate=none : rise spacing [6], bit-tick spacing [24]
+  s1=comb s2=comb gate=clear: rise spacing [9], bit-tick spacing [36]
+  s1=comb s2=comb gate=all  : rise spacing [9], bit-tick spacing [36]
+
+  verified RTL Model: bit-tick spacing [32]
+
+Same readings at div0=2 div1=3 (used by patch_div1_3.json):
+  s1=late s2=late gate=none : bit-tick spacing [48]
+  s1=late s2=late gate=clear: bit-tick spacing [64]
+  verified RTL Model: bit-tick spacing [48]
+
+Where literal and gate=clear differ, over div0 in 0..6, div1 in 1..6 (bit-tick spacing literal/gated):
+  div0=0  1:16|16  2:24|24  3:32|32  4:40|40  5:48|48  6:56|56
+  div0=1  1:24|24  2:36|36  3:48|48  4:60|60  5:72|72  6:84|84
+  div0=2  1:16|32  2:32|48  3:48|64  4:64|80  5:80|96  6:96|112
+  div0=3  1:20|40  2:40|60  3:60|80  4:80|100  5:100|120  6:120|140
+  div0=4  1:24|48  2:48|72  3:72|96  4:96|120  5:120|144  6:144|168
+  div0=5  1:28|56  2:56|84  3:84|112  4:112|140  5:140|168  6:168|196
+  div0=6  1:32|64  2:64|96  3:96|128  4:128|160  5:160|192  6:192|224

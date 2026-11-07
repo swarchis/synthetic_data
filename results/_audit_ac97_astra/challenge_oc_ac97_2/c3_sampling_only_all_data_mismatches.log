@@ -1,0 +1,8 @@
+DBG hist random it=67 adr=491c8d4a(bits4:2=2) rst=1
+DBG hist random it=68 adr=1c7d87dd(bits4:2=7) rst=1
+DBG hist random it=69 adr=1e0c7a92(bits4:2=4) rst=1
+DBG hist random it=70 adr=080d14fd(bits4:2=7) rst=0
+DBG DATA-MISMATCH phase=random it=70 sel=4 exp(follow)=00000000 got=80400000
+DBG reached final phase after 2826 checks
+                                                        ** test_dut.wishbone_registers_and_handshake   PASS       28640.00           0.15     195526.30  **
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                           28640.00           0.15     195334.77  **

@@ -1,0 +1,16 @@
+{
+ "oc_ac97#9|audio_fifo_frames": [
+  [
+   "        d.clk_i.value = 1\n",
+   "        if getattr(self, 'trace', None) is not None and self.capture:\n            u = d.u14.u0\n            self.trace.append('cyc=%d bclk=%s cnt=%s ld=%s valid=%s valid_s=%s fe_r=%s en_l=%s en_l2=%s re=%s empty=%s rp=%s wp=%s dout=%s ready=%s' % (self.cycles, d.bit_clk_pad_i.value, d.u2.cnt.value, d.u2.ld.value, d.u2.valid.value, d.valid_s.value, u.full_empty_r.value, u.en_out_l.value, u.en_out_l2.value, u.en_out.value, d.u3.empty.value, d.u3.rp.value, d.u3.wp.value, d.u3.dout.value, d.in_slt0.value[15] if False else str(d.in_slt0.value)[0]))\n        d.clk_i.value = 1\n"
+  ],
+  [
+   "    b.start_capture()\n    frames = await b.get_frames(8)\n",
+   "    b.trace = []\n    b.start_capture()\n    frames = await b.get_frames(8)\n"
+  ],
+  [
+   "    slot_numbers = [3, 4, 6, 7, 8, 9]\n",
+   "    lines = list(b.trace)\n    for k, frame in enumerate(frames):\n        lines.append('FRAME %d tag=%04x s1=%05x s2=%05x s3=%05x s4=%05x s6=%05x s7=%05x s8=%05x s9=%05x' % (k, slot(frame,0), slot(frame,1), slot(frame,2), slot(frame,3), slot(frame,4), slot(frame,6), slot(frame,7), slot(frame,8), slot(frame,9)))\n    open('/work/results/_audit_ac97_runs/terra_oc_ac97_9/probe_o3_trace.txt', 'w').write('\\n'.join(lines) + '\\n')\n    slot_numbers = [3, 4, 6, 7, 8, 9]\n"
+  ]
+ ]
+}

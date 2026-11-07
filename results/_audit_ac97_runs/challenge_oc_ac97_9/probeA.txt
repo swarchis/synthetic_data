@@ -1,0 +1,26 @@
+before ack=0 rf_we=0 rst_force=0 ps=5 cnt=4 pad=1
+E1 ack=0 rf_we=0 rst_force=0 ps=6 cnt=4 pad=1
+E2 ack=1 rf_we=1 rst_force=0 ps=7 cnt=4 pad=1
+E3 ack=0 rf_we=0 rst_force=1 ps=8 cnt=4 pad=1
+E4 (write() returns here) ack=0 rf_we=0 rst_force=0 ps=0 cnt=0 pad=0
+E4+1 ack=0 rf_we=0 rst_force=0 ps=1 cnt=0 pad=0
+E4+2 ack=0 rf_we=0 rst_force=0 ps=2 cnt=0 pad=0
+E4+3 ack=0 rf_we=0 rst_force=0 ps=3 cnt=0 pad=0
+E4+49 ack=0 rf_we=0 rst_force=0 ps=49 cnt=0 pad=0
+E4+50 ack=0 rf_we=0 rst_force=0 ps=0 cnt=1 pad=0
+E4+51 ack=0 rf_we=0 rst_force=0 ps=1 cnt=1 pad=0
+E4+99 ack=0 rf_we=0 rst_force=0 ps=49 cnt=1 pad=0
+E4+100 ack=0 rf_we=0 rst_force=0 ps=0 cnt=2 pad=0
+E4+101 ack=0 rf_we=0 rst_force=0 ps=1 cnt=2 pad=0
+E4+149 ack=0 rf_we=0 rst_force=0 ps=49 cnt=2 pad=0
+E4+150 ack=0 rf_we=0 rst_force=0 ps=0 cnt=3 pad=0
+E4+151 ack=0 rf_we=0 rst_force=0 ps=1 cnt=3 pad=0
+E4+196 ack=0 rf_we=0 rst_force=0 ps=46 cnt=3 pad=0
+E4+197 ack=0 rf_we=0 rst_force=0 ps=47 cnt=3 pad=0
+E4+198 ack=0 rf_we=0 rst_force=0 ps=48 cnt=3 pad=0
+E4+199 ack=0 rf_we=0 rst_force=0 ps=49 cnt=3 pad=0
+E4+200 ack=0 rf_we=0 rst_force=0 ps=0 cnt=4 pad=0
+E4+201 ack=0 rf_we=0 rst_force=0 ps=1 cnt=4 pad=1
+E4+202 ack=0 rf_we=0 rst_force=0 ps=2 cnt=4 pad=1
+E4+203 ack=0 rf_we=0 rst_force=0 ps=3 cnt=4 pad=1
+E4+204 ack=0 rf_we=0 rst_force=0 ps=4 cnt=4 pad=1

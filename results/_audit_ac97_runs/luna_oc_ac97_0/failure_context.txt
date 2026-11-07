@@ -1,0 +1,68 @@
+=== oc_ac97#0 :: wishbone_registers_and_decode  status=fail  frames=[98]
+     AssertionError: assert 2781052441 == 3405691582
+    --- line 98
+   68      await start(dut)
+   69  
+   70      # Reset values and normal register writes/reads.
+   71      assert await wb_read(dut, 0) == 0
+   72      assert await wb_read(dut, 1) == 0
+   73      assert await wb_read(dut, 2) == 0
+   74      assert await wb_read(dut, 3) == 0
+   75      assert await wb_read(dut, 4) == 0
+   76      assert await wb_read(dut, 5) == 0
+   77      assert await wb_read(dut, 6) == 0
+   78  
+   79      occ0 = 0xA5C37E19
+   80      occ1 = 0xDEADBEEF
+   81      icc = 0x005A963C
+   82      intm = 0x1234567
+   83  
+   84      # Byte selects are specified to be ignored.
+   85      await wb_write(dut, 1, occ0, sel=0)
+   86      await wb_write(dut, 2, occ1, sel=0b0010)
+   87      await wb_write(dut, 3, icc, sel=0b1000)
+   88      await wb_write(dut, 5, intm, sel=0b0101)
+   89  
+   90      assert await wb_read(dut, 1) == occ0
+   91      assert await wb_read(dut, 2) == (occ1 & 0xFFFF)
+   92      assert await wb_read(dut, 3) == (icc & 0xFFFFFF)
+   93      assert await wb_read(dut, 5) == (intm & 0x1FFFFFFF)
+   94  
+   95      # Bits [28:7] and [1:0] do not affect the word decode.
+   96      odd_addr = 0x13579AC0 | (1 << 2) | 3
+   97      await wb_write(dut, 1, 0xCAFEBABE, addr=odd_addr)
+   98>     assert await wb_read(dut, 1, addr=odd_addr) == 0xCAFEBABE
+=== oc_ac97#0 :: cold_reset_suspend_and_resume  status=fail  frames=[193]
+     ValueError: Cannot convert Logic('X') to int
+    --- line 193
+  163      assert int(dut.int_o.value) == 0
+  164  
+  165  
+  166  @cocotb.test()
+  167  async def cold_reset_suspend_and_resume(dut):
+  168      await start(dut)
+  169  
+  170      # With the bit clock stopped, the link becomes suspended.
+  171      await ClockCycles(dut.clk_i, 50)
+  172      assert int(dut.suspended_o.value) == 1
+  173      assert (await wb_read(dut, 0) & 2) == 2
+  174  
+  175      # Cold reset is held low after system reset, then released after the
+  176      # prescaler/counter sequence.
+  177      await ClockCycles(dut.clk_i, 230)
+  178      assert int(dut.ac97_reset_pad_o_.value) == 1
+  179  
+  180      # CSR bit 0 requests a new cold reset.
+  181      await wb_write(dut, 0, 1)
+  182      await ClockCycles(dut.clk_i, 5)
+  183      assert int(dut.ac97_reset_pad_o_.value) == 0
+  184      await ClockCycles(dut.clk_i, 230)
+  185      assert int(dut.ac97_reset_pad_o_.value) == 1
+  186  
+  187      # CSR bit 1 requests resume while suspended. The resume sync pulse is
+  188      # asserted, then removed after the resume-counter interval.
+  189      await wb_write(dut, 0, 2)
+  190      await ClockCycles(dut.clk_i, 12)
+  191      assert int(dut.sync_pad_o.value) == 1
+  192      await ClockCycles(dut.clk_i, 330)
+  193>     assert int(dut.sync_pad_o.value) == 0

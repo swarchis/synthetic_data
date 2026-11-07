@@ -1,0 +1,20 @@
+{
+ "oc_ac97#7|serial_samples_and_slots": [
+  [
+   "    assert len(seen4) >= 4\n",
+   "    assert len(seen4) >= 3\n"
+  ],
+  [
+   "    assert len(seen6) >= 4\n",
+   "    assert len(seen6) >= 3\n"
+  ],
+  [
+   "    assert seen4[:4] == [sample << 2 for sample in samples18]\n",
+   "    assert seen4[:3] == [sample << 2 for sample in samples18[:3]]\n"
+  ],
+  [
+   "    assert seen6[:4] == samples20\n",
+   "    assert seen6[:3] == samples20[:3]\n"
+  ]
+ ]
+}

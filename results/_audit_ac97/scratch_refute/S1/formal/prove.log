@@ -1,0 +1,3791 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `formal/prove.ys' --
+
+1. Executing Verilog-2005 frontend: formal/proof.v
+Parsing Verilog input from `formal/proof.v' to AST representation.
+Generating RTLIL representation for module `\ac97_rst_g'.
+Generating RTLIL representation for module `\ac97_rst_m'.
+Generating RTLIL representation for module `\miter'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \ac97_rst_m
+Used module:     \ac97_rst_g
+
+2.2. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \ac97_rst_m
+Used module:     \ac97_rst_g
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$formal/proof.v:80$22 in module ac97_rst_m.
+Marked 2 switch rules as full_case in process $proc$formal/proof.v:71$17 in module ac97_rst_m.
+Marked 2 switch rules as full_case in process $proc$formal/proof.v:62$14 in module ac97_rst_m.
+Marked 2 switch rules as full_case in process $proc$formal/proof.v:36$9 in module ac97_rst_g.
+Marked 2 switch rules as full_case in process $proc$formal/proof.v:27$4 in module ac97_rst_g.
+Marked 2 switch rules as full_case in process $proc$formal/proof.v:18$1 in module ac97_rst_g.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\ac97_rst_m.$proc$formal/proof.v:80$22'.
+Found async reset \rst in `\ac97_rst_m.$proc$formal/proof.v:71$17'.
+Found async reset \rst in `\ac97_rst_m.$proc$formal/proof.v:62$14'.
+Found async reset \rst in `\ac97_rst_g.$proc$formal/proof.v:36$9'.
+Found async reset \rst in `\ac97_rst_g.$proc$formal/proof.v:27$4'.
+Found async reset \rst in `\ac97_rst_g.$proc$formal/proof.v:18$1'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~10 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ac97_rst_m.$proc$formal/proof.v:80$22'.
+     1/1: $0\ps_cnt[5:0]
+Creating decoders for process `\ac97_rst_m.$proc$formal/proof.v:71$17'.
+     1/1: $0\cnt[2:0]
+Creating decoders for process `\ac97_rst_m.$proc$formal/proof.v:62$14'.
+     1/1: $0\ac97_rst_[0:0]
+Creating decoders for process `\ac97_rst_g.$proc$formal/proof.v:36$9'.
+     1/1: $0\ps_cnt[5:0]
+Creating decoders for process `\ac97_rst_g.$proc$formal/proof.v:27$4'.
+     1/1: $0\cnt[2:0]
+Creating decoders for process `\ac97_rst_g.$proc$formal/proof.v:18$1'.
+     1/1: $0\ac97_rst_[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ac97_rst_m.\ps_cnt' using process `\ac97_rst_m.$proc$formal/proof.v:80$22'.
+  created $adff cell `$procdff$61' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_rst_m.\cnt' using process `\ac97_rst_m.$proc$formal/proof.v:71$17'.
+  created $adff cell `$procdff$62' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_rst_m.\ac97_rst_' using process `\ac97_rst_m.$proc$formal/proof.v:62$14'.
+  created $adff cell `$procdff$63' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_rst_g.\ps_cnt' using process `\ac97_rst_g.$proc$formal/proof.v:36$9'.
+  created $adff cell `$procdff$64' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_rst_g.\cnt' using process `\ac97_rst_g.$proc$formal/proof.v:27$4'.
+  created $adff cell `$procdff$65' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_rst_g.\ac97_rst_' using process `\ac97_rst_g.$proc$formal/proof.v:18$1'.
+  created $adff cell `$procdff$66' with positive edge clock and negative level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\ac97_rst_m.$proc$formal/proof.v:80$22'.
+Removing empty process `ac97_rst_m.$proc$formal/proof.v:80$22'.
+Found and cleaned up 2 empty switches in `\ac97_rst_m.$proc$formal/proof.v:71$17'.
+Removing empty process `ac97_rst_m.$proc$formal/proof.v:71$17'.
+Found and cleaned up 2 empty switches in `\ac97_rst_m.$proc$formal/proof.v:62$14'.
+Removing empty process `ac97_rst_m.$proc$formal/proof.v:62$14'.
+Found and cleaned up 1 empty switch in `\ac97_rst_g.$proc$formal/proof.v:36$9'.
+Removing empty process `ac97_rst_g.$proc$formal/proof.v:36$9'.
+Found and cleaned up 2 empty switches in `\ac97_rst_g.$proc$formal/proof.v:27$4'.
+Removing empty process `ac97_rst_g.$proc$formal/proof.v:27$4'.
+Found and cleaned up 2 empty switches in `\ac97_rst_g.$proc$formal/proof.v:18$1'.
+Removing empty process `ac97_rst_g.$proc$formal/proof.v:18$1'.
+Cleaned up 10 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+Optimizing module ac97_rst_m.
+Optimizing module ac97_rst_g.
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module ac97_rst_m.
+Deleting now unused module ac97_rst_g.
+<suppressed ~2 debug messages>
+
+5. Executing ASYNC2SYNC pass.
+Replacing miter.$flatten\m.$procdff$61 ($adff): ARST=\m.rst, D=$flatten\m.$procmux$36_Y, Q=\m.ps_cnt
+Replacing miter.$flatten\m.$procdff$62 ($adff): ARST=\m.rst, D=$flatten\m.$procmux$41_Y, Q=\m.cnt
+Replacing miter.$flatten\m.$procdff$63 ($adff): ARST=\m.rst, D=$flatten\m.$procmux$46_Y, Q=\m.ac97_rst_
+Replacing miter.$flatten\g.$procdff$64 ($adff): ARST=\g.rst, D=$flatten\g.$procmux$49_Y, Q=\g.ps_cnt
+Replacing miter.$flatten\g.$procdff$65 ($adff): ARST=\g.rst, D=$flatten\g.$procmux$54_Y, Q=\g.cnt
+Replacing miter.$flatten\g.$procdff$66 ($adff): ARST=\g.rst, D=$flatten\g.$procmux$59_Y, Q=\g.ac97_rst_
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 6 unused cells and 30 unused wires.
+<suppressed ~7 debug messages>
+
+7. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \inv = 1'1
+Final proof equation: \inv = 1'1
+
+** Trying induction with length 1 **
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Final init constraint equation: { $auto$async2sync.cc:171:execute$71 $auto$async2sync.cc:171:execute$69 $auto$async2sync.cc:171:execute$67 $auto$async2sync.cc:171:execute$77 $auto$async2sync.cc:171:execute$75 $auto$async2sync.cc:171:execute$73 } = 20'00000000000000000000
+Import proof-constraint: \inv = 1'1
+Final proof equation: \inv = 1'1
+
+[base case 1] Solving problem with 1203 variables and 3180 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \inv = 1'1
+Final proof equation: \inv = 1'1
+
+[induction step 1] Solving problem with 2426 variables and 6405 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Final init constraint equation: { $auto$async2sync.cc:171:execute$71 $auto$async2sync.cc:171:execute$69 $auto$async2sync.cc:171:execute$67 $auto$async2sync.cc:171:execute$77 $auto$async2sync.cc:171:execute$75 $auto$async2sync.cc:171:execute$73 } = 20'00000000000000000000
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 9:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 10:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 11:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 12:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 13:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 14:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 15:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 16:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 17:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 18:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 19:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 20:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 21:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 22:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 23:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 24:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 25:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 26:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 27:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 28:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 29:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 30:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 31:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 32:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 33:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 34:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 35:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 36:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 37:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 38:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 39:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 40:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 41:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 42:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 43:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 44:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 45:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 46:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 47:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 48:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 49:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 50:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 51:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 52:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 53:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 54:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 55:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 56:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 57:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 58:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 59:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 60:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 61:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 62:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 63:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 64:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 65:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 66:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 67:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 68:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 69:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 70:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 71:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 72:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 73:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 74:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 75:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 76:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 77:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 78:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 79:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 80:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 81:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 82:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 83:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 84:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 85:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 86:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 87:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 88:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 89:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 90:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 91:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 92:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 93:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 94:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 95:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 96:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 97:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 98:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 99:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 100:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 101:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 102:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 103:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 104:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 105:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 106:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 107:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 108:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 109:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 110:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 111:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 112:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 113:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 114:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 115:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 116:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 117:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 118:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 119:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 120:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 121:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 122:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 123:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 124:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 125:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 126:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 127:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 128:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 129:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 130:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 131:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 132:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 133:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 134:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 135:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 136:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 137:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 138:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 139:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 140:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 141:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 142:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 143:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 144:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 145:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 146:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 147:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 148:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 149:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 150:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 151:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 152:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 153:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 154:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 155:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 156:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 157:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 158:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 159:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 160:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 161:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 162:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 163:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 164:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 165:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 166:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 167:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 168:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 169:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 170:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 171:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 172:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 173:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 174:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 175:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 176:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 177:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 178:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 179:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 180:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 181:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 182:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 183:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 184:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 185:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 186:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 187:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 188:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 189:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 190:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 191:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 192:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 193:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 194:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 195:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 196:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 197:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 198:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 199:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 200:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 201:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 202:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 203:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 204:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 205:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 206:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 207:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 208:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 209:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 210:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 211:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 212:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 213:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 214:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 215:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 216:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 217:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 218:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 219:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 220:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 221:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 222:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 223:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 224:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 225:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 226:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 227:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 228:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 229:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 230:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 231:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 232:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 233:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 234:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 235:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 236:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 237:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 238:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 239:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 240:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 241:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 242:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 243:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 244:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 245:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 246:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 247:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 248:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 249:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 250:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 251:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 252:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 253:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 254:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 255:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 256:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 257:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 258:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 259:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 260:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 261:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 262:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 263:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 264:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 265:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 266:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 267:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 268:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 269:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 270:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 271:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 272:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 273:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 274:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 275:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 276:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 277:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 278:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 279:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 280:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 281:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 282:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 283:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 284:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 285:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 286:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 287:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 288:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 289:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 290:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 291:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 292:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 293:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 294:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 295:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 296:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 297:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 298:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 299:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 300:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 301:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 302:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 303:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 304:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 305:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 306:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 307:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 308:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 309:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 310:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 311:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 312:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 313:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 314:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 315:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 316:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 317:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 318:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 319:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 320:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 321:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 322:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 323:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 324:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 325:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 326:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 327:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 328:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 329:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 330:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 331:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 332:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 333:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 334:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 335:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 336:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 337:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 338:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 339:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 340:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 341:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 342:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 343:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 344:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 345:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 346:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 347:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 348:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 349:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 350:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 351:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 352:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 353:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 354:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 355:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 356:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 357:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 358:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 359:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 360:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 361:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 362:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 363:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 364:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 365:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 366:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 367:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 368:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 369:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 370:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 371:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 372:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 373:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 374:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 375:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 376:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 377:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 378:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 379:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 380:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 381:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 382:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 383:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 384:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 385:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 386:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 387:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 388:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 389:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 390:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 391:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 392:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 393:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 394:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 395:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 396:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 397:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 398:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 399:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 400:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 401:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 402:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 403:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 404:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 405:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 406:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 407:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 408:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 409:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 410:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 411:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 412:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 413:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 414:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 415:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 416:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 417:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 418:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 419:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 420:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 421:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 422:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 423:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 424:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 425:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 426:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 427:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 428:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 429:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 430:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 431:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 432:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 433:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 434:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 435:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 436:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 437:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 438:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 439:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 440:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 441:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 442:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 443:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 444:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 445:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 446:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 447:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 448:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 449:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 450:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 451:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 452:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 453:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 454:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 455:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 456:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 457:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 458:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 459:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 460:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 461:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 462:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 463:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 464:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 465:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 466:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 467:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 468:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 469:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 470:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 471:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 472:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 473:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 474:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 475:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 476:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 477:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 478:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 479:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 480:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 481:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 482:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 483:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 484:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 485:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 486:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 487:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 488:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 489:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 490:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 491:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 492:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 493:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 494:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 495:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 496:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 497:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 498:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 499:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 500:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 501:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 502:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 503:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 504:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 505:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 506:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 507:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 508:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 509:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 510:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 511:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 512:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 513:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 514:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 515:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 516:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 517:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 518:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 519:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 520:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 521:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 522:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 523:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 524:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 525:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 526:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 527:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 528:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 529:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 530:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 531:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 532:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 533:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 534:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 535:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 536:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 537:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 538:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 539:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 540:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 541:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 542:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 543:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 544:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 545:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 546:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 547:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 548:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 549:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 550:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 551:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 552:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 553:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 554:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 555:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 556:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 557:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 558:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 559:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 560:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 561:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 562:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 563:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 564:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 565:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 566:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 567:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 568:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 569:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 570:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 571:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 572:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 573:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 574:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 575:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 576:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 577:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 578:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 579:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 580:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 581:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 582:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 583:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 584:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 585:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 586:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 587:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 588:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 589:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 590:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 591:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 592:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 593:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 594:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 595:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 596:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 597:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 598:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 599:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Setting up time step 600:
+Final constraint equation: { } = { }
+Imported 44 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+
+Solving problem with 757743 variables and 2018824 clauses..

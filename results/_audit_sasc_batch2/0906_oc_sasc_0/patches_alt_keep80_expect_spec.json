@@ -1,0 +1,12 @@
+{
+ "oc_sasc#0|external_receive_fifo_and_framing": [
+  [
+   "    for value in (values[1], values[2], values[3], 0xC3):\n        await pop_and_check(b, value)",
+   "    for value in (values[1], 0x01, 0xFC, 0x83):\n        await pop_and_check(b, value)"
+  ],
+  [
+   "    await pop_and_check(b, 0xD2)",
+   "    await pop_and_check(b, 0x44)"
+  ]
+ ]
+}

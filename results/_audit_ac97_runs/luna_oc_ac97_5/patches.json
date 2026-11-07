@@ -1,0 +1,22 @@
+{
+ "oc_ac97#5|test_register_map_and_wishbone": [
+  [
+   "async def test_register_map_and_wishbone(dut):",
+   "@cocotb.test()\nasync def test_register_map_and_wishbone(dut):"
+  ],
+  [
+   "    lat, _ = await transfer(dut, 1, write=True, data=occ0, sel=0, noise=0x01234560)\n    assert lat == 3\n",
+   "    lat, _ = await transfer(dut, 1, write=True, data=occ0, sel=0, noise=0x01234560)\n    assert lat == 2  # ACK seen after the 2nd rising edge = ACK in the transfer's 3rd cycle\n"
+  ]
+ ],
+ "oc_ac97#5|test_suspend_resume_and_cold_reset": [
+  [
+   "async def test_suspend_resume_and_cold_reset(dut):",
+   "@cocotb.test()\nasync def test_suspend_resume_and_cold_reset(dut):"
+  ],
+  [
+   "    await ClockCycles(dut.clk_i, 300)\n    assert int(dut.sync_pad_o.value) == 0\n",
+   "    await ClockCycles(dut.clk_i, 300)\n    # sync_pad_o = sync_beat OR sync_resume; sync_beat (no reset) was never clocked: unknown, no check\n"
+  ]
+ ]
+}

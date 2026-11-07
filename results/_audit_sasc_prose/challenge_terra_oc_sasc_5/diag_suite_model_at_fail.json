@@ -1,0 +1,8 @@
+{
+ "oc_sasc#5|receive_and_loopback": [
+  [
+   "    for value in expected:\n        assert int(dut.empty_o.value) == 0\n        assert int(dut.dout_o.value) == value\n",
+   "    for value in expected:\n        assert int(dut.empty_o.value) == 0\n        assert int(dut.dout_o.value) == value, ('DIAG suite_model_head=%r golden_dout=%r hardcoded=%r suite_model_rx_mem=%r cycle=%d' % (b.model.rx_fifo.output(), int(dut.dout_o.value), value, b.model.rx_fifo.mem, b.model.cycles))\n"
+  ]
+ ]
+}

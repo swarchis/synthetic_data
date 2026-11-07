@@ -1,0 +1,44 @@
+{
+ "oc_ac97#11|registers_and_bus": [
+  [
+   "@cocotb.parametrize(\"mode\", [0, 1, 2])",
+   "@cocotb.parametrize(mode=[0, 1, 2])"
+  ]
+ ],
+ "oc_ac97#11|cold_reset_and_suspend": [
+  [
+   "@cocotb.parametrize(\"mode\", [0, 1, 2])",
+   "@cocotb.parametrize(mode=[0, 1, 2])"
+  ]
+ ],
+ "oc_ac97#11|dma_and_interrupts": [
+  [
+   "@cocotb.parametrize(\"mode\", [0, 1, 2])",
+   "@cocotb.parametrize(mode=[0, 1, 2])"
+  ]
+ ],
+ "oc_ac97#11|transmit_frames": [
+  [
+   "@cocotb.parametrize(\"mode\", [0, 1, 2])",
+   "@cocotb.parametrize(mode=[0, 1, 2])"
+  ]
+ ],
+ "oc_ac97#11|receive_samples/mode=0": [
+  [
+   "@cocotb.parametrize(\"mode\", [0, 1, 2])",
+   "@cocotb.parametrize(mode=[0, 1, 2])"
+  ]
+ ],
+ "oc_ac97#11|receive_samples/mode=1": [
+  [
+   "@cocotb.parametrize(\"mode\", [0, 1, 2])",
+   "@cocotb.parametrize(mode=[0, 1, 2])"
+  ]
+ ],
+ "oc_ac97#11|receive_samples/mode=2": [
+  [
+   "@cocotb.parametrize(\"mode\", [0, 1, 2])",
+   "@cocotb.parametrize(mode=[0, 1, 2])"
+  ]
+ ]
+}

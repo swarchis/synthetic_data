@@ -1,0 +1,14 @@
+[
+ [
+  "    await b.write(0x20, 0xABC54321)\n    start = len(b.frames)\n    await b.wait_frames(6)\n",
+  "    await b.write(0x20, 0xABC54321)\n    start = len(b.frames)\n    print('DBG B pushed: tick=%d cnt=%d frames=%d cur=%s wp=%s rp=%s empty=%s' % (b.ticks, int(dut.u2.cnt.value), len(b.frames), None if b.current_frame is None else len(b.current_frame), dut.u3.wp.value, dut.u3.rp.value, dut.u3.empty.value), flush=True)\n    _u = dut.u14.u0\n    _prev = None\n    _loads = 0\n    for _i in range(2048 * 2 + 200):\n        await b.step()\n        _c = int(dut.u2.cnt.value)\n        _st = (str(dut.u2.valid.value), str(dut.valid_s.value), str(_u.full_empty_r.value), str(_u.en_out_l.value), str(_u.en_out_l2.value), str(dut.u3.re.value), str(dut.u3.empty.value), str(dut.u3.rp.value), str(dut.u2.ld.value))\n        if _st != _prev or _c == 2:\n            print('DBG B tick=%d cnt=%d bitclk=%s valid=%s valid_s=%s fe_r=%s en_l=%s en_l2=%s re=%s empty=%s rp=%s ld=%s slt0_r=%s slt3_r=%s' % ((b.ticks, _c, dut.bit_clk_pad_i.value) + _st[:8] + (_st[8], dut.u0.slt0_r.value, dut.u0.slt3_r.value)), flush=True)\n        _prev = _st\n        if _c == 2 and int(dut.bit_clk_pad_i.value) == 1 and b.ticks % 8 == 5:\n            pass\n    await b.wait_frames(4)\n"
+ ],
+ [
+  "    found_sample = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n",
+  "    found_sample = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n        print('DBG B frame tag=%04x s1=%05x s2=%05x s3=%05x' % (out_tag, slots[0], slots[1], slots[2]), flush=True)\n"
+ ],
+ [
+  "    assert found_sample\n",
+  "    print('DBG B found_sample=%s' % found_sample, flush=True)\n    assert False, 'stop after probe'\n"
+ ]
+]

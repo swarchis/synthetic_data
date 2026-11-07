@@ -1,0 +1,8 @@
+{
+ "oc_ac97#8|reset_suspend_and_resume": [
+  [
+   "        if int(dut.sync_pad_o.value) == 0:\n",
+   "        if str(dut.sync_pad_o.value) != \"1\":\n"
+  ]
+ ]
+}

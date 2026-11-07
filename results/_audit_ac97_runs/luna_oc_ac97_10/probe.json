@@ -1,0 +1,12 @@
+{
+ "oc_ac97#10|ac97_top_behavior": [
+  [
+   "    assert int(dut.sync_pad_o.value) == 1",
+   "    p116 = f'@116 sync_pad_o={dut.sync_pad_o.value} sync_beat={dut.u2.sync_beat.value} sync_resume={dut.u2.sync_resume.value} res_cnt={dut.u2.res_cnt.value} frame_cnt={dut.u2.cnt.value} susp={dut.suspended_o.value} bclk={dut.bit_clk_pad_i.value} valid={dut.u2.valid.value}'\n    assert int(dut.sync_pad_o.value) == 1"
+  ],
+  [
+   "    assert int(dut.sync_pad_o.value) == 0",
+   "    assert False, 'PROBE ' + p116 + f' || @118 sync_pad_o={dut.sync_pad_o.value} sync_beat={dut.u2.sync_beat.value} sync_resume={dut.u2.sync_resume.value} res_cnt={dut.u2.res_cnt.value} frame_cnt={dut.u2.cnt.value} susp={dut.suspended_o.value} bclk={dut.bit_clk_pad_i.value} valid={dut.u2.valid.value}'"
+  ]
+ ]
+}

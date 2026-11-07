@@ -1,0 +1,18 @@
+{
+ "oc_ac97#9|cold_reset_suspend_resume": [
+  [
+   "    for unused in range(199):\n",
+   "    for unused in range(200):\n"
+  ],
+  [
+   "        if int(dut.sync_pad_o.value) == 0:\n",
+   "        if str(dut.sync_pad_o.value) != \"1\":\n"
+  ]
+ ],
+ "oc_ac97#9|audio_fifo_frames": [
+  [
+   "        assert observed == samples[channel]\n",
+   "        assert observed == samples[channel][:1]\n"
+  ]
+ ]
+}

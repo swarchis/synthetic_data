@@ -1,0 +1,10 @@
+[
+ [
+  "        d = self.d\n        reset = not int(d.rst_i.value)\n\n        # Bit edges are three ns before system rising edges. Each bit-clock\n        # half-period is four complete system periods.\n        await Timer(2, unit=\"ns\")\n",
+  "        d = self.d\n\n        # Bit edges are three ns before system rising edges. Each bit-clock\n        # half-period is four complete system periods.\n        await Timer(2, unit=\"ns\")\n        reset = not int(d.rst_i.value)\n"
+ ],
+ [
+  "    await b.write(4, 0x80000000 | (0x59 << 16) | 0x24e7)\n\n    saw_read_tag = False\n    last = None\n    for unused in range(6):\n        last = await b.frame()\n",
+  "    print('DBG before CRAC rd write n=%d c=%d bit=%d frames=%d txlen=%s cnt=%d ld=%s' % (b.n, b.c, b.bit, len(b.frames), None if b.tx_bits is None else len(b.tx_bits), int(b.d.u2.cnt.value), b.d.u2.ld.value), flush=True)\n    await b.write(4, 0x80000000 | (0x59 << 16) | 0x24e7)\n    print('DBG after CRAC rd write n=%d c=%d bit=%d frames=%d txlen=%s cnt=%d crac_rd=%s' % (b.n, b.c, b.bit, len(b.frames), None if b.tx_bits is None else len(b.tx_bits), int(b.d.u2.cnt.value), b.d.u15.crac_rd.value), flush=True)\n\n    saw_read_tag = False\n    last = None\n    for unused in range(6):\n        last = await b.frame()\n        print('DBG frame n=%d tag=%s s1=%s s2=%s crac=%s ints=%s' % (b.n, None if last[0] is None else hex(last[0]), None if last[1] is None else hex(last[1]), None if last[2] is None else hex(last[2]), b.d.u13.crac_r.value if hasattr(b.d.u13, 'crac_r') else '?', b.d.u13.ints_r.value if hasattr(b.d.u13,'ints_r') else '?'), flush=True)\n"
+ ]
+]

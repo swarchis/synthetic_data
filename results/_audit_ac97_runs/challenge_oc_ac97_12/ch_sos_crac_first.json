@@ -1,0 +1,10 @@
+[
+ [
+  "        for unused in range(2200):\n",
+  "        for unused in range(4400):\n"
+ ],
+ [
+  "    b.set_codec(tag=0)\n    # o3: 16-bit, o4: 18-bit, o6: 20-bit. All require a slot request.\n    await b.write(1, 0x000b0703)\n",
+  "    b.set_codec(tag=0)\n    await b.write(4, 0)\n    # o3: 16-bit, o4: 18-bit, o6: 20-bit. All require a slot request.\n    await b.write(1, 0x000b0703)\n"
+ ]
+]

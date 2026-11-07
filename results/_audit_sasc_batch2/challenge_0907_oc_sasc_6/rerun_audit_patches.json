@@ -1,0 +1,8 @@
+{
+  "oc_sasc#6|exercise_controller": [
+    ["    for byte in received:\n        await pop_rx(dut, model, byte)\n",
+     "    for byte in [0x00, 0xff, 0x5c, 0x75]:\n        await pop_rx(dut, model, byte)\n"],
+    ["    await pop_rx(dut, model, 0x69)\n",
+     "    await pop_rx(dut, model, 0xd1)\n"]
+  ]
+}

@@ -26,6 +26,7 @@ results.jsonl and summary.txt (grade). Both steps resume where they stopped.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -134,6 +135,8 @@ def build_prompt(unit, config):
     meta = json.loads((task_dir / "meta.json").read_text())
     rules = RULES.format(top=meta["top"], timeout=TIMEOUT)
     spec = (task_dir / "spec.md").read_text().strip()
+    if config.get("spec_file"):          # experiment: the same task and hidden bugs, another spec text
+        spec = (ROOT / config["spec_file"]).read_text().strip()
     if config.get("mode") == "suite":
         return meta, SUITE_PROMPT.format(rules=rules, spec=spec, top=meta["top"], header=header(task_dir),
                                          skeleton=skeleton(task_dir))
@@ -203,6 +206,14 @@ def cmd_ask(args, ap):
                   "seeds": args.seeds, "per_seed": args.per_seed, "samples": args.samples,
                   "max_output": args.max_output,
                   "price_in": args.price_in, "price_out": args.price_out, "budget": args.budget}
+        if args.spec_file:
+            if not suite or not args.seeds or "," in args.seeds:
+                ap.error("--spec-file needs --mode suite and exactly one seed in --seeds")
+            spec_path = (ROOT / args.spec_file).resolve()
+            if ROOT.resolve() not in spec_path.parents or not spec_path.is_file():
+                ap.error("--spec-file must be a file inside the repository")
+            config["spec_file"] = str(spec_path.relative_to(ROOT.resolve()))
+            config["spec_sha256"] = hashlib.sha256(spec_path.read_bytes()).hexdigest()
         run_dir = None
     missing = [f for f, k in (("--price-in", "price_in"), ("--price-out", "price_out"), ("--budget", "budget"))
                if config.get(k) is None]
@@ -213,6 +224,10 @@ def cmd_ask(args, ap):
     if args.yes and not os.environ.get("OPENAI_API_KEY"):
         ap.error("OPENAI_API_KEY is not set (in Docker, add: --env-file .env)")
 
+    if config.get("spec_file"):
+        digest = hashlib.sha256((ROOT / config["spec_file"]).read_bytes()).hexdigest()
+        if digest != config["spec_sha256"]:
+            ap.error(f"{config['spec_file']} changed since this run started")
     units = pick_units(config)
     rows = read_rows(run_dir / "answers.jsonl") if run_dir else []
     done = {r["task_id"]: r for r in rows if r["status"] != "error"}
@@ -364,8 +379,10 @@ def summarize_suites(run_dir, rows, config, answers, mutants):
              f"score      {100 * mean:.1f}% mean over {len(rows)} suites (strict: 0 unless the suite passes golden)",
              f"partial    {100 * pmean:.1f}% mean (tests that fail golden dropped, the rest still count)",
              f"outcomes   " + ", ".join(f"{k} {v}" for k, v in Counter(r["status"] for r in rows).most_common()),
-             f"cost       ${cost:.4f} (prices in/out per 1M: ${config['price_in']} / ${config['price_out']})",
-             "", "by seed (strict mean; partial mean; each suite strict/partial; mutants)"]
+             f"cost       ${cost:.4f} (prices in/out per 1M: ${config['price_in']} / ${config['price_out']})"]
+    if config.get("spec_file"):
+        lines.append(f"spec       {config['spec_file']} shown instead of the seed's spec.md (sha256 {config['spec_sha256'][:12]})")
+    lines += ["", "by seed (strict mean; partial mean; each suite strict/partial; mutants)"]
     by_seed = defaultdict(list)
     for r in rows:
         by_seed[r["seed"]].append(r)
@@ -428,6 +445,8 @@ def main():
     a.add_argument("--tasks", default=str(ROOT / "tasks"))
     a.add_argument("--results-dir", default=str(ROOT / "results"))
     a.add_argument("--resume")
+    a.add_argument("--spec-file", help="suite mode, one seed: show this spec (a repo-relative path) instead of the "
+                   "seed's spec.md; grading is unchanged (same golden design and hidden bugs)")
     a.add_argument("--yes", action="store_true")
     g = sub.add_parser("grade")
     g.add_argument("run_dir")

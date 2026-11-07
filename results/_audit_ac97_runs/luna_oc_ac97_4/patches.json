@@ -1,0 +1,5 @@
+{
+  "oc_ac97#4|wishbone_registers_and_address_decoding": [
+    ["    assert await wb_access(dut, 4) == crac_command\n", "    assert await wb_access(dut, 4) == 0x80250000\n"]
+  ]
+}

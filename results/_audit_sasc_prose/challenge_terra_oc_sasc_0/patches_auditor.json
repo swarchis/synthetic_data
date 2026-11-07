@@ -1,0 +1,20 @@
+{
+ "oc_sasc#0|transmit_fifo_flags_and_reset": [
+  [
+   "    await Timer(1, unit=\"ns\")\n    assert int(dut.full_o.value) == 0",
+   "    await Timer(1, unit=\"ns\")\n    assert int(dut.full_o.value) == 1"
+  ]
+ ],
+ "oc_sasc#0|transmit_and_loopback": [
+  [
+   "        bit_cycles = 4 * (div0 + 2) * div1\n        await reset(dut, div0, div1, loop=1, cts=1)",
+   "        bit_cycles = 4 * (div0 + 2) * (div1 + (div0 < 2))\n        await reset(dut, div0, div1, loop=1, cts=1)"
+  ]
+ ],
+ "oc_sasc#0|receive_patterns_and_baud_settings": [
+  [
+   "        await reset(dut, div0, div1)\n        bit_cycles = 4 * (div0 + 2) * div1",
+   "        await reset(dut, div0, div1)\n        bit_cycles = 4 * (div0 + 2) * (div1 + (div0 < 2))"
+  ]
+ ]
+}

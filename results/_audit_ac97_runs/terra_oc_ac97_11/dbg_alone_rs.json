@@ -1,0 +1,1 @@
+{"oc_ac97#11|receive_samples/mode=0": [["@cocotb.parametrize(\"mode\", [0, 1, 2])", "@cocotb.parametrize(mode=[0, 1, 2])"], ["    link = Link(dut)\n    await link.run(3 * 256, invalid)", "    link = Link(dut)\n    dut._log.info(f'DBGRS out_slt2={dut.out_slt2.value} crac_out={dut.crac_out.value}')\n    await link.run(3 * 256, invalid)"]]}

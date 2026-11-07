@@ -1,0 +1,9 @@
+35:COMPILE_ARGS += -f $(SIM_BUILD)/cmds.f
+38:    COMPILE_ARGS += $(addprefix -I, $(VERILOG_INCLUDE_DIRS))
+45:    COMPILE_ARGS += -s cocotb_iverilog_dump
+54:	$(CMD) -o $(SIM_BUILD)/sim.vvp $(TOPMODULE_ARG) -g2012 $(COMPILE_ARGS) $(EXTRA_ARGS) $(VERILOG_SOURCES)
+MISMATCH t=10331000 cyc=1032 (neg+1) mutant=000000000007 golden=000000000005 rst=1
+MISMATCH t=10336000 cyc=1032 (pos+1) mutant=000000000007 golden=000000000005 rst=1
+MISMATCH t=10341000 cyc=1033 (neg+1) mutant=000000000007 golden=000000000005 rst=1
+MISMATCH t=10346000 cyc=1033 (pos+1) mutant=801900000007 golden=801900000005 rst=1
+SUMMARY seed=107 cycles=60000 polA=1 polB=0 polC=0 quiet=2500 pBmask=31 mismatches=64

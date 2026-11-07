@@ -1,0 +1,96 @@
+RST before rst falls: full_o=1 empty_o=1 tx wp=0 rp=0 gb=1
+RST 1 ns after rst falls, clk=1 (no rising edge yet): full_o=1 empty_o=1 tx wp=0 rp=0 gb=1
+RST after 1st rising edge in reset: full_o=0 gb=0
+RST after 2nd rising edge in reset: full_o=0 gb=0
+PERIOD div0=1 div1=3: oversampling-tick spacing [12], bit-tick spacing [48], txd_o runs from start bit [48, 48, 48, 48, 48, 48, 48, 48, 48] | suite assumed 36
+PERIOD div0=7 div1=5: oversampling-tick spacing [45], bit-tick spacing [180], txd_o runs from start bit [180, 180, 180, 180, 180, 180, 180, 180, 180] | suite assumed 180
+PERIOD div0=3 div1=4: oversampling-tick spacing [20], bit-tick spacing [80], txd_o runs from start bit [80, 80, 80, 80, 80, 80, 80, 80, 80] | suite assumed 80
+RX rule=suite div=(1,3) period=36 byte=55 stop=1: at pop empty_o=0 dout_o=55 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+DPLL (1,3) 0xAA period 36: +4 x4: dpll=3 change=1
+DPLL (1,3) 0xAA period 36: +16 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +28 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +40 x4: dpll=0 change=0
+DPLL (1,3) 0xAA period 36: +43 strobe: rx_go=1 rx_bit_cnt=0 line=0
+DPLL (1,3) 0xAA period 36: +52 x4: dpll=1 change=0
+DPLL (1,3) 0xAA period 36: +64 x4: dpll=2 change=0
+DPLL (1,3) 0xAA period 36: +76 x4: dpll=3 change=1
+DPLL (1,3) 0xAA period 36: +88 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +100 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +112 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +124 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +136 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +148 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +160 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +172 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +184 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +196 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +208 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +220 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +232 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +244 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +256 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +268 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +280 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +292 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +304 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +316 x4: dpll=0 change=1
+DPLL (1,3) 0xAA period 36: +328 x4: dpll=0 change=0
+DPLL (1,3) 0xAA period 36: +331 strobe: rx_go=1 rx_bit_cnt=1 line=1
+DPLL (1,3) 0xAA period 36: +340 x4: dpll=1 change=0
+DPLL (1,3) 0xAA period 36: +352 x4: dpll=2 change=0
+DPLL (1,3) 0xAA period 36: +364 x4: dpll=3 change=0
+DPLL (1,3) 0xAA period 36: +376 x4: dpll=0 change=0
+DPLL (1,3) 0xAA period 36: +379 strobe: rx_go=1 rx_bit_cnt=2 line=1
+DPLL (1,3) 0xAA period 36: +388 x4: dpll=1 change=0
+DPLL (1,3) 0xAA period 36: +400 x4: dpll=2 change=0
+DPLL (1,3) 0xAA period 36: +412 x4: dpll=3 change=0
+DPLL (1,3) 0xAA period 36: +424 x4: dpll=0 change=0
+DPLL (1,3) 0xAA period 36: +427 strobe: rx_go=1 rx_bit_cnt=3 line=1
+RX rule=suite div=(1,3) period=36 byte=aa stop=1: at pop empty_o=1 dout_o=XXXXXXXX rts_o=0 -> suite's pop_rx FAILS
+RX    after pop+3: empty_o=0 rts_o=0 (suite expects 1, 0)
+RX rule=suite div=(1,3) period=36 byte=3c stop=0: at pop empty_o=0 dout_o=XXXXXXXX rts_o=1 -> suite's pop_rx FAILS
+RX    after pop+3: empty_o=0 rts_o=0 (suite expects 1, 0)
+RX rule=suite div=(1,3) period=36 byte=80 stop=1: at pop empty_o=0 dout_o=XXXXXXXX rts_o=1 -> suite's pop_rx FAILS
+RX    after pop+3: empty_o=0 rts_o=0 (suite expects 1, 0)
+RX rule=suite div=(7,5) period=180 byte=55 stop=1: at pop empty_o=0 dout_o=55 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=suite div=(7,5) period=180 byte=aa stop=1: at pop empty_o=0 dout_o=aa rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=suite div=(7,5) period=180 byte=3c stop=0: at pop empty_o=0 dout_o=3c rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=suite div=(7,5) period=180 byte=80 stop=1: at pop empty_o=0 dout_o=80 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=suite div=(3,4) period=80 byte=55 stop=1: at pop empty_o=0 dout_o=55 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=suite div=(3,4) period=80 byte=aa stop=1: at pop empty_o=0 dout_o=aa rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=suite div=(3,4) period=80 byte=3c stop=0: at pop empty_o=0 dout_o=3c rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=suite div=(3,4) period=80 byte=80 stop=1: at pop empty_o=0 dout_o=80 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(1,3) period=48 byte=55 stop=1: at pop empty_o=0 dout_o=55 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(1,3) period=48 byte=aa stop=1: at pop empty_o=0 dout_o=aa rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(1,3) period=48 byte=3c stop=0: at pop empty_o=0 dout_o=3c rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(1,3) period=48 byte=80 stop=1: at pop empty_o=0 dout_o=80 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(7,5) period=180 byte=55 stop=1: at pop empty_o=0 dout_o=55 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(7,5) period=180 byte=aa stop=1: at pop empty_o=0 dout_o=aa rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(7,5) period=180 byte=3c stop=0: at pop empty_o=0 dout_o=3c rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(7,5) period=180 byte=80 stop=1: at pop empty_o=0 dout_o=80 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(3,4) period=80 byte=55 stop=1: at pop empty_o=0 dout_o=55 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(3,4) period=80 byte=aa stop=1: at pop empty_o=0 dout_o=aa rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(3,4) period=80 byte=3c stop=0: at pop empty_o=0 dout_o=3c rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+RX rule=corrected div=(3,4) period=80 byte=80 stop=1: at pop empty_o=0 dout_o=80 rts_o=0 -> suite's pop_rx OK
+RX    after pop+3: empty_o=1 rts_o=0 (suite expects 1, 0)
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                    416915.00           0.46     909375.38  **

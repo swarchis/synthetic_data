@@ -1,0 +1,7 @@
+SIM ?= icarus
+TOPLEVEL_LANG = verilog
+VERILOG_SOURCES = $(CURDIR)/../../designs/oc_sasc/sasc_sys.v
+TOPLEVEL = sasc_sys
+COCOTB_TEST_MODULES = check_model_sasc
+SIM_BUILD ?= /tmp/sim_build_check_sasc
+include $(shell cocotb-config --makefiles)/Makefile.sim

@@ -1,0 +1,14 @@
+{
+ "oc_sasc#8|reset_and_loopback_byte": [
+  [
+   "    await wait_cycles(dut, 600)\n",
+   "    _x4 = _ce = _tl = 0\n    for _ in range(600):\n        await FallingEdge(dut.clk)\n        _x4 += int(dut.brg.sio_ce_x4.value); _ce += int(dut.brg.sio_ce.value); _tl += int(dut.txd_o.value) == 0\n    assert False, f\"PROBE600 sio_ce_x4={_x4} sio_ce={_ce} txd_low={_tl} full_o={int(dut.full_o.value)} empty_o={int(dut.empty_o.value)} br_clr={dut.brg.br_clr.value} br_cnt={int(dut.brg.br_cnt.value)} ps_clr={dut.brg.ps_clr.value} tx_bit_cnt={int(dut.u0.tx_bit_cnt.value)} txf_empty_r={dut.u0.txf_empty_r.value}\"\n"
+  ]
+ ],
+ "oc_sasc#8|tx_full_cts_and_four_byte_loopback": [
+  [
+   "    await wait_cycles(dut, 1800)\n",
+   "    _x4 = _ce = _tl = 0\n    for _ in range(1800):\n        await FallingEdge(dut.clk)\n        _x4 += int(dut.brg.sio_ce_x4.value); _ce += int(dut.brg.sio_ce.value); _tl += int(dut.txd_o.value) == 0\n    assert False, f\"PROBE1800 sio_ce_x4={_x4} sio_ce={_ce} txd_low={_tl} full_o={int(dut.full_o.value)} empty_o={int(dut.empty_o.value)} br_clr={dut.brg.br_clr.value} br_cnt={int(dut.brg.br_cnt.value)} ps_clr={dut.brg.ps_clr.value} tx_bit_cnt={int(dut.u0.tx_bit_cnt.value)} txf_empty_r={dut.u0.txf_empty_r.value}\"\n"
+  ]
+ ]
+}

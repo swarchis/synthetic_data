@@ -1,0 +1,34 @@
+##### p0_original
+fail  oc_sasc#6        transmit_fifo_cts_and_loopback           0 patch(es)
+                                                               AssertionError: receive FIFO did not become full before the cycle limit
+fail  oc_sasc#6        receive_fifo_full_drops_new_byte         0 patch(es)
+                                                               AssertionError: receive FIFO did not become full before the cycle limit
+0/2 failing tests pass on golden after their patches
+##### p1_div1_1
+pass  oc_sasc#6        transmit_fifo_cts_and_loopback           1 patch(es)
+pass  oc_sasc#6        receive_fifo_full_drops_new_byte         1 patch(es)
+2/2 failing tests pass on golden after their patches
+##### p2_div0_5_div1_0
+fail  oc_sasc#6        transmit_fifo_cts_and_loopback           1 patch(es)
+                                                               AssertionError: receive FIFO did not become full before the cycle limit
+fail  oc_sasc#6        receive_fifo_full_drops_new_byte         1 patch(es)
+                                                               AssertionError: receive FIFO did not become full before the cycle limit
+0/2 failing tests pass on golden after their patches
+##### p3_div0_1_div1_0
+fail  oc_sasc#6        transmit_fifo_cts_and_loopback           1 patch(es)
+                                                               AssertionError: receive FIFO did not become full before the cycle limit
+fail  oc_sasc#6        receive_fifo_full_drops_new_byte         1 patch(es)
+                                                               AssertionError: receive FIFO did not become full before the cycle limit
+0/2 failing tests pass on golden after their patches
+##### p4_div1_2
+pass  oc_sasc#6        transmit_fifo_cts_and_loopback           1 patch(es)
+pass  oc_sasc#6        receive_fifo_full_drops_new_byte         1 patch(es)
+2/2 failing tests pass on golden after their patches
+##### p5_div1_3
+pass  oc_sasc#6        transmit_fifo_cts_and_loopback           1 patch(es)
+pass  oc_sasc#6        receive_fifo_full_drops_new_byte         1 patch(es)
+2/2 failing tests pass on golden after their patches
+##### p6_div0_1_div1_1
+pass  oc_sasc#6        transmit_fifo_cts_and_loopback           2 patch(es)
+pass  oc_sasc#6        receive_fifo_full_drops_new_byte         2 patch(es)
+2/2 failing tests pass on golden after their patches

@@ -1,0 +1,12 @@
+{
+ "oc_sasc#7|serial_fifo_loopback": [
+  [
+   "    dut.rst.value = 1\n    await settle(dut, 20)\n",
+   "    dut.rst.value = 1\n    dut.brg.br_clr.value = 0\n    _d = {'cyc': 0, 'x4': 0, 'ce': 0, 'first_x4': None, 'first_ce': None, 'r0': None}\n    async def _mon():\n        while True:\n            await RisingEdge(dut.clk)\n            _d['cyc'] += 1\n            if _d['r0'] is None:\n                _d['r0'] = (int(dut.brg.ps.value), int(dut.brg.ps_clr.value), int(dut.brg.br_cnt.value), int(dut.brg.br_clr.value), int(dut.brg.cnt.value))\n            if int(dut.brg.sio_ce_x4.value):\n                _d['x4'] += 1\n                if _d['first_x4'] is None: _d['first_x4'] = _d['cyc']\n            if int(dut.brg.sio_ce.value):\n                _d['ce'] += 1\n                if _d['first_ce'] is None: _d['first_ce'] = _d['cyc']\n    cocotb.start_soon(_mon())\n    _rx = []\n    _ld = [0]\n    async def _mon2():\n        while True:\n            await RisingEdge(dut.clk)\n            if str(dut.u0.rx_we.value) == '1': _rx.append(str(dut.u0.rxr.value))\n            if str(dut.u0.load_e.value) == '1': _ld[0] += 1\n    cocotb.start_soon(_mon2())\n    await settle(dut, 20)\n"
+  ],
+  [
+   "    assert int(dut.empty_o.value) == 0\n    assert int(dut.full_o.value) == 0\n    assert int(dut.rts_o.value) == 1\n",
+   "    assert _ld[0] == 5, _ld\n    assert len(_rx) == 2 and _rx[0][:8] == '00000000' and _rx[1][:8] == '00111001', _rx\n    assert str(dut.empty_o.value) == '0' and str(dut.rts_o.value) == '0' and str(dut.full_o.value) == '0'\n    assert int(dut.u0.rx_fifo.wp.value) == 2 and int(dut.u0.rx_fifo.rp.value) == 0 and int(dut.u0.rx_fifo.gb.value) == 0\n    return\n"
+  ]
+ ]
+}

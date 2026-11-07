@@ -1,0 +1,10 @@
+                                                            assert int(d.wb_data_o.value) == self.expected_data, (
+                                                        AssertionError: Registered read mismatch: expected 00000000, got 80400000
+                                                        assert 2151677952 == 0
+                                                        ** test_dut.wishbone_registers_and_handshake                  FAIL        5100.00           0.02     217490.57  **
+                                                        ** test_dut.reset_suspend_and_resume                          PASS        7041.00           0.02     304340.78  **
+                                                        ** test_dut.fifo_thresholds_dma_and_sticky_interrupts         PASS       44040.00           0.15     293320.12  **
+                                                        ** test_dut.serial_output_samples_requests_and_pointer_wrap   PASS      414920.00           1.45     286355.27  **
+                                                        ** test_dut.serial_input_packing_and_codec_reads              PASS      430470.00           1.48     291395.14  **
+                                                        ** TESTS=5 PASS=4 FAIL=1 SKIP=0                                         901571.00           3.12     288569.55  **
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

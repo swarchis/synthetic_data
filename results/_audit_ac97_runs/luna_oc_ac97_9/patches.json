@@ -1,0 +1,14 @@
+{
+ "oc_ac97#9|fifo_level_interrupt_and_dma": [
+  [
+   "    assert int(dut.int_o.value) == 0\n    assert (int(dut.dma_req_o.value) & 1) == 0",
+   "    assert int(dut.int_o.value) == 0\n    assert (int(dut.dma_req_o.value) & 1) == 1"
+  ]
+ ],
+ "oc_ac97#9|cold_reset_timing_and_request": [
+  [
+   "    # fifth tick. Check both sides of that boundary.\n    await ClockCycles(dut.clk_i, 240)\n    assert int(dut.ac97_reset_pad_o_.value) == 0\n    await ClockCycles(dut.clk_i, 20)\n",
+   "    # fifth tick. Check both sides of that boundary.\n    await ClockCycles(dut.clk_i, 190)\n    assert int(dut.ac97_reset_pad_o_.value) == 0\n    await ClockCycles(dut.clk_i, 20)\n"
+  ]
+ ]
+}

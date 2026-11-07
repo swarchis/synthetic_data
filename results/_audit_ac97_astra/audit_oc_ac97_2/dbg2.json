@@ -1,0 +1,14 @@
+[
+  ["            if self.model is not None:\n                self.model.before(d)\n\n            await Timer(5, unit=\"ns\")\n            d.clk_i.value = 1\n",
+   "            await Timer(5, unit=\"ns\")\n            if self.model is not None:\n                self.model.before(d)\n            d.clk_i.value = 1\n"],
+  ["    def before(self, d):\n        reset = not int(d.rst_i.value)\n",
+   "    def before(self, d):\n        self.n = getattr(self, 'n', 0) + 1\n        self.hist = getattr(self, 'hist', [])\n        self.hist.append('n=%d rst=%s cyc=%s stb=%s we=%s adr=%08x din=%08x ack_m=%d rd1=%d rd2=%d wr1=%d wr2=%d pend=%d sel=%d reg=%s' % (self.n, d.rst_i.value, d.wb_cyc_i.value, d.wb_stb_i.value, d.wb_we_i.value, int(d.wb_addr_i.value), int(d.wb_data_i.value), self.ack, self.rd1, self.rd2, self.wr1, self.wr2, self.pending, self.selector, [hex(x) for x in self.reg]))\n        self.hist = self.hist[-14:]\n        reset = not int(d.rst_i.value)\n"],
+  ["    def check(self, d):\n",
+   "    def check(self, d):\n        if int(d.wb_data_o.value) != self.expected_data or int(d.wb_ack_o.value) != self.ack:\n            print('DBG PHASE', PHASE[0], flush=True)\n            for h in self.hist: print('DBG', h, flush=True)\n            print('DBG dut data=%08x ack=%s model exp=%08x ack=%d' % (int(d.wb_data_o.value), d.wb_ack_o.value, self.expected_data, self.ack), flush=True)\n"],
+  ["def disabled_config_data(rng):\n",
+   "PHASE = ['init']\n\n\ndef disabled_config_data(rng):\n"],
+  ["    # Free-running registered read data, aliases, and the retained mux selector.\n",
+   "    PHASE[0] = 'alias'\n    # Free-running registered read data, aliases, and the retained mux selector.\n"],
+  ["    legal_words = [w for w in range(32) if w not in (14, 15, 16)]\n    for iteration in range(1900):\n",
+   "    legal_words = [w for w in range(32) if w not in (14, 15, 16)]\n    for iteration in range(1900):\n        PHASE[0] = 'random it=%d' % iteration\n"]
+]

@@ -1,0 +1,16 @@
+{
+ "oc_ac97#10|cold_reset_and_suspend": [
+  [
+   "    await Clock(dut.bit_clk_pad_i, 80, unit=\"ns\").start()\n",
+   "    while True:\n        dut.bit_clk_pad_i.value = 1\n        await Timer(40, unit=\"ns\")\n        dut.bit_clk_pad_i.value = 0\n        await Timer(40, unit=\"ns\")\n"
+  ],
+  [
+   "    bit_task.cancel()\n    await sys_cycles(dut, 50)\n",
+   "    bit_task.cancel()\n    seen = []\n    susp = []\n    syn = []\n    for unused in range(50):\n        await RisingEdge(dut.clk_i)\n        await Timer(1, unit=\"ns\")\n        seen.append(int(dut.bit_clk_pad_i.value))\n        susp.append(int(dut.suspended_o.value))\n        syn.append(int(dut.sync_pad_o.value))\n"
+  ],
+  [
+   "    assert 190 <= high_cycles <= 255\n",
+   "    assert False, \"PROBE_D bitclk=%s susp=%s sync=%s first_susp_edge=%d high_cycles=%d\" % (\"\".join(str(v) for v in seen), \"\".join(str(v) for v in susp), \"\".join(str(v) for v in syn), susp.index(1) + 1, high_cycles)\n"
+  ]
+ ]
+}

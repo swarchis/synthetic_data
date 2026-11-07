@@ -1,0 +1,6 @@
+{
+  "oc_ac97#2|fifo_thresholds_dma_and_sticky_interrupts": [
+    ["                        (self.tx_acc << 1) | int(d.sdata_pad_o.value)\n",
+     "                        (self.tx_acc << 1) | (int(d.sdata_pad_o.value) if d.sdata_pad_o.value.is_resolvable else 0)\n"]
+  ]
+}

@@ -1,0 +1,16 @@
+RST_ASSERT cyc=541 rdd1=1 crac_rd=1 rdd2=1 rdd3=0 valid_s=0
+RST_RELEASE cyc=544 age=3 smart=1 valid_pe=1 m.rdd1=1
+PROP_ATTEMPT t=545500 cyc=545 PRE-EDGE: golden rdd1=0 crac_rd=0 | mutant rdd1=1 crac_rd=0 valid_pe=1 crac_we_r=0 crac_out31=0
+PROP_ATTEMPT t=545600 POST-EDGE: golden rdd1=0 crac_rd=0 rdd2=0 rdd3=0 | mutant rdd1=0 crac_rd=0 rdd2=0 rdd3=0
+RST_ASSERT cyc=570 rdd1=1 crac_rd=1 rdd2=1 rdd3=0 valid_s=0
+RST_RELEASE cyc=574 age=4 smart=1 valid_pe=1 m.rdd1=1
+PROP_ATTEMPT t=575500 cyc=575 PRE-EDGE: golden rdd1=0 crac_rd=0 | mutant rdd1=1 crac_rd=0 valid_pe=1 crac_we_r=0 crac_out31=0
+PROP_ATTEMPT t=575600 POST-EDGE: golden rdd1=0 crac_rd=0 rdd2=0 rdd3=0 | mutant rdd1=0 crac_rd=0 rdd2=0 rdd3=0
+RST_ASSERT cyc=707 rdd1=0 crac_rd=1 rdd2=0 rdd3=0 valid_s=1
+--
+RST_ASSERT cyc=1309 rdd1=1 crac_rd=1 rdd2=1 rdd3=0 valid_s=0
+RST_RELEASE cyc=1312 age=3 smart=1 valid_pe=1 m.rdd1=1
+PROP_ATTEMPT t=1313500 cyc=1313 PRE-EDGE: golden rdd1=0 crac_rd=0 | mutant rdd1=1 crac_rd=0 valid_pe=1 crac_we_r=0 crac_out31=0
+PROP_ATTEMPT t=1313600 POST-EDGE: golden rdd1=0 crac_rd=0 rdd2=0 rdd3=0 | mutant rdd1=0 crac_rd=0 rdd2=0 rdd3=0
+RST_ASSERT cyc=1841 rdd1=1 crac_rd=1 rdd2=1 rdd3=0 valid_s=0
+RESULT seed=7 cycles=40000 mismatches=0 | resets=95 targeted=84 rst_while_rdd1=85 rst_while_crac_rd=95 rst_while_rdd2or3=85 | releases=96 smart_rel_on_vpe=86 rel_with_stale_rdd1=85 prop_attempt(rdd1&valid_pe,first edge)=85 stale_rdd1_with_rd_set=0 | rdd1_persist_after_first_edge=0 internal_cra_diffs=0 | rd_cmds=3280 rd_done=0 wr_done=75 acks=11854 susp_cycles=0

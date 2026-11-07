@@ -1,0 +1,18 @@
+[
+ [
+  "import cocotb\n",
+  "import cocotb\nfrom cocotb.utils import get_sim_time\n"
+ ],
+ [
+  "\n@cocotb.test()\nasync def transmit_frames(dut):\n    await initialize(dut)\n",
+  "\n\nasync def _mon(dut):\n    from cocotb.triggers import RisingEdge, ReadOnly, First\n    while True:\n        t = await First(RisingEdge(dut.clk_i), RisingEdge(dut.bit_clk_pad_i))\n        await ReadOnly()\n        which = \"BCLK\" if t is not None and str(dut.bit_clk_pad_i.value) == \"1\" and str(dut.clk_i.value) != \"1\" else \"clk\"\n        c = dut.u2.cnt.value\n        if not c.is_resolvable:\n            continue\n        ci = int(c)\n        if ci >= 254 or ci <= 3 or 57 <= ci <= 61 or 17 <= ci <= 20:\n            dut._log.info(f\"MON {which} t={get_sim_time('ns')} cnt={ci} valid={dut.u2.valid.value} vs1={dut.valid_s1.value} vs={dut.valid_s.value} ld={dut.u2.ld.value} en_l={dut.u14.u0.en_out_l.value} en_l2={dut.u14.u0.en_out_l2.value} fe_r={dut.u14.u0.full_empty_r.value} empty={dut.u3.empty.value} wp={dut.u3.wp.value} rp={dut.u3.rp.value} re={dut.o3_re.value} slt3={dut.u3.dout.value} crdy={dut.in_slt0.value[15] if dut.in_slt0.value.is_resolvable else dut.in_slt0.value}\")\n\n\n@cocotb.test()\nasync def transmit_frames(dut):\n    await initialize(dut)\n    cocotb.start_soon(_mon(dut))\n"
+ ],
+ [
+  "                self.partial.append(value(dut.sdata_pad_o))",
+  "                s = str(dut.sdata_pad_o.value)\n                if s not in ('0', '1'):\n                    dut._log.info(f'XBIT frame={len(self.frames)} j={j} val={s}')\n                self.partial.append(int(s) if s in ('0', '1') else 0)"
+ ],
+ [
+  "        tag = field(frame, 0, 16)\n",
+  "        tag = field(frame, 0, 16)\n        dut._log.info(f'FRAME tag={tag:04x} s1={field(frame,16,20):05x} s2={field(frame,36,20):05x} s3={field(frame,56,20):05x}')\n"
+ ]
+]

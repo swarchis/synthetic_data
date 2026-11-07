@@ -1,0 +1,14 @@
+[
+ [
+  "    await b.write(0x20, 0xABC54321)\n",
+  "    await b.write(0x20, 0xABC54321)\n    await b.write(0x20, 0x00012345)\n"
+ ],
+ [
+  "    found_sample = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n",
+  "    found_sample = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n        print('DBG frame tag=%04x s3=%05x' % (out_tag, slots[2]), flush=True)\n"
+ ],
+ [
+  "    assert found_sample\n",
+  "    print('DBG found_sample=%s' % found_sample, flush=True)\n    assert False, 'stop after probe'\n"
+ ]
+]

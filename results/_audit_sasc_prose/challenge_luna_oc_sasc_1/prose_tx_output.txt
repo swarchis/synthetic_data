@@ -1,0 +1,39 @@
+######## div0=1 div1=0  (64 power-up seeds; long horizon 5000 cycles past each window)
+  literal           test1 reset_and_transmit_frame    seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'line69_passes': False, 'os_ticks': 0, 'pre_line69_txd_checks_pass': True, 'rises': 0, 'txd0_at_iteration': None}
+  literal           test2 transmit_fifo_full_and_cts  seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'full0_at_iteration': None, 'line118_passes': False, 'os_ticks': 0, 'pre_line118_checks_pass': True, 'rises': 0}
+  f2_reset          test1 reset_and_transmit_frame    seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'line69_passes': False, 'os_ticks': 1, 'pre_line69_txd_checks_pass': True, 'rises': 1, 'txd0_at_iteration': None}
+  f2_reset          test2 transmit_fifo_full_and_cts  seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'full0_at_iteration': None, 'line118_passes': False, 'os_ticks': 1, 'pre_line118_checks_pass': True, 'rises': 1}
+  f1f2_reset        test1 reset_and_transmit_frame    seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'line69_passes': False, 'os_ticks': 1, 'pre_line69_txd_checks_pass': True, 'rises': 1, 'txd0_at_iteration': None}
+  f1f2_reset        test2 transmit_fifo_full_and_cts  seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'full0_at_iteration': None, 'line118_passes': False, 'os_ticks': 1, 'pre_line118_checks_pass': True, 'rises': 1}
+  gated_clear       test1 reset_and_transmit_frame    seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'line69_passes': False, 'os_ticks': 0, 'pre_line69_txd_checks_pass': True, 'rises': 0, 'txd0_at_iteration': None}
+  gated_clear       test2 transmit_fifo_full_and_cts  seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'full0_at_iteration': None, 'line118_passes': False, 'os_ticks': 0, 'pre_line118_checks_pass': True, 'rises': 0}
+  f2_reset+gated    test1 reset_and_transmit_frame    seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'line69_passes': False, 'os_ticks': 1, 'pre_line69_txd_checks_pass': True, 'rises': 1, 'txd0_at_iteration': None}
+  f2_reset+gated    test2 transmit_fifo_full_and_cts  seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'full0_at_iteration': None, 'line118_passes': False, 'os_ticks': 1, 'pre_line118_checks_pass': True, 'rises': 1}
+  f1f2_reset+gated  test1 reset_and_transmit_frame    seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'line69_passes': False, 'os_ticks': 1, 'pre_line69_txd_checks_pass': True, 'rises': 1, 'txd0_at_iteration': None}
+  f1f2_reset+gated  test2 transmit_fifo_full_and_cts  seeds= 64 {'bit_ticks': 0, 'frame_starts': 0, 'full0_at_iteration': None, 'line118_passes': False, 'os_ticks': 1, 'pre_line118_checks_pass': True, 'rises': 1}
+######## div0=1 div1=1  (32 power-up seeds; long horizon 2000 cycles past each window)
+  literal           test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 6, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 24, 'pre_line69_txd_checks_pass': True, 'rises': 24, 'txd0_at_iteration': 41}
+  literal           test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 4, 'frame_starts': 1, 'full0_at_iteration': 7, 'line118_passes': True, 'os_ticks': 16, 'pre_line118_checks_pass': True, 'rises': 16}
+  f2_reset          test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 6, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 24, 'pre_line69_txd_checks_pass': True, 'rises': 24, 'txd0_at_iteration': 41}
+  f2_reset          test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 4, 'frame_starts': 1, 'full0_at_iteration': 7, 'line118_passes': True, 'os_ticks': 16, 'pre_line118_checks_pass': True, 'rises': 16}
+  f1f2_reset        test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 6, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 24, 'pre_line69_txd_checks_pass': True, 'rises': 24, 'txd0_at_iteration': 41}
+  f1f2_reset        test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 4, 'frame_starts': 1, 'full0_at_iteration': 7, 'line118_passes': True, 'os_ticks': 16, 'pre_line118_checks_pass': True, 'rises': 16}
+  gated_clear       test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 6, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 24, 'pre_line69_txd_checks_pass': True, 'rises': 24, 'txd0_at_iteration': 41}
+  gated_clear       test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 4, 'frame_starts': 1, 'full0_at_iteration': 7, 'line118_passes': True, 'os_ticks': 16, 'pre_line118_checks_pass': True, 'rises': 16}
+  f2_reset+gated    test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 6, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 24, 'pre_line69_txd_checks_pass': True, 'rises': 24, 'txd0_at_iteration': 41}
+  f2_reset+gated    test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 4, 'frame_starts': 1, 'full0_at_iteration': 7, 'line118_passes': True, 'os_ticks': 16, 'pre_line118_checks_pass': True, 'rises': 16}
+  f1f2_reset+gated  test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 6, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 24, 'pre_line69_txd_checks_pass': True, 'rises': 24, 'txd0_at_iteration': 41}
+  f1f2_reset+gated  test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 4, 'frame_starts': 1, 'full0_at_iteration': 7, 'line118_passes': True, 'os_ticks': 16, 'pre_line118_checks_pass': True, 'rises': 16}
+######## div0=2 div1=1  (32 power-up seeds; long horizon 2000 cycles past each window)
+  literal           test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 8, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 32, 'pre_line69_txd_checks_pass': True, 'rises': 32, 'txd0_at_iteration': 28}
+  literal           test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 6, 'frame_starts': 1, 'full0_at_iteration': 10, 'line118_passes': True, 'os_ticks': 24, 'pre_line118_checks_pass': True, 'rises': 24}
+  f2_reset          test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 8, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 32, 'pre_line69_txd_checks_pass': True, 'rises': 32, 'txd0_at_iteration': 28}
+  f2_reset          test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 6, 'frame_starts': 1, 'full0_at_iteration': 10, 'line118_passes': True, 'os_ticks': 24, 'pre_line118_checks_pass': True, 'rises': 24}
+  f1f2_reset        test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 8, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 32, 'pre_line69_txd_checks_pass': True, 'rises': 32, 'txd0_at_iteration': 28}
+  f1f2_reset        test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 6, 'frame_starts': 1, 'full0_at_iteration': 10, 'line118_passes': True, 'os_ticks': 24, 'pre_line118_checks_pass': True, 'rises': 24}
+  gated_clear       test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 5, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 20, 'pre_line69_txd_checks_pass': True, 'rises': 20, 'txd0_at_iteration': 56}
+  gated_clear       test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 3, 'frame_starts': 1, 'full0_at_iteration': 6, 'line118_passes': True, 'os_ticks': 12, 'pre_line118_checks_pass': True, 'rises': 12}
+  f2_reset+gated    test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 5, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 20, 'pre_line69_txd_checks_pass': True, 'rises': 20, 'txd0_at_iteration': 56}
+  f2_reset+gated    test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 3, 'frame_starts': 1, 'full0_at_iteration': 6, 'line118_passes': True, 'os_ticks': 12, 'pre_line118_checks_pass': True, 'rises': 12}
+  f1f2_reset+gated  test1 reset_and_transmit_frame    seeds= 32 {'bit_ticks': 5, 'frame_starts': 1, 'line69_passes': True, 'os_ticks': 20, 'pre_line69_txd_checks_pass': True, 'rises': 20, 'txd0_at_iteration': 56}
+  f1f2_reset+gated  test2 transmit_fifo_full_and_cts  seeds= 32 {'bit_ticks': 3, 'frame_starts': 1, 'full0_at_iteration': 6, 'line118_passes': True, 'os_ticks': 12, 'pre_line118_checks_pass': True, 'rises': 12}

@@ -1,0 +1,11 @@
+DBG hist random it=67 adr=491c8d4a(bits4:2=2) rst=1
+DBG hist random it=68 adr=1c7d87dd(bits4:2=7) rst=1
+DBG hist random it=69 adr=1e0c7a92(bits4:2=4) rst=1
+DBG hist random it=70 adr=080d14fd(bits4:2=7) rst=0
+DBG MISMATCH phase=random it=70 sel=4 exp=00000000 got=80400000 ack_dut=0 ack_m=0 reg=['0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+                                                            assert int(d.wb_data_o.value) == self.expected_data, (
+                                                        AssertionError: Registered read mismatch: expected 00000000, got 80400000
+                                                        assert 2151677952 == 0
+                                                        ** test_dut.wishbone_registers_and_handshake   FAIL        5100.00           0.03     195240.85  **
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                            5100.00           0.03     190878.09  **
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

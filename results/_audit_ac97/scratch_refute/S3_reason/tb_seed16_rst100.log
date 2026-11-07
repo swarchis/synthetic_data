@@ -1,0 +1,6 @@
+RESULT seed=16 ncyc=250000 init_rst=100 posedges_in_first_reset=50 cmp_cycles=249999
+RESULT outputs: defined_mismatch=0 (mutant_X_where_golden_defined=0) golden_X_only_diffs=0 sdata_golden_X_mutant_def=0 (after_reset_deassert=0) first_gx_t=-1 last_gx_t=-1 last_gx_after_rst_t=-1
+RESULT internal: loads=327 consecutive_ld=0 ld_X_or_differs=0 shift_edges=63608 same=63559 goldenX_mut0=49 goldenX_mut1=0 goldenX_mutX=0 BAD=0
+RESULT after_first_load: slt0to9_mismatch_edges=0 golden_slt10to12_nonzero_edges=0 mutant_slt10_differs_edges=0 mutant_slt10[19]_nonzero_at_shift=0
+RESULT coverage: resets=91 resets_with_ld1=8 resets_with_cnt0=8 resets_coincident_bitclk_rise=26 coincident_and_ld1=2 targeted_stops=11 suspends=90 wb_xfers=81260 o9_pushes=20269 loads_slot9_nonzero=28 loads_slot9_lsb1=20 max_wb_hold=2
+tb_s3.v:170: $finish called at 2499997000 (1ps)

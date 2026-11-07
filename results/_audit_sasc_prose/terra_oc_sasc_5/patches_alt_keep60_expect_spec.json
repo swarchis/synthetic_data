@@ -1,0 +1,8 @@
+{
+ "oc_sasc#5|receive_and_loopback": [
+  [
+   "    for value in expected:\n        assert int(dut.empty_o.value) == 0\n        assert int(dut.dout_o.value) == value\n",
+   "    for value in [0x00, 0xFF, 0x45, 0xF8]:\n        assert int(dut.empty_o.value) == 0\n        assert int(dut.dout_o.value) == value\n"
+  ]
+ ]
+}

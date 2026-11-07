@@ -1,0 +1,14 @@
+{
+ "oc_sasc#10|transmit_fifo_wrap_and_reset": [
+  [
+   "    assert int(dut.full_o.value) == 0\n    assert int(dut.empty_o.value) == 1\n",
+   "    assert int(dut.full_o.value) == 1\n    assert int(dut.empty_o.value) == 1\n"
+  ]
+ ],
+ "oc_sasc#10|receive_different_baud_and_stop_bits": [
+  [
+   "        period = 4 * (div0 + 2) * div1\n",
+   "        period = 4 * (div0 + 2) * (div1 + (div0 == 1))\n"
+  ]
+ ]
+}

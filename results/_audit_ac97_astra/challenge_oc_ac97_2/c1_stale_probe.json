@@ -1,0 +1,14 @@
+[
+ [
+  "    def before(self, d):\n        reset = not int(d.rst_i.value)\n",
+  "    def before(self, d):\n        self.n = getattr(self, 'n', 0) + 1\n        if self.n <= 8: print('DBG before  n=%d cyc=%s stb=%s we=%s adr=%s' % (self.n, d.wb_cyc_i.value, d.wb_stb_i.value, d.wb_we_i.value, d.wb_addr_i.value), flush=True)\n        reset = not int(d.rst_i.value)\n"
+ ],
+ [
+  "            await Timer(5, unit=\"ns\")\n            d.clk_i.value = 1\n",
+  "            await Timer(5, unit=\"ns\")\n            if self.model is not None and getattr(self.model, 'n', 99) <= 8: print('DBG at-edge n=%d cyc=%s stb=%s we=%s adr=%s' % (self.model.n, d.wb_cyc_i.value, d.wb_stb_i.value, d.wb_we_i.value, d.wb_addr_i.value), flush=True)\n            d.clk_i.value = 1\n"
+ ],
+ [
+  "    def check(self, d):\n",
+  "    def check(self, d):\n        if getattr(self, 'n', 99) <= 8: print('DBG check   n=%d dut_ack=%s model_ack=%d' % (self.n, d.wb_ack_o.value, self.ack), flush=True)\n"
+ ]
+]

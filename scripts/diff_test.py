@@ -68,6 +68,15 @@ def compare_now(dut, cycle, env, run, history=()):
                            f"{'X' if got is None else hex(got)}, expected {hex(ref)}; inputs {shown}")
 
 
+async def _extra_clock(sig, period_ps, offset_ps):
+    """Another clock domain. Pick period/offset so its edges never coincide with the main clock's
+    edges or sample points (e.g. half period sharing a factor with 5000 ps that the offset lacks)."""
+    sig.value = 0
+    if offset_ps:
+        await Timer(offset_ps, "ps")
+    cocotb.start_soon(Clock(sig, period_ps, "ps").start())
+
+
 async def run_one(dut, run):
     salt = f"-{CFG['salt']}" if CFG.get("salt") else ""      # visible runs: different stimulus
     rng = make_rng(f"{CFG['top']}-{json.dumps(PARAMS, sort_keys=True)}-{run}{salt}")
@@ -75,6 +84,8 @@ async def run_one(dut, run):
     special = {RESET["name"]} if RESET else set()
     if CLOCK:
         special.add(CLOCK["name"])
+    for xc in CFG.get("extra_clocks", []):          # free-running clocks of other domains
+        special.add(xc["name"])
     apb = (AhbLiteDriver(CFG["ahb"], rng) if CFG.get("ahb") else ApbDriver(CFG["apb"], rng) if CFG.get("apb")          # the bus driver, if the design has a bus
            else WishboneDriver(CFG["wishbone"], rng) if CFG.get("wishbone") else None)
     bus = apb.signals if apb else set()
@@ -84,6 +95,8 @@ async def run_one(dut, run):
 
     if CLOCK:
         cocotb.start_soon(Clock(getattr(dut, CLOCK["name"]), CLOCK.get("period_ns", 10), "ns").start())
+    for xc in CFG.get("extra_clocks", []):
+        cocotb.start_soon(_extra_clock(getattr(dut, xc["name"]), xc["period_ps"], xc.get("offset_ps", 0)))
     rst = getattr(dut, RESET["name"]) if RESET else None
     active = RESET.get("active", 1) if RESET else 1
     reset_left = RESET.get("cycles", 2) if RESET else 0

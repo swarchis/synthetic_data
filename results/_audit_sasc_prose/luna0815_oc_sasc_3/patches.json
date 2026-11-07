@@ -1,0 +1,8 @@
+{
+ "oc_sasc#3|four_entry_tx_and_rx_fifos": [
+  [
+   "assert int(dut.rts_o.value) == 1, \"RTS did not assert for a full RX FIFO\"",
+   "assert int(dut.rts_o.value) == 0, \"RTS did not assert for a full RX FIFO\""
+  ]
+ ]
+}

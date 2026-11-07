@@ -1,0 +1,9 @@
+SCEN=8 SEED=1 N=8000 RL=400 PRE=100
+GX   t=4966000 cyc=497 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=4976000 cyc=498 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=4986000 cyc=499 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=4996000 cyc=500 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=5006000 cyc=501 sdata_pad_o g=0000000X m=00000000 cnt=0 rst_i=1 post=1
+GX   t=5016000 cyc=502 sdata_pad_o g=0000000X m=00000000 cnt=0 rst_i=1 post=1
+RESULT SCEN=8 SEED=1 cycles=8000 bitclk_edges=4000 loads=15 REAL_ck=0 REAL_post=0 GX_ck=8 GX_post=4 sdo_defined_cycles_post=7450
+tb_s3.v:298: $finish called at 79996000 (1ps)

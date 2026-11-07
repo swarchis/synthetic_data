@@ -1,0 +1,9 @@
+{
+  "oc_ac97#6|output_fifo_serial_samples": [
+    ["    assert observed == list(samples)", "    assert observed == list(samples[:3])"]
+  ],
+  "oc_ac97#6|input_fifo_serial_samples": [
+    ["    # i3: 16-bit packed; i4: 18-bit; i6: 20-bit.\n    await wb_write(dut, 12, 0x00090501)",
+     "    # i3: 16-bit packed; i4: 18-bit; i6: 20-bit.\n    await wait_frames(link, 1)\n    await wb_write(dut, 12, 0x00090501)"]
+  ]
+}

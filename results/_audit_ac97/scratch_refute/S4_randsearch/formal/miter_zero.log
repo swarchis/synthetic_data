@@ -1,0 +1,835 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `miter_zero.ys' --
+
+1. Executing Verilog-2005 frontend: wb_gold.v
+Parsing Verilog input from `wb_gold.v' to AST representation.
+Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+Warning: Encountered `full_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `full_case' attribute or the SystemVerilog `unique' or `unique0' keywords is recommended!
+Generating RTLIL representation for module `\ac97_wb_if'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: wb_mut.v
+Parsing Verilog input from `wb_mut.v' to AST representation.
+Generating RTLIL representation for module `\ac97_wb_if_mut'.
+Successfully finished Verilog frontend.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 32 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:121$148'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:118$145'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:115$142'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:112$139'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:109$136'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:106$133'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:103$130'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:100$127'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:97$124'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:94$121'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:91$115'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:86$106'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:83$99'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:76$86'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:73$78'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:65$77'.
+     1/1: $0\wb_data_o[31:0]
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:62$76'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:121$73'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:118$70'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:115$67'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:112$64'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:109$61'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:106$58'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:103$55'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:100$52'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:97$49'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:94$46'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:91$40'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:86$31'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:83$24'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:76$11'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:73$3'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:65$2'.
+     1/1: $0\wb_data_o[31:0]
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:62$1'.
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ac97_wb_if_mut.\i6_re' using process `\ac97_wb_if_mut.$proc$wb_mut.v:121$148'.
+  created $dff cell `$procdff$161' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\i4_re' using process `\ac97_wb_if_mut.$proc$wb_mut.v:118$145'.
+  created $dff cell `$procdff$162' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\i3_re' using process `\ac97_wb_if_mut.$proc$wb_mut.v:115$142'.
+  created $dff cell `$procdff$163' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o9_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:112$139'.
+  created $dff cell `$procdff$164' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o8_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:109$136'.
+  created $dff cell `$procdff$165' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o7_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:106$133'.
+  created $dff cell `$procdff$166' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o6_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:103$130'.
+  created $dff cell `$procdff$167' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o4_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:100$127'.
+  created $dff cell `$procdff$168' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o3_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:97$124'.
+  created $dff cell `$procdff$169' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\rf_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:94$121'.
+  created $dff cell `$procdff$170' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\wb_ack_o' using process `\ac97_wb_if_mut.$proc$wb_mut.v:91$115'.
+  created $dff cell `$procdff$171' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\we2' using process `\ac97_wb_if_mut.$proc$wb_mut.v:86$106'.
+  created $dff cell `$procdff$172' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\we1' using process `\ac97_wb_if_mut.$proc$wb_mut.v:83$99'.
+  created $dff cell `$procdff$173' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\re2' using process `\ac97_wb_if_mut.$proc$wb_mut.v:76$86'.
+  created $dff cell `$procdff$174' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\re1' using process `\ac97_wb_if_mut.$proc$wb_mut.v:73$78'.
+  created $dff cell `$procdff$175' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\wb_data_o' using process `\ac97_wb_if_mut.$proc$wb_mut.v:65$77'.
+  created $dff cell `$procdff$176' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\dout' using process `\ac97_wb_if_mut.$proc$wb_mut.v:62$76'.
+  created $dff cell `$procdff$177' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\i6_re' using process `\ac97_wb_if.$proc$wb_gold.v:121$73'.
+  created $dff cell `$procdff$178' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\i4_re' using process `\ac97_wb_if.$proc$wb_gold.v:118$70'.
+  created $dff cell `$procdff$179' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\i3_re' using process `\ac97_wb_if.$proc$wb_gold.v:115$67'.
+  created $dff cell `$procdff$180' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o9_we' using process `\ac97_wb_if.$proc$wb_gold.v:112$64'.
+  created $dff cell `$procdff$181' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o8_we' using process `\ac97_wb_if.$proc$wb_gold.v:109$61'.
+  created $dff cell `$procdff$182' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o7_we' using process `\ac97_wb_if.$proc$wb_gold.v:106$58'.
+  created $dff cell `$procdff$183' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o6_we' using process `\ac97_wb_if.$proc$wb_gold.v:103$55'.
+  created $dff cell `$procdff$184' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o4_we' using process `\ac97_wb_if.$proc$wb_gold.v:100$52'.
+  created $dff cell `$procdff$185' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o3_we' using process `\ac97_wb_if.$proc$wb_gold.v:97$49'.
+  created $dff cell `$procdff$186' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\rf_we' using process `\ac97_wb_if.$proc$wb_gold.v:94$46'.
+  created $dff cell `$procdff$187' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\wb_ack_o' using process `\ac97_wb_if.$proc$wb_gold.v:91$40'.
+  created $dff cell `$procdff$188' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\we2' using process `\ac97_wb_if.$proc$wb_gold.v:86$31'.
+  created $dff cell `$procdff$189' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\we1' using process `\ac97_wb_if.$proc$wb_gold.v:83$24'.
+  created $dff cell `$procdff$190' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\re2' using process `\ac97_wb_if.$proc$wb_gold.v:76$11'.
+  created $dff cell `$procdff$191' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\re1' using process `\ac97_wb_if.$proc$wb_gold.v:73$3'.
+  created $dff cell `$procdff$192' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\wb_data_o' using process `\ac97_wb_if.$proc$wb_gold.v:65$2'.
+  created $dff cell `$procdff$193' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\dout' using process `\ac97_wb_if.$proc$wb_gold.v:62$1'.
+  created $dff cell `$procdff$194' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:121$148'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:118$145'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:115$142'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:112$139'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:109$136'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:106$133'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:103$130'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:100$127'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:97$124'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:94$121'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:91$115'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:86$106'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:83$99'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:76$86'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:73$78'.
+Found and cleaned up 1 empty switch in `\ac97_wb_if_mut.$proc$wb_mut.v:65$77'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:65$77'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:62$76'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:121$73'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:118$70'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:115$67'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:112$64'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:109$61'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:106$58'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:103$55'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:100$52'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:97$49'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:94$46'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:91$40'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:86$31'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:83$24'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:76$11'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:73$3'.
+Found and cleaned up 1 empty switch in `\ac97_wb_if.$proc$wb_gold.v:65$2'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:65$2'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:62$1'.
+Cleaned up 2 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ac97_wb_if_mut.
+<suppressed ~2 debug messages>
+Optimizing module ac97_wb_if.
+<suppressed ~2 debug messages>
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ac97_wb_if_mut..
+Finding unused cells or wires in module \ac97_wb_if..
+Removed 0 unused cells and 40 unused wires.
+<suppressed ~2 debug messages>
+
+5. Executing MITER pass (creating miter circuit).
+Creating miter cell "m" with gold cell "ac97_wb_if" and gate cell "ac97_wb_if_mut".
+
+5.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+5.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module m.
+<suppressed ~1 debug messages>
+Removed 0 unused cells and 1 unused wires.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \m
+
+6.2. Analyzing design hierarchy..
+Top module:  \m
+Removing unused module `\ac97_wb_if'.
+Removing unused module `\ac97_wb_if_mut'.
+Removed 2 unused modules.
+Module m directly or indirectly contains formal properties -> setting "keep" attribute.
+
+7. Executing FLATTEN pass (flatten design).
+
+8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \m..
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+
+** Trying induction with length 1 **
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Final init constraint equation: { \gold.dout \gold.wb_data_o \gold.re1 \gold.re2 \gold.we1 \gold.we2 \gold.wb_ack_o \gold.rf_we \gold.o3_we \gold.o4_we \gold.o6_we \gold.o7_we \gold.o8_we \gold.o9_we \gold.i3_re \gold.i4_re \gold.i6_re \gate.dout \gate.wb_data_o \gate.re1 \gate.re2 \gate.we1 \gate.we2 \gate.wb_ack_o \gate.rf_we \gate.o3_we \gate.o4_we \gate.o6_we \gate.o7_we \gate.o8_we \gate.o9_we \gate.i3_re \gate.i4_re \gate.i6_re } = 158'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+Import show expression: \in_clk
+Import show expression: \in_i3_din
+Import show expression: \in_i4_din
+Import show expression: \in_i6_din
+Import show expression: \in_rf_din
+Import show expression: \in_rst
+Import show expression: \in_wb_addr_i
+Import show expression: \in_wb_cyc_i
+Import show expression: \in_wb_data_i
+Import show expression: \in_wb_sel_i
+Import show expression: \in_wb_stb_i
+Import show expression: \in_wb_we_i
+Import show expression: \trigger
+
+[base case 1] Solving problem with 2408 variables and 5997 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+Import show expression: \in_clk
+Import show expression: \in_i3_din
+Import show expression: \in_i4_din
+Import show expression: \in_i6_din
+Import show expression: \in_rf_din
+Import show expression: \in_rst
+Import show expression: \in_wb_addr_i
+Import show expression: \in_wb_cyc_i
+Import show expression: \in_wb_data_i
+Import show expression: \in_wb_sel_i
+Import show expression: \in_wb_stb_i
+Import show expression: \in_wb_we_i
+Import show expression: \trigger
+
+[induction step 1] Solving problem with 4656 variables and 11361 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                  Dec       Hex                                 Bin
+  ---- -------------------- ----------- --------- -----------------------------------
+  init \gate.dout                     0         0    00000000000000000000000000000000
+  init \gate.i3_re                    0         0                                   0
+  init \gate.i4_re                    0         0                                   0
+  init \gate.i6_re                    0         0                                   0
+  init \gate.o3_we                    0         0                                   0
+  init \gate.o4_we                    0         0                                   0
+  init \gate.o6_we                    0         0                                   0
+  init \gate.o7_we                    0         0                                   0
+  init \gate.o8_we                    0         0                                   0
+  init \gate.o9_we                    0         0                                   0
+  init \gate.re1                      1         1                                   1
+  init \gate.re2                      0         0                                   0
+  init \gate.rf_we                    1         1                                   1
+  init \gate.wb_ack_o                 0         0                                   0
+  init \gate.wb_data_o                0         0    00000000000000000000000000000000
+  init \gate.we1                      0         0                                   0
+  init \gate.we2                      1         1                                   1
+  init \gold.dout                     0         0    00000000000000000000000000000000
+  init \gold.i3_re                    0         0                                   0
+  init \gold.i4_re                    0         0                                   0
+  init \gold.i6_re                    0         0                                   0
+  init \gold.o3_we                    0         0                                   0
+  init \gold.o4_we                    0         0                                   0
+  init \gold.o6_we                    0         0                                   0
+  init \gold.o7_we                    0         0                                   0
+  init \gold.o8_we                    0         0                                   0
+  init \gold.o9_we                    0         0                                   0
+  init \gold.re1                      0         0                                   0
+  init \gold.re2                      0         0                                   0
+  init \gold.rf_we                    1         1                                   1
+  init \gold.wb_ack_o                 0         0                                   0
+  init \gold.wb_data_o                0         0    00000000000000000000000000000000
+  init \gold.we1                      1         1                                   1
+  init \gold.we2                      0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     1 \in_clk                        0         0                                   0
+     1 \in_i3_din           -1073741824  c0000000    11000000000000000000000000000000
+     1 \in_i4_din           -1576636288  a2067080    10100010000001100111000010000000
+     1 \in_i6_din             361499648  158c0c00    00010101100011000000110000000000
+     1 \in_rf_din            -276824064  ef800000    11101111100000000000000000000000
+     1 \in_rst                        0         0                                   0
+     1 \in_wb_addr_i          536870976  20000040    00100000000000000000000001000000
+     1 \in_wb_cyc_i                   1         1                                   1
+     1 \in_wb_data_i                  0         0    00000000000000000000000000000000
+     1 \in_wb_sel_i                   0         0                                0000
+     1 \in_wb_stb_i                   1         1                                   1
+     1 \in_wb_we_i                    0         0                                   0
+     1 \trigger                       0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     2 \in_clk                        0         0                                   0
+     2 \in_i3_din                     0         0    00000000000000000000000000000000
+     2 \in_i4_din                     0         0    00000000000000000000000000000000
+     2 \in_i6_din                     0         0    00000000000000000000000000000000
+     2 \in_rf_din                     0         0    00000000000000000000000000000000
+     2 \in_rst                        0         0                                   0
+     2 \in_wb_addr_i          536870980  20000044    00100000000000000000000001000100
+     2 \in_wb_cyc_i                   0         0                                   0
+     2 \in_wb_data_i                  0         0    00000000000000000000000000000000
+     2 \in_wb_sel_i                   0         0                                0000
+     2 \in_wb_stb_i                   0         0                                   0
+     2 \in_wb_we_i                    1         1                                   1
+     2 \trigger                       1         1                                   1
+
+** Trying induction with length 2 **
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+Import show expression: \in_clk
+Import show expression: \in_i3_din
+Import show expression: \in_i4_din
+Import show expression: \in_i6_din
+Import show expression: \in_rf_din
+Import show expression: \in_rst
+Import show expression: \in_wb_addr_i
+Import show expression: \in_wb_cyc_i
+Import show expression: \in_wb_data_i
+Import show expression: \in_wb_sel_i
+Import show expression: \in_wb_stb_i
+Import show expression: \in_wb_we_i
+Import show expression: \trigger
+
+[base case 2] Solving problem with 5447 variables and 14049 clauses..
+Base case for induction length 2 proven.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+Import show expression: \in_clk
+Import show expression: \in_i3_din
+Import show expression: \in_i4_din
+Import show expression: \in_i6_din
+Import show expression: \in_rf_din
+Import show expression: \in_rst
+Import show expression: \in_wb_addr_i
+Import show expression: \in_wb_cyc_i
+Import show expression: \in_wb_data_i
+Import show expression: \in_wb_sel_i
+Import show expression: \in_wb_stb_i
+Import show expression: \in_wb_we_i
+Import show expression: \trigger
+
+[induction step 2] Solving problem with 8170 variables and 20995 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                  Dec       Hex                                 Bin
+  ---- -------------------- ----------- --------- -----------------------------------
+  init \gate.dout            2113878689  7dff3aa1    01111101111111110011101010100001
+  init \gate.i3_re                    1         1                                   1
+  init \gate.i4_re                    1         1                                   1
+  init \gate.i6_re                    1         1                                   1
+  init \gate.o3_we                    1         1                                   1
+  init \gate.o4_we                    1         1                                   1
+  init \gate.o6_we                    1         1                                   1
+  init \gate.o7_we                    1         1                                   1
+  init \gate.o8_we                    1         1                                   1
+  init \gate.o9_we                    1         1                                   1
+  init \gate.re1                      1         1                                   1
+  init \gate.re2                      1         1                                   1
+  init \gate.rf_we                    1         1                                   1
+  init \gate.wb_ack_o                 1         1                                   1
+  init \gate.wb_data_o        361499648  158c0c00    00010101100011000000110000000000
+  init \gate.we1                      0         0                                   0
+  init \gate.we2                      1         1                                   1
+  init \gold.dout            2113878689  7dff3aa1    01111101111111110011101010100001
+  init \gold.i3_re                    1         1                                   1
+  init \gold.i4_re                    1         1                                   1
+  init \gold.i6_re                    1         1                                   1
+  init \gold.o3_we                    1         1                                   1
+  init \gold.o4_we                    1         1                                   1
+  init \gold.o6_we                    1         1                                   1
+  init \gold.o7_we                    1         1                                   1
+  init \gold.o8_we                    1         1                                   1
+  init \gold.o9_we                    1         1                                   1
+  init \gold.re1                      0         0                                   0
+  init \gold.re2                      0         0                                   0
+  init \gold.rf_we                    1         1                                   1
+  init \gold.wb_ack_o                 1         1                                   1
+  init \gold.wb_data_o        361499648  158c0c00    00010101100011000000110000000000
+  init \gold.we1                      1         1                                   1
+  init \gold.we2                      0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     1 \in_clk                        0         0                                   0
+     1 \in_i3_din           -1073741824  c0000000    11000000000000000000000000000000
+     1 \in_i4_din           -1576636288  a2067080    10100010000001100111000010000000
+     1 \in_i6_din             361499648  158c0c00    00010101100011000000110000000000
+     1 \in_rf_din            -276824064  ef800000    11101111100000000000000000000000
+     1 \in_rst                        0         0                                   0
+     1 \in_wb_addr_i                 64        40    00000000000000000000000001000000
+     1 \in_wb_cyc_i                   1         1                                   1
+     1 \in_wb_data_i           84410400   5080020    00000101000010000000000000100000
+     1 \in_wb_sel_i                   0         0                                0000
+     1 \in_wb_stb_i                   1         1                                   1
+     1 \in_wb_we_i                    0         0                                   0
+     1 \trigger                       0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     2 \in_clk                        0         0                                   0
+     2 \in_i3_din                     0         0    00000000000000000000000000000000
+     2 \in_i4_din                     0         0    00000000000000000000000000000000
+     2 \in_i6_din                     0         0    00000000000000000000000000000000
+     2 \in_rf_din            -361499649  ea73f3ff    11101010011100111111001111111111
+     2 \in_rst                        0         0                                   0
+     2 \in_wb_addr_i          536870980  20000044    00100000000000000000000001000100
+     2 \in_wb_cyc_i                   1         1                                   1
+     2 \in_wb_data_i        -2113879018  8200c416    10000010000000001100010000010110
+     2 \in_wb_sel_i                   0         0                                0000
+     2 \in_wb_stb_i                   1         1                                   1
+     2 \in_wb_we_i                    0         0                                   0
+     2 \trigger                       0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     3 \in_clk                        0         0                                   0
+     3 \in_i3_din                     0         0    00000000000000000000000000000000
+     3 \in_i4_din                     0         0    00000000000000000000000000000000
+     3 \in_i6_din                     0         0    00000000000000000000000000000000
+     3 \in_rf_din                     0         0    00000000000000000000000000000000
+     3 \in_rst                        0         0                                   0
+     3 \in_wb_addr_i          536870980  20000044    00100000000000000000000001000100
+     3 \in_wb_cyc_i                   0         0                                   0
+     3 \in_wb_data_i                  0         0    00000000000000000000000000000000
+     3 \in_wb_sel_i                   0         0                                0000
+     3 \in_wb_stb_i                   0         0                                   0
+     3 \in_wb_we_i                    1         1                                   1
+     3 \trigger                       1         1                                   1
+
+** Trying induction with length 3 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+Import show expression: \in_clk
+Import show expression: \in_i3_din
+Import show expression: \in_i4_din
+Import show expression: \in_i6_din
+Import show expression: \in_rf_din
+Import show expression: \in_rst
+Import show expression: \in_wb_addr_i
+Import show expression: \in_wb_cyc_i
+Import show expression: \in_wb_data_i
+Import show expression: \in_wb_sel_i
+Import show expression: \in_wb_stb_i
+Import show expression: \in_wb_we_i
+Import show expression: \trigger
+
+[base case 3] Solving problem with 8961 variables and 23683 clauses..
+Base case for induction length 3 proven.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+Import show expression: \in_clk
+Import show expression: \in_i3_din
+Import show expression: \in_i4_din
+Import show expression: \in_i6_din
+Import show expression: \in_rf_din
+Import show expression: \in_rst
+Import show expression: \in_wb_addr_i
+Import show expression: \in_wb_cyc_i
+Import show expression: \in_wb_data_i
+Import show expression: \in_wb_sel_i
+Import show expression: \in_wb_stb_i
+Import show expression: \in_wb_we_i
+Import show expression: \trigger
+
+[induction step 3] Solving problem with 12159 variables and 32211 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                  Dec       Hex                                 Bin
+  ---- -------------------- ----------- --------- -----------------------------------
+  init \gate.dout           -2097101802  8300c416    10000011000000001100010000010110
+  init \gate.i3_re                    1         1                                   1
+  init \gate.i4_re                    1         1                                   1
+  init \gate.i6_re                    1         1                                   1
+  init \gate.o3_we                    1         1                                   1
+  init \gate.o4_we                    1         1                                   1
+  init \gate.o6_we                    1         1                                   1
+  init \gate.o7_we                    1         1                                   1
+  init \gate.o8_we                    1         1                                   1
+  init \gate.o9_we                    1         1                                   1
+  init \gate.re1                      1         1                                   1
+  init \gate.re2                      0         0                                   0
+  init \gate.rf_we                    1         1                                   1
+  init \gate.wb_ack_o                 0         0                                   0
+  init \gate.wb_data_o      -1802980274  9488b44e    10010100100010001011010001001110
+  init \gate.we1                      0         0                                   0
+  init \gate.we2                      1         1                                   1
+  init \gold.dout           -2097101802  8300c416    10000011000000001100010000010110
+  init \gold.i3_re                    1         1                                   1
+  init \gold.i4_re                    1         1                                   1
+  init \gold.i6_re                    1         1                                   1
+  init \gold.o3_we                    1         1                                   1
+  init \gold.o4_we                    1         1                                   1
+  init \gold.o6_we                    1         1                                   1
+  init \gold.o7_we                    1         1                                   1
+  init \gold.o8_we                    1         1                                   1
+  init \gold.o9_we                    1         1                                   1
+  init \gold.re1                      1         1                                   1
+  init \gold.re2                      0         0                                   0
+  init \gold.rf_we                    1         1                                   1
+  init \gold.wb_ack_o                 0         0                                   0
+  init \gold.wb_data_o      -1802980274  9488b44e    10010100100010001011010001001110
+  init \gold.we1                      1         1                                   1
+  init \gold.we2                      0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     1 \in_clk                        0         0                                   0
+     1 \in_i3_din           -1073741824  c0000000    11000000000000000000000000000000
+     1 \in_i4_din           -1576636288  a2067080    10100010000001100111000010000000
+     1 \in_i6_din             361499648  158c0c00    00010101100011000000110000000000
+     1 \in_rf_din            -276824064  ef800000    11101111100000000000000000000000
+     1 \in_rst                        0         0                                   0
+     1 \in_wb_addr_i                 64        40    00000000000000000000000001000000
+     1 \in_wb_cyc_i                   1         1                                   1
+     1 \in_wb_data_i        -1040137194  c200c416    11000010000000001100010000010110
+     1 \in_wb_sel_i                   0         0                                0000
+     1 \in_wb_stb_i                   1         1                                   1
+     1 \in_wb_we_i                    0         0                                   0
+     1 \trigger                       0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     2 \in_clk                        0         0                                   0
+     2 \in_i3_din                     0         0    00000000000000000000000000000000
+     2 \in_i4_din                     0         0    00000000000000000000000000000000
+     2 \in_i6_din                     0         0    00000000000000000000000000000000
+     2 \in_rf_din           -1786254355  9587ebed    10010101100001111110101111101101
+     2 \in_rst                        0         0                                   0
+     2 \in_wb_addr_i                 68        44    00000000000000000000000001000100
+     2 \in_wb_cyc_i                   1         1                                   1
+     2 \in_wb_data_i        -2113879018  8200c416    10000010000000001100010000010110
+     2 \in_wb_sel_i                   0         0                                0000
+     2 \in_wb_stb_i                   1         1                                   1
+     2 \in_wb_we_i                    0         0                                   0
+     2 \trigger                       0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     3 \in_clk                        0         0                                   0
+     3 \in_i3_din                     0         0    00000000000000000000000000000000
+     3 \in_i4_din            1241645189  4a020085    01001010000000100000000010000101
+     3 \in_i6_din            -361619033  ea7221a7    11101010011100100010000110100111
+     3 \in_rf_din            1784826087  6a6248e7    01101010011000100100100011100111
+     3 \in_rst                        0         0                                   0
+     3 \in_wb_addr_i                 96        60    00000000000000000000000001100000
+     3 \in_wb_cyc_i                   1         1                                   1
+     3 \in_wb_data_i        -1845442581  9200c7eb    10010010000000001100011111101011
+     3 \in_wb_sel_i                   0         0                                0000
+     3 \in_wb_stb_i                   1         1                                   1
+     3 \in_wb_we_i                    0         0                                   0
+     3 \trigger                       0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     4 \in_clk                        0         0                                   0
+     4 \in_i3_din                     0         0    00000000000000000000000000000000
+     4 \in_i4_din                     0         0    00000000000000000000000000000000
+     4 \in_i6_din                     0         0    00000000000000000000000000000000
+     4 \in_rf_din                     0         0    00000000000000000000000000000000
+     4 \in_rst                        0         0                                   0
+     4 \in_wb_addr_i          536870916  20000004    00100000000000000000000000000100
+     4 \in_wb_cyc_i                   1         1                                   1
+     4 \in_wb_data_i                  0         0    00000000000000000000000000000000
+     4 \in_wb_sel_i                   0         0                                0000
+     4 \in_wb_stb_i                   1         1                                   1
+     4 \in_wb_we_i                    0         0                                   0
+     4 \trigger                       1         1                                   1
+
+** Trying induction with length 4 **
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+Import show expression: \in_clk
+Import show expression: \in_i3_din
+Import show expression: \in_i4_din
+Import show expression: \in_i6_din
+Import show expression: \in_rf_din
+Import show expression: \in_rst
+Import show expression: \in_wb_addr_i
+Import show expression: \in_wb_cyc_i
+Import show expression: \in_wb_data_i
+Import show expression: \in_wb_sel_i
+Import show expression: \in_wb_stb_i
+Import show expression: \in_wb_we_i
+Import show expression: \trigger
+
+[base case 4] Solving problem with 12950 variables and 34899 clauses..
+Base case for induction length 4 proven.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+Import show expression: \in_clk
+Import show expression: \in_i3_din
+Import show expression: \in_i4_din
+Import show expression: \in_i6_din
+Import show expression: \in_rf_din
+Import show expression: \in_rst
+Import show expression: \in_wb_addr_i
+Import show expression: \in_wb_cyc_i
+Import show expression: \in_wb_data_i
+Import show expression: \in_wb_sel_i
+Import show expression: \in_wb_stb_i
+Import show expression: \in_wb_we_i
+Import show expression: \trigger
+
+[induction step 4] Solving problem with 16623 variables and 45009 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                  Dec       Hex                                 Bin
+  ---- -------------------- ----------- --------- -----------------------------------
+  init \gate.dout           -1748963625  97c0eed7    10010111110000001110111011010111
+  init \gate.i3_re                    1         1                                   1
+  init \gate.i4_re                    1         1                                   1
+  init \gate.i6_re                    1         1                                   1
+  init \gate.o3_we                    1         1                                   1
+  init \gate.o4_we                    1         1                                   1
+  init \gate.o6_we                    1         1                                   1
+  init \gate.o7_we                    1         1                                   1
+  init \gate.o8_we                    1         1                                   1
+  init \gate.o9_we                    1         1                                   1
+  init \gate.re1                      1         1                                   1
+  init \gate.re2                      0         0                                   0
+  init \gate.rf_we                    1         1                                   1
+  init \gate.wb_ack_o                 0         0                                   0
+  init \gate.wb_data_o        344730702  148c2c4e    00010100100011000010110001001110
+  init \gate.we1                      0         0                                   0
+  init \gate.we2                      1         1                                   1
+  init \gold.dout           -1748963625  97c0eed7    10010111110000001110111011010111
+  init \gold.i3_re                    1         1                                   1
+  init \gold.i4_re                    1         1                                   1
+  init \gold.i6_re                    1         1                                   1
+  init \gold.o3_we                    1         1                                   1
+  init \gold.o4_we                    1         1                                   1
+  init \gold.o6_we                    1         1                                   1
+  init \gold.o7_we                    1         1                                   1
+  init \gold.o8_we                    1         1                                   1
+  init \gold.o9_we                    1         1                                   1
+  init \gold.re1                      1         1                                   1
+  init \gold.re2                      0         0                                   0
+  init \gold.rf_we                    1         1                                   1
+  init \gold.wb_ack_o                 0         0                                   0
+  init \gold.wb_data_o        344730702  148c2c4e    00010100100011000010110001001110
+  init \gold.we1                      1         1                                   1
+  init \gold.we2                      0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     1 \in_clk                        0         0                                   0
+     1 \in_i3_din           -1073741824  c0000000    11000000000000000000000000000000
+     1 \in_i4_din           -1576636288  a2067080    10100010000001100111000010000000
+     1 \in_i6_din             361499648  158c0c00    00010101100011000000110000000000
+     1 \in_rf_din            -276824064  ef800000    11101111100000000000000000000000
+     1 \in_rst                        0         0                                   0
+     1 \in_wb_addr_i                 64        40    00000000000000000000000001000000
+     1 \in_wb_cyc_i                   1         1                                   1
+     1 \in_wb_data_i         -674697513  d7c8eed7    11010111110010001110111011010111
+     1 \in_wb_sel_i                   0         0                                0000
+     1 \in_wb_stb_i                   1         1                                   1
+     1 \in_wb_we_i                    0         0                                   0
+     1 \trigger                       0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     2 \in_clk                        0         0                                   0
+     2 \in_i3_din                     0         0    00000000000000000000000000000000
+     2 \in_i4_din                     0         0    00000000000000000000000000000000
+     2 \in_i6_din                     0         0    00000000000000000000000000000000
+     2 \in_rf_din             361716557  158f5b4d    00010101100011110101101101001101
+     2 \in_rst                        0         0                                   0
+     2 \in_wb_addr_i                 68        44    00000000000000000000000001000100
+     2 \in_wb_cyc_i                   1         1                                   1
+     2 \in_wb_data_i        -2113879018  8200c416    10000010000000001100010000010110
+     2 \in_wb_sel_i                   0         0                                0000
+     2 \in_wb_stb_i                   1         1                                   1
+     2 \in_wb_we_i                    0         0                                   0
+     2 \trigger                       0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     3 \in_clk                        0         0                                   0
+     3 \in_i3_din                     0         0    00000000000000000000000000000000
+     3 \in_i4_din            1241645189  4a020085    01001010000000100000000010000101
+     3 \in_i6_din            -361619033  ea7221a7    11101010011100100010000110100111
+     3 \in_rf_din            1784826087  6a6248e7    01101010011000100100100011100111
+     3 \in_rst                        0         0                                   0
+     3 \in_wb_addr_i                 96        60    00000000000000000000000001100000
+     3 \in_wb_cyc_i                   1         1                                   1
+     3 \in_wb_data_i        -1845442581  9200c7eb    10010010000000001100011111101011
+     3 \in_wb_sel_i                   0         0                                0000
+     3 \in_wb_stb_i                   1         1                                   1
+     3 \in_wb_we_i                    0         0                                   0
+     3 \trigger                       0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     4 \in_clk                        0         0                                   0
+     4 \in_i3_din                     0         0    00000000000000000000000000000000
+     4 \in_i4_din            -361499649  ea73f3ff    11101010011100111111001111111111
+     4 \in_i6_din                     0         0    00000000000000000000000000000000
+     4 \in_rf_din                     0         0    00000000000000000000000000000000
+     4 \in_rst                        0         0                                   0
+     4 \in_wb_addr_i          536870972  2000003c    00100000000000000000000000111100
+     4 \in_wb_cyc_i                   1         1                                   1
+     4 \in_wb_data_i            3637544    378128    00000000001101111000000100101000
+     4 \in_wb_sel_i                   0         0                                0000
+     4 \in_wb_stb_i                   1         1                                   1
+     4 \in_wb_we_i                    0         0                                   0
+     4 \trigger                       0         0                                   0
+  ---- -------------------- ----------- --------- -----------------------------------
+     5 \in_clk                        0         0                                   0
+     5 \in_i3_din                     0         0    00000000000000000000000000000000
+     5 \in_i4_din                     0         0    00000000000000000000000000000000
+     5 \in_i6_din                     0         0    00000000000000000000000000000000
+     5 \in_rf_din                     0         0    00000000000000000000000000000000
+     5 \in_rst                        0         0                                   0
+     5 \in_wb_addr_i          536870980  20000044    00100000000000000000000001000100
+     5 \in_wb_cyc_i                   0         0                                   0
+     5 \in_wb_data_i                  0         0    00000000000000000000000000000000
+     5 \in_wb_sel_i                   0         0                                0000
+     5 \in_wb_stb_i                   0         0                                   0
+     5 \in_wb_we_i                    1         1                                   1
+     5 \trigger                       1         1                                   1
+
+** Trying induction with length 5 **
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+Import show expression: \in_clk
+Import show expression: \in_i3_din
+Import show expression: \in_i4_din
+Import show expression: \in_i6_din
+Import show expression: \in_rf_din
+Import show expression: \in_rst
+Import show expression: \in_wb_addr_i
+Import show expression: \in_wb_cyc_i
+Import show expression: \in_wb_data_i
+Import show expression: \in_wb_sel_i
+Import show expression: \in_wb_stb_i
+Import show expression: \in_wb_we_i
+Import show expression: \trigger
+
+[base case 5] Solving problem with 17414 variables and 47697 clauses..
+Base case for induction length 5 proven.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 176 cells to SAT database.
+Import proof for assert: $auto$miter.cc:269:create_miter_equiv$228 when 1'1.
+Import show expression: \in_clk
+Import show expression: \in_i3_din
+Import show expression: \in_i4_din
+Import show expression: \in_i6_din
+Import show expression: \in_rf_din
+Import show expression: \in_rst
+Import show expression: \in_wb_addr_i
+Import show expression: \in_wb_cyc_i
+Import show expression: \in_wb_data_i
+Import show expression: \in_wb_sel_i
+Import show expression: \in_wb_stb_i
+Import show expression: \in_wb_we_i
+Import show expression: \trigger
+
+[induction step 5] Solving problem with 21562 variables and 59389 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: 623241284d, CPU: user 0.64s system 0.04s, MEM: 36.03 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 94% 1x sat (0 sec), 1% 2x opt_expr (0 sec), ...

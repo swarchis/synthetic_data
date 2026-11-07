@@ -1,0 +1,10 @@
+===== diff_offm5 (mutant vs golden)
+run 0 cycle 1433: output wb_data_o = 0x800000, expected 0x2800000; inputs {'rst_i': 1, 'wb_sel_i': 15, 'dma_ack_i': 0, 'bit_clk_pad_i': 1, 'sdata_pad_i': 1, 'wb_cyc_i': 0, 'wb_stb_i': 0, 'wb_we_i': 0, 'wb_addr_i': 60, 'wb_data_i': 1733789556}
+{"status": "fail", "passed": [], "failed": ["default:diff_run_0"]}
+===== diff_offm4 (mutant vs golden)
+{"status": "fail", "passed": [], "failed": ["default:diff_run_0"]}
+run 0 cycle 1433: output wb_data_o = 0x800000, expected 0x2800000; inputs {'rst_i': 1, 'wb_sel_i': 15, 'dma_ack_i': 0, 'bit_clk_pad_i': 1, 'sdata_pad_i': 1, 'wb_cyc_i': 0, 'wb_stb_i': 0, 'wb_we_i': 0, 'wb_addr_i': 60, 'wb_data_i': 1733789556}
+===== diff_offm6 (mutant vs golden)
+{"status": "pass", "passed": ["default:diff_run_0"], "failed": []}
+===== diff_offm3 (mutant vs golden)
+{"status": "pass", "passed": ["default:diff_run_0"], "failed": []}

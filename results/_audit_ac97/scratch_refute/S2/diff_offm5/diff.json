@@ -1,0 +1,117 @@
+{
+ "top": "ac97_top",
+ "clock": {
+  "name": "clk_i"
+ },
+ "reset": {
+  "name": "rst_i",
+  "active": 0,
+  "cycles": 5,
+  "random_rate": 0
+ },
+ "rules": {
+  "bit_clk_pad_i": {
+   "kind": "clock",
+   "half": [
+    2,
+    2
+   ],
+   "p_retime": 0,
+   "p_stop": 0
+  },
+  "sdata_pad_i": {
+   "kind": "const",
+   "value": 1
+  },
+  "dma_ack_i": {
+   "kind": "const",
+   "value": 0
+  },
+  "wb_sel_i": {
+   "kind": "const",
+   "value": 15
+  }
+ },
+ "wishbone": {
+  "names": {
+   "CYC": "wb_cyc_i",
+   "STB": "wb_stb_i",
+   "WE": "wb_we_i",
+   "ADR": "wb_addr_i",
+   "DAT": "wb_data_i"
+  },
+  "ack": "wb_ack_o",
+  "max_hold": 8,
+  "data_width": 32,
+  "addresses": [
+   60,
+   24,
+   12
+  ],
+  "p_idle": 0.0,
+  "p_write": 0.0,
+  "p_sequence": 1.0,
+  "sequences": [
+   {
+    "weight": 1,
+    "steps": [
+     [
+      "idle",
+      96
+     ],
+     [
+      12,
+      2304
+     ],
+     [
+      20,
+      33554432
+     ],
+     [
+      "idle",
+      315
+     ],
+     [
+      "read",
+      60
+     ],
+     [
+      "read",
+      60
+     ],
+     [
+      "read",
+      60
+     ],
+     [
+      "read",
+      60
+     ],
+     [
+      "idle",
+      993
+     ],
+     [
+      "read",
+      60
+     ],
+     [
+      "idle",
+      20
+     ],
+     [
+      "read",
+      24
+     ],
+     [
+      "idle",
+      20000
+     ]
+    ]
+   }
+  ]
+ },
+ "cycles": 3000,
+ "runs": 1,
+ "timeout": 600
+}

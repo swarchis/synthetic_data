@@ -1,0 +1,8 @@
+                                                            assert samples == expected
+                                                        AssertionError: assert [79216, 149120, 624480, 703696, 697680, 350880, ...] == [79216, 149120, 624480, 703696, 697680, 350880, ...]
+                                                        ** test_dut.registers_and_addressing   PASS        8891.00           0.03     275980.53  **
+                                                        ** test_dut.handshake_sequence         PASS        5030.00           0.02     257458.00  **
+                                                        ** test_dut.reset_and_suspend          PASS       11550.00           0.04     296506.10  **
+                                                        ** test_dut.dma_and_interrupts         PASS        1170.00           0.00     281743.80  **
+                                                        ** test_dut.serial_output_fifo         FAIL      123500.00           0.44     283279.49  **
+                                                        ** TESTS=5 PASS=4 FAIL=1 SKIP=0                  150141.00           0.53     282350.09  **

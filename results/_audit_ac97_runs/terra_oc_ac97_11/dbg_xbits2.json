@@ -1,0 +1,1 @@
+[["                self.partial.append(value(dut.sdata_pad_o))", "                s = str(dut.sdata_pad_o.value)\n                if s not in (\"0\", \"1\") and (j < 60 or len(self.frames) < 1):\n                    dut._log.info(f\"XBIT frame={len(self.frames)} j={j} val={s}\")\n                self.partial.append(int(s) if s in (\"0\", \"1\") else 0)"]]

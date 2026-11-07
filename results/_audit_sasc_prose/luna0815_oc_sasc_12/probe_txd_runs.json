@@ -1,0 +1,8 @@
+{
+ "oc_sasc#12|transmit_frame_and_respect_cts": [
+  [
+   "bit_period = 16",
+   "runs = []\n    for v in trace[start_index:]:\n        if runs and runs[-1][0] == v:\n            runs[-1][1] += 1\n        else:\n            runs.append([v, 1])\n    assert False, f\"AUDIT start_index={start_index} runs={runs}\"\n    bit_period = 16"
+  ]
+ ]
+}

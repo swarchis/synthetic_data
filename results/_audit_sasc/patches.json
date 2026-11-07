@@ -1,0 +1,12 @@
+{
+ "oc_sasc#11|exercise_controller": [
+  [
+   "        # FIFO storage itself has no reset.\n        if i[\"we\"]:",
+   "        # FIFO storage itself has no reset.\n        self._old_head = self.txmem[s[\"trp\"]]\n        if i[\"we\"]:"
+  ],
+  [
+   "            byte = self.txmem[s[\"trp\"]]",
+   "            byte = self._old_head"
+  ]
+ ]
+}

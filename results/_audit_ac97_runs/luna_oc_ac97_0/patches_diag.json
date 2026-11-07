@@ -1,0 +1,14 @@
+{
+ "oc_ac97#0|wishbone_registers_and_decode": [
+  [
+   "    assert await wb_read(dut, 1, addr=odd_addr) == 0xCAFEBABE",
+   "    _vo = await wb_read(dut, 1, addr=odd_addr)\n    _v1 = await wb_read(dut, 1)\n    assert False, f'DIAG odd_addr={odd_addr:#x} word={(odd_addr >> 2) & 0x1F} read_at_odd={_vo:#010x} read_at_word1={_v1:#010x} occ0_r={int(dut.u13.occ0_r.value):#010x}'"
+  ]
+ ],
+ "oc_ac97#0|cold_reset_suspend_and_resume": [
+  [
+   "    assert int(dut.sync_pad_o.value) == 0",
+   "    assert False, f'DIAG sync_pad_o={dut.sync_pad_o.value} sync_beat={dut.u2.sync_beat.value} sync_resume={dut.u2.sync_resume.value} res_cnt={dut.u2.res_cnt.value} frame_cnt={dut.u2.cnt.value} bit_clk={dut.bit_clk_pad_i.value}'"
+  ]
+ ]
+}

@@ -1,0 +1,16 @@
+fail  oc_sasc#10       transmit_fifo_cts_and_loopback           2 patch(es)
+                                                                File "/tmp/tmp__4uw605/test_dut.py", line 93, in transmit_fifo_cts_and_loopback
+                                                                   assert int(dut.dout_o.value) == value
+                                                               AssertionError: assert 238 == 165
+                                                                +  where 238 = int(LogicArray('11101110', Range(7, 'downto', 0)))
+                                                                +    where LogicArray('11101110', Range(7, 'downto', 0)) = PackedObject(sasc_sys.dout_o).value
+       
+fail  oc_sasc#10       receive_fifo_full_drop_and_external_input 2 patch(es)
+                                                    File "/tmp/tmpc5tuk2rn/test_dut.py", line 122, in receive_fifo_full_drop_and_external_input
+                                                                   assert int(dut.dout_o.value) == value
+                                                               AssertionError: assert 253 == 150
+                                                                +  where 253 = int(LogicArray('11111101', Range(7, 'downto', 0)))
+                                                                +    where LogicArray('11111101', Range(7, 'downto', 0)) = PackedObject(sasc_sys.dout_o).value
+       
+
+0/2 failing tests pass on golden after their patches

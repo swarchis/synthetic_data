@@ -1,0 +1,74 @@
+{
+ "top": "ac97_top",
+ "clock": {
+  "name": "clk_i"
+ },
+ "reset": {
+  "name": "rst_i",
+  "active": 0,
+  "cycles": 4,
+  "random_rate": 0
+ },
+ "rules": {
+  "bit_clk_pad_i": {
+   "kind": "clock",
+   "half": [
+    3,
+    3
+   ],
+   "p_retime": 0,
+   "p_stop": 0,
+   "stop": [
+    40,
+    700
+   ]
+  },
+  "sdata_pad_i": {
+   "kind": "const",
+   "value": 1
+  },
+  "dma_ack_i": {
+   "kind": "random",
+   "p1": 0.05
+  },
+  "wb_sel_i": {
+   "kind": "random"
+  }
+ },
+ "wishbone": {
+  "names": {
+   "CYC": "wb_cyc_i",
+   "STB": "wb_stb_i",
+   "WE": "wb_we_i",
+   "ADR": "wb_addr_i",
+   "DAT": "wb_data_i"
+  },
+  "ack": "wb_ack_o",
+  "max_hold": 8,
+  "data_width": 32,
+  "p_listed_data": 1.0,
+  "addresses": [
+   60,
+   24
+  ],
+  "weights": [
+   12,
+   1
+  ],
+  "p_idle": 0.0,
+  "p_write": 0.0,
+  "init_writes": [
+   [
+    12,
+    1280
+   ],
+   [
+    20,
+    0
+   ]
+  ]
+ },
+ "cycles": 40000,
+ "runs": 2,
+ "timeout": 600
+}

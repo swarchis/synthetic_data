@@ -1,0 +1,232 @@
+{
+ "top": "ac97_top",
+ "clock": {
+  "name": "clk_i"
+ },
+ "reset": {
+  "name": "rst_i",
+  "active": 0,
+  "cycles": 4,
+  "random_rate": 0.003
+ },
+ "rules": {
+  "bit_clk_pad_i": {
+   "kind": "clock",
+   "half": [
+    1,
+    3
+   ],
+   "p_retime": 0.0005,
+   "p_stop": 0.0001,
+   "stop": [
+    40,
+    400
+   ]
+  },
+  "sdata_pad_i": {
+   "kind": "random",
+   "p1": 0.5
+  },
+  "dma_ack_i": {
+   "kind": "random",
+   "p1": 0.05
+  },
+  "wb_sel_i": {
+   "kind": "random"
+  }
+ },
+ "wishbone": {
+  "names": {
+   "CYC": "wb_cyc_i",
+   "STB": "wb_stb_i",
+   "WE": "wb_we_i",
+   "ADR": "wb_addr_i",
+   "DAT": "wb_data_i"
+  },
+  "ack": "wb_ack_o",
+  "max_hold": 8,
+  "data_width": 32,
+  "p_listed_data": 1.0,
+  "addresses": [
+   16,
+   24,
+   20,
+   0
+  ],
+  "weights": [
+   0,
+   3,
+   1,
+   1
+  ],
+  "data_by_addr": {
+   "16": [
+    2149974016,
+    2147614720,
+    2155610112,
+    2149061172,
+    2155741184
+   ],
+   "20": [
+    3,
+    0,
+    536870911
+   ],
+   "0": [
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  "p_idle": 0.85,
+  "p_write": 0.3,
+  "p_sequence": 0.05,
+  "sequences": [
+   {
+    "weight": 4,
+    "steps": [
+     [
+      20,
+      3
+     ],
+     [
+      16,
+      2149974016
+     ],
+     [
+      "idle",
+      700
+     ],
+     [
+      "read",
+      16
+     ],
+     [
+      "read",
+      24
+     ],
+     [
+      "idle",
+      300
+     ]
+    ]
+   },
+   {
+    "weight": 3,
+    "steps": [
+     [
+      16,
+      2147614720
+     ],
+     [
+      "idle",
+      1100
+     ],
+     [
+      "read",
+      24
+     ],
+     [
+      "read",
+      16
+     ]
+    ]
+   },
+   {
+    "weight": 2,
+    "steps": [
+     [
+      16,
+      2155610112
+     ],
+     [
+      "idle",
+      150
+     ],
+     [
+      "read",
+      24
+     ],
+     [
+      "idle",
+      150
+     ],
+     [
+      16,
+      2149061172
+     ],
+     [
+      "idle",
+      900
+     ],
+     [
+      "read",
+      16
+     ]
+    ]
+   },
+   {
+    "weight": 2,
+    "steps": [
+     [
+      16,
+      163840
+     ],
+     [
+      "idle",
+      600
+     ],
+     [
+      "read",
+      24
+     ],
+     [
+      16,
+      2155741184
+     ],
+     [
+      "idle",
+      1000
+     ],
+     [
+      "read",
+      16
+     ],
+     [
+      "read",
+      24
+     ]
+    ]
+   },
+   {
+    "weight": 1,
+    "steps": [
+     [
+      16,
+      2149974016
+     ],
+     [
+      "idle",
+      40
+     ],
+     [
+      16,
+      2147614720
+     ],
+     [
+      "idle",
+      400
+     ],
+     [
+      "read",
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "cycles": 120000,
+ "runs": 3,
+ "timeout": 3000
+}

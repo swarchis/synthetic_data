@@ -1,0 +1,347 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `prove_inv.ys' --
+
+1. Executing Verilog-2005 frontend: s1/rst_g.v
+Parsing formal Verilog input from `s1/rst_g.v' to AST representation.
+Generating RTLIL representation for module `\ac97_rst_g'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: s1/rst_m.v
+Parsing formal Verilog input from `s1/rst_m.v' to AST representation.
+Generating RTLIL representation for module `\ac97_rst_m'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: s1/miter.v
+Parsing formal Verilog input from `s1/miter.v' to AST representation.
+Generating RTLIL representation for module `\miter_inv'.
+Generating RTLIL representation for module `\miter_out'.
+Successfully finished Verilog frontend.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \miter_inv
+Used module:     \ac97_rst_m
+Used module:     \ac97_rst_g
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \miter_inv
+Used module:     \ac97_rst_m
+Used module:     \ac97_rst_g
+Removing unused module `\miter_out'.
+Removed 1 unused modules.
+Module miter_inv directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$s1/rst_m.v:44$22 in module ac97_rst_m.
+Marked 2 switch rules as full_case in process $proc$s1/rst_m.v:35$17 in module ac97_rst_m.
+Marked 2 switch rules as full_case in process $proc$s1/rst_m.v:26$14 in module ac97_rst_m.
+Marked 2 switch rules as full_case in process $proc$s1/rst_g.v:44$9 in module ac97_rst_g.
+Marked 2 switch rules as full_case in process $proc$s1/rst_g.v:35$4 in module ac97_rst_g.
+Marked 2 switch rules as full_case in process $proc$s1/rst_g.v:26$1 in module ac97_rst_g.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 6 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\ac97_rst_m.$proc$s1/rst_m.v:44$22'.
+Found async reset \rst in `\ac97_rst_m.$proc$s1/rst_m.v:35$17'.
+Found async reset \rst in `\ac97_rst_m.$proc$s1/rst_m.v:26$14'.
+Found async reset \rst in `\ac97_rst_g.$proc$s1/rst_g.v:44$9'.
+Found async reset \rst in `\ac97_rst_g.$proc$s1/rst_g.v:35$4'.
+Found async reset \rst in `\ac97_rst_g.$proc$s1/rst_g.v:26$1'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~10 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\miter_inv.$proc$s1/miter.v:8$30'.
+Creating decoders for process `\ac97_rst_m.$proc$s1/rst_m.v:44$22'.
+     1/1: $0\ps_cnt[5:0]
+Creating decoders for process `\ac97_rst_m.$proc$s1/rst_m.v:35$17'.
+     1/1: $0\cnt[2:0]
+Creating decoders for process `\ac97_rst_m.$proc$s1/rst_m.v:26$14'.
+     1/1: $0\ac97_rst_[0:0]
+Creating decoders for process `\ac97_rst_g.$proc$s1/rst_g.v:44$9'.
+     1/1: $0\ps_cnt[5:0]
+Creating decoders for process `\ac97_rst_g.$proc$s1/rst_g.v:35$4'.
+     1/1: $0\cnt[2:0]
+Creating decoders for process `\ac97_rst_g.$proc$s1/rst_g.v:26$1'.
+     1/1: $0\ac97_rst_[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\miter_inv.$formal$s1/miter.v:8$27_CHECK' from process `\miter_inv.$proc$s1/miter.v:8$30'.
+No latch inferred for signal `\miter_inv.$formal$s1/miter.v:8$27_EN' from process `\miter_inv.$proc$s1/miter.v:8$30'.
+No latch inferred for signal `\miter_inv.$formal$s1/miter.v:9$28_CHECK' from process `\miter_inv.$proc$s1/miter.v:8$30'.
+No latch inferred for signal `\miter_inv.$formal$s1/miter.v:9$28_EN' from process `\miter_inv.$proc$s1/miter.v:8$30'.
+No latch inferred for signal `\miter_inv.$formal$s1/miter.v:10$29_CHECK' from process `\miter_inv.$proc$s1/miter.v:8$30'.
+No latch inferred for signal `\miter_inv.$formal$s1/miter.v:10$29_EN' from process `\miter_inv.$proc$s1/miter.v:8$30'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ac97_rst_m.\ps_cnt' using process `\ac97_rst_m.$proc$s1/rst_m.v:44$22'.
+  created $adff cell `$procdff$83' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_rst_m.\cnt' using process `\ac97_rst_m.$proc$s1/rst_m.v:35$17'.
+  created $adff cell `$procdff$84' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_rst_m.\ac97_rst_' using process `\ac97_rst_m.$proc$s1/rst_m.v:26$14'.
+  created $adff cell `$procdff$85' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_rst_g.\ps_cnt' using process `\ac97_rst_g.$proc$s1/rst_g.v:44$9'.
+  created $adff cell `$procdff$86' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_rst_g.\cnt' using process `\ac97_rst_g.$proc$s1/rst_g.v:35$4'.
+  created $adff cell `$procdff$87' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_rst_g.\ac97_rst_' using process `\ac97_rst_g.$proc$s1/rst_g.v:26$1'.
+  created $adff cell `$procdff$88' with positive edge clock and negative level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `miter_inv.$proc$s1/miter.v:8$30'.
+Found and cleaned up 1 empty switch in `\ac97_rst_m.$proc$s1/rst_m.v:44$22'.
+Removing empty process `ac97_rst_m.$proc$s1/rst_m.v:44$22'.
+Found and cleaned up 2 empty switches in `\ac97_rst_m.$proc$s1/rst_m.v:35$17'.
+Removing empty process `ac97_rst_m.$proc$s1/rst_m.v:35$17'.
+Found and cleaned up 2 empty switches in `\ac97_rst_m.$proc$s1/rst_m.v:26$14'.
+Removing empty process `ac97_rst_m.$proc$s1/rst_m.v:26$14'.
+Found and cleaned up 1 empty switch in `\ac97_rst_g.$proc$s1/rst_g.v:44$9'.
+Removing empty process `ac97_rst_g.$proc$s1/rst_g.v:44$9'.
+Found and cleaned up 2 empty switches in `\ac97_rst_g.$proc$s1/rst_g.v:35$4'.
+Removing empty process `ac97_rst_g.$proc$s1/rst_g.v:35$4'.
+Found and cleaned up 2 empty switches in `\ac97_rst_g.$proc$s1/rst_g.v:26$1'.
+Removing empty process `ac97_rst_g.$proc$s1/rst_g.v:26$1'.
+Cleaned up 10 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_inv.
+Optimizing module ac97_rst_m.
+Optimizing module ac97_rst_g.
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module ac97_rst_m.
+Deleting now unused module ac97_rst_g.
+<suppressed ~2 debug messages>
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_inv.
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_inv..
+Removed 6 unused cells and 40 unused wires.
+<suppressed ~7 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module miter_inv...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_inv.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_inv'.
+Removed a total of 0 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_inv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_inv.
+Performed a total of 0 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_inv'.
+Removed a total of 0 cells.
+
+4.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_inv..
+
+4.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_inv.
+
+4.7.8. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 3) from port A of cell miter_inv.$sub$s1/miter.v:11$40 ($sub).
+Removed top 31 bits (of 32) from port B of cell miter_inv.$flatten\g.$add$s1/rst_g.v:48$12 ($add).
+Removed top 26 bits (of 32) from port Y of cell miter_inv.$flatten\g.$add$s1/rst_g.v:48$12 ($add).
+Removed top 31 bits (of 32) from port B of cell miter_inv.$flatten\g.$add$s1/rst_g.v:40$6 ($add).
+Removed top 29 bits (of 32) from port Y of cell miter_inv.$flatten\g.$add$s1/rst_g.v:40$6 ($add).
+Removed top 31 bits (of 32) from port B of cell miter_inv.$flatten\m.$add$s1/rst_m.v:48$25 ($add).
+Removed top 26 bits (of 32) from port Y of cell miter_inv.$flatten\m.$add$s1/rst_m.v:48$25 ($add).
+Removed top 31 bits (of 32) from port B of cell miter_inv.$flatten\m.$sub$s1/rst_m.v:40$19 ($sub).
+Removed top 29 bits (of 32) from port Y of cell miter_inv.$flatten\m.$sub$s1/rst_m.v:40$19 ($sub).
+Removed top 29 bits (of 32) from wire miter_inv.$flatten\g.$add$s1/rst_g.v:40$6_Y.
+Removed top 26 bits (of 32) from wire miter_inv.$flatten\g.$add$s1/rst_g.v:48$12_Y.
+
+4.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_inv..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+4.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.11. Executing OPT pass (performing simple optimizations).
+
+4.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_inv.
+
+4.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_inv'.
+Removed a total of 0 cells.
+
+4.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_inv..
+
+4.11.4. Finished fast OPT passes.
+
+4.12. Printing statistics.
+
+=== miter_inv ===
+
+   Number of wires:                 57
+   Number of wire bits:            243
+   Number of public wires:          33
+   Number of public wire bits:      75
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 39
+     $add                            3
+     $adff                           6
+     $and                            2
+     $assert                         3
+     $eq                             8
+     $logic_and                      1
+     $mux                           10
+     $ne                             2
+     $or                             2
+     $sub                            2
+
+4.13. Executing CHECK pass (checking for obvious problems).
+Checking module miter_inv...
+Found and reported 0 problems.
+
+5. Executing ASYNC2SYNC pass.
+Replacing miter_inv.$flatten\g.$procdff$86 ($adff): ARST=\rst, D=$flatten\g.$0\ps_cnt[5:0], Q=\g.ps_cnt
+Replacing miter_inv.$flatten\g.$procdff$87 ($adff): ARST=\rst, D=$flatten\g.$0\cnt[2:0], Q=\g.cnt
+Replacing miter_inv.$flatten\g.$procdff$88 ($adff): ARST=\rst, D=$flatten\g.$0\ac97_rst_[0:0], Q=\g.ac97_rst_
+Replacing miter_inv.$flatten\m.$procdff$83 ($adff): ARST=\rst, D=$flatten\m.$0\ps_cnt[5:0], Q=\m.ps_cnt
+Replacing miter_inv.$flatten\m.$procdff$84 ($adff): ARST=\rst, D=$flatten\m.$0\cnt[2:0], Q=\m.cnt
+Replacing miter_inv.$flatten\m.$procdff$85 ($adff): ARST=\rst, D=$flatten\m.$0\ac97_rst_[0:0], Q=\m.ac97_rst_
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_inv..
+
+7. Printing statistics.
+
+=== miter_inv ===
+
+   Number of wires:                 63
+   Number of wire bits:            263
+   Number of public wires:          33
+   Number of public wire bits:      75
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 45
+     $add                            3
+     $and                            2
+     $assert                         3
+     $eq                             8
+     $logic_and                      1
+     $mux                           16
+     $ne                             2
+     $or                             2
+     $sdff                           6
+     $sub                            2
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 45 cells to SAT database.
+Import proof for assert: $0$formal$s1/miter.v:10$29_CHECK[0:0]$35 when 1'1.
+Import proof for assert: $0$formal$s1/miter.v:8$27_CHECK[0:0]$31 when 1'1.
+Import proof for assert: $0$formal$s1/miter.v:9$28_CHECK[0:0]$33 when 1'1.
+
+** Trying induction with length 1 **
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 45 cells to SAT database.
+Final init constraint equation: { $auto$async2sync.cc:171:execute$101 $auto$async2sync.cc:171:execute$99 $auto$async2sync.cc:171:execute$97 $auto$async2sync.cc:171:execute$95 $auto$async2sync.cc:171:execute$93 $auto$async2sync.cc:171:execute$91 } = 20'00000000000000000000
+Import proof for assert: $0$formal$s1/miter.v:10$29_CHECK[0:0]$35 when 1'1.
+Import proof for assert: $0$formal$s1/miter.v:8$27_CHECK[0:0]$31 when 1'1.
+Import proof for assert: $0$formal$s1/miter.v:9$28_CHECK[0:0]$33 when 1'1.
+Import show expression: \clk
+Import show expression: \rst
+Import show expression: \rst_force
+
+[base case 1] Solving problem with 664 variables and 1787 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 45 cells to SAT database.
+Import proof for assert: $0$formal$s1/miter.v:10$29_CHECK[0:0]$35 when 1'1.
+Import proof for assert: $0$formal$s1/miter.v:8$27_CHECK[0:0]$31 when 1'1.
+Import proof for assert: $0$formal$s1/miter.v:9$28_CHECK[0:0]$33 when 1'1.
+Import show expression: \clk
+Import show expression: \rst
+Import show expression: \rst_force
+
+[induction step 1] Solving problem with 1346 variables and 3615 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: e367c17079, CPU: user 0.06s system 0.01s, MEM: 11.56 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 32% 1x sat (0 sec), 19% 5x opt_expr (0 sec), ...

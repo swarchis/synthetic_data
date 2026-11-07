@@ -1,0 +1,4 @@
+{"oc_ac97#10|cold_reset_and_suspend": [
+  ["    await Clock(dut.bit_clk_pad_i, 80, unit=\"ns\").start()\n",
+   "    clock = Clock(dut.bit_clk_pad_i, 80, unit=\"ns\")\n    try:\n        await clock.start()\n    finally:\n        clock.stop()\n"]
+]}

@@ -1,0 +1,35 @@
+SUMMARY seed=-769243855 cycles=300000 targeted=1 mismatches=0
+COVER resets=12304 resets_with_rdd1=1:8487 posedges_in_reset_with_rdd1_diff=14920
+COVER E1=12305 E1_mut_rdd1=1:8487 E1_mut_rdd1=X:1 E1_mut_rdd1&valid_pe:5517 E1_mut_rdd1&valid_pe&rd_set:987
+COVER rd_done=3602 wr_done=13778 golden_rdd1_clears_crac_rd=6000 state_diffs_after_E1=0
+tb_unit.v:122: $finish called at 3000010000 (1ps)
+SUMMARY seed=110666168 cycles=300000 targeted=1 mismatches=0
+COVER resets=12451 resets_with_rdd1=1:8613 posedges_in_reset_with_rdd1_diff=14998
+COVER E1=12452 E1_mut_rdd1=1:8613 E1_mut_rdd1=X:1 E1_mut_rdd1&valid_pe:5572 E1_mut_rdd1&valid_pe&rd_set:1038
+COVER rd_done=3614 wr_done=13643 golden_rdd1_clears_crac_rd=5960 state_diffs_after_E1=0
+tb_unit.v:122: $finish called at 3000010000 (1ps)
+SUMMARY seed=-432590930 cycles=300000 targeted=1 mismatches=0
+COVER resets=12400 resets_with_rdd1=1:8586 posedges_in_reset_with_rdd1_diff=15118
+COVER E1=12401 E1_mut_rdd1=1:8586 E1_mut_rdd1=X:1 E1_mut_rdd1&valid_pe:5504 E1_mut_rdd1&valid_pe&rd_set:1019
+COVER rd_done=3563 wr_done=13765 golden_rdd1_clears_crac_rd=5937 state_diffs_after_E1=0
+tb_unit.v:122: $finish called at 3000010000 (1ps)
+SUMMARY seed=-1449210363 cycles=300000 targeted=1 mismatches=0
+COVER resets=12288 resets_with_rdd1=1:8577 posedges_in_reset_with_rdd1_diff=15143
+COVER E1=12289 E1_mut_rdd1=1:8577 E1_mut_rdd1=X:1 E1_mut_rdd1&valid_pe:5648 E1_mut_rdd1&valid_pe&rd_set:1046
+COVER rd_done=3671 wr_done=13415 golden_rdd1_clears_crac_rd=5983 state_diffs_after_E1=0
+tb_unit.v:122: $finish called at 3000010000 (1ps)
+SUMMARY seed=-121199886 cycles=300000 targeted=1 mismatches=0
+COVER resets=12385 resets_with_rdd1=1:8628 posedges_in_reset_with_rdd1_diff=15103
+COVER E1=12386 E1_mut_rdd1=1:8628 E1_mut_rdd1=X:1 E1_mut_rdd1&valid_pe:5527 E1_mut_rdd1&valid_pe&rd_set:1019
+COVER rd_done=3679 wr_done=13601 golden_rdd1_clears_crac_rd=6044 state_diffs_after_E1=0
+tb_unit.v:122: $finish called at 3000010000 (1ps)
+SUMMARY seed=2139353516 cycles=300000 targeted=0 mismatches=0
+COVER resets=4453 resets_with_rdd1=1:778 posedges_in_reset_with_rdd1_diff=1350
+COVER E1=4454 E1_mut_rdd1=1:778 E1_mut_rdd1=X:1 E1_mut_rdd1&valid_pe:140 E1_mut_rdd1&valid_pe&rd_set:8
+COVER rd_done=9344 wr_done=14073 golden_rdd1_clears_crac_rd=11180 state_diffs_after_E1=0
+tb_unit.v:122: $finish called at 3000010000 (1ps)
+SUMMARY seed=-655480604 cycles=300000 targeted=0 mismatches=0
+COVER resets=4618 resets_with_rdd1=1:827 posedges_in_reset_with_rdd1_diff=1475
+COVER E1=4619 E1_mut_rdd1=1:827 E1_mut_rdd1=X:1 E1_mut_rdd1&valid_pe:150 E1_mut_rdd1&valid_pe&rd_set:6
+COVER rd_done=9274 wr_done=14037 golden_rdd1_clears_crac_rd=11083 state_diffs_after_E1=0
+tb_unit.v:122: $finish called at 3000010000 (1ps)

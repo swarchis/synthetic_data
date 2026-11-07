@@ -1,0 +1,18 @@
+pass  oc_ac97#0        registers_reset_and_power_management     3 patch(es)
+pass  oc_ac97#0        fifo_thresholds_dma_and_sticky_interrupts 3 patch(es)
+fail  oc_ac97#0        pcm_serial_transmit_and_receive          3 patch(es)
+                 File "/tmp/tmpri9304ns/test_dut.py", line 415, in pcm_serial_transmit_and_receive
+                                                                   assert all(not q for q in expected), "Enabled output samples were not transmitted"
+                                                               AssertionError: Enabled output samples were not transmitted
+                                                               assert False
+                                                                +  where False = all(<generator object pcm_serial_transmit_and_receive.<locals>.<genexpr> at 0xffff9b4e9480>)
+       225590.00ns I
+fail  oc_ac97#0        codec_register_commands                  3 patch(es)
+       nt call last):
+                                                                 File "/tmp/tmp325jfjwc/test_dut.py", line 452, in codec_register_commands
+                                                                   assert values[1] == 0xa6000
+                                                               AssertionError: assert 368640 == 679936
+       102610.00ns INFO     cocotb.regression                  ******************************************************************************************
+                                                               ** TEST                              STATUS  SIM TIME (ns)  REAL T
+
+2/4 failing tests pass on golden after their patches

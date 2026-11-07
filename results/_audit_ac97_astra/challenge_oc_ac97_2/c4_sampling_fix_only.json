@@ -1,0 +1,6 @@
+[
+ [
+  "            if self.model is not None:\n                self.model.before(d)\n\n            await Timer(5, unit=\"ns\")\n            d.clk_i.value = 1\n",
+  "            await Timer(5, unit=\"ns\")\n            if self.model is not None:\n                self.model.before(d)\n            d.clk_i.value = 1\n"
+ ]
+]

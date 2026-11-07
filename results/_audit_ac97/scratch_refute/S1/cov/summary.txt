@@ -1,0 +1,26 @@
+covmut__cov_v0_hidden_legal_run0.json cycles 59999 forces 45 resets 2 rises 39 inv_viol 0 force_at {'0': 2, '1': 1, '2': 2, '3': 4, '4': 36} rst_at {'4': 2}
+covmut__cov_v0_hidden_legal_run1.json cycles 59999 forces 62 resets 2 rises 52 inv_viol 0 force_at {'0': 1, '1': 2, '2': 3, '3': 5, '4': 51} rst_at {'0': 1, '3': 1}
+covmut__cov_v1_cold_sweep_run0.json cycles 59999 forces 510 resets 33 rises 84 inv_viol 0 force_at {'0': 132, '1': 114, '2': 80, '3': 98, '4': 86} rst_at {'0': 8, '1': 14, '2': 9, '3': 2}
+covmut__cov_v1_cold_sweep_run1.json cycles 59999 forces 495 resets 27 rises 95 inv_viol 0 force_at {'0': 128, '1': 98, '2': 89, '3': 85, '4': 95} rst_at {'0': 7, '1': 13, '2': 2, '3': 5}
+covmut__cov_v2_reset_storm_run0.json cycles 59999 forces 138 resets 351 rises 94 inv_viol 0 force_at {'0': 38, '1': 33, '2': 26, '3': 15, '4': 26} rst_at {'0': 120, '1': 80, '2': 38, '3': 45, '4': 68}
+covmut__cov_v2_reset_storm_run1.json cycles 59999 forces 153 resets 382 rises 85 inv_viol 0 force_at {'0': 46, '1': 38, '2': 29, '3': 18, '4': 22} rst_at {'0': 139, '1': 78, '2': 60, '3': 39, '4': 66}
+covmut__cov_v3_reset_cold_crac_run0.json cycles 59999 forces 280 resets 115 rises 124 inv_viol 0 force_at {'0': 86, '1': 21, '2': 43, '3': 29, '4': 101} rst_at {'0': 40, '1': 18, '2': 21, '3': 13, '4': 23}
+covmut__cov_v3_reset_cold_crac_run1.json cycles 59999 forces 277 resets 109 rises 128 inv_viol 0 force_at {'0': 88, '1': 24, '2': 36, '3': 22, '4': 107} rst_at {'0': 38, '1': 19, '2': 17, '3': 14, '4': 21}
+covmut__cov_v4_bitclk_wild_run0.json cycles 59999 forces 272 resets 39 rises 150 inv_viol 0 force_at {'0': 50, '1': 50, '2': 26, '3': 8, '4': 138} rst_at {'0': 9, '1': 3, '2': 6, '3': 10, '4': 11}
+covmut__cov_v4_bitclk_wild_run1.json cycles 59999 forces 251 resets 40 rises 150 inv_viol 0 force_at {'0': 50, '1': 36, '2': 28, '3': 1, '4': 136} rst_at {'0': 11, '1': 8, '2': 4, '3': 4, '4': 13}
+covmut__cov_v5_long_quiet_run0.json cycles 119999 forces 26 resets 4 rises 31 inv_viol 0 force_at {'4': 26} rst_at {'4': 4}
+covmut__cov_v5_long_quiet_run1.json cycles 119999 forces 27 resets 3 rises 31 inv_viol 0 force_at {'4': 27} rst_at {'4': 3}
+covmut__cov_v6_back_to_back_run0.json cycles 59999 forces 5003 resets 77 rises 46 inv_viol 0 force_at {'0': 4964, '1': 5, '2': 5, '3': 2, '4': 27} rst_at {'0': 53, '1': 5, '2': 1, '4': 18}
+covmut__cov_v6_back_to_back_run1.json cycles 59999 forces 5131 resets 51 rises 48 inv_viol 0 force_at {'0': 5093, '1': 5, '3': 2, '4': 31} rst_at {'0': 29, '2': 4, '3': 2, '4': 16}
+covmut__cov_v7_input_phases_run0.json cycles 59999 forces 485 resets 91 rises 100 inv_viol 0 force_at {'0': 180, '1': 70, '2': 74, '3': 62, '4': 99} rst_at {'0': 39, '1': 26, '2': 14, '3': 8, '4': 4}
+covmut__cov_v7_input_phases_run1.json cycles 59999 forces 478 resets 101 rises 81 inv_viol 0 force_at {'0': 156, '1': 74, '2': 97, '3': 70, '4': 81} rst_at {'0': 40, '1': 37, '2': 14, '3': 8, '4': 2}
+covmut__cov_v8_reset_and_cold_dense_run0.json cycles 59999 forces 1199 resets 674 rises 0 inv_viol 0 force_at {'0': 905, '1': 220, '2': 74} rst_at {'0': 541, '1': 123, '2': 10}
+covmut__cov_v8_reset_and_cold_dense_run1.json cycles 59999 forces 1257 resets 727 rises 0 inv_viol 0 force_at {'0': 982, '1': 224, '2': 51} rst_at {'0': 578, '1': 140, '2': 9}
+TOTAL {'rises': 1338, 'falls': 1330, 'inv_viol': 0, 'cycles_checked': 1199982, 'resets': 2828, 'forces': 16089, 'max_high_run': 15434}
+cyc_cnt {'0': 375035, '1': 172062, '2': 116294, '3': 81048, '4': 455543}
+dut_cnt {'0': 375035, '4': 455543, '5': 81048, '6': 116294, '7': 172062}
+force_at {'0': 12901, '1': 1015, '2': 663, '3': 421, '4': 1089}
+force_psce_at {'0': 33, '1': 11, '2': 7, '3': 6, '4': 11}
+rst_at {'0': 1653, '1': 564, '2': 209, '3': 151, '4': 251}
+pad_hist {'0': 745785, '1': 454197}
+violations: []

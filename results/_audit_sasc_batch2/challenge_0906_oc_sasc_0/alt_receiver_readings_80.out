@@ -1,0 +1,48 @@
+external bit = 80 cycles; golden baud unchanged (div0 = div1 = 3)
+reading                            checks_ok  popped bytes (line 239, 250 x4, 257)   suite expects 00 a5 81 7e c3 d2
+verified                            22/26     00 a5 01 fc 83 44
+prose1                              22/26     00 a5 01 fc 83 44
+prose2                              22/26     00 a5 01 fc 83 44
+prose3                              22/26     00 a5 01 fc 83 44
+prose1+width5                       22/26     00 a5 01 fc 83 44
+prose1+txw5                         22/26     00 a5 01 fc 83 44
+prose1+rxw5                         22/26     00 a5 01 fc 83 44
+prose1+resetvals                    22/26     00 a5 01 fc 83 44
+prose1+rv_c1                        22/26     00 a5 01 fc 83 44
+prose1+rv_c2                        22/26     00 a5 01 fc 83 44
+prose1+rv_rc                        22/26     00 a5 01 fc 83 44
+prose1+rv_snap                      22/26     00 a5 01 fc 83 44
+prose1+rv_tx_bc                     22/26     00 a5 01 fc 83 44
+prose1+rv_txd                       22/26     00 a5 01 fc 83 44
+prose1+rv_wasbusy                   22/26     00 a5 01 fc 83 44
+prose1+rv_chg                       22/26     00 a5 01 fc 83 44
+prose1+rv_rx_bc                     22/26     00 a5 01 fc 83 44
+prose1+rv_tx_wf                     22/26     00 a5 01 fc 83 44
+prose1+rv_rx_wf                     22/26     00 a5 01 fc 83 44
+prose1+resetvals_out                22/26     00 a5 01 fc 83 44
+prose1+txd_async                    22/26     00 a5 01 fc 83 44
+prose1+wf_async                     22/26     00 a5 01 fc 83 44
+prose1+wf_postread                  22/26     00 a5 01 fc 83 44
+prose1+rem_new                      21/26     00 45 01 fc 06 44
+prose1+chg_new                      21/26     00 45 01 fc 07 44
+prose1+rem_new,chg_new              21/26     00 9a 7f 80 07 44
+prose1+mux_after                    22/26     00 a5 01 fc 83 44
+prose1+func_wins                    22/26     00 a5 01 fc 83 44
+prose1+wasbusy_tick                 22/26     00 a5 01 fc 83 44
+prose1+rx_full_re                   22/26     00 a5 01 fc 83 44
+prose1+no_mem_write_in_reset        22/26     00 a5 01 fc 83 44
+prose2+wrap_async                   22/26     00 a5 01 fc 83 44
+prose2+txd_async                    22/26     00 a5 01 fc 83 44
+prose2+txd_noreset                  22/26     00 a5 01 fc 83 44
+prose2+wbp_noreset                  22/26     00 a5 01 fc 83 44
+prose2+chg_line_rem                 22/26     00 a5 01 fc 83 44
+prose2+phase_new_chg                21/26     00 45 01 fc 07 44
+prose2+cnt_unbounded                22/26     00 a5 01 fc 83 44
+prose2+flags_reset                  22/26     00 a5 01 fc 83 44
+prose2+pop_makes_room               22/26     00 a5 01 fc 83 44
+prose2+rem_new                      21/26     00 45 01 fc 06 44
+prose2+txd_new_frame                22/26     00 a5 01 fc 83 44
+prose2+chg_line_rem,phase_new_chg   21/26     00 45 01 fc 07 44
+prose2+rem_new,phase_new_chg        21/26     00 9a 7f 80 07 44
+
+readings under which every check of the test holds at 80: none

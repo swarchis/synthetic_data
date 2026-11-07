@@ -1,0 +1,8 @@
+C1_b2b_tgt 31 +cycles=200000 +idle_ppm=0 +tgt_ppm=30000 +smart_pct=60 +hlo=1 +hhi=2
+C1_b2b_tgt 32 +cycles=200000 +idle_ppm=0 +tgt_ppm=30000 +smart_pct=60 +hlo=1 +hhi=3 +unsel_w=2
+C2_longrst_only 33 +cycles=200000 +rst_ppm=2000 +rst_max=60 +tgt_ppm=20000 +smart_pct=0
+C2_longrst_only 34 +cycles=200000 +rst_ppm=2000 +rst_max=60 +tgt_ppm=20000 +smart_pct=0 +hlo=2 +hhi=5
+C3_stop_heavy 35 +cycles=200000 +stop_ppm=20000 +stop_lo=1 +stop_hi=30 +tgt_ppm=30000 +smart_pct=50
+C3_stop_heavy 36 +cycles=200000 +stop_ppm=8000 +stop_lo=20 +stop_hi=400 +tgt_ppm=30000 +smart_pct=50 +rst_ppm=1000
+C4_retime_wild 37 +cycles=200000 +hlo=1 +hhi=10 +retime_ppm=50000 +tgt_ppm=30000 +smart_pct=50
+C4_retime_wild 38 +cycles=200000 +hlo=1 +hhi=10 +retime_ppm=50000 +tgt_ppm=30000 +smart_pct=50 +w_csr=8

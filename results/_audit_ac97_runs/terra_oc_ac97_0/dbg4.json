@@ -1,0 +1,8 @@
+[
+  ["        if out_tag & 0x1000:\n", "        if (out_tag & 0x1000) == 0:\n"],
+  ["    found_write = False\n    for bits in b.frames[start:]:\n", "    found_write = False\n    for bits in b.frames[start + 1:]:\n"],
+  ["    await b.write(16, 0x8049D00D)\n    start = len(b.frames)\n",
+   "    print('DBG before read cmd: ticks=%d cnt=%d frames=%d cur=%s' % (b.ticks, int(dut.u2.cnt.value), len(b.frames), None if b.current_frame is None else len(b.current_frame)), flush=True)\n    await b.write(16, 0x8049D00D)\n    start = len(b.frames)\n"],
+  ["    found_read = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n",
+   "    found_read = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n        print('DBG R tag=%04x s1=%05x s2=%05x' % (out_tag, slots[0], slots[1]), flush=True)\n    print('DBG CRAC=%08x INTS=%08x' % (int(dut.u13.crac.value), int(dut.u13.ints.value)), flush=True)\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n"]
+]

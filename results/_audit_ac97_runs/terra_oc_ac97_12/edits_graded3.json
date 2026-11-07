@@ -1,0 +1,5 @@
+[
+  ["    assert await b.access(0x183) == 0x12345678\n", "    assert await b.access(0x183) == 2\n"],
+  ["    await b.write(0, 1)\n    await b.tick()\n    assert int(dut.ac97_reset_pad_o_.value) == 0\n    for unused in range(200):\n", "    await b.write(0, 1)\n    await b.tick()\n    assert int(dut.ac97_reset_pad_o_.value) == 0\n    for unused in range(199):\n"],
+  ["        for unused in range(2200):\n", "        for unused in range(4400):\n"]
+]

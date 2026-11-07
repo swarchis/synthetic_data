@@ -1,0 +1,8 @@
+{
+ "oc_ac97#1|ac97_comprehensive": [
+  [
+   "        d = self.d\n        reset = not int(d.rst_i.value)\n\n        # Bit edges are three ns before system rising edges. Each bit-clock\n        # half-period is four complete system periods.\n        await Timer(2, unit=\"ns\")\n",
+   "        d = self.d\n\n        # Bit edges are three ns before system rising edges. Each bit-clock\n        # half-period is four complete system periods.\n        await Timer(2, unit=\"ns\")\n        reset = not int(d.rst_i.value)\n"
+  ]
+ ]
+}

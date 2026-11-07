@@ -1,0 +1,15 @@
+HS MISMATCH t=184000 cyc=18 g=1100000 m=1010100
+HS MISMATCH t=194000 cyc=19 g=0000000 m=1000000
+OUT MISMATCH t=197000 cyc=19 g=050501012004 m=050501010004
+OUT MISMATCH t=202000 cyc=20 g=050501012004 m=050501010004
+HS MISMATCH t=244000 cyc=24 g=1100000 m=1010100
+HS MISMATCH t=254000 cyc=25 g=0000000 m=1000000
+HS MISMATCH t=354000 cyc=35 g=1100000 m=1010100
+OUT MISMATCH t=367000 cyc=36 g=000905012004 m=000905010004
+OUT MISMATCH t=372000 cyc=37 g=000905012004 m=000905010004
+OUT MISMATCH t=507000 cyc=50 g=1c018d382024 m=1c018d380024
+SUMMARY mode=0 seed=7 cycles=20000 out_mismatches=7925 handshake_mismatches=4436
+SUMMARY golden: rf_we=1 cycles 1716, re=1 cycles 2218, re&rf_we==1 cycles 0, (re!=0 && rf_we!=0) cycles 0
+SUMMARY min gap rf_we->re 2 cycles; gap=1: 0, gap=2: 1707, gap=3: 0
+SUMMARY master: acks 4418, aborts 0, write(word<8)->read back-to-back 1708, resets 1 (reset cycles 5)
+tb_s4.v:180: $finish called at 200000000 (1ps)

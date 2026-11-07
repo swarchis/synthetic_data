@@ -1,0 +1,58 @@
+{
+ "oc_ac97#0|registers_reset_and_power_management": [
+  [
+   "if not int(d.rst_i.value):",
+   "if not self.rst:"
+  ],
+  [
+   "        self.d.rst_i.value = 0\n",
+   "        self.d.rst_i.value = 0\n        self.rst = 0\n"
+  ],
+  [
+   "        self.d.rst_i.value = 1\n",
+   "        self.d.rst_i.value = 1\n        self.rst = 1\n"
+  ]
+ ],
+ "oc_ac97#0|fifo_thresholds_dma_and_sticky_interrupts": [
+  [
+   "if not int(d.rst_i.value):",
+   "if not self.rst:"
+  ],
+  [
+   "        self.d.rst_i.value = 0\n",
+   "        self.d.rst_i.value = 0\n        self.rst = 0\n"
+  ],
+  [
+   "        self.d.rst_i.value = 1\n",
+   "        self.d.rst_i.value = 1\n        self.rst = 1\n"
+  ]
+ ],
+ "oc_ac97#0|pcm_serial_transmit_and_receive": [
+  [
+   "if not int(d.rst_i.value):",
+   "if not self.rst:"
+  ],
+  [
+   "        self.d.rst_i.value = 0\n",
+   "        self.d.rst_i.value = 0\n        self.rst = 0\n"
+  ],
+  [
+   "        self.d.rst_i.value = 1\n",
+   "        self.d.rst_i.value = 1\n        self.rst = 1\n"
+  ]
+ ],
+ "oc_ac97#0|codec_register_commands": [
+  [
+   "if not int(d.rst_i.value):",
+   "if not self.rst:"
+  ],
+  [
+   "        self.d.rst_i.value = 0\n",
+   "        self.d.rst_i.value = 0\n        self.rst = 0\n"
+  ],
+  [
+   "        self.d.rst_i.value = 1\n",
+   "        self.d.rst_i.value = 1\n        self.rst = 1\n"
+  ]
+ ]
+}

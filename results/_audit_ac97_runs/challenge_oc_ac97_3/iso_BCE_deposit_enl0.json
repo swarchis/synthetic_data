@@ -1,0 +1,20 @@
+{
+ "oc_ac97#3|serial_output_fifo": [
+  [
+   "data = int(dut.sdata_pad_o.value)",
+   "data = dut.sdata_pad_o.value"
+  ],
+  [
+   "for frame in frames:",
+   "for frame in [[int(bit) for bit in f] for f in frames[1:]]:"
+  ],
+  [
+   "assert samples == expected",
+   "assert samples == expected[:-1]"
+  ],
+  [
+   "previous_sync = sync",
+   "previous_sync = sync\n        if unused == 50:\n            dut._log.info('PROBE before deposit en_l=' + str(dut.u14.u0.en_out_l.value) + ' en_l2=' + str(dut.u14.u0.en_out_l2.value) + ' rdy=' + str(dut.in_slt0.value)[0] + ' cnt=' + str(dut.u2.cnt.value))\n            dut.u14.u0.en_out_l.value = 0"
+  ]
+ ]
+}

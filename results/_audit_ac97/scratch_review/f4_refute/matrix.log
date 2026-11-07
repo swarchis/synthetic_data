@@ -1,0 +1,128 @@
+=== target=csr rlen=1 after=1000 mode=switch
+F4RESULT mode=switch target=csr rlen=1 forced_at=2348 xfer=(adr=0x20000000, dat=0x664a8015)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +262  variant +262 cycles
+F4MISM counts={}
+=== target=csr rlen=1 after=1000 mode=hold
+F4RESULT mode=hold target=csr rlen=1 forced_at=2348 xfer=(adr=0x20000000, dat=0x664a8015)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={}
+=== target=csr rlen=1 after=3000 mode=switch
+F4RESULT mode=switch target=csr rlen=1 forced_at=3029 xfer=(adr=0x20000000, dat=0x667241f7)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +202  variant +203 cycles
+F4MISM counts={'ac97_reset_pad_o_': 1}
+F4MISM cycle 3231 (forced+202) ac97_reset_pad_o_: golden=0x1 variant=0x0
+=== target=csr rlen=1 after=3000 mode=hold
+F4RESULT mode=hold target=csr rlen=1 forced_at=3029 xfer=(adr=0x20000000, dat=0x667241f7)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={}
+=== target=csr rlen=1 after=5000 mode=switch
+F4RESULT mode=switch target=csr rlen=1 forced_at=5648 xfer=(adr=0x20000000, dat=0x39061d13)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +202  variant +203 cycles
+F4MISM counts={'ac97_reset_pad_o_': 1}
+F4MISM cycle 5850 (forced+202) ac97_reset_pad_o_: golden=0x1 variant=0x0
+=== target=csr rlen=1 after=5000 mode=hold
+F4RESULT mode=hold target=csr rlen=1 forced_at=5648 xfer=(adr=0x20000000, dat=0x39061d13)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={}
+=== target=csr rlen=2 after=1000 mode=switch
+F4RESULT mode=switch target=csr rlen=2 forced_at=2348 xfer=(adr=0x20000000, dat=0x664a8015)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +262  variant +262 cycles
+F4MISM counts={}
+=== target=csr rlen=2 after=1000 mode=hold
+F4RESULT mode=hold target=csr rlen=2 forced_at=2348 xfer=(adr=0x20000000, dat=0x664a8015)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={}
+=== target=csr rlen=2 after=3000 mode=switch
+F4RESULT mode=switch target=csr rlen=2 forced_at=3029 xfer=(adr=0x20000000, dat=0x667241f7)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={}
+=== target=csr rlen=2 after=3000 mode=hold
+F4RESULT mode=hold target=csr rlen=2 forced_at=3029 xfer=(adr=0x20000000, dat=0x667241f7)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +374  variant +374 cycles
+F4MISM counts={}
+=== target=csr rlen=2 after=5000 mode=switch
+F4RESULT mode=switch target=csr rlen=2 forced_at=5648 xfer=(adr=0x20000000, dat=0x39061d13)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={}
+=== target=csr rlen=2 after=5000 mode=hold
+F4RESULT mode=hold target=csr rlen=2 forced_at=5648 xfer=(adr=0x20000000, dat=0x39061d13)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={}
+=== target=crac rlen=1 after=1000 mode=switch
+F4RESULT mode=switch target=crac rlen=1 forced_at=1020 xfer=(adr=0x10, dat=0x801496d7)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +202  variant +202 cycles
+F4MISM counts={'sdata_pad_o': 22, 'wb_data_o': 4, 'int_o': 19}
+F4MISM cycle 1026 (forced+6) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 1027 (forced+7) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 1028 (forced+8) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 1029 (forced+9) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 1030 (forced+10) sdata_pad_o: golden=0x0 variant=0x1
+=== target=crac rlen=1 after=1000 mode=hold
+F4RESULT mode=hold target=crac rlen=1 forced_at=1020 xfer=(adr=0x10, dat=0x801496d7)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +202  variant +202 cycles
+F4MISM counts={}
+=== target=crac rlen=1 after=3000 mode=switch
+F4RESULT mode=switch target=crac rlen=1 forced_at=3045 xfer=(adr=0x13, dat=0x8072367c)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +202  variant +202 cycles
+F4MISM counts={'sdata_pad_o': 16, 'wb_data_o': 24}
+F4MISM cycle 3052 (forced+7) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 3053 (forced+8) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 3054 (forced+9) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 3055 (forced+10) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 3066 (forced+21) wb_data_o: golden=0x24924 variant=0x24926
+=== target=crac rlen=1 after=3000 mode=hold
+F4RESULT mode=hold target=crac rlen=1 forced_at=3045 xfer=(adr=0x13, dat=0x8072367c)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +202  variant +202 cycles
+F4MISM counts={}
+=== target=crac rlen=1 after=5000 mode=switch
+F4RESULT mode=switch target=crac rlen=1 forced_at=5028 xfer=(adr=0x13, dat=0x80209a39)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +202  variant +202 cycles
+F4MISM counts={'sdata_pad_o': 20, 'wb_data_o': 5}
+F4MISM cycle 5036 (forced+8) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 5037 (forced+9) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 5038 (forced+10) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 5039 (forced+11) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 5047 (forced+19) wb_data_o: golden=0x24924 variant=0x24926
+=== target=crac rlen=1 after=5000 mode=hold
+F4RESULT mode=hold target=crac rlen=1 forced_at=5028 xfer=(adr=0x13, dat=0x80209a39)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +202  variant +202 cycles
+F4MISM counts={}
+=== target=crac rlen=2 after=1000 mode=switch
+F4RESULT mode=switch target=crac rlen=2 forced_at=1020 xfer=(adr=0x10, dat=0x801496d7)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={'sdata_pad_o': 16}
+F4MISM cycle 1098 (forced+78) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 1099 (forced+79) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 1100 (forced+80) sdata_pad_o: golden=0x1 variant=0x0
+F4MISM cycle 1101 (forced+81) sdata_pad_o: golden=0x1 variant=0x0
+F4MISM cycle 1102 (forced+82) sdata_pad_o: golden=0x1 variant=0x0
+=== target=crac rlen=2 after=1000 mode=hold
+F4RESULT mode=hold target=crac rlen=2 forced_at=1020 xfer=(adr=0x10, dat=0x801496d7)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +259  variant +259 cycles
+F4MISM counts={}
+=== target=crac rlen=2 after=3000 mode=switch
+F4RESULT mode=switch target=crac rlen=2 forced_at=3045 xfer=(adr=0x13, dat=0x8072367c)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={'sdata_pad_o': 12}
+F4MISM cycle 3134 (forced+89) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 3135 (forced+90) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 3136 (forced+91) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 3137 (forced+92) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 3140 (forced+95) sdata_pad_o: golden=0x1 variant=0x0
+=== target=crac rlen=2 after=3000 mode=hold
+F4RESULT mode=hold target=crac rlen=2 forced_at=3045 xfer=(adr=0x13, dat=0x8072367c)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={}
+=== target=crac rlen=2 after=5000 mode=switch
+F4RESULT mode=switch target=crac rlen=2 forced_at=5028 xfer=(adr=0x13, dat=0x80209a39)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={'sdata_pad_o': 16}
+F4MISM cycle 5106 (forced+78) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 5107 (forced+79) sdata_pad_o: golden=0x0 variant=0x1
+F4MISM cycle 5116 (forced+88) sdata_pad_o: golden=0x1 variant=0x0
+F4MISM cycle 5117 (forced+89) sdata_pad_o: golden=0x1 variant=0x0
+F4MISM cycle 5120 (forced+92) sdata_pad_o: golden=0x1 variant=0x0
+=== target=crac rlen=2 after=5000 mode=hold
+F4RESULT mode=hold target=crac rlen=2 forced_at=5028 xfer=(adr=0x13, dat=0x80209a39)
+F4PAD ac97_reset_pad_o_ first rise after the forced reset: golden +203  variant +203 cycles
+F4MISM counts={}

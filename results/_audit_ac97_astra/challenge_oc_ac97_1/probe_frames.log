@@ -1,0 +1,35 @@
+PRB frame() returned (4th flush frame) t=599850ns n=59985 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=26
+PRB before CRAC read-cmd write t=599910ns n=59991 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=26
+PRB LOAD-EDGE t=599922ns (cnt now 2) loaded slt0=0x0 slt1=0x27000 slt2=0xc39a0
+PRB CRAC-REG-CHANGE at clk edge t=599935ns crac_r=0xd9 crac_dout_r=0x24e7 dut_cnt=0x2
+PRB after CRAC read-cmd write (its ACK-ending edge done) t=599940ns n=59994 model_c=2 dut_cnt=0x2 bits_in_flight=1 frames=26
+PRB read-cmd loop frame 0 returned: tag=0x0 slot1=0x27000 slot2=0xc39a0 t=620330ns n=62033 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=27
+PRB LOAD-EDGE t=620402ns (cnt now 2) loaded slt0=0xc000 slt1=0xd9000 slt2=0x24e70
+PRB read-cmd loop frame 1 returned: tag=0xc000 slot1=0xd9000 slot2=0x24e70 t=640810ns n=64081 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=28
+PRB LOAD-EDGE t=640882ns (cnt now 2) loaded slt0=0x0 slt1=0xd9000 slt2=0x24e70
+PRB read-cmd loop frame 2 returned: tag=0x0 slot1=0xd9000 slot2=0x24e70 t=661290ns n=66129 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=29
+PRB LOAD-EDGE t=661362ns (cnt now 2) loaded slt0=0x0 slt1=0xd9000 slt2=0x24e70
+PRB read-cmd loop frame 3 returned: tag=0x0 slot1=0xd9000 slot2=0x24e70 t=681770ns n=68177 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=30
+PRB LOAD-EDGE t=681842ns (cnt now 2) loaded slt0=0x0 slt1=0xd9000 slt2=0x24e70
+PRB read-cmd loop frame 4 returned: tag=0x0 slot1=0xd9000 slot2=0x24e70 t=702250ns n=70225 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=31
+PRB LOAD-EDGE t=702322ns (cnt now 2) loaded slt0=0x0 slt1=0xd9000 slt2=0x24e70
+PRB read-cmd loop frame 5 returned: tag=0x0 slot1=0xd9000 slot2=0x24e70 t=722730ns n=72273 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=32
+PRB LOAD-EDGE t=722802ns (cnt now 2) loaded slt0=0x0 slt1=0xd9000 slt2=0x24e70
+PRB before CRAC write-cmd write t=722870ns n=72287 model_c=2 dut_cnt=0x2 bits_in_flight=1 frames=32
+PRB CRAC-REG-CHANGE at clk edge t=722895ns crac_r=0x12 crac_dout_r=0xe731 dut_cnt=0x3
+PRB after CRAC write-cmd write (its ACK-ending edge done) t=722900ns n=72290 model_c=3 dut_cnt=0x3 bits_in_flight=2 frames=32
+PRB write-cmd loop frame 0 returned: tag=0x0 slot1=0xd9000 slot2=0x24e70 t=743210ns n=74321 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=33
+PRB LOAD-EDGE t=743282ns (cnt now 2) loaded slt0=0xe000 slt1=0x12000 slt2=0xe7310
+PRB write-cmd loop frame 1 returned: tag=0xe000 slot1=0x12000 slot2=0xe7310 t=763690ns n=76369 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=34
+PRB LOAD-EDGE t=763762ns (cnt now 2) loaded slt0=0x0 slt1=0x12000 slt2=0xe7310
+PRB write-cmd loop frame 2 returned: tag=0x0 slot1=0x12000 slot2=0xe7310 t=784170ns n=78417 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=35
+PRB LOAD-EDGE t=784242ns (cnt now 2) loaded slt0=0x0 slt1=0x12000 slt2=0xe7310
+PRB write-cmd loop frame 3 returned: tag=0x0 slot1=0x12000 slot2=0xe7310 t=804650ns n=80465 model_c=1 dut_cnt=0x1 bits_in_flight=None frames=36
+PRB LOAD-EDGE t=804722ns (cnt now 2) loaded slt0=0x0 slt1=0x12000 slt2=0xe7310
+PRB CRAC-REG-CHANGE at clk edge t=804765ns crac_r=0x0 crac_dout_r=0xe731 dut_cnt=0xff
+PRB LOAD-EDGE t=805042ns (cnt now 2) loaded slt0=0x0 slt1=0x0 slt2=0xe7310
+PRB LOAD-EDGE t=825522ns (cnt now 2) loaded slt0=0x0 slt1=0x0 slt2=0xe7310
+PRB LOAD-EDGE t=846002ns (cnt now 2) loaded slt0=0x0 slt1=0x0 slt2=0xe7310
+                                                        ** test_dut.ac97_comprehensive    PASS      866410.00           4.12     210367.29  **
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0             866410.00           4.12     210355.99  **
+---- wall time 4.4s

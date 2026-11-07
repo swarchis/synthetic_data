@@ -1,0 +1,22 @@
+[
+ [
+  "        for cycle in range(5):\n            await self.tick()\n",
+  "        for cycle in range(5):\n            await self.tick()\n            if write and address == 0:\n                d._log.info(f'CHK in-loop edge {cycle + 1}: ack={d.wb_ack_o.value} pad={d.ac97_reset_pad_o_.value}')\n"
+ ],
+ [
+  "        await self.tick()\n        d.wb_cyc_i.value = 0\n",
+  "        await self.tick()\n        if write and address == 0:\n            d._log.info(f'CHK edge ending the ACK cycle: ack={d.wb_ack_o.value} pad={d.ac97_reset_pad_o_.value}')\n        d.wb_cyc_i.value = 0\n"
+ ],
+ [
+  "        d.wb_we_i.value = 0\n        await self.tick()\n        return result\n",
+  "        d.wb_we_i.value = 0\n        await self.tick()\n        if write and address == 0:\n            d._log.info(f'CHK last edge inside access() (E): ack={d.wb_ack_o.value} pad={d.ac97_reset_pad_o_.value}')\n        return result\n"
+ ],
+ [
+  "    dut.rst_i.value = 1\n    for unused in range(200):\n        await b.tick()\n        assert int(dut.ac97_reset_pad_o_.value) == 0\n    await b.tick()\n    assert int(dut.ac97_reset_pad_o_.value) == 1\n",
+  "    dut.rst_i.value = 1\n    rise0 = None\n    for k in range(1, 202):\n        await b.tick()\n        if rise0 is None and int(dut.ac97_reset_pad_o_.value) == 1:\n            rise0 = k\n    dut._log.info(f'CHK reset release: pad first 1 at edge R+{rise0}')\n    assert rise0 == 201, rise0\n"
+ ],
+ [
+  "    await b.write(0, 1)\n    await b.tick()\n    assert int(dut.ac97_reset_pad_o_.value) == 0\n    for unused in range(200):\n        await b.tick()\n        assert int(dut.ac97_reset_pad_o_.value) == 0\n    await b.tick()\n    assert int(dut.ac97_reset_pad_o_.value) == 1\n",
+  "    dut._log.info('CHK starting write(0, 1)')\n    await b.write(0, 1)\n    rise = None\n    for k in range(1, 203):\n        await b.tick()\n        if rise is None and int(dut.ac97_reset_pad_o_.value) == 1:\n            rise = k\n    dut._log.info(f'CHK cold reset: pad first 1 at edge E+{rise} (E = last edge inside write())')\n    assert rise == 201, rise\n    dut._log.info('CHK starting write(0, 2)')\n"
+ ]
+]

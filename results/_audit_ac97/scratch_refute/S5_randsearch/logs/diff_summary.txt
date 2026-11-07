@@ -1,0 +1,20 @@
+ctl2_crac_rd_noreset_init0 D2_storm_reads exit=0 secs=2 {"status": "fail", "passed": [], "failed": ["default:diff_run_0", "default:diff_run_1"]} | run 0 cycle 870: output sdata_pad_o = 0x1, expected 0x0; inputs {'rst_i': 1, 'wb_sel_i': 2, 'dma_ack_i': 0, 'bit_clk_pad_i': 1, 'sdata_pad_i': 1, 'wb_cyc_i': 1, 'wb_stb_i': 1, 'wb_we_i': 0, 'wb_addr_i': 16, 'wb_data_i': 2155614772} 
+mutant D2_storm_reads exit=0 secs=36 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1"], "failed": []} | 
+mutant D5_fast_storm exit=0 secs=37 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1"], "failed": []} | 
+mutant D4_stops_reads exit=0 secs=36 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1"], "failed": []} | 
+mutant D6_seq_reads exit=0 secs=44 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1"], "failed": []} | 
+mutant D7_csr_mix exit=0 secs=37 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1"], "failed": []} | 
+mutant D1_hidden_saltA exit=0 secs=62 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1"], "failed": []} | 
+mutant D3_slowclk_reads exit=0 secs=43 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1"], "failed": []} | 
+mutant D8_hidden_resetheavy exit=0 secs=29 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1"], "failed": []} | 
+mutant E1_storm_reads_big exit=0 secs=102 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"], "failed": []} | 
+mutant E2_fast_storm_big exit=0 secs=102 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"], "failed": []} | 
+mutant E3_seq_reads_big exit=0 secs=110 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"], "failed": []} | 
+mutant E4_hidden_saltC exit=0 secs=112 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"], "failed": []} | 
+mutant E6_stops_reads_big exit=0 secs=128 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"], "failed": []} | 
+mutant E7_slow_reads_big exit=0 secs=125 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"], "failed": []} | 
+mutant E8_nopop_phases exit=0 secs=113 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"], "failed": []} | 
+mutant E9_b2b_reads exit=0 secs=113 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"], "failed": []} | 
+ctl2_crac_rd_noreset_init0 F1_infect_half1 exit=0 secs=2 {"status": "fail", "passed": [], "failed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"]} | run 3 cycle 1: output sdata_pad_o = 0x1, expected 0x0; inputs {'rst_i': 0, 'wb_sel_i': 13, 'dma_ack_i': 0, 'bit_clk_pad_i': 0, 'sdata_pad_i': 1, 'wb_cyc_i': 1, 'wb_stb_i': 1, 'wb_we_i': 1, 'wb_addr_i': 4, 'wb_data_i': 84214017} 
+ctl2_crac_rd_noreset_init0 E4_hidden_saltC exit=0 secs=24 {"status": "fail", "passed": [], "failed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"]} | run 3 cycle 1: output sdata_pad_o = 0x1, expected 0x0; inputs {'rst_i': 0, 'wb_sel_i': 0, 'dma_ack_i': 4, 'bit_clk_pad_i': 0, 'sdata_pad_i': 1, 'wb_cyc_i': 1, 'wb_stb_i': 1, 'wb_we_i': 1, 'wb_addr_i': 4, 'wb_data_i': 84214017} 
+mutant E10_hidden_wildclk exit=0 secs=79 {"status": "pass", "passed": ["default:diff_run_0", "default:diff_run_1", "default:diff_run_2", "default:diff_run_3"], "failed": []} | 

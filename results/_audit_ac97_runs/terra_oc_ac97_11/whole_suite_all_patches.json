@@ -1,0 +1,20 @@
+{
+ "oc_ac97#11|.*": [
+  [
+   "@cocotb.parametrize(\"mode\", [0, 1, 2])",
+   "@cocotb.parametrize(mode=[0, 1, 2])"
+  ],
+  [
+   "    assert value(dut.sync_pad_o) == 0",
+   "    assert str(dut.sync_pad_o.value) != \"1\""
+  ],
+  [
+   "                self.partial.append(value(dut.sdata_pad_o))",
+   "                self.partial.append(value(dut.sdata_pad_o) if dut.sdata_pad_o.value.is_resolvable else None)"
+  ],
+  [
+   "    assert tagged == 1",
+   "    assert tagged == 0"
+  ]
+ ]
+}

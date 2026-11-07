@@ -1,0 +1,12 @@
+{
+ "oc_ac97#1|output_samples": [
+  [
+   "                    self.current.append(int(self.dut.sdata_pad_o.value))\n",
+   "                    v = self.dut.sdata_pad_o.value\n                    self.current.append(int(v) if v.is_resolvable else 'x')\n"
+  ],
+  [
+   "            assert observed == expected, (mode, channel, observed, expected)\n",
+   "            assert observed == expected[:-1], (mode, channel, observed, expected)\n"
+  ]
+ ]
+}

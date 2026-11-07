@@ -1,0 +1,66 @@
+{
+ "oc_ac97#0|registers_reset_and_power_management": [
+  [
+   "if not int(d.rst_i.value):",
+   "if not self.rst:"
+  ],
+  [
+   "        self.d.rst_i.value = 0\n",
+   "        self.d.rst_i.value = 0\n        self.rst = 0\n"
+  ],
+  [
+   "        self.d.rst_i.value = 1\n",
+   "        self.d.rst_i.value = 1\n        self.rst = 1\n"
+  ]
+ ],
+ "oc_ac97#0|fifo_thresholds_dma_and_sticky_interrupts": [
+  [
+   "if not int(d.rst_i.value):",
+   "if not self.rst:"
+  ],
+  [
+   "        self.d.rst_i.value = 0\n",
+   "        self.d.rst_i.value = 0\n        self.rst = 0\n"
+  ],
+  [
+   "        self.d.rst_i.value = 1\n",
+   "        self.d.rst_i.value = 1\n        self.rst = 1\n"
+  ]
+ ],
+ "oc_ac97#0|pcm_serial_transmit_and_receive": [
+  [
+   "if not int(d.rst_i.value):",
+   "if not self.rst:"
+  ],
+  [
+   "        self.d.rst_i.value = 0\n",
+   "        self.d.rst_i.value = 0\n        self.rst = 0\n"
+  ],
+  [
+   "        self.d.rst_i.value = 1\n",
+   "        self.d.rst_i.value = 1\n        self.rst = 1\n"
+  ],
+  [
+   "    assert all(not q for q in expected), \"Enabled output samples were not transmitted\"\n    assert sent_counts == [4, 2, 2, 4, 2, 2]\n",
+   "    assert all(len(q) == 1 for q in expected), \"Enabled output samples were not transmitted\"\n    assert sent_counts == [3, 1, 1, 3, 1, 1]\n"
+  ]
+ ],
+ "oc_ac97#0|codec_register_commands": [
+  [
+   "if not int(d.rst_i.value):",
+   "if not self.rst:"
+  ],
+  [
+   "        self.d.rst_i.value = 0\n",
+   "        self.d.rst_i.value = 0\n        self.rst = 0\n"
+  ],
+  [
+   "        self.d.rst_i.value = 1\n",
+   "        self.d.rst_i.value = 1\n        self.rst = 1\n"
+  ],
+  [
+   "    await b.write(4, 0xffa61234)\n    saw_read = False\n",
+   "    await b.write(4, 0xffa61234)\n    await b.frame()\n    saw_read = False\n"
+  ]
+ ]
+}

@@ -1,0 +1,26 @@
+                                                        ** test_dut.ac97_comprehensive    FAIL        2126.00           0.01     190657.68  **
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0               2126.00           0.01     178606.68  **
+---- traceback
+Traceback (most recent call last):
+                                                          File "/tmp/tmp8wwhte7_/test_dut.py", line 654, in ac97_comprehensive
+                                                            await register_tests(b)
+                                                          File "/tmp/tmp8wwhte7_/test_dut.py", line 267, in register_tests
+                                                            await b.write(word, value, sel=iteration & 15, alias=alias)
+                                                          File "/tmp/tmp8wwhte7_/test_dut.py", line 228, in write
+                                                            await self.access((word << 2) | alias, value, True, sel)
+                                                          File "/tmp/tmp8wwhte7_/test_dut.py", line 216, in access
+                                                            await self.step()
+                                                          File "/tmp/tmp8wwhte7_/test_dut.py", line 185, in step
+                                                            assert int(d.ac97_reset_pad_o_.value) == self.pad, (
+                                                        AssertionError: Cold-reset timing, cycle 212
+                                                        assert 1 == 0
+                                                         +  where 1 = int(Logic('1'))
+                                                         +    where Logic('1') = LogicObject(ac97_top.ac97_reset_pad_o_).value
+                                                         +      where LogicObject(ac97_top.ac97_reset_pad_o_) = HierarchyObject(ac97_top with definition ac97_top (at /tmp/tmp8wwhte7_/design.v)).ac97_reset_pad_o_
+                                                         +  and   0 = <test_dut.Bench object at 0xffffa01a7050>.pad
+  2126.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.ac97_comprehensive    FAIL        2126.00           0.01     190657.68  **
+                                                        *********************
+---- wall time 0.3s

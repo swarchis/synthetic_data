@@ -1,0 +1,11 @@
+model      openai:gpt-6-astra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      0.0% mean over 3 suites (strict: 0 unless the suite passes golden)
+partial    25.8% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 3
+cost       $4.0403 (prices in/out per 1M: $20.0 / $100.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  oc_ac97            0.0%   25.8%   FG/0.00 FG/0.00 FG/0.78            40
+
+bugs caught by label (over suites that passed golden)

@@ -1,0 +1,12 @@
+{
+ "oc_sasc#7|serial_fifo_loopback": [
+  [
+   "    dut.rst.value = 1\n    await settle(dut, 20)\n",
+   "    dut.rst.value = 1\n    _d = {'cyc': 0, 'x4': 0, 'ce': 0, 'first_x4': None, 'first_ce': None, 'r0': None}\n    async def _mon():\n        while True:\n            await RisingEdge(dut.clk)\n            _d['cyc'] += 1\n            if _d['r0'] is None:\n                _d['r0'] = (int(dut.brg.ps.value), int(dut.brg.ps_clr.value), int(dut.brg.br_cnt.value), int(dut.brg.br_clr.value), int(dut.brg.cnt.value))\n            if int(dut.brg.sio_ce_x4.value):\n                _d['x4'] += 1\n                if _d['first_x4'] is None: _d['first_x4'] = _d['cyc']\n            if int(dut.brg.sio_ce.value):\n                _d['ce'] += 1\n                if _d['first_ce'] is None: _d['first_ce'] = _d['cyc']\n    cocotb.start_soon(_mon())\n    await settle(dut, 20)\n"
+  ],
+  [
+   "    await settle(dut, 4)\n    assert int(dut.full_o.value) == 1\n",
+   "    await settle(dut, 4)\n    dut._log.info('CHALLENGE %s full_o=%s', _d, dut.full_o.value)\n    assert _d['r0'] == (0, 1, 0, 1, 0) and _d['x4'] == 0 and _d['ce'] == 0 and _d['cyc'] >= 1240 and int(dut.full_o.value) == 0, str((_d, str(dut.full_o.value)))\n    return\n"
+  ]
+ ]
+}

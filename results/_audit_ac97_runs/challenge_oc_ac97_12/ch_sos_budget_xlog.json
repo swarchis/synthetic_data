@@ -1,0 +1,10 @@
+[
+ [
+  "        for unused in range(2200):\n",
+  "        for unused in range(4400):\n"
+ ],
+ [
+  "                bits.append(int(self.dut.sdata_pad_o.value))\n",
+  "                v = self.dut.sdata_pad_o.value\n                if not v.is_resolvable:\n                    self.dut._log.info(f'CHK X at frame bit {len(bits)} counter {self.counter}')\n                bits.append(int(v) if v.is_resolvable else 0)\n"
+ ]
+]

@@ -1,0 +1,12 @@
+fail  oc_ac97#1        wishbone_registers_and_decode            1 patch(es)
+                                assert False, f'DIAG read_word2={_v:#010x} occ1_r={int(dut.u13.occ1_r.value):#06x} written=0x89ABCDEF written_low16={0x89ABCDEF & 0xFFFF:#06x} written_high16={0x89ABCDEF >> 16:#06x} model_expected={occ1:#06x}'
+                                                               AssertionError: DIAG read_word2=0x0000cdef occ1_r=0xcdef written=0x89ABCDEF written_low16=0xcdef written_high16=0x89ab model_expected=0xfedc
+                                                               assert False
+          475.00ns INFO     cocotb.regression                  *******************************************
+fail  oc_ac97#1        threshold_two_does_not_use_empty_edge_flag 1 patch(es)
+       .occ0_r.value) >> 6) & 1}) o3_empty={dut.u3.empty.value} o3_status={dut.u3.status.value} o3_wp={dut.u3.wp.value} o3_rp={dut.u3.rp.value} o3_full={dut.u3.full.value} o3_int_set={dut.u17.int_set.value} bit_clk={dut.bit_clk_pad_i.value}'
+                                                               AssertionError: DIAG int_o=1 intm_r=0x4 ints_r=0x4 oc0_cfg=0x21 (EN=1 TH=2 DMA=0) o3_empty=1 o3_status=11 o3_wp=000 o3_rp=0000 o3_full=0 o3_int_set=001 bit_clk=0
+                                                               assert False
+          400.00ns INFO     cocotb.regression                  **********************
+
+0/2 failing tests pass on golden after their patches

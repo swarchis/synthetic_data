@@ -1,0 +1,426 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `equiv.ys' --
+
+1. Executing Verilog-2005 frontend: wb_gold.v
+Parsing Verilog input from `wb_gold.v' to AST representation.
+Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+Warning: Encountered `full_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `full_case' attribute or the SystemVerilog `unique' or `unique0' keywords is recommended!
+Generating RTLIL representation for module `\ac97_wb_if'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: wb_mut.v
+Parsing Verilog input from `wb_mut.v' to AST representation.
+Generating RTLIL representation for module `\ac97_wb_if_mut'.
+Successfully finished Verilog frontend.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 32 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:121$148'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:118$145'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:115$142'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:112$139'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:109$136'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:106$133'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:103$130'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:100$127'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:97$124'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:94$121'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:91$115'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:86$106'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:83$99'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:76$86'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:73$78'.
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:65$77'.
+     1/1: $0\wb_data_o[31:0]
+Creating decoders for process `\ac97_wb_if_mut.$proc$wb_mut.v:62$76'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:121$73'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:118$70'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:115$67'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:112$64'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:109$61'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:106$58'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:103$55'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:100$52'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:97$49'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:94$46'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:91$40'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:86$31'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:83$24'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:76$11'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:73$3'.
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:65$2'.
+     1/1: $0\wb_data_o[31:0]
+Creating decoders for process `\ac97_wb_if.$proc$wb_gold.v:62$1'.
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ac97_wb_if_mut.\i6_re' using process `\ac97_wb_if_mut.$proc$wb_mut.v:121$148'.
+  created $dff cell `$procdff$161' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\i4_re' using process `\ac97_wb_if_mut.$proc$wb_mut.v:118$145'.
+  created $dff cell `$procdff$162' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\i3_re' using process `\ac97_wb_if_mut.$proc$wb_mut.v:115$142'.
+  created $dff cell `$procdff$163' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o9_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:112$139'.
+  created $dff cell `$procdff$164' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o8_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:109$136'.
+  created $dff cell `$procdff$165' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o7_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:106$133'.
+  created $dff cell `$procdff$166' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o6_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:103$130'.
+  created $dff cell `$procdff$167' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o4_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:100$127'.
+  created $dff cell `$procdff$168' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\o3_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:97$124'.
+  created $dff cell `$procdff$169' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\rf_we' using process `\ac97_wb_if_mut.$proc$wb_mut.v:94$121'.
+  created $dff cell `$procdff$170' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\wb_ack_o' using process `\ac97_wb_if_mut.$proc$wb_mut.v:91$115'.
+  created $dff cell `$procdff$171' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\we2' using process `\ac97_wb_if_mut.$proc$wb_mut.v:86$106'.
+  created $dff cell `$procdff$172' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\we1' using process `\ac97_wb_if_mut.$proc$wb_mut.v:83$99'.
+  created $dff cell `$procdff$173' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\re2' using process `\ac97_wb_if_mut.$proc$wb_mut.v:76$86'.
+  created $dff cell `$procdff$174' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\re1' using process `\ac97_wb_if_mut.$proc$wb_mut.v:73$78'.
+  created $dff cell `$procdff$175' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\wb_data_o' using process `\ac97_wb_if_mut.$proc$wb_mut.v:65$77'.
+  created $dff cell `$procdff$176' with positive edge clock.
+Creating register for signal `\ac97_wb_if_mut.\dout' using process `\ac97_wb_if_mut.$proc$wb_mut.v:62$76'.
+  created $dff cell `$procdff$177' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\i6_re' using process `\ac97_wb_if.$proc$wb_gold.v:121$73'.
+  created $dff cell `$procdff$178' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\i4_re' using process `\ac97_wb_if.$proc$wb_gold.v:118$70'.
+  created $dff cell `$procdff$179' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\i3_re' using process `\ac97_wb_if.$proc$wb_gold.v:115$67'.
+  created $dff cell `$procdff$180' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o9_we' using process `\ac97_wb_if.$proc$wb_gold.v:112$64'.
+  created $dff cell `$procdff$181' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o8_we' using process `\ac97_wb_if.$proc$wb_gold.v:109$61'.
+  created $dff cell `$procdff$182' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o7_we' using process `\ac97_wb_if.$proc$wb_gold.v:106$58'.
+  created $dff cell `$procdff$183' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o6_we' using process `\ac97_wb_if.$proc$wb_gold.v:103$55'.
+  created $dff cell `$procdff$184' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o4_we' using process `\ac97_wb_if.$proc$wb_gold.v:100$52'.
+  created $dff cell `$procdff$185' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\o3_we' using process `\ac97_wb_if.$proc$wb_gold.v:97$49'.
+  created $dff cell `$procdff$186' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\rf_we' using process `\ac97_wb_if.$proc$wb_gold.v:94$46'.
+  created $dff cell `$procdff$187' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\wb_ack_o' using process `\ac97_wb_if.$proc$wb_gold.v:91$40'.
+  created $dff cell `$procdff$188' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\we2' using process `\ac97_wb_if.$proc$wb_gold.v:86$31'.
+  created $dff cell `$procdff$189' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\we1' using process `\ac97_wb_if.$proc$wb_gold.v:83$24'.
+  created $dff cell `$procdff$190' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\re2' using process `\ac97_wb_if.$proc$wb_gold.v:76$11'.
+  created $dff cell `$procdff$191' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\re1' using process `\ac97_wb_if.$proc$wb_gold.v:73$3'.
+  created $dff cell `$procdff$192' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\wb_data_o' using process `\ac97_wb_if.$proc$wb_gold.v:65$2'.
+  created $dff cell `$procdff$193' with positive edge clock.
+Creating register for signal `\ac97_wb_if.\dout' using process `\ac97_wb_if.$proc$wb_gold.v:62$1'.
+  created $dff cell `$procdff$194' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:121$148'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:118$145'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:115$142'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:112$139'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:109$136'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:106$133'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:103$130'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:100$127'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:97$124'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:94$121'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:91$115'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:86$106'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:83$99'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:76$86'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:73$78'.
+Found and cleaned up 1 empty switch in `\ac97_wb_if_mut.$proc$wb_mut.v:65$77'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:65$77'.
+Removing empty process `ac97_wb_if_mut.$proc$wb_mut.v:62$76'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:121$73'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:118$70'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:115$67'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:112$64'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:109$61'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:106$58'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:103$55'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:100$52'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:97$49'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:94$46'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:91$40'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:86$31'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:83$24'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:76$11'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:73$3'.
+Found and cleaned up 1 empty switch in `\ac97_wb_if.$proc$wb_gold.v:65$2'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:65$2'.
+Removing empty process `ac97_wb_if.$proc$wb_gold.v:62$1'.
+Cleaned up 2 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ac97_wb_if_mut.
+<suppressed ~2 debug messages>
+Optimizing module ac97_wb_if.
+<suppressed ~2 debug messages>
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ac97_wb_if_mut..
+Finding unused cells or wires in module \ac97_wb_if..
+Removed 0 unused cells and 40 unused wires.
+<suppressed ~2 debug messages>
+
+5. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: adr_gold (\wb_addr_i_gold [5:2]), adr_gate (\wb_addr_i_gate [5:2]) -> adr
+Presumably equivalent wires: clk_gold (\clk_gold), clk_gate (\clk_gate) -> clk
+Presumably equivalent wires: dout_gold (\dout_gold), dout_gate (\dout_gate) -> dout
+Presumably equivalent wires: i3_din_gold (\i3_din_gold), i3_din_gate (\i3_din_gate) -> i3_din
+Presumably equivalent wires: i3_re_gold (\i3_re_gold), i3_re_gate (\i3_re_gate) -> i3_re
+Presumably equivalent wires: i4_din_gold (\i4_din_gold), i4_din_gate (\i4_din_gate) -> i4_din
+Presumably equivalent wires: i4_re_gold (\i4_re_gold), i4_re_gate (\i4_re_gate) -> i4_re
+Presumably equivalent wires: i6_din_gold (\i6_din_gold), i6_din_gate (\i6_din_gate) -> i6_din
+Presumably equivalent wires: i6_re_gold (\i6_re_gold), i6_re_gate (\i6_re_gate) -> i6_re
+Presumably equivalent wires: o3_we_gold (\o3_we_gold), o3_we_gate (\o3_we_gate) -> o3_we
+Presumably equivalent wires: o4_we_gold (\o4_we_gold), o4_we_gate (\o4_we_gate) -> o4_we
+Presumably equivalent wires: o6_we_gold (\o6_we_gold), o6_we_gate (\o6_we_gate) -> o6_we
+Presumably equivalent wires: o7_we_gold (\o7_we_gold), o7_we_gate (\o7_we_gate) -> o7_we
+Presumably equivalent wires: o8_we_gold (\o8_we_gold), o8_we_gate (\o8_we_gate) -> o8_we
+Presumably equivalent wires: o9_we_gold (\o9_we_gold), o9_we_gate (\o9_we_gate) -> o9_we
+Presumably equivalent wires: re_gold (\re_gold), re_gate (\re_gate) -> re
+Presumably equivalent wires: re1_gold (\re1_gold), re1_gate (\re1_gate) -> re1
+Presumably equivalent wires: re2_gold (\re2_gold), re2_gate (\re2_gate) -> re2
+Presumably equivalent wires: rf_din_gold (\rf_din_gold), rf_din_gate (\rf_din_gate) -> rf_din
+Presumably equivalent wires: rf_re_gold (\rf_re_gold), rf_re_gate (\rf_re_gate) -> rf_re
+Presumably equivalent wires: rf_we_gold (\rf_we_gold), rf_we_gate (\rf_we_gate) -> rf_we
+Presumably equivalent wires: rst_gold (\rst_gold), rst_gate (\rst_gate) -> rst
+Presumably equivalent wires: wb_ack_o_gold (\wb_ack_o_gold), wb_ack_o_gate (\wb_ack_o_gate) -> wb_ack_o
+Presumably equivalent wires: wb_addr_i_gold (\wb_addr_i_gold), wb_addr_i_gate (\wb_addr_i_gate) -> wb_addr_i
+Presumably equivalent wires: wb_cyc_i_gold (\wb_cyc_i_gold), wb_cyc_i_gate (\wb_cyc_i_gate) -> wb_cyc_i
+Presumably equivalent wires: wb_data_i_gold (\wb_data_i_gold), wb_data_i_gate (\wb_data_i_gate) -> wb_data_i
+Presumably equivalent wires: wb_data_o_gold (\wb_data_o_gold), wb_data_o_gate (\wb_data_o_gate) -> wb_data_o
+Presumably equivalent wires: wb_err_o_gold (1'0), wb_err_o_gate (1'0) -> wb_err_o
+Presumably equivalent wires: wb_sel_i_gold (\wb_sel_i_gold), wb_sel_i_gate (\wb_sel_i_gate) -> wb_sel_i
+Presumably equivalent wires: wb_stb_i_gold (\wb_stb_i_gold), wb_stb_i_gate (\wb_stb_i_gate) -> wb_stb_i
+Presumably equivalent wires: wb_we_i_gold (\wb_we_i_gold), wb_we_i_gate (\wb_we_i_gate) -> wb_we_i
+Presumably equivalent wires: we_gold (\we_gold), we_gate (\we_gate) -> we
+Presumably equivalent wires: we1_gold (\we1_gold), we1_gate (\we1_gate) -> we1
+Presumably equivalent wires: we2_gold (\we2_gold), we2_gate (\we2_gate) -> we2
+Changing input A of cell $and$wb_mut.v:104$132_gate ($and): \we_gate -> \we
+Changing input A of cell $and$wb_mut.v:107$135_gate ($and): \we_gate -> \we
+Changing input A of cell $and$wb_mut.v:110$138_gate ($and): \we_gate -> \we
+Changing input A of cell $and$wb_mut.v:113$141_gate ($and): \we_gate -> \we
+Changing input A of cell $and$wb_mut.v:116$144_gate ($and): \re_gate -> \re
+Changing input A of cell $and$wb_mut.v:119$147_gate ($and): \re_gate -> \re
+Changing input A of cell $and$wb_mut.v:122$150_gate ($and): \re_gate -> \re
+Changing input A of cell $and$wb_mut.v:77$87_gate ($and): \re_gate -> \re
+Changing input A of cell $and$wb_mut.v:79$92_gate ($and): \re1_gate -> \re1
+Changing input A of cell $and$wb_mut.v:81$98_gate ($and): \re_gate -> \re
+Changing input A of cell $and$wb_mut.v:87$107_gate ($and): \we1_gate -> \we1
+Changing input A of cell $and$wb_mut.v:89$111_gate ($and): \we1_gate -> \we1
+Changing input A of cell $and$wb_mut.v:95$123_gate ($and): \we_gate -> \we
+Changing input A of cell $and$wb_mut.v:98$126_gate ($and): \we_gate -> \we
+Changing input A of cell $logic_not$wb_mut.v:74$79_gate ($logic_not): \re2_gate -> \re2
+Changing input A of cell $logic_not$wb_mut.v:77$89_gate ($logic_not): \rf_we_gate -> \rf_we
+Changing input A of cell $logic_not$wb_mut.v:79$91_gate ($logic_not): \re2_gate -> \re2
+Changing input A of cell $logic_not$wb_mut.v:84$100_gate ($logic_not): \we_gate -> \we
+Changing input A of cell $logic_not$wb_mut.v:89$110_gate ($logic_not): \we2_gate -> \we2
+Changing input A of cell $not$wb_mut.v:92$119_gate ($not): \wb_ack_o_gate -> \wb_ack_o
+Changing input A of cell $or$wb_mut.v:92$116_gate ($or): \re_gate -> \re
+Changing input B of cell $or$wb_mut.v:92$116_gate ($or): \we_gate -> \we
+Changing input A of cell $and$wb_mut.v:101$129_gate ($and): \we_gate -> \we
+Changing input A of cell $and$wb_gold.v:104$57_gold ($and): \we_gold -> \we
+Changing input A of cell $and$wb_gold.v:107$60_gold ($and): \we_gold -> \we
+Changing input A of cell $and$wb_gold.v:110$63_gold ($and): \we_gold -> \we
+Changing input A of cell $and$wb_gold.v:113$66_gold ($and): \we_gold -> \we
+Changing input A of cell $and$wb_gold.v:116$69_gold ($and): \re_gold -> \re
+Changing input A of cell $and$wb_gold.v:119$72_gold ($and): \re_gold -> \re
+Changing input A of cell $and$wb_gold.v:122$75_gold ($and): \re_gold -> \re
+Changing input A of cell $and$wb_gold.v:77$12_gold ($and): \re_gold -> \re
+Changing input A of cell $and$wb_gold.v:79$17_gold ($and): \re1_gold -> \re1
+Changing input A of cell $and$wb_gold.v:81$23_gold ($and): \re_gold -> \re
+Changing input A of cell $and$wb_gold.v:87$32_gold ($and): \we1_gold -> \we1
+Changing input A of cell $and$wb_gold.v:89$36_gold ($and): \we1_gold -> \we1
+Changing input A of cell $and$wb_gold.v:95$48_gold ($and): \we_gold -> \we
+Changing input A of cell $and$wb_gold.v:98$51_gold ($and): \we_gold -> \we
+Changing input A of cell $logic_not$wb_gold.v:74$4_gold ($logic_not): \re2_gold -> \re2
+Changing input A of cell $logic_not$wb_gold.v:79$16_gold ($logic_not): \re2_gold -> \re2
+Changing input A of cell $logic_not$wb_gold.v:84$25_gold ($logic_not): \we_gold -> \we
+Changing input A of cell $logic_not$wb_gold.v:89$35_gold ($logic_not): \we2_gold -> \we2
+Changing input A of cell $not$wb_gold.v:92$44_gold ($not): \wb_ack_o_gold -> \wb_ack_o
+Changing input A of cell $or$wb_gold.v:92$41_gold ($or): \re_gold -> \re
+Changing input B of cell $or$wb_gold.v:92$41_gold ($or): \we_gold -> \we
+Changing input A of cell $and$wb_gold.v:101$54_gold ($and): \we_gold -> \we
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+6.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\ac97_wb_if'.
+Removing unused module `\ac97_wb_if_mut'.
+Removed 2 unused modules.
+
+7. Executing EQUIV_SIMPLE pass.
+Found 87 unproven $equiv cells (22 groups) in equiv:
+ Grouping SAT models for \wb_data_o:
+  Trying to prove $equiv for \wb_data_o [0]: failed.
+  Trying to prove $equiv for \wb_data_o [1]: failed.
+  Trying to prove $equiv for \wb_data_o [2]: failed.
+  Trying to prove $equiv for \wb_data_o [3]: failed.
+  Trying to prove $equiv for \wb_data_o [4]: failed.
+  Trying to prove $equiv for \wb_data_o [5]: failed.
+  Trying to prove $equiv for \wb_data_o [6]: failed.
+  Trying to prove $equiv for \wb_data_o [7]: failed.
+  Trying to prove $equiv for \wb_data_o [8]: failed.
+  Trying to prove $equiv for \wb_data_o [9]: failed.
+  Trying to prove $equiv for \wb_data_o [10]: failed.
+  Trying to prove $equiv for \wb_data_o [11]: failed.
+  Trying to prove $equiv for \wb_data_o [12]: failed.
+  Trying to prove $equiv for \wb_data_o [13]: failed.
+  Trying to prove $equiv for \wb_data_o [14]: failed.
+  Trying to prove $equiv for \wb_data_o [15]: failed.
+  Trying to prove $equiv for \wb_data_o [16]: failed.
+  Trying to prove $equiv for \wb_data_o [17]: failed.
+  Trying to prove $equiv for \wb_data_o [18]: failed.
+  Trying to prove $equiv for \wb_data_o [19]: failed.
+  Trying to prove $equiv for \wb_data_o [20]: failed.
+  Trying to prove $equiv for \wb_data_o [21]: failed.
+  Trying to prove $equiv for \wb_data_o [22]: failed.
+  Trying to prove $equiv for \wb_data_o [23]: failed.
+  Trying to prove $equiv for \wb_data_o [24]: failed.
+  Trying to prove $equiv for \wb_data_o [25]: failed.
+  Trying to prove $equiv for \wb_data_o [26]: failed.
+  Trying to prove $equiv for \wb_data_o [27]: failed.
+  Trying to prove $equiv for \wb_data_o [28]: failed.
+  Trying to prove $equiv for \wb_data_o [29]: failed.
+  Trying to prove $equiv for \wb_data_o [30]: failed.
+  Trying to prove $equiv for \wb_data_o [31]: failed.
+  Trying to prove $equiv for \wb_ack_o: failed.
+  Trying to prove $equiv for \wb_err_o: success!
+ Grouping SAT models for \adr:
+  Trying to prove $equiv for \adr [0]: success!
+  Trying to prove $equiv for \adr [1]: success!
+  Trying to prove $equiv for \adr [2]: success!
+  Trying to prove $equiv for \adr [3]: success!
+ Grouping SAT models for \dout:
+  Trying to prove $equiv for \dout [0]: success!
+  Trying to prove $equiv for \dout [1]: success!
+  Trying to prove $equiv for \dout [2]: success!
+  Trying to prove $equiv for \dout [3]: success!
+  Trying to prove $equiv for \dout [4]: success!
+  Trying to prove $equiv for \dout [5]: success!
+  Trying to prove $equiv for \dout [6]: success!
+  Trying to prove $equiv for \dout [7]: success!
+  Trying to prove $equiv for \dout [8]: success!
+  Trying to prove $equiv for \dout [9]: success!
+  Trying to prove $equiv for \dout [10]: success!
+  Trying to prove $equiv for \dout [11]: success!
+  Trying to prove $equiv for \dout [12]: success!
+  Trying to prove $equiv for \dout [13]: success!
+  Trying to prove $equiv for \dout [14]: success!
+  Trying to prove $equiv for \dout [15]: success!
+  Trying to prove $equiv for \dout [16]: success!
+  Trying to prove $equiv for \dout [17]: success!
+  Trying to prove $equiv for \dout [18]: success!
+  Trying to prove $equiv for \dout [19]: success!
+  Trying to prove $equiv for \dout [20]: success!
+  Trying to prove $equiv for \dout [21]: success!
+  Trying to prove $equiv for \dout [22]: success!
+  Trying to prove $equiv for \dout [23]: success!
+  Trying to prove $equiv for \dout [24]: success!
+  Trying to prove $equiv for \dout [25]: success!
+  Trying to prove $equiv for \dout [26]: success!
+  Trying to prove $equiv for \dout [27]: success!
+  Trying to prove $equiv for \dout [28]: success!
+  Trying to prove $equiv for \dout [29]: success!
+  Trying to prove $equiv for \dout [30]: success!
+  Trying to prove $equiv for \dout [31]: success!
+  Trying to prove $equiv for \rf_we: failed.
+  Trying to prove $equiv for \rf_re: success!
+  Trying to prove $equiv for \o3_we: failed.
+  Trying to prove $equiv for \o4_we: failed.
+  Trying to prove $equiv for \o6_we: failed.
+  Trying to prove $equiv for \o7_we: failed.
+  Trying to prove $equiv for \o8_we: failed.
+  Trying to prove $equiv for \o9_we: failed.
+  Trying to prove $equiv for \i3_re: failed.
+  Trying to prove $equiv for \i4_re: failed.
+  Trying to prove $equiv for \i6_re: failed.
+  Trying to prove $equiv for \we1: failed.
+  Trying to prove $equiv for \we2: failed.
+  Trying to prove $equiv for \we: success!
+  Trying to prove $equiv for \re2: failed.
+  Trying to prove $equiv for \re1: failed.
+  Trying to prove $equiv for \re: success!
+Proved 40 previously unproven $equiv cells.
+
+8. Executing EQUIV_INDUCT pass.
+Found 47 unproven $equiv cells in module equiv:
+  Proving existence of base case for step 1. (5285 clauses over 2185 variables)
+  Proving induction step 1. (12149 clauses over 4907 variables)
+  Proof for induction step failed. Extending to next time step.
+  Proving existence of base case for step 2. (12150 clauses over 4907 variables)
+  Proving induction step 2. (19014 clauses over 7629 variables)
+  Proof for induction step holds. Entire workset of 47 cells proven!
+Proved 47 previously unproven $equiv cells.
+
+9. Executing EQUIV_STATUS pass.
+Found 87 $equiv cells in equiv:
+  Of those cells 87 are proven and 0 are unproven.
+  Equivalence successfully proven!
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: c90ed95645, CPU: user 0.11s system 0.02s, MEM: 15.58 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 64% 1x equiv_induct (0 sec), 10% 1x equiv_simple (0 sec), ...

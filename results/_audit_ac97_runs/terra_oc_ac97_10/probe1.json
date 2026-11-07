@@ -1,0 +1,4 @@
+{"oc_ac97#10|cold_reset_and_suspend": [
+  ["    bit_task.cancel()\n    await sys_cycles(dut, 50)\n    assert int(dut.suspended_o.value) == 1\n",
+   "    bit_task.cancel()\n    seen = []\n    for unused in range(50):\n        await RisingEdge(dut.clk_i)\n        await Timer(1, unit=\"ns\")\n        seen.append(int(dut.bit_clk_pad_i.value))\n    assert False, \"PROBE bit_clk after cancel: %s suspended_o=%d\" % (\"\".join(str(v) for v in seen), int(dut.suspended_o.value))\n"]
+]}

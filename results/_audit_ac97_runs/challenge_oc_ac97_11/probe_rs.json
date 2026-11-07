@@ -1,0 +1,10 @@
+[
+ [
+  "                self.partial.append(value(dut.sdata_pad_o))",
+  "                s = str(dut.sdata_pad_o.value)\n                if s not in ('0', '1') and len(self.frames) < 2:\n                    dut._log.info(f'XBIT frame={len(self.frames)} j={j} val={s}')\n                self.partial.append(int(s) if s in ('0', '1') else 0)"
+ ],
+ [
+  "    link = Link(dut)\n    await link.run(3 * 256, invalid)",
+  "    link = Link(dut)\n    dut._log.info(f'SLT2 out_slt2={dut.out_slt2.value} crac_out={dut.crac_out.value}')\n    await link.run(3 * 256, invalid)"
+ ]
+]

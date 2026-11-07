@@ -1,0 +1,12 @@
+line  28 txd_o    model=1 original_expect=1
+line  29 full_o   model=0 original_expect=0
+line  30 empty_o  model=1 original_expect=1
+lines 103-104 loop: 0 mismatches over 100 cycles; model gb=1 wp=1 rp=0; test 'wrapped'=1
+after async reset: TX wp=0 rp=0 gb=1
+line 110 full_o   model=1 original_expect=0 patched_expect=1   <-- original expectation differs
+line 111 empty_o  model=1 original_expect=1
+lines 119-120 loop: 0 mismatches over 12 reads
+line 125 empty_o  model=1 original_expect=1
+line 129 empty_o  model=1 original_expect=1
+line 130 full_o   model=0 original_expect=0
+RESULT all patched expectations match the model

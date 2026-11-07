@@ -1,0 +1,16 @@
+                                                          File "/tmp/tmppq_87n32/test_dut.py", line 196, in registers_and_aliases
+                                                        AssertionError: assert 2 == 305419896
+                                                          File "/tmp/tmppq_87n32/test_dut.py", line 247, in reset_suspend_and_resume
+                                                        AssertionError: assert 1 == 0
+                                                          File "/tmp/tmppq_87n32/test_dut.py", line 361, in serial_output_samples
+                                                          File "/tmp/tmppq_87n32/test_dut.py", line 118, in frame
+                                                        AssertionError: Frame did not complete
+                                                        ** test_dut.wishbone_handshake_model   PASS       25160.00           0.11     234162.41  **
+                                                        ** test_dut.registers_and_aliases      FAIL       13280.00           0.05     269739.38  **
+                                                        ** test_dut.reset_suspend_and_resume   FAIL        4160.00           0.01     297543.14  **
+                                                        ** test_dut.dma_and_interrupts         PASS        1400.00           0.00     285891.77  **
+                                                        ** test_dut.serial_codec_write         PASS      102830.00           0.36     287652.46  **
+                                                        ** test_dut.serial_output_samples      FAIL       22680.00           0.08     286400.85  **
+                                                        ** test_dut.serial_input_samples       PASS      266970.00           0.92     290048.35  **
+                                                        ** TESTS=7 PASS=4 FAIL=3 SKIP=0                  436480.01           1.53     284424.78  **
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 3

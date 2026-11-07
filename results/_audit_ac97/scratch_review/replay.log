@@ -1,0 +1,27 @@
+rm -f results.xml
+mkdir -p /tmp/sim_build_replay
+/usr/bin/iverilog -o /tmp/sim_build_replay/sim.vvp -s ac97_top -g2012 -f /tmp/sim_build_replay/cmds.f  /work/scratch_review/../designs/oc_ac97/ac97_top.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_replay COCOTB_TESTCASE=  COCOTB_TOPLEVEL=ac97_top TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   /tmp/sim_build_replay/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1794034735
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_replay.replay (1/1)
+700005.00ns INFO     cocotb.ac97_top                    RUN 0: {'resets': 1, 'release_on_bit_rise': 2, 'release_on_bit_rise_initial': 0, 'reset_start_in_write_ack': [], 'crac_data_seen_after_reset': [(4, None, 'CRAC rewritten before any frame load'), (26345, 8003, 'slot2 loaded = 0x1f430')], 'reset_len': [2]}
+1400010.00ns INFO     cocotb.ac97_top                    RUN 1: {'resets': 2, 'release_on_bit_rise': 2, 'release_on_bit_rise_initial': 0, 'reset_start_in_write_ack': [(55306, '0x24', '0xba6e190e', 'new adr', '0x4')], 'crac_data_seen_after_reset': [(4, 53848, 'slot2 loaded = 0xd2580'), (31256, 13948, 'slot2 loaded = 0x367c0'), (55308, 40636, 'slot2 loaded = 0x9ebc0')], 'reset_len': [2, 2]}
+2100015.00ns INFO     cocotb.ac97_top                    RUN 2: {'resets': 1, 'release_on_bit_rise': 1, 'release_on_bit_rise_initial': 0, 'reset_start_in_write_ack': [], 'crac_data_seen_after_reset': [(4, 38615, 'slot2 loaded = 0x96d70'), (35953, 8003, 'slot2 loaded = 0x1f430')], 'reset_len': [1]}
+2800020.00ns INFO     cocotb.ac97_top                    RUN 3: {'resets': 1, 'release_on_bit_rise': 1, 'release_on_bit_rise_initial': 0, 'reset_start_in_write_ack': [], 'crac_data_seen_after_reset': [(4, 39481, 'slot2 loaded = 0x9a390'), (62107, 39481, 'slot2 loaded = 0x9a390')], 'reset_len': [1]}
+2800020.00ns INFO     cocotb.regression                  test_replay.replay passed
+2800020.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_replay.replay             PASS     2800020.00          79.73      35118.75  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0            2800020.00          79.73      35118.26  **
+                                                        **************************************************************************************

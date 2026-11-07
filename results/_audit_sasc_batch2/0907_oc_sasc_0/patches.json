@@ -1,0 +1,12 @@
+{
+ "oc_sasc#0|exercise_controller": [
+  [
+   "async def idle(m, cycles, **changes):\n    for k in range(cycles):\n        if k == 0:\n            await m.step(**changes)\n        else:\n            await m.step()",
+   "async def idle(m, cycles, check=True, **changes):\n    for k in range(cycles):\n        if k == 0:\n            await m.step(check=check, **changes)\n        else:\n            await m.step(check=check)"
+  ],
+  [
+   "    await idle(m, 100, rst=0)\n",
+   "    await idle(m, 100, check=False, rst=0)\n"
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "oc_ac97#5|test_register_map_and_wishbone": [
+  [
+   "async def test_register_map_and_wishbone(dut):",
+   "@cocotb.test()\nasync def test_register_map_and_wishbone(dut):"
+  ],
+  [
+   "    lat, _ = await transfer(dut, 1, write=True, data=occ0, sel=0, noise=0x01234560)\n    assert lat == 3\n",
+   "    from cocotb.utils import get_sim_time\n    async def probe_mon():\n        for k in range(6):\n            await FallingEdge(dut.clk_i)\n            await ReadOnly()\n            dut._log.info('PROBE mid-cycle t=%sns cyc=%s stb=%s we_i=%s | WR1=%s WR2=%s WR=%s ack=%s',\n                          get_sim_time('ns'), dut.wb_cyc_i.value, dut.wb_stb_i.value, dut.wb_we_i.value,\n                          dut.u12.we1.value, dut.u12.we2.value, dut.u12.we.value, dut.wb_ack_o.value)\n    cocotb.start_soon(probe_mon())\n    lat, _ = await transfer(dut, 1, write=True, data=occ0, sel=0, noise=0x01234560)\n    dut._log.info('PROBE first write lat=%s', lat)\n    assert lat == 3\n"
+  ]
+ ],
+ "oc_ac97#5|test_suspend_resume_and_cold_reset": [
+  [
+   "async def test_suspend_resume_and_cold_reset(dut):",
+   "@cocotb.test()\nasync def test_suspend_resume_and_cold_reset(dut):"
+  ],
+  [
+   "    await ClockCycles(dut.clk_i, 300)\n    assert int(dut.sync_pad_o.value) == 0\n",
+   "    await ClockCycles(dut.clk_i, 300)\n    dut._log.info('PROBE sync_pad_o=%s sync_beat=%s sync_resume=%s res_cnt=%s frame_cnt=%s bit_clk_pad_i=%s suspended_o=%s',\n                  dut.sync_pad_o.value, dut.u2.sync_beat.value, dut.u2.sync_resume.value, dut.u2.res_cnt.value,\n                  dut.u2.cnt.value, dut.bit_clk_pad_i.value, dut.suspended_o.value)\n    assert int(dut.sync_pad_o.value) == 0\n"
+  ]
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "oc_ac97#1|output_samples": [
+  [
+   "                    self.current.append(int(self.dut.sdata_pad_o.value))\n",
+   "                    v = self.dut.sdata_pad_o.value\n                    if not v.is_resolvable:\n                        print('DBG X at frame bit', len(self.current), 'frame#', len(self.frames), 'n', self.n)\n                    self.current.append(int(v) if v.is_resolvable else 0)\n"
+  ]
+ ]
+}

@@ -1,0 +1,6 @@
+suite: oc_sasc#0 (0906), period = 60
+golden      status=pass  passed=['transmitter_and_fifo_cycle_model', 'external_receive_fifo_and_framing', 'loopback_and_flow_control', 'receive_empty_reads_advance_pointer'] failed=[]
+gate_clear  status=fail  passed=['loopback_and_flow_control', 'receive_empty_reads_advance_pointer'] failed=['transmitter_and_fifo_cycle_model', 'external_receive_fifo_and_framing']
+      AssertionError: RX FIFO byte mismatch |                                                         assert 192 == 0
+gate_all    status=fail  passed=['loopback_and_flow_control', 'receive_empty_reads_advance_pointer'] failed=['transmitter_and_fifo_cycle_model', 'external_receive_fifo_and_framing']
+      AssertionError: assert 1 == 0 |                                                          +  where 1 = int(Logic('1'))

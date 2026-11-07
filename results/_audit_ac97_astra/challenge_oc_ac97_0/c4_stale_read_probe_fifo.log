@@ -1,0 +1,15 @@
+RESULT FAIL fifo_thresholds_dma_and_sticky_interrupts
+  frame line 261: await b.write(2, cfg * 0x0101)
+  frame line 137: await self.access(word, data, sel, alias)
+  frame line 132: await self.step(3)
+  frame line 68: assert int(d.sync_pad_o.value) == expected_sync, "SYNC frame timing"
+  ERR AssertionError: SYNC frame timing
+DBG cyc=4 bench_read_rst=0 rst_after_1ns=0 bench_cnt_before=255 bench_cnt_after=255 rtl_cnt_after=255 sync=0
+DBG cyc=12 bench_read_rst=0 rst_after_1ns=0 bench_cnt_before=255 bench_cnt_after=255 rtl_cnt_after=255 sync=0
+DBG cyc=20 bench_read_rst=0 rst_after_1ns=0 bench_cnt_before=255 bench_cnt_after=255 rtl_cnt_after=255 sync=0
+DBG cyc=28 bench_read_rst=1 rst_after_1ns=1 bench_cnt_before=255 bench_cnt_after=0 rtl_cnt_after=0 sync=0
+DBG cyc=36 bench_read_rst=1 rst_after_1ns=1 bench_cnt_before=0 bench_cnt_after=1 rtl_cnt_after=1 sync=1
+DBG cyc=404 bench_read_rst=1 rst_after_1ns=1 bench_cnt_before=21 bench_cnt_after=22 rtl_cnt_after=22 sync=0
+DBG cyc=412 bench_read_rst=0 rst_after_1ns=0 bench_cnt_before=255 bench_cnt_after=255 rtl_cnt_after=255 sync=0
+DBG cyc=420 bench_read_rst=0 rst_after_1ns=1 bench_cnt_before=255 bench_cnt_after=255 rtl_cnt_after=0 sync=0
+DBG cyc=428 bench_read_rst=1 rst_after_1ns=1 bench_cnt_before=255 bench_cnt_after=0 rtl_cnt_after=1 sync=1

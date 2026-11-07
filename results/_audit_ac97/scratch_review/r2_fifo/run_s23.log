@@ -1,0 +1,24 @@
+rm -f results.xml
+mkdir -p /tmp/sb23
+/usr/bin/iverilog -o /tmp/sb23/sim.vvp -s ac97_top -g2012 -f /tmp/sb23/cmds.f  /work/scratch_review/r2_fifo/../../designs/oc_ac97/ac97_top.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_r2 COCOTB_TESTCASE=  COCOTB_TOPLEVEL=ac97_top TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   /tmp/sb23/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1794034853
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_r2.spec_vs_rtl (1/1)
+1500005.00ns INFO     cocotb.ac97_top                    RESULT {'compared': 1342940, 'mism': 0} COV {'bit_rise': 56048, 'cold_reset': 27, 'crac_read_done': 43, 'crac_write_done': 67, 'dma_req_cycles': 267874, 'frames': 223, 'in_overrun_i1': 1, 'in_underrun': 584, 'int_cycles': 122922, 'ints_clear': 869, 'latch_read': 252, 'out_overrun': 1228, 'out_underrun': 23, 'pop_i0': 2015, 'pop_i1': 2030, 'pop_i2': 1930, 'read_during_push_same_word': 2, 'read_o0': 78, 'read_o1': 71, 'read_o2': 81, 'read_o3': 88, 'read_o4': 76, 'read_o5': 70, 'read_odd_rp_1820': 19, 'resets': 3, 'suspended_cycles': 333, 'unknown_pulse': 4, 'write_16_odd': 27, 'write_1820_odd_wp': 26, 'write_i0': 107, 'write_i1': 111, 'write_i2': 112, 'write_while_EN0': 1}
+1500005.00ns INFO     cocotb.regression                  test_r2.spec_vs_rtl passed
+1500005.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_r2.spec_vs_rtl            PASS     1500005.00          80.20      18703.69  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0            1500005.00          80.20      18703.52  **
+                                                        **************************************************************************************

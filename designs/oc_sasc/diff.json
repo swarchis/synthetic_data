@@ -1,0 +1,22 @@
+{
+  "top": "sasc_sys",
+  "clock": {"name": "clk"},
+  "reset": {"name": "rst", "active": 0, "cycles": 8, "random_rate": 0.0002},
+  "rules": {
+    "div0": {"kind": "steady", "init": 1, "values": [0, 0, 1, 1, 2, 3, 5], "p_change": 0.0015},
+    "div1": {"kind": "steady", "init": 1, "values": [1, 1, 1, 2, 2, 3, 4, 0], "p_change": 0.0015},
+    "loop": {"kind": "steady", "init": 1, "values": [0, 1, 1], "p_change": 0.001},
+    "cts_i": {"kind": "steady", "init": 0, "values": [0, 0, 0, 1], "p_change": 0.003},
+    "rxd_i": {"kind": "toggle", "p_flip": 0.03},
+    "we_i": {"kind": "random", "p1": 0.03},
+    "re_i": {"kind": "random", "p1": 0.03}
+  },
+  "phases": [
+    {"cycles": 2500, "inputs": {}},
+    {"cycles": 1500, "inputs": {"we_i": {"p1": 0.25}, "re_i": {"p1": 0.0}}},
+    {"cycles": 1500, "inputs": {"we_i": {"p1": 0.0}, "re_i": {"p1": 0.0}}},
+    {"cycles": 1000, "inputs": {"we_i": {"p1": 0.02}, "re_i": {"p1": 0.3}}}
+  ],
+  "cycles": 13000,
+  "runs": 4
+}

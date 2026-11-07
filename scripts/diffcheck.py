@@ -13,6 +13,8 @@ No hand-written reference model is needed: the golden design is the reference.
 diff.json fields:
   top             top module name
   clock           {"name": "clk", "period_ns": 10}, or omit for combinational designs
+  extra_clocks    optional [{"name": "bit_clk", "period_ps": 81400, "offset_ps": 30}]: free-running
+                  clocks of other domains (inputs still change on the main clock)
   reset           {"name": "rst", "active": 1, "cycles": 2, "random_rate": 0.005}
   rules           {"<input>": rule} (see drivers.py); unlisted inputs use default_input
   default_input   rule for unlisted inputs (default: random)

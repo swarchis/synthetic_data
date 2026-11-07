@@ -1,0 +1,8 @@
+RESULT pass codec_register_commands
+DBG readback right after writing rst_i=1: 0 cyc=12
+DBG CRAC read-command write returned at cyc=8233 bench_counter=3 (write edge 3 cycles earlier)
+DBG frame after CRAC write: tag=0000 slot1=5a000 slot2=c17e0 cyc=10261
+DBG frame after CRAC write: tag=c000 slot1=a6000 slot2=12340 cyc=12309
+DBG frame after CRAC write: tag=0000 slot1=a6000 slot2=12340 cyc=14357
+DBG frame after CRAC write: tag=0000 slot1=a6000 slot2=12340 cyc=16405
+DBG readback right after writing rst_i=1: 0 cyc=16442

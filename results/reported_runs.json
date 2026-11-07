@@ -1,0 +1,107 @@
+{
+ "note": "Reported spec-only suite runs per design (13 suites per model per design). The first three designs combine a 3-suite and a 10-suite run. Experiments (e.g. --spec-file runs) are not listed here.",
+ "runs": {
+  "apb_intc": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261105-0207",
+    "testgen_openai-gpt-6.1-terra_20261105-0408"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261105-0155",
+    "testgen_openai-gpt-6-luna_20261105-0405"
+   ]
+  },
+  "ef_tmr32": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261105-0207",
+    "testgen_openai-gpt-6.1-terra_20261105-0408"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261105-0155",
+    "testgen_openai-gpt-6-luna_20261105-0405"
+   ]
+  },
+  "ef_uart": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261105-0207",
+    "testgen_openai-gpt-6.1-terra_20261105-0408"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261105-0155",
+    "testgen_openai-gpt-6-luna_20261105-0405"
+   ]
+  },
+  "ef_gpio8": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261106-0026"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261106-0028"
+   ]
+  },
+  "oc_i2c": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261106-0649"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261106-0652"
+   ]
+  },
+  "oc_spi": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261106-0807"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261106-0809"
+   ]
+  },
+  "oc_aes": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261106-0750"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261106-0753"
+   ]
+  },
+  "oc_fpu": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261106-1040"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261106-1042"
+   ]
+  },
+  "ef_i2s": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261106-2012"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261106-2015"
+   ]
+  },
+  "ef_psram": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261106-2007"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261106-2049"
+   ]
+  },
+  "oc_sasc": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261107-0604"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261107-0604"
+   ]
+  },
+  "oc_ac97": {
+   "terra": [
+    "testgen_openai-gpt-6.1-terra_20261107-0800"
+   ],
+   "luna": [
+    "testgen_openai-gpt-6-luna_20261107-0800"
+   ]
+  }
+ }
+}

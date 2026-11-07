@@ -160,18 +160,31 @@ def skeleton(task_dir):
     clk = next((p for p in inputs if p.lower() in ("clk", "pclk", "clock")), None)
     rst = next((p for p in inputs if re.fullmatch(r"(p?resetn?|p?rst_?n?)", p.lower())), None)
     active_low = bool(rst and rst.lower().endswith("n"))
+    hold = 2
+    # The seed's differential-check settings name the real clock and reset (and the reset's polarity
+    # and length), so names the patterns above miss (clk_i, rst_i) or misread (active-low `rst`) are right.
+    dj = Path(task_dir) / "tests" / "diff.json"
+    if dj.exists():
+        d = json.loads(dj.read_text())
+        if d.get("clock", {}).get("name") in inputs:
+            clk = d["clock"]["name"]
+        if d.get("reset", {}).get("name") in inputs:
+            rst = d["reset"]["name"]
+            active_low = d["reset"].get("active", 1) == 0
+            hold = max(2, d["reset"].get("cycles", 2))
+    idle_high = lambda p: re.fullmatch(r"(uart_)?rxd?(_i)?", p.lower()) is not None
     apb = {"PSEL", "PENABLE", "PWRITE", "PADDR", "PWDATA", "PRDATA"} <= set(ports)
     lines = ["import random", "", "import cocotb", "from cocotb.clock import Clock",
              "from cocotb.triggers import ClockCycles, FallingEdge, ReadOnly, RisingEdge, Timer, with_timeout", ""]
     if clk:
         lines += ["CLK_NS = 10", "", "",
                   "async def start(dut):",
-                  f'    """Start the clock, drive inputs to idle (0; a UART rx line to 1), {"hold reset for 2 cycles, then release it" if rst else "and wait one cycle"}."""',
+                  f'    """Start the clock, drive inputs to idle (0; a UART rx line to 1), {f"hold reset for {hold} cycles, then release it" if rst else "and wait one cycle"}."""',
                   f'    cocotb.start_soon(Clock(dut.{clk}, CLK_NS, "ns").start())']
-        lines += [f"    dut.{p}.value = {1 if p.lower() == 'rx' else 0}" for p in inputs if p not in (clk, rst)]
+        lines += [f"    dut.{p}.value = {1 if idle_high(p) else 0}" for p in inputs if p not in (clk, rst)]
         if rst:
             lines += [f"    dut.{rst}.value = {0 if active_low else 1}",
-                      f"    await ClockCycles(dut.{clk}, 2)",
+                      f"    await ClockCycles(dut.{clk}, {hold})",
                       f"    await FallingEdge(dut.{clk})",
                       f"    dut.{rst}.value = {1 if active_low else 0}"]
         else:

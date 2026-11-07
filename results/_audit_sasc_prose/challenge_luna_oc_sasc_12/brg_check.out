@@ -1,0 +1,76 @@
+1+2. prose transcription vs verified Model, bit ticks after the suite's reset sequence
+     (div0, div1): identical tick cycles? | prose spacing | Model spacing | 4*(div0+1)*(div1+1)
+     (0, 0): True  | [] | [] | 4
+     (0, 1): True  | [12] | [12] | 8
+     (0, 2): True  | [16] | [16] | 12
+     (0, 3): True  | [20] | [20] | 16
+     (0, 4): True  | [24] | [24] | 20
+     (1, 0): True  | [] | [] | 8
+     (1, 1): True  | [24] | [24] | 16
+     (1, 2): True  | [36] | [36] | 24
+     (1, 3): True  | [48] | [48] | 32
+     (1, 4): True  | [60] | [60] | 40
+     (2, 0): True  | [] | [] | 12
+     (2, 1): True  | [16] | [16] | 24
+     (2, 2): True  | [32] | [32] | 36
+     (2, 3): True  | [48] | [48] | 48
+     (2, 4): True  | [64] | [64] | 60
+     (3, 0): True  | [] | [] | 16
+     (3, 1): True  | [20] | [20] | 32
+     (3, 2): True  | [40] | [40] | 48
+     (3, 3): True  | [60] | [60] | 64
+     (3, 4): True  | [80] | [80] | 80
+     (4, 0): True  | [] | [] | 20
+     (4, 1): True  | [24] | [24] | 40
+     (4, 2): True  | [48] | [48] | 60
+     (4, 3): True  | [72] | [72] | 80
+     (4, 4): True  | [96] | [96] | 100
+     (5, 0): True  | [] | [] | 24
+     (5, 1): True  | [28] | [28] | 48
+     (5, 2): True  | [56] | [56] | 72
+     (5, 3): True  | [84] | [84] | 96
+     (5, 4): True  | [112] | [112] | 120
+     (9, 0): True  | [] | [] | 40
+     (9, 1): True  | [44] | [44] | 80
+     (9, 2): True  | [88] | [88] | 120
+     (9, 3): True  | [132] | [132] | 160
+     (9, 4): True  | [176] | [176] | 200
+     all identical: True
+
+3. bit-tick spacing at div0 = div1 = 1 under each combination of misreadings
+     128 combinations; 12 give 16; all of those include a stage-1 timing misreading (lag1 or clr1_now): True
+     spacings seen with stage-1 timing read as written: [6, 12, 24]
+     0 deviation(s) (prose as written)                            spacing [24]
+     1 deviation(s) clear_first                                   spacing [12]
+     1 deviation(s) clr1_now                                      spacing [16]   <-- 16
+     1 deviation(s) clr2_now                                      spacing [12]
+     1 deviation(s) count1_now                                    spacing [24]
+     1 deviation(s) lag1                                          spacing [16]   <-- 16
+     1 deviation(s) lag2                                          spacing [12]
+     1 deviation(s) rise_every_high                               spacing [12]
+     2 deviation(s) clear_first, clr1_now                         spacing [16]   <-- 16
+     2 deviation(s) clear_first, clr2_now                         spacing [12]
+     2 deviation(s) clear_first, count1_now                       spacing [12]
+     2 deviation(s) clear_first, rise_every_high                  spacing [6]
+     2 deviation(s) clr1_now, clr2_now                            spacing [8]
+     2 deviation(s) clr1_now, count1_now                          spacing [16]   <-- 16
+     2 deviation(s) clr1_now, rise_every_high                     spacing [8]
+     2 deviation(s) clr2_now, count1_now                          spacing [12]
+     2 deviation(s) lag1, clear_first                             spacing [16]   <-- 16
+     2 deviation(s) lag1, clr1_now                                spacing [16]   <-- 16
+     2 deviation(s) lag1, clr2_now                                spacing [8]
+     2 deviation(s) lag1, count1_now                              spacing [16]   <-- 16
+     2 deviation(s) lag1, lag2                                    spacing [8]
+     2 deviation(s) lag1, rise_every_high                         spacing [8]
+     2 deviation(s) lag2, clear_first                             spacing [12]
+     2 deviation(s) lag2, clr1_now                                spacing [8]
+     2 deviation(s) lag2, clr2_now                                spacing [12]
+     2 deviation(s) lag2, count1_now                              spacing [12]
+     2 deviation(s) lag2, rise_every_high                         spacing [12]
+     2 deviation(s) rise_every_high, clr2_now                     spacing [12]
+     2 deviation(s) rise_every_high, count1_now                   spacing [12]
+     3 deviation(s) clear_first, clr1_now, count1_now             spacing [16]   <-- 16
+     3 deviation(s) lag1, clear_first, clr1_now                   spacing [16]   <-- 16
+     3 deviation(s) lag1, clear_first, count1_now                 spacing [16]   <-- 16
+     3 deviation(s) lag1, clr1_now, count1_now                    spacing [16]   <-- 16
+     4 deviation(s) lag1, clear_first, clr1_now, count1_now       spacing [16]   <-- 16

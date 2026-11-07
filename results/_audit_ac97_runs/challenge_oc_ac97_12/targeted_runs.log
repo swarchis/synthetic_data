@@ -1,0 +1,29 @@
+##### rsr trace
+  2070.00ns INFO     cocotb.ac97_top                    CHK reset release: pad first 1 at edge R+201
+  2110.00ns INFO     cocotb.ac97_top                    CHK starting write(0, 1)
+  2120.00ns INFO     cocotb.ac97_top                    CHK in-loop edge 1: ack=0 pad=1
+  2130.00ns INFO     cocotb.ac97_top                    CHK in-loop edge 2: ack=1 pad=1
+  2140.00ns INFO     cocotb.ac97_top                    CHK edge ending the ACK cycle: ack=0 pad=1
+  2150.00ns INFO     cocotb.ac97_top                    CHK last edge inside access() (E): ack=0 pad=0
+  4170.00ns INFO     cocotb.ac97_top                    CHK cold reset: pad first 1 at edge E+201 (E = last edge inside write())
+  4170.00ns INFO     cocotb.ac97_top                    CHK starting write(0, 2)
+  4180.00ns INFO     cocotb.ac97_top                    CHK in-loop edge 1: ack=0 pad=1
+  4190.00ns INFO     cocotb.ac97_top                    CHK in-loop edge 2: ack=1 pad=1
+  4200.00ns INFO     cocotb.ac97_top                    CHK edge ending the ACK cycle: ack=0 pad=1
+  4210.00ns INFO     cocotb.ac97_top                    CHK last edge inside access() (E): ack=0 pad=1
+                                                        ** test_dut.reset_suspend_and_resume   PASS        7950.00           0.03     290879.37  **
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                    7950.00           0.03     289516.41  **
+##### regs 0x187
+                                                        ** test_dut.registers_and_aliases   PASS       13950.00           0.05     272417.04  **
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                13950.00           0.05     271729.21  **
+##### sos budget only
+                                                          File "/tmp/tmp9ong9zsv/test_dut.py", line 361, in serial_output_samples
+                                                          File "/tmp/tmp9ong9zsv/test_dut.py", line 115, in frame
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+                                                        ** test_dut.serial_output_samples   FAIL       23690.00           0.08     290026.29  **
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                23690.00           0.08     288401.40  **
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1
+##### sos crac first
+                                                        ** test_dut.serial_output_samples   PASS      184570.00           0.63     293067.16  **
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               184570.00           0.63     292978.31  **

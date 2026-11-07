@@ -1,0 +1,14 @@
+[
+ [
+  "        assert await b.read(address + 0x180 + 3, 5) == expected\n",
+  "        assert await b.read(address + 0x180 + 3, 5) == expected\n        print('DBG A0 after addr %#x: ints_r=%s o6.int_set=%s o7.int_set=%s o6.empty=%s o7.empty=%s cnt=%d valid_s=%s' % (address, dut.u13.ints_r.value, dut.u19.int_set.value, dut.u20.int_set.value, dut.u5.empty.value, dut.u6.empty.value, int(dut.u2.cnt.value), dut.valid_s.value), flush=True)\n"
+ ],
+ [
+  "    await b.write(24, 0xFFFFFFFF)\n    assert await b.read(24) == 0\n",
+  "    await b.write(24, 0xFFFFFFFF)\n    _v = await b.read(24)\n    print('DBG A0 INTS read = %#x' % _v, flush=True)\n    assert _v == 0x900\n"
+ ],
+ [
+  "    assert await b.read(0x64) == 0x1FFFFFFF\n",
+  "    _v = await b.read(0x64)\n    print('DBG A0 read(0x64) = %#x' % _v, flush=True)\n    assert _v == 0xA5C39E72\n"
+ ]
+]

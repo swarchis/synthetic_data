@@ -1,0 +1,18 @@
+## scripts/patch_rerun.py on golden
+# patch_bit32.json: {"oc_sasc#2|tx_fifo_cts_and_serial_frames": [["BIT_CYCLES = 48", "BIT_CYCLES = 32"]]}
+pass  oc_sasc#2        tx_fifo_cts_and_serial_frames            1 patch(es)
+1/1 failing tests pass on golden after their patches
+# control_identity.json: {"oc_sasc#2|tx_fifo_cts_and_serial_frames": [["BIT_CYCLES = 48", "BIT_CYCLES = 48"]]}
+fail  oc_sasc#2        tx_fifo_cts_and_serial_frames            1 patch(es)
+                                                               AssertionError: Incorrect UART frame for 0x00: expected [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], observed [0, 0, 0, 0, 0, 0, 1, 1, 0, 0]
+0/1 failing tests pass on golden after their patches
+# patch_div1_3.json: {"oc_sasc#2|tx_fifo_cts_and_serial_frames": [["dut.div1.value = 2", "dut.div1.value = 3"]]}
+pass  oc_sasc#2        tx_fifo_cts_and_serial_frames            1 patch(es)
+1/1 failing tests pass on golden after their patches
+
+## run_on_design.py (unpatched suite unless noted)
+fail  oc_sasc#2 tx_fifo_cts_and_serial_frames on designs/oc_sasc/sasc_sys.v with 0 patch(es)
+                                                               AssertionError: Incorrect UART frame for 0x00: expected [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], observed [0, 0, 0, 0, 0, 0, 1, 1, 0, 0]
+pass  oc_sasc#2 tx_fifo_cts_and_serial_frames on results/_audit_sasc_prose/challenge_luna_oc_sasc_2/golden_r2_clear_gated.v with 0 patch(es)
+fail  oc_sasc#2 tx_fifo_cts_and_serial_frames on results/_audit_sasc_prose/challenge_luna_oc_sasc_2/golden_r2_clear_gated.v with 1 patch(es)
+                                                               AssertionError: Incorrect UART frame for 0x00: expected [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], observed [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

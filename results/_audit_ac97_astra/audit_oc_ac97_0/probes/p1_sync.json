@@ -1,0 +1,2 @@
+[["                    assert int(d.sync_pad_o.value) == expected_sync, \"SYNC frame timing\"",
+  "                    if int(d.sync_pad_o.value) != expected_sync or self.cycles < 60:\n                        print(f\"DBG cyc={self.cycles} old={old_counter} bench={self.counter} rtl_cnt={int(d.u2.cnt.value)} rst={d.rst_i.value} sync={d.sync_pad_o.value} exp={expected_sync} susp={d.suspended_o.value}\", flush=True)\n                    assert int(d.sync_pad_o.value) == expected_sync, \"SYNC frame timing\""]]

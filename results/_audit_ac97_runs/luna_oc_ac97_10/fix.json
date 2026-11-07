@@ -1,0 +1,8 @@
+{
+ "oc_ac97#10|ac97_top_behavior": [
+  [
+   "    dut.rst_i.value = 1",
+   "    # one rising bit-clock edge during reset: frame counter is held at 255, so sync_beat takes (255 <= 15) = 0\n    dut.bit_clk_pad_i.value = 1\n    await FallingEdge(dut.clk_i)\n    await FallingEdge(dut.clk_i)\n    dut.bit_clk_pad_i.value = 0\n    await FallingEdge(dut.clk_i)\n    await FallingEdge(dut.clk_i)\n    dut.rst_i.value = 1"
+  ]
+ ]
+}

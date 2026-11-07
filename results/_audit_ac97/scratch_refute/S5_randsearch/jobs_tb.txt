@@ -1,0 +1,29 @@
+A1_hiddenlike 1 +cycles=300000
+A1_hiddenlike 2 +cycles=300000
+A1_hiddenlike 3 +cycles=300000
+A2_storm 1 +cycles=300000 +rst_ppm=3000 +rst_max=8
+A2_storm 2 +cycles=300000 +rst_ppm=3000 +rst_max=8
+A2_storm 3 +cycles=300000 +rst_ppm=3000 +rst_max=8
+A3_tgt_smart_fast 1 +cycles=300000 +tgt_ppm=50000 +smart_pct=80 +hlo=1 +hhi=1 +stop_ppm=0
+A3_tgt_smart_fast 2 +cycles=300000 +tgt_ppm=50000 +smart_pct=80 +hlo=1 +hhi=1 +stop_ppm=0
+A3_tgt_smart_fast 3 +cycles=300000 +tgt_ppm=50000 +smart_pct=80 +hlo=1 +hhi=1 +stop_ppm=0
+A4_tgt_mixed 1 +cycles=300000 +tgt_ppm=20000 +smart_pct=50 +hlo=1 +hhi=4 +retime_ppm=5000
+A4_tgt_mixed 2 +cycles=300000 +tgt_ppm=20000 +smart_pct=50 +hlo=1 +hhi=4 +retime_ppm=5000
+A4_tgt_mixed 3 +cycles=300000 +tgt_ppm=20000 +smart_pct=50 +hlo=1 +hhi=4 +retime_ppm=5000
+A5_tgt_slow 1 +cycles=300000 +tgt_ppm=20000 +smart_pct=50 +hlo=3 +hhi=8
+A5_tgt_slow 2 +cycles=300000 +tgt_ppm=20000 +smart_pct=50 +hlo=3 +hhi=8
+A6_tgt_stops 1 +cycles=300000 +tgt_ppm=20000 +smart_pct=50 +stop_ppm=3000 +stop_lo=2 +stop_hi=120
+A6_tgt_stops 2 +cycles=300000 +tgt_ppm=20000 +smart_pct=50 +stop_ppm=3000 +stop_lo=2 +stop_hi=120
+A7_tgt_readheavy 1 +cycles=300000 +w_rdcmd=40 +idle_ppm=100000 +tgt_ppm=30000 +smart_pct=60
+A7_tgt_readheavy 2 +cycles=300000 +w_rdcmd=40 +idle_ppm=100000 +tgt_ppm=30000 +smart_pct=60
+A8_sparse_reads 1 +cycles=300000 +w_rdcmd=1 +w_wrcmd=1 +w_ints=4 +w_cracrd=4 +idle_ppm=600000 +tgt_ppm=5000 +smart_pct=60 +rst_ppm=100
+A8_sparse_reads 2 +cycles=300000 +w_rdcmd=1 +w_wrcmd=1 +w_ints=4 +w_cracrd=4 +idle_ppm=600000 +tgt_ppm=5000 +smart_pct=60 +rst_ppm=100
+A8_sparse_reads 3 +cycles=300000 +w_rdcmd=1 +w_wrcmd=1 +w_ints=4 +w_cracrd=4 +idle_ppm=600000 +tgt_ppm=5000 +smart_pct=60 +rst_ppm=100 +hlo=1 +hhi=1 +stop_ppm=0
+A9_unsel_noabandon 1 +cycles=300000 +unsel_w=3 +abandon=0 +rst_ppm=1000 +tgt_ppm=20000 +smart_pct=40
+A9_unsel_noabandon 2 +cycles=300000 +unsel_w=3 +abandon=0 +rst_ppm=1000 +tgt_ppm=20000 +smart_pct=40
+A10_longrst 1 +cycles=300000 +rst_max=300 +rst_ppm=1000 +tgt_ppm=10000 +smart_pct=30 +smart_cap=400
+A10_longrst 2 +cycles=300000 +rst_max=300 +rst_ppm=1000 +tgt_ppm=10000 +smart_pct=30 +smart_cap=400
+A11_csr_cold 1 +cycles=300000 +w_csr=10 +tgt_ppm=20000 +smart_pct=50
+A11_csr_cold 2 +cycles=300000 +w_csr=10 +tgt_ppm=20000 +smart_pct=50
+A12_smart_all_fast 1 +cycles=300000 +tgt_ppm=100000 +smart_pct=100 +hlo=1 +hhi=2 +stop_ppm=0 +retime_ppm=2000
+A12_smart_all_fast 2 +cycles=300000 +tgt_ppm=100000 +smart_pct=100 +hlo=1 +hhi=2 +stop_ppm=0 +retime_ppm=2000

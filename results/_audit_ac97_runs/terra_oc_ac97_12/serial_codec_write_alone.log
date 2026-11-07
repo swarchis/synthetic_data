@@ -1,0 +1,8 @@
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmpmhxk9ick/test_dut.py", line 322, in serial_codec_write
+                                                          File "/tmp/tmpmhxk9ick/test_dut.py", line 115, in frame
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+                                                        ** test_dut.serial_codec_write    FAIL        3210.00           0.01     292198.92  **
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0               3210.00           0.01     280738.58  **
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

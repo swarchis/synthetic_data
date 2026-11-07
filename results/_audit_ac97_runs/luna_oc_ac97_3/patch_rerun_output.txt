@@ -1,0 +1,13 @@
+=== patch_A_spec_value
+fail  oc_ac97#3        wishbone_registers_and_reset             1 patch(es)
+                                                                 File "/tmp/tmphx36sjmr/test_dut.py", line 104, in wishbone_registers_and_reset
+                                                                   assert (await read_word(dut, 6)) == 0
+                                                               AssertionError: assert 2340 == 0
+          911.00ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                               ** TEST                                   STATUS  SIM TIME (ns)  REA
+
+0/1 failing tests pass on golden after their patches
+=== patch_B_independence_probe
+pass  oc_ac97#3        wishbone_registers_and_reset             1 patch(es)
+
+1/1 failing tests pass on golden after their patches

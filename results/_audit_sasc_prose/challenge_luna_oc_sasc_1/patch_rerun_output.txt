@@ -1,0 +1,17 @@
+##### patches_div0_1_div1_1
+fail  oc_sasc#1        reset_and_transmit_frame                 1 patch(es)
+       st):
+                                                                 File "/tmp/tmpm0imr4nl/test_dut.py", line 76, in reset_and_transmit_frame
+                                                                   assert int(dut.txd_o.value) == bit, (
+                                                               AssertionError: wrong serial bit 2: expected 1, got 0
+                                                               assert 0 == 1
+                                                                +  where 0 = int(Logic('0'))
+                                                                +    where Logic('0') = LogicObject(sasc_s
+pass  oc_sasc#1        transmit_fifo_full_and_cts               1 patch(es)
+
+1/2 failing tests pass on golden after their patches
+##### patches_div0_2_div1_1
+pass  oc_sasc#1        reset_and_transmit_frame                 1 patch(es)
+pass  oc_sasc#1        transmit_fifo_full_and_cts               1 patch(es)
+
+2/2 failing tests pass on golden after their patches

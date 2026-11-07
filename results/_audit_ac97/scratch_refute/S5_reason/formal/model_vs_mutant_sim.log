@@ -1,0 +1,12 @@
+SUMMARY seed=-769243855 cycles=300000 targeted=1 mismatches=0
+COVER resets=12304 resets_with_rdd1=1:8487 posedges_in_reset_with_rdd1_diff=0
+COVER E1=12305 E1_mut_rdd1=1:8487 E1_mut_rdd1=X:1 E1_mut_rdd1&valid_pe:5517 E1_mut_rdd1&valid_pe&rd_set:987
+COVER rd_done=3602 wr_done=13778 golden_rdd1_clears_crac_rd=6000 state_diffs_after_E1=0
+SUMMARY seed=110666168 cycles=300000 targeted=1 mismatches=0
+COVER resets=12451 resets_with_rdd1=1:8613 posedges_in_reset_with_rdd1_diff=0
+COVER E1=12452 E1_mut_rdd1=1:8613 E1_mut_rdd1=X:1 E1_mut_rdd1&valid_pe:5572 E1_mut_rdd1&valid_pe&rd_set:1038
+COVER rd_done=3614 wr_done=13643 golden_rdd1_clears_crac_rd=5960 state_diffs_after_E1=0
+SUMMARY seed=-432590930 cycles=300000 targeted=1 mismatches=0
+COVER resets=12400 resets_with_rdd1=1:8586 posedges_in_reset_with_rdd1_diff=0
+COVER E1=12401 E1_mut_rdd1=1:8586 E1_mut_rdd1=X:1 E1_mut_rdd1&valid_pe:5504 E1_mut_rdd1&valid_pe&rd_set:1019
+COVER rd_done=3563 wr_done=13765 golden_rdd1_clears_crac_rd=5937 state_diffs_after_E1=0

@@ -1,0 +1,14 @@
+{
+ "oc_ac97#0|wishbone_registers_and_decode": [
+  [
+   "odd_addr = 0x13579AC0 | (1 << 2) | 3",
+   "odd_addr = 0x13579A80 | (1 << 2) | 3"
+  ]
+ ],
+ "oc_ac97#0|cold_reset_suspend_and_resume": [
+  [
+   "    # With the bit clock stopped, the link becomes suspended.\n    await ClockCycles(dut.clk_i, 50)",
+   "    # With the bit clock stopped, the link becomes suspended.\n    # AUDIT: one bit clock pulse (edges at clk_i falling edges) so the no-reset sync_beat is loaded once.\n    await FallingEdge(dut.clk_i)\n    dut.bit_clk_pad_i.value = 1\n    await ClockCycles(dut.clk_i, 2)\n    await FallingEdge(dut.clk_i)\n    dut.bit_clk_pad_i.value = 0\n    await ClockCycles(dut.clk_i, 50)"
+  ]
+ ]
+}

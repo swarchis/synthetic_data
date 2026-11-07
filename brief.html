@@ -143,8 +143,8 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
     <h1>Training environments for chip-verification agents</h1>
     <p class="lede">We build tasks from real Verilog designs where a simulator, not a judge model, decides the score. Our newest task is the core of a verification engineer's job: read the spec and write the tests that catch the bugs. Current frontier models are far from solving it.</p>
     <div class="headline-stat">
-      <div class="big"><span class="to">76.1%</span><span class="vs">vs</span><span class="from">15.1%</span></div>
-      <p class="cap">of hidden bugs caught by test suites that GPT-6.1 Terra and GPT-6 Luna wrote from the spec alone, on ten realistic designs. A suite counts only if every one of its checks passes on the correct design. On the UART, Terra scores 12%; on the I2C master, 40%. GPT-6 Astra, the strongest model we tried, scores 70% and 54% on those two.</p>
+      <div class="big"><span class="to">72.0%</span><span class="vs">vs</span><span class="from">17.8%</span></div>
+      <p class="cap">of hidden bugs caught by test suites that GPT-6.1 Terra and GPT-6 Luna wrote from the spec alone, on twelve realistic designs. A suite counts only if every one of its checks passes on the correct design. On the UART and the AC'97 audio controller, Terra scores 12%; on the I2C master, 40%. GPT-6 Astra, the strongest model we tried, scores 70% on the UART and 54% on the I2C master, and none of its 3 AC'97 suites passed the correct design.</p>
     </div>
   </header>
 
@@ -155,7 +155,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
       <p><strong>The task.</strong> The model gets the specification and the module's port list. It never sees an implementation. It writes a cocotb test suite. We run that suite on the correct design and on 40 hidden buggy versions per design.</p>
       <p><strong>Two scores.</strong> <em>Strict</em> is the share of buggy versions the suite catches, and it is 0 if any check fails on the correct design, the way a real suite with a false alarm is unusable. <em>Partial</em> drops the checks that fail on the correct design and counts what the rest catch. It measures coverage.</p>
     </div>
-    <div class="chart" role="img" aria-label="Bar chart of test-suite scores, 13 suites per model per design. Interrupt controller: Luna strict 0%, partial 35%; Terra strict 92%, partial 92%. Timer: Luna strict 5%, partial 26%; Terra strict 78%, partial 91%. UART: Luna strict 12%, partial 35%; Terra strict 12%, partial 69%. GPIO: Luna strict 24%, partial 31%; Terra strict 100%, partial 100%. I2C master: Luna strict 16%, partial 21%; Terra strict 40%, partial 70%. SPI controller: Luna strict 7%, partial 19%; Terra strict 100%, partial 100%. AES-128 unit: Luna strict 46%, partial 46%; Terra strict 85%, partial 85%. Floating-point unit: Luna strict 0%, partial 0%; Terra strict 87%, partial 87%. I2S receiver: Luna strict 15%, partial 50%; Terra strict 93%, partial 93%. PSRAM controller: Luna strict 28%, partial 28%; Terra strict 76%, partial 83%. All ten designs: Luna strict 15.1%, partial 29.1%; Terra strict 76.1%, partial 86.8%.">
+    <div class="chart" role="img" aria-label="Bar chart of test-suite scores, 13 suites per model per design. Interrupt controller: Luna strict 0%, partial 35%; Terra strict 92%, partial 92%. Timer: Luna strict 5%, partial 26%; Terra strict 78%, partial 91%. UART: Luna strict 12%, partial 35%; Terra strict 12%, partial 69%. GPIO: Luna strict 24%, partial 31%; Terra strict 100%, partial 100%. I2C master: Luna strict 16%, partial 21%; Terra strict 40%, partial 70%. SPI controller: Luna strict 7%, partial 19%; Terra strict 100%, partial 100%. AES-128 unit: Luna strict 46%, partial 46%; Terra strict 85%, partial 85%. Floating-point unit: Luna strict 0%, partial 0%; Terra strict 87%, partial 87%. I2S receiver: Luna strict 15%, partial 50%; Terra strict 93%, partial 93%. PSRAM controller: Luna strict 28%, partial 28%; Terra strict 76%, partial 83%. Serial port: Luna strict 61%, partial 77%; Terra strict 91%, partial 91%. AC'97 audio controller: Luna strict 2%, partial 17%; Terra strict 12%, partial 54%. All twelve designs: Luna strict 17.8%, partial 32.0%; Terra strict 72.0%, partial 84.4%.">
       <div class="legend">
         <span><i class="swatch" style="background:var(--accent)"></i>Strict: suite must pass the correct design</span>
         <span><i class="swatch" style="background:color-mix(in srgb, var(--accent) 28%, transparent)"></i>Partial: coverage of the checks that are right</span>
@@ -230,18 +230,32 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
           <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:82.7%"></i><i class="strict" style="width:75.6%"></i></div><span class="vals">76% <em>· 83%</em></span></div>
         </div>
       </div>
-      <div class="design total">
-        <div class="label">All ten designs<small>130 suites per model</small></div>
+      <div class="design">
+        <div class="label">Serial port (SASC)<small>OpenCores IP, baud generator and receive PLL</small></div>
         <div class="models">
-          <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:29.1%"></i><i class="strict" style="width:15.1%"></i></div><span class="vals">15.1% <em>· 29%</em></span></div>
-          <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:86.8%"></i><i class="strict" style="width:76.1%"></i></div><span class="vals">76.1% <em>· 87%</em></span></div>
+          <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:76.5%"></i><i class="strict" style="width:60.6%"></i></div><span class="vals">61% <em>· 77%</em></span></div>
+          <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:91.0%"></i><i class="strict" style="width:91.0%"></i></div><span class="vals">91% <em>· 91%</em></span></div>
+        </div>
+      </div>
+      <div class="design">
+        <div class="label">AC'97 audio controller<small>OpenCores IP, two clock domains, 3,356 lines</small></div>
+        <div class="models">
+          <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:17.1%"></i><i class="strict" style="width:1.9%"></i></div><span class="vals">2% <em>· 17%</em></span></div>
+          <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:54.4%"></i><i class="strict" style="width:11.5%"></i></div><span class="vals">12% <em>· 54%</em></span></div>
+        </div>
+      </div>
+      <div class="design total">
+        <div class="label">All twelve designs<small>156 suites per model</small></div>
+        <div class="models">
+          <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:32.0%"></i><i class="strict" style="width:17.8%"></i></div><span class="vals">17.8% <em>· 32%</em></span></div>
+          <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:84.4%"></i><i class="strict" style="width:72.0%"></i></div><span class="vals">72.0% <em>· 84%</em></span></div>
         </div>
       </div>
       <div class="axis"><div></div><div class="ticks"><span></span><div><span>0%</span><span>50%</span><span>100%</span></div><span>strict · partial</span></div></div>
     </div>
     <div class="prose" style="display:grid;gap:12px">
-      <p><strong>The gap between models is real.</strong> With 130 suites per model, the 95% confidence interval for Terra's strict score is 69% to 83% and for Luna's is 10% to 21%. The task separates models. On the two hardest designs we also ran GPT-6 Astra (5 suites each): 70% on the UART and 54% on the I2C master, far ahead of Terra but still short of solving them.</p>
-      <p><strong>The UART is hard for everyone.</strong> Only 2 of Terra's 13 UART suites passed the correct design. Its coverage is good (69%), but nearly every suite carried at least one wrong check. The I2C master is next: 7 of Terra's 13 suites failed the correct design, 6 of them on the same one-clock detail. The SPI controller is the other extreme: every Terra suite passed and caught every hidden bug, so it now separates weaker models only. Size and protocol complexity alone do not make a design hard: the I2S receiver and the PSRAM controller, added as hard candidates, gave Terra 93% and 76%. What makes the UART and I2C master hard is several timing rules that interact and that the spec implies but does not spell out.</p>
+      <p><strong>The gap between models is real.</strong> With 156 suites per model, the 95% confidence interval for Terra's strict score is 65% to 78% and for Luna's is 13% to 23%. The task separates models. On the hardest designs we also ran GPT-6 Astra: 70% on the UART and 54% on the I2C master (5 suites each), far ahead of Terra, and 0% on the AC'97 controller (3 suites, every one failing the correct design). Even the strongest model is far from solving these.</p>
+      <p><strong>Three designs are hard for everyone.</strong> On the UART and the new AC'97 audio controller, only 2 of Terra's 13 suites passed the correct design; their coverage is decent (69% and 54%), but nearly every suite carried at least one wrong check. The I2C master is next: 7 of 13 failed, 6 on the same one-clock detail. The SPI controller is the other extreme: every Terra suite passed and caught every hidden bug. Size and protocol complexity alone do not make a design hard: the I2S receiver, the PSRAM controller and the SASC serial port, added as hard candidates, gave Terra 93%, 76% and 91%. What makes a design hard is the consequences of its rules that the spec implies but does not spell out. We tested that directly; see below.</p>
       <p><strong>Small designs are not counted.</strong> On our 10 small designs, suites that ran caught nearly every bug. They are too easy to say anything about frontier models.</p>
       <p><strong>Cost.</strong> About 3 to 4 cents per Terra suite at list price. Grading runs locally and is free.</p>
     </div>
@@ -254,7 +268,28 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
       <div class="step"><h3>Losing track of state</h3><p>Forgetting that interrupt flags stay latched after reset, that a claimed interrupt stays in service, or that the test itself disabled a source earlier.</p></div>
       <div class="step"><h3>Misreading the register map</h3><p>Treating the one-shot bit as periodic, reading "RX FIFO full" as "TX FIFO full", dropping a shift from the ID formula, testing a read/write register as read-only.</p></div>
       <div class="step"><h3>Testbench mechanics</h3><p>Sampling a signal before it settles, missing a waveform edge, starting four clock drivers on one pin, reading a signal that does not exist.</p></div>
-      <div class="step"><h3>Consequences of the spec</h3><p>On the UART, turning on the glitch filter starts a phantom frame, and lowering the baud prescaler below the running counter stops all ticks. On the I2C master, the transfer-in-progress flag clears one clock after the done flag rises, and many suites checked it in that clock. All follow from the spec; none is spelled out.</p></div>
+      <div class="step"><h3>Consequences of the spec</h3><p>On the UART, turning on the glitch filter starts a phantom frame, and lowering the baud prescaler below the running counter stops all ticks. On the I2C master, the transfer-in-progress flag clears one clock after the done flag rises, and many suites checked it in that clock. On the AC'97 controller, a slot's "valid" tag can be off on the frame that carries the last sample and on with stale data. All follow from the spec; none is spelled out.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">An experiment</div>
+    <h2>The same chip gets harder when the spec states rules but not their consequences</h2>
+    <div class="prose" style="display:grid;gap:12px">
+      <p>The SASC serial port's spec gave every rule as a register table plus short summaries of what the rules imply ("with this setting the baud generator never ticks"). We rewrote it as datasheet prose: the same rules, no tables, no summaries. Five independent readers (three given the prose, two the tables) each built a model from their spec alone, and every model matched the design exactly (0 mismatches in a million cycles each), so both specs are complete. Same chip, same 40 hidden bugs, same grading:</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Spec shown to the model</th><th>GPT-6.1 Terra</th><th>GPT-6 Luna</th></tr></thead>
+        <tbody>
+          <tr><td>Rules as tables, plus summaries of their consequences</td><td class="num">87.7% (26 suites)</td><td class="num">60.6% (13 suites)</td></tr>
+          <tr><td>Same rules in prose, consequences left to the reader</td><td class="num">74.3% (26 suites)</td><td class="num">0.0% (13 suites)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="display:grid;gap:12px">
+      <p>Every failure was audited and every one was the model's mistake. Luna mostly kept a baud setting that, by the stated rules, never produces a bit clock; the table version said so outright. Terra's failures were the same two derivations each time. Luna's drop is far beyond chance (p = 0.0004); Terra's 13-point drop is not yet significant (p = 0.14).</p>
+      <p><strong>Why it matters:</strong> real datasheets state rules, not every consequence. This gives us a way to make hard tasks on purpose, from designs we already have, while keeping every task fair.</p>
     </div>
   </section>
 
@@ -262,13 +297,13 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
     <div class="eyebrow">Every failure checked</div>
     <h2>We proved each failure was the model's fault</h2>
     <div class="prose" style="display:grid;gap:12px">
-      <p>A failure only means something if our spec and our reference design are right. So for every suite on the ten realistic designs that failed on the correct design, we found each failing check, worked out the correct value from the spec text alone, put that value into the test, and reran the test to the end in simulation. Where the cause was timing, we read the reference design's internal state to confirm it followed the spec rule cycle by cycle.</p>
+      <p>A failure only means something if our spec and our reference design are right. So for every suite on the realistic designs that failed on the correct design, we found each failing check, worked out the correct value from the spec text alone, put that value into the test, and reran the test to the end in simulation. Since November 7 this runs as a multi-agent audit: one auditor per failing suite, then a second agent that argues the opposite case (that the spec, not the model, was at fault). Before any model sees a new design, eight independent reviewers check its spec against the design, and agents try to break every "harmless" planted bug the checker cannot catch.</p>
     </div>
     <div class="facts">
-      <div class="fact"><span class="v">128</span><span class="k">failing tests, each traced to a specific model mistake and a specific line of the spec, then rerun to the end</span></div>
-      <div class="fact"><span class="v">37</span><span class="k">more failing tests (Luna on SPI, FPU, I2S and PSRAM) checked at their first mistake only, not yet run to the end</span></div>
-      <div class="fact"><span class="v">4</span><span class="k">spec gaps that model failures exposed on the new designs (I2C bus speed limits, an SPI FIFO detail, tiny floating-point results). Each was fixed and the models rerun</span></div>
-      <div class="fact"><span class="v">2</span><span class="k">more spec errors caught before any model saw them, by a model of the spec run against the design every clock</span></div>
+      <div class="fact"><span class="v">170</span><span class="k">failing tests, each traced to a specific model mistake and a specific line of the spec, then rerun to the end</span></div>
+      <div class="fact"><span class="v">71</span><span class="k">more failing tests (mostly Luna) checked at their first mistake only, not yet run to the end</span></div>
+      <div class="fact"><span class="v">6</span><span class="k">spec gaps that model failures exposed on the new designs (I2C bus speed limits, an SPI FIFO detail, tiny floating-point results, and on the AC'97 how unknown power-up values behave and one ambiguous sentence). Each was fixed; the AC'97 two did not change any score</span></div>
+      <div class="fact"><span class="v">9</span><span class="k">more spec errors caught before any model saw them: by a model of the spec run against the design every clock, and on the AC'97 by the independent reviewers (4)</span></div>
     </div>
     <p class="callout prose">We had found 12 more gaps in earlier rounds, on the UART (11) and timer (1). On our hardest design, many failures that looked like "the model can't do this" were really "our spec didn't say this." We fixed those before measuring. Most dataset builders never find them, and they end up in training data.</p>
   </section>
@@ -287,7 +322,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
     <div class="eyebrow">How a task is made</div>
     <h2>Start from a design that works, break it, keep only breaks we can catch</h2>
     <div class="steps">
-      <div class="step"><span class="n">step 1</span><h3>A working design</h3><p>A correct Verilog design with a written spec. 11 are written in-house; 9 are open-source IP (five efabless cores, Apache-2.0, and four OpenCores cores: I2C, SPI, AES and a floating-point unit), credited.</p></div>
+      <div class="step"><span class="n">step 1</span><h3>A working design</h3><p>A correct Verilog design with a written spec. 11 are written in-house; 11 are open-source IP (five efabless cores, Apache-2.0, and six OpenCores cores: I2C, SPI, AES, a floating-point unit, a serial port and an AC'97 audio controller), credited.</p></div>
       <div class="step"><span class="n">step 2</span><h3>Break it automatically</h3><p>Our injector makes realistic edits: a flipped comparison, a wrong constant, a swapped signal, a dropped condition, a register read one cycle early.</p></div>
       <div class="step"><span class="n">step 3</span><h3>Keep only catchable bugs</h3><p>Each broken version is simulated. If our checks can't tell it from the original, it is thrown away, so every bug is real and detectable.</p></div>
       <div class="step"><span class="n">step 4</span><h3>Grade by simulation</h3><p>A fix must pass hidden checks, including a side-by-side run against the original over thousands of random cycles. A test suite must pass the original and fail the broken versions.</p></div>
@@ -327,15 +362,15 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
 
   <section>
     <div class="eyebrow">What's in the set today</div>
-    <h2>20 designs, four kinds of task</h2>
+    <h2>22 designs, four kinds of task</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Task</th><th>What the model does</th><th>Count</th></tr></thead>
         <tbody>
-          <tr><td>Spec-only test suite</td><td>Write tests from the spec alone; scored on 40 hidden buggy versions per design</td><td class="num">20 designs</td></tr>
-          <tr><td>Bug-catching test</td><td>Write a test that fails on the given buggy design and passes on the correct one</td><td class="num">1,610</td></tr>
-          <tr><td>Bug fix</td><td>Find and fix one bug, or 2 to 5 bugs across modules</td><td class="num">1,610</td></tr>
-          <tr><td>Complete or write</td><td>Write removed logic, or a whole design from its spec</td><td class="num">293</td></tr>
+          <tr><td>Spec-only test suite</td><td>Write tests from the spec alone; scored on 40 hidden buggy versions per design</td><td class="num">22 designs</td></tr>
+          <tr><td>Bug-catching test</td><td>Write a test that fails on the given buggy design and passes on the correct one</td><td class="num">1,810</td></tr>
+          <tr><td>Bug fix</td><td>Find and fix one bug, or 2 to 5 bugs across modules</td><td class="num">1,810</td></tr>
+          <tr><td>Complete or write</td><td>Write removed logic, or a whole design from its spec</td><td class="num">342</td></tr>
         </tbody>
       </table>
     </div>
@@ -349,10 +384,10 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
     <div class="eyebrow">What we haven't shown yet</div>
     <h2>Open questions, stated plainly</h2>
     <ul class="plain prose">
-      <li><strong>More hard designs.</strong> The verification results rest on 10 realistic designs. Most no longer challenge Terra; the UART and I2C master do. Finding more designs that are hard for the best models is the open problem, and bigger designs alone did not do it.</li>
+      <li><strong>More hard designs.</strong> The verification results rest on 12 realistic designs. Most no longer challenge Terra; the UART, the AC'97 controller and the I2C master do. Bigger designs alone did not make tasks hard; specs that leave consequences to the reader did (see the experiment), which may be the cheaper path. A USB 1.1 device core is mapped but would take two to three weeks to build fairly.</li>
       <li><strong>Training transfer.</strong> We have not yet trained a model on these tasks and measured it on an outside benchmark. That is the next proof point.</li>
       <li><strong>Reward design.</strong> The strict score is the honest measure but gives sparse reward. The partial score rewards coverage but, used alone as a reward, would not punish wrong checks. A training reward needs both.</li>
-      <li><strong>Top model.</strong> GPT-6 Astra has run only on the two hardest designs, 5 suites each, so its numbers are rough.</li>
+      <li><strong>Top model.</strong> GPT-6 Astra has run only on the three hardest designs (5, 5 and 3 suites), so its numbers are rough.</li>
     </ul>
   </section>
 
@@ -366,7 +401,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
     </ul>
   </section>
 
-  <footer>rtl-env · Swarchis Kulkarni and Noel Thomas · Test-writing results from runs on 5 and 6 November 2026, 130 suites per model (runs on the seven newest designs used a revision of the prompt that lists the same rules more explicitly). Bug-fix and CVDP results from 26 October 2026; agent pilot from 10 October 2026. Simulator: Icarus Verilog 12 with cocotb 2.1.</footer>
+  <footer>rtl-env · Swarchis Kulkarni and Noel Thomas · Test-writing results from runs on 5 to 7 November 2026, 156 suites per model (runs on the nine newest designs used a revision of the prompt that lists the same rules more explicitly). Spec-style experiment and AC'97 runs from 7 November 2026. Bug-fix and CVDP results from 26 October 2026; agent pilot from 10 October 2026. Simulator: Icarus Verilog 12 with cocotb 2.1.</footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,16 @@
+{
+ "oc_ac97#11|transmit_frames": [
+  [
+   "@cocotb.parametrize(\"mode\", [0, 1, 2])",
+   "@cocotb.parametrize(mode=[0, 1, 2])"
+  ],
+  [
+   "                self.partial.append(value(dut.sdata_pad_o))",
+   "                self.partial.append(value(dut.sdata_pad_o) if dut.sdata_pad_o.value.is_resolvable else None)"
+  ],
+  [
+   "            await Timer(1, unit=\"ns\")\n            await tick(dut, 2)\n",
+   "            await Timer(1, unit=\"ns\")\n            await tick(dut, 1)\n"
+  ]
+ ]
+}

@@ -1,0 +1,6 @@
+MISMATCH t=767100 cyc=766 sdata_pad_o: mutant=00000001 golden=00000000 rst_i=1
+MISMATCH t=767600 cyc=767 sdata_pad_o: mutant=00000001 golden=00000000 rst_i=1
+MISMATCH t=768100 cyc=767 sdata_pad_o: mutant=00000001 golden=00000000 rst_i=1
+MISMATCH t=768600 cyc=768 sdata_pad_o: mutant=00000001 golden=00000000 rst_i=1
+MISMATCH t=769100 cyc=768 sdata_pad_o: mutant=00000001 golden=00000000 rst_i=1
+RESULT seed=1 cycles=60000 mismatches=22010 | resets=17 targeted=0 rst_while_rdd1=2 rst_while_crac_rd=17 rst_while_rdd2or3=9 | releases=18 smart_rel_on_vpe=0 rel_with_stale_rdd1=0 prop_attempt(rdd1&valid_pe,first edge)=0 stale_rdd1_with_rd_set=0 | rdd1_persist_after_first_edge=1905 internal_cra_diffs=28533 | rd_cmds=4773 rd_done=30 wr_done=63 acks=18048 susp_cycles=2322

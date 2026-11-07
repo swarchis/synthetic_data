@@ -1,0 +1,16 @@
+{
+ "fixA_only": [
+  [
+   "if not int(d.rst_i.value):",
+   "if not self.rst:"
+  ],
+  [
+   "        self.d.rst_i.value = 0\n",
+   "        self.d.rst_i.value = 0\n        self.rst = 0\n"
+  ],
+  [
+   "        self.d.rst_i.value = 1\n",
+   "        self.d.rst_i.value = 1\n        self.rst = 1\n"
+  ]
+ ]
+}

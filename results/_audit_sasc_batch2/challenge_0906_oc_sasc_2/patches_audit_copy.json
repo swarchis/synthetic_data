@@ -1,0 +1,8 @@
+{
+ "oc_sasc#2|fifo_pointer_and_reset_test": [
+  [
+   "await Timer(1, unit=\"ns\")\n    assert int(dut.full_o.value) == 0",
+   "await Timer(1, unit=\"ns\")\n    assert int(dut.full_o.value) == wrapped"
+  ]
+ ]
+}

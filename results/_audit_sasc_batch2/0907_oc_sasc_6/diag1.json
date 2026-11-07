@@ -1,0 +1,6 @@
+{
+  "oc_sasc#6|exercise_controller": [
+    ["    assert int(dut.dout_o.value) == expected\n",
+     "    assert int(dut.dout_o.value) == expected, ('DIAG', [None if v is None else hex(v) for v in model.rxmem], 'rr', model.s['rr'], 'rw', model.s['rw'], 'rg', model.s['rg'], 'dut', hex(int(dut.dout_o.value)), 'exp', hex(expected), 'cyc', model.cycles)\n"]
+  ]
+}

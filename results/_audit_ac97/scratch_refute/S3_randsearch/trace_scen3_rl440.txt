@@ -1,0 +1,37 @@
+SCEN=3 SEED=1 N=1200 RL=440 PRE=3000
+cyc=1 rst_i=0 ld(next)=x cnt=255 | G slt10=xxxxx slt9[0]=x sdo=x | M slt10=xxxxx slt9[0]=x sdo=x
+cyc=3 rst_i=0 ld(next)=0 cnt=255 | G slt10=xxxxx slt9[0]=x sdo=x | M slt10=xxxxx slt9[0]=x sdo=x
+cyc=5 rst_i=0 ld(next)=0 cnt=255 | G slt10=xxxxx slt9[0]=x sdo=x | M slt10=00000 slt9[0]=x sdo=x
+cyc=7 rst_i=0 ld(next)=0 cnt=255 | G slt10=xxxxx slt9[0]=x sdo=x | M slt10=00000 slt9[0]=0 sdo=x
+cyc=9 rst_i=0 ld(next)=0 cnt=255 | G slt10=xxxxx slt9[0]=x sdo=x | M slt10=00000 slt9[0]=0 sdo=x
+cyc=11 rst_i=0 ld(next)=0 cnt=255 | G slt10=xxxxx slt9[0]=x sdo=x | M slt10=00000 slt9[0]=0 sdo=x
+GX   t=3966000 cyc=397 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=3976000 cyc=398 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=3986000 cyc=399 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=3996000 cyc=400 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=4006000 cyc=401 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=4016000 cyc=402 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+RESULT SCEN=3 SEED=1 cycles=1200 bitclk_edges=600 loads=2 REAL_ck=0 REAL_post=0 GX_ck=48 GX_post=4 sdo_defined_cycles_post=710
+tb_s3.v:298: $finish called at 11996000 (1ps)
+......
+cyc=389 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=x
+cyc=391 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=x
+cyc=393 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=x
+cyc=395 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=x
+GX   t=3966000 cyc=397 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+cyc=397 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=0
+GX   t=3976000 cyc=398 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=3986000 cyc=399 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+cyc=399 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=0
+GX   t=3996000 cyc=400 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+GX   t=4006000 cyc=401 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+cyc=401 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=0
+GX   t=4016000 cyc=402 sdata_pad_o g=0000000X m=00000000 cnt=255 rst_i=0 post=0
+cyc=403 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=0
+cyc=405 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=0
+cyc=407 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=0
+cyc=409 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=0
+cyc=411 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=0
+cyc=413 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=0
+cyc=415 rst_i=0 ld(next)=0 cnt=255 | G slt10=00000 slt9[0]=0 sdo=x | M slt10=00000 slt9[0]=0 sdo=0
+RESULT SCEN=3 SEED=1 cycles=1200 bitclk_edges=600 loads=2 REAL_ck=0 REAL_post=0 GX_ck=48 GX_post=4 sdo_defined_cycles_post=710

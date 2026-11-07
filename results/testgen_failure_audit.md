@@ -192,3 +192,100 @@ write (simulation shows 64, matching the spec's count formula); several helpers 
 still holds HREADYOUT low, and the spec says configuration registers are written on every edge of a stalled
 data phase, so the registers end up with the wrong value (consistent with the wrong command bits seen;
 not proven by patch-and-rerun).
+
+## oc_sasc (new design, "subtle timing" pick), 2026-11-07
+
+Usselmann's simple async serial controller (8N1, 4-entry FIFOs, CTS/RTS, two-stage baud generator, DPLL
+receiver), with an in-house top adding loopback. Chosen because, like the UART and I2C cores that are hard
+for Terra, its timing rules interact. The spec gives the baud generator, transmitter and receiver as
+register tables. Spec check (scripts/spec_checks/test_oc_sasc_spec.py): 998,557 values, 0 mismatches;
+broken variants caught. Checking the spec's prose summaries against the verified model found two wrong
+sentences (tick spacing at div0 = 0; br_clr high time), fixed before release.
+
+Terra (results/testgen_openai-gpt-6.1-terra_20261107-0604): **91.0% strict**, 12 of 13 suites pass golden
+(each catches 39 or 40 of 40). The one failure (oc_sasc#11) was patched and rerun to the end on golden
+(results/_audit_sasc/patches.json): its cycle model writes a new byte into the transmit FIFO *before*
+reading the head for a load in the same cycle, so on an overflow write that lands on the head entry it
+sends the new byte. The spec says the load takes the head byte (read combinationally, before the edge's
+write), and the suite's own comment says it meant to read the old head: a coding slip, **not a spec gap**.
+Luna (...-luna_20261107-0604): **60.6% strict** (76.5% partial); 3 fail golden, 1 refused (`getattr`).
+Two of the failures (oc_sasc#4, #7) assume a simple divider formula for the bit period: the spec's register
+rules give 48 and 20 clocks for their settings (computed with the verified model; the hardware matches) and
+they expected 64 and 16. The third (oc_sasc#3, `assert 9 == 10`) was not examined: **unverified**.
+
+**Finding:** interacting timing alone did not make this design hard. When every rule is stated
+(here as register tables), Terra transcribes them into a cycle model and passes. UART and I2C were hard
+because their interacting rules are implied by prose, not because the timing interacts.
+
+## Harness issue found 2026-11-07: the starting test skeleton misread three designs
+
+The skeleton test file given with every prompt (scripts/testgen.py `skeleton`) found the clock and reset by
+name only. For ef_psram (`HCLK`, `HRESETn`) and oc_spi (`clk_i`, `rst_i`) it found no clock and offered a
+"combinational design" `settle()` helper; for oc_sasc it read the active-low `rst` as active-high (so its
+`start()` left the chip in reset) and idled `rxd_i` at 0. Fixed: the skeleton now takes the clock, reset,
+polarity and reset length from the task's tests/diff.json, and idles rx-style inputs at 1. For the other
+18 designs the skeleton is unchanged (checked by diffing one task per design before and after).
+Effect on the reported runs: the 5 suites that kept the `settle()` helper (Luna: 1 SPI, 4 PSRAM) all drive
+the clock themselves, and the failures examined earlier have other causes. Whether the misleading
+skeleton lowered any other score is **unverified**; future runs on these three designs use the fixed one.
+
+## oc_ac97 (new design), pre-release checks, 2026-11-07
+
+Usselmann's WISHBONE AC'97 controller: two clock domains (the codec bit clock is driven as an input that
+toggles on clk_i falling edges, with retiming and stops), 256-bit AC-link frames, 6 output and 3 input
+FIFOs, codec register access, interrupts, DMA, cold reset, suspend/resume. Before any model run:
+
+- Spec check (scripts/spec_checks/test_oc_ac97_spec.py): ~11 million values over four stimulus variants,
+  0 mismatches; it found one gap itself (a reset starting on a bit clock edge).
+- Independent spec review (8 reviewers + 2 adversarial verifiers per finding): 4 confirmed defects and 1
+  clarification, all fixed (results/_audit_ac97/README.md). The most important, a field with no reset that
+  the spec said was reset, could not be seen by our spec check because its model was written by the
+  spec's author, who knew the RTL. **Lesson:** a spec check by the spec's author verifies the author's
+  understanding, not the text; independent readers find what it cannot.
+- Survivor refutation (2 agents per survivor): 7 survivors proven or shown harmless; 1 (input-FIFO
+  overrun interrupt) was a real stimulus blind spot that I had wrongly called unreachable. The stimulus was
+  improved; coverage of those three interrupt bits remains partial (documented).
+
+## Spec-style experiment on oc_sasc (prose spec), 2026-11-07
+
+Same chip and hidden mutants, spec rewritten as rules-only prose (experiments/spec_style/). Terra 75.0% strict
+(table spec 91.0%), Luna 0.0% (table spec 60.6%). All 14 failing suites audited (Terra to the end, Luna at the first
+failure), each challenged: all model errors, 0 spec defects. Details and statistics in experiments/spec_style/README.md.
+
+## oc_ac97 model runs, 2026-11-07
+
+Terra (results/testgen_openai-gpt-6.1-terra_20261107-0800): **11.5% strict**, 54.4% partial; 11 of 13 suites fail golden.
+Luna (...-luna_20261107-0800): **1.9% strict**, 17.1% partial; 11 fail golden, 1 refused.
+
+Audit (results/_audit_ac97_runs/; workflow: one auditor per failing Terra suite, patching and rerunning every failing
+test to the end with each patch justified by a spec quote, then an adversarial challenger per suite; Luna at the first
+failure): every Terra test passes golden after its patches; all causes are model or coding errors except **one spec
+gap** (confirmed by auditor and challenger): the spec did not say what unknown values do. A handshake register with no
+reset starts unknown, the hardware treats an unknown read pulse as no read but still latches the slot-valid flag, so
+the first frame can carry a valid tag with stale data. It was latent (in the graded run that suite had already failed
+on two model errors) and is fixed: the spec now states X semantics (an unknown condition does not make an action
+happen). No score changes. What went wrong for Terra:
+
+- reading unknown outputs as integers (first frame before any load, CRAC write data never written, SYNC before the
+  bit clock ever ran): the spec says which registers have no reset;
+- the tag bits: assuming a set tag means "this slot carries a new sample"; in this core the tag is a latched handshake
+  flag that can be 0 on the frame carrying the last sample and 1 on a frame with stale data, which follows from the
+  spec's handshake rules but is not spelled out (the same pattern as SASC and UART);
+- frame timing (which frame carries a new codec command), cold reset length off by one or two, address arithmetic;
+- coding errors (cocotb.parametrize misuse that stopped a whole file from loading; a bit clock that never stopped).
+
+As with UART and I2C, the hard part is consequences that follow from stated rules but are not stated themselves.
+Second Terra batches (13 per arm, -0906 prose 73.7%, -0907 table 84.4%): 5 failing suites audited to the end and
+challenged; all model or coding errors, 0 spec defects. Pooled Terra (26 per arm): 87.7% table vs 74.3% prose, p = 0.14.
+
+## GPT-6 Astra on oc_ac97 (results/testgen_openai-gpt-6-astra_20261107-0852), 2026-11-07
+
+3 of 5 planned suites (the $5.50 cap stopped the run at $4.04; ~$1.35 per answer): **0.0% strict**, 25.8% partial; all
+3 fail golden. Audited to the end and challenged (results/_audit_ac97_astra/): every test passes golden after its
+patches. All 3 suites fail on Astra's own mistakes: chiefly a cocotb coding error in its shared bench (reading back
+`rst_i` in the same step it was written, so its frame model runs one count behind), then the same model errors as
+Terra (a set tag bit taken to mean a new sample; the frame already in flight). One suite also hit **an ambiguous
+sentence in our spec** (confirmed by auditor and challenger): the register read value for address bits [4:2] = 7
+said it "keeps" the old value and, in a parenthetical, "then follows the selected register's current contents". The
+hardware freezes the value. Fixed after the run (the sentence now says when it follows and when it is frozen,
+including a reset at the same instant). That suite also fails on the coding error, so the 0/3 does not depend on it.

@@ -1,0 +1,20 @@
+{
+ "oc_sasc#3|four_entry_tx_and_rx_fifos": [
+  [
+   "from cocotb.triggers import ClockCycles, FallingEdge, Timer",
+   "from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge, Timer"
+  ],
+  [
+   "    values = [0x00, 0x5A, 0xC3, 0xFF]\n",
+   "    diag = {\"cyc\": 0, \"W\": [], \"R\": [], \"rts1\": [], \"rtsx\": 0, \"full1\": 0}\n\n    async def diag_mon():\n        f = dut.u0.rx_fifo\n        while True:\n            await RisingEdge(dut.clk)\n            diag[\"cyc\"] += 1\n            c = diag[\"cyc\"]\n            if f.we.value.is_resolvable and int(f.we.value):\n                diag[\"W\"].append(c)\n            if f.re.value.is_resolvable and int(f.re.value):\n                diag[\"R\"].append(c)\n            if not dut.rts_o.value.is_resolvable:\n                diag[\"rtsx\"] += 1\n            elif int(dut.rts_o.value):\n                diag[\"rts1\"].append(c)\n            if f.full.value.is_resolvable and int(f.full.value):\n                diag[\"full1\"] += 1\n\n    cocotb.start_soon(diag_mon())\n    values = [0x00, 0x5A, 0xC3, 0xFF]\n"
+  ],
+  [
+   "    assert int(dut.rts_o.value) == 1, \"RTS did not assert for a full RX FIFO\"",
+   "    f = dut.u0.rx_fifo\n    diag[\"at111\"] = dict(wp=int(f.wp.value), rp=int(f.rp.value), gb=int(f.gb.value), full=int(f.full.value),\n                         rts_o=str(dut.rts_o.value), empty_o=int(dut.empty_o.value), dout_o=hex(int(dut.dout_o.value)),\n                         cyc=diag[\"cyc\"], nW=len(diag[\"W\"]), nR=len(diag[\"R\"]))\n    assert int(dut.rts_o.value) == 0, \"RTS did not assert for a full RX FIFO\""
+  ],
+  [
+   "    assert int(dut.full_o.value) == 0, \"TX FIFO remained full after transmission\"",
+   "    assert int(dut.full_o.value) == 0, \"TX FIFO remained full after transmission\"\n    dut._log.info(f\"DIAG at111={diag['at111']} W={diag['W']} R={diag['R']} rts1_cycles={diag['rts1']} \"\n                  f\"rtsx={diag['rtsx']} full1={diag['full1']} cyc={diag['cyc']}\")"
+  ]
+ ]
+}

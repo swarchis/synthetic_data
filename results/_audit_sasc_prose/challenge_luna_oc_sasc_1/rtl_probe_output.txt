@@ -1,0 +1,12 @@
+##### golden, div0=1 div1=0
+PROBE reset_and_transmit_frame: {'div0': 1, 'div1': 0, 'horizon': 5000, 'br_clr_values': [1], 'br_cnt_values': [0], 'br_clr_rises': 0, 'sio_ce_x4_pulses': 0, 'sio_ce_pulses': 0, 'txf_empty_r_values': [1], 'checks_before_line69_pass': True, 'txd0_at_iteration': None, 'line69_passes': False}
+PROBE transmit_fifo_full_and_cts: {'div0': 1, 'div1': 0, 'horizon': 5000, 'br_clr_values': [1], 'br_cnt_values': [0], 'br_clr_rises': 0, 'sio_ce_x4_pulses': 0, 'sio_ce_pulses': 0, 'txf_empty_r_values': [1], 'checks_before_line118_pass': True, 'full0_at_iteration': None, 'line118_passes': False}
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0             104272.00           0.25     422261.34  **
+##### golden, div0=1 div1=1
+PROBE reset_and_transmit_frame: {'div0': 1, 'div1': 1, 'horizon': 5000, 'br_clr_values': [0, 1], 'br_cnt_values': [0, 1], 'br_clr_rises': 24, 'sio_ce_x4_pulses': 24, 'sio_ce_pulses': 6, 'txf_empty_r_values': [0, 1], 'checks_before_line69_pass': True, 'txd0_at_iteration': 41, 'line69_passes': True}
+PROBE transmit_fifo_full_and_cts: {'div0': 1, 'div1': 1, 'horizon': 5000, 'br_clr_values': [0, 1], 'br_cnt_values': [0, 1], 'br_clr_rises': 16, 'sio_ce_x4_pulses': 16, 'sio_ce_pulses': 4, 'txf_empty_r_values': [0, 1], 'checks_before_line118_pass': True, 'full0_at_iteration': 7, 'line118_passes': True}
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0               2572.00           0.01     395941.23  **
+##### golden, div0=2 div1=1
+PROBE reset_and_transmit_frame: {'div0': 2, 'div1': 1, 'horizon': 5000, 'br_clr_values': [0, 1], 'br_cnt_values': [0, 1], 'br_clr_rises': 32, 'sio_ce_x4_pulses': 32, 'sio_ce_pulses': 8, 'txf_empty_r_values': [0, 1], 'checks_before_line69_pass': True, 'txd0_at_iteration': 28, 'line69_passes': True}
+PROBE transmit_fifo_full_and_cts: {'div0': 2, 'div1': 1, 'horizon': 5000, 'br_clr_values': [0, 1], 'br_cnt_values': [0, 1], 'br_clr_rises': 24, 'sio_ce_x4_pulses': 24, 'sio_ce_pulses': 6, 'txf_empty_r_values': [0, 1], 'checks_before_line118_pass': True, 'full0_at_iteration': 10, 'line118_passes': True}
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0               2472.00           0.01     390768.42  **

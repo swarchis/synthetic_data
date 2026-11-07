@@ -1,0 +1,9 @@
+                                                        ValueError: Cannot convert Logic('X') to int
+                                                            assert samples == expected[:-1]
+                                                        AssertionError: assert [0, 79216, 149120, 624480, 703696, 697680, ...] == [79216, 149120, 624480, 703696, 697680, 350880, ...]
+                                                        ** test_dut.registers_and_addressing   PASS        8891.00           0.04     234641.59  **
+                                                        ** test_dut.handshake_sequence         PASS        5030.00           0.02     221472.08  **
+                                                        ** test_dut.reset_and_suspend          FAIL        4220.00           0.02     252056.29  **
+                                                        ** test_dut.dma_and_interrupts         PASS        1170.00           0.00     237955.97  **
+                                                        ** test_dut.serial_output_fifo         FAIL      123500.00           0.52     236469.14  **
+                                                        ** TESTS=5 PASS=3 FAIL=2 SKIP=0                  142811.00           0.61     235630.34  **

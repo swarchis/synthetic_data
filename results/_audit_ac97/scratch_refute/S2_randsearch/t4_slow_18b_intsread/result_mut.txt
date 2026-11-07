@@ -1,0 +1,3 @@
+run 0 cycle 6752: output wb_data_o = 0x800000, expected 0x2800000; inputs {'rst_i': 1, 'wb_sel_i': 5, 'dma_ack_i': 0, 'bit_clk_pad_i': 1, 'sdata_pad_i': 1, 'wb_cyc_i': 1, 'wb_stb_i': 1, 'wb_we_i': 0, 'wb_addr_i': 24, 'wb_data_i': 1372621353}
+{"status": "fail", "passed": [], "failed": ["default:diff_run_0", "default:diff_run_1"]}
+elapsed_s=14

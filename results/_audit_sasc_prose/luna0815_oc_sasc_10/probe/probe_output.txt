@@ -1,0 +1,5 @@
+30095.00ns INFO     cocotb.sasc_sys                    PROBE div0=0 div1=0 over 3000 cycles: {'br_clr_high': 3000, 'x4': 0, 'ce': 0, 'txd_changes': 0, 'rx_writes': 0} first_bit_tick_at=None empty_o=1 dout_o=XXXXXXXX full_o=0 br_cnt=0 cnt=0
+60190.00ns INFO     cocotb.sasc_sys                    PROBE div0=0 div1=1 over 3000 cycles: {'br_clr_high': 1000, 'x4': 1000, 'ce': 250, 'txd_changes': 8, 'rx_writes': 1} first_bit_tick_at=10 empty_o=0 dout_o=10100101 full_o=0 br_cnt=2 cnt=0
+** test_probe.probe_div0_0_div1_0   PASS       30095.00           0.04     677228.72  **
+** test_probe.probe_div0_0_div1_1   PASS       30095.00           0.04     688794.26  **
+** TESTS=2 PASS=2 FAIL=0 SKIP=0                60190.00           0.09     681077.55  **

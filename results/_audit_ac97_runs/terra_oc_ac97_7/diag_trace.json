@@ -1,0 +1,12 @@
+{
+ "oc_ac97#7|serial_samples_and_slots": [
+  [
+   "    frames = await with_timeout(\n",
+   "    trace = []\n    async def diag_mon():\n        while True:\n            await RisingEdge(dut.clk_i)\n            await Timer(1, unit=\"ns\")\n            trace.append((int(cocotb.utils.get_sim_time(\"ns\")), str(dut.u2.cnt.value), str(dut.u2.ld.value), str(dut.u2.valid.value), str(dut.valid_s.value), str(dut.u14.u1.full_empty_r.value), str(dut.u14.u1.en_out_l.value), str(dut.u14.u1.en_out.value), str(dut.u4.empty.value), str(dut.u4.rp.value), str(dut.u4.wp.value)))\n    cocotb.start_soon(diag_mon())\n    frames = await with_timeout(\n"
+  ],
+  [
+   "    assert len(seen3) >= 4\n",
+   "    with open(\"/work/results/_audit_ac97_runs/terra_oc_ac97_7/diag_trace.txt\", \"w\") as fh:\n        fh.write(\"t_ns cnt ld valid valid_s fe_r en_l pulse empty rp wp\\n\")\n        for row in trace:\n            fh.write(\" \".join(str(x) for x in row) + \"\\n\")\n    loads = []\n    for k in range(1, len(trace)):\n        if int(trace[k][1], 2) == 2 and int(trace[k-1][1], 2) == 1:\n            loads.append(\"t%d:en_l=%s\" % (trace[k-1][0], trace[k-1][6]))\n    assert False, \"DIAG loads \" + \" \".join(loads)\n"
+  ]
+ ]
+}

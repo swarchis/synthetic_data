@@ -1,0 +1,22 @@
+R0: div0=0 div1=0 from power-up: rises=0 x4=0 bit_ticks=0 in 3000 cycles after release
+    transmit_fifo_cts_and_loopback: FAIL at line 49 (wait_for_data timeout, called from line 90)
+    receive_fifo_full_drop_and_external_input: FAIL at line 116 (rts_o model=0)
+R1: div0=0 div1=0 from power-up: rises=1 x4=1 bit_ticks=0 in 3000 cycles after release
+    transmit_fifo_cts_and_loopback: FAIL at line 49 (wait_for_data timeout, called from line 90)
+    receive_fifo_full_drop_and_external_input: FAIL at line 116 (rts_o model=0)
+R2: div0=0 div1=0 from power-up: rises=1500 x4=1499 bit_ticks=374 in 3000 cycles after release
+    transmit_fifo_cts_and_loopback: FAIL at line 91 (want 0xa5, model 238)
+    receive_fifo_full_drop_and_external_input: FAIL at line 120 (want 0x96, model 253)
+R3: div0=0 div1=0 from power-up: rises=3000 x4=3000 bit_ticks=749 in 3000 cycles after release
+    transmit_fifo_cts_and_loopback: FAIL at line 91 (want 0x0, model 128)
+    receive_fifo_full_drop_and_external_input: FAIL at line 120 (want 0x96, model 245)
+R4: div0=0 div1=0 from power-up: rises=11 x4=11 bit_ticks=2 in 3000 cycles after release
+    transmit_fifo_cts_and_loopback: FAIL at line 49 (wait_for_data timeout, called from line 90)
+    receive_fifo_full_drop_and_external_input: FAIL at line 116 (rts_o model=0)
+R5: div0=0 div1=0 from power-up: rises=0 x4=0 bit_ticks=0 in 3000 cycles after release
+    transmit_fifo_cts_and_loopback: FAIL at line 49 (wait_for_data timeout, called from line 90)
+    receive_fifo_full_drop_and_external_input: FAIL at line 116 (rts_o model=0)
+R6: div0=0 div1=0 from power-up: rises=1372 x4=1371 bit_ticks=342 in 3000 cycles after release
+    transmit_fifo_cts_and_loopback: FAIL at line 91 (want 0xa5, model 238)
+    receive_fifo_full_drop_and_external_input: FAIL at line 120 (want 0x96, model 253)
+R0 sanity, div1=1: transmit PASS  (txd_o changes after reset: 16); receive PASS  (txd_o changes after reset: 24)

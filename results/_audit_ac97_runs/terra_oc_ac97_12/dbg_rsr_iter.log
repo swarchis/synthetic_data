@@ -1,0 +1,8 @@
+  2150.00ns INFO     cocotb.ac97_top                    DBG after write(0,1): pad=0
+  4160.00ns INFO     cocotb.ac97_top                    DBG pad rose at loop iteration 199 (0-based), i.e. 201 edges after write() returned
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp0i9psmo8/test_dut.py", line 250, in reset_suspend_and_resume
+                                                        AssertionError: assert 1 == 0
+                                                        ** test_dut.reset_suspend_and_resume   FAIL        4160.00           0.02     263891.71  **
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                    4160.00           0.02     253935.96  **
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

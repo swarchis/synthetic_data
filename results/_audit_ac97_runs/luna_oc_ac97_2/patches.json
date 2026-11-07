@@ -1,0 +1,8 @@
+{
+ "oc_ac97#2|wishbone_registers_and_decode": [
+  [
+   "assert await wb_read(dut, 6) == 0",
+   "assert await wb_read(dut, 6) == (1 << 2) | (1 << 8) | (1 << 11)  # o3/o6/o7 level: EN=1, FIFO empty"
+  ]
+ ]
+}

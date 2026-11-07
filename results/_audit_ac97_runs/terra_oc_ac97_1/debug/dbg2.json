@@ -1,0 +1,12 @@
+{
+ "oc_ac97#1|output_samples": [
+  [
+   "                    self.current.append(int(self.dut.sdata_pad_o.value))\n",
+   "                    v = self.dut.sdata_pad_o.value\n                    if not v.is_resolvable:\n                        pass\n                    self.current.append(int(v) if v.is_resolvable else 0)\n"
+  ],
+  [
+   "            assert observed == expected, (mode, channel, observed, expected)\n",
+   "            print('DBG mode', mode, 'ch', channel, 'nframes', len(frames))\n            print('DBG tags', [hex(number(f[:16])) for f in frames])\n            print('DBG slot', [hex(number(f[16 + 20 * (slot_numbers[channel] - 1):36 + 20 * (slot_numbers[channel] - 1)])) for f in frames])\n            print('DBG obs', [hex(x) for x in observed])\n            print('DBG exp', [hex(x) for x in expected])\n            assert observed == expected, (mode, channel, observed, expected)\n"
+  ]
+ ]
+}

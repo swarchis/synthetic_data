@@ -1,0 +1,16 @@
+fail  oc_sasc#8        reset_and_loopback_byte                  1 patch(es)
+                                     File "/tmp/tmpp4p7kz3m/test_dut.py", line 63, in reset_and_loopback_byte
+                                                                   assert int(dut.empty_o.value) == 0, "looped-back byte was not received"
+                                                               AssertionError: looped-back byte was not received
+                                                               assert 1 == 0
+                                                                +  where 1 = int(Logic('1'))
+                                                                +    where Logic('1') = LogicObject(sasc_sys.e
+fail  oc_sasc#8        tx_full_cts_and_four_byte_loopback       1 patch(es)
+                                                                File "/tmp/tmpp7dvljbt/test_dut.py", line 94, in tx_full_cts_and_four_byte_loopback
+                                                                   assert int(dut.full_o.value) == 0
+                                                               AssertionError: assert 1 == 0
+                                                                +  where 1 = int(Logic('1'))
+                                                                +    where Logic('1') = LogicObject(sasc_sys.full_o).value
+                                                                +      where LogicOb
+
+0/2 failing tests pass on golden after their patches

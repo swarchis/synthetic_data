@@ -1,0 +1,14 @@
+{
+ "oc_ac97#1|wishbone_registers_and_decode": [
+  [
+   "    occ1 = 0xFEDC",
+   "    occ1 = 0xCDEF  # AUDIT: spec 'OCC1 (word 2, 16 bits; written from wb_data_i[15:0], read zero-extended)'; 0x89ABCDEF[15:0] = 0xCDEF"
+  ]
+ ],
+ "oc_ac97#1|threshold_two_does_not_use_empty_edge_flag": [
+  [
+   "    assert int(dut.int_o.value) == 0\n    assert await wb_read(dut, 6) == 0",
+   "    assert int(dut.int_o.value) == 1  # AUDIT: TH=2 level condition is 'edge flag or status = 0'; o3 empty flag = 1 -> INTS[2] set, INTM[2] set\n    assert await wb_read(dut, 6) == 0"
+  ]
+ ]
+}

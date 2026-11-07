@@ -23,7 +23,8 @@ class InputGen:
         self.mask = (1 << width) - 1
         self.value = 0
         if self.rule.get("kind") == "steady":
-            self.value = self._uniform()
+            # optional fixed start value; without it, a uniform draw (kept for existing configs' streams)
+            self.value = self.rule["init"] & self.mask if "init" in self.rule else self._uniform()
 
     def _uniform(self):
         return self.rng.getrandbits(self.width) if self.width else 0
@@ -50,6 +51,24 @@ class InputGen:
             self.value ^= flip
         elif kind == "const":
             self.value = rule["value"] & self.mask
+        elif kind == "clock":
+            # A slower clock made from the main one: toggles every `half` main cycles (inputs change
+            # on the main clock's falling edge, so its edges never meet the main rising edge).
+            # "half": [lo, hi] is redrawn with probability p_retime per cycle; with probability
+            # p_stop per cycle it stops (holds its level) for a number of cycles drawn from "stop".
+            st = self.__dict__.setdefault("_clk", {"half": rule.get("half", [2, 2])[0], "left": 0, "stopped": 0})
+            if st["stopped"]:
+                st["stopped"] -= 1
+            elif self.rng.random() < rule.get("p_stop", 0.0):
+                lo, hi = rule.get("stop", [40, 200])
+                st["stopped"] = self.rng.randint(lo, hi)
+            else:
+                if self.rng.random() < rule.get("p_retime", 0.0):
+                    st["half"] = self.rng.randint(*rule["half"])
+                st["left"] -= 1
+                if st["left"] <= 0:
+                    self.value ^= 1
+                    st["left"] = st["half"]
         else:
             raise ValueError(f"unknown input kind {kind!r}")
         return self.value
@@ -165,6 +184,7 @@ class WishboneDriver:
         self.init_writes = rule.get("init_writes", [])
         self.weight_phases = rule.get("phases", [])
         self.width = rule.get("data_width", 8)
+        self.p_listed = rule.get("p_listed_data", 0.85)   # chance a listed address uses its data_by_addr list
         self.sequences = rule.get("sequences", [])
         self.p_sequence = rule.get("p_sequence", 0.0)
         self.script = []           # steps left in the current sequence
@@ -175,6 +195,13 @@ class WishboneDriver:
         self.pending_init = list(self.init_writes)
         self.left = 0
         self.cur = None
+        # "ack": name of the slave's ACK output. Then each transfer is held until the golden ACK is
+        # seen high (that cycle is the transfer's last), or for at most "max_hold" cycles.
+        self.ack = rule.get("ack")
+        self.max_hold = rule.get("max_hold", 12)
+        self.wants_feedback = bool(self.ack)
+        self.active = False
+        self.held = 0
 
     def _new_transfer(self):
         if self.pending_init:
@@ -191,7 +218,7 @@ class WishboneDriver:
         self.transfers += 1
         a = self.rng.choices(self.addrs, weights=weights)[0]
         write = int(self.rng.random() < self.p_write)
-        if a in self.data_by_addr and self.rng.random() < 0.85:
+        if a in self.data_by_addr and self.rng.random() < self.p_listed:
             data = self.rng.choice(self.data_by_addr[a])
         else:
             data = self.rng.getrandbits(self.width)
@@ -203,7 +230,21 @@ class WishboneDriver:
         junk = {"WE": self.rng.randrange(2), "ADR": self.rng.choice(self.addrs), "DAT": self.rng.getrandbits(self.width)}
         return {n["CYC"]: cyc, n["STB"]: 0 if cyc else self.rng.randrange(2), **{n[k]: v for k, v in junk.items()}}
 
-    def step(self):
+    def step(self, feedback=None):
+        n = self.names
+        if self.ack:
+            if self.active:
+                self.held += 1
+                if (feedback or {}).get(self.ack) == 1 or self.held >= self.max_hold:
+                    self.active = False
+                return {n["CYC"]: 1, n["STB"]: 1, **{n[k]: v for k, v in self.cur.items()}}
+            out = self._step()
+            if out[n["CYC"]] and out[n["STB"]]:
+                self.active, self.held, self.left = True, 0, 0
+            return out
+        return self._step()
+
+    def _step(self):
         n = self.names
         if self.left:
             self.left -= 1
@@ -238,6 +279,7 @@ class WishboneDriver:
         self.left = 0
         self.idle_left = 0
         self.script = []
+        self.active = False
         self.pending_init = list(self.init_writes)
 
     @property

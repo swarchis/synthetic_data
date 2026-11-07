@@ -1,0 +1,10 @@
+[
+ [
+  "                    if not int(d.rst_i.value):\n",
+  "                    _rd = int(d.rst_i.value)\n                    self._dbg = (self.cycles, _rd, old_counter)\n                    if not _rd:\n"
+ ],
+ [
+  "            await Timer(1, unit=\"ns\")\n            if rising_bit:\n",
+  "            await Timer(1, unit=\"ns\")\n            if rising_bit and (self.cycles < 40 or 400 <= self.cycles <= 440):\n                print(f\"DBG cyc={self._dbg[0]} bench_read_rst={self._dbg[1]} rst_after_1ns={d.rst_i.value} bench_cnt_before={self._dbg[2]} bench_cnt_after={self.counter} rtl_cnt_after={int(d.u2.cnt.value)} sync={d.sync_pad_o.value}\", flush=True)\n            if rising_bit:\n"
+ ]
+]

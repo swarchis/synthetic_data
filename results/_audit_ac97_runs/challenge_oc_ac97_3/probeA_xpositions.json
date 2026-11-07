@@ -1,0 +1,12 @@
+{
+ "oc_ac97#3|reset_and_suspend": [
+  [
+   "data = int(d.sdata_pad_o.value)",
+   "data = d.sdata_pad_o.value\n        self.__dict__.setdefault('xs', []).append(str(data))"
+  ],
+  [
+   "assert await b.read(0) == 0",
+   "assert await b.read(0) == 0\n    dut._log.info('PROBE xs=' + ''.join(b.xs))\n    dut._log.info('PROBE Xidx=' + str([i for i, c in enumerate(b.xs) if c not in '01']))"
+  ]
+ ]
+}

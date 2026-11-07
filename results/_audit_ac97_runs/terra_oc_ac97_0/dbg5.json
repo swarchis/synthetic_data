@@ -1,0 +1,5 @@
+[
+  ["            if self.run_bit_clock and self.ticks % 4 == 0:\n", "            if self.run_bit_clock and self.ticks % 1 == 0:\n"],
+  ["    found_sample = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n",
+   "    found_sample = False\n    for bits in b.frames[start:]:\n        out_tag, slots = decode_frame(bits)\n        print('DBG fast tag=%04x s3=%05x' % (out_tag, slots[2]), flush=True)\n"]
+]

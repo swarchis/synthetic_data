@@ -1,0 +1,14 @@
+{
+ "oc_ac97#9|fifo_level_interrupt_and_dma": [
+  [
+   "    assert int(dut.int_o.value) == 0\n    assert (int(dut.dma_req_o.value) & 1) == 0",
+   "    assert int(dut.int_o.value) == 0\n    for _ in range(50):\n        await RisingEdge(dut.clk_i)\n        await ReadOnly()\n        assert (int(dut.dma_req_o.value) & 1) == 1, 'held without ack'\n    await FallingEdge(dut.clk_i)\n    dut.dma_ack_i.value = 1\n    await FallingEdge(dut.clk_i)\n    dut.dma_ack_i.value = 0\n    for _ in range(50):\n        await RisingEdge(dut.clk_i)\n        await ReadOnly()\n        assert (int(dut.dma_req_o.value) & 1) == 0, 'cleared by ack, not re-set while EN=0'\n"
+  ]
+ ],
+ "oc_ac97#9|cold_reset_timing_and_request": [
+  [
+   "    # fifth tick. Check both sides of that boundary.\n    await ClockCycles(dut.clk_i, 240)\n    assert int(dut.ac97_reset_pad_o_.value) == 0\n    await ClockCycles(dut.clk_i, 20)\n    assert int(dut.ac97_reset_pad_o_.value) == 1\n",
+   "    # fifth tick. Check both sides of that boundary.\n    n = 6\n    while True:\n        await RisingEdge(dut.clk_i)\n        n += 1\n        await ReadOnly()\n        if int(dut.ac97_reset_pad_o_.value) == 1:\n            break\n        assert n < 400, n\n    assert n == 201, f'ac97_reset_pad_o_ rose at rising edge {n} after rst_i release'\n    await FallingEdge(dut.clk_i)\n"
+  ]
+ ]
+}

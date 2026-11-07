@@ -1,0 +1,7 @@
+golden           fifo_pointer_and_reset_test: fail
+     line 110, in fifo_pointer_and_reset_test
+                                                                 assert int(dut.full_o.value) == 0
+                                                             AssertionError: assert 1 == 0
+                                                              +  where 1 = int(Logic('1'))
+                                                              +    where Logic('1') = LogicObject(
+gb_async_reset   fifo_pointer_and_reset_test: pass

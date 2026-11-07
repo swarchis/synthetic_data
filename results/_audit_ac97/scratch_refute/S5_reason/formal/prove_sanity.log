@@ -1,0 +1,1134 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `prove_sanity.ys' --
+
+1. Executing Verilog-2005 frontend: miter.v
+Parsing formal Verilog input from `miter.v' to AST representation.
+Generating RTLIL representation for module `\miter'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: f_golden.v
+Parsing formal Verilog input from `f_golden.v' to AST representation.
+Generating RTLIL representation for module `\ac97_cra'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: f_model_sanity.v
+Parsing formal Verilog input from `f_model_sanity.v' to AST representation.
+Generating RTLIL representation for module `\cra_model'.
+Successfully finished Verilog frontend.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \cra_model
+Used module:     \ac97_cra
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \cra_model
+Used module:     \ac97_cra
+Removed 0 unused modules.
+Module miter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$f_model_sanity.v:106$79 in module cra_model.
+Marked 2 switch rules as full_case in process $proc$f_model_sanity.v:99$73 in module cra_model.
+Marked 1 switch rules as full_case in process $proc$f_model_sanity.v:92$70 in module cra_model.
+Marked 2 switch rules as full_case in process $proc$f_model_sanity.v:83$66 in module cra_model.
+Marked 2 switch rules as full_case in process $proc$f_model_sanity.v:74$61 in module cra_model.
+Marked 1 switch rules as full_case in process $proc$f_model_sanity.v:57$57 in module cra_model.
+Marked 2 switch rules as full_case in process $proc$f_golden.v:104$47 in module ac97_cra.
+Marked 2 switch rules as full_case in process $proc$f_golden.v:97$41 in module ac97_cra.
+Marked 2 switch rules as full_case in process $proc$f_golden.v:90$37 in module ac97_cra.
+Marked 2 switch rules as full_case in process $proc$f_golden.v:83$33 in module ac97_cra.
+Marked 2 switch rules as full_case in process $proc$f_golden.v:74$28 in module ac97_cra.
+Marked 1 switch rules as full_case in process $proc$f_golden.v:57$24 in module ac97_cra.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 7 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\miter.$proc$miter.v:23$23'.
+  Set init value: \seen = 1'0
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\cra_model.$proc$f_model_sanity.v:106$79'.
+Found async reset \rst in `\cra_model.$proc$f_model_sanity.v:99$73'.
+Found async reset \rst in `\cra_model.$proc$f_model_sanity.v:83$66'.
+Found async reset \rst in `\cra_model.$proc$f_model_sanity.v:74$61'.
+Found async reset \rst in `\cra_model.$proc$f_model_sanity.v:57$57'.
+Found async reset \rst in `\ac97_cra.$proc$f_golden.v:104$47'.
+Found async reset \rst in `\ac97_cra.$proc$f_golden.v:97$41'.
+Found async reset \rst in `\ac97_cra.$proc$f_golden.v:90$37'.
+Found async reset \rst in `\ac97_cra.$proc$f_golden.v:83$33'.
+Found async reset \rst in `\ac97_cra.$proc$f_golden.v:74$28'.
+Found async reset \rst in `\ac97_cra.$proc$f_golden.v:57$24'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~25 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cra_model.$proc$f_model_sanity.v:116$84'.
+Creating decoders for process `\cra_model.$proc$f_model_sanity.v:113$82'.
+Creating decoders for process `\cra_model.$proc$f_model_sanity.v:106$79'.
+     1/1: $0\rdd3[0:0]
+Creating decoders for process `\cra_model.$proc$f_model_sanity.v:99$73'.
+     1/1: $0\rdd2[0:0]
+Creating decoders for process `\cra_model.$proc$f_model_sanity.v:92$70'.
+     1/1: $0\rdd1[0:0]
+Creating decoders for process `\cra_model.$proc$f_model_sanity.v:83$66'.
+     1/1: $0\crac_rd[0:0]
+Creating decoders for process `\cra_model.$proc$f_model_sanity.v:74$61'.
+     1/1: $0\crac_wr[0:0]
+Creating decoders for process `\cra_model.$proc$f_model_sanity.v:71$60'.
+Creating decoders for process `\cra_model.$proc$f_model_sanity.v:57$57'.
+     1/1: $0\crac_din[15:0]
+Creating decoders for process `\ac97_cra.$proc$f_golden.v:114$52'.
+Creating decoders for process `\ac97_cra.$proc$f_golden.v:111$50'.
+Creating decoders for process `\ac97_cra.$proc$f_golden.v:104$47'.
+     1/1: $0\rdd3[0:0]
+Creating decoders for process `\ac97_cra.$proc$f_golden.v:97$41'.
+     1/1: $0\rdd2[0:0]
+Creating decoders for process `\ac97_cra.$proc$f_golden.v:90$37'.
+     1/1: $0\rdd1[0:0]
+Creating decoders for process `\ac97_cra.$proc$f_golden.v:83$33'.
+     1/1: $0\crac_rd[0:0]
+Creating decoders for process `\ac97_cra.$proc$f_golden.v:74$28'.
+     1/1: $0\crac_wr[0:0]
+Creating decoders for process `\ac97_cra.$proc$f_golden.v:71$27'.
+Creating decoders for process `\ac97_cra.$proc$f_golden.v:57$24'.
+     1/1: $0\crac_din[15:0]
+Creating decoders for process `\miter.$proc$miter.v:23$23'.
+Creating decoders for process `\miter.$proc$miter.v:26$6'.
+     1/6: $0$formal$miter.v:27$1_EN[0:0]$8
+     2/6: $0$formal$miter.v:27$1_CHECK[0:0]$7
+     3/6: $0$formal$miter.v:28$2_EN[0:0]$10
+     4/6: $0$formal$miter.v:28$2_CHECK[0:0]$9
+     5/6: $0$formal$miter.v:29$3_EN[0:0]$12
+     6/6: $0$formal$miter.v:29$3_CHECK[0:0]$11
+Creating decoders for process `\miter.$proc$miter.v:24$4'.
+     1/1: $0\seen[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\miter.$formal$miter.v:27$1_CHECK' from process `\miter.$proc$miter.v:26$6'.
+No latch inferred for signal `\miter.$formal$miter.v:27$1_EN' from process `\miter.$proc$miter.v:26$6'.
+No latch inferred for signal `\miter.$formal$miter.v:28$2_CHECK' from process `\miter.$proc$miter.v:26$6'.
+No latch inferred for signal `\miter.$formal$miter.v:28$2_EN' from process `\miter.$proc$miter.v:26$6'.
+No latch inferred for signal `\miter.$formal$miter.v:29$3_CHECK' from process `\miter.$proc$miter.v:26$6'.
+No latch inferred for signal `\miter.$formal$miter.v:29$3_EN' from process `\miter.$proc$miter.v:26$6'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cra_model.\valid_r' using process `\cra_model.$proc$f_model_sanity.v:116$84'.
+  created $dff cell `$procdff$159' with positive edge clock.
+Creating register for signal `\cra_model.\crac_rd_done' using process `\cra_model.$proc$f_model_sanity.v:113$82'.
+  created $dff cell `$procdff$160' with positive edge clock.
+Creating register for signal `\cra_model.\rdd3' using process `\cra_model.$proc$f_model_sanity.v:106$79'.
+  created $adff cell `$procdff$161' with positive edge clock and negative level reset.
+Creating register for signal `\cra_model.\rdd2' using process `\cra_model.$proc$f_model_sanity.v:99$73'.
+  created $adff cell `$procdff$162' with positive edge clock and negative level reset.
+Creating register for signal `\cra_model.\rdd1' using process `\cra_model.$proc$f_model_sanity.v:92$70'.
+  created $dff cell `$procdff$163' with positive edge clock.
+Creating register for signal `\cra_model.\crac_rd' using process `\cra_model.$proc$f_model_sanity.v:83$66'.
+  created $adff cell `$procdff$164' with positive edge clock and negative level reset.
+Creating register for signal `\cra_model.\crac_wr' using process `\cra_model.$proc$f_model_sanity.v:74$61'.
+  created $adff cell `$procdff$165' with positive edge clock and negative level reset.
+Creating register for signal `\cra_model.\crac_we_r' using process `\cra_model.$proc$f_model_sanity.v:71$60'.
+  created $dff cell `$procdff$166' with positive edge clock.
+Creating register for signal `\cra_model.\crac_din' using process `\cra_model.$proc$f_model_sanity.v:57$57'.
+  created $adff cell `$procdff$167' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_cra.\valid_r' using process `\ac97_cra.$proc$f_golden.v:114$52'.
+  created $dff cell `$procdff$168' with positive edge clock.
+Creating register for signal `\ac97_cra.\crac_rd_done' using process `\ac97_cra.$proc$f_golden.v:111$50'.
+  created $dff cell `$procdff$169' with positive edge clock.
+Creating register for signal `\ac97_cra.\rdd3' using process `\ac97_cra.$proc$f_golden.v:104$47'.
+  created $adff cell `$procdff$170' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_cra.\rdd2' using process `\ac97_cra.$proc$f_golden.v:97$41'.
+  created $adff cell `$procdff$171' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_cra.\rdd1' using process `\ac97_cra.$proc$f_golden.v:90$37'.
+  created $adff cell `$procdff$172' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_cra.\crac_rd' using process `\ac97_cra.$proc$f_golden.v:83$33'.
+  created $adff cell `$procdff$173' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_cra.\crac_wr' using process `\ac97_cra.$proc$f_golden.v:74$28'.
+  created $adff cell `$procdff$174' with positive edge clock and negative level reset.
+Creating register for signal `\ac97_cra.\crac_we_r' using process `\ac97_cra.$proc$f_golden.v:71$27'.
+  created $dff cell `$procdff$175' with positive edge clock.
+Creating register for signal `\ac97_cra.\crac_din' using process `\ac97_cra.$proc$f_golden.v:57$24'.
+  created $adff cell `$procdff$176' with positive edge clock and negative level reset.
+Creating register for signal `\miter.\seen' using process `\miter.$proc$miter.v:24$4'.
+  created $dff cell `$procdff$177' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `cra_model.$proc$f_model_sanity.v:116$84'.
+Removing empty process `cra_model.$proc$f_model_sanity.v:113$82'.
+Found and cleaned up 2 empty switches in `\cra_model.$proc$f_model_sanity.v:106$79'.
+Removing empty process `cra_model.$proc$f_model_sanity.v:106$79'.
+Found and cleaned up 2 empty switches in `\cra_model.$proc$f_model_sanity.v:99$73'.
+Removing empty process `cra_model.$proc$f_model_sanity.v:99$73'.
+Found and cleaned up 3 empty switches in `\cra_model.$proc$f_model_sanity.v:92$70'.
+Removing empty process `cra_model.$proc$f_model_sanity.v:92$70'.
+Found and cleaned up 2 empty switches in `\cra_model.$proc$f_model_sanity.v:83$66'.
+Removing empty process `cra_model.$proc$f_model_sanity.v:83$66'.
+Found and cleaned up 2 empty switches in `\cra_model.$proc$f_model_sanity.v:74$61'.
+Removing empty process `cra_model.$proc$f_model_sanity.v:74$61'.
+Removing empty process `cra_model.$proc$f_model_sanity.v:71$60'.
+Found and cleaned up 1 empty switch in `\cra_model.$proc$f_model_sanity.v:57$57'.
+Removing empty process `cra_model.$proc$f_model_sanity.v:57$57'.
+Removing empty process `ac97_cra.$proc$f_golden.v:114$52'.
+Removing empty process `ac97_cra.$proc$f_golden.v:111$50'.
+Found and cleaned up 2 empty switches in `\ac97_cra.$proc$f_golden.v:104$47'.
+Removing empty process `ac97_cra.$proc$f_golden.v:104$47'.
+Found and cleaned up 2 empty switches in `\ac97_cra.$proc$f_golden.v:97$41'.
+Removing empty process `ac97_cra.$proc$f_golden.v:97$41'.
+Found and cleaned up 2 empty switches in `\ac97_cra.$proc$f_golden.v:90$37'.
+Removing empty process `ac97_cra.$proc$f_golden.v:90$37'.
+Found and cleaned up 2 empty switches in `\ac97_cra.$proc$f_golden.v:83$33'.
+Removing empty process `ac97_cra.$proc$f_golden.v:83$33'.
+Found and cleaned up 2 empty switches in `\ac97_cra.$proc$f_golden.v:74$28'.
+Removing empty process `ac97_cra.$proc$f_golden.v:74$28'.
+Removing empty process `ac97_cra.$proc$f_golden.v:71$27'.
+Found and cleaned up 1 empty switch in `\ac97_cra.$proc$f_golden.v:57$24'.
+Removing empty process `ac97_cra.$proc$f_golden.v:57$24'.
+Removing empty process `miter.$proc$miter.v:23$23'.
+Found and cleaned up 1 empty switch in `\miter.$proc$miter.v:26$6'.
+Removing empty process `miter.$proc$miter.v:26$6'.
+Found and cleaned up 1 empty switch in `\miter.$proc$miter.v:24$4'.
+Removing empty process `miter.$proc$miter.v:24$4'.
+Cleaned up 25 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cra_model.
+<suppressed ~1 debug messages>
+Optimizing module ac97_cra.
+<suppressed ~1 debug messages>
+Optimizing module miter.
+<suppressed ~3 debug messages>
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cra_model.
+Optimizing module ac97_cra.
+Optimizing module miter.
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cra_model..
+Finding unused cells or wires in module \ac97_cra..
+Finding unused cells or wires in module \miter..
+Removed 14 unused cells and 86 unused wires.
+<suppressed ~17 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module ac97_cra...
+Checking module cra_model...
+Checking module miter...
+Found and reported 0 problems.
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ac97_cra.
+Optimizing module cra_model.
+Optimizing module miter.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ac97_cra'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\cra_model'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\miter'.
+Removed a total of 2 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ac97_cra..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cra_model..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ac97_cra.
+  Optimizing cells in module \cra_model.
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ac97_cra'.
+Finding identical cells in module `\cra_model'.
+Finding identical cells in module `\miter'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.6.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ac97_cra..
+Finding unused cells or wires in module \cra_model..
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~3 debug messages>
+
+4.6.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ac97_cra.
+Optimizing module cra_model.
+Optimizing module miter.
+
+4.6.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ac97_cra..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cra_model..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+4.6.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ac97_cra.
+  Optimizing cells in module \cra_model.
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+4.6.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ac97_cra'.
+Finding identical cells in module `\cra_model'.
+Finding identical cells in module `\miter'.
+Removed a total of 0 cells.
+
+4.6.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ac97_cra..
+Finding unused cells or wires in module \cra_model..
+Finding unused cells or wires in module \miter..
+
+4.6.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ac97_cra.
+Optimizing module cra_model.
+Optimizing module miter.
+
+4.6.14. Finished OPT passes. (There is nothing left to do.)
+
+4.7. Executing WREDUCE pass (reducing word size of cells).
+
+4.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ac97_cra..
+Finding unused cells or wires in module \cra_model..
+Finding unused cells or wires in module \miter..
+
+4.9. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.10. Executing OPT pass (performing simple optimizations).
+
+4.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ac97_cra.
+Optimizing module cra_model.
+Optimizing module miter.
+
+4.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ac97_cra'.
+Finding identical cells in module `\cra_model'.
+Finding identical cells in module `\miter'.
+Removed a total of 0 cells.
+
+4.10.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ac97_cra..
+Finding unused cells or wires in module \cra_model..
+Finding unused cells or wires in module \miter..
+
+4.10.4. Finished fast OPT passes.
+
+4.11. Printing statistics.
+
+=== ac97_cra ===
+
+   Number of wires:                 45
+   Number of wire bits:            186
+   Number of public wires:          22
+   Number of public wire bits:     148
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 36
+     $adff                           6
+     $and                           10
+     $dff                            3
+     $logic_not                      4
+     $mux                           11
+     $or                             2
+
+=== cra_model ===
+
+   Number of wires:                 46
+   Number of wire bits:            187
+   Number of public wires:          22
+   Number of public wire bits:     148
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 37
+     $adff                           5
+     $and                           10
+     $dff                            4
+     $logic_not                      4
+     $mux                           12
+     $or                             2
+
+=== miter ===
+
+   Number of wires:                 37
+   Number of wire bits:            262
+   Number of public wires:          27
+   Number of public wire bits:     252
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 16
+     $assert                         3
+     $dff                            1
+     $eq                             3
+     $logic_not                      1
+     $logic_or                       1
+     $mux                            5
+     ac97_cra                        1
+     cra_model                       1
+
+=== design hierarchy ===
+
+   miter                             1
+     ac97_cra                        1
+     cra_model                       1
+
+   Number of wires:                128
+   Number of wire bits:            635
+   Number of public wires:          71
+   Number of public wire bits:     548
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 87
+     $adff                          11
+     $and                           20
+     $assert                         3
+     $dff                            8
+     $eq                             3
+     $logic_not                      9
+     $logic_or                       1
+     $mux                           28
+     $or                             4
+
+4.12. Executing CHECK pass (checking for obvious problems).
+Checking module ac97_cra...
+Checking module cra_model...
+Checking module miter...
+Found and reported 0 problems.
+
+5. Executing ASYNC2SYNC pass.
+Replacing ac97_cra.$procdff$170 ($adff): ARST=\rst, D=$0\rdd3[0:0], Q=\rdd3
+Replacing ac97_cra.$procdff$171 ($adff): ARST=\rst, D=$0\rdd2[0:0], Q=\rdd2
+Replacing ac97_cra.$procdff$172 ($adff): ARST=\rst, D=$0\rdd1[0:0], Q=\rdd1
+Replacing ac97_cra.$procdff$173 ($adff): ARST=\rst, D=$0\crac_rd[0:0], Q=\crac_rd
+Replacing ac97_cra.$procdff$174 ($adff): ARST=\rst, D=$0\crac_wr[0:0], Q=\crac_wr
+Replacing ac97_cra.$procdff$176 ($adff): ARST=\rst, D=$0\crac_din[15:0], Q=\crac_din
+Replacing cra_model.$procdff$161 ($adff): ARST=\rst, D=$0\rdd3[0:0], Q=\rdd3
+Replacing cra_model.$procdff$162 ($adff): ARST=\rst, D=$0\rdd2[0:0], Q=\rdd2
+Replacing cra_model.$procdff$164 ($adff): ARST=\rst, D=$0\crac_rd[0:0], Q=\crac_rd
+Replacing cra_model.$procdff$165 ($adff): ARST=\rst, D=$0\crac_wr[0:0], Q=\crac_wr
+Replacing cra_model.$procdff$167 ($adff): ARST=\rst, D=$0\crac_din[15:0], Q=\crac_din
+
+6. Executing FLATTEN pass (flatten design).
+Deleting now unused module ac97_cra.
+Deleting now unused module cra_model.
+<suppressed ~2 debug messages>
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 98 cells to SAT database.
+Import proof for assert: $0$formal$miter.v:27$1_CHECK[0:0]$7 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:28$2_CHECK[0:0]$9 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:29$3_CHECK[0:0]$11 when $0$formal$miter.v:27$1_EN[0:0]$8.
+
+** Trying induction with length 1 **
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 98 cells to SAT database.
+Import set-constraint from init attribute: \seen = 1'0
+Final init constraint equation: \seen = 1'0
+Import proof for assert: $0$formal$miter.v:27$1_CHECK[0:0]$7 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:28$2_CHECK[0:0]$9 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:29$3_CHECK[0:0]$11 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import show expression: \clk
+Import show expression: \crac_out
+Import show expression: \crac_we
+Import show expression: \in_slt2
+Import show expression: \rst
+Import show expression: \valid
+Import show expression: \seen
+Import show expression: \M.crac_we_r
+Import show expression: \M.rdd1
+Import show expression: \M.crac_rd_done
+Import show expression: \M.valid_r
+Import show expression: \G.crac_we_r
+Import show expression: \G.crac_rd_done
+Import show expression: \G.valid_r
+
+[base case 1] Solving problem with 998 variables and 2444 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 98 cells to SAT database.
+Import proof for assert: $0$formal$miter.v:27$1_CHECK[0:0]$7 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:28$2_CHECK[0:0]$9 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:29$3_CHECK[0:0]$11 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import show expression: \clk
+Import show expression: \crac_out
+Import show expression: \crac_we
+Import show expression: \in_slt2
+Import show expression: \rst
+Import show expression: \valid
+Import show expression: \seen
+Import show expression: \M.crac_we_r
+Import show expression: \M.rdd1
+Import show expression: \M.crac_rd_done
+Import show expression: \M.valid_r
+Import show expression: \G.crac_we_r
+Import show expression: \G.crac_rd_done
+Import show expression: \G.valid_r
+
+[induction step 1] Solving problem with 2222 variables and 5620 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                                 Dec       Hex                                 Bin
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+  init $flatten\G.$auto$async2sync.cc:171:execute$178                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$180                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$182                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$184                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$186                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$188                0         0                    0000000000000000
+  init $flatten\M.$auto$async2sync.cc:171:execute$190                0         0                                   0
+  init $flatten\M.$auto$async2sync.cc:171:execute$192                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$194                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$196                0         0                                   0
+  init $flatten\M.$auto$async2sync.cc:171:execute$198                0         0                    0000000000000000
+  init \G.crac_rd_done                                               0         0                                   0
+  init \G.crac_we_r                                                  0         0                                   0
+  init \G.valid_r                                                    0         0                                   0
+  init \M.crac_rd_done                                               0         0                                   0
+  init \M.crac_we_r                                                  0         0                                   0
+  init \M.rdd1                                                       1         1                                   1
+  init \M.valid_r                                                    0         0                                   0
+  init \seen                                                         1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     1 \G.crac_rd_done                                               0         0                                   0
+     1 \G.crac_we_r                                                  0         0                                   0
+     1 \G.valid_r                                                    0         0                                   0
+     1 \M.crac_rd_done                                               0         0                                   0
+     1 \M.crac_we_r                                                  0         0                                   0
+     1 \M.rdd1                                                       1         1                                   1
+     1 \M.valid_r                                                    0         0                                   0
+     1 \clk                                                          0         0                                   0
+     1 \crac_out                                                     0         0    00000000000000000000000000000000
+     1 \crac_we                                                      0         0                                   0
+     1 \in_slt2                                                      0         0                00000000000000000000
+     1 \rst                                                          1         1                                   1
+     1 \seen                                                         1         1                                   1
+     1 \valid                                                        1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     2 \G.crac_rd_done                                               0         0                                   0
+     2 \G.crac_we_r                                                  0         0                                   0
+     2 \G.valid_r                                                    1         1                                   1
+     2 \M.crac_rd_done                                               0         0                                   0
+     2 \M.crac_we_r                                                  0         0                                   0
+     2 \M.rdd1                                                       1         1                                   1
+     2 \M.valid_r                                                    1         1                                   1
+     2 \clk                                                          0         0                                   0
+     2 \crac_out                                           -2147483648  80000000    10000000000000000000000000000000
+     2 \crac_we                                                      0         0                                   0
+     2 \in_slt2                                                      0         0                00000000000000000000
+     2 \rst                                                          1         1                                   1
+     2 \seen                                                         1         1                                   1
+     2 \valid                                                        1         1                                   1
+
+** Trying induction with length 2 **
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 98 cells to SAT database.
+Import proof for assert: $0$formal$miter.v:27$1_CHECK[0:0]$7 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:28$2_CHECK[0:0]$9 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:29$3_CHECK[0:0]$11 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import show expression: \clk
+Import show expression: \crac_out
+Import show expression: \crac_we
+Import show expression: \in_slt2
+Import show expression: \rst
+Import show expression: \valid
+Import show expression: \seen
+Import show expression: \M.crac_we_r
+Import show expression: \M.rdd1
+Import show expression: \M.crac_rd_done
+Import show expression: \M.valid_r
+Import show expression: \G.crac_we_r
+Import show expression: \G.crac_rd_done
+Import show expression: \G.valid_r
+
+[base case 2] Solving problem with 2373 variables and 6121 clauses..
+Base case for induction length 2 proven.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 98 cells to SAT database.
+Import proof for assert: $0$formal$miter.v:27$1_CHECK[0:0]$7 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:28$2_CHECK[0:0]$9 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:29$3_CHECK[0:0]$11 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import show expression: \clk
+Import show expression: \crac_out
+Import show expression: \crac_we
+Import show expression: \in_slt2
+Import show expression: \rst
+Import show expression: \valid
+Import show expression: \seen
+Import show expression: \M.crac_we_r
+Import show expression: \M.rdd1
+Import show expression: \M.crac_rd_done
+Import show expression: \M.valid_r
+Import show expression: \G.crac_we_r
+Import show expression: \G.crac_rd_done
+Import show expression: \G.valid_r
+
+[induction step 2] Solving problem with 3745 variables and 9789 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                                 Dec       Hex                                 Bin
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+  init $flatten\G.$auto$async2sync.cc:171:execute$178                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$180                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$182                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$184                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$186                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$188            20235      4f0b                    0100111100001011
+  init $flatten\M.$auto$async2sync.cc:171:execute$190                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$192                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$194                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$196                0         0                                   0
+  init $flatten\M.$auto$async2sync.cc:171:execute$198            20235      4f0b                    0100111100001011
+  init \G.crac_rd_done                                               0         0                                   0
+  init \G.crac_we_r                                                  0         0                                   0
+  init \G.valid_r                                                    0         0                                   0
+  init \M.crac_rd_done                                               0         0                                   0
+  init \M.crac_we_r                                                  0         0                                   0
+  init \M.rdd1                                                       1         1                                   1
+  init \M.valid_r                                                    0         0                                   0
+  init \seen                                                         1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     1 \G.crac_rd_done                                               0         0                                   0
+     1 \G.crac_we_r                                                  0         0                                   0
+     1 \G.valid_r                                                    0         0                                   0
+     1 \M.crac_rd_done                                               0         0                                   0
+     1 \M.crac_we_r                                                  0         0                                   0
+     1 \M.rdd1                                                       1         1                                   1
+     1 \M.valid_r                                                    0         0                                   0
+     1 \clk                                                          0         0                                   0
+     1 \crac_out                                                     0         0    00000000000000000000000000000000
+     1 \crac_we                                                      1         1                                   1
+     1 \in_slt2                                                      0         0                00000000000000000000
+     1 \rst                                                          1         1                                   1
+     1 \seen                                                         1         1                                   1
+     1 \valid                                                        0         0                                   0
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     2 \G.crac_rd_done                                               0         0                                   0
+     2 \G.crac_we_r                                                  1         1                                   1
+     2 \G.valid_r                                                    0         0                                   0
+     2 \M.crac_rd_done                                               0         0                                   0
+     2 \M.crac_we_r                                                  1         1                                   1
+     2 \M.rdd1                                                       1         1                                   1
+     2 \M.valid_r                                                    0         0                                   0
+     2 \clk                                                          0         0                                   0
+     2 \crac_out                                                     0         0    00000000000000000000000000000000
+     2 \crac_we                                                      0         0                                   0
+     2 \in_slt2                                                      0         0                00000000000000000000
+     2 \rst                                                          1         1                                   1
+     2 \seen                                                         1         1                                   1
+     2 \valid                                                        1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     3 \G.crac_rd_done                                               1         1                                   1
+     3 \G.crac_we_r                                                  0         0                                   0
+     3 \G.valid_r                                                    1         1                                   1
+     3 \M.crac_rd_done                                               1         1                                   1
+     3 \M.crac_we_r                                                  0         0                                   0
+     3 \M.rdd1                                                       1         1                                   1
+     3 \M.valid_r                                                    1         1                                   1
+     3 \clk                                                          0         0                                   0
+     3 \crac_out                                           -2147483648  80000000    10000000000000000000000000000000
+     3 \crac_we                                                      0         0                                   0
+     3 \in_slt2                                                  61616      f0b0                00001111000010110000
+     3 \rst                                                          1         1                                   1
+     3 \seen                                                         1         1                                   1
+     3 \valid                                                        1         1                                   1
+
+** Trying induction with length 3 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 98 cells to SAT database.
+Import proof for assert: $0$formal$miter.v:27$1_CHECK[0:0]$7 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:28$2_CHECK[0:0]$9 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:29$3_CHECK[0:0]$11 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import show expression: \clk
+Import show expression: \crac_out
+Import show expression: \crac_we
+Import show expression: \in_slt2
+Import show expression: \rst
+Import show expression: \valid
+Import show expression: \seen
+Import show expression: \M.crac_we_r
+Import show expression: \M.rdd1
+Import show expression: \M.crac_rd_done
+Import show expression: \M.valid_r
+Import show expression: \G.crac_we_r
+Import show expression: \G.crac_rd_done
+Import show expression: \G.valid_r
+
+[base case 3] Solving problem with 3896 variables and 10290 clauses..
+Base case for induction length 3 proven.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 98 cells to SAT database.
+Import proof for assert: $0$formal$miter.v:27$1_CHECK[0:0]$7 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:28$2_CHECK[0:0]$9 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:29$3_CHECK[0:0]$11 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import show expression: \clk
+Import show expression: \crac_out
+Import show expression: \crac_we
+Import show expression: \in_slt2
+Import show expression: \rst
+Import show expression: \valid
+Import show expression: \seen
+Import show expression: \M.crac_we_r
+Import show expression: \M.rdd1
+Import show expression: \M.crac_rd_done
+Import show expression: \M.valid_r
+Import show expression: \G.crac_we_r
+Import show expression: \G.crac_rd_done
+Import show expression: \G.valid_r
+
+[induction step 3] Solving problem with 5416 variables and 14450 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                                 Dec       Hex                                 Bin
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+  init $flatten\G.$auto$async2sync.cc:171:execute$178                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$180                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$182                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$184                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$186                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$188            20235      4f0b                    0100111100001011
+  init $flatten\M.$auto$async2sync.cc:171:execute$190                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$192                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$194                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$196                0         0                                   0
+  init $flatten\M.$auto$async2sync.cc:171:execute$198            20235      4f0b                    0100111100001011
+  init \G.crac_rd_done                                               0         0                                   0
+  init \G.crac_we_r                                                  0         0                                   0
+  init \G.valid_r                                                    0         0                                   0
+  init \M.crac_rd_done                                               0         0                                   0
+  init \M.crac_we_r                                                  0         0                                   0
+  init \M.rdd1                                                       1         1                                   1
+  init \M.valid_r                                                    0         0                                   0
+  init \seen                                                         1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     1 \G.crac_rd_done                                               0         0                                   0
+     1 \G.crac_we_r                                                  0         0                                   0
+     1 \G.valid_r                                                    0         0                                   0
+     1 \M.crac_rd_done                                               0         0                                   0
+     1 \M.crac_we_r                                                  0         0                                   0
+     1 \M.rdd1                                                       1         1                                   1
+     1 \M.valid_r                                                    0         0                                   0
+     1 \clk                                                          0         0                                   0
+     1 \crac_out                                                     0         0    00000000000000000000000000000000
+     1 \crac_we                                                      1         1                                   1
+     1 \in_slt2                                                      0         0                00000000000000000000
+     1 \rst                                                          1         1                                   1
+     1 \seen                                                         1         1                                   1
+     1 \valid                                                        0         0                                   0
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     2 \G.crac_rd_done                                               0         0                                   0
+     2 \G.crac_we_r                                                  1         1                                   1
+     2 \G.valid_r                                                    0         0                                   0
+     2 \M.crac_rd_done                                               0         0                                   0
+     2 \M.crac_we_r                                                  1         1                                   1
+     2 \M.rdd1                                                       1         1                                   1
+     2 \M.valid_r                                                    0         0                                   0
+     2 \clk                                                          0         0                                   0
+     2 \crac_out                                           -2147483648  80000000    10000000000000000000000000000000
+     2 \crac_we                                                      1         1                                   1
+     2 \in_slt2                                                      0         0                00000000000000000000
+     2 \rst                                                          1         1                                   1
+     2 \seen                                                         1         1                                   1
+     2 \valid                                                        1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     3 \G.crac_rd_done                                               1         1                                   1
+     3 \G.crac_we_r                                                  1         1                                   1
+     3 \G.valid_r                                                    1         1                                   1
+     3 \M.crac_rd_done                                               1         1                                   1
+     3 \M.crac_we_r                                                  1         1                                   1
+     3 \M.rdd1                                                       1         1                                   1
+     3 \M.valid_r                                                    1         1                                   1
+     3 \clk                                                          0         0                                   0
+     3 \crac_out                                                     0         0    00000000000000000000000000000000
+     3 \crac_we                                                      1         1                                   1
+     3 \in_slt2                                                     48        30                00000000000000110000
+     3 \rst                                                          1         1                                   1
+     3 \seen                                                         1         1                                   1
+     3 \valid                                                        0         0                                   0
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     4 \G.crac_rd_done                                               0         0                                   0
+     4 \G.crac_we_r                                                  1         1                                   1
+     4 \G.valid_r                                                    0         0                                   0
+     4 \M.crac_rd_done                                               0         0                                   0
+     4 \M.crac_we_r                                                  1         1                                   1
+     4 \M.rdd1                                                       1         1                                   1
+     4 \M.valid_r                                                    0         0                                   0
+     4 \clk                                                          0         0                                   0
+     4 \crac_out                                           -2147483648  80000000    10000000000000000000000000000000
+     4 \crac_we                                                      0         0                                   0
+     4 \in_slt2                                                      0         0                00000000000000000000
+     4 \rst                                                          1         1                                   1
+     4 \seen                                                         1         1                                   1
+     4 \valid                                                        0         0                                   0
+
+** Trying induction with length 4 **
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 98 cells to SAT database.
+Import proof for assert: $0$formal$miter.v:27$1_CHECK[0:0]$7 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:28$2_CHECK[0:0]$9 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:29$3_CHECK[0:0]$11 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import show expression: \clk
+Import show expression: \crac_out
+Import show expression: \crac_we
+Import show expression: \in_slt2
+Import show expression: \rst
+Import show expression: \valid
+Import show expression: \seen
+Import show expression: \M.crac_we_r
+Import show expression: \M.rdd1
+Import show expression: \M.crac_rd_done
+Import show expression: \M.valid_r
+Import show expression: \G.crac_we_r
+Import show expression: \G.crac_rd_done
+Import show expression: \G.valid_r
+
+[base case 4] Solving problem with 5567 variables and 14951 clauses..
+Base case for induction length 4 proven.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 98 cells to SAT database.
+Import proof for assert: $0$formal$miter.v:27$1_CHECK[0:0]$7 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:28$2_CHECK[0:0]$9 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:29$3_CHECK[0:0]$11 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import show expression: \clk
+Import show expression: \crac_out
+Import show expression: \crac_we
+Import show expression: \in_slt2
+Import show expression: \rst
+Import show expression: \valid
+Import show expression: \seen
+Import show expression: \M.crac_we_r
+Import show expression: \M.rdd1
+Import show expression: \M.crac_rd_done
+Import show expression: \M.valid_r
+Import show expression: \G.crac_we_r
+Import show expression: \G.crac_rd_done
+Import show expression: \G.valid_r
+
+[induction step 4] Solving problem with 7235 variables and 19603 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                                 Dec       Hex                                 Bin
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+  init $flatten\G.$auto$async2sync.cc:171:execute$178                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$180                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$182                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$184                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$186                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$188                0         0                    0000000000000000
+  init $flatten\M.$auto$async2sync.cc:171:execute$190                0         0                                   0
+  init $flatten\M.$auto$async2sync.cc:171:execute$192                0         0                                   0
+  init $flatten\M.$auto$async2sync.cc:171:execute$194                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$196                0         0                                   0
+  init $flatten\M.$auto$async2sync.cc:171:execute$198                0         0                    0000000000000000
+  init \G.crac_rd_done                                               0         0                                   0
+  init \G.crac_we_r                                                  0         0                                   0
+  init \G.valid_r                                                    0         0                                   0
+  init \M.crac_rd_done                                               0         0                                   0
+  init \M.crac_we_r                                                  0         0                                   0
+  init \M.rdd1                                                       1         1                                   1
+  init \M.valid_r                                                    0         0                                   0
+  init \seen                                                         1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     1 \G.crac_rd_done                                               0         0                                   0
+     1 \G.crac_we_r                                                  0         0                                   0
+     1 \G.valid_r                                                    0         0                                   0
+     1 \M.crac_rd_done                                               0         0                                   0
+     1 \M.crac_we_r                                                  0         0                                   0
+     1 \M.rdd1                                                       1         1                                   1
+     1 \M.valid_r                                                    0         0                                   0
+     1 \clk                                                          0         0                                   0
+     1 \crac_out                                                     0         0    00000000000000000000000000000000
+     1 \crac_we                                                      1         1                                   1
+     1 \in_slt2                                                      0         0                00000000000000000000
+     1 \rst                                                          1         1                                   1
+     1 \seen                                                         1         1                                   1
+     1 \valid                                                        0         0                                   0
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     2 \G.crac_rd_done                                               0         0                                   0
+     2 \G.crac_we_r                                                  1         1                                   1
+     2 \G.valid_r                                                    0         0                                   0
+     2 \M.crac_rd_done                                               0         0                                   0
+     2 \M.crac_we_r                                                  1         1                                   1
+     2 \M.rdd1                                                       1         1                                   1
+     2 \M.valid_r                                                    0         0                                   0
+     2 \clk                                                          0         0                                   0
+     2 \crac_out                                           -2147483648  80000000    10000000000000000000000000000000
+     2 \crac_we                                                      0         0                                   0
+     2 \in_slt2                                                      0         0                00000000000000000000
+     2 \rst                                                          1         1                                   1
+     2 \seen                                                         1         1                                   1
+     2 \valid                                                        1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     3 \G.crac_rd_done                                               0         0                                   0
+     3 \G.crac_we_r                                                  0         0                                   0
+     3 \G.valid_r                                                    1         1                                   1
+     3 \M.crac_rd_done                                               0         0                                   0
+     3 \M.crac_we_r                                                  0         0                                   0
+     3 \M.rdd1                                                       1         1                                   1
+     3 \M.valid_r                                                    1         1                                   1
+     3 \clk                                                          0         0                                   0
+     3 \crac_out                                                     0         0    00000000000000000000000000000000
+     3 \crac_we                                                      1         1                                   1
+     3 \in_slt2                                                 524080     7ff30                01111111111100110000
+     3 \rst                                                          1         1                                   1
+     3 \seen                                                         1         1                                   1
+     3 \valid                                                        1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     4 \G.crac_rd_done                                               0         0                                   0
+     4 \G.crac_we_r                                                  1         1                                   1
+     4 \G.valid_r                                                    1         1                                   1
+     4 \M.crac_rd_done                                               0         0                                   0
+     4 \M.crac_we_r                                                  1         1                                   1
+     4 \M.rdd1                                                       1         1                                   1
+     4 \M.valid_r                                                    1         1                                   1
+     4 \clk                                                          0         0                                   0
+     4 \crac_out                                                     0         0    00000000000000000000000000000000
+     4 \crac_we                                                      0         0                                   0
+     4 \in_slt2                                                      0         0                00000000000000000000
+     4 \rst                                                          1         1                                   1
+     4 \seen                                                         1         1                                   1
+     4 \valid                                                        0         0                                   0
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     5 \G.crac_rd_done                                               0         0                                   0
+     5 \G.crac_we_r                                                  0         0                                   0
+     5 \G.valid_r                                                    0         0                                   0
+     5 \M.crac_rd_done                                               0         0                                   0
+     5 \M.crac_we_r                                                  0         0                                   0
+     5 \M.rdd1                                                       1         1                                   1
+     5 \M.valid_r                                                    0         0                                   0
+     5 \clk                                                          0         0                                   0
+     5 \crac_out                                           -2147483648  80000000    10000000000000000000000000000000
+     5 \crac_we                                                      0         0                                   0
+     5 \in_slt2                                                      0         0                00000000000000000000
+     5 \rst                                                          1         1                                   1
+     5 \seen                                                         1         1                                   1
+     5 \valid                                                        0         0                                   0
+
+** Trying induction with length 5 **
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 98 cells to SAT database.
+Import proof for assert: $0$formal$miter.v:27$1_CHECK[0:0]$7 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:28$2_CHECK[0:0]$9 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import proof for assert: $0$formal$miter.v:29$3_CHECK[0:0]$11 when $0$formal$miter.v:27$1_EN[0:0]$8.
+Import show expression: \clk
+Import show expression: \crac_out
+Import show expression: \crac_we
+Import show expression: \in_slt2
+Import show expression: \rst
+Import show expression: \valid
+Import show expression: \seen
+Import show expression: \M.crac_we_r
+Import show expression: \M.rdd1
+Import show expression: \M.crac_rd_done
+Import show expression: \M.valid_r
+Import show expression: \G.crac_we_r
+Import show expression: \G.crac_rd_done
+Import show expression: \G.valid_r
+
+[base case 5] Solving problem with 7386 variables and 20104 clauses..
+SAT temporal induction proof finished - model found for base case: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Time Signal Name                                                 Dec       Hex                                 Bin
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+  init $flatten\G.$auto$async2sync.cc:171:execute$178                1         1                                   1
+  init $flatten\G.$auto$async2sync.cc:171:execute$180                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$182                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$184                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$186                0         0                                   0
+  init $flatten\G.$auto$async2sync.cc:171:execute$188            65535      ffff                    1111111111111111
+  init $flatten\M.$auto$async2sync.cc:171:execute$190                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$192                0         0                                   0
+  init $flatten\M.$auto$async2sync.cc:171:execute$194                1         1                                   1
+  init $flatten\M.$auto$async2sync.cc:171:execute$196                0         0                                   0
+  init $flatten\M.$auto$async2sync.cc:171:execute$198            65535      ffff                    1111111111111111
+  init \G.crac_rd_done                                               1         1                                   1
+  init \G.crac_we_r                                                  0         0                                   0
+  init \G.valid_r                                                    1         1                                   1
+  init \M.crac_rd_done                                               1         1                                   1
+  init \M.crac_we_r                                                  0         0                                   0
+  init \M.rdd1                                                       0         0                                   0
+  init \M.valid_r                                                    1         1                                   1
+  init \seen                                                         0         0                                   0
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     1 \G.crac_rd_done                                               1         1                                   1
+     1 \G.crac_we_r                                                  0         0                                   0
+     1 \G.valid_r                                                    1         1                                   1
+     1 \M.crac_rd_done                                               1         1                                   1
+     1 \M.crac_we_r                                                  0         0                                   0
+     1 \M.rdd1                                                       0         0                                   0
+     1 \M.valid_r                                                    1         1                                   1
+     1 \clk                                                          0         0                                   0
+     1 \crac_out                                                     0         0    00000000000000000000000000000000
+     1 \crac_we                                                      1         1                                   1
+     1 \in_slt2                                                      0         0                00000000000000000000
+     1 \rst                                                          0         0                                   0
+     1 \seen                                                         0         0                                   0
+     1 \valid                                                        0         0                                   0
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     2 \G.crac_rd_done                                               0         0                                   0
+     2 \G.crac_we_r                                                  1         1                                   1
+     2 \G.valid_r                                                    0         0                                   0
+     2 \M.crac_rd_done                                               0         0                                   0
+     2 \M.crac_we_r                                                  1         1                                   1
+     2 \M.rdd1                                                       0         0                                   0
+     2 \M.valid_r                                                    0         0                                   0
+     2 \clk                                                          0         0                                   0
+     2 \crac_out                                           -2147483648  80000000    10000000000000000000000000000000
+     2 \crac_we                                                      1         1                                   1
+     2 \in_slt2                                                      0         0                00000000000000000000
+     2 \rst                                                          1         1                                   1
+     2 \seen                                                         1         1                                   1
+     2 \valid                                                        1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     3 \G.crac_rd_done                                               0         0                                   0
+     3 \G.crac_we_r                                                  1         1                                   1
+     3 \G.valid_r                                                    1         1                                   1
+     3 \M.crac_rd_done                                               0         0                                   0
+     3 \M.crac_we_r                                                  1         1                                   1
+     3 \M.rdd1                                                       0         0                                   0
+     3 \M.valid_r                                                    1         1                                   1
+     3 \clk                                                          0         0                                   0
+     3 \crac_out                                                     0         0    00000000000000000000000000000000
+     3 \crac_we                                                      1         1                                   1
+     3 \in_slt2                                                      0         0                00000000000000000000
+     3 \rst                                                          1         1                                   1
+     3 \seen                                                         1         1                                   1
+     3 \valid                                                        0         0                                   0
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     4 \G.crac_rd_done                                               0         0                                   0
+     4 \G.crac_we_r                                                  1         1                                   1
+     4 \G.valid_r                                                    0         0                                   0
+     4 \M.crac_rd_done                                               0         0                                   0
+     4 \M.crac_we_r                                                  1         1                                   1
+     4 \M.rdd1                                                       1         1                                   1
+     4 \M.valid_r                                                    0         0                                   0
+     4 \clk                                                          0         0                                   0
+     4 \crac_out                                                     0         0    00000000000000000000000000000000
+     4 \crac_we                                                      1         1                                   1
+     4 \in_slt2                                                      0         0                00000000000000000000
+     4 \rst                                                          1         1                                   1
+     4 \seen                                                         1         1                                   1
+     4 \valid                                                        1         1                                   1
+  ---- --------------------------------------------------- ----------- --------- -----------------------------------
+     5 \G.crac_rd_done                                               0         0                                   0
+     5 \G.crac_we_r                                                  1         1                                   1
+     5 \G.valid_r                                                    1         1                                   1
+     5 \M.crac_rd_done                                               0         0                                   0
+     5 \M.crac_we_r                                                  1         1                                   1
+     5 \M.rdd1                                                       1         1                                   1
+     5 \M.valid_r                                                    1         1                                   1
+     5 \clk                                                          0         0                                   0
+     5 \crac_out                                                     0         0    00000000000000000000000000000000
+     5 \crac_we                                                      0         0                                   0
+     5 \in_slt2                                                      0         0                00000000000000000000
+     5 \rst                                                          1         1                                   1
+     5 \seen                                                         1         1                                   1
+     5 \valid                                                        1         1                                   1
+
+End of script. Logfile hash: 890c1ef423, CPU: user 0.17s system 0.02s, MEM: 20.31 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 67% 1x sat (0 sec), 8% 6x opt_clean (0 sec), ...
