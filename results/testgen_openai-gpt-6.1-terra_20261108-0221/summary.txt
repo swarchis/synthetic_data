@@ -1,0 +1,24 @@
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      52.3% mean over 24 suites (strict: 0 unless the suite passes golden)
+partial    78.4% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 14, fails_golden 9, rejected 1
+cost       $1.8726 (prices in/out per 1M: $2.0 / $10.0)
+
+by area (strict mean; partial mean; each suite strict/partial; mutants)
+  oc_i2c/bit_commands  67.5%   77.5%   0.85/0.85 0.90/0.90 FG/0.40 0.95/0.95 40
+  oc_i2c/bit_timing  46.2%   86.2%   FG/0.93 0.93/0.93 0.93/0.93 FG/0.68 40
+  oc_i2c/bus_state_arbitration  63.1%   78.1%   0.80/0.80 0.80/0.80 0.93/0.93 FG/0.60 40
+  oc_i2c/byte_sequencer  42.5%   63.7%   FG/0.85 FG/0.00 0.85/0.85 0.85/0.85 40
+  oc_i2c/host_interface  46.9%   93.1%   0.95/0.95 FG/0.90 0.93/0.93 FG/0.95 40
+  oc_i2c/target     47.5%   71.9%   FG/0.97 RJ 0.95/0.95 0.95/0.95     40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       16/16
+  compare_flip     15/15
+  const_change     87/105
+  delete_stmt      72/88
+  drop_not         77/79
+  invert_if        77/80
+  logic_flip       68/73
+  signal_swap      90/104

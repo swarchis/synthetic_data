@@ -1,0 +1,25 @@
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      73.1% mean over 24 suites (strict: 0 unless the suite passes golden)
+partial    88.1% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 19, fails_golden 5
+cost       $1.7483 (prices in/out per 1M: $2.0 / $10.0)
+
+by area (strict mean; partial mean; each suite strict/partial; mutants)
+  ef_uart/apb_regs  91.2%   91.2%   1.00/1.00 0.75/0.75 0.95/0.95 0.95/0.95 40
+  ef_uart/baud_tx   50.0%   73.1%   FG/0.93 1.00/1.00 1.00/1.00 FG/0.00 40
+  ef_uart/fifos     93.1%   93.1%   0.93/0.93 0.95/0.95 0.93/0.93 0.93/0.93 40
+  ef_uart/interrupts  48.1%   91.9%   FG/0.88 FG/0.88 0.95/0.95 0.97/0.97 40
+  ef_uart/rx_events  72.5%   95.6%   FG/0.93 0.97/0.97 0.97/0.97 0.95/0.95 40
+  ef_uart/rx_path   83.8%   83.8%   0.85/0.85 0.85/0.85 0.78/0.78 0.88/0.88 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       77/98
+  compare_flip     98/104
+  const_change     72/85
+  delete_stmt      64/74
+  drop_not         86/87
+  invert_if        99/100
+  logic_flip       62/66
+  signal_swap      96/98
+  state_swap       48/48

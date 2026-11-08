@@ -21,6 +21,11 @@ Two modes:
                 (testgen.grade_suite). Mutants are chosen at grading time, the same for
                 every answer on a seed, and saved to mutants.json.
 
+Area variants (suite mode): --variants asks one suite per feature area of each seed in --seeds, from
+designs/<seed>/variants.json (optionally only --areas a,b). The prompt adds the area's focus paragraph, and the
+hidden bugs are that area's mutants from tasks_variants/<seed>/<area>/ (scripts/build_variants.py). Grading then
+also mounts tasks_variants/ (read-only).
+
 Writes results/testgen_<model>_<time>/: config.json, answers.jsonl (ask),
 results.jsonl and summary.txt (grade). Both steps resume where they stopped.
 """
@@ -129,6 +134,28 @@ leaves undefined.
 """
 
 
+FOCUS = """## Focus
+
+This suite is about one part of the design: {title}. {focus}
+Every hidden buggy version has its bug in the logic that implements this part (a bug's effects can show wherever
+the design's behavior depends on that logic), so concentrate your checks there. Checks of other behavior are allowed,
+but like every check they must pass on the correct implementation.
+
+"""
+
+
+def load_areas(seed):
+    """{area id: area} from designs/<seed>/variants.json."""
+    return {a["id"]: a for a in json.loads((ROOT / "designs" / seed / "variants.json").read_text())["areas"]}
+
+
+def variants_digest(seeds):
+    h = hashlib.sha256()
+    for s in sorted(seeds):
+        h.update((ROOT / "designs" / s / "variants.json").read_bytes())
+    return h.hexdigest()
+
+
 def build_prompt(unit, config):
     """unit = (id, task_dir). Suite mode uses the task only for its spec, golden ports and header."""
     _, task_dir = unit
@@ -138,8 +165,13 @@ def build_prompt(unit, config):
     if config.get("spec_file"):          # experiment: the same task and hidden bugs, another spec text
         spec = (ROOT / config["spec_file"]).read_text().strip()
     if config.get("mode") == "suite":
-        return meta, SUITE_PROMPT.format(rules=rules, spec=spec, top=meta["top"], header=header(task_dir),
-                                         skeleton=skeleton(task_dir))
+        prompt = SUITE_PROMPT.format(rules=rules, spec=spec, top=meta["top"], header=header(task_dir),
+                                     skeleton=skeleton(task_dir))
+        if config.get("variants"):
+            seed, area = unit[0].split("#")[0].split("/")
+            a = load_areas(seed)[area]
+            prompt = prompt.replace("\n" + rules, "\n" + FOCUS.format(title=a["title"], focus=a["focus"]) + rules, 1)
+        return meta, prompt
     return meta, PROMPT.format(rules=rules, top=meta["top"], spec=spec,
                                design=(task_dir / "buggy.v").read_text().rstrip(), skeleton=skeleton(task_dir))
 
@@ -163,6 +195,10 @@ def bug_tasks(config):
 def pick_units(config):
     """(id, task_dir) per answer to ask for: a bug task, or a seed sample in suite mode."""
     by_seed = bug_tasks(config)
+    if config.get("mode") == "suite" and config.get("variants"):
+        wanted = set(config["areas"].split(",")) if config.get("areas") else None
+        return [(f"{s}/{a}#{k}", by_seed[s][0]) for s in sorted(by_seed) for a in load_areas(s)
+                if wanted is None or a in wanted for k in range(config["samples"])]
     if config.get("mode") == "suite":
         return [(f"{s}#{k}", by_seed[s][0]) for s in sorted(by_seed) for k in range(config["samples"])]
     return [(t.name, t) for s in sorted(by_seed) for t in spread(by_seed[s], config["per_seed"])]
@@ -177,6 +213,8 @@ def ask_one(unit, config):
     suite = config.get("mode") == "suite"
     row = {"task_id": unit[0], "seed": meta["seed"], "task_type": "suite" if suite else meta["task_type"],
            "label": "suite" if suite else meta["label"], "prompt_task": unit[1].name}
+    if config.get("variants"):
+        row["variant"] = unit[0].split("#")[0]
     try:
         answer, thinking, stats = ask_openai(config["model"].split(":", 1)[1], SYSTEM, prompt,
                                              config["max_output"], config["effort"])
@@ -214,6 +252,10 @@ def cmd_ask(args, ap):
                 ap.error("--spec-file must be a file inside the repository")
             config["spec_file"] = str(spec_path.relative_to(ROOT.resolve()))
             config["spec_sha256"] = hashlib.sha256(spec_path.read_bytes()).hexdigest()
+        if args.variants:
+            if not suite or not args.seeds or args.spec_file:
+                ap.error("--variants needs --mode suite and --seeds (and no --spec-file)")
+            config.update(variants=True, areas=args.areas, variants_sha256=variants_digest(args.seeds.split(",")))
         run_dir = None
     missing = [f for f, k in (("--price-in", "price_in"), ("--price-out", "price_out"), ("--budget", "budget"))
                if config.get(k) is None]
@@ -228,6 +270,8 @@ def cmd_ask(args, ap):
         digest = hashlib.sha256((ROOT / config["spec_file"]).read_bytes()).hexdigest()
         if digest != config["spec_sha256"]:
             ap.error(f"{config['spec_file']} changed since this run started")
+    if config.get("variants") and variants_digest(config["seeds"].split(",")) != config["variants_sha256"]:
+        ap.error("a variants.json changed since this run started")
     units = pick_units(config)
     rows = read_rows(run_dir / "answers.jsonl") if run_dir else []
     done = {r["task_id"]: r for r in rows if r["status"] != "error"}
@@ -277,8 +321,9 @@ def cmd_ask(args, ap):
     if stopped:
         print(f"\nSTOPPED: {stopped}. Resume with: ask --resume {run_dir}")
     print(f"\nanswers in {run_dir}/answers.jsonl, ${budget.spent:.4f} spent. Now grade them (no network):")
+    extra = '-v "$(pwd)/tasks_variants":/work/tasks_variants:ro ' if config.get("variants") else ""
     print(f'docker run --rm --network none -v "$(pwd)/scripts":/work/scripts:ro -v "$(pwd)/tasks":/work/tasks:ro '
-          f'-v "$(pwd)/results":/work/results rtl-env python3 scripts/run_testgen.py grade {run_dir.relative_to(ROOT)}')
+          f'{extra}-v "$(pwd)/results":/work/results rtl-env python3 scripts/run_testgen.py grade {run_dir.relative_to(ROOT)}')
 
 
 def cmd_grade(args, ap):
@@ -324,6 +369,15 @@ def pick_mutants(run_dir, config, n, jobs):
     if path.exists():
         return json.loads(path.read_text())
     out = {}
+    if config.get("variants"):           # area variants: that area's own hidden bugs (paths relative to the repo)
+        wanted = set(config["areas"].split(",")) if config.get("areas") else None
+        for seed in sorted(config["seeds"].split(",")):   # the grading container sees tasks_variants/, not designs/
+            for d in sorted(p for p in (ROOT / "tasks_variants" / seed).iterdir() if (p / "area.json").exists()):
+                if wanted is None or d.name in wanted:
+                    ms = sorted(p for p in d.glob("t_*") if (p / "buggy.v").exists())
+                    out[f"{seed}/{d.name}"] = [str(p.relative_to(ROOT)) for p in spread(ms, n)]
+        path.write_text(json.dumps(out, indent=1) + "\n")
+        return out
     by_seed = bug_tasks(config)
     with ThreadPoolExecutor(jobs) as pool:
         for seed in sorted(by_seed):
@@ -342,13 +396,14 @@ def grade_suites(run_dir, config, answers, graded, todo, args):
     tasks = Path(config["tasks"])
     with (run_dir / "results.jsonl").open("a") as out, ThreadPoolExecutor(args.jobs) as pool:
         for n, a in enumerate(todo, 1):
-            base = {k: a[k] for k in ("task_id", "seed", "task_type", "label")}
+            base = {k: a[k] for k in ("task_id", "seed", "task_type", "label", "variant") if k in a}
             if not a.get("code"):
                 r = {**base, "status": "no_answer", "score": 0.0, "partial_score": 0.0, "reason": "no python code block"}
             else:
                 try:
-                    r = {**base, **grade_suite(tasks / a["prompt_task"], [tasks / m for m in mutants[a["seed"]]],
-                                                a["code"], pool)}
+                    key = a.get("variant") or a["seed"]
+                    mdirs = [ROOT / m if m.startswith("tasks_variants/") else tasks / m for m in mutants[key]]
+                    r = {**base, **grade_suite(tasks / a["prompt_task"], mdirs, a["code"], pool)}
                 except Exception as e:
                     r = {**base, "status": "error", "score": 0.0, "partial_score": 0.0,
                          "reason": f"grader crashed: {type(e).__name__}: {e}"}
@@ -382,10 +437,11 @@ def summarize_suites(run_dir, rows, config, answers, mutants):
              f"cost       ${cost:.4f} (prices in/out per 1M: ${config['price_in']} / ${config['price_out']})"]
     if config.get("spec_file"):
         lines.append(f"spec       {config['spec_file']} shown instead of the seed's spec.md (sha256 {config['spec_sha256'][:12]})")
-    lines += ["", "by seed (strict mean; partial mean; each suite strict/partial; mutants)"]
+    variants = bool(config.get("variants"))
+    lines += ["", f"by {'area' if variants else 'seed'} (strict mean; partial mean; each suite strict/partial; mutants)"]
     by_seed = defaultdict(list)
     for r in rows:
-        by_seed[r["seed"]].append(r)
+        by_seed[r.get("variant") or r["seed"]].append(r)
     for seed, rs in sorted(by_seed.items()):
         sc, pc = [r["score"] for r in rs], [r["partial_score"] for r in rs]
         each = " ".join(suite_cell(r) for r in rs)
@@ -394,6 +450,10 @@ def summarize_suites(run_dir, rows, config, answers, mutants):
     labels = defaultdict(lambda: [0, 0])          # mutant label -> [caught, tried], suites that passed golden
     tasks = Path(config["tasks"])
     label_of = {}
+    for ms in mutants.values():                   # variant mutants live outside tasks/
+        for m in ms:
+            if m.startswith("tasks_variants/"):
+                label_of[Path(m).name] = json.loads((ROOT / m / "meta.json").read_text())["label"]
     for r in rows:
         if r["status"] != "graded":
             continue
@@ -447,6 +507,9 @@ def main():
     a.add_argument("--resume")
     a.add_argument("--spec-file", help="suite mode, one seed: show this spec (a repo-relative path) instead of the "
                    "seed's spec.md; grading is unchanged (same golden design and hidden bugs)")
+    a.add_argument("--variants", action="store_true", help="suite mode: one suite per feature area of each seed "
+                   "(designs/<seed>/variants.json); hidden bugs from tasks_variants/")
+    a.add_argument("--areas", help="with --variants: only these area ids (comma-separated)")
     a.add_argument("--yes", action="store_true")
     g = sub.add_parser("grade")
     g.add_argument("run_dir")

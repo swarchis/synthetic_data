@@ -17,7 +17,7 @@ The file contains these modules: `EF_TMR32_APB` (top: APB registers and interrup
 | Port | Dir | Width | Meaning |
 |---|---|---|---|
 | PCLK | in | 1 | Clock. |
-| PRESETn | in | 1 | Reset, active low, **asynchronous**: every register with a reset clears immediately when PRESETn falls. |
+| PRESETn | in | 1 | Reset, active low, **asynchronous**: every register with a reset takes its reset value (0 unless stated otherwise) immediately when PRESETn falls. |
 | PSEL, PENABLE, PWRITE | in | 1 each | APB control. |
 | PADDR | in | 32 | Address. Only bits [15:0] are decoded; upper bits are ignored. |
 | PWDATA | in | 32 | Write data. |
@@ -25,7 +25,7 @@ The file contains these modules: `EF_TMR32_APB` (top: APB registers and interrup
 | PREADY | out | 1 | Always 1. |
 | IRQ | out | 1 | Interrupt: OR of the masked interrupt status bits. |
 | pwm0, pwm1 | out | 1 each | PWM outputs. |
-| pwm_fault | in | 1 | Fault input. It reaches the PWM outputs only through the fault latch (see "Fault handling"), so they go low one clock edge after `pwm_fault` rises, never combinationally. |
+| pwm_fault | in | 1 | Fault input. It reaches the PWM outputs only through the fault latch (see "Fault handling") and the PWM states (see "PWM"), so they go low one clock edge after `pwm_fault` rises, never combinationally. |
 
 ## APB writes and reads
 
@@ -38,7 +38,7 @@ The file contains these modules: `EF_TMR32_APB` (top: APB registers and interrup
 |---|---|---|---|---|
 | 0x0000 | TMR | 32 | R | Current timer value. |
 | 0x0004 | RELOAD | 32 | RW | Terminal count when counting up; start value when counting down. |
-| 0x0008 | PR | PRW | RW | Prescaler: the timer advances once every PR + 1 clock cycles. |
+| 0x0008 | PR | PRW | RW | Prescaler: with PR unchanged, the timer advances once every PR + 1 clock cycles. |
 | 0x000C | CMPX | 32 | RW | Compare value X. |
 | 0x0010 | CMPY | 32 | RW | Compare value Y. |
 | 0x0014 | CTRL | 7 | RW | Bit 0 TE timer enable; 1 TS restart; 2 P0E PWM0 enable; 3 P1E PWM1 enable; 4 DTE dead-time enable; 5 PI0 invert PWM0; 6 PI1 invert PWM1. |
@@ -57,11 +57,11 @@ All registers reset to 0.
 
 ## Prescaler and ticks
 
-The core keeps a prescale counter `pr` (reset value **1**). On each rising edge: if TE = 0, `pr` loads PR; if TE = 1, `pr` loads PR when `pr` is 0 and otherwise decrements. A **tick** is any cycle in which `pr` = 0. With TE = 1 there is one tick every PR + 1 cycles. Note that with TE = 0 and PR = 0, every cycle is a tick.
+The core keeps a prescale counter `pr` (reset value **1**). On each rising edge: if TE = 0, `pr` loads PR; if TE = 1, `pr` loads PR when `pr` is 0 and otherwise decrements. A **tick** is any cycle in which `pr` = 0. With TE = 1 and PR unchanged, there is one tick every PR + 1 cycles. Note that with TE = 0 and PR = 0, every cycle is a tick once `pr` has become 0.
 
 ## Starting the timer
 
-A rising edge of TE (TE was 0 in the previous cycle and is 1 now) is a **start**. On the edge that ends a start cycle:
+A rising edge of TE (TE was 0 in the previous cycle and is 1 now) is a **start**. On the edge that ends a start cycle, with priority over the rules in "Counting":
 - TMR loads RELOAD if DIR = 01 (down), otherwise 0;
 - the direction becomes down if DIR = 01, otherwise up;
 - the timer becomes **running**.
@@ -70,7 +70,7 @@ The edge detector that finds the rising edge of TE has no reset.
 
 ## Counting
 
-TMR changes only while TE = 1, only on ticks, and only while the timer is running (it holds otherwise). On a tick, in order of priority:
+Except at the edge that ends a start cycle, TMR changes only while TE = 1, only on ticks, and only while the timer is running (it holds otherwise). On a tick, in order of priority:
 
 1. TS = 1 and DIR = 01: TMR loads RELOAD.
 2. TS = 1 and DIR = 10 or 11: TMR becomes 0.
@@ -82,6 +82,8 @@ TMR changes only while TE = 1, only on ticks, and only while the timer is runnin
 **Direction** (reset value up) is updated on every tick, whether or not TE = 1: DIR = 11 turns down when TMR = RELOAD - 1 while going up, and turns up when TMR = 1 while going down. DIR = 10 and 00 set it up; DIR = 01 sets it down.
 
 **One-shot stop:** in one-shot mode, on a tick, if DIR[0] = 1 (down or up/down), TMR = 1 and the direction is down, the timer stops running. (Up-counting one-shot mode does not stop the timer; it holds at RELOAD per rule 5.)
+
+**One-shot run:** in one-shot mode, on a tick, if DIR = 10 (up), TMR = RELOAD - 1 and the direction is up, the timer becomes running.
 
 ## Match flags
 

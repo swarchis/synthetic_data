@@ -1,0 +1,15 @@
+{
+ "model": "qwen2.5-coder:7b",
+ "temperature": 0.7,
+ "top_p": 0.8,
+ "top_k": 20,
+ "samples": 4,
+ "num_ctx": 8192,
+ "num_predict": 4096,
+ "set": "train",
+ "prompt_version": "v3",
+ "ollama_url": "http://localhost:11434",
+ "tasks": "tasks",
+ "split_sha256": "348660673605ea88155be23eb3abc395e4dce35c529ff855df5ed73508411c0c",
+ "started": "2026-11-07T15:24:24"
+}

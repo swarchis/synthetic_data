@@ -1,0 +1,69 @@
+{"task_id": "t_017c35312a", "sample": 0, "status": "fail", "reason": "failed tests: edge_cases, random_values, op_changes_alone; AssertionError: op=6 a=237 b=21: y 218, expected 118"}
+{"task_id": "t_017c35312a", "sample": 1, "status": "fail", "reason": "failed tests: edge_cases, random_values, op_changes_alone; AssertionError: op=5 a=178 b=253: y 118, expected 100"}
+{"task_id": "t_017c35312a", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_017c35312a", "sample": 3, "status": "fail", "reason": "failed tests: edge_cases, random_values, op_changes_alone; AssertionError: op=5 a=178 b=253: y 118, expected 100"}
+{"task_id": "t_422b5bc9a7", "sample": 0, "status": "pass", "reason": ""}
+{"task_id": "t_422b5bc9a7", "sample": 1, "status": "pass", "reason": ""}
+{"task_id": "t_422b5bc9a7", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_422b5bc9a7", "sample": 3, "status": "pass", "reason": ""}
+{"task_id": "t_05599fe390", "sample": 0, "status": "pass", "reason": ""}
+{"task_id": "t_05599fe390", "sample": 1, "status": "pass", "reason": ""}
+{"task_id": "t_05599fe390", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_05599fe390", "sample": 3, "status": "fail", "reason": "failed tests: pattern, high_right_after_reset, reset_mid_pulse, random_traffic; AssertionError: cycle 1: rise 0, expected 1"}
+{"task_id": "t_037d6c02fa", "sample": 0, "status": "compile_error", "reason": "design.v:18: sorry: break statements not supported."}
+{"task_id": "t_037d6c02fa", "sample": 1, "status": "compile_error", "reason": "design.v:13: error: valid is not a valid l-value in priority_encoder.\ndesign.v:6:      : valid is declared here as wire.\ndesign.v:14: error: onehot is not a valid l-value in priority_encoder.\ndesign.v:7:      : onehot is declared here as wire.\ndesign.v:18: error: valid is not a valid l-value in priority_encoder.\ndesign.v:6:      : valid is declared here as wire.\ndesign.v:19: error: onehot is not a valid l-value in priority_encoder.\ndesign.v:7:      : onehot is declared here as wire."}
+{"task_id": "t_037d6c02fa", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_037d6c02fa", "sample": 3, "status": "compile_error", "reason": "design.v:13: error: valid is not a valid l-value in priority_encoder.\ndesign.v:6:      : valid is declared here as wire.\ndesign.v:14: error: onehot is not a valid l-value in priority_encoder.\ndesign.v:7:      : onehot is declared here as wire.\ndesign.v:18: error: valid is not a valid l-value in priority_encoder.\ndesign.v:6:      : valid is declared here as wire.\ndesign.v:19: error: onehot is not a valid l-value in priority_encoder.\ndesign.v:7:      : onehot is declared here as wire."}
+{"task_id": "t_00bd5a12fe", "sample": 0, "status": "fail", "reason": "failed tests: enable_toggle, random_traffic; AssertionError: cycle 150: cnt 1, expected 0"}
+{"task_id": "t_00bd5a12fe", "sample": 1, "status": "pass", "reason": ""}
+{"task_id": "t_00bd5a12fe", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_00bd5a12fe", "sample": 3, "status": "pass", "reason": ""}
+{"task_id": "t_145940f1ac", "sample": 0, "status": "pass", "reason": ""}
+{"task_id": "t_145940f1ac", "sample": 1, "status": "pass", "reason": ""}
+{"task_id": "t_145940f1ac", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_145940f1ac", "sample": 3, "status": "fail", "reason": "failed tests: shift_left_then_right, priority, random_traffic; AssertionError: cycle 1: q 10011110, expected 00111100"}
+{"task_id": "t_03a77b87e7", "sample": 0, "status": "pass", "reason": ""}
+{"task_id": "t_03a77b87e7", "sample": 1, "status": "fail", "reason": "failed tests: one_byte_decodes, data_changes_while_busy, start_ignored_while_busy, back_to_back, reset_mid_frame, random_traffic; AssertionError: cycle 11: tx 1, expected 0"}
+{"task_id": "t_03a77b87e7", "sample": 2, "status": "fail", "reason": "failed tests: one_byte_decodes, start_ignored_while_busy, back_to_back, random_traffic; AssertionError: cycle 56: tx 1, expected 0"}
+{"task_id": "t_03a77b87e7", "sample": 3, "status": "fail", "reason": "failed tests: one_byte_decodes, data_changes_while_busy, start_ignored_while_busy, back_to_back, reset_mid_frame, random_traffic; AssertionError: cycle 11: tx 1, expected 0"}
+{"task_id": "t_018d7365d6", "sample": 0, "status": "fail", "reason": "failed tests: edge_cases, random_values, op_changes_alone; AssertionError: op=2 a=39 b=254: carry 1, expected 0"}
+{"task_id": "t_018d7365d6", "sample": 1, "status": "fail", "reason": "failed tests: edge_cases, random_values, op_changes_alone; AssertionError: op=2 a=39 b=254: carry 1, expected 0"}
+{"task_id": "t_018d7365d6", "sample": 2, "status": "fail", "reason": "failed tests: edge_cases, random_values, op_changes_alone; AssertionError: op=0 a=90 b=60: carry is unknown (X)"}
+{"task_id": "t_018d7365d6", "sample": 3, "status": "fail", "reason": "failed tests: edge_cases, random_values, op_changes_alone; AssertionError: op=2 a=39 b=254: carry 1, expected 0"}
+{"task_id": "t_462a9bb346", "sample": 0, "status": "pass", "reason": ""}
+{"task_id": "t_462a9bb346", "sample": 1, "status": "pass", "reason": ""}
+{"task_id": "t_462a9bb346", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_462a9bb346", "sample": 3, "status": "pass", "reason": ""}
+{"task_id": "t_1c2e77ef90", "sample": 0, "status": "pass", "reason": ""}
+{"task_id": "t_1c2e77ef90", "sample": 1, "status": "pass", "reason": ""}
+{"task_id": "t_1c2e77ef90", "sample": 2, "status": "fail", "reason": "failed tests: reset_state, pattern, high_right_after_reset, reset_mid_pulse, random_traffic; AssertionError: cycle 5: any_edge 1, rise 0 fall 0"}
+{"task_id": "t_1c2e77ef90", "sample": 3, "status": "pass", "reason": ""}
+{"task_id": "t_08ca3ee4e6", "sample": 0, "status": "pass", "reason": ""}
+{"task_id": "t_08ca3ee4e6", "sample": 1, "status": "compile_error", "reason": "design.v:16: error: valid is not a valid l-value in priority_encoder.\ndesign.v:6:      : valid is declared here as wire.\ndesign.v:21: error: valid is not a valid l-value in priority_encoder.$ivl_for_loop0.\ndesign.v:6:      : valid is declared here as wire."}
+{"task_id": "t_08ca3ee4e6", "sample": 2, "status": "compile_error", "reason": "design.v:23: sorry: break statements not supported."}
+{"task_id": "t_08ca3ee4e6", "sample": 3, "status": "compile_error", "reason": "design.v:23: sorry: break statements not supported."}
+{"task_id": "t_04e02676c4", "sample": 0, "status": "pass", "reason": ""}
+{"task_id": "t_04e02676c4", "sample": 1, "status": "fail", "reason": "failed tests: tiny_periods, random_traffic; AssertionError: cycle 9 (cnt=1 en=1 period=0 duty=3): wrap 0, expected 1"}
+{"task_id": "t_04e02676c4", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_04e02676c4", "sample": 3, "status": "pass", "reason": ""}
+{"task_id": "t_178068dca0", "sample": 0, "status": "fail", "reason": "failed tests: shift_left_then_right, priority, random_traffic; AssertionError: cycle 2: sout 1 (dir=0), expected 0"}
+{"task_id": "t_178068dca0", "sample": 1, "status": "fail", "reason": "failed tests: shift_left_then_right, priority, random_traffic; AssertionError: cycle 2: sout 1 (dir=0), expected 0"}
+{"task_id": "t_178068dca0", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_178068dca0", "sample": 3, "status": "pass", "reason": ""}
+{"task_id": "t_0487b342a0", "sample": 0, "status": "fail", "reason": "failed tests: one_byte_decodes, data_changes_while_busy, start_ignored_while_busy, back_to_back, reset_mid_frame, random_traffic; AssertionError: cycle 11: tx 1, expected 0"}
+{"task_id": "t_0487b342a0", "sample": 1, "status": "fail", "reason": "failed tests: one_byte_decodes, data_changes_while_busy, start_ignored_while_busy, back_to_back, reset_mid_frame, random_traffic; AssertionError: cycle 11: tx 1, expected 0"}
+{"task_id": "t_0487b342a0", "sample": 2, "status": "fail", "reason": "failed tests: one_byte_decodes, data_changes_while_busy, start_ignored_while_busy, back_to_back, reset_mid_frame, random_traffic; AssertionError: cycle 11: tx 1, expected 0"}
+{"task_id": "t_0487b342a0", "sample": 3, "status": "fail", "reason": "failed tests: one_byte_decodes, data_changes_while_busy, start_ignored_while_busy, back_to_back, reset_mid_frame, random_traffic; AssertionError: cycle 11: tx 1, expected 0"}
+{"task_id": "t_034cb053a3", "sample": 0, "status": "compile_error", "reason": "design.v:13: error: zero is not a valid l-value in alu.\ndesign.v:9:      : zero is declared here as wire.\ndesign.v:37: error: zero is not a valid l-value in alu.\ndesign.v:9:      : zero is declared here as wire."}
+{"task_id": "t_034cb053a3", "sample": 1, "status": "compile_error", "reason": "design.v:13: error: zero is not a valid l-value in alu.\ndesign.v:9:      : zero is declared here as wire."}
+{"task_id": "t_034cb053a3", "sample": 2, "status": "compile_error", "reason": "design.v:13: error: zero is not a valid l-value in alu.\ndesign.v:9:      : zero is declared here as wire.\ndesign.v:37: error: zero is not a valid l-value in alu.\ndesign.v:9:      : zero is declared here as wire."}
+{"task_id": "t_034cb053a3", "sample": 3, "status": "fail", "reason": "failed tests: edge_cases, random_values, op_changes_alone; AssertionError: op=1 a=46 b=17: carry 1, expected 0"}
+{"task_id": "t_56ccbc7c41", "sample": 0, "status": "fail", "reason": "failed tests: counts_up"}
+{"task_id": "t_56ccbc7c41", "sample": 1, "status": "pass", "reason": ""}
+{"task_id": "t_56ccbc7c41", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_56ccbc7c41", "sample": 3, "status": "fail", "reason": "failed tests: counts_up"}
+{"task_id": "t_1d2ccd1554", "sample": 0, "status": "pass", "reason": ""}
+{"task_id": "t_1d2ccd1554", "sample": 1, "status": "pass", "reason": ""}
+{"task_id": "t_1d2ccd1554", "sample": 2, "status": "pass", "reason": ""}
+{"task_id": "t_1d2ccd1554", "sample": 3, "status": "pass", "reason": ""}
+{"task_id": "t_0c321ae350", "sample": 0, "status": "pass", "reason": ""}

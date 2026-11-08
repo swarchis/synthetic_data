@@ -1,0 +1,327 @@
+{
+ "seed": "ef_uart",
+ "note": "Area variants for spec-only test-writing suites (scripts/build_variants.py, run_testgen.py --variants). Ranges are line numbers in the golden file; focus texts name features only, never behavior (the spec defines the behavior).",
+ "areas": [
+  {
+   "id": "apb_regs",
+   "title": "the APB register interface",
+   "focus": "Check APB reads and writes of every register address: the bits each register stores and returns, register widths, reset values, and address decoding.",
+   "ranges": [
+    [
+     923,
+     924
+    ],
+    [
+     966,
+     968
+    ],
+    [
+     976,
+     978
+    ],
+    [
+     985,
+     987
+    ],
+    [
+     991,
+     993
+    ],
+    [
+     1000,
+     1003
+    ],
+    [
+     1018,
+     1021
+    ],
+    [
+     1032,
+     1034
+    ],
+    [
+     1153,
+     1171
+    ]
+   ],
+   "spec_sections": [
+    "Ports",
+    "APB writes and reads",
+    "Register map"
+   ]
+  },
+  {
+   "id": "fifos",
+   "title": "the transmit and receive FIFOs",
+   "focus": "Check both FIFOs as software sees them: writing transmit data and reading received data, FIFO levels, full and empty, flushing, the level thresholds, and the FIFO interrupt flags.",
+   "ranges": [
+    [
+     120,
+     232
+    ],
+    [
+     397,
+     408
+    ],
+    [
+     423,
+     428
+    ],
+    [
+     430,
+     434
+    ],
+    [
+     472,
+     473
+    ],
+    [
+     925,
+     925
+    ],
+    [
+     995,
+     996
+    ],
+    [
+     999,
+     999
+    ],
+    [
+     1005,
+     1011
+    ],
+    [
+     1013,
+     1014
+    ],
+    [
+     1017,
+     1017
+    ],
+    [
+     1023,
+     1029
+    ],
+    [
+     1173,
+     1176
+    ]
+   ],
+   "spec_sections": [
+    "FIFOs (TX and RX, 16 entries each)",
+    "APB writes and reads",
+    "Register map",
+    "Interrupts"
+   ]
+  },
+  {
+   "id": "baud_tx",
+   "title": "the baud tick generator and the transmitter",
+   "focus": "Check the baud ticks from the prescaler and how the transmitter sends frames on tx: data length, parity, stop bits, the idle level, and when frames start and end, for every setting the spec allows.",
+   "ranges": [
+    [
+     389,
+     395
+    ],
+    [
+     410,
+     421
+    ],
+    [
+     480,
+     503
+    ],
+    [
+     682,
+     843
+    ],
+    [
+     971,
+     972
+    ],
+    [
+     981,
+     983
+    ]
+   ],
+   "spec_sections": [
+    "Baud ticks",
+    "Transmitter",
+    "Register map"
+   ]
+  },
+  {
+   "id": "rx_path",
+   "title": "the receive path",
+   "focus": "Check how the receiver takes data from its input: the input selection (loopback, glitch filter, plain input), frame detection and bit sampling, data length and parity, and the received data that reaches the RX FIFO.",
+   "ranges": [
+    [
+     31,
+     44
+    ],
+    [
+     46,
+     80
+    ],
+    [
+     82,
+     118
+    ],
+    [
+     371,
+     387
+    ],
+    [
+     436,
+     442
+    ],
+    [
+     444,
+     444
+    ],
+    [
+     449,
+     451
+    ],
+    [
+     508,
+     553
+    ],
+    [
+     555,
+     559
+    ],
+    [
+     570,
+     579
+    ],
+    [
+     582,
+     619
+    ],
+    [
+     630,
+     635
+    ],
+    [
+     637,
+     647
+    ],
+    [
+     649,
+     650
+    ],
+    [
+     652,
+     656
+    ],
+    [
+     670,
+     671
+    ],
+    [
+     676,
+     677
+    ],
+    [
+     973,
+     975
+    ]
+   ],
+   "spec_sections": [
+    "Receiver",
+    "Glitch filter",
+    "Register map"
+   ]
+  },
+  {
+   "id": "rx_events",
+   "title": "receive errors and events",
+   "focus": "Check the receiver's error and event flags: parity and framing errors, received-data match, break detection, overrun, and the receive timeout.",
+   "ranges": [
+    [
+     443,
+     443
+    ],
+    [
+     445,
+     448
+    ],
+    [
+     453,
+     470
+    ],
+    [
+     474,
+     475
+    ],
+    [
+     554,
+     554
+    ],
+    [
+     560,
+     569
+    ],
+    [
+     580,
+     581
+    ],
+    [
+     620,
+     629
+    ],
+    [
+     636,
+     636
+    ],
+    [
+     648,
+     648
+    ],
+    [
+     651,
+     651
+    ],
+    [
+     657,
+     669
+    ],
+    [
+     672,
+     675
+    ],
+    [
+     984,
+     984
+    ],
+    [
+     990,
+     990
+    ]
+   ],
+   "spec_sections": [
+    "Receiver",
+    "Receive timeout",
+    "Interrupts",
+    "Register map"
+   ]
+  },
+  {
+   "id": "interrupts",
+   "title": "the interrupt registers",
+   "focus": "Check the raw interrupt status, masking, clearing, the masked status and the interrupt output, for every interrupt source.",
+   "ranges": [
+    [
+     1036,
+     1106
+    ]
+   ],
+   "spec_sections": [
+    "Interrupts",
+    "Register map"
+   ]
+  }
+ ]
+}

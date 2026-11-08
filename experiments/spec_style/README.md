@@ -97,3 +97,68 @@ rules but are not spelled out.
 **Confound (conservative):** the starting skeleton was fixed between the two arms (the table arm's skeleton
 treated SASC's active-low `rst` as active-high and idled `rxd_i` at 0; the prose arm's was correct). The prose
 arm had the better skeleton and still scored lower, so this does not explain the drop.
+
+## Follow-up: rules-only specs for six more chips (2026-11-07)
+
+Question: does the SASC result carry over? Rules-only specs (`designs/<seed>/spec_rules.md`, written to
+`RULES_STYLE.md`) were made for six chips where Terra scored 75 to 100% with the original specs: ef_gpio8, oc_spi,
+ef_i2s, apb_intc, ef_tmr32 and ef_psram. Each was drafted by one agent from the RTL and the original spec, then
+reviewed against the RTL rule by rule by a second agent (logs: `rules_logs/<seed>_draft.md`).
+
+### Validation
+
+- **Harness:** `model_check.py` (with `model_test.py`) compares any cycle model with the golden RTL on the hidden
+  checker's own stimulus (the seed's diff.json drivers and random seeds, at default parameters; `--salt` for fresh
+  stimulus). Interface for readers: `MODEL_INTERFACE.md`. The checker restarts the clock at each run, which gives
+  the RTL one extra edge before cycle 0; the harness passes that edge to the model. Self-test: the verified oc_spi
+  spec-check model matches (599,868 values, 0 mismatches) and a deliberately broken one does not.
+- **Independent readers:** 3 fresh agents per spec, each given only the spec and the interface note, wrote models
+  (`models/rules/`). All 18 matched their RTL on the hidden stimulus and two fresh stimuli: 27,534,432 values
+  compared, 0 mismatches (`reader_checks/`, script `check_readers.sh`).
+- **Reader notes:** the 397 assumptions and gaps the readers listed were triaged against the RTL, and each proposed
+  fix was challenged. One fix: oc_spi now states that a register keeps its value unless a rule changes it (all
+  three readers had assumed so). Everything else was stated, the only reasonable reading, or about undefined
+  values before the first reset.
+- **Side effect:** checking every rule against the RTL found 15 errors in four released specs (ef_tmr32 7,
+  ef_i2s 3, apb_intc 2, ef_gpio8 3). They were fixed in `designs/<seed>/spec.md` and every task copy, and the old
+  failing suites they could have affected were re-audited: no reported score changed
+  (`results/testgen_failure_audit.md`).
+
+### Result
+
+Same chips, same 40 hidden bugs per chip (identical mutants.json), 13 suites per chip and model; the original arm
+is the reported runs (`results/reported_runs.json`), the rules arm is `rules_runs.json`. From
+`python3 experiments/spec_style/compare_arms.py experiments/spec_style/rules_runs.json`
+(strict mean / partial mean / suites passing golden):
+
+| Chip | Terra original | Terra rules-only | Luna original | Luna rules-only |
+|---|---|---|---|---|
+| ef_gpio8 | 100.0 / 100.0 / 13 | 100.0 / 100.0 / 13 | 23.7 / 31.3 / 4 | 51.5 / 51.5 / 7 |
+| ef_i2s | 92.7 / 92.7 / 13 | 94.0 / 94.0 / 13 | 14.6 / 50.0 / 3 | 0.0 / 19.4 / 0 |
+| apb_intc | 91.7 / 91.7 / 12 | 100.0 / 100.0 / 13 | 0.0 / 34.6 / 0 | 71.9 / 71.9 / 10 |
+| ef_tmr32 | 77.7 / 90.6 / 11 | 99.6 / 99.6 / 13 | 5.0 / 26.3 / 1 | 34.2 / 34.2 / 5 |
+| ef_psram | 75.6 / 82.7 / 10 | 90.0 / 90.0 / 12 | 27.7 / 27.7 / 4 | 7.1 / 8.7 / 1 |
+| oc_spi | 100.0 / 100.0 / 13 | 91.2 / 91.2 / 12 | 6.9 / 19.0 / 1 | 0.0 / 0.0 / 0 |
+| **pooled (78 suites)** | **89.6** | **95.8** | **13.0** | **27.5** |
+
+Pooled strict difference (permutation test shuffling the arm labels within each chip; stratified bootstrap 95%
+interval): Terra +6.2 points (0.0 to +12.6, p = 0.06); Luna +14.5 points (+4.9 to +23.9, p = 0.01).
+**The rules-only specs did not make these chips harder.** Both models scored higher overall; Luna dropped only on
+ef_i2s, ef_psram and oc_spi. Cost: $5.73 counted at twice list price (Terra $5.07, Luna $0.66).
+
+**Audit:** every failing suite of the rules arm was audited (`results/testgen_failure_audit.md`): all 45 are the
+models' own mistakes, 0 spec defects. Terra's two (both challenged): an answer with no tests at all (ef_psram) and a
+typo that crashed its own reference model (oc_spi). Luna's 43, checked at their first mistake: its own bookkeeping
+(often using values from after an edge where a rule uses the values before it), misread rules, wrong derived
+timing, and coding errors. 11 more Luna suites were rejected for banned names (getattr, hasattr, __import__).
+
+**Reading (not tested):** on SASC, the summaries that the prose dropped gave away derivations through several
+interacting counters (no ticks with div1 = 0 from reset; no simple bit-period formula). On these bus peripherals
+the consequences are short (a two-flop delay, a one-cycle pulse, a prescaler period), and the rewrites, checked rule
+by rule, were more precise than the original specs, four of which had errors. So leaving consequences out makes a
+task hard only where working them out takes many interacting steps (SASC, UART, I2C, AC'97); for typical
+register-level peripherals a precise rules-only spec is simply a good spec.
+
+**Confounds:** the original runs of oc_spi and ef_psram used the old test skeleton (wrong reset polarity), the
+rules runs the fixed one; four original specs had errors that the rules-only versions do not (re-audits found they
+changed no reported score); the arms ran on different days (5 to 6 vs 7 November).

@@ -1,0 +1,19 @@
+model      openai:gpt-6-luna (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      86.2% mean over 2 suites (strict: 0 unless the suite passes golden)
+partial    86.2% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 2
+cost       $0.0174 (prices in/out per 1M: $0.2 / $1.0)
+
+by area (strict mean; partial mean; each suite strict/partial; mutants)
+  oc_i2c/bit_commands  87.5%   87.5%   0.88/0.88                          40
+  oc_i2c/bit_timing  85.0%   85.0%   0.85/0.85                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       2/2
+  const_change     14/17
+  delete_stmt      13/16
+  drop_not         9/9
+  invert_if        10/10
+  logic_flip       7/8
+  signal_swap      14/18

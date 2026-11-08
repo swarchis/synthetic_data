@@ -1,0 +1,2827 @@
+{
+ "created": "2026-11-07T15:18:30",
+ "train_seeds": [
+  "alu",
+  "counter",
+  "edge_detector",
+  "priority_encoder",
+  "pwm",
+  "shift_reg",
+  "uart_tx"
+ ],
+ "heldout_seeds": [
+  "fifo",
+  "traffic_light",
+  "rr_arbiter"
+ ],
+ "task_types": [
+  "bugfix",
+  "multibug",
+  "complete",
+  "module"
+ ],
+ "train_tasks": [
+  {
+   "task_id": "t_017c35312a",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_422b5bc9a7",
+   "seed": "counter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_05599fe390",
+   "seed": "edge_detector",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_037d6c02fa",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_00bd5a12fe",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_145940f1ac",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_03a77b87e7",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_018d7365d6",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_462a9bb346",
+   "seed": "counter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_1c2e77ef90",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_08ca3ee4e6",
+   "seed": "priority_encoder",
+   "task_type": "module"
+  },
+  {
+   "task_id": "t_04e02676c4",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_178068dca0",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0487b342a0",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_034cb053a3",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_56ccbc7c41",
+   "seed": "counter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_1d2ccd1554",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_0c321ae350",
+   "seed": "priority_encoder",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_099b1ae085",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_1ba0749a4c",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0b063ffb9c",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_046c8e003c",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_5a21b7d8b8",
+   "seed": "counter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_26bd78646a",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_127a07434b",
+   "seed": "priority_encoder",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_09c7155d70",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_225e16f761",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0b8351ed55",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_0a307c445b",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8b998521c9",
+   "seed": "counter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3072b71901",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_161dcadcb0",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_0dcd8659dc",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_26892ec5cd",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0f7cb5b51c",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_10d052de59",
+   "seed": "alu",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_8d85913c1f",
+   "seed": "counter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_33ae5c7abb",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_22521b0843",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_1028d3680d",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_2838ac2676",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_1751b7cc8f",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_155acc61fb",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_b4442db040",
+   "seed": "counter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3480bcb1ef",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_26c145c3d2",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_189d3f6609",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_30fe309174",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_184edb6f59",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_20bbc0e10b",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_be50876eeb",
+   "seed": "counter",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_36748ace78",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_2b062bf188",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_1f01136573",
+   "seed": "pwm",
+   "task_type": "module"
+  },
+  {
+   "task_id": "t_3fbe37ee10",
+   "seed": "shift_reg",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_1d0d43974a",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_263aff32dc",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_e65658925a",
+   "seed": "counter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_3d980dfc3c",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_376f919957",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_1f687fb229",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_406fb21906",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_21c837b393",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_2801935937",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_ed6c576cf0",
+   "seed": "counter",
+   "task_type": "module"
+  },
+  {
+   "task_id": "t_4027bd783f",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_4172537e43",
+   "seed": "priority_encoder",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_224bd94bba",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_4086324eb1",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_236ea020b7",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_2b191a94fe",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_416d8a09f5",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_4b97062760",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_260e6b9aca",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_4e9e9fba87",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_2ad9936778",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_2d331e4845",
+   "seed": "alu",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_419a4fcd63",
+   "seed": "edge_detector",
+   "task_type": "module"
+  },
+  {
+   "task_id": "t_5485e062a8",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_270d172eb3",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_503c38fefa",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_2b68aa62f8",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_2d54f9ae8b",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_427be413b3",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_57af0a73f5",
+   "seed": "priority_encoder",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_28931f7c84",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_5d80000a1a",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_2f6761c262",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_2eadace5ef",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_43452657e8",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_66f63bb3d2",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_2c0930353e",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_5fed51e4aa",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3128f170aa",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_320b51e0f7",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_48fa6967bb",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_702bd31b5d",
+   "seed": "priority_encoder",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_34f9395c4d",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_623395f69d",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_35e4652ce0",
+   "seed": "uart_tx",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_3323d133b3",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_49583bb90e",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7be370bd99",
+   "seed": "priority_encoder",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3a7aecb200",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_656c0672d4",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_36b6e4966e",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_44b48b86b4",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_4c26060d83",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7d11d71792",
+   "seed": "priority_encoder",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_455b917922",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_6589e58834",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_383131de10",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_478e520d9c",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_688a4a90bc",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_894be07e7a",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_4816dbda97",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_6e1ffcfc56",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_3a183c398c",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_4cb7d246e3",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_7b26d9d5f7",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_8addf75c81",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_4a2209965d",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_7c0c04014d",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_3d5e98d2c8",
+   "seed": "uart_tx",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_4e301e3b18",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7bc9be6ced",
+   "seed": "edge_detector",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_931adf6d78",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_54fc2c81c1",
+   "seed": "pwm",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_80f5d2b470",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_3df0e4576f",
+   "seed": "uart_tx",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_513bc41430",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_7ea1600b7f",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9374efa646",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_5622dfd9be",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_8648ab4044",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3f7de58a19",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_545152c1ec",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_84cc197941",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a6046ffd97",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_56af67dbcc",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_87a4259bfe",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_43e07d7d9b",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_593cb8d9ca",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8661fd9ddd",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_a61198beff",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_576512d0e7",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8f6eeafad2",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_45a911dcc6",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_6016b0b88f",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8a0fd81d0a",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a9629059ea",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_5e412fa72c",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_96bb2cff14",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_4701271d88",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_672e9fde73",
+   "seed": "alu",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_8ebec4fbfa",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_afa393be2b",
+   "seed": "priority_encoder",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_6060ef0672",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_a21d06a1f4",
+   "seed": "shift_reg",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_4873d276f4",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_69c42f2665",
+   "seed": "alu",
+   "task_type": "module"
+  },
+  {
+   "task_id": "t_95e6153c18",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_b28d569bb0",
+   "seed": "priority_encoder",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_739c13f596",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_aa7893e3ce",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_4d393c2d7c",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_7036b0ee03",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9921746346",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_b5292a07d6",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_76ba0acec7",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_ae5b1c1937",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_53d1b0c0ae",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_72483d80b8",
+   "seed": "alu",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_a218b1b719",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_c4e75b791c",
+   "seed": "priority_encoder",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_77bf0919b8",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_ba2e5c847a",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_570c29074e",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_73236adce8",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a61fc00871",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_dcade51036",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_7e035e72cf",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_ba49491ebb",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_57c3c329f6",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_735720a791",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_ac4b448b72",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_deecd2b145",
+   "seed": "priority_encoder",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_88879a18d0",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_bd7ce3f7c9",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_58235d234a",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7714bd7132",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_b2dcf7ba3a",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e8fc497e8c",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_8d5f278c34",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c212737587",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_5b55545cc8",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_77daef936b",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_b57703b867",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_ee2ae9ca56",
+   "seed": "priority_encoder",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_8e8a3b3153",
+   "seed": "pwm",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_c26bca7e67",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_5bd31ea724",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_781c17aada",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_bc4f075d62",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_f19a7733dc",
+   "seed": "priority_encoder",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_90905ac1a7",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_d16f48f4f6",
+   "seed": "shift_reg",
+   "task_type": "module"
+  },
+  {
+   "task_id": "t_63e1ce6785",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_78f8dd1e2a",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_be20437187",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fb19c47ae0",
+   "seed": "priority_encoder",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_93915f873c",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d4ecdc2fae",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_64b760fbdd",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7c795f0d70",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_c8dc70c5c3",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_fd4c1830fb",
+   "seed": "priority_encoder",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_96482b705f",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d6e775f22a",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_654861981b",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7d3299b9a4",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c9f56acefb",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_987e71d94e",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_d7c3465699",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_67e4a05cec",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7e979290c6",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_cca9fee3e4",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9a1ee3ae47",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d82c8fafbe",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_6b13cbca29",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_81da584842",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d631460f7a",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_a4ab0e8f40",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_df2b61eab5",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_7141089ff7",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_8382775ae3",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e4782a1791",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_ac27cde2b2",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e4b5503927",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_73f6d1608d",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_864967c68c",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_e5da48caf0",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_b3565db73d",
+   "seed": "pwm",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_e811f82386",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_79ee37b9cc",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8a91fc01f3",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e7b2d36d84",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_b89acc4c64",
+   "seed": "pwm",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_ebbe607277",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_7b96690f31",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_8bcc304328",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e8018b546a",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_c3c0d472d9",
+   "seed": "pwm",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_ed5a0461e9",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7c2c7e633f",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8d5ab3fb60",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e8c8df02ca",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_c52f5b0d00",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_efb5e2ec6b",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7f6d82c37c",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_988e195e80",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_f21ff77141",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c8616ddf17",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f17aec779e",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_85719f5673",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9a9f8d5e52",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f33b6b2f5f",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_ce34848416",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f86ec7f858",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_858abcbb4c",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9afd520c07",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_f36e644aef",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d1b765ed99",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_fc4498af4c",
+   "seed": "shift_reg",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_85b96732f9",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a9345baaaf",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f8699ab769",
+   "seed": "edge_detector",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_dd3b171463",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fd073cf432",
+   "seed": "shift_reg",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8c3f279b7e",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_b958cbb148",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fff20d9485",
+   "seed": "edge_detector",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_dfd966c271",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8d5ff3bf45",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_bef5f1bbbe",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_eabd297084",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_9255a16543",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_d3f8ec4e75",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_eb4202165b",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_95dd776923",
+   "seed": "uart_tx",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_d40a022b10",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_ecbd24791a",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_986ed93358",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_d5ef01c465",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f7c2f7845c",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9a64b008a7",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_d8f10d756b",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fbd5ec71d0",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9a9d2d212d",
+   "seed": "uart_tx",
+   "task_type": "module"
+  },
+  {
+   "task_id": "t_d9a415f38e",
+   "seed": "alu",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_fbf3e27081",
+   "seed": "pwm",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9c42e4ea89",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e23a71983e",
+   "seed": "alu",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_fe4544e151",
+   "seed": "pwm",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_a258c0357e",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_ede6978c61",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a6aac0376b",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f135e0e187",
+   "seed": "alu",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a704a197a0",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f6a5539361",
+   "seed": "alu",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_a793f2db7c",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_b77e30a023",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_bd58c1410c",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_be12d9b650",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c3405b2c02",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c7195c8a19",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c8872e5c6f",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_cacc148e39",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_cfbab27765",
+   "seed": "uart_tx",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_cfe0eaa76c",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d072dbcc10",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d1c7953fd7",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d366e39d76",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d3ee7cdee0",
+   "seed": "uart_tx",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_dd3bebaf17",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_ddd8313ae4",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e07895668a",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_e311ca9002",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_e320eabde6",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e3e463c06a",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e639268aed",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e86f13cc3a",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_eb3689e0ae",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_ebc2e57678",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_ef4510633c",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_f09a7ccd27",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f524c13c41",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fab4975ece",
+   "seed": "uart_tx",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_ff03cf27ad",
+   "seed": "uart_tx",
+   "task_type": "bugfix"
+  }
+ ],
+ "heldout_tasks": [
+  {
+   "task_id": "t_018a362ca9",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_048538247c",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0100268a21",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0711e3f8e1",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0a5d23e5ad",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_02eb94edaf",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_07d13b0fa8",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0cb9e6af2e",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_05a0761c20",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0832f5950f",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_134e760570",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_06ac032c5b",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0b6502e4f0",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_15218df4b2",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0788f23193",
+   "seed": "traffic_light",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_0bd388e20a",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_16bdad28e9",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0afab74fd0",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_0f91c8138a",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_1efcccb053",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_0d9ceb7782",
+   "seed": "traffic_light",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_12a0cc7f48",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_2ccd60c89b",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_12daab0813",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_13798a71b3",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_2d0f00867e",
+   "seed": "rr_arbiter",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_13eee2aecd",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_13e08e0067",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_2ef6f81199",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_1cfa402e09",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_146938b0da",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_318344a92b",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_22465167ee",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_150b3a93fc",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_3302b98262",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_25106aab98",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_15ee782797",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3cf7e8bf33",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_25e54760e3",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_18ff861865",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_42b1c7857f",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_28f1b66139",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_1d88190be0",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_46f1a2f206",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_2903983203",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_24193b0207",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_4c99c2bc02",
+   "seed": "rr_arbiter",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_2fa6cd5e07",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_284dd6438b",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_4ef7492a8c",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_312c2f20cd",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_2f26b2bd60",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_535f60d4e9",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_31d28ee318",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_328b0e0fb5",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_5a1c3d236a",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_320b7278f3",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3855ce305b",
+   "seed": "fifo",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_5c69969963",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_32a4b4de4b",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_39583a6866",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_60e9e6073a",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_366c57cec8",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3a9d01b219",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_6284893996",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_39635fc222",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3f442b7c13",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_62a672a34b",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_3966ae73dd",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_4125a3cffa",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_62f74d2d59",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3bb580b6cd",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_48cbd90fea",
+   "seed": "fifo",
+   "task_type": "module"
+  },
+  {
+   "task_id": "t_6d9b4ca9f3",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3bb60c3356",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_4a898d6621",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7079d041e7",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3ec884cbef",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_4f8340bf4d",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_79be3728a9",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_3f0e312be9",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_510d6d8758",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7a53324b1a",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_3fc7995def",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_5eb8c1d8f6",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_8311b077fd",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_41d177c00b",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_5f809185c6",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_838edaa6dd",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_46ac106087",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_5f9950a3b7",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_870d178ecc",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_46f41712ab",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_6d413698f9",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9776f47ec6",
+   "seed": "rr_arbiter",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_488bcb0312",
+   "seed": "traffic_light",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_70d57c3b00",
+   "seed": "fifo",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_9b7e6862f7",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_48a7508475",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_76e0178903",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9c85a38f9e",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_494ebd8d65",
+   "seed": "traffic_light",
+   "task_type": "module"
+  },
+  {
+   "task_id": "t_7880efa2d0",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9f98795933",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_510d202f44",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_79c9b674ae",
+   "seed": "fifo",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_a0ea1838fa",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_530281ab98",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7e01fcfad9",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a6db7af2e0",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_596ddae026",
+   "seed": "traffic_light",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_88dac73eb8",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_a7bcdc5155",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_5b55d35565",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_8ad4511c68",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a7d2cf50c3",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_61de28e15c",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8b501302f3",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a9eeb8d3ca",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_63bd72ef16",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8bb78414c3",
+   "seed": "fifo",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_ac35508657",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_6eb0aa44f7",
+   "seed": "traffic_light",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_90194f9394",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_b9ddbe3192",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_6f4c3fe43c",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_9126e65122",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_bd080c477f",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_6f92d79903",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_991ec7ff76",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_c0e4ccd4d5",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_75b6bb892a",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9b5e76ee21",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c7d80b5ab1",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_7824d43b5b",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_9d9a38819d",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c9fcf8e7b6",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7899c5b4bb",
+   "seed": "traffic_light",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_9f18ed71ee",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d8a1dca89e",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_799e9bdc7d",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a098187bbc",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d9de5832f6",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_7b5c3e01e7",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_a484168c18",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_db7e0af493",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_7d17bf466f",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_afd49257fd",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_dd7e4216ec",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_7d4938a2cf",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_b465ef52ad",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_de322cec40",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_81f9644eff",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c199345fe3",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_e18cfb4c67",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_83476786ef",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c2b319535f",
+   "seed": "fifo",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_e8cd507cf8",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_8b7d5c910c",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c4e96b0507",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f339dac084",
+   "seed": "rr_arbiter",
+   "task_type": "module"
+  },
+  {
+   "task_id": "t_8d854fdb83",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_c5faefa007",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f35d1c34ef",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8e222b5ba7",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_ce0dd3d4e3",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f6426e543e",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_8eae1e1a61",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d35840d450",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fb7c1c191d",
+   "seed": "rr_arbiter",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_912b5d59c6",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d4e54b5eb7",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fe9cf891e5",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_918051998c",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_d5e3a1f56c",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fee8bb3609",
+   "seed": "rr_arbiter",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_92c975af4a",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d6f4985cd0",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_9490c6c858",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d7310cb8f7",
+   "seed": "fifo",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_96cf7288e4",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d7a6840a38",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_97d62b6bda",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d91bc27b64",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_9840e255d8",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d9bfb38de0",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_a04716f78d",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e020b841fc",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a3ba79e9c4",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_e08b292177",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a5d6326f0d",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_e2a59eab87",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a66000c426",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f360d84b57",
+   "seed": "fifo",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_a7f10b11ee",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fe9535ac12",
+   "seed": "fifo",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_a9800f13d0",
+   "seed": "traffic_light",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_b05527b913",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_b581ad04f2",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_b78a52b821",
+   "seed": "traffic_light",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_be3d1728da",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c1dd980e1d",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c5e633b9d7",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c602cee6d5",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_c7be0ec356",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_ceab387a0f",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d07e47265b",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_d3422b9915",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d39702ea35",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d40276909f",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d4da070c40",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_d800dc9144",
+   "seed": "traffic_light",
+   "task_type": "complete"
+  },
+  {
+   "task_id": "t_de5242f74b",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_e21619f29c",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_e49c0355a5",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_ec2fc80176",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_ec7a24d02c",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  },
+  {
+   "task_id": "t_f7c45db3ab",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_f80d332ebf",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fc8027a608",
+   "seed": "traffic_light",
+   "task_type": "bugfix"
+  },
+  {
+   "task_id": "t_fd3f6cb8a2",
+   "seed": "traffic_light",
+   "task_type": "multibug"
+  }
+ ]
+}

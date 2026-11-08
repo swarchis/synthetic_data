@@ -1,6 +1,6 @@
 # apb_intc: APB interrupt controller
 
-Collects up to `NUM_SRC` interrupt requests, picks the most urgent one, and signals a processor through `irq` / `irq_id`. Software configures it and handles interrupts over an APB3 slave port, using a claim/complete handshake: reading CLAIM takes ownership of the best interrupt; writing its ID back to CLAIM releases it.
+Collects up to `NUM_SRC` interrupt requests, picks the most urgent one, and signals a processor through `irq` / `irq_id`. Software configures it and handles interrupts over an APB3 slave port, using a claim/complete handshake: reading CLAIM takes ownership of the interrupt `irq` is reporting; writing its ID back to CLAIM releases it.
 
 The design is one file with these modules: `apb_intc` (top), `intc_apb_if` (APB protocol), `intc_sync` (input synchronizer), `intc_pending` (pending-bit logic), `intc_prio_select` (priority selection), and `intc_regs` (registers and address decode). Their behavior together is specified below; tests only use the top-level ports.
 
@@ -37,7 +37,7 @@ A transfer has two cycles:
 1. **Setup:** PSEL = 1, PENABLE = 0.
 2. **Access:** PSEL = 1, PENABLE = 1. Because PREADY is always 1, every access cycle completes the transfer.
 
-During the access cycle of a read, PRDATA shows the register value and PSLVERR shows the error status, combinationally. In every other cycle (idle, setup, or any write), PRDATA is 0 and PSLVERR is 0. A write, and any side effect of a read, takes effect on the rising edge that ends the access cycle. PADDR, PWRITE, and PWDATA are only looked at during the access cycle.
+During the access cycle of a read, PRDATA shows the register value and PSLVERR shows the error status, combinationally. During the access cycle of a write, PRDATA is 0 and PSLVERR shows the error status. In every other cycle (idle or setup), PRDATA is 0 and PSLVERR is 0. A write, and any side effect of a read, takes effect on the rising edge that ends the access cycle. PADDR, PWRITE, and PWDATA are only looked at during the access cycle.
 
 ## Errors
 
@@ -105,4 +105,4 @@ While a source is in service it is not eligible, but it can still become pending
 
 ## Reset
 
-On a rising edge with PRESETn = 0, every register, pending flag, in-service bit, and synchronizer flip-flop becomes 0 (GEN = 0, all priorities 0). APB inputs are ignored during reset.
+On a rising edge with PRESETn = 0, every register, pending flag, in-service bit, and synchronizer flip-flop becomes 0 (GEN = 0, all priorities 0). APB transfers change no state during reset.

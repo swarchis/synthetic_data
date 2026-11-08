@@ -52,7 +52,7 @@ The file contains: `EF_I2S_APB` (top: APB registers, interrupts, input synchroni
 
 ## Serial clock and word select
 
-Three registers, updated only while EN = 1 (with EN = 0 they all hold):
+Four registers, updated only while EN = 1 (with EN = 0 they all hold):
 
 - `prescaler` (8 bits, reset 0): on each edge, if it is 0 it loads PR, otherwise it decrements.
 - `sck` (reset 0): on each edge where `prescaler` = 0, it toggles. So each half-period of `sck` is PR + 1 clocks.
@@ -72,7 +72,7 @@ The receiver works on `sd`, `ws` and `sck` and keeps these registers (reset valu
 - If `sck_rise`: `sr` becomes `{sr[30:0], sd}`.
 - `sample`: if LEFT_JUSTIFIED = 1 and `ws_pulse`, it becomes `sr`; else if LEFT_JUSTIFIED = 0 and `ws_dly_pulse`, it becomes `sr`; otherwise it holds.
 - `first` becomes 1 if `ws_pulse` OR `ws_dly_pulse` (and then stays 1).
-- `rdy` becomes (LEFT_JUSTIFIED ? `ws_pulse` : `ws_dly_pulse`) AND `first`. So the first such pulse after reset produces no `rdy`.
+- `rdy` becomes (LEFT_JUSTIFIED ? `ws_pulse` : `ws_dly_pulse`) AND `first`. So the pulse that sets `first` produces no `rdy`.
 
 The receiver runs whether or not EN = 1; it only sees `sck` and `ws` change while EN = 1.
 
@@ -81,17 +81,17 @@ The receiver runs whether or not EN = 1; it only sees `sck` and `ws` change whil
 `rdy` = 1 marks a new `sample` (from the edge before). In that cycle:
 
 - `current_channel` is `10` (left) if LEFT_JUSTIFIED equals NOT `ws`, and `01` (right) otherwise, using `ws` in that cycle. A sample is **selected** when `current_channel` AND CHANNELS is nonzero.
-- The processed value is `value = (sample >> (32 - SAMPLE_SIZE)) | sign`, where `sign` = SIGN_EXTEND ? ({32{sample[31]}} << SAMPLE_SIZE) : 0. Both shifts are on 32-bit values with the shift amount taken as an unsigned 32-bit number, so a shift by 32 or more gives 0: SAMPLE_SIZE = 0 gives `value` = `sign` = 0, and SAMPLE_SIZE above 32 gives a `sample` part of 0 and a `sign` part of 0.
+- The processed value is `value = (sample >> (32 - SAMPLE_SIZE)) | sign`, where `sign` = SIGN_EXTEND ? ({32{sample[31]}} << SAMPLE_SIZE) : 0. Both shifts are on 32-bit values with the shift amount taken as an unsigned 32-bit number, so a shift by 32 or more gives 0: SAMPLE_SIZE = 0 gives `value` = `sign`, and SAMPLE_SIZE above 32 gives a `sample` part of 0 and a `sign` part of 0.
 - If FIFO_EN = 1 and the sample is selected, `value` is written to the FIFO at the end of the cycle.
 
 ## FIFO (16 entries of 32 bits)
 
-The FIFO has a read pointer, write pointer, a 4-bit level and full / empty flags (reset: empty, level 0). Per clock, with write = the FIFO write above, read = a RXDATA read cycle:
+The FIFO has a read pointer, write pointer, a 4-bit level and full / empty flags (reset: both pointers 0, empty, level 0). Per clock, with write = the FIFO write above, read = a RXDATA read cycle:
 - write only (and not full): store, advance the write pointer, level + 1; becomes full when the next write position equals the read position;
 - read only (and not empty): advance the read pointer, level - 1; becomes empty when the next read position equals the write position;
 - write and read in the same cycle: both pointers advance and level / flags stay as they are (even if the FIFO was empty).
 
-These cases are decided on the *accepted* write (write requested and the FIFO not full) and the *raw* read request (the read is not blocked when empty). So an accepted write together with a read on an **empty** FIFO advances both pointers and leaves the FIFO empty (the written word is lost); a write together with a read on a **full** FIFO is a read only (the write is dropped). A write is accepted only when the FIFO is not full. The level is 4 bits wide, so a **full FIFO reports level 0**. A flush (RX_FLUSH = 1) resets pointers, level and flags to empty on the next edge, overriding any read or write in that cycle. RXDATA is always the entry at the read pointer (undefined for an entry never written).
+These cases are decided on the *accepted* write (write requested and the FIFO not full) and the *raw* read request (the read is not blocked when empty). So an accepted write together with a read on an **empty** FIFO advances both pointers and leaves the FIFO empty (the written word is lost); a write together with a read on a **full** FIFO is a read only (the write is dropped). A write is accepted only when the FIFO is not full. The level is 4 bits wide, so a **full FIFO reports level 0**. A flush (RX_FLUSH = 1) resets both pointers to 0 and the level and flags to empty on the next edge, overriding the pointer, level and flag changes of any read or write in that cycle; an accepted write in that cycle still stores its word in the entry at the write pointer. RXDATA is always the entry at the read pointer (undefined for an entry never written).
 
 `level_above` = (level > RX_THRESHOLD) OR full.
 

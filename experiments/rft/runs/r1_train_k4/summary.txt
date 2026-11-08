@@ -1,0 +1,14 @@
+model qwen2.5-coder:7b, temperature 0.7, top_p 0.8, 4 samples per task, set train
+
+design           tasks answers pass rate  pass@k  mixed
+alu                  3      12      8.3%   33.3%      1
+counter              3      12     83.3%  100.0%      1
+edge_detector        3      12     83.3%  100.0%      2
+priority_encoder     3       9     33.3%  100.0%      2
+pwm                  2       8     75.0%  100.0%      2
+shift_reg            2       8     62.5%  100.0%      2
+uart_tx              2       8     12.5%   50.0%      1
+all                 18      69     52.2%   83.3%     11
+
+time: 12.0 s per answer (as measured, including any parallel requests); 248 output tokens per answer; 0 answers cut at the token limit
+grades: pass 36, fail 24, compile_error 9

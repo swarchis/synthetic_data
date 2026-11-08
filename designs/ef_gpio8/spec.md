@@ -40,7 +40,7 @@ The file contains these modules: `EF_GPIO8_APB` (top: APB registers and interrup
 | 0xFF0C | IC | 32 | W | Interrupt clear (not readable: reads return 0xDEADBEEF). |
 | 0xFF10 | GCLK | 1 | RW | Clock-gate enable. In this build the clock gate is a plain wire (no gating macro is defined), so GCLK is stored and read back but has no effect: the logic is always clocked. |
 
-All registers reset to 0.
+All registers except DATAI reset to 0.
 
 ## Input path
 
@@ -65,6 +65,6 @@ RIS has 32 bits. For pin i (0 to 7):
 | 16 + i | `pe[i]` = 1 (rising edge) |
 | 24 + i | `ne[i]` = 1 (falling edge) |
 
-Because bits 0-15 are levels, once `s[i]` is defined one of bits i and 8+i sets on every rising edge.
+Because bits 0-15 are levels, once `s[i]` is defined one of bits i and 8+i sets on every rising edge with PRESETn = 1 at which the same bit of IC is 0.
 
-Each RIS bit sets on any rising edge where its condition is 1, and clears on the edge after a write of 1 to that IC bit: IC holds the written value for one cycle, then returns to 0, and while IC's bit is 1, clearing wins over setting. A bit whose condition is still true sets again on the next edge after IC returns to 0. RIS bits are sticky otherwise: they stay 1 after the condition goes away. MIS = RIS AND IM; IRQ = OR of the 32 MIS bits.
+Each RIS bit sets on any rising edge where its condition is 1, and clears on the edge after a write of 1 to that IC bit: IC holds the written value for one cycle, then returns to 0 unless it is written again, and while IC's bit is 1, clearing wins over setting. A bit whose condition is still true sets again on the next edge after IC returns to 0. RIS bits are sticky otherwise: they stay 1 after the condition goes away. MIS = RIS AND IM; IRQ = OR of the 32 MIS bits.

@@ -1,0 +1,14 @@
+{
+ "oc_i2c/bit_commands#2|master_bit_command_pin_checks": [
+  [
+   "    observed = await capture_lines(dut, 150)",
+   "    observed = await capture_lines(dut, 200)"
+  ]
+ ],
+ "oc_i2c/bit_timing#2|prescaler_paces_bus_steps": [
+  [
+   "    assert all(period == expected_period for period in periods), (",
+   "    assert periods == [37] + [36] * (len(periods) - 1), ("
+  ]
+ ]
+}

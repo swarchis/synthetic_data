@@ -255,7 +255,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
     </div>
     <div class="prose" style="display:grid;gap:12px">
       <p><strong>The gap between models is real.</strong> With 156 suites per model, the 95% confidence interval for Terra's strict score is 65% to 78% and for Luna's is 13% to 23%. The task separates models. On the hardest designs we also ran GPT-6 Astra: 70% on the UART and 54% on the I2C master (5 suites each), far ahead of Terra, and 0% on the AC'97 controller (3 suites, every one failing the correct design). Even the strongest model is far from solving these.</p>
-      <p><strong>Three designs are hard for everyone.</strong> On the UART and the new AC'97 audio controller, only 2 of Terra's 13 suites passed the correct design; their coverage is decent (69% and 54%), but nearly every suite carried at least one wrong check. The I2C master is next: 7 of 13 failed, 6 on the same one-clock detail. The SPI controller is the other extreme: every Terra suite passed and caught every hidden bug. Size and protocol complexity alone do not make a design hard: the I2S receiver, the PSRAM controller and the SASC serial port, added as hard candidates, gave Terra 93%, 76% and 91%. What makes a design hard is the consequences of its rules that the spec implies but does not spell out. We tested that directly; see below.</p>
+      <p><strong>Three designs are hard for everyone.</strong> On the UART and the new AC'97 audio controller, only 2 of Terra's 13 suites passed the correct design; their coverage is decent (69% and 54%), but nearly every suite carried at least one wrong check. The I2C master is next: 7 of 13 failed, 6 on the same one-clock detail. The SPI controller is the other extreme: every Terra suite passed and caught every hidden bug. Size and protocol complexity alone do not make a design hard: the I2S receiver, the PSRAM controller and the SASC serial port, added as hard candidates, gave Terra 93%, 76% and 91%. What makes a design hard is consequences that take several interacting rules to work out, which the spec implies but does not spell out. We tested how much spec style alone matters; see below.</p>
       <p><strong>Small designs are not counted.</strong> On our 10 small designs, suites that ran caught nearly every bug. They are too easy to say anything about frontier models.</p>
       <p><strong>Cost.</strong> About 3 to 4 cents per Terra suite at list price. Grading runs locally and is free.</p>
     </div>
@@ -274,7 +274,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
 
   <section>
     <div class="eyebrow">An experiment</div>
-    <h2>The same chip gets harder when the spec states rules but not their consequences</h2>
+    <h2>Stating only the rules made one chip harder, but not six others</h2>
     <div class="prose" style="display:grid;gap:12px">
       <p>The SASC serial port's spec gave every rule as a register table plus short summaries of what the rules imply ("with this setting the baud generator never ticks"). We rewrote it as datasheet prose: the same rules, no tables, no summaries. Five independent readers (three given the prose, two the tables) each built a model from their spec alone, and every model matched the design exactly (0 mismatches in a million cycles each), so both specs are complete. Same chip, same 40 hidden bugs, same grading:</p>
     </div>
@@ -289,7 +289,43 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
     </div>
     <div class="prose" style="display:grid;gap:12px">
       <p>Every failure was audited and every one was the model's mistake. Luna mostly kept a baud setting that, by the stated rules, never produces a bit clock; the table version said so outright. Terra's failures were the same two derivations each time. Luna's drop is far beyond chance (p = 0.0004); Terra's 13-point drop is not yet significant (p = 0.14).</p>
-      <p><strong>Why it matters:</strong> real datasheets state rules, not every consequence. This gives us a way to make hard tasks on purpose, from designs we already have, while keeping every task fair.</p>
+      <p><strong>Six more chips.</strong> We then rewrote the specs of the GPIO block, SPI master, I2S receiver, interrupt controller, timer and PSRAM controller the same way: every rule kept, no consequences. Three independent readers per spec each built a model from the rules alone, and all 18 matched their design on every one of 27.5 million compared values. Same chips, same 40 hidden bugs each, 13 suites per chip and model:</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Spec shown to the model (6 chips)</th><th>GPT-6.1 Terra</th><th>GPT-6 Luna</th></tr></thead>
+        <tbody>
+          <tr><td>Our original specs</td><td class="num">89.6% (78 suites)</td><td class="num">13.0% (78 suites)</td></tr>
+          <tr><td>Rules only, consequences left to the reader</td><td class="num">95.8% (78 suites)</td><td class="num">27.5% (78 suites)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="display:grid;gap:12px">
+      <p>They did not get harder: both models scored higher (Terra p = 0.06, Luna p = 0.01), and Luna dropped only on the I2S, SPI and PSRAM. All 45 failing suites were the models' own mistakes (Luna's 43 checked at their first mistake); Terra's two were an empty answer and a typo. Our reading, not yet tested: on these peripherals every consequence is short (a two-flop delay, a one-cycle pulse), and the rewrites, checked rule by rule against each design, were more precise than our originals. Leaving consequences out makes a task hard only where working them out takes many interacting steps, as on the SASC baud generator, the UART, the I2C master and the AC'97.</p>
+      <p><strong>A side benefit:</strong> checking every rule against the design found 15 errors in four of our released specs (wrong or inexact summaries, two contradictions, missing rules). All are fixed. We re-audited the 26 failing suites they could have affected; no reported score changed.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">A second experiment</div>
+    <h2>Pointing the model at one part of a hard chip made it easier for Terra, not for Luna</h2>
+    <div class="prose" style="display:grid;gap:12px">
+      <p>To get more hard tasks from the three hardest chips, we split each into six feature areas (for the I2C master: bit commands, bit timing, bus state and arbitration, byte sequencing, the host interface, and the target device) and planted 40 hidden bugs inside each area, keeping only bugs our checks catch. The model sees the same spec plus one paragraph naming the area; that paragraph names features only, never behavior. That gives 18 new tasks. 4 suites per area and model, so 24 per chip:</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Strict score</th><th>I2C</th><th>UART</th><th>AC'97</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-6.1 Terra, one area</td><td class="num">52.3%</td><td class="num">73.1%</td><td class="num">58.5%</td></tr>
+          <tr><td>GPT-6.1 Terra, whole chip</td><td class="num">40.0%</td><td class="num">12.1%</td><td class="num">11.5%</td></tr>
+          <tr><td>GPT-6 Luna, one area</td><td class="num">17.3%</td><td class="num">16.1%</td><td class="num">14.3%</td></tr>
+          <tr><td>GPT-6 Luna, whole chip</td><td class="num">15.8%</td><td class="num">11.5%</td><td class="num">1.9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="display:grid;gap:12px">
+      <p>A focused suite checks less, so Terra writes fewer wrong checks, and the bugs sit where it was told to look. Luna still fails most of its suites on the correct design. For training that is a useful middle band: a Terra-class model passes some suites and fails others on the same task. The UART whole-chip runs used the previous revision of the prompt.</p>
+      <p>All 79 suites that failed on the correct design were audited. None failed because of the area paragraph. Seven touched one false sentence in our I2C spec: it gave the bus speed as if every step took the same time, but the master's own input filter holds its step counter each time it releases the clock, so each bit takes 10 to 28% longer at the speeds we measured. Two Luna suites failed only because of it; corrected, they pass, which lifts Luna's I2C score from 10.1% as run to the 17.3% above. The sentence is fixed, and no earlier result depended on it.</p>
     </div>
   </section>
 
@@ -302,8 +338,10 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
     <div class="facts">
       <div class="fact"><span class="v">170</span><span class="k">failing tests, each traced to a specific model mistake and a specific line of the spec, then rerun to the end</span></div>
       <div class="fact"><span class="v">71</span><span class="k">more failing tests (mostly Luna) checked at their first mistake only, not yet run to the end</span></div>
-      <div class="fact"><span class="v">6</span><span class="k">spec gaps that model failures exposed on the new designs (I2C bus speed limits, an SPI FIFO detail, tiny floating-point results, and on the AC'97 how unknown power-up values behave and one ambiguous sentence). Each was fixed; the AC'97 two did not change any score</span></div>
+      <div class="fact"><span class="v">7</span><span class="k">spec gaps that model failures exposed on the new designs (I2C bus speed limits and its stated bus speed, an SPI FIFO detail, tiny floating-point results, and on the AC'97 how unknown power-up values behave and one ambiguous sentence). Each was fixed; the AC'97 two did not change any score, and the I2C speed sentence changed only Luna's single-area I2C score</span></div>
       <div class="fact"><span class="v">9</span><span class="k">more spec errors caught before any model saw them: by a model of the spec run against the design every clock, and on the AC'97 by the independent reviewers (4)</span></div>
+      <div class="fact"><span class="v">118</span><span class="k">failing tests on the 18 single-area tasks: Terra's patched and rerun, Luna's checked at their first mistake, and every verdict on Terra or against our spec argued again by a second agent</span></div>
+      <div class="fact"><span class="v">15</span><span class="k">errors found later in four released specs, when we rewrote them rule by rule against the design. All fixed; re-auditing the 26 failing suites they could have affected changed no score</span></div>
     </div>
     <p class="callout prose">We had found 12 more gaps in earlier rounds, on the UART (11) and timer (1). On our hardest design, many failures that looked like "the model can't do this" were really "our spec didn't say this." We fixed those before measuring. Most dataset builders never find them, and they end up in training data.</p>
   </section>
@@ -367,7 +405,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
       <table>
         <thead><tr><th>Task</th><th>What the model does</th><th>Count</th></tr></thead>
         <tbody>
-          <tr><td>Spec-only test suite</td><td>Write tests from the spec alone; scored on 40 hidden buggy versions per design</td><td class="num">22 designs</td></tr>
+          <tr><td>Spec-only test suite</td><td>Write tests from the spec alone; scored on 40 hidden buggy versions per design, or per feature area on the three hardest designs</td><td class="num">22 designs, 18 areas</td></tr>
           <tr><td>Bug-catching test</td><td>Write a test that fails on the given buggy design and passes on the correct one</td><td class="num">1,810</td></tr>
           <tr><td>Bug fix</td><td>Find and fix one bug, or 2 to 5 bugs across modules</td><td class="num">1,810</td></tr>
           <tr><td>Complete or write</td><td>Write removed logic, or a whole design from its spec</td><td class="num">342</td></tr>
@@ -384,7 +422,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
     <div class="eyebrow">What we haven't shown yet</div>
     <h2>Open questions, stated plainly</h2>
     <ul class="plain prose">
-      <li><strong>More hard designs.</strong> The verification results rest on 12 realistic designs. Most no longer challenge Terra; the UART, the AC'97 controller and the I2C master do. Bigger designs alone did not make tasks hard; specs that leave consequences to the reader did (see the experiment), which may be the cheaper path. A USB 1.1 device core is mapped but would take two to three weeks to build fairly.</li>
+      <li><strong>More hard designs.</strong> The verification results rest on 12 realistic designs. Most no longer challenge Terra; the UART, the AC'97 controller and the I2C master do. Bigger designs alone did not make tasks hard, and neither did rewriting six specs as rules only or pointing the model at one area of a hard chip (see the experiments); deeply interacting timing does. A USB 1.1 device core is mapped but would take two to three weeks to build fairly.</li>
       <li><strong>Training transfer.</strong> We have not yet trained a model on these tasks and measured it on an outside benchmark. That is the next proof point.</li>
       <li><strong>Reward design.</strong> The strict score is the honest measure but gives sparse reward. The partial score rewards coverage but, used alone as a reward, would not punish wrong checks. A training reward needs both.</li>
       <li><strong>Top model.</strong> GPT-6 Astra has run only on the three hardest designs (5, 5 and 3 suites), so its numbers are rough.</li>
@@ -401,7 +439,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--ru
     </ul>
   </section>
 
-  <footer>rtl-env · Swarchis Kulkarni and Noel Thomas · Test-writing results from runs on 5 to 7 November 2026, 156 suites per model (runs on the nine newest designs used a revision of the prompt that lists the same rules more explicitly). Spec-style experiment and AC'97 runs from 7 November 2026. Bug-fix and CVDP results from 26 October 2026; agent pilot from 10 October 2026. Simulator: Icarus Verilog 12 with cocotb 2.1.</footer>
+  <footer>rtl-env · Swarchis Kulkarni and Noel Thomas · Test-writing results from runs on 5 to 7 November 2026, 156 suites per model (runs on the nine newest designs used a revision of the prompt that lists the same rules more explicitly). Spec-style experiments (SASC, then six more chips), single-area runs and AC'97 runs from 7 November 2026. Bug-fix and CVDP results from 26 October 2026; agent pilot from 10 October 2026. Simulator: Icarus Verilog 12 with cocotb 2.1.</footer>
 </div>
 </body>
 </html>

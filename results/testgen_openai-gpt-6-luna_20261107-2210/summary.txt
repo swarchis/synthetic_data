@@ -1,0 +1,23 @@
+model      openai:gpt-6-luna (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      51.5% mean over 13 suites (strict: 0 unless the suite passes golden)
+partial    51.5% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 7, fails_golden 4, rejected 2
+cost       $0.0898 (prices in/out per 1M: $0.2 / $1.0)
+spec       designs/ef_gpio8/spec_rules.md shown instead of the seed's spec.md (sha256 0a56a4984125)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  ef_gpio8          51.5%   51.5%   FG/0.00 0.97/0.97 FG/0.00 0.95/0.95 0.95/0.95 RJ FG/0.00 0.95/0.95 0.95/0.95 FG/0.00 0.97/0.97 0.95/0.95 RJ 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       36/42
+  compare_flip     14/14
+  const_change     21/21
+  drop_not         27/28
+  invert_if        14/14
+  logic_flip       28/28
+  multi2           21/21
+  multi3           35/35
+  multi4           28/28
+  signal_swap      9/14
+  state_swap       35/35

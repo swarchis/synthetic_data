@@ -1,0 +1,24 @@
+model      openai:gpt-6-luna (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      71.9% mean over 13 suites (strict: 0 unless the suite passes golden)
+partial    71.9% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 10, fails_golden 2, rejected 1
+cost       $0.0893 (prices in/out per 1M: $0.2 / $1.0)
+spec       designs/apb_intc/spec_rules.md shown instead of the seed's spec.md (sha256 a6374b77ecd5)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  apb_intc          71.9%   71.9%   1.00/1.00 0.97/0.97 0.93/0.93 RJ 0.88/0.88 FG/0.00 0.95/0.95 0.95/0.95 FG/0.00 0.95/0.95 0.90/0.90 0.93/0.93 0.90/0.90 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       27/30
+  compare_flip     19/20
+  const_change     20/20
+  delete_stmt      14/20
+  drop_not         30/30
+  invert_if        28/30
+  logic_flip       30/30
+  multi3           40/40
+  multi4           60/60
+  multi5           50/50
+  signal_swap      27/40
+  state_swap       29/30

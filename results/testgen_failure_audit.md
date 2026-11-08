@@ -289,3 +289,95 @@ sentence in our spec** (confirmed by auditor and challenger): the register read 
 said it "keeps" the old value and, in a parenthetical, "then follows the selected register's current contents". The
 hardware freezes the value. Fixed after the run (the sentence now says when it follows and when it is frozen,
 including a reset at the same instant). That suite also fails on the coding error, so the 0/3 does not depend on it.
+
+## Errors in four released specs, found while writing rules-only specs (2026-11-07)
+
+Writing rules-only versions of six specs (experiments/spec_style/README.md) meant checking every rule against the
+RTL line by line. That turned up errors in four released specs. Each was confirmed by a fresh directed simulation
+of the golden RTL (scratch evidence under specfix/; old texts kept in results/_spec_fixes_20261107/), then fixed in
+designs/<seed>/spec.md and in every task copy (575 tasks):
+
+- **ef_tmr32** (7 errors). Missing rule: in one-shot up mode, a tick with TMR = RELOAD - 1 and direction up sets the
+  timer running again, even after a stop. Contradiction: "TMR changes only while TE = 1, only on ticks, and only while
+  the timer is running" against the start rule (a start loads TMR on any start cycle). No priority stated between a
+  start and a tick (direction, one-shot stop): the start wins. The ports table said a fault reaches the outputs "only
+  through the fault latch" (it also clears the PWM states on ticks). Two consequence sentences ("one tick every PR + 1
+  cycles", "with TE = 0 and PR = 0, every cycle is a tick") were false right after PR changes or after reset.
+- **apb_intc** (2 errors + 1 wording). "In every other cycle (idle, setup, or any write), PRDATA is 0 and PSLVERR is 0"
+  contradicted the Errors section: an erroring write shows PSLVERR = 1. "APB inputs are ignored during reset" was
+  false for PRDATA and PSLVERR, which are not gated by reset. The overview's "reading CLAIM takes ownership of the best
+  interrupt" now says "the interrupt `irq` is reporting".
+- **ef_i2s** (3 errors + 2 omissions). A flush does not stop an accepted write in the same cycle from storing its
+  word. "SAMPLE_SIZE = 0 gives value = sign = 0" is false with SIGN_EXTEND = 1 (value = sign). "The first such pulse
+  after reset produces no rdy" is false in I2S framing (now: the pulse that sets `first`). Added: both FIFO pointers
+  reset and flush to 0; "Three registers" listed four.
+- **ef_gpio8** (3 inexact summaries). Level bits set on every edge "except at an edge where the IC bit is 1 or in
+  reset"; DATAI has no reset; IC returns to 0 "unless it is written again".
+
+**Did these errors cause any reported failure?** Every golden failure of the original-spec runs on ef_tmr32 and
+apb_intc was re-audited (26 suites: Terra 2, Luna 24): the first failing check of every failing test was traced to the
+spec sentence it follows or contradicts (many tests were also patched and rerun to the end with
+scripts/patch_rerun.py), and the one verdict that was not a plain model error, plus both Terra suites, were challenged
+by a second agent. Result: **all 26 suites still
+fail golden on the model's own mistakes**; no reported score changes. Terra's two ef_tmr32 failures: reading PRDATA
+in the same simulation step as changing PADDR (it captured CTRL instead of TMR), and forgetting that TO is 1 right
+after reset (TMR = RELOAD = 0, counting up). One Luna ef_tmr32 suite (results/testgen_openai-gpt-6-luna_20261105-0155,
+ef_tmr32#0) has one test that failed **because of the spec** (it followed the contradictory "only on ticks, only while
+running" sentence; patched to golden values it passes to the end), but another test of that suite fails on Luna's own
+mistake (expected RIS = 0 after reset), so the suite fails golden anyway. On ef_i2s (Terra 13/13 passed; Luna's 10
+failures examined at their first failure, above) and ef_gpio8 (Luna's failures rerun to the end, above), none of the
+recorded failures involves these sentences.
+
+## Rules-only spec runs on six chips (experiments/spec_style/README.md, follow-up), 2026-11-07
+
+Runs in experiments/spec_style/rules_runs.json (Terra and Luna, 13 suites each per chip, spec_rules.md shown).
+Every suite that failed golden was audited (evidence under the session scratch audit_rules/): **45 suites, all the
+models' own mistakes, 0 spec defects.**
+
+- Terra (2 suites, audited to the end and challenged; both verdicts upheld): ef_psram#2 returned a file with no
+  tests at all (a stub class; the other 12 answers with the identical prompt ran and passed); oc_spi#1 crashed on a
+  typo in its own reference model (`self.r.rp`) before comparing anything.
+- Luna (43 suites, checked at their first mistake): ef_i2s 13 (RIS/MIS values after reset and around IC clears,
+  derived timing, a full FIFO's level, missing @cocotb.test), oc_spi 10 (mostly its model using post-edge FIFO and
+  register values where the rules use pre-edge ones; a too-short transfer wait; invalid time units), ef_tmr32 7
+  (IC clear timing, RIS treated as writable, IC read back, missing import and decorator), ef_psram 7 (byte lanes,
+  capture rules, config select bits, int() on undefined data), ef_gpio8 4 (undefined power-up DATAI checked,
+  invalid time unit, a post-edge check made before the edge), apb_intc 2 (request pipeline coding, a claim's side
+  effect ignored).
+- 11 more Luna suites were rejected by the static check for banned names (getattr, hasattr, __import__).
+
+## Area variants: one feature area per task (I2C, UART, AC'97), 2026-11-07
+
+Method and results: experiments/variants/README.md. Runs: 24 suites per chip per model (4 per area), Terra and
+Luna. 79 suites failed golden (Terra 23, Luna 56; 118 failing tests); 2 more were rejected by the static check for
+rules the prompt states (Terra: an attribute starting with `_`; Luna: a syntax error). Every failing suite was
+audited against the exact prompt the model saw (rebuilt from the run config; the task spec equals
+designs/<seed>/spec.md and the variants.json hash matches). Terra suites were patched and rerun; Luna suites were
+checked at their first mistake and patched further wherever the first failure was not the model's. A second agent
+tried to refute every Terra verdict, every verdict that was not a plain model error, and the two UART rx_events
+suites audited in a second pass (31, all upheld). Final tally: 72 suites fail on the models' own mistakes alone,
+5 on their mistakes while also touching the I2C error below, 2 only because of it.
+
+- **No focus-text defects.** The focus paragraphs name features only; no failure followed from them.
+- **One spec error (oc_i2c), fixed.** spec.md said "without clock stretching SCL runs at clk / (5 x (PRER + 1))".
+  False: when the master releases SCL, the filtered `sSCL` is still low for a few clocks, so `slave_wait` sets and
+  holds `cnt` (the spec's own Clock stretching and Input filter rules say so). Measured on golden (WRITE byte,
+  stretch_en = 0): 19, 32, 57, 176 clocks per SCL period at PRER = 2, 4, 9, 31 (the sentence gave 15, 25, 50, 160).
+  7 suites touched it: Luna bit_commands#2 and bit_timing#2 failed only because of it (patched to the golden
+  timing they pass and catch 35 and 34 of 40: results/testgen_openai-gpt-6-luna_20261108-0221_specfix), and Terra
+  bit_timing#1 and Luna bit_commands#3, bit_timing#0, #1, #3 also fail on their own mistakes. Luna's I2C variant
+  score: 10.1% as run, 17.3% corrected. The sentence now states the slowdown and the measured values (old text:
+  results/_spec_fixes_20261107/oc_i2c_spec_before_variant_audit.md; all 135 task copies and 240 variant task copies
+  updated). The reported whole-chip I2C runs are unaffected: every patch in their golden_failure_patches.json
+  (Terra 0649, Luna 0652, Astra 0708) concerns TIP/BUSY lags, register addresses, pointer steps, ACK bits or
+  testbench mechanics, none the SCL period.
+- **Everything else: the models' own mistakes.** Terra: wrong derived latencies (I2C TIP/IF overlap, BUSY after
+  STOP, filter counter loaded from the reset PRER; UART TXDATA-to-tx), own bookkeeping, cocotb coding errors
+  (Python %b format, int() of X, inputs read before scheduled writes apply), and on AC'97 playback the same wrong
+  slot-valid tag for the frame carrying a FIFO's last sample in 3 of 4 suites. Luna: the same I2C latency
+  mistakes, register-map misreads, all 4 UART baud_tx suites assuming the start bit is aligned to a baud tick (the
+  baud counter is free-running), AC'97 unknown power-up values converted to int or ignored.
+- Wording note (UART, not a defect, spec unchanged): the break bullet's "(not at the start bit check)" can read as
+  if the receiver re-checks the input at mid-start; it does not (the check meant is the idle 0 that starts a frame).
+  Both agents on Luna rx_events#2 found it did not decide the failing value (the model assumed each driven frame is
+  received aligned, but low stop bits restart the receiver).

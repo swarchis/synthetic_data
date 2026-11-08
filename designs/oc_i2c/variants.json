@@ -1,0 +1,139 @@
+{
+ "seed": "oc_i2c",
+ "note": "Area variants for spec-only test-writing suites (scripts/build_variants.py, run_testgen.py --variants). Ranges are line numbers in i2c_sys.v; focus texts name features only, never behavior (the spec defines the behavior).",
+ "areas": [
+  {
+   "id": "host_interface",
+   "title": "the Wishbone port, registers, status and interrupt",
+   "focus": "Check the Wishbone handshake, reads and writes of every register address, the reset values after rst_n and after wb_rst_i, the control register's update rules, every status register bit, and the interrupt output.",
+   "ranges": [
+    [
+     1127,
+     1193
+    ],
+    [
+     1202,
+     1206
+    ],
+    [
+     1235,
+     1273
+    ],
+    [
+     1450,
+     1454
+    ]
+   ],
+   "spec_sections": [
+    "Wishbone port",
+    "Registers (i2c_master_top)"
+   ]
+  },
+  {
+   "id": "byte_sequencer",
+   "title": "byte-level command sequencing",
+   "focus": "Check how control-register commands (STA, STO, RD, WR and ACK, alone and combined) become bus transactions: START and repeated START, sending a byte and capturing the target's acknowledge, receiving a byte and sending the master's acknowledge, STOP, command completion, and the transmit, receive and received-acknowledge registers.",
+   "ranges": [
+    [
+     419,
+     420
+    ],
+    [
+     790,
+     790
+    ],
+    [
+     800,
+     977
+    ],
+    [
+     1197,
+     1201
+    ],
+    [
+     1215,
+     1220
+    ]
+   ],
+   "spec_sections": [
+    "Byte controller (i2c_master_byte_ctrl)"
+   ]
+  },
+  {
+   "id": "bit_timing",
+   "title": "the master's bit timing",
+   "focus": "Check when the master takes each bus step: the prescaler-paced step clock, how the master waits for and synchronizes with SCL (including clock stretching by the target and SCL held low by another device), and the input path through which the master sees SCL and SDA.",
+   "ranges": [
+    [
+     254,
+     289
+    ],
+    [
+     296,
+     365
+    ],
+    [
+     784,
+     784
+    ],
+    [
+     1213,
+     1213
+    ]
+   ],
+   "spec_sections": [
+    "Bit timing (i2c_master_bit_ctrl)"
+   ]
+  },
+  {
+   "id": "bus_state_arbitration",
+   "title": "bus state tracking and arbitration",
+   "focus": "Check how the master tracks the bus and detects lost arbitration: START and STOP detection from any device on the bus, the BUSY and AL status bits, and what arbitration loss does to the command in progress.",
+   "ranges": [
+    [
+     371,
+     415
+    ]
+   ],
+   "spec_sections": [
+    "Bus state and arbitration"
+   ]
+  },
+  {
+   "id": "bit_commands",
+   "title": "the master's bit commands",
+   "focus": "Check the SCL and SDA levels the master drives at every step of each bit command (START, repeated START, STOP, a written bit, a read bit), what the lines do between commands, and how a reset or an arbitration loss returns the master to idle.",
+   "ranges": [
+    [
+     445,
+     630
+    ],
+    [
+     634,
+     635
+    ]
+   ],
+   "spec_sections": [
+    "Bit commands"
+   ]
+  },
+  {
+   "id": "target",
+   "title": "the register target at address 0x50",
+   "focus": "Check the target through bus transfers: address matching, its register pointer and its four registers, writes and reads, its handling of START, repeated START and STOP (including bus activity from other devices), when it changes SDA, its reset, and its clock stretching.",
+   "ranges": [
+    [
+     1309,
+     1422
+    ],
+    [
+     1459,
+     1460
+    ]
+   ],
+   "spec_sections": [
+    "The target (i2c_target, address 0x50)"
+   ]
+  }
+ ]
+}

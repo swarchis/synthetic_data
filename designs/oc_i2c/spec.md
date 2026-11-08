@@ -51,7 +51,7 @@ The master releases a line when its output enable for that line (`scl_oen` / `sd
 
 Reset values: PRER = 0xFFFF, CTR = 0x00, TXR = 0x00, CR = 0x00. All 8 bits of CTR are stored and read back.
 
-**PRER** (16 bits) sets the bus speed: the bit controller advances one step every PRER + 1 clocks (see "Bit timing"), and each bit command takes 5 steps (one to leave idle, then A to D), so without clock stretching SCL runs at clk / (5 × (PRER + 1)).
+**PRER** (16 bits) sets the bus speed: the bit controller advances one step every PRER + 1 clocks unless `slave_wait` holds its step counter (see "Bit timing"), and each bit command takes 5 steps (one to leave idle, then A to D). SCL is therefore slower than clk / (5 × (PRER + 1)) even when no device holds SCL low: each time the master releases SCL (step B of WRITE, READ and STOP, and of a repeated START), the filtered `sSCL` is still low for a few more clocks (input capture and filter), so `slave_wait` sets and `cnt` holds until `sSCL` is high (see "Clock stretching"). In simulation, one SCL period inside a WRITE byte took 19, 32, 57 and 176 clocks at PRER = 2, 4, 9 and 31, where 5 × (PRER + 1) gives 15, 25, 50 and 160.
 
 **Minimum prescale: transfers need PRER ≥ 2.** With PRER = 0 or 1 the steps are faster than the master's input path (two capture flops, then the filter below). During a WRITE check step the filtered `sSDA` can still show an earlier low level after the master has released SDA, so `al_bit` rises and the command ends with AL = 1 (a false arbitration loss) instead of transferring the byte. In simulation every command tried at PRER = 0 or 1 ended this way, while PRER = 2 and up transfer normally.
 

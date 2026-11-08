@@ -1,0 +1,23 @@
+model      openai:gpt-6-luna (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      7.1% mean over 13 suites (strict: 0 unless the suite passes golden)
+partial    8.7% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 7, rejected 5, graded 1
+cost       $0.1293 (prices in/out per 1M: $0.2 / $1.0)
+spec       designs/ef_psram/spec_rules.md shown instead of the seed's spec.md (sha256 960e971a4d57)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  ef_psram           7.1%    8.7%   RJ FG/0.00 RJ FG/0.20 FG/0.00 RJ RJ FG/0.00 FG/0.00 FG/0.00 0.93/0.93 RJ FG/0.00 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       4/4
+  compare_flip     2/2
+  const_change     4/6
+  delete_stmt      2/3
+  drop_not         6/6
+  invert_if        4/4
+  logic_flip       3/3
+  multi2           2/2
+  multi3           3/3
+  signal_swap      2/2
+  state_swap       5/5
