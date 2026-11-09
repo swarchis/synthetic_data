@@ -1,126 +1,177 @@
 # rtl-env
 
-Machine-generated, simulation-checked tasks for training and evaluating AI models on chip design verification.
+Machine-generated, simulation-checked tasks for training and evaluating AI models on chip design and verification.
 
-Correct Verilog designs (seeds) are turned into graded tasks automatically: bugs are injected or logic is removed, the seed's tests are run on every candidate, and only candidates the tests catch are kept. A model sees the spec and the broken or incomplete file; the golden design and tests stay hidden and decide the reward. All tools are open source: Icarus Verilog, cocotb, Yosys.
+Correct Verilog designs (seeds) are turned into graded tasks automatically: bugs are injected or logic is removed, the hidden checks are run on every candidate, and only candidates the checks catch are kept. A model sees the spec and the broken or incomplete file (or, for verification tasks, only the spec); the golden design and the checks stay hidden and decide the reward. A simulator decides every score, never a judge model. All tools are open source: Icarus Verilog, Verilator, Yosys, cocotb.
 
-## Pipeline
+Proprietary. See [LICENSE](LICENSE).
 
+## Quick start
+
+You need Docker and git. Everything that simulates runs inside the `rtl-env` image, so nothing else has to be installed on the host.
+
+```bash
+git clone https://github.com/swarchis/synthetic_data.git rtl-env
+cd rtl-env
+docker build -t rtl-env .
 ```
-seed design + spec + cocotb tests
-  -> inject bugs / remove logic          (scripts/inject.py, scripts/holes.py)
-  -> simulate, keep what the tests catch (scripts/sim.py, scripts/build_tasks.py)
-  -> task: spec.md + buggy.v, hidden golden.v + tests/
-  -> grade: interface and cheat checks, then hidden tests (scripts/grade.py)
+
+The generated task folders are not in git (they are large and fully reproducible). Build them:
+
+```bash
+# main task set -> tasks/. Each call wipes tasks/ first, so run the one-seed smoke test before the full build:
+docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/build_tasks.py counter
+# all seeds (slow: every candidate is simulated):
+docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/build_tasks.py
+
+# hard review tasks -> tasks_hard/
+docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/build_hard.py
+
+# area-focused test-writing tasks -> tasks_variants/<seed>/ (one seed per call)
+for s in oc_i2c ef_uart oc_ac97; do
+  docker run --rm --network none -v "$(pwd)":/work rtl-env python3 scripts/build_variants.py $s
+done
 ```
 
-Task types:
+Generation is deterministic and task ids are content hashes, so a rebuild gives the same tasks and ids as everyone else's.
+
+Check that grading works (grading the golden design must pass, grading the buggy file must fail):
+
+```bash
+t=$(ls -d tasks/t_* | head -1)
+docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/grade.py $t $t/golden.v
+docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/grade.py $t $t/buggy.v
+```
+
+## Task sets
+
+| Folder | Built by | What the model does | Size |
+|---|---|---|---|
+| `tasks/` | `build_tasks.py` | Fix or complete a design (types below) | 2154 tasks, 22 seeds |
+| `tasks_hard/` | `build_hard.py` | Review a design that has subtle bugs, or none (clean decoys) | 185 tasks |
+| `tasks_variants/` | `build_variants.py` | Write a test suite for one feature area; scored on hidden bugs in that area | 18 areas, 720 hidden bugs |
+
+Task types in `tasks/`:
 
 | Type | What the model gets |
 |---|---|
 | bugfix | One injected bug |
-| multibug | 2 to 5 bugs at once; each is caught by the tests on its own, so fixing only some still fails |
-| complete | A chunk of logic replaced with `// TODO: missing logic` (an assign, a case branch, an always block, a whole submodule, or two submodules) |
+| multibug | 2 or 3 bugs at once; each is caught on its own, so fixing only some still fails |
+| complete | A chunk of logic replaced with `// TODO: missing logic` |
 | module | Only the module headers; write the whole design |
 
-Bug types: comparison, logic, and arithmetic operator flips, dropped negations, constant changes, inverted conditions, deleted statements, same-width signal swaps, and state-name swaps. Generation is deterministic, and task ids are content hashes, so rebuilding gives identical tasks.
+Verification (test-writing) tasks are built from the same seeds at run time by `scripts/run_testgen.py`:
 
-## Current task set
+- **bug mode**: the model sees the spec and a buggy design and writes a cocotb test that passes on golden and fails on the bug.
+- **suite mode**: the model sees only the spec and the module header and writes a whole test suite. It runs on golden and on 40 hidden buggy versions. Strict score = share of bugs caught, and 0 if any check fails on golden.
 
-729 tasks from 11 seeds, all verified: every task passes on its golden design and fails on its broken one.
+Each task folder holds `spec.md`, `buggy.v`, `meta.json`, and hidden `golden.v` and `tests/`. A harness must only show the model `spec.md` and `buggy.v`.
+
+## Seeds
+
+All in `designs/<seed>/`: the design, `spec.md`, tests or `tests/diff.json` (differential check against golden), `meta.json` (source and license).
 
 | Seed | Description |
 |---|---|
-| counter, fifo, alu, priority_encoder, shift_reg, edge_detector, pwm | Small single-module designs |
-| traffic_light, rr_arbiter, uart_tx | Small state machines |
-| apb_intc | APB3 interrupt controller: 296 lines, 5 modules, input synchronizer, level/edge triggers, priorities with threshold, claim/complete, error responses; tested at 4 parameter settings |
+| counter, fifo, alu, priority_encoder, shift_reg, edge_detector, pwm, traffic_light, rr_arbiter, uart_tx | Small designs (frontier models solve these; kept for the 7B training run) |
+| apb_intc | APB interrupt controller, 5 modules (in-house) |
+| ef_gpio8, ef_tmr32, ef_uart, ef_i2s, ef_psram | Efabless peripherals: GPIO, timer/PWM, UART, I2S receiver, PSRAM controller (AHB-Lite) |
+| oc_i2c, oc_spi, oc_aes, oc_fpu, oc_sasc, oc_ac97 | OpenCores IP: I2C master + target, SPI, AES-128, IEEE 754 FPU, serial port, AC'97 (two clock domains) |
 
-Every seed's tests were checked against hand-planted bugs before use. On apb_intc that process found and closed four test blind spots.
+Six chips also have `spec_rules.md` (rules only, consequences left to the reader), used in the spec-style experiment. `oc_i2c`, `ef_uart` and `oc_ac97` have `variants.json` (feature areas).
 
-## Results
+Third-party designs keep their own licenses: Efabless (Apache-2.0, `LICENSE` + `NOTICE.md` in the seed folder) and OpenCores (permissive author notices, `NOTICE.md`). In-house modules are ours.
 
-pass@1, one sample per problem. Qwen2.5-Coder 7B runs locally through Ollama at temperature 0; GPT-5.6 Luna runs through the OpenAI API at reasoning effort medium.
+## Results so far
 
-| Benchmark | Qwen2.5-Coder 7B | GPT-5.6 Luna |
-|---|---|---|
-| Our small-seed tasks | 162/322 = 50.3% (single-bug only) | 559/560 = 99.8% |
-| apb_intc, first build (single and 2 to 3 bugs) | | 120/130 = 92.3% |
-| apb_intc, hard tasks (3 to 5 bugs across modules, fill-in, full design) | | 62/79 = 78.5% |
-| CVDP v1.1.0, open-tool subset (302 problems) | 39/302 = 12.9% | 153/302 = 50.7% |
-| CVDP bug fixing (cid016) | 4/35 = 11.4% | 22/35 = 62.9% |
+Full write-up with method and audits: `brief.html` (open it in a browser). Reported run list: `results/reported_runs.json`.
 
-CVDP by category:
+**Spec-only test suites, 12 realistic designs, 156 suites per model (strict):** GPT-6.1 Terra 72.0% (95% CI 65 to 78), GPT-6 Luna 17.8% (13 to 23). Hardest: UART and AC'97 (Terra 12%), I2C master (40%). GPT-6 Astra: UART 70%, I2C 54%, AC'97 0/3. Every failing suite was audited in simulation; spec gaps found that way were fixed and the affected runs redone.
 
-| Category | Qwen2.5-Coder 7B | GPT-5.6 Luna |
-|---|---|---|
-| cid002 code completion | 11/94 | 44/94 |
-| cid003 spec to RTL | 13/78 | 42/78 |
-| cid004 code modification | 8/55 | 33/55 |
-| cid007 lint / QoR | 3/40 | 12/40 |
-| cid016 debugging / bug fixing | 4/35 | 22/35 |
+**Bug fixing:** frontier models solve our fix tasks almost completely (GPT-5.6 Luna 559/560 on the first small-seed set, GPT-6 Luna 934/1009 on the later set). Qwen2.5-Coder 7B gets about half of the small single-bug tasks. That gap is what the RL training run uses.
 
-Full summaries and per-task results are in `results/`.
+**CVDP v1.1.0, open-tool subset (302 problems):** Qwen2.5-Coder 7B 39/302 (12.9%), GPT-5.6 Luna 153/302 (50.7%), GPT-6 Luna 169/302 (56%). Details in `results/cvdp/`.
 
-## Findings
+Experiments and their own READMEs are in `experiments/` (`spec_style/`, `variants/`, `rft/`, `usb_src/` notes).
 
-1. **Small single-module tasks are solved by frontier models.** Luna gets 99.8% on them, while about half of CVDP stays unsolved for it.
-2. **CVDP difficulty tracks size and design type.** Luna passes 71% of CVDP prompts under 3k characters and 16% of those over 12k, and 10 to 19% when two or more modules are given. Bus-protocol, FSM-controller, and pipeline designs sit around 27 to 31%. Lint / QoR ("make it smaller") is the hardest category. Details: `results/cvdp/unsolved_patterns.md`.
-3. **Frontier models fix injected bugs well even in a multi-module design.** On the hard apb_intc tasks, 11 of Luna's 17 misses were one self-inflicted error: while rewriting the file, it connected a submodule clock to a nonexistent net. Fixing only that wire makes all 11 pass. Adding more bugs (3 to 5) barely changed the pass rate.
-4. **The 7B model fails systematically, not randomly.** It repeatedly "fixes" correct code that looks suspicious. On uart_tx, 42 of its 48 failures remove a correct `+ 1` from a shift index. On the FIFO, 11 failures make the same wrong edit to the `full` flag. Behavior like this is what RL on graded tasks should change.
-5. **Writing code is harder than editing it for the 7B model.** About a third of its CVDP answers do not compile, while almost all of its edits to our files compile.
+## Running models
 
-Caveats: one sample per problem; the CVDP numbers cover the 302-problem open-tool subset (its testbench and assertion categories need Cadence Xcelium); some category counts are small.
-
-## Usage
-
-Build the toolchain image once:
+Local models go through Ollama on the host (the container reaches it at `host.docker.internal:11434`; override with `OLLAMA_URL`). Free:
 
 ```bash
-docker build -t rtl-env .
+docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/run_model.py --model qwen2.5-coder:7b --limit 10
 ```
 
-Build all tasks (wipes and regenerates `tasks/`):
+OpenAI models cost money. Put your key in `.env` at the repo root as `OPENAI_API_KEY=...` (`.env` is gitignored; never commit it). Every paid script needs prices (USD per 1M tokens) and a hard `--budget`, prints a cost estimate, and sends nothing without `--yes`:
 
 ```bash
-docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/build_tasks.py
-```
-
-Grade a candidate file against a task:
-
-```bash
-docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/grade.py tasks/<task_id> fix.v
-```
-
-Run a local model (Ollama on the host):
-
-```bash
-docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/run_model.py --model qwen2.5-coder:7b
-```
-
-Run an OpenAI model. Prices (USD per 1M tokens) and a budget are required, and nothing is sent without `--yes`. Load the key in your shell with `read -s OPENAI_API_KEY && export OPENAI_API_KEY`, never in a file:
-
-```bash
-docker run --rm -e OPENAI_API_KEY -v "$(pwd)":/work rtl-env python3 scripts/run_model.py --model openai:gpt-5.6-luna --price-in 1 --price-out 6 --budget 5 --yes
+docker run --rm --env-file .env -v "$(pwd)":/work rtl-env python3 scripts/run_model.py \
+  --model openai:gpt-6-luna --price-in 0.2 --price-out 1 --budget 5 --limit 20 --yes
 ```
 
 Useful filters: `--limit N`, `--task-types bugfix,multibug,complete,module`, `--seeds apb_intc`, `--jobs N`, `--resume results/<run>`.
 
 Spending safeguards (`scripts/llm.py`): a cost estimate before any run; a hard budget enforced by reserving each request's worst-case cost before sending it; a token cap on every answer; no automatic retries; failed requests with unknown usage charged at their worst case.
 
-CVDP is run from a separate checkout of [NVlabs/cvdp_benchmark](https://github.com/NVlabs/cvdp_benchmark), outside this repo; `scripts/cvdp_infer.py` answers its exported prompts with the same models and safeguards. CVDP data is never used for seeds or training.
+**Agent mode** (model gets tools: read, search, edit, compile, run visible tests, submit; reward = hidden grade):
+
+```bash
+docker run --rm --env-file .env -v "$(pwd)":/work rtl-env python3 scripts/run_agent.py \
+  --model openai:gpt-6-luna --price-in 0.2 --price-out 1 --budget 10 --task-ids results/agent_pilot_tasks.txt --yes
+```
+
+**Test-writing tasks** run in two steps, so model-written code never runs where the key or the network is:
+
+```bash
+# 1. ask (network + key, never runs model code)
+docker run --rm --env-file .env -v "$(pwd)":/work rtl-env python3 scripts/run_testgen.py ask \
+  --model openai:gpt-6-luna --mode suite --seeds oc_i2c --samples 3 --price-in 0.2 --price-out 1 --budget 2 --yes
+
+# 2. grade (no network, no .env mounted)
+docker run --rm --network none -v "$(pwd)/scripts":/work/scripts:ro -v "$(pwd)/tasks":/work/tasks:ro \
+  -v "$(pwd)/results":/work/results rtl-env python3 scripts/run_testgen.py grade results/<run_dir>
+```
+
+For `--variants` runs, also mount `-v "$(pwd)/tasks_variants":/work/tasks_variants:ro` when grading.
+
+**Training data (RL step 1)**: `scripts/rft.py` samples a local model on the training designs, grades every answer, and writes the passing ones as fine-tuning data; whole designs are held out. Steps and commands: `experiments/rft/README.md`.
+
+**CVDP** is run from a separate checkout of [NVlabs/cvdp_benchmark](https://github.com/NVlabs/cvdp_benchmark), outside this repo; `scripts/cvdp_infer.py` answers its exported prompts with the same models and safeguards. CVDP data, and the source repos CVDP draws from, are never used for seeds or training.
+
+## Self-checks
+
+Run these after changing the grader or environment; none of them call a paid model.
+
+```bash
+docker run --rm --network none -v "$(pwd)":/work:ro -w /work rtl-env python3 scripts/check_grader.py  # grader anti-gaming rules
+docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/check_env.py          # agent environment
+docker run --rm -e OPENAI_API_KEY=fake-for-check -v "$(pwd)":/work -w /work rtl-env python3 scripts/check_testgen.py  # test-writing grader
+docker run --rm -v "$(pwd)":/work rtl-env python3 scripts/check_agent_spend.py  # agent budget, fake server
+```
 
 ## Layout
 
 ```
 Dockerfile          Icarus Verilog, Verilator, Yosys, cocotb
-designs/<seed>/     <seed>.v, spec.md, test_<seed>.py, Makefile, meta.json, optional configs.json (parameter sweep)
-scripts/            inject.py, holes.py, sim.py, build_tasks.py, grade.py, llm.py, run_model.py, cvdp_infer.py
-results/            model runs on our tasks, and CVDP results and analysis
-tasks/              generated, not committed (rebuild with build_tasks.py)
+designs/<seed>/     design, spec.md, tests or tests/diff.json, meta.json, optional configs.json, spec_rules.md, variants.json
+scripts/
+  build_tasks.py, build_hard.py, build_variants.py   build task sets
+  inject.py, inject_subtle.py, holes.py              make bugs and holes
+  sim.py, diffcheck.py, diff_test.py, drivers.py     simulate; differential check against golden
+  grade.py                                           grade a fix (interface + cheat checks, then hidden checks)
+  testgen.py, run_testgen.py                         test-writing tasks
+  env.py, run_agent.py                               agent mode
+  llm.py, run_model.py, cvdp_infer.py                model backends, spending guard, runners
+  rft.py                                             training data from verified answers
+  spec_checks/, spec_audit.py, failure_context.py, patch_rerun.py   spec checks and failure audits
+  check_*.py                                         self-checks
+results/            model runs, audits, CVDP results; reported_runs.json lists the runs the brief reports
+experiments/        spec_style, variants, rft, usb_src (USB 1.1 plan, not built)
+brief.html          results brief
+tasks*/             generated, not committed
 ```
 
 ## Next
 
-- Agent mode: the model can compile, run a visible subset of tests, and iterate before submitting, through a standard reset / step / reward interface.
-- More large seeds built to the CVDP difficulty profile, with permissive licenses and no overlap with CVDP's source repositories.
-- A first RL training run on an open model, measured on CVDP.
+- RL proof: sample Qwen2.5-Coder 7B on the training designs on a GPU box, fine-tune on its verified answers, and compare base vs tuned on held-out designs and on CVDP.
+- More hard test-writing tasks from chips whose behavior takes many interacting rules to work out (USB 1.1 is mapped in `experiments/usb_src/notes/PLAN.md`).
