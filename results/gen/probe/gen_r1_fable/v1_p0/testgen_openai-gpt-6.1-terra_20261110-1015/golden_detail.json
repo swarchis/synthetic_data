@@ -1,0 +1,22 @@
+{
+ "gen_r1_fable#3": {
+  "grade_reason": "fails on the correct design: registers_and_apb; AssertionError: assert 1114112 == 65536",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_apb",
+    "message": "AssertionError: assert 1114112 == 65536",
+    "line": 185,
+    "context": [
+     "  179 |         assert await peek(dut, addr) == 0",
+     "  180 |     await write(dut, 0x08, 0xFFFFFFFF)",
+     "  181 |     await write(dut, 0x14, 0xFFFFFFFF)",
+     "  182 |     await write(dut, 0x28, 0xFFFFFFFF)",
+     "  183 |     assert await peek(dut, 0x08) == 1",
+     "  184 |     assert await peek(dut, 0x14) == 0x60",
+     "  185 >     assert await peek(dut, 0x28) == 0x10000"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "gen_r2_opus#2": {
+  "grade_reason": "fails on the correct design: registers_and_apb, fifo_errors_and_interrupts, frame_waveforms, miso_sampling, backpressure_and_abort; AssertionError: assert 1 == 0",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_apb",
+    "message": "AssertionError: (0, 0) | assert 0 == 5",
+    "line": 99,
+    "context": [
+     "   93 |         (0x14, 0xABCDE765, 0xE765, 0xFFFF),",
+     "   94 |         (0x24, 0xABCDEFAB, 0xABCDEF0B, 0xFFFFFF0F),",
+     "   95 |         (0x2C, 0xFFFFFFFD, 5, 7),",
+     "   96 |     ]",
+     "   97 |     for addr, data, expected, mask in fields:",
+     "   98 |         await b.write(addr + 0x12345000 + 3, data)",
+     "   99 >         assert await b.peek(addr) == expected, (addr, await b.peek(addr))"
+    ]
+   },
+   {
+    "test": "fifo_errors_and_interrupts",
+    "message": "AssertionError: assert ((40 >> 8) & 15) == (0 + 1)",
+    "line": 134,
+    "context": [
+     "  128 |     b = Bench(dut)",
+     "  129 |     await b.reset()",
+     "  130 |     await b.write(0x2C, 2)",
+     "  131 |     for i in range(8):",
+     "  132 |         await b.write(0x18, 0x100 + i * 17)",
+     "  133 |         s = await b.status()",
+     "  134 >         assert ((s >> 8) & 15) == i + 1"
+    ]
+   },
+   {
+    "test": "frame_waveforms",
+    "message": "AssertionError: assert (40 & 1)",
+    "line": 213,
+    "context": [
+     "  207 |     await b.write(0x14, len(payload))",
+     "  208 |     if direction:",
+     "  209 |         for value in payload:",
+     "  210 |             await b.write(0x18, value)",
+     "  211 |     cmd = opcode | (amode << 8) | (dummy << 12) | (direction << 16)",
+     "  212 |     await b.write(0x0C, 0x80000000 | cmd)",
+     "  213 >     assert await b.status() & 1"
+    ]
+   },
+   {
+    "test": "miso_sampling",
+    "message": "AssertionError: assert 1 == 0 | +  where 1 = int(Logic('1')) | +    where Logic('1') = LogicObject(gen_spiflash.cs_n_o).value | +      where LogicObject(gen_spiflash.cs_n_o) = HierarchyObject(gen_spiflash with definition gen_spiflash).cs_n_o",
+    "line": 314,
+    "context": [
+     "  308 |             await b.write(0x00, 1 | (late << 2))",
+     "  309 |             await b.write(0x04, div)",
+     "  310 |             await b.write(0x08, 0)",
+     "  311 |             await b.write(0x14, 2)",
+     "  312 |             await b.write(0x0C, 0x800000A5)",
+     "  313 |             await b.tick()",
+     "  314 >             assert int(dut.cs_n_o.value) == 0"
+    ]
+   },
+   {
+    "test": "backpressure_and_abort",
+    "message": "AssertionError: assert (40 & 2)",
+    "line": 388,
+    "context": [
+     "  382 |     await b.write(0x0C, 0x80000003)",
+     "  383 |     for unused in range(250):",
+     "  384 |         await b.tick()",
+     "  385 |         if await b.status() & 2:",
+     "  386 |             break",
+     "  387 |     s = await b.status()",
+     "  388 >     assert s & 2"
+    ]
+   },
+   {
+    "test": "polling",
+    "message": "AssertionError: assert 1 == 0 | +  where 1 = int(Logic('1')) | +    where Logic('1') = LogicObject(gen_spiflash.cs_n_o).value | +      where LogicObject(gen_spiflash.cs_n_o) = HierarchyObject(gen_spiflash with definition gen_spiflash).cs_n_o",
+    "line": 460,
+    "context": [
+     "  454 |         await b.write(0x08, 0x20000)",
+     "  455 |         await b.write(0x14, 17)",
+     "  456 |         await b.write(0x24, bit | (pol << 3) | (maximum << 8) | (interval << 16))",
+     "  457 |         await b.write(0x2C, result)",
+     "  458 |         await b.write(0x0C, 0x80030005)",
+     "  459 |         await b.tick()",
+     "  460 >         assert int(dut.cs_n_o.value) == 0"
+    ]
+   },
+   {
+    "test": "captured_command_and_frame_settings",
+    "message": "AssertionError: assert 1 == 0 | +  where 1 = int(Logic('1')) | +    where Logic('1') = LogicObject(gen_spiflash.cs_n_o).value | +      where LogicObject(gen_spiflash.cs_n_o) = HierarchyObject(gen_spiflash with definition gen_spiflash).cs_n_o",
+    "line": 505,
+    "context": [
+     "  499 |     await b.write(0x10, 0x12345678)",
+     "  500 |     await b.write(0x14, 0)",
+     "  501 |     await b.write(0x0C, 0x800001A6)",
+     "  502 | ",
+     "  503 |     # At F, a simultaneous DIV write affects later frames, not this one.",
+     "  504 |     await b.write(0x04, 0)",
+     "  505 >     assert int(dut.cs_n_o.value) == 0"
+    ]
+   }
+  ]
+ },
+ "gen_r2_opus#1": {
+  "grade_reason": "fails on the correct design: fifo_backpressure_and_busy_error; AssertionError: assert 0 == 1",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "fifo_backpressure_and_busy_error",
+    "message": "AssertionError: assert 0 == 1 | +  where 0 = int(Logic('0')) | +    where Logic('0') = LogicObject(gen_spiflash.cs_n_o).value | +      where LogicObject(gen_spiflash.cs_n_o) = HierarchyObject(gen_spiflash with definition gen_spiflash).cs_n_o",
+    "line": 324,
+    "context": [
+     "  318 | ",
+     "  319 |     # GO while busy is rejected, even with an invalid AMODE.",
+     "  320 |     await write(dut, 0x0C, 0x80000377)",
+     "  321 |     assert await peek(dut, 0x34) == 4",
+     "  322 |     # Last data cell ends, followed by one hold half-period.",
+     "  323 |     await tick(dut)",
+     "  324 >     assert int(dut.cs_n_o.value) == 1"
+    ]
+   }
+  ]
+ }
+}

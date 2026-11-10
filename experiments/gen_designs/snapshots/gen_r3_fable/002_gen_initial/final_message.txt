@@ -1,0 +1,45 @@
+The four files are in the folder and `./check.sh` passes: 174 of 184 injected bugs caught, 108 bug tasks, no lint or synthesis errors, no hangs.
+
+The nine survivors are reset-value deletions and no-op mutants (for example `oref <= oref`, the unused-bits wire, and a divider that counts down instead of up); none points to an area the stimulus fails to reach.
+
+Because I could only run `check.sh`, I checked the spec against the RTL this way: I wrote a second implementation from the spec text alone, wired it next to the RTL in a temporary wrapper, and made an output go X whenever the two disagreed on any mapped register, `pwm_o`, `IRQ` or `PRDATA`. A deliberately planted mismatch was flagged at once; the real comparison ran clean under three stimulus profiles, the longest 12 runs of 20,000 cycles. The wrapper is removed. After that run the RTL changed only by a header comment, and the spec only by renames and clarifications, which I reread against the RTL.
+
+Beyond your feature list I added three things: an 8-bit repetition counter, a paired-input select per capture channel, and a trigger (channel 0's pin capture can start and restart the counter).
+
+## 1. What the block does
+
+`gen_timer` is an APB3 timer with a 32-bit up, down or center-aligned counter behind a 16-bit prescaler, where the prescaler, period and compare values are preloaded and take effect at the update event (period end gated by the repetition counter, software request, or trigger). Each of its four channels is either a compare channel (match flag plus a registered pin in frozen, set, clear, toggle, forced or PWM modes) or a capture channel (synchronizer, programmable filter, own-or-paired input, edge select, 1/2/4/8 edge prescaler), with software capture/compare events and one-pulse mode. Nine sticky write-1-to-clear flags (update, four channel, four overcapture) with enables drive a registered `IRQ`.
+
+## 2. The five interactions I expect to be hardest
+
+1. **Preloads only move at an update event, and the update event has side effects.** Sections "Prescaler", "Auto-reload", "Counter enable", "Update event".
+   - After reset the active prescaler is 0, so a written PSC does not apply until the first update: with PSC = 3 and ARR = 9 the first period is 10 edges, later ones 40.
+   - Writing UG to load the preloads while CEN = 1 and OPM = 1 also stops the counter.
+   - With UDIS = 1 nothing loads and nothing stops, yet a restart still reinitialises CNT, the prescaler counter and the repetition counter.
+   - A down-counter reloads from the new ARR only on an edge that is itself an update event with ARPE = 1.
+
+2. **Compare timing differs by output mode, and each output adds a register.** Sections "Compare match", "Output reference", "Output pin", "Counter", "Flags and interrupt".
+   - A match is taken on the count tick that leaves the value, so with a prescaler the flag and a toggle come a whole count period after CNT first shows the compare value.
+   - PWM modes are instead evaluated on every edge from the live CNT and DIR, even with the counter stopped.
+   - `pwm_o` lags the reference by one more edge, and `IRQ` lags STAT by one edge.
+   - In center-aligned mode the PWM compare is `<` going up and `≤` going down, so a compare value of 0 still gives a one-tick pulse at the bottom.
+   - ARR is compared for equality only: CNT above ARR runs to the 32-bit wrap, and ARR = 0 in center mode sends CNT to 0xFFFFFFFF.
+
+3. **The capture path keeps state that produces edges nobody drove.** Sections "Capture input path", "Capture events".
+   - The filter resets to 0 and runs regardless of channel mode, so a pin held high through reset yields a rising edge after the filter delay; with ICF = 15 and FDIV = 3 that is about 130 edges later.
+   - Switching ICX while the two filtered levels differ produces a capture on the edge after the CCMR write.
+   - The exact delay depends on the free-running sample divider's phase since reset and on the "counter ≥ ICF" rule when ICF is lowered mid-run.
+   - The edge prescaler keeps its phase when ICPSC changes and clears only when the channel is disarmed.
+
+4. **Flag priority and overcapture.** Sections "Flags and interrupt", "APB writes and reads", "Capture events".
+   - A read of CCRn clears CCF only in capture mode.
+   - Set wins over clear, but a capture that coincides with a clear of CCF does not set OVC.
+   - CCF survives a mode change, so a leftover compare-match flag makes the first capture an overcapture.
+   - A software CCG is a capture in capture mode and a flag-only event in compare mode; it never toggles the output.
+
+5. **Trigger, one-pulse and repetition counter together.** Sections "Events", "Counter enable", "Repetition counter", "Counter".
+   - The trigger is channel 0's pin capture, after the whole input path and only while armed; a software capture of channel 0 is not a trigger.
+   - On one edge a CTRL write beats trigger start, which beats one-pulse stop.
+   - With TRST each trigger is an update event (it loads preloads and sets UIF unless URS = 1), and CCR0 captures the pre-restart count.
+   - The repetition counter reloads only on a restart or at the wrap that finds it at 0, so a new RCR waits, and wraps with a non-zero counter neither load preloads nor end a one-pulse.
+   - In center mode both ends count, and UDIS does not freeze the repetition counter.

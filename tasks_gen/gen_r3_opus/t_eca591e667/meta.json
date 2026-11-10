@@ -1,0 +1,46 @@
+{
+  "task_id": "t_eca591e667",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "logic_flip",
+      "line": 103,
+      "before": "assign rd_ccr[3] = rd_en & (word == A_CCR3);",
+      "after": "assign rd_ccr[3] = rd_en | (word == A_CCR3);"
+    },
+    {
+      "type": "arith_flip",
+      "line": 537,
+      "before": "cnt <= center ? cnt - 32'd1 : 32'd0;",
+      "after": "cnt <= center ? cnt + 32'd1 : 32'd0;"
+    },
+    {
+      "type": "invert_if",
+      "line": 551,
+      "before": "else if (!center)",
+      "after": "else if (!(!center))"
+    },
+    {
+      "type": "drop_not",
+      "line": 715,
+      "before": "3'b011:  if (match) ocref <= ~ocref;  // toggle on match",
+      "after": "3'b011:  if (match) ocref <= ocref;  // toggle on match"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

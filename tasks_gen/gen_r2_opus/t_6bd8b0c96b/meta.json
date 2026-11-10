@@ -1,0 +1,20 @@
+{
+  "task_id": "t_6bd8b0c96b",
+  "task_type": "bugfix",
+  "label": "arith_flip",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "arith_flip",
+    "line": 679,
+    "before": "((rx_level + {3'd0, rx_push}) - {3'd0, rx_pop_ok});",
+    "after": "((rx_level + {3'd0, rx_push}) + {3'd0, rx_pop_ok});"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

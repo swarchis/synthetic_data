@@ -1,0 +1,41 @@
+check.sh: gen_r1_opus (top module gen_uart); stops at the first failing step
+[1] files and rules
+  ok: 1167 lines, 7 modules, ports ok, 200 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_uart, 5528 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 8 runs x 16000 cycles in 13s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  200 single bugs simulated in 350s: 178 caught, 20 survived, 1 hang (counted as not caught), 1 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 20 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      25 /    1 /  10
+    compare_flip    25 /    2 /  10
+    const_change    25 /    7 /  10
+    delete_stmt     25 /    8 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    2 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    delete_stmt   (8) L65 L162 L272 L332 L443 L449 L455 L467
+    const_change  (7) L163 L441 L902 L947 L1034 L1118 L1165
+    compare_flip  (2) L163 L896
+    signal_swap   (2) L930 L1165
+    arith_flip    (1) L186
+  lines with the most surviving bugs:
+    L163    2 survived   for (i = 0; i < 16; i = i + 1)
+    L1165   2 survived   rx_going_empty_unused, rx_flag_or[3]};
+    L186    1 survived   flg[rp*FW +: FW] <= push_flags;
+    L896    1 survived   else if (tick && (tocnt < to_limit))
+    L441    1 survived   s8      <= 1'b1;
+    L902    1 survived   tout <= 1'b0;
+    L947    1 survived   (rxtrig == 2'd2)  ? 5'd8  : 5'd14;
+    L1034   1 survived   if (scr_wr) scr <= PWDATA[7:0];
+    L1118   1 survived   else if (tx_going_empty | (ier_wr & PWDATA[1] & tx_empty))
+    L65     1 survived   cnt <= 17'd0;
+RESULT: PASS (178 caught bugs, 110 bug tasks, 378s)

@@ -1,0 +1,19 @@
+I've written all four files (`gen_smoke.v`, `spec.md`, `diff.json`, `meta.json`), and `./check.sh` passes: 195 of 225 injected bugs caught (40 needed), giving 120 bug tasks. It compiles, lints clean, synthesizes, and the design matches itself with no X values.
+
+**One gap you should know about: I couldn't use `phases`.** The example doesn't show its format and the checker script is outside my sandbox. Every form I tried failed before the first cycle with no error shown. Instead, `diff.json` uses a mostly idle bus (96% idle cycles) over 10 runs of 16,000 cycles. That leaves long enough gaps for the receiver timeout, so its bugs are now caught (before the change, deleting the timeout logic went unnoticed). Overrun in both FIFO modes and DLAB writes are also reached. The trade-off is that the TX FIFO rarely fills under random traffic.
+
+The 26 surviving bugs are mostly unobservable: reset values of registers that are always overwritten before use, redundant assignments, and the lint sink wires. A few are real but rarely reached, such as a glitch landing exactly between the majority-vote samples.
+
+On the final reread of the spec against the RTL I found and removed one wrong sentence. It claimed a baud tick comes immediately after the divisor goes from 0 to nonzero, which is false if the counter was still counting down.
+
+## For your records
+
+**1. What the block does.**
+`gen_uart` is a 16550-style UART on APB3 with 16-entry TX and RX FIFOs (or one-entry character mode), a 16-bit divisor feeding a 16x baud tick, 5–8 data bits, none/even/odd/stick parity and 1–2 stop bits. The receive pin goes through a 2-flop synchronizer and a programmable glitch filter; the receiver takes a 2-of-3 majority vote at ticks 7, 8 and 9 of each bit and stores PE, FE and BI with every character. LSR, a 4-character-time timeout, trigger levels, overrun, a prioritized IIR, a registered IRQ output, break control and internal loopback complete the 16550 feature set.
+
+**2. The five hardest interactions.**
+1. **LSR error bits come from the head entry, not the arriving character** (*Line status*, *FIFOs*). PE, FE and BI latch when an entry becomes the head of the FIFO: pushed into an empty FIFO, exposed by a pop, or replacing the held character on overrun in character mode. Reading LSR clears them, but a set on the same edge wins. With several characters queued, the error shows up only after the earlier clean characters have been read.
+2. **Overrun behaves differently in the two FIFO modes** (*FIFOs*, *FIFO control*). With FIFOs on, the new character is thrown away; in character mode it replaces the one held, and its flags latch into LSR. A pop on the same edge turns the overrun into a normal push. Writing FCR with bit 0 = 0 ignores the trigger and reset bits, and changing FIFOEN clears both FIFOs.
+3. **Character timeout** (*Receiver timeout*, *Interrupts*). The timer limit is 64 × (7 + WLS + PEN + STB) ticks, using the live LCR. It resets on any push, pop or clear, and freezes once it fires. The flag clears only on a pop, so a new character arriving does not clear it. It shows as IIR 0xC only when no receiver-line-status or data-available interrupt is pending.
+4. **The THR-empty latch and the one-cycle IRQ lag** (*Interrupts*). The flag sets when the TX FIFO drains or is cleared, or when ETBEI goes 0→1 while the FIFO is empty. A THR write clears it, and so does an IIR read, but only if that read returned 0x2. IRQ is a register, so it follows IIR one cycle late.
+5. **Framing error vs. break recovery, combined with input-path delays** (*Receiver*, *Receive input path*). After a framing error the receiver is idle at tick 9 of the stop bit and can start a phantom character straight away. After a break it waits for the line to return to 1. The arrival times also need the 2-cycle synchronizer, the glitch filter's GFR-cycle delay, the format copied at the start bit, and divisor changes that only apply at the next counter reload.

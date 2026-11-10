@@ -1,0 +1,40 @@
+{
+  "task_id": "t_94b8342dec",
+  "task_type": "multibug",
+  "label": "multi3",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bugs": [
+    {
+      "type": "signal_swap",
+      "line": 61,
+      "before": "assign tick = (divisor != 16'd0) && (cnt == 17'd1);",
+      "after": "assign tick = (divisor != 16'd0) && (reload == 17'd1);"
+    },
+    {
+      "type": "invert_if",
+      "line": 178,
+      "before": "if (push_ok) begin",
+      "after": "if (!push_ok) begin"
+    },
+    {
+      "type": "drop_not",
+      "line": 936,
+      "before": "wire dlf_wr = dlf_try & ~locked;",
+      "after": "wire dlf_wr = dlf_try & locked;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,124 @@
+# Overnight run: AI-generated designs, cross-solved
+
+Paste this into a fresh Claude Code session opened in the rtl-env repo (or say: "Read
+experiments/gen_designs/RUN_OVERNIGHT.md and do it"). Work autonomously until the run is launched and verified. Do
+not stop to ask unless a hard rule below says to stop.
+
+## Goal
+
+Generate 6 hard, realistic, exactly specified APB peripherals: 3 rounds, each round one by Claude Opus 5.5 and one
+by Claude Fable 5.2 from the same brief. Then measure how well Opus, Fable and GPT-6.1 Terra write spec-only test
+suites for each. Questions: can these models make designs that are hard for strong models? Is a model's own design
+easier for it?
+
+## Hard rules
+
+- Never commit, push, or touch git state.
+- Never read, print or copy `.env` or any key. Pass it only as `docker run --env-file .env` to `run_testgen.py ask`.
+- Paid spend is Terra only, through `scripts/run_testgen.py ask` with `--budget`. Total Terra cap for the whole night:
+  **$15**. Prices: `--price-in 2 --price-out 10`. Expected spend about $8.
+- Claude calls go through `claude -p` on the subscription (no API key in the environment, never `--bare`).
+- Do not modify or delete existing `designs/`, `tasks/`, `tasks_hard/`, `tasks_variants/`, or earlier `results/`.
+  New files go in `experiments/gen_designs/`, `designs/gen_*/`, `tasks_gen/` and `results/gen/`. If you must change a
+  shared script, change it additively and confirm `python3 scripts/check_grader.py` and `scripts/check_testgen.py`
+  still pass in the container.
+- Never retry anything in a tight loop. Every retry has a cap and a wait.
+- If Docker is not running, or the smoke test fails in a way you cannot fix, stop and write
+  `experiments/gen_designs/REPORT.md` saying why.
+
+## Existing pieces (read them before building)
+
+- `experiments/gen_designs/generate_prompt.md`: the generator prompt and its three retry prompts. Use it verbatim.
+- `scripts/run_testgen.py`: suite mode (`--mode suite --samples N --seeds S --tasks DIR --results-dir DIR`), the
+  `ask` and `grade` steps, `build_prompt`, `SYSTEM`, `extract`, the answers.jsonl format. Grade always runs in the
+  container with `--network none`, as its docstring shows.
+- `scripts/build_tasks.py <seed> --out DIR`: builds bug tasks from `designs/<seed>/` (DIR is wiped first, so one DIR
+  per seed). `scripts/diffcheck.py`, `scripts/diff_test.py`, `scripts/drivers.py`: the differential checker.
+- Docker image `rtl-env` has Icarus, Verilator, Yosys and cocotb. The host has none of them.
+
+## Rounds and briefs
+
+| Round | Seeds | Top module | Brief |
+|---|---|---|---|
+| 1 | `gen_r1_opus`, `gen_r1_fable` | `gen_uart` | A UART in the style of a 16550: 16-entry TX and RX FIFOs; 16-bit baud divisor with 16x oversampling; 5 to 8 data bits, none/even/odd/stick parity, 1 or 2 stop bits; majority-vote sampling and a glitch filter on the receive pin; per-character parity, framing and break flags stored with the data; receiver timeout based on character time; programmable RX FIFO trigger level; overrun; interrupt identification with fixed priorities; internal loopback. Pins: `rxd_i`, `txd_o`, `IRQ`. |
+| 2 | `gen_r2_opus`, `gen_r2_fable` | `gen_spiflash` | A SPI NOR flash controller: software command register (opcode, 0/3/4 address bytes, 0 to 15 dummy cycles, data length, direction); SCK divider; SPI modes 0 and 3; programmable chip-select setup, hold and minimum deselect times; 8-entry TX and RX data FIFOs with backpressure; automatic status polling (repeat a status read at a programmable interval until a chosen bit clears, with a timeout); done, error and timeout interrupts; abort. Pins: `sck_o`, `cs_n_o`, `mosi_o`, `miso_i`, `IRQ`. |
+| 3 | `gen_r3_opus`, `gen_r3_fable` | `gen_timer` | A general-purpose timer in the style of a microcontroller timer: 32-bit counter, 16-bit prescaler; up, down and center-aligned modes; 4 channels, each capture or compare/PWM; capture input filter (programmable sample count) and edge select; preload (shadow) registers applied at the update event; software update event; one-pulse mode; per-channel flags, write-1-to-clear, with overcapture flags; interrupt enables. Pins: `cap_i[3:0]`, `pwm_o[3:0]`, `IRQ`. |
+
+## Generator sandbox (one folder per seed: `experiments/gen_designs/sandboxes/<seed>/`)
+
+- `TASK.md`: the generator prompt with `{SEED}`, `{TOP}`, `{BRIEF}` filled in.
+- `examples/`: copies of `designs/ef_gpio8/spec.md`, `diff.json`, `meta.json` (no RTL).
+- `references/`: `uart_spec.md`, `i2c_spec.md`, `ac97_spec.md` copied from `designs/ef_uart`, `designs/oc_i2c`,
+  `designs/oc_ac97` (specs only, no RTL).
+- `check.sh`: runs in the container with the sandbox mounted read-only as `designs/<seed>` and `scripts/` read-only,
+  writing to a temp dir inside the container. It reports, in this order, stopping at the first failure: Icarus
+  compile, Verilator lint (errors fail; warnings listed), Yosys synthesis of `{TOP}`, golden-vs-golden differential
+  check under `diff.json`, then `build_tasks.py` with a caught-bug count and survivors grouped by bug type and line.
+  Pass = all steps clean and at least 40 caught bugs. Exit code 0 only on pass. Keep its output under 150 lines.
+  Timeout 20 minutes.
+
+Run the generator as:
+
+```
+cd <sandbox> && caffeinate -i claude -p "$(cat TASK.md)" --model <opus|fable> --effort xhigh \
+  --restricted --tools "Read,Write,Edit,Bash" --allowedTools "Bash(./check.sh)" \
+  --permission-mode dontAsk --strict-mcp-config --disable-slash-commands \
+  --no-session-persistence --output-format json
+```
+
+Check in the smoke test that these flags do what they should (file tools confined to the sandbox, Bash limited to
+`./check.sh`, no hooks, plugins, memory or CLAUDE.md loaded, subscription auth). Adjust flags if needed and record
+what you used. Timeout 90 minutes per generator call. Record model id, duration and usage from the JSON output.
+Abort the run if `--model fable` does not resolve to Fable 5.2.
+
+## Per-design pipeline
+
+1. **Generate**: first call with `TASK.md`.
+2. **Gates**: run `check.sh` yourself (not trusting the generator's claim). On failure, call again with
+   RETRY: GATES and the output. At most 3 gate retries; still failing = design dropped, logged.
+3. **Install**: copy `{SEED}.v`, `spec.md`, `diff.json`, `meta.json` to `designs/<seed>/`; build tasks to
+   `tasks_gen/<seed>/`.
+4. **Probe** (Terra, 4 suites, results in `results/gen/probe/`): ask + grade.
+   - If any probe checks failed on the golden design, call RETRY: SPEC DISPUTES with each failing check's assertion
+     message, expected and actual value (from the grade output), then re-gate and re-install. At most 1 per design.
+   - If the mean strict score is 75% or higher, call RETRY: TOO EASY with the mean caught percentage, then re-gate,
+     re-install and re-probe. At most 2 per design.
+   - Log every probe score. Probe suites are never used in the final scores.
+5. **Final solve** (fresh, 8 suites per solver, results in `results/gen/final/`):
+   - Terra: `run_testgen.py ask --mode suite --samples 8`.
+   - Opus and Fable: `claude -p` with `--restricted --tools ""`, `--system-prompt` set to `run_testgen.SYSTEM`, the
+     user prompt from `run_testgen.build_prompt` exactly as Terra gets it, `--effort medium` (Terra runs at medium),
+     no session persistence, JSON output. Write their answers in `run_testgen.py`'s answers.jsonl and config.json
+     format in a run dir of their own, so `run_testgen.py grade` grades them unchanged. Timeout 20 minutes per call.
+   - Grade all three with 40 hidden bugs.
+
+Order: finish round 1 completely (both designs through step 5) before round 2, so a partial night still gives
+complete results. Run at most 3 Claude calls at once.
+
+## Limits and failures
+
+- Plan usage limit hit (error in `claude -p` JSON or exit status): wait 30 minutes, retry, at most 8 waits per
+  night. Then stop and report.
+- Any single step failing 3 times: drop that design, log why, continue with the next.
+- All state in `experiments/gen_designs/state.json` so the runner resumes where it stopped. Append to
+  `experiments/gen_designs/log.txt` with timestamps.
+
+## How to run it
+
+1. Build `experiments/gen_designs/runner.py` (and `check.sh` template, prompt filling, Claude call wrapper) as one
+   resumable script that chains every step.
+2. **Smoke test** on one throwaway seed (`gen_smoke`, round 1 brief, Opus, `--effort medium`): generate, gate, install,
+   1 Terra probe suite, 1 suite per solver, grade. Confirm every check in the generator section and that Claude
+   answers grade unchanged. Note durations and usage. Delete `designs/gen_smoke` and `tasks_gen/gen_smoke` after.
+3. Launch the full run detached with `nohup caffeinate -i python3 experiments/gen_designs/runner.py ... &` so it
+   survives this session ending. Confirm the first generator call started, then monitor until done if you can.
+
+## Morning report (`experiments/gen_designs/REPORT.md`, written by the runner, short, no em dashes)
+
+- One table: design x (lines, gate retries, caught bugs, probe scores, final strict and partial for Opus, Fable,
+  Terra).
+- Own design vs other model's design, for Opus and Fable.
+- Hard designs: those where Terra's final strict mean is under 50%.
+- Likely spec errors: checks that failed on the golden design for 2 or more solvers on the same behavior, listed
+  with the assertion messages. These are unaudited; a low score is not trusted until audited.
+- Dropped designs and why. Terra spend. Claude usage per call (tokens, minutes). Exact flags used.

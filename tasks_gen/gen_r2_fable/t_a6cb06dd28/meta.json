@@ -1,0 +1,26 @@
+{
+  "task_id": "t_a6cb06dd28",
+  "task_type": "bugfix",
+  "label": "logic_flip",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "logic_flip",
+    "line": 904,
+    "before": "wire       apb_wr = PSEL & PENABLE & PWRITE;",
+    "after": "wire       apb_wr = PSEL & PENABLE | PWRITE;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no third-party code)",
+  "license": "Original work; no third-party license applies",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,76 @@
+{
+ "gen_r2_opus#2": {
+  "grade_reason": "fails on the correct design: registers_and_errors, serial_frames; onError: ('status', 36, 801, 66337)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_errors",
+    "message": "AssertionError: assert 1 == 0 | +  where 1 = int(Logic('1')) | +    where Logic('1') = LogicObject(gen_spiflash.IRQ).value | +      where LogicObject(gen_spiflash.IRQ) = HierarchyObject(gen_spiflash with definition gen_spiflash).IRQ",
+    "line": 144,
+    "context": [
+     "  138 |     await write(dut, 0x00, 0)",
+     "  139 |     await write(dut, 0x0C, 0x8000009F)",
+     "  140 |     assert await peek(dut, 0x34) == 8",
+     "  141 |     assert await peek(dut, 0x30) == 2",
+     "  142 |     assert int(dut.IRQ.value) == 0",
+     "  143 |     await write(dut, 0x2C, 2)",
+     "  144 >     assert int(dut.IRQ.value) == 0"
+    ]
+   },
+   {
+    "test": "serial_frames",
+    "message": "AssertionError: ('status', 36, 801, 66337) | assert 801 == 66337 | +  where 801 = int(LogicArray('00000000000000000000001100100001', Range(31, 'downto', 0))) | +    where LogicArray('00000000000000000000001100100001', Range(31, 'downto', 0)) = PackedObject(gen_spiflash.PRDATA).value",
+    "line": 256,
+    "context": [
+     "  250 |             else:",
+     "  251 |                 expected_sck = 0 if relative % (2 * t) < t else 1",
+     "  252 |         assert int(dut.cs_n_o.value) == expected_cs, (\"cs\", elapsed, total)",
+     "  253 |         assert int(dut.sck_o.value) == expected_sck, (\"sck\", elapsed, total)",
+     "  254 |         assert int(dut.mosi_o.value) == expected_mosi, (\"mosi\", elapsed)",
+     "  255 |         expected_status = status_value(busy, 0, tx, rx, count)",
+     "  256 >         assert int(dut.PRDATA.value) == expected_status, ("
+    ]
+   }
+  ]
+ },
+ "gen_r2_opus#4": {
+  "grade_reason": "fails on the correct design: polling_and_interrupts; AssertionError: assert 2 == 3",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "polling_and_interrupts",
+    "message": "AssertionError: assert 2 == 3 | +  where 2 = len([80, 161])",
+    "line": 446,
+    "context": [
+     "  440 |             rises.append(cycle)",
+     "  441 |         previous = cs",
+     "  442 |         if len(rises) == 3:",
+     "  443 |             break",
+     "  444 |     else:",
+     "  445 |         assert False, \"poll timeout did not finish\"",
+     "  446 >     assert len(falls) == 3"
+    ]
+   }
+  ]
+ },
+ "gen_r2_opus#5": {
+  "grade_reason": "fails on the correct design: snapshots_and_waiting_abort; AssertionError: assert 1 == 0",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "snapshots_and_waiting_abort",
+    "message": "AssertionError: assert 1 == 0 | +  where 1 = int(Logic('1')) | +    where Logic('1') = LogicObject(gen_spiflash.cs_n_o).value | +      where LogicObject(gen_spiflash.cs_n_o) = HierarchyObject(gen_spiflash with definition gen_spiflash).cs_n_o",
+    "line": 452,
+    "context": [
+     "  446 |     await wr(dut, 0x10, 0x12345678)",
+     "  447 |     await wr(dut, 0x0C, 0x00010133)",
+     "  448 |     await wr(dut, 0x00, 0)",
+     "  449 |     # Original frame: setup 1, eight cells, hold 1, all at T=4.",
+     "  450 |     for i in range(6, 72):",
+     "  451 |         await step(dut)",
+     "  452 >         assert int(dut.cs_n_o.value) == 0"
+    ]
+   }
+  ]
+ }
+}

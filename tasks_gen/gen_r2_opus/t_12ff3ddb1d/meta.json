@@ -1,0 +1,26 @@
+{
+  "task_id": "t_12ff3ddb1d",
+  "task_type": "bugfix",
+  "label": "logic_flip",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "logic_flip",
+    "line": 78,
+    "before": "wire push_ok = push & ~full;",
+    "after": "wire push_ok = push | ~full;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

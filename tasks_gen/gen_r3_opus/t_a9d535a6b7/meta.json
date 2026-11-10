@@ -1,0 +1,28 @@
+{
+  "task_id": "t_a9d535a6b7",
+  "task_type": "module",
+  "label": "hole_module",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "module",
+    "lines": [
+      1,
+      810
+    ],
+    "removed": "(all module bodies)"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

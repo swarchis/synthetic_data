@@ -1,0 +1,46 @@
+{
+  "task_id": "t_a793d84a5f",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r3_fable",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "drop_not",
+      "line": 50,
+      "before": "if (!rst_n) begin",
+      "after": "if (rst_n) begin"
+    },
+    {
+      "type": "signal_swap",
+      "line": 290,
+      "before": "assign uif_set = upd & (wrap_upd | ~urs);",
+      "after": "assign uif_set = upd & (rep_zero | ~urs);"
+    },
+    {
+      "type": "logic_flip",
+      "line": 605,
+      "before": "end else if (upd & ~ccs & ccpe) begin",
+      "after": "end else if (upd | ~ccs & ccpe) begin"
+    },
+    {
+      "type": "compare_flip",
+      "line": 815,
+      "before": "wire wr_ccr1  = apb_wr & (word == W_CCR1);",
+      "after": "wire wr_ccr1  = apb_wr & (word != W_CCR1);"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "generator": "build_tasks.py v1"
+}

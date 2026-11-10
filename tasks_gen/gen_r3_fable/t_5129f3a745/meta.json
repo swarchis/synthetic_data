@@ -1,0 +1,34 @@
+{
+  "task_id": "t_5129f3a745",
+  "task_type": "multibug",
+  "label": "multi2",
+  "seed": "gen_r3_fable",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "invert_if",
+      "line": 627,
+      "before": "if (match) begin",
+      "after": "if (!match) begin"
+    },
+    {
+      "type": "const_change",
+      "line": 1009,
+      "before": "assign ccf_rdclr[2] = rd_ccr2 & ccmr2_q[1];",
+      "after": "assign ccf_rdclr[3] = rd_ccr2 & ccmr2_q[1];"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "generator": "build_tasks.py v1"
+}

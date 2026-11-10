@@ -1,0 +1,28 @@
+{
+  "task_id": "t_a497503550",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      471,
+      472
+    ],
+    "removed": "    assign uev_cnt = wrap & rep_zero & ~udis;\n    assign uev     = uev_cnt | (reinit & ~udis);\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

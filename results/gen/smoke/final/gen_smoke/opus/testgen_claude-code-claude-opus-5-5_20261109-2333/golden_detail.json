@@ -1,0 +1,36 @@
+{
+ "gen_smoke#0": {
+  "grade_reason": "fails on the correct design: test_tx_div_timing, test_tx_dlh_timing",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_tx_div_timing",
+    "message": "AssertionError: cycle 2 | assert 1 == 0 | +  where 1 = int(Logic('1')) | +    where Logic('1') = LogicObject(gen_uart.txd_o).value",
+    "line": 409,
+    "context": [
+     "  403 |     await apb_write(dut, A_DLH, 0)",
+     "  404 |     await apb_write(dut, A_LCR, 0x03)",
+     "  405 |     await apb_write(dut, A_THR, 0x5A)",
+     "  406 |     exp = [1, 1] + expand(tx_bits(0x5A, 0x03), 64) + [1] * 8",
+     "  407 |     for i, e in enumerate(exp):",
+     "  408 |         await FallingEdge(dut.PCLK)",
+     "  409 >         assert int(dut.txd_o.value) == e, \"cycle \" + str(i)"
+    ]
+   },
+   {
+    "test": "test_tx_dlh_timing",
+    "message": "AssertionError: assert 0 == 1 | +  where 0 = int(Logic('0')) | +    where Logic('0') = LogicObject(gen_uart.txd_o).value | +      where LogicObject(gen_uart.txd_o) = HierarchyObject(gen_uart with definition gen_uart).txd_o",
+    "line": 421,
+    "context": [
+     "  415 |     await apb_write(dut, A_LCR, 0x80)",
+     "  416 |     await apb_write(dut, A_DLH, 1)",
+     "  417 |     await apb_write(dut, A_LCR, 0x03)",
+     "  418 |     await apb_write(dut, A_THR, 0xFF)",
+     "  419 |     await ClockCycles(dut.PCLK, 252)",
+     "  420 |     await FallingEdge(dut.PCLK)",
+     "  421 >     assert int(dut.txd_o.value) == 1"
+    ]
+   }
+  ]
+ }
+}

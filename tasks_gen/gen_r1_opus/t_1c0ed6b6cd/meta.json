@@ -1,0 +1,26 @@
+{
+  "task_id": "t_1c0ed6b6cd",
+  "task_type": "bugfix",
+  "label": "compare_flip",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bug": {
+    "type": "compare_flip",
+    "line": 950,
+    "before": "(tet == 2'd1)     ? 5'd2  :",
+    "after": "(tet != 2'd1)     ? 5'd2  :"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

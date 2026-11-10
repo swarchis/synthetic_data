@@ -1,0 +1,28 @@
+{
+  "task_id": "t_057a3e308e",
+  "task_type": "complete",
+  "label": "hole_case_item",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "case_item",
+    "lines": [
+      807,
+      807
+    ],
+    "removed": "            A_CTRL:     PRDATA = {29'd0, ctrl_late, ctrl_mode, ctrl_en};\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

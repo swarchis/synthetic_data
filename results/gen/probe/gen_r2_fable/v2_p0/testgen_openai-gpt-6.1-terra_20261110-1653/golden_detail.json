@@ -1,0 +1,180 @@
+{
+ "gen_r2_fable#0": {
+  "grade_reason": "fails on the correct design: rx_full_stall_and_overrun; AssertionError: assert 2 == 1",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "rx_full_stall_and_overrun",
+    "message": "AssertionError: assert 2 == 1",
+    "line": 339,
+    "context": [
+     "  333 |     for unused in range(5):",
+     "  334 |         await tick(dut)",
+     "  335 |         assert ((await peek(dut, 0x04)) >> 8) & 7 == 5",
+     "  336 |     assert await peek(dut, 0x2C) == 0",
+     "  337 |     assert await read(dut, 0x24) == 0xFF",
+     "  338 |     await wait_state(dut, 5)",
+     "  339 >     assert await peek(dut, 0x1C) == 1"
+    ]
+   }
+  ]
+ },
+ "gen_r2_fable#3": {
+  "grade_reason": "fails on the correct design: tx_stall_resume_and_nostall, rx_fifo_stall_and_overrun; AssertionError: assert 2 == 1",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "tx_stall_resume_and_nostall",
+    "message": "AssertionError: assert 2 == 1",
+    "line": 366,
+    "context": [
+     "  360 |         pins = await tick(dut)",
+     "  361 |         assert pins[:3] == (0, 0, 0)",
+     "  362 |     assert await peek(dut, ERRSTAT) == 0",
+     "  363 | ",
+     "  364 |     await write(dut, TXDATA, 0xA5)",
+     "  365 |     await wait_state(dut, 4)",
+     "  366 >     assert await peek(dut, REMAIN) == 1"
+    ]
+   },
+   {
+    "test": "rx_fifo_stall_and_overrun",
+    "message": "AssertionError: assert 2 == 1",
+    "line": 409,
+    "context": [
+     "  403 |         assert (await tick(dut))[:3] == (0, 0, 0)",
+     "  404 |     assert await peek(dut, ERRSTAT) == 0",
+     "  405 | ",
+     "  406 |     assert await read(dut, RXDATA) == 0xFF",
+     "  407 |     # The next byte can be stored only after the pop edge.",
+     "  408 |     await wait_state(dut, 5)",
+     "  409 >     assert await peek(dut, REMAIN) == 1"
+    ]
+   }
+  ]
+ },
+ "gen_r2_fable#2": {
+  "grade_reason": "fails on the correct design: registers_and_interrupts, fifo_flags_and_errors, exact_frame_timing, write_start_stall_and_latching, receive_fifo_and_overrun; AssertionError: assert 0 == 1",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_interrupts",
+    "message": "AssertionError: 0x0 | assert 0 == 7",
+    "line": 159,
+    "context": [
+     "  153 |         0x34: 0xFFFF01FF,",
+     "  154 |         0x3C: 0xFF,",
+     "  155 |         0x40: 0x3F,",
+     "  156 |     }",
+     "  157 |     for addr in masks:",
+     "  158 |         await b.write(addr, 0xFFFFFFFF)",
+     "  159 >         assert await b.peek(addr) == masks[addr], hex(addr)"
+    ]
+   },
+   {
+    "test": "fifo_flags_and_errors",
+    "message": "AssertionError: assert (0, 0) == (1, 0) | +  where (0, 0) = status_levels(83886080)",
+    "line": 218,
+    "context": [
+     "  212 |     await b.reset()",
+     "  213 | ",
+     "  214 |     await b.write(0x28, 3)",
+     "  215 |     for i in range(8):",
+     "  216 |         await b.write(0x20, 0x80 + i)",
+     "  217 |         status = await b.peek(0x04)",
+     "  218 >         assert status_levels(status) == (i + 1, 0)"
+    ]
+   },
+   {
+    "test": "exact_frame_timing",
+    "message": "AssertionError: assert ((67239969 >> 8) & 7) == 1",
+    "line": 262,
+    "context": [
+     "  256 |         + [(3, x) for x in bits(0x3D, 8)]",
+     "  257 |     )",
+     "  258 | ",
+     "  259 |     async def check(state, phase, cs, sck, mosi):",
+     "  260 |         await b.tick()",
+     "  261 |         status = await b.peek(0x04)",
+     "  262 >         assert ((status >> 8) & 7) == state"
+    ]
+   },
+   {
+    "test": "write_start_stall_and_latching",
+    "message": "AssertionError: assert (83886080 & 1)",
+    "line": 301,
+    "context": [
+     "  295 |     await b.write(0x00, 1)",
+     "  296 |     cmd = 0x32 | (2 << 8) | (1 << 14)",
+     "  297 |     await b.write(0x10, cmd)",
+     "  298 |     for i in range(10):",
+     "  299 |         await b.tick()",
+     "  300 |     assert int(dut.cs_n_o.value) == 1",
+     "  301 >     assert (await b.peek(0x04)) & 1"
+    ]
+   },
+   {
+    "test": "receive_fifo_and_overrun",
+    "message": "AssertionError: frame engine did not reach requested state | assert False",
+    "line": 93,
+    "context": [
+     "   87 |     async def wait_state(self, state, limit=10000):",
+     "   88 |         for i in range(limit):",
+     "   89 |             status = await self.peek(0x04)",
+     "   90 |             if ((status >> 8) & 7) == state:",
+     "   91 |                 return status",
+     "   92 |             await self.tick()",
+     "   93 >         assert False, \"frame engine did not reach requested state\""
+    ]
+   },
+   {
+    "test": "abort_and_tx_underrun",
+    "message": "AssertionError: assert (0 & 16)",
+    "line": 391,
+    "context": [
+     "  385 |     await b.write(0x08, 0)",
+     "  386 |     await b.write(0x0C, 0)",
+     "  387 |     await b.write(0x18, 1)",
+     "  388 |     await b.write(0x00, 5)",
+     "  389 |     await b.write(0x10, 0x02 | (1 << 14))",
+     "  390 |     await b.finish()",
+     "  391 >     assert (await b.peek(0x2C)) & 0x10"
+    ]
+   },
+   {
+    "test": "mode3_wren_and_polling",
+    "message": "AssertionError: assert 0 == 1 | +  where 0 = int(Logic('0')) | +    where Logic('0') = LogicObject(gen_spiflash.sck_o).value | +      where LogicObject(gen_spiflash.sck_o) = HierarchyObject(gen_spiflash with definition gen_spiflash).sck_o",
+    "line": 425,
+    "context": [
+     "  419 |     await b.write(0x3C, 0x50)",
+     "  420 |     await b.write(0x30, 0x00000235)",
+     "  421 |     await b.write(0x34, 0x00000100)",
+     "  422 |     await b.write(0x18, 0)",
+     "  423 |     await b.write(0x00, 3)",
+     "  424 |     await b.tick()",
+     "  425 >     assert int(dut.sck_o.value) == 1"
+    ]
+   }
+  ]
+ },
+ "gen_r2_fable#1": {
+  "grade_reason": "fails on the correct design: receive_bytes_and_rx_stall; AssertionError: assert 44 == 150",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "receive_bytes_and_rx_stall",
+    "message": "AssertionError: assert 44 == 150",
+    "line": 343,
+    "context": [
+     "  337 |         assert (await b.peek(RIS) & 0x20) != 0",
+     "  338 |         before = len(b.trace)",
+     "  339 |         for _ in range(8):",
+     "  340 |             await b.tick()",
+     "  341 |         assert all(item[0] == 0 and item[1] == 0 for item in b.trace[before:])",
+     "  342 |         assert await b.peek(ERRSTAT) == 0",
+     "  343 >         assert await b.read(RXDATA) == values[0]"
+    ]
+   }
+  ]
+ }
+}

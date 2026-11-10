@@ -1,0 +1,28 @@
+{
+  "task_id": "t_c9efc202cf",
+  "task_type": "complete",
+  "label": "hole_submodule",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "submodule",
+    "lines": [
+      25,
+      40
+    ],
+    "removed": "\n    reg [15:0] cnt;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            cnt <= 16'd0;\n        else if (div_load)\n            cnt <= div_wdata;\n        else if (cnt <= 16'd1)\n            cnt <= div;\n        else\n            cnt <= cnt - 16'd1;\n    end\n\n    assign tick = (cnt == 16'd1);\n\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

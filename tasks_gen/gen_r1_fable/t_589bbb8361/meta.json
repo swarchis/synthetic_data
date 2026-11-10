@@ -1,0 +1,46 @@
+{
+  "task_id": "t_589bbb8361",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "bugs": [
+    {
+      "type": "drop_not",
+      "line": 29,
+      "before": "if (!rst_n)",
+      "after": "if (rst_n)"
+    },
+    {
+      "type": "delete_stmt",
+      "line": 218,
+      "before": "txd_q <= 1'b1;",
+      "after": "(line deleted)"
+    },
+    {
+      "type": "logic_flip",
+      "line": 352,
+      "before": "wire pe      = pen_q & (pbit != par_exp);",
+      "after": "wire pe      = pen_q | (pbit != par_exp);"
+    },
+    {
+      "type": "signal_swap",
+      "line": 650,
+      "before": "wire wr_scr = acc_wr & (widx == A_SCR);",
+      "after": "wire wr_scr = rxd_i & (widx == A_SCR);"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

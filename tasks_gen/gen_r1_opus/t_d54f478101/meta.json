@@ -1,0 +1,40 @@
+{
+  "task_id": "t_d54f478101",
+  "task_type": "multibug",
+  "label": "multi3",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bugs": [
+    {
+      "type": "const_change",
+      "line": 131,
+      "before": "wire       empty  = (cnt == 5'd0);",
+      "after": "wire       empty  = (cnt == 5'd1);"
+    },
+    {
+      "type": "compare_flip",
+      "line": 256,
+      "before": "wire data_tick = (tn[3:0] == 4'd0) && (tn[7:4] != 4'd0) && (tn[7:4] <= f_w);",
+      "after": "wire data_tick = (tn[3:0] == 4'd0) && (tn[7:4] != 4'd0) && (tn[7:4] < f_w);"
+    },
+    {
+      "type": "logic_flip",
+      "line": 888,
+      "before": "wire to_zero = ~rx_ne | rx_push_ok | rx_ovw | rbr_rd | rx_clr;",
+      "after": "wire to_zero = ~rx_ne | rx_push_ok | rx_ovw | rbr_rd & rx_clr;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

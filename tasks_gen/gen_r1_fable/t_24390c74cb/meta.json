@@ -1,0 +1,40 @@
+{
+  "task_id": "t_24390c74cb",
+  "task_type": "multibug",
+  "label": "multi3",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "bugs": [
+    {
+      "type": "arith_flip",
+      "line": 100,
+      "before": "wptr      <= wptr + 4'd1;",
+      "after": "wptr      <= wptr - 4'd1;"
+    },
+    {
+      "type": "const_change",
+      "line": 227,
+      "before": "tcnt <= tcnt + 4'd1;",
+      "after": "tcnt <= tcnt + 4'd0;"
+    },
+    {
+      "type": "signal_swap",
+      "line": 346,
+      "before": "wire maj      = (vote[0] & vote[1]) | (vote[0] & rxf) | (vote[1] & rxf);",
+      "after": "wire maj      = (vote[0] & vote[1]) | (vote[0] & decide) | (vote[1] & rxf);"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

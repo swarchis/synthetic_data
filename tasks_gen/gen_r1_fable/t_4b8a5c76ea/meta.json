@@ -1,0 +1,26 @@
+{
+  "task_id": "t_4b8a5c76ea",
+  "task_type": "bugfix",
+  "label": "drop_not",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "bug": {
+    "type": "drop_not",
+    "line": 82,
+    "before": "assign wr_new  = push & ~clr & (~full | rd_ok);",
+    "after": "assign wr_new  = push & ~clr & (full | rd_ok);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

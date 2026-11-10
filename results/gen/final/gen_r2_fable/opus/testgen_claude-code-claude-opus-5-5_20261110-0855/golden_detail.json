@@ -1,0 +1,36 @@
+{
+ "gen_r2_fable#5": {
+  "grade_reason": "fails on the correct design: test_abort, test_poll_timeouts",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_abort",
+    "message": "AssertionError: abort in hold: edge 328 (cycle 17) STATE 2 exp 6 | assert ((83898915 >> 8) & 7) == 6",
+    "line": 333,
+    "context": [
+     "  327 |         r = rec[n]",
+     "  328 |         assert r[0] == e[0] and r[1] == e[1] and r[2] == e[2], (",
+     "  329 |             f\"{label}: after edge {n} (frame cycle {i}) cs_n,sck,mosi = {r[0]},{r[1]},{r[2]}\"",
+     "  330 |             f\" expected {e[0]},{e[1]},{e[2]}\")",
+     "  331 |         if r[4] == STATUS:",
+     "  332 |             s = r[5]",
+     "  333 >             assert ((s >> 8) & 7) == e[3], f\"{label}: edge {n} (cycle {i}) STATE {(s >> 8) & 7} exp {e[3]}\""
+    ]
+   },
+   {
+    "test": "test_poll_timeouts",
+    "message": "AssertionError: timeout pwait: trace too short | assert (54 + 3) < 57 | +  where 57 = len([(1, 0, 0, 0, -1, 0), (1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 4, 83886080), (1, 0, 0, 0, 52, 15), (1, 0, 0, 0, 52, 15), ...])",
+    "line": 483,
+    "context": [
+     "  477 |     check_frame(env, c0, cfb.exp, seq=2, label=label + \" cmd frame\")",
+     "  478 |     F0 = c0 + cfb.end()",
+     "  479 |     plen = len(std_frame(div, 0, setup, hold, 0, n=1).exp)",
+     "  480 |     rxb = env.rx_series()",
+     "  481 |     sm = sim_poll(F0, interval, timeout, tosel, bit, desel, plen, tick, rxb)",
+     "  482 |     end = sm[\"end_edge\"]",
+     "  483 >     assert end + 3 < len(rec), f\"{label}: trace too short\""
+    ]
+   }
+  ]
+ }
+}

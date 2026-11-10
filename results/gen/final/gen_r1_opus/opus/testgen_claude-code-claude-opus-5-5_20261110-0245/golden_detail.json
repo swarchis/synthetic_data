@@ -1,0 +1,200 @@
+{
+ "gen_r1_opus#0": {
+  "grade_reason": "fails on the correct design: test_register_rw, test_tx_break_control, test_tx_halt, test_rx_fe_parity_resync, test_irq_thre",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_register_rw",
+    "message": "AssertionError:  read 0x18: got 0xf expected 0x0 | assert 15 == 0",
+    "line": 128,
+    "context": [
+     "  122 |     env.last = env.edge",
+     "  123 |     return v",
+     "  124 | ",
+     "  125 | ",
+     "  126 | async def expect(env, addr, val, msg=\"\"):",
+     "  127 |     v = await rd(env, addr)",
+     "  128 >     assert v == val, f\"{msg} read {hex(addr)}: got {hex(v)} expected {hex(val)}\""
+    ]
+   },
+   {
+    "test": "test_tx_break_control",
+    "message": "AssertionError: assert 227 <= 226 | +  where 226 = <test_dut.Env object at 0xffff9d0caa80>.edge",
+    "line": 246,
+    "context": [
+     "  240 | ",
+     "  241 | ",
+     "  242 | def check_tx(env, changes, e_from, e_to, bc=()):",
+     "  243 |     changes = sorted(changes)",
+     "  244 |     cur = 1",
+     "  245 |     idx = 0",
+     "  246 >     assert e_to <= env.edge"
+    ]
+   },
+   {
+    "test": "test_tx_halt",
+    "message": "AssertionError:  read 0x20: got 0x1 expected 0x2 | assert 1 == 2",
+    "line": 128,
+    "context": [
+     "  122 |     env.last = env.edge",
+     "  123 |     return v",
+     "  124 | ",
+     "  125 | ",
+     "  126 | async def expect(env, addr, val, msg=\"\"):",
+     "  127 |     v = await rd(env, addr)",
+     "  128 >     assert v == val, f\"{msg} read {hex(addr)}: got {hex(v)} expected {hex(val)}\""
+    ]
+   },
+   {
+    "test": "test_rx_fe_parity_resync",
+    "message": "AssertionError:  read 0x14: got 0x60 expected 0x64 | assert 96 == 100",
+    "line": 128,
+    "context": [
+     "  122 |     env.last = env.edge",
+     "  123 |     return v",
+     "  124 | ",
+     "  125 | ",
+     "  126 | async def expect(env, addr, val, msg=\"\"):",
+     "  127 |     v = await rd(env, addr)",
+     "  128 >     assert v == val, f\"{msg} read {hex(addr)}: got {hex(v)} expected {hex(val)}\""
+    ]
+   },
+   {
+    "test": "test_irq_thre",
+    "message": "AssertionError:  read 0x8: got 0x1 expected 0x2 | assert 1 == 2",
+    "line": 128,
+    "context": [
+     "  122 |     env.last = env.edge",
+     "  123 |     return v",
+     "  124 | ",
+     "  125 | ",
+     "  126 | async def expect(env, addr, val, msg=\"\"):",
+     "  127 |     v = await rd(env, addr)",
+     "  128 >     assert v == val, f\"{msg} read {hex(addr)}: got {hex(v)} expected {hex(val)}\""
+    ]
+   }
+  ]
+ },
+ "gen_r1_opus#5": {
+  "grade_reason": "fails on the correct design: test_register_rw, test_priority",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_register_rw",
+    "message": "AssertionError: peek 0x18 got 0xf exp 0x0 | assert 15 == 0",
+    "line": 92,
+    "context": [
+     "   86 |     await ClockCycles(dut.PCLK, n)",
+     "   87 |     await FallingEdge(dut.PCLK)",
+     "   88 | ",
+     "   89 | ",
+     "   90 | async def expect(dut, addr, exp, msg=\"\"):",
+     "   91 |     v = await peek(dut, addr)",
+     "   92 >     assert v == exp, \"peek \" + hex(addr) + \" got \" + hex(v) + \" exp \" + hex(exp) + \" \" + msg"
+    ]
+   },
+   {
+    "test": "test_priority",
+    "message": "AssertionError: peek 0x14 got 0x60 exp 0xe0 | assert 96 == 224",
+    "line": 92,
+    "context": [
+     "   86 |     await ClockCycles(dut.PCLK, n)",
+     "   87 |     await FallingEdge(dut.PCLK)",
+     "   88 | ",
+     "   89 | ",
+     "   90 | async def expect(dut, addr, exp, msg=\"\"):",
+     "   91 |     v = await peek(dut, addr)",
+     "   92 >     assert v == exp, \"peek \" + hex(addr) + \" got \" + hex(v) + \" exp \" + hex(exp) + \" \" + msg"
+    ]
+   }
+  ]
+ },
+ "gen_r1_opus#1": {
+  "grade_reason": "fails on the correct design: test_timeout",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_timeout",
+    "message": "AssertionError: assert 0 == 1 | +  where 0 = int(Logic('0')) | +    where Logic('0') = LogicObject(gen_uart.IRQ).value | +      where LogicObject(gen_uart.IRQ) = HierarchyObject(gen_uart with definition gen_uart).IRQ",
+    "line": 863,
+    "context": [
+     "  857 |     task = cocotb.start_soon(drive(dut, to_wave(rx_bits(0x33, 8))))",
+     "  858 |     t0 = await wait_for(dut, RFL, lambda v: v == 1, 400, \"RFL=1\")",
+     "  859 |     t1 = await wait_for(dut, USR, lambda v: (v >> 5) & 1, 1000, \"TOUT\")",
+     "  860 |     assert cyc(t1, t0) == 641, cyc(t1, t0)",
+     "  861 |     await task",
+     "  862 |     await chk(dut, IIR, 0xCC)",
+     "  863 >     assert int(dut.IRQ.value) == 1"
+    ]
+   }
+  ]
+ },
+ "gen_r1_opus#6": {
+  "grade_reason": "fails on the correct design: test_register_rw, test_rx_break",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_register_rw",
+    "message": "AssertionError: assert 15 == 0",
+    "line": 312,
+    "context": [
+     "  306 |     assert await peek(dut, USR) == 0x10",
+     "  307 |     await apb_write(dut, TFL, 0xFF)",
+     "  308 |     await apb_write(dut, RFL, 0xFF)",
+     "  309 |     await apb_write(dut, MSR, 0xFF)",
+     "  310 |     assert await peek(dut, TFL) == 0",
+     "  311 |     assert await peek(dut, RFL) == 0",
+     "  312 >     assert await peek(dut, MSR) == 0"
+    ]
+   },
+   {
+    "test": "test_rx_break",
+    "message": "AssertionError: assert 120 == 249",
+    "line": 748,
+    "context": [
+     "  742 |     await task",
+     "  743 |     await ClockCycles(dut.PCLK, 20)",
+     "  744 |     assert (await peek(dut, USR)) & 0x1F == 0x10",
+     "  745 |     assert await peek(dut, RFL) == 1",
+     "  746 |     assert await peek(dut, LSR) == 0xF9",
+     "  747 |     assert await apb_read(dut, RBR) == 0x00",
+     "  748 >     assert await apb_read(dut, LSR) == 0xF9"
+    ]
+   }
+  ]
+ },
+ "gen_r1_opus#3": {
+  "grade_reason": "fails on the correct design: test_register_access, test_thre_ptime",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_register_access",
+    "message": "AssertionError: MSR RO: got 0xf expected 0x0 | assert 15 == 0",
+    "line": 45,
+    "context": [
+     "   39 |     (0x3C, 0x00), (0x40, 0x00), (0x44, 0x00), (0x80, 0x00), (0x100, 0x00),",
+     "   40 |     (0xFFC, 0x00),",
+     "   41 | ]",
+     "   42 | ",
+     "   43 | ",
+     "   44 | def chk(got, exp, msg=\"\"):",
+     "   45 >     assert got == exp, f\"{msg}: got {hex(got)} expected {hex(exp)}\""
+    ]
+   },
+   {
+    "test": "test_thre_ptime",
+    "message": "AssertionError: IIR: got 0xc2 expected 0xc1 | assert 194 == 193",
+    "line": 45,
+    "context": [
+     "   39 |     (0x3C, 0x00), (0x40, 0x00), (0x44, 0x00), (0x80, 0x00), (0x100, 0x00),",
+     "   40 |     (0xFFC, 0x00),",
+     "   41 | ]",
+     "   42 | ",
+     "   43 | ",
+     "   44 | def chk(got, exp, msg=\"\"):",
+     "   45 >     assert got == exp, f\"{msg}: got {hex(got)} expected {hex(exp)}\""
+    ]
+   }
+  ]
+ }
+}

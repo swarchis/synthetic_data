@@ -1,0 +1,40 @@
+{
+  "task_id": "t_36bd4d3d17",
+  "task_type": "multibug",
+  "label": "multi3",
+  "seed": "gen_r3_fable",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "compare_flip",
+      "line": 84,
+      "before": "wire accept  = (run >= len);",
+      "after": "wire accept  = (run > len);"
+    },
+    {
+      "type": "drop_not",
+      "line": 354,
+      "before": "if (!rst_n) begin",
+      "after": "if (rst_n) begin"
+    },
+    {
+      "type": "logic_flip",
+      "line": 724,
+      "before": "ovc <= ovc_set | (ovc & ~ovc_clr);",
+      "after": "ovc <= ovc_set & (ovc & ~ovc_clr);"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "generator": "build_tasks.py v1"
+}

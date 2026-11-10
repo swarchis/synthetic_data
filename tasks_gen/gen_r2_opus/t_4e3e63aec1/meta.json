@@ -1,0 +1,28 @@
+{
+  "task_id": "t_4e3e63aec1",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      75,
+      76
+    ],
+    "removed": "    assign full  = (level == 4'd8);\n    assign empty = (level == 4'd0);\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

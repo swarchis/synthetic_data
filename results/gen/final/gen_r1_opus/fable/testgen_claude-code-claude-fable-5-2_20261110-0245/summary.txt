@@ -1,0 +1,22 @@
+model      claude-code:claude-fable-5-2 (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      36.2% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    96.2% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 5, graded 3
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r1_opus       36.2%   96.2%   0.97/0.97 FG/0.97 FG/0.97 0.95/0.95 FG/0.93 FG/0.95 FG/0.97 0.97/0.97 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       12/12
+  compare_flip     6/6
+  const_change     9/9
+  delete_stmt      9/12
+  drop_not         15/15
+  invert_if        18/18
+  logic_flip       9/9
+  multi2           3/3
+  multi3           3/3
+  multi4           15/15
+  signal_swap      17/18

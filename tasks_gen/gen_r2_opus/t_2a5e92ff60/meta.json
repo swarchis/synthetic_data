@@ -1,0 +1,26 @@
+{
+  "task_id": "t_2a5e92ff60",
+  "task_type": "bugfix",
+  "label": "compare_flip",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "compare_flip",
+    "line": 266,
+    "before": "wire byte_end = grp_end & (phase == P_DAT);",
+    "after": "wire byte_end = grp_end & (phase != P_DAT);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

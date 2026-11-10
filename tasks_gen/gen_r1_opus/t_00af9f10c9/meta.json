@@ -1,0 +1,28 @@
+{
+  "task_id": "t_00af9f10c9",
+  "task_type": "complete",
+  "label": "hole_case_item",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "case_item",
+    "lines": [
+      1150,
+      1150
+    ],
+    "removed": "      10'd10:  PRDATA = {28'd0, glf};\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

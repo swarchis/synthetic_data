@@ -1,0 +1,26 @@
+{
+  "task_id": "t_b1c2dacc25",
+  "task_type": "bugfix",
+  "label": "logic_flip",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "logic_flip",
+    "line": 389,
+    "before": "IRQ <= |(flags & ier);",
+    "after": "IRQ <= |(flags | ier);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

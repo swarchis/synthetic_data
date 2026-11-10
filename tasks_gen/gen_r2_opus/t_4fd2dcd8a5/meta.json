@@ -1,0 +1,46 @@
+{
+  "task_id": "t_4fd2dcd8a5",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bugs": [
+    {
+      "type": "arith_flip",
+      "line": 99,
+      "before": "rptr <= rptr + 3'd1;",
+      "after": "rptr <= rptr - 3'd1;"
+    },
+    {
+      "type": "logic_flip",
+      "line": 256,
+      "before": "wire hold_end = st_hold & tick & (scnt == 4'd0);",
+      "after": "wire hold_end = st_hold | tick & (scnt == 4'd0);"
+    },
+    {
+      "type": "invert_if",
+      "line": 413,
+      "before": "if (!rst_n)",
+      "after": "if (!(!rst_n))"
+    },
+    {
+      "type": "const_change",
+      "line": 690,
+      "before": "ctrl_mode <= PWDATA[1];",
+      "after": "ctrl_mode <= PWDATA[0];"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

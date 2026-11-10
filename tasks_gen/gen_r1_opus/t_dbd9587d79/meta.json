@@ -1,0 +1,28 @@
+{
+  "task_id": "t_dbd9587d79",
+  "task_type": "complete",
+  "label": "hole_submodule",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "submodule",
+    "lines": [
+      228,
+      305
+    ],
+    "removed": "\n  reg       act;\n  reg [7:0] tn;\n  reg [7:0] sh;\n  reg       pbit;\n  reg       f_brk;\n  reg [1:0] f_wls;\n  reg       f_stb;\n  reg       f_pen;\n\n  // Data bits beyond the configured length are not sent.\n  wire [7:0] dmask = (wls == 2'd0) ? 8'h1F :\n                     (wls == 2'd1) ? 8'h3F :\n                     (wls == 2'd2) ? 8'h7F : 8'hFF;\n  wire [7:0] dnew  = fifo_head & dmask;\n\n  // Parity: stick parity sends NOT EPS; otherwise even (EPS=1) or odd.\n  wire dpar = stick ? ~eps : (eps ? (^dnew) : ~(^dnew));\n\n  // Frame layout from the captured format, in ticks from the start tick.\n  wire [3:0] f_w    = 4'd5 + {2'b00, f_wls};\n  wire [7:0] t_par  = {f_w + 4'd1, 4'b0000};\n  wire [7:0] t_stop = t_par + {3'b000, f_pen, 4'b0000};\n  wire [7:0] s_len  = (!f_stb)        ? 8'd16 :\n                      (f_wls == 2'd0) ? 8'd24 : 8'd32;\n  wire [7:0] t_mark = t_stop + s_len;\n  wire [7:0] t_end  = t_mark + (f_brk ? 8'd32 : 8'd0);\n\n  wire data_tick = (tn[3:0] == 4'd0) && (tn[7:4] != 4'd0) && (tn[7:4] <= f_w);\n  wire fr_end    = act && (tn == t_end);\n  wire slot      = tick && !halt && (!act || fr_end);\n\n  assign start = slot && (brk_req || fifo_ne);\n  assign load  = slot && !brk_req && fifo_ne;\n  assign busy  = act;\n\n  always @(posedge clk or negedge rst_n) begin\n    if (!rst_n) begin\n      act   <= 1'b0;\n      tn    <= 8'd0;\n      sh    <= 8'd0;\n      pbit  <= 1'b0;\n      f_brk <= 1'b0;\n      f_wls <= 2'd0;\n      f_stb <= 1'b0;\n      f_pen <= 1'b0;\n      line  <= 1'b1;\n    end else if (start) begin\n      act   <= 1'b1;\n      tn    <= 8'd1;\n      sh    <= brk_req ? 8'd0 : dnew;\n      pbit  <= brk_req ? 1'b0 : dpar;\n      f_brk <= brk_req;\n      f_wls <= wls;\n      f_stb <= stb;\n      f_pen <= pen;\n      line  <= 1'b0;\n    end else if (tick && act) begin\n      if (fr_end) begin\n        act <= 1'b0;\n        tn  <= 8'd0;\n      end else begin\n        tn <= tn + 8'd1;\n        // t_mark is below t_end only in a break frame.\n        if (tn == t_mark)\n          line <= 1'b1;\n        else if (tn == t_stop)\n          line <= ~f_brk;\n        else if (f_pen && (tn == t_par))\n          line <= pbit;\n        else if (data_tick) begin\n          line <= sh[0];\n          sh   <= {1'b0, sh[7:1]};\n        end\n      end\n    end\n  end\n\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

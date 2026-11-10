@@ -1,0 +1,46 @@
+{
+  "task_id": "t_f7564ccf32",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bugs": [
+    {
+      "type": "drop_not",
+      "line": 331,
+      "before": "if (!rst_n) begin",
+      "after": "if (rst_n) begin"
+    },
+    {
+      "type": "logic_flip",
+      "line": 569,
+      "before": "dlt  <= chg | (rd_clr ? 4'b0000 : dlt);",
+      "after": "dlt  <= chg & (rd_clr ? 4'b0000 : dlt);"
+    },
+    {
+      "type": "signal_swap",
+      "line": 953,
+      "before": "wire rls_cond  = oe | ls_pe | ls_fe | ls_bi;",
+      "after": "wire rls_cond  = oe | tx_ovw_unused | ls_fe | ls_bi;"
+    },
+    {
+      "type": "invert_if",
+      "line": 1020,
+      "before": "if (dlf_wr) dlf <= PWDATA[3:0];",
+      "after": "if (!dlf_wr) dlf <= PWDATA[3:0];"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

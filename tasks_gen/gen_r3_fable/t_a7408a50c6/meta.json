@@ -1,0 +1,26 @@
+{
+  "task_id": "t_a7408a50c6",
+  "task_type": "bugfix",
+  "label": "signal_swap",
+  "seed": "gen_r3_fable",
+  "top": "gen_timer",
+  "bug": {
+    "type": "signal_swap",
+    "line": 465,
+    "before": "assign ctrl_q = {trst, tstart, fdiv_r, 1'b0, urs, udis, arpe, cms, dir_r, opm, cen};",
+    "after": "assign ctrl_q = {trst, tstart, fdiv_r, 1'b0, unf, udis, arpe, cms, dir_r, opm, cen};"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "generator": "build_tasks.py v1"
+}

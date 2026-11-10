@@ -1,0 +1,40 @@
+check.sh: gen_r1_opus (top module gen_uart); stops at the first failing step
+[1] files and rules
+  ok: 1067 lines, 7 modules, ports ok, 200 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_uart, 5453 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 6 runs x 12000 cycles in 6s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  200 single bugs simulated in 392s: 179 caught, 19 survived, 1 hang (counted as not caught), 1 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 22 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      25 /    0 /  10
+    compare_flip    25 /    2 /  10
+    const_change    25 /    7 /  10
+    delete_stmt     25 /    8 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    2 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    delete_stmt   (8) L60 L151 L175 L253 L351 L455 L460 L469
+    const_change  (7) L152 L255 L294 L837 L882 L951 L1062
+    compare_flip  (2) L143 L882
+    signal_swap   (2) L640 L1065
+  lines with the most surviving bugs:
+    L882    2 survived   (rxtrig == 2'd2)  ? 5'd8  : 5'd14;
+    L143    1 survived   (push_ok && (empty || (pop_ok && (cnt == 5'd1))));
+    L152    1 survived   for (i = 0; i < 16; i = i + 1)
+    L255    1 survived   f_stb <= 1'b0;
+    L294    1 survived   sh   <= {1'b0, sh[7:1]};
+    L837    1 survived   tocnt <= 12'd0;
+    L951    1 survived   if (dll_wr) dll <= PWDATA[7:0];
+    L1062   1 survived   wire _unused_ok = &{1'b0, PADDR[31:12], PADDR[1:0], PWDATA[31:8],
+    L60     1 survived   cnt <= 17'd0;
+    L151    1 survived   flg <= {(16*FW){1'b0}};
+RESULT: PASS (179 caught bugs, 110 bug tasks, 405s)

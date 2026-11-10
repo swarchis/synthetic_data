@@ -1,0 +1,20 @@
+{
+  "task_id": "t_2eb0b8fe40",
+  "task_type": "bugfix",
+  "label": "delete_stmt",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bug": {
+    "type": "delete_stmt",
+    "line": 504,
+    "before": "sh      <= 8'd0;",
+    "after": "(line deleted)"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

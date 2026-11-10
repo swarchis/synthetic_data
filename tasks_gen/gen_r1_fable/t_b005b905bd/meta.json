@@ -1,0 +1,28 @@
+{
+  "task_id": "t_b005b905bd",
+  "task_type": "module",
+  "label": "hole_module",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "module",
+    "lines": [
+      1,
+      947
+    ],
+    "removed": "(all module bodies)"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

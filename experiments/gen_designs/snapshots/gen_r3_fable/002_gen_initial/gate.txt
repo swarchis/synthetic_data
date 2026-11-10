@@ -1,0 +1,39 @@
+check.sh: gen_r3_fable (top module gen_timer); stops at the first failing step
+[1] files and rules
+  ok: 1068 lines, 7 modules, ports ok, 184 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_timer, 3524 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 8 runs x 12000 cycles in 8s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  184 single bugs simulated in 75s: 174 caught, 9 survived, 0 hang (counted as not caught), 1 did not compile
+  hidden-bug pool: 78 single + 30 multi = 108 bug tasks (need 40); also 21 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip       9 /    1 /   8
+    compare_flip    25 /    0 /  10
+    const_change    25 /    2 /  10
+    delete_stmt     25 /    3 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    3 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    delete_stmt   (3) L89 L654 L721
+    signal_swap   (3) L440 L669 L843
+    const_change  (2) L543 L843
+    arith_flip    (1) L877
+  lines with the most surviving bugs:
+    L843    2 survived   wire        unused_ok = &{1'b0, PADDR[31:12], PADDR[1:0], pin_cap[3:1]};
+    L877    1 survived   fdiv_cnt <= fdiv_cnt + 3'd1;
+    L543    1 survived   ocm   <= wdata[6:4];
+    L89     1 survived   run   <= 4'd0;
+    L654    1 survived   oref <= oref;
+    L721    1 survived   uif <= 1'b0;
+    L440    1 survived   if (at_zero) begin
+    L669    1 survived   pwm_r <= cce & ~ccs & (oref ^ pol);
+  removed blocks that changed nothing: case_item (1) L653
+RESULT: PASS (174 caught bugs, 108 bug tasks, 85s)

@@ -1,0 +1,22 @@
+{
+ "gen_r3_opus#7": {
+  "grade_reason": "fails on the correct design: exercise_timer; NameError: name 'old_arr' is not defined",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "exercise_timer",
+    "message": "NameError: name 'old_arr' is not defined",
+    "line": 292,
+    "context": [
+     "  286 |             self.psca = self.psc if not (wr and offset == 0x20) else self.psca",
+     "  287 |             # A write to PSC cannot coincide with an EGR write, but can",
+     "  288 |             # coincide with a counter update. The active copy uses old PSC.",
+     "  289 |             if wr and offset == 0x20:",
+     "  290 |                 self.psca = old_psc",
+     "  291 |         if not arpe or update:",
+     "  292 >             self.arrsh = old_arr"
+    ]
+   }
+  ]
+ }
+}

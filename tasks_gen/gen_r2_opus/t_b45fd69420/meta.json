@@ -1,0 +1,46 @@
+{
+  "task_id": "t_b45fd69420",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bugs": [
+    {
+      "type": "arith_flip",
+      "line": 81,
+      "before": "assign dout = mem[{rptr, 3'b000} +: 8];",
+      "after": "assign dout = mem[{rptr, 3'b000} -: 8];"
+    },
+    {
+      "type": "compare_flip",
+      "line": 243,
+      "before": "wire       tick     = (tcnt == 8'd0);",
+      "after": "wire       tick     = (tcnt != 8'd0);"
+    },
+    {
+      "type": "logic_flip",
+      "line": 277,
+      "before": "wire dat_try   = (grp_end & to_dat) | gap_tick;",
+      "after": "wire dat_try   = (grp_end & to_dat) & gap_tick;"
+    },
+    {
+      "type": "const_change",
+      "line": 815,
+      "before": "A_RXDATA:   PRDATA = {24'd0, (rx_empty ? 8'd0 : rx_head)};",
+      "after": "A_RXDATA:   PRDATA = {24'd1, (rx_empty ? 8'd0 : rx_head)};"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

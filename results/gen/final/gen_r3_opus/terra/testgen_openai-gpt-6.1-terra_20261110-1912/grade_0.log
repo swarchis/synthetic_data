@@ -1,0 +1,33 @@
+grading 8 answers (0 already graded), 6 at a time
+  [1/8] gen_r3_opus#1        graded       score 1.00 partial 1.00  caught 40/40
+  [2/8] gen_r3_opus#3        graded       score 1.00 partial 1.00  caught 40/40
+  [3/8] gen_r3_opus#2        graded       score 1.00 partial 1.00  caught 40/40
+  [4/8] gen_r3_opus#0        graded       score 1.00 partial 1.00  caught 40/40
+  [5/8] gen_r3_opus#4        graded       score 1.00 partial 1.00  caught 40/40
+  [6/8] gen_r3_opus#7        fails_golden score 0.00 partial 0.00  fails on the correct design: exercise_timer; NameError: name 'old_arr' is not defined
+  [7/8] gen_r3_opus#5        graded       score 1.00 partial 1.00  caught 40/40
+  [8/8] gen_r3_opus#6        graded       score 0.97 partial 0.97  caught 39/40
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      87.2% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    87.2% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 7, fails_golden 1
+cost       $0.6804 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r3_opus       87.2%   87.2%   1.00/1.00 1.00/1.00 1.00/1.00 1.00/1.00 1.00/1.00 FG/0.00 1.00/1.00 0.97/0.97 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       14/14
+  compare_flip     21/21
+  const_change     28/28
+  delete_stmt      34/35
+  drop_not         35/35
+  invert_if        14/14
+  logic_flip       21/21
+  multi2           21/21
+  multi3           35/35
+  multi4           21/21
+  signal_swap      35/35
+

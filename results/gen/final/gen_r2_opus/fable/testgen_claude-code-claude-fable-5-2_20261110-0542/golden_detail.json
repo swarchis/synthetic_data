@@ -1,0 +1,286 @@
+{
+ "gen_r2_opus#1": {
+  "grade_reason": "fails on the correct design: test_fifo_flags, test_write_backpressure",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_fifo_flags",
+    "message": "AssertionError: STATUS=00000221 expected 00000029 at L+1 | assert (545 & 4294967295) == (41 & 4294967295)",
+    "line": 360,
+    "context": [
+     "  354 |             st = (busy | (est << 1) | ((1 if tx == 8 else 0) << 2) | ((1 if tx == 0 else 0) << 3)",
+     "  355 |                   | ((1 if rx == 8 else 0) << 4) | ((1 if rx == 0 else 0) << 5)",
+     "  356 |                   | (tx << 8) | (rx << 12) | (dcount << 16))",
+     "  357 |             msk = 0xFFFFFFFF",
+     "  358 |             if k in m['nostall']:",
+     "  359 |                 msk = 0xFFFFFFFD",
+     "  360 >             assert (prd & msk) == (st & msk), \"STATUS=%08x expected %08x at L+%d\" % (prd, st, rel)"
+    ]
+   },
+   {
+    "test": "test_write_backpressure",
+    "message": "AssertionError: sck_o=1 expected 0 at L+47 | assert 1 == 0",
+    "line": 348,
+    "context": [
+     "  342 |             md = m['mode0']",
+     "  343 |             if m['mode_sw'] is not None and k >= m['mode_sw'][0] + 1:",
+     "  344 |                 md = m['mode_sw'][1]",
+     "  345 |             ecs, esck, emosi, est = 1, md, 0, 0",
+     "  346 |         rel = k - L",
+     "  347 |         assert cs == ecs, \"cs_n_o=%d expected %d at L+%d\" % (cs, ecs, rel)",
+     "  348 >         assert sck == esck, \"sck_o=%d expected %d at L+%d\" % (sck, esck, rel)"
+    ]
+   }
+  ]
+ },
+ "gen_r2_opus#5": {
+  "grade_reason": "fails on the correct design: test_reset_and_registers",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_reset_and_registers",
+    "message": "AssertionError: reset value at 0x30: got 0x2 expected 0x0 | assert 2 == 0",
+    "line": 571,
+    "context": [
+     "  565 | async def test_reset_and_registers(dut):",
+     "  566 |     tb = await make_tb(dut, 1)",
+     "  567 |     r = tb.rng",
+     "  568 |     await tb.idle(3)",
+     "  569 |     for a, v in RESET_VALS:",
+     "  570 |         got = await tb.read(a)",
+     "  571 >         assert got == v, \"reset value at 0x%x: got 0x%x expected 0x%x\" % (a, got, v)"
+    ]
+   }
+  ]
+ },
+ "gen_r2_opus#6": {
+  "grade_reason": "fails on the correct design: test_frames_modes, test_abort_sweep_read, test_abort_sweep_write_poll, test_deselect_sweep, test_capture_at_frame_start",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_frames_modes",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_abort_sweep_read",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_abort_sweep_write_poll",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_deselect_sweep",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_capture_at_frame_start",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_w1c_races_and_irq",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_backpressure",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_polling",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_long_transfers",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 236,
+    "context": [
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 |                     self.shift = ((self.shift << 1) | miso) & 0xFF",
+     "  234 |             else:",
+     "  235 |                 if self.clate:",
+     "  236 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_div255",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_reset_midflight",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 236,
+    "context": [
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 |                     self.shift = ((self.shift << 1) | miso) & 0xFF",
+     "  234 |             else:",
+     "  235 |                 if self.clate:",
+     "  236 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_random_t1",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_random_mixed",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_random_t2",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 236,
+    "context": [
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 |                     self.shift = ((self.shift << 1) | miso) & 0xFF",
+     "  234 |             else:",
+     "  235 |                 if self.clate:",
+     "  236 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_random_poll_heavy",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   },
+   {
+    "test": "test_random_long_data",
+    "message": "AttributeError: 'Model' object has no attribute 'shift'",
+    "line": 233,
+    "context": [
+     "  227 |                 self.next_elem()",
+     "  228 |         elif st == 'CELL':",
+     "  229 |             if self.phase == 0:",
+     "  230 |                 self.sck = 1",
+     "  231 |                 self.phase = 1",
+     "  232 |                 if not self.clate:",
+     "  233 >                     self.shift = ((self.shift << 1) | miso) & 0xFF"
+    ]
+   }
+  ]
+ }
+}

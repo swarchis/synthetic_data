@@ -1,0 +1,9 @@
+The files you wrote earlier are in this folder. `./check.sh` does not pass yet. Its last output:
+
+check.sh: gen_r2_fable (top module gen_spiflash); stops at the first failing step
+[1] files and rules
+  ERROR gen_r2_fable.v has 2036 lines; the rule is 600 to 2000
+RESULT: FAIL at files and rules: 1 problem(s) above
+
+Fix the problems, rerun `./check.sh` until it passes, then reread `spec.md` against the RTL once more. Every rule
+from the original task still applies (it is in `TASK.md`). End with the same final message as before.

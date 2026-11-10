@@ -1,0 +1,44 @@
+check.sh: gen_smoke (top module gen_uart); stops at the first failing step
+[1] files and rules
+  ok: 803 lines, 6 modules, ports ok, 225 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_uart, 8648 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 10 runs x 16000 cycles in 10s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  225 single bugs simulated in 292s: 195 caught, 26 survived, 1 hang (counted as not caught), 3 did not compile
+  hidden-bug pool: 90 single + 30 multi = 120 bug tasks (need 40); also 24 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      25 /    1 /  10
+    compare_flip    25 /    0 /  10
+    const_change    25 /   12 /  10
+    delete_stmt     25 /    9 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    1 /  10
+    logic_flip      25 /    2 /  10
+    signal_swap     25 /    0 /  10
+    state_swap      25 /    1 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    const_change  (12) L80 L229 L345 L450 L641 L644 L655 L683 L702 L709 L750 L794
+    delete_stmt   (9) L80 L147 L229 L233 L346 L372 L382 L392 L400
+    logic_flip    (2) L646 L761
+    arith_flip    (1) L647
+    invert_if     (1) L258
+    state_swap    (1) L268
+  lines with the most surviving bugs:
+    L80     2 survived   gcnt <= 4'd0;
+    L229    2 survived   s8      <= 1'b1;
+    L647    1 survived   wire       to_fire   = ~to_rst & tick & ~to_flag & (tocnt >= to_limit - 10'd1);
+    L345    1 survived   pbit   <= 1'b0;
+    L450    1 survived   wire unused_apb = &{1'b0, PADDR[31:8], PADDR[1:0], PWDATA[31:8]};
+    L641    1 survived   wire unused_rx = &{1'b0, rx_nxt[7:0], rx_mem};
+    L644    1 survived   wire [3:0] char_bits = 4'd7 + {2'b00, lcr[1:0]} + {3'b000, lcr[3]} + {3'b000, lcr[2]};
+    L655    1 survived   2'b10:   trig_level = 5'd8;
+    L683    1 survived   (ier_wr && PWDATA[1] && !ier[1] && (tx_level == 5'd0));
+    L702    1 survived   rxtrig  <= 2'b00;
+  removed blocks that changed nothing: case_item (3) L268 L284 L799
+RESULT: PASS (195 caught bugs, 120 bug tasks, 308s)

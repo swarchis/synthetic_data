@@ -1,0 +1,22 @@
+{
+  "task_id": "t_1a103c734c",
+  "task_type": "bugfix",
+  "label": "signal_swap",
+  "seed": "gen_r3_fable",
+  "top": "gen_timer",
+  "bug": {
+    "type": "signal_swap",
+    "line": 942,
+    "before": ".upd      (upd),",
+    "after": ".upd      (wr_ien),"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_6"
+  ],
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "generator": "build_tasks.py v1"
+}

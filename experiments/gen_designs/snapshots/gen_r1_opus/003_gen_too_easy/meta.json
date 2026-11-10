@@ -1,0 +1,21 @@
+{
+  "name": "gen_r1_opus",
+  "description": "16550-style UART with APB3 interface: 16-entry TX/RX FIFOs with 16450 overwrite holding registers, 16-bit divisor plus fractional divisor with 16x oversampling, 5-8 data bits, none/odd/even/stick parity, 1/1.5/2 stop bits, RX synchronizer, glitch filter and majority-vote sampling with noise detection, 16550 framing-error resynchronization, break wait, one-cycle receive holding stage, per-character PE/FE/BI/NE flags latched into status at the FIFO head, latched character-time receive timeout, RX trigger levels, overrun, programmable THRE mode with TX empty trigger, send-break request with deferred break frames, transmit halt, RS-485 multidrop auto address detection with persistent match state, line control protection with busy detect, loopback modem status, prioritized interrupt identification with registered IRQ, internal loopback",
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "created": "2026-11-10",
+  "kind": "multi_module",
+  "top": "gen_uart",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 300
+  }
+}

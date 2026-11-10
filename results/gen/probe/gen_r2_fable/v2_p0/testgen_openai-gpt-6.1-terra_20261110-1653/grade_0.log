@@ -1,0 +1,18 @@
+grading 4 answers (0 already graded), 6 at a time
+  [1/4] gen_r2_fable#0       fails_golden score 0.00 partial 0.95  fails on the correct design: rx_full_stall_and_overrun; AssertionError: assert 2 == 1
+  [2/4] gen_r2_fable#3       fails_golden score 0.00 partial 0.95  fails on the correct design: tx_stall_resume_and_nostall, rx_fifo_stall_and_overrun; AssertionError:
+  [3/4] gen_r2_fable#2       fails_golden score 0.00 partial 0.00  fails on the correct design: registers_and_interrupts, fifo_flags_and_errors, exact_frame_timing, wr
+  [4/4] gen_r2_fable#1       fails_golden score 0.00 partial 0.95  fails on the correct design: receive_bytes_and_rx_stall; AssertionError: assert 44 == 150
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      0.0% mean over 4 suites (strict: 0 unless the suite passes golden)
+partial    71.2% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 4
+cost       $0.3355 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r2_fable       0.0%   71.2%   FG/0.95 FG/0.95 FG/0.00 FG/0.95    40
+
+bugs caught by label (over suites that passed golden)
+

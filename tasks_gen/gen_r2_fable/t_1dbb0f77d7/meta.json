@@ -1,0 +1,26 @@
+{
+  "task_id": "t_1dbb0f77d7",
+  "task_type": "bugfix",
+  "label": "const_change",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "const_change",
+    "line": 272,
+    "before": "tcnt_n = {4'd0, cfg_setup};",
+    "after": "tcnt_n = {4'd1, cfg_setup};"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no third-party code)",
+  "license": "Original work; no third-party license applies",
+  "generator": "build_tasks.py v1"
+}

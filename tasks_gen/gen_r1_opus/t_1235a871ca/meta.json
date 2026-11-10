@@ -1,0 +1,46 @@
+{
+  "task_id": "t_1235a871ca",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bugs": [
+    {
+      "type": "const_change",
+      "line": 240,
+      "before": "(wls == 2'd1) ? 8'h3F :",
+      "after": "(wls == 2'd1) ? 8'h3E :"
+    },
+    {
+      "type": "invert_if",
+      "line": 296,
+      "before": "else if (f_pen && (tn == t_par))",
+      "after": "else if (!(f_pen && (tn == t_par)))"
+    },
+    {
+      "type": "delete_stmt",
+      "line": 476,
+      "before": "ph <= ph + 4'd1;",
+      "after": "(line deleted)"
+    },
+    {
+      "type": "signal_swap",
+      "line": 671,
+      "before": "wire thr_wr = wr_acc & a_00 & ~dlab;",
+      "after": "wire thr_wr = rda_cond & a_00 & ~dlab;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

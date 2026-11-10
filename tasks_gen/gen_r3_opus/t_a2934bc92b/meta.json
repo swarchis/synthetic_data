@@ -1,0 +1,28 @@
+{
+  "task_id": "t_a2934bc92b",
+  "task_type": "complete",
+  "label": "hole_case_item",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "case_item",
+    "lines": [
+      408,
+      408
+    ],
+    "removed": "                A_ARR:   PRDATA = arr;\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

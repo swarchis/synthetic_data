@@ -1,0 +1,39 @@
+All four files are written and `./check.sh` passes: **182 of 200 injected bugs caught**, giving a pool of 110 bug tasks (40 needed). It compiles with Icarus, Verilator lint is clean, Yosys synthesizes it to 3,856 cells, and the self-check had no X/Z. The RTL is 852 lines in 6 modules.
+
+**Spec vs. RTL:** I couldn't run my own directed simulations. Bash was limited to `./check.sh`, which only compares the design against itself. So the spec's match with the RTL rests on two line-by-line desk checks, including hand-traced TX/RX tick numbering, filter delay and timeout limits. The checks found one real mismatch, now fixed: the timeout timer and an RX FIFO clear landing in the same cycle. If you can, a short directed cocotb smoke test (one frame each way, one overrun, one timeout) would be worth running before release.
+
+**The 17 surviving bugs:** almost all are deleted or altered reset assignments on registers that get overwritten before anyone can see them, or mutations that change nothing. The rest are rare same-cycle cases, such as an overrun in the same cycle as a pop or a FIFO clear. I widened the stimulus twice: once so timeout and trigger events show on IRQ, and once so overrun actually happens.
+
+## 1. What the block does
+
+`gen_uart` is a 16550-style UART on APB3. It has 16-entry TX and RX FIFOs (1-deep when FIFOs are disabled), a 16-bit divisor with 16 ticks per bit, 5–8 data bits, none/odd/even/stick parity and 1, 1.5 or 2 stop bits. The receive pin passes through a 2-flop synchronizer, a programmable glitch filter and 3-sample majority voting at phases 7–9. Each character is stored with its own PE/FE/BI flags, alongside overrun, a receive timeout measured in character times, RX trigger levels, internal loopback and 16550 IIR priorities. Extra registers expose FIFO levels, the busy states, the receiver input level and the raw timeout condition, all at the pins.
+
+## 2. Five interactions I expect to be hardest
+
+1. **THRE interrupt flag** ("Interrupts → THRE flag"):
+   - An IIR read clears the flag only if THRE is the code shown in that cycle, so a pending RLS/RDA/CTI hides it and it survives the read.
+   - An IER write with ETBEI=1 while the TX FIFO is empty sets it again.
+   - Emptying a non-empty TX FIFO through FCR (TXCLR or toggling FIFOE) sets it.
+   - A THR write clears it even when the write is dropped because the FIFO is full.
+2. **Divisor reload and tick alignment** ("Baud generator", "Transmitter", "Receiver"):
+   - A new divisor only applies at the next reload, and writing DLL and DLM separately creates an intermediate divisor.
+   - Divisor 0 zeroes the counter.
+   - TX start and RX sampling only happen on ticks, so the exact cycles of `txd_o` edges and of DR setting depend on the counter's history.
+3. **Receive timeout** ("Receive timeout"):
+   - The limit uses the *current* LCR and RTO, and the timer stops at the limit, so changing LCR can switch TOUT/CTI on or off at once.
+   - Only a stored character, an RBR read, an empty FIFO or a clear resets the timer. A character lost to overrun, or one still arriving, does not.
+   - CTI ranks below RDA in IIR.
+4. **Per-entry flags and breaks** ("Line status register", "Receiver"):
+   - An LSR read clears only the head entry's flags, so RXFE stays set and RLS comes back when the next entry with errors reaches the head.
+   - A break gives BI=1 and FE=1 with PE forced to 0. The receiver then stays in break wait until a tick sees a 1.
+   - Only one stop bit is checked, and the receiver goes idle in the middle of it.
+5. **Input path latency vs. loopback** ("Receive input path"):
+   - The synchronizer adds 2 cycles and the filter adds GLF cycles.
+   - Pulses shorter than GLF disappear, a bounce restarts the filter count, and the "C ≥ n−1" comparison matters when GLF changes mid-count.
+   - Loopback skips both the synchronizer and the filter and includes break control, so loopback timing differs from external-pin timing.
+
+Files are in `/Users/Shared/rtl-env-gen/sandboxes/gen_r1_opus`:
+- `gen_r1_opus.v`
+- `spec.md`
+- `diff.json`
+- `meta.json`

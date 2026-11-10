@@ -1,0 +1,39 @@
+[2026-11-09 22:46:29] [smoke] runner smoke started (pid 36189)
+[2026-11-09 22:46:29] [smoke] gen_smoke: claude generate (initial) claude-opus-5-5 (gen_initial) started
+[2026-11-09 23:18:48] [smoke] gen_smoke: claude generate (initial) (001_gen_initial) ok in 32.31 min, 90252 out tokens, 49 turns
+[2026-11-09 23:18:48] [smoke] gen_smoke: -> gate
+[2026-11-09 23:18:48] [smoke] gen_smoke: stopping after gen as asked
+[2026-11-09 23:18:48] [smoke] runner smoke finished
+runner exit=0
+[2026-11-09 23:20:55] [smoke] runner smoke started (pid 43373)
+[2026-11-09 23:20:56] [smoke] gen_smoke: gate check started
+[2026-11-09 23:26:04] [smoke] gen_smoke: gates PASS: RESULT: PASS (195 caught bugs, 120 bug tasks, 308s)
+[2026-11-09 23:26:04] [smoke] gen_smoke: -> install
+[2026-11-09 23:26:04] [smoke] gen_smoke: building tasks (install)
+[2026-11-09 23:32:19] [smoke] gen_smoke: installed v1: 803 lines, 195 caught bugs, pool 120
+[2026-11-09 23:32:19] [smoke] gen_smoke: -> probe
+[2026-11-09 23:32:20] [smoke] gen_smoke: Terra ask 1 suites -> results/gen/smoke/probe/gen_smoke/v1_p0 (budget for this call $0.28, night total spent $0.00 of $15.0)
+[2026-11-09 23:33:35] [smoke] gen_smoke: Terra ask finished rc=0:  | answers in /work/results/gen/smoke/probe/gen_smoke/v1_p0/testgen_openai-gpt-6.1-terra_20261110-0732/answers.jsonl, $0.0756 spent. Now grade them (no network): | docker run --rm --network none -v "$(pwd)/scripts":/work/scripts:ro -v "$(pwd)/tasks":/work/tasks:ro -v "$(pwd)/results":/work/results r
+[2026-11-09 23:33:35] [smoke] gen_smoke: grading results/gen/smoke/probe/gen_smoke/v1_p0/testgen_openai-gpt-6.1-terra_20261110-0732 (1 suites)
+[2026-11-09 23:33:40] [smoke] gen_smoke: probe v1: strict 90.0% partial 90.0% over 1 suites, 0 failing golden
+[2026-11-09 23:33:40] [smoke] gen_smoke: -> final
+[2026-11-09 23:33:40] [smoke] gen_smoke: claude-opus-5-5 solving 1 suites -> results/gen/smoke/final/gen_smoke/opus/testgen_claude-code-claude-opus-5-5_20261109-2333
+[2026-11-09 23:33:40] [smoke] gen_smoke: claude-fable-5-2 solving 1 suites -> results/gen/smoke/final/gen_smoke/fable/testgen_claude-code-claude-fable-5-2_20261109-2333
+[2026-11-09 23:33:40] [smoke] gen_smoke: claude solve claude-opus-5-5 (solve_opus_0) started
+[2026-11-09 23:33:40] [smoke] gen_smoke: claude solve claude-fable-5-2 (solve_fable_0) started
+[2026-11-09 23:33:40] [smoke] gen_smoke: Terra ask 1 suites -> results/gen/smoke/final/gen_smoke/terra (budget for this call $0.28, night total spent $0.08 of $15.0)
+[2026-11-09 23:35:05] [smoke] gen_smoke: Terra ask finished rc=0:  | answers in /work/results/gen/smoke/final/gen_smoke/terra/testgen_openai-gpt-6.1-terra_20261110-0733/answers.jsonl, $0.0871 spent. Now grade them (no network): | docker run --rm --network none -v "$(pwd)/scripts":/work/scripts:ro -v "$(pwd)/tasks":/work/tasks:ro -v "$(pwd)/results":/work/results r
+[2026-11-09 23:35:05] [smoke] gen_smoke: grading results/gen/smoke/final/gen_smoke/terra/testgen_openai-gpt-6.1-terra_20261110-0733 (1 suites)
+[2026-11-09 23:35:10] [smoke] gen_smoke: final terra: strict 92.5% partial 92.5% over 1 suites
+[2026-11-09 23:44:23] [smoke] gen_smoke: claude solve (002_solve_opus_0) ok in 10.71 min, 71744 out tokens, 1 turns
+[2026-11-09 23:44:23] [smoke] gen_smoke: grading results/gen/smoke/final/gen_smoke/opus/testgen_claude-code-claude-opus-5-5_20261109-2333 (1 suites)
+[2026-11-09 23:44:34] [smoke] gen_smoke: final opus: strict 0.0% partial 100.0% over 1 suites
+[2026-11-09 23:49:55] [smoke] gen_smoke: claude solve (003_solve_fable_0) ok in 16.25 min, 100476 out tokens, 1 turns
+[2026-11-09 23:49:56] [smoke] gen_smoke: grading results/gen/smoke/final/gen_smoke/fable/testgen_claude-code-claude-fable-5-2_20261109-2333 (1 suites)
+[2026-11-09 23:50:20] [smoke] gen_smoke: final fable: strict 0.0% partial 100.0% over 1 suites
+[2026-11-09 23:50:20] [smoke] gen_smoke: claude group golden failures claude-opus-5-5 (cluster) started
+[2026-11-09 23:50:26] [smoke] gen_smoke: claude group golden failures (004_cluster) ok in 0.09 min, 428 out tokens, 1 turns
+[2026-11-09 23:50:26] [smoke] gen_smoke: -> done
+[2026-11-09 23:50:26] [smoke] gen_smoke: done
+[2026-11-09 23:50:26] [smoke] runner smoke finished
+runner exit=0

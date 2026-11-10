@@ -1,0 +1,90 @@
+{
+ "gen_r2_opus#2": {
+  "grade_reason": "fails on the correct design: test_errors_irq, test_abort_waiting, test_mode_follow",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_errors_irq",
+    "message": "AssertionError: assert 40 == 0",
+    "line": 523,
+    "context": [
+     "  517 | async def test_errors_irq(dut):",
+     "  518 |     env = await setup(dut)",
+     "  519 |     env.idle_addr = INTSTAT",
+     "  520 |     L = await wr(env, CMD, 0x80000000 | 0x20000 | 0x3012)",
+     "  521 |     await ClockCycles(dut.PCLK, 3)",
+     "  522 |     s = env.samples",
+     "  523 >     assert s[L - 20][4] == 0"
+    ]
+   },
+   {
+    "test": "test_abort_waiting",
+    "message": "AssertionError: assert 3 == 2",
+    "line": 1047,
+    "context": [
+     " 1041 |         for t in range(R1 + 10, X + 590, 10):",
+     " 1042 |             assert s[t][0] == 1, \"cs fell after abort of waiting command\"",
+     " 1043 |         assert s[X][3] == 0 and s[X + 10][3] == 1",
+     " 1044 |         assert s[X + 10][4] == status_word(0, 0, 0, 0, 0)",
+     " 1045 |         assert s[X - 30][4] == status_word(1, 0, 1, 0, 0)",
+     " 1046 |         assert await peek(env, ERRSRC) == 0x10",
+     " 1047 >         assert await peek(env, INTSTAT) == 2"
+    ]
+   },
+   {
+    "test": "test_mode_follow",
+    "message": "KeyError: 361530",
+    "line": 1209,
+    "context": [
+     " 1203 | @cocotb.test()",
+     " 1204 | async def test_mode_follow(dut):",
+     " 1205 |     env = await setup(dut)",
+     " 1206 |     W = await wr(env, CTRL, 2)",
+     " 1207 |     await ClockCycles(dut.PCLK, 2)",
+     " 1208 |     s = env.samples",
+     " 1209 >     assert s[W][1] == 0 and s[W + 10][1] == 1 and s[W + 20][1] == 1"
+    ]
+   }
+  ]
+ },
+ "gen_r2_opus#5": {
+  "grade_reason": "fails on the correct design: test_deselect_and_capture",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_deselect_and_capture",
+    "message": "AssertionError: assert 3 == 2",
+    "line": 797,
+    "context": [
+     "  791 |     for e in range(L5, X + 31):",
+     "  792 |         assert env.rec[e][1] == 1, f\"cs fell at {e} after abort while waiting\"",
+     "  793 |     assert env.rec[X - 2][4] == A_STATUS and env.rec[X - 2][5] & 1 == 1",
+     "  794 |     assert env.rec[X + 1][4] == A_STATUS and env.rec[X + 1][5] & 1 == 0",
+     "  795 |     assert env.rec[X][3] == 0 and env.rec[X + 1][3] == 1",
+     "  796 |     assert await peek(env, A_ERRSRC) == 0x10",
+     "  797 >     assert await peek(env, A_INTSTAT) == 2"
+    ]
+   }
+  ]
+ },
+ "gen_r2_opus#0": {
+  "grade_reason": "fails on the correct design: test_backpressure",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_backpressure",
+    "message": "AssertionError: timeout waiting for idle | assert 20001 <= 20000",
+    "line": 590,
+    "context": [
+     "  584 | ",
+     "  585 |     async def wait_until(self, fn, maxc, what=\"condition\"):",
+     "  586 |         n = 0",
+     "  587 |         while not fn():",
+     "  588 |             await self.cycle()",
+     "  589 |             n += 1",
+     "  590 >             assert n <= maxc, \"timeout waiting for \" + what"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "t_49c4c419cd",
+  "task_type": "complete",
+  "label": "hole_always",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "always",
+    "lines": [
+      695,
+      700
+    ],
+    "removed": "    always @(posedge PCLK or negedge PRESETn) begin\n        if (!PRESETn)\n            div <= 8'h04;\n        else if (wr_clkdiv)\n            div <= PWDATA[7:0];\n    end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

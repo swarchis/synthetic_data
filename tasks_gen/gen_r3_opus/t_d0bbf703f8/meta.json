@@ -1,0 +1,28 @@
+{
+  "task_id": "t_d0bbf703f8",
+  "task_type": "complete",
+  "label": "hole_assign",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "assign",
+    "lines": [
+      100,
+      100
+    ],
+    "removed": "    assign rd_ccr[0] = rd_en & (word == A_CCR0);\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

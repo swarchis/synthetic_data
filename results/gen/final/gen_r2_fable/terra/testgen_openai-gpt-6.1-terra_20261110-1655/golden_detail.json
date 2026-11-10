@@ -1,0 +1,160 @@
+{
+ "gen_r2_fable#0": {
+  "grade_reason": "fails on the correct design: stalls_abort_and_start_threshold; AssertionError: assert 2 == 1",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "stalls_abort_and_start_threshold",
+    "message": "AssertionError: assert 2 == 1",
+    "line": 388,
+    "context": [
+     "  382 |     for _ in range(8):",
+     "  383 |         await tick(dut)",
+     "  384 |         assert int(dut.cs_n_o.value) == 0",
+     "  385 |         assert int(dut.mosi_o.value) == 0",
+     "  386 |     await write(dut, 0x20, 0xA5)",
+     "  387 |     await wait_status(dut, 7 << 8, 4 << 8)",
+     "  388 >     assert await probe(dut, 0x1C) == 1"
+    ]
+   }
+  ]
+ },
+ "gen_r2_fable#6": {
+  "grade_reason": "fails on the correct design: registers_fifos_interrupts, serial_frames_and_timing, receive_fifo_and_stall, stalls_abort_and_start_threshold, polling; AssertionError: assert (67239936 & 1)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_fifos_interrupts",
+    "message": "AssertionError: 0x8 | assert 3 == 1023",
+    "line": 103,
+    "context": [
+     "   97 |         0x08: 0x3ff, 0x0c: 0xff0f0f, 0x14: 0xffffffff,",
+     "   98 |         0x18: 0xffff, 0x28: 0x0f0f0f, 0x30: 0xff07ff,",
+     "   99 |         0x34: 0xffff01ff, 0x3c: 0xff, 0x40: 0x3f,",
+     "  100 |     }",
+     "  101 |     for addr, mask in masks.items():",
+     "  102 |         await write(dut, addr, 0xffffffff)",
+     "  103 >         assert await peek(dut, addr) == mask, hex(addr)"
+    ]
+   },
+   {
+    "test": "serial_frames_and_timing",
+    "message": "AssertionError: assert 0 == 165",
+    "line": 189,
+    "context": [
+     "  183 |         await write(dut, 0x20, byte)",
+     "  184 | ",
+     "  185 |     cmd = opcode | (addrlen << 8) | (dummy << 10)",
+     "  186 |     if payload:",
+     "  187 |         cmd |= 1 << 14",
+     "  188 |     await write(dut, 0x10, cmd)",
+     "  189 >     assert await peek(dut, 0x10) == cmd"
+    ]
+   },
+   {
+    "test": "receive_fifo_and_stall",
+    "message": "AssertionError: assert 55 == 1",
+    "line": 299,
+    "context": [
+     "  293 |                 stalled = True",
+     "  294 |                 break",
+     "  295 |         assert stalled",
+     "  296 |         assert bit_index == 72",
+     "  297 |         assert ((status >> 20) & 15) == 8",
+     "  298 |         assert status & (1 << 27)",
+     "  299 >         assert await peek(dut, 0x1c) == 1"
+    ]
+   },
+   {
+    "test": "stalls_abort_and_start_threshold",
+    "message": "AssertionError: assert (67239936 & 1)",
+    "line": 331,
+    "context": [
+     "  325 |     await write(dut, 0x20, 0x11)",
+     "  326 |     await write(dut, 0x20, 0x22)",
+     "  327 |     await write(dut, 0x10, 0x4002)",
+     "  328 |     for unused in range(20):",
+     "  329 |         await tick(dut)",
+     "  330 |     status = await peek(dut, 4)",
+     "  331 >     assert status & 1"
+    ]
+   },
+   {
+    "test": "polling",
+    "message": "AssertionError: poll operation did not finish | assert False",
+    "line": 429,
+    "context": [
+     "  423 |             frames[-1].append(int(dut.mosi_o.value))",
+     "  424 |         previous_cs = cs",
+     "  425 |         previous_state = state",
+     "  426 |         if not (status & 1):",
+     "  427 |             break",
+     "  428 |     else:",
+     "  429 >         assert False, \"poll operation did not finish\""
+    ]
+   }
+  ]
+ },
+ "gen_r2_fable#5": {
+  "grade_reason": "fails on the correct design: registers_fifos_and_interrupts, serial_frame_timing_and_latching, fifo_stalls_abort_and_receive, polling_and_command_rejection; AssertionError: assert ((67174400 >> 16) & 15) == 0",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_fifos_and_interrupts",
+    "message": "AssertionError: assert 3 == 1023",
+    "line": 129,
+    "context": [
+     "  123 |         0x34: 0xFFFF01FF,",
+     "  124 |         0x3C: 0xFF,",
+     "  125 |         0x40: 0x3F,",
+     "  126 |     }",
+     "  127 |     for addr in masks:",
+     "  128 |         await b.write(addr | 0x12300003, 0xFFFFFFFF)",
+     "  129 >         assert await b.peek(addr) == masks[addr]"
+    ]
+   },
+   {
+    "test": "serial_frame_timing_and_latching",
+    "message": "AssertionError: assert 0 == 1 | +  where 0 = int(Logic('0')) | +    where Logic('0') = LogicObject(gen_spiflash.sck_o).value | +      where LogicObject(gen_spiflash.sck_o) = HierarchyObject(gen_spiflash with definition gen_spiflash).sck_o",
+    "line": 192,
+    "context": [
+     "  186 |     b = Bench(dut)",
+     "  187 |     await b.reset()",
+     "  188 |     await b.write(0x08, 1)",
+     "  189 |     await b.write(0x0C, (3 << 16) | (2 << 8) | 2)",
+     "  190 |     await b.write(0x00, 3)",
+     "  191 |     await b.tick()",
+     "  192 >     assert int(dut.sck_o.value) == 1"
+    ]
+   },
+   {
+    "test": "fifo_stalls_abort_and_receive",
+    "message": "AssertionError: assert ((67174400 >> 16) & 15) == 0",
+    "line": 289,
+    "context": [
+     "  283 |     await b.write(0x20, 0x12)",
+     "  284 |     for _ in range(4):",
+     "  285 |         await b.tick()",
+     "  286 |         assert int(dut.cs_n_o.value) == 1",
+     "  287 |     await b.write(0x20, 0x34)",
+     "  288 |     await b.wait_idle()",
+     "  289 >     assert ((await b.peek(0x04) >> 16) & 15) == 0"
+    ]
+   },
+   {
+    "test": "polling_and_command_rejection",
+    "message": "AssertionError: assert 0 == 4 | +  where 0 = len([])",
+    "line": 412,
+    "context": [
+     "  406 | ",
+     "  407 |     # Poll bit 2 stays set. With TOSEL=1, two evaluations exhaust",
+     "  408 |     # the timeout; PWAIT then terminates the operation.",
+     "  409 |     cmd = 0x10000 | 0x8000 | 0xAB",
+     "  410 |     await b.write(0x10, cmd)",
+     "  411 |     frames = await collect_operation(b)",
+     "  412 >     assert len(frames) == 4"
+    ]
+   }
+  ]
+ }
+}

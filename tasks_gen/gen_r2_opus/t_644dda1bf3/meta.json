@@ -1,0 +1,28 @@
+{
+  "task_id": "t_644dda1bf3",
+  "task_type": "complete",
+  "label": "hole_assign",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "assign",
+    "lines": [
+      47,
+      47
+    ],
+    "removed": "    assign q = s2;\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,40 @@
+{
+  "task_id": "t_1119651a7b",
+  "task_type": "multibug",
+  "label": "multi3",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bugs": [
+    {
+      "type": "logic_flip",
+      "line": 137,
+      "before": "assign ovw         = push && !clr && one_deep && full && !pop_ok;",
+      "after": "assign ovw         = push || !clr && one_deep && full && !pop_ok;"
+    },
+    {
+      "type": "delete_stmt",
+      "line": 437,
+      "before": "st      <= R_IDLE;",
+      "after": "(line deleted)"
+    },
+    {
+      "type": "invert_if",
+      "line": 977,
+      "before": "if (!PRESETn)",
+      "after": "if (!(!PRESETn))"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,9 @@
+openai:gpt-6.1-terra (effort medium, mode suite): 1 answers ([('gen_smoke', 1)])
+  likely cost   ~$0.09  (guess: 8,000 output tokens per task incl. reasoning)
+  worst case     $0.26  (every answer uses all 24000 output tokens)
+  budget         $0.28, already spent $0.0000
+1 to ask, 0 already answered, 8 at a time -> /work/results/gen/smoke/final/gen_smoke/terra/testgen_openai-gpt-6.1-terra_20261110-0733
+  [1/1] gen_smoke#0 gen_smoke        answered  $0.0871 spent
+
+answers in /work/results/gen/smoke/final/gen_smoke/terra/testgen_openai-gpt-6.1-terra_20261110-0733/answers.jsonl, $0.0871 spent. Now grade them (no network):
+docker run --rm --network none -v "$(pwd)/scripts":/work/scripts:ro -v "$(pwd)/tasks":/work/tasks:ro -v "$(pwd)/results":/work/results rtl-env python3 scripts/run_testgen.py grade results/gen/smoke/final/gen_smoke/terra/testgen_openai-gpt-6.1-terra_20261110-0733

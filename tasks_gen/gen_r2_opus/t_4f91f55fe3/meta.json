@@ -1,0 +1,46 @@
+{
+  "task_id": "t_4f91f55fe3",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bugs": [
+    {
+      "type": "arith_flip",
+      "line": 103,
+      "before": "level <= level - 4'd1;",
+      "after": "level <= level + 4'd1;"
+    },
+    {
+      "type": "drop_not",
+      "line": 273,
+      "before": "wire to_hld = grp_end & ~to_adr & ~to_dum & ~to_dat;",
+      "after": "wire to_hld = grp_end & ~to_adr & to_dum & ~to_dat;"
+    },
+    {
+      "type": "delete_stmt",
+      "line": 754,
+      "before": "pint <= PWDATA[31:16];",
+      "after": "(line deleted)"
+    },
+    {
+      "type": "const_change",
+      "line": 782,
+      "before": "wire [4:0] err_clr = wr_errsrc ? PWDATA[4:0] : 5'd0;",
+      "after": "wire [4:0] err_clr = wr_errsrc ? PWDATA[4:1] : 5'd0;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

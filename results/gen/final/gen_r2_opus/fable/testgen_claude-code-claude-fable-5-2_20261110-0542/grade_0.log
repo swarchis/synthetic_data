@@ -1,0 +1,26 @@
+grading 1 answers (7 already graded), 4 at a time
+  [1/1] gen_r2_opus#2        graded       score 0.93 partial 0.93  caught 37/40 (2 timed out)
+
+model      claude-code:claude-fable-5-2 (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      60.3% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    90.6% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 5, fails_golden 3
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r2_opus       60.3%   90.6%   0.97/0.97 FG/0.97 FG/0.97 0.93/0.93 FG/0.47 0.97/0.97 0.97/0.97 0.97/0.97 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       20/25
+  compare_flip     10/10
+  const_change     30/30
+  delete_stmt      20/20
+  drop_not         20/20
+  invert_if        20/20
+  logic_flip       19/20
+  multi2           10/10
+  multi3           4/5
+  multi4           20/20
+  signal_swap      20/20
+

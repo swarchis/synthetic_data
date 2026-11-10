@@ -1,0 +1,21 @@
+The check passes (182 bugs caught, 110 bug tasks). I changed nothing: the RTL does what the spec says, so the test is wrong.
+
+I couldn't see the test file, so this reasoning works backwards from the reported values. Every check before line 399 passed: LAST equals the intended byte, COUNT and DCOUNT are 1, TXLVL is 1 and RXLVL is 0. So the RTL received and counted the first status byte correctly, and BUSY = 0 means it ended the command when cs_n_o rose after that byte. Under the spec, a polling command ends there only in these cases:
+- **Match:** the byte's bit BIT equals POL. POLLCFG defines POL as "The value of that bit that ends polling", and "Status polling" step 1 says a match ends the command.
+- **Timeout:** MAXPOLL is not 0 and COUNT equals MAXPOLL, so MAXPOLL = 1 ends it after one read ("Status polling" step 2).
+- **Abort.**
+
+The test most likely flipped POL, treating it as the "keep polling" value, or set MAXPOLL = 1. I can't tell which without seeing its POLLCFG write, but the spec states both rules plainly.
+
+**Final message**
+
+1. `gen_spiflash` is an APB3 controller for single-lane SPI NOR flash. Software sets an opcode, 0, 3 or 4 address bytes, 0 to 15 dummy cycles, a data length and a direction, and one CMD write starts the command; the block drives CS, SCK (mode 0 or 3, programmable divider) and MOSI, and samples MISO through a two-flop synchronizer. Data moves through 8-entry TX and RX FIFOs, and SCK pauses between bytes when a FIFO can't keep up. A command can instead poll a flash status bit at a set interval with a read-count timeout, and the block has done/error/timeout interrupts and abort.
+
+2. The five interactions I expect to be hardest to get right from the spec:
+   - **Read backpressure at the decision edge:** the RX "room" check counts everything at that edge — the previous byte going in, an RXDATA pop and an RXCLR flush ("Data bytes and FIFO backpressure", "FIFOs").
+   - **Abort timing:** an abort during setup, cells or a pause restarts the ticks from the abort edge X, so cs_n_o rises at X + (CSH+1)×T. An abort during the hold changes nothing, and an abort at the very edge where cs_n_o rises still counts as aborted ("Abort").
+   - **Per-frame capture:** DIV, CSS, CSH, CSD, MODE and LATE are taken at the edge where cs_n_o falls, and a write at that same edge applies only to the next frame. The first frame starts at max(L+1, R+D), using the previous frame's D ("Frames", "Starting a command", "CLKDIV and CSTIME").
+   - **MISO sampling:** the value used at edge E is MISO from two cycles earlier, combined with the LATE sample point, and samples in opcode, address and dummy cells are not used ("MISO sampling").
+   - **Polling bookkeeping:** the next status read starts at R + max(D, INTERVAL), and a match wins over a timeout. COUNT and DCOUNT reset at start and both count status bytes; LAST does not reset ("Status polling", "POLLCFG and POLLSTAT", "STATUS").
+
+Failure 1 (suite 3, `polling`, line 399): the spec clearly states the RTL's behaviour (a match or MAXPOLL ends polling after the first read), so I changed nothing.

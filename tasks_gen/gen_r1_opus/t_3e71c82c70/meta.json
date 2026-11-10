@@ -1,0 +1,28 @@
+{
+  "task_id": "t_3e71c82c70",
+  "task_type": "complete",
+  "label": "hole_case_item",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "case_item",
+    "lines": [
+      461,
+      474
+    ],
+    "removed": "          R_IDLE: begin\n            if (!rin) begin\n              st      <= R_BUSY;\n              ph      <= 4'd1;\n              bpos    <= 4'd0;\n              sh      <= 8'd0;\n              pbit    <= 1'b0;\n              nacc    <= 1'b0;\n              f_wls   <= wls;\n              f_pen   <= pen;\n              f_eps   <= eps;\n              f_stick <= stick;\n            end\n          end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,26 @@
+{
+  "task_id": "t_a6a6d361b1",
+  "task_type": "bugfix",
+  "label": "signal_swap",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "signal_swap",
+    "line": 248,
+    "before": "wire rd_dat = ~k_dir & ~k_poll;   // data bytes go to the RX FIFO",
+    "after": "wire rd_dat = ~tx_empty & ~k_poll;   // data bytes go to the RX FIFO"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

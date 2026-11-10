@@ -1,0 +1,27 @@
+grading 1 answers (0 already graded), 6 at a time
+  [1/1] gen_smoke#0          graded       score 0.93 partial 0.93  caught 37/40
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      92.5% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    92.5% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0871 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_smoke         92.5%   92.5%   0.93/0.93                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       5/6
+  compare_flip     1/1
+  const_change     2/2
+  delete_stmt      5/6
+  drop_not         2/2
+  invert_if        3/4
+  logic_flip       4/4
+  multi2           2/2
+  multi3           4/4
+  multi4           2/2
+  signal_swap      4/4
+  state_swap       3/3
+

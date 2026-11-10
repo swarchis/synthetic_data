@@ -1,0 +1,46 @@
+{
+  "task_id": "t_0519fa2284",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bugs": [
+    {
+      "type": "arith_flip",
+      "line": 106,
+      "before": "rptr <= rptr + 3'd1;",
+      "after": "rptr <= rptr - 3'd1;"
+    },
+    {
+      "type": "delete_stmt",
+      "line": 274,
+      "before": "bcnt_n = 5'd7;",
+      "after": "(line deleted)"
+    },
+    {
+      "type": "compare_flip",
+      "line": 513,
+      "before": "assign sck_o     = (st == ST_HIGH) ? 1'b1 : ((st == ST_LOW) ? 1'b0 : mode);",
+      "after": "assign sck_o     = (st == ST_HIGH) ? 1'b1 : ((st != ST_LOW) ? 1'b0 : mode);"
+    },
+    {
+      "type": "logic_flip",
+      "line": 1117,
+      "before": "wire        stall_tx = nostall_r & tx_starve;",
+      "after": "wire        stall_tx = nostall_r | tx_starve;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no third-party code)",
+  "license": "Original work; no third-party license applies",
+  "generator": "build_tasks.py v1"
+}

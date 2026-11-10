@@ -1,0 +1,28 @@
+{
+  "task_id": "t_e26a605a9e",
+  "task_type": "complete",
+  "label": "hole_submodule",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "submodule",
+    "lines": [
+      25,
+      40
+    ],
+    "removed": "\n    reg stage1;\n    reg stage2;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            stage1 <= 1'b0;\n            stage2 <= 1'b0;\n        end else begin\n            stage1 <= d;\n            stage2 <= stage1;\n        end\n    end\n\n    assign q = stage2;\n\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no third-party code)",
+  "license": "Original work; no third-party license applies",
+  "generator": "build_tasks.py v1"
+}

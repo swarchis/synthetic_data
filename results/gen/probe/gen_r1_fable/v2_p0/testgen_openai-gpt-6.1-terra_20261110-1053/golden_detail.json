@@ -1,0 +1,42 @@
+{
+ "gen_r1_fable#3": {
+  "grade_reason": "fails on the correct design: registers_and_apb",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_apb",
+    "message": "AssertionError: assert 1114112 == 65536",
+    "line": 165,
+    "context": [
+     "  159 |         assert await peek(dut, addr) == 0",
+     "  160 |     await write(dut, 0x08, 0xFFFFFFFF)",
+     "  161 |     await write(dut, 0x14, 0xFFFFFFFF)",
+     "  162 |     await write(dut, 0x28, 0xFFFFFFFF)",
+     "  163 |     assert await peek(dut, 0x08) == 1",
+     "  164 |     assert await peek(dut, 0x14) == 0x60",
+     "  165 >     assert await peek(dut, 0x28) == 0x10000"
+    ]
+   }
+  ]
+ },
+ "gen_r1_fable#2": {
+  "grade_reason": "fails on the correct design: interrupts_and_timeout; AssertionError: assert 196 == 198",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "interrupts_and_timeout",
+    "message": "AssertionError: assert 196 == 198",
+    "line": 353,
+    "context": [
+     "  347 |     assert (await peek(dut, 0x28)) & (1 << 20)",
+     "  348 | ",
+     "  349 |     for value in [0x42, 0x43, 0x44]:",
+     "  350 |         await send_rx(dut, value, 3)",
+     "  351 |     assert await peek(dut, 0x08) == 0xC4",
+     "  352 |     await send_rx(dut, 0x55, 3, stop=0)",
+     "  353 >     assert await peek(dut, 0x08) == 0xC6"
+    ]
+   }
+  ]
+ }
+}

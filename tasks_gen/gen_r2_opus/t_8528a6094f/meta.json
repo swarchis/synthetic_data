@@ -1,0 +1,26 @@
+{
+  "task_id": "t_8528a6094f",
+  "task_type": "bugfix",
+  "label": "const_change",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "const_change",
+    "line": 690,
+    "before": "ctrl_mode <= PWDATA[1];",
+    "after": "ctrl_mode <= PWDATA[0];"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

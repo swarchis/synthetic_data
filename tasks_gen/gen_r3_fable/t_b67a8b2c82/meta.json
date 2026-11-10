@@ -1,0 +1,28 @@
+{
+  "task_id": "t_b67a8b2c82",
+  "task_type": "complete",
+  "label": "hole_always",
+  "seed": "gen_r3_fable",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "always",
+    "lines": [
+      361,
+      373
+    ],
+    "removed": "    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            psc_cnt <= 16'd0;\n        end else if (restart) begin\n            psc_cnt <= 16'd0;\n        end else if (cen) begin\n            if (presc_end) begin\n                psc_cnt <= 16'd0;\n            end else begin\n                psc_cnt <= psc_cnt + 16'd1;\n            end\n        end\n    end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "generator": "build_tasks.py v1"
+}

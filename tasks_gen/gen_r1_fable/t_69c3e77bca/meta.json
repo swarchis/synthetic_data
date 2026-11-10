@@ -1,0 +1,46 @@
+{
+  "task_id": "t_69c3e77bca",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "bugs": [
+    {
+      "type": "invert_if",
+      "line": 33,
+      "before": "else if (cnt <= 16'd1)",
+      "after": "else if (!(cnt <= 16'd1))"
+    },
+    {
+      "type": "compare_flip",
+      "line": 72,
+      "before": "wire       full    = deep ? (cnt == 5'd16) : (cnt != 5'd0);",
+      "after": "wire       full    = deep ? (cnt == 5'd16) : (cnt == 5'd0);"
+    },
+    {
+      "type": "drop_not",
+      "line": 361,
+      "before": "if (!rst_n) begin",
+      "after": "if (rst_n) begin"
+    },
+    {
+      "type": "logic_flip",
+      "line": 642,
+      "before": "wire       acc_wr = PSEL & PENABLE & PWRITE;",
+      "after": "wire       acc_wr = PSEL & PENABLE | PWRITE;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "t_832d0a0a86",
+  "task_type": "complete",
+  "label": "hole_submodule",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "submodule",
+    "lines": [
+      130,
+      259
+    ],
+    "removed": "\n    localparam [2:0] ST_IDLE  = 3'd0,\n                     ST_START = 3'd1,\n                     ST_DATA  = 3'd2,\n                     ST_PAR   = 3'd3,\n                     ST_STOP  = 3'd4;\n\n    reg [2:0] state;\n    reg [3:0] tcnt;      // ticks spent in the current bit\n    reg [2:0] bidx;      // index of the data bit on the line\n    reg [7:0] sh;        // data bits still to send, next one in sh[0]\n    reg       par_q;     // parity bit of the loaded character\n    reg [1:0] wls_q;     // format captured at load\n    reg       stb_q;\n    reg       pen_q;\n    reg       stop2;     // sending the first of two stop bits\n    reg       txd_q;\n\n    // parity over the data bits that will be sent\n    reg [7:0] dmask;\n    always @(*) begin\n        case (wls)\n            2'd0:    dmask = 8'h1F;\n            2'd1:    dmask = 8'h3F;\n            2'd2:    dmask = 8'h7F;\n            default: dmask = 8'hFF;\n        endcase\n    end\n\n    wire par_x  = ^(fifo_data & dmask);\n    wire par_ld = sp ? ~eps : (eps ? par_x : ~par_x);\n\n    wire bit_end   = (tcnt == 4'd15);\n    wire last_bit  = (bidx == {1'b1, wls_q});\n    wire frame_end = (state == ST_STOP) & bit_end & ~stop2;\n    wire load      = tick & ~fifo_empty & ((state == ST_IDLE) | frame_end);\n\n    assign fifo_pop = load;\n    assign serial   = txd_q;\n    assign active   = (state != ST_IDLE);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            state <= ST_IDLE;\n            tcnt  <= 4'd0;\n            bidx  <= 3'd0;\n            sh    <= 8'd0;\n            par_q <= 1'b0;\n            wls_q <= 2'd0;\n            stb_q <= 1'b0;\n            pen_q <= 1'b0;\n            stop2 <= 1'b0;\n            txd_q <= 1'b1;\n        end else if (tick) begin\n            if (load) begin\n                // take the head of the FIFO and start the frame\n                state <= ST_START;\n                txd_q <= 1'b0;\n                tcnt  <= 4'd0;\n                bidx  <= 3'd0;\n                sh    <= fifo_data;\n                par_q <= par_ld;\n                wls_q <= wls;\n                stb_q <= stb;\n                pen_q <= pen;\n                stop2 <= 1'b0;\n            end else begin\n                case (state)\n                    ST_START: begin\n                        if (bit_end) begin\n                            state <= ST_DATA;\n                            txd_q <= sh[0];\n                            sh    <= {1'b0, sh[7:1]};\n                            bidx  <= 3'd0;\n                            tcnt  <= 4'd0;\n                        end else begin\n                            tcnt <= tcnt + 4'd1;\n                        end\n                    end\n                    ST_DATA: begin\n                        if (bit_end) begin\n                            tcnt <= 4'd0;\n                            if (last_bit) begin\n                                if (pen_q) begin\n                                    state <= ST_PAR;\n                                    txd_q <= par_q;\n                                end else begin\n                                    state <= ST_STOP;\n                                    txd_q <= 1'b1;\n                                    stop2 <= stb_q;\n                                end\n                            end else begin\n                                txd_q <= sh[0];\n                                sh    <= {1'b0, sh[7:1]};\n                                bidx  <= bidx + 3'd1;\n                            end\n                        end else begin\n                            tcnt <= tcnt + 4'd1;\n                        end\n                    end\n                    ST_PAR: begin\n                        if (bit_end) begin\n                            state <= ST_STOP;\n                            txd_q <= 1'b1;\n                            stop2 <= stb_q;\n                            tcnt  <= 4'd0;\n                        end else begin\n                            tcnt <= tcnt + 4'd1;\n                        end\n                    end\n                    ST_STOP: begin\n                        if (bit_end) begin\n                            tcnt <= 4'd0;\n                            if (stop2)\n                                stop2 <= 1'b0;\n                            else\n                                state <= ST_IDLE;\n                        end else begin\n                            tcnt <= tcnt + 4'd1;\n                        end\n                    end\n                    default: begin\n                        // idle: wait for data\n                        state <= ST_IDLE;\n                    end\n                endcase\n            end\n        end\n    end\n\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

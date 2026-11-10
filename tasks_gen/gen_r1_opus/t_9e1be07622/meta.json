@@ -1,0 +1,26 @@
+{
+  "task_id": "t_9e1be07622",
+  "task_type": "bugfix",
+  "label": "delete_stmt",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bug": {
+    "type": "delete_stmt",
+    "line": 1087,
+    "before": "ls_bi <= 1'b0;",
+    "after": "(line deleted)"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

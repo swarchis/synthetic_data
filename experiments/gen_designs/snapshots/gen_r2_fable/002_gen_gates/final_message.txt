@@ -1,0 +1,48 @@
+`./check.sh` now passes on the final files: 182 of 193 injected bugs caught, 110 bug tasks (40 needed). The 9 survivors are all unobservable changes, such as synchronizer and shift-register reset values, the FIFO memory reset loop, the lint helper and don't-care constants.
+
+What was wrong and what I changed:
+- **RTL**: the 2036 lines came from a temporary spec-model harness left inside `gen_r2_fable.v`. I removed it; the file is 1336 lines, 5 modules, with no functional change to the design.
+- **`meta.json` / `diff.json`**: the build block and timeouts were still at cut-down scratch values (1 bug per operator, 5 s). I restored them to the example's values.
+- **`diff.json` stimulus**: it never touched WRENOP (0x3C) or set CMD.WREN, so I added both. I also retuned the phases, adding one that starves both FIFOs and raising the NOSTALL share; the bug-build result did not change from the first clean run (182/193 both times).
+- **`spec.md`**: three wording fixes, no behaviour change. The EN description now covers CMDDIS, the IDLE row no longer says "nothing changes", and value 0 for DIV/SETUP/HOLD/DESEL/PRESC is stated explicitly as not a special case.
+
+For the reread I also rewrote an independent model from `spec.md` and temporarily compared it with the RTL every cycle through `check.sh` (all 19 register values, PRDATA, IRQ and the three pins). It matched over 8 × 24000 cycles on the final stimulus and on a heavier stress variant, and a deliberately wrong model was flagged at cycle 234. The harness is out of the RTL again; the model is kept in `scratch/spec_model.vh`.
+
+Not exercised by the random stimulus in the runs I sampled, so checked by reading the RTL only:
+- an ERRSTAT clear on the same edge as a stall sets the bit;
+- an ABORT write on the edge the operation ends;
+- a WRENOP write on the edge the write-enable frame starts.
+
+Four more same-edge cases were never sampled and also rest on the RTL reading: the RIS clear-versus-set edge, a POLLCFG write on the poll-frame start edge, and both flush-versus-fetch/store edges. POLLSTAT.COUNT saturating at 255 needs about 9,400 uninterrupted cycles and is not reached by `diff.json`.
+
+## Final message
+
+**1. What the block does**
+
+`gen_spiflash` is an APB3 SPI NOR flash controller: software describes one command (opcode, 0/3/4 address bytes, 0–15 dummy clocks, data length, direction) and the block runs it as a chip-select frame in SPI mode 0 or 3. SCK is PCLK divided by a programmable ratio, with programmable chip-select setup, hold and deselect times and a programmable receive sample delay. Data moves through 8-entry TX and RX FIFOs that either stall the clock or, with NOSTALL set, raise an error and abort. A command can be preceded by an automatic write-enable frame and followed by automatic status polling at a programmable interval until a chosen bit reads 0 or a tick-count or poll-count timeout expires, with abort and done/error/timeout/aborted/FIFO-level interrupts.
+
+**2. The five interactions I expect to be hardest to get right from the spec**
+
+1. **Sample delay against byte capture** ("Receive path", "End of a field", "Poll sequence"). The shift happens SDLY edges after the SCK rise, on data that is two edges old, but a byte is pushed from the register as it is just before the push edge. With SDLY > DIV the pushed byte is missing its last bit or bits and carries stale ones from the previous byte. A poll evaluates the same register HOLD + 1 cycles later, so it can see the complete byte under the same settings.
+2. **Timeout expiry against poll evaluation** ("Poll time base", "Poll sequence", "Sequencer rules").
+   - TEXP is read before the edge, so with TOSEL = 1 the poll that takes TOCNT to 0 does not time out; the timeout is taken one edge later in PWAIT.
+   - With TOSEL = 0 the counter keeps counting ticks during the poll frame, and DONE beats TIMEOUT at evaluation.
+   - The tick base free-runs, so the first interval has an arbitrary phase, and clearing EN freezes both interval and tick timeout.
+   - TIMEOUT = 0 disarms the timeout, and TEXP stays high after the operation ends.
+3. **Abort timing** ("Abort", "Sequencer rules", "State and timing", "Interrupts").
+   - ABORTP is ignored in LOW and HOLD and honoured in HIGH only at a bit end, so an aborted frame still finishes its bit and a full HOLD and reloads the deselect counter.
+   - An abort while the engine is idle (waiting for deselect or the start level) ends the operation with no frame and no deselect reload.
+   - An ABORT write on the edge the operation ends is dropped.
+   - RIS.ABORTED rises one edge after BUSY falls, and IRQ one edge after that.
+4. **Stalls, NOSTALL and same-edge FIFO events** ("FIFOs", "FIFO stalls", "End of a field", "Start level").
+   - A stall is re-evaluated on every waiting edge, so setting NOSTALL during a wait turns it into TXUNDR/RXOVR plus an abort.
+   - TXOVF and RXUNF are judged on the level before the edge, even when the engine pops or pushes on that edge.
+   - A flush on a fetch or store edge still delivers the old byte, or loses the stored one while REMAIN still decrements.
+   - REMAIN decrements at byte end when writing but at store time when reading.
+   - TXSTART gates only write-direction command frames with non-zero length, and values above 8 never start.
+5. **Which configuration is captured when** ("Starting an operation", "Frame contents", "State and timing", "Serial clock").
+   - ADDR and LEN are captured when CMD is accepted; a rejected CMD write changes nothing and CMD reads back the last accepted command.
+   - The write-enable and poll opcodes are taken when chip select falls.
+   - DIV is taken at each half-period, SETUP and HOLD on state entry, DESEL at frame end.
+   - CPOL is taken only while chip select is high, so a CPOL write during a frame changes `sck_o` only after the frame, including its level in SETUP, HOLD, TXWAIT and RXWAIT.
+   - SDLY, NOSTALL, POLLCFG.BIT/INTERVAL and POLLTIME are live.

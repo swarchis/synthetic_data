@@ -1,0 +1,31 @@
+# Candidates the tests did NOT catch. Each is either harmless (no real behavior
+# change, redundant code, or bugs that cancel) or a blind spot in the seed's tests.
+
+gen_r2_opus       bug     const_change  L39  s1 <= 1'b0;
+                      -> s1 <= 1'b1;
+gen_r2_opus       bug     const_change  L334 k_dir   <= 1'b0;
+                      -> k_dir   <= 1'b1;
+gen_r2_opus       bug     const_change  L377 tcnt <= 8'd0;
+                      -> tcnt <= 8'd1;
+gen_r2_opus       bug     const_change  L464 osh <= k_amode[1] ? {k_addr[30:0], 1'b0} : {k_addr[22:0], 9'd0};
+                      -> osh <= k_amode[1] ? {k_addr[30:0], 1'b0} : {k_addr[23:0], 9'd0};
+gen_r2_opus       bug     delete_stmt   L39  s1 <= 1'b0;
+                      -> (line deleted)
+gen_r2_opus       bug     delete_stmt   L85  mem   <= 64'd0;
+                      -> (line deleted)
+gen_r2_opus       bug     delete_stmt   L332 k_amode <= 2'd0;
+                      -> (line deleted)
+gen_r2_opus       bug     delete_stmt   L336 k_addr  <= 32'd0;
+                      -> (line deleted)
+gen_r2_opus       bug     delete_stmt   L340 k_pmax  <= 8'd0;
+                      -> (line deleted)
+gen_r2_opus       bug     delete_stmt   L361 r_csh  <= 4'd0;
+                      -> (line deleted)
+gen_r2_opus       bug     delete_stmt   L364 r_late <= 1'b0;
+                      -> (line deleted)
+gen_r2_opus       bug     delete_stmt   L542 matched <= 1'b0;
+                      -> (line deleted)
+gen_r2_opus       bug     signal_swap   L39  s1 <= 1'b0;
+                      -> s2 <= 1'b0;
+gen_r2_opus       bug     signal_swap   L290 wire kill     = aborted | abort;
+                      -> wire kill     = aborted | go;

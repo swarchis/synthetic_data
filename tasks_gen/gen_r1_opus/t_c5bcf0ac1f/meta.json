@@ -1,0 +1,26 @@
+{
+  "task_id": "t_c5bcf0ac1f",
+  "task_type": "bugfix",
+  "label": "logic_flip",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bug": {
+    "type": "logic_flip",
+    "line": 153,
+    "before": "assign new_head       = pop_reveals || ovw ||",
+    "after": "assign new_head       = pop_reveals || ovw &&"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

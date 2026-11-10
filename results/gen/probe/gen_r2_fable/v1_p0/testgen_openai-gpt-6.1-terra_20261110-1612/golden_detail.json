@@ -1,0 +1,56 @@
+{
+ "gen_r2_fable#0": {
+  "grade_reason": "fails on the correct design: receive_fifo_and_overrun, write_enable_and_polling; AssertionError: status condition timed out",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "receive_fifo_and_overrun",
+    "message": "AssertionError: status condition timed out | assert False",
+    "line": 70,
+    "context": [
+     "   64 | ",
+     "   65 | async def wait_status(dut, mask, expected, limit=3000):",
+     "   66 |     for unused in range(limit):",
+     "   67 |         value = await read(dut, 0x04)",
+     "   68 |         if value & mask == expected:",
+     "   69 |             return value",
+     "   70 >     assert False, \"status condition timed out\""
+    ]
+   },
+   {
+    "test": "write_enable_and_polling",
+    "message": "AssertionError: assert ((767 >> 8) & 255) == 3",
+    "line": 374,
+    "context": [
+     "  368 |     await write(dut, 0x30, 0x05)",
+     "  369 |     await write(dut, 0x34, (2 << 16) | (1 << 8))",
+     "  370 |     await write(dut, 0x10, 0x8002)",
+     "  371 |     await wait_idle(dut)",
+     "  372 |     pollstat = await peek(dut, 0x38)",
+     "  373 |     assert pollstat & 0xFF == 0xFF",
+     "  374 >     assert (pollstat >> 8) & 0xFF == 3"
+    ]
+   }
+  ]
+ },
+ "gen_r2_fable#3": {
+  "grade_reason": "fails on the correct design: wren_polling_and_timeout; AssertionError: assert 3 == 4",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "wren_polling_and_timeout",
+    "message": "AssertionError: assert 3 == 4 | +  where 3 = len([[0, 0, 0, 0, 0, 1, ...], [0, 0, 0, 0, 0, 1, ...], [0, 0, 0, 0, 0, 1, ...]])",
+    "line": 455,
+    "context": [
+     "  449 |     await write_reg(dut, 0x44, 0x3F)",
+     "  450 |     await write_reg(dut, 0x30, 0x00000005)",
+     "  451 |     await write_reg(dut, 0x34, (2 << 16) | (1 << 8))",
+     "  452 |     dut.miso_i.value = 1",
+     "  453 |     await write_reg(dut, 0x10, 0x8006)",
+     "  454 |     frames = await collect_operation(dut)",
+     "  455 >     assert len(frames) == 4"
+    ]
+   }
+  ]
+ }
+}

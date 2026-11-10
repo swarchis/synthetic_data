@@ -1,0 +1,40 @@
+check.sh: gen_r1_fable (top module gen_uart); stops at the first failing step
+[1] files and rules
+  ok: 947 lines, 8 modules, ports ok, 197 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_uart, 3045 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 8 runs x 60000 cycles in 79s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  197 single bugs simulated in 639s: 181 caught, 15 survived, 0 hang (counted as not caught), 1 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 20 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      22 /    0 /  10
+    compare_flip    25 /    1 /  10
+    const_change    25 /    8 /  10
+    delete_stmt     25 /    5 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    1 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    const_change  (8) L30 L88 L286 L368 L526 L690 L943 L945
+    delete_stmt   (5) L90 L177 L181 L364 L368
+    compare_flip  (1) L88
+    signal_swap   (1) L945
+  lines with the most surviving bugs:
+    L88     2 survived   for (i = 0; i < 16; i = i + 1)
+    L368    2 survived   wls_q <= 2'd0;
+    L945    2 survived   rx_next[7:0]};
+    L30     1 survived   cnt <= 16'd0;
+    L286    1 survived   s2   <= 1'b1;
+    L526    1 survived   tocnt <= 10'd0;
+    L690    1 survived   scr <= PWDATA[7:0];
+    L943    1 survived   PADDR[31:12], PADDR[1:0], PWDATA[31:16],
+    L90     1 survived   wptr <= 4'd0;
+    L177    1 survived   par_q <= 1'b0;
+RESULT: PASS (181 caught bugs, 110 bug tasks, 724s)

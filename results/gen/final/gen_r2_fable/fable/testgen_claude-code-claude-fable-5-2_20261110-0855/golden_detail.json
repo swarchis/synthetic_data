@@ -1,0 +1,22 @@
+{
+ "gen_r2_fable#7": {
+  "grade_reason": "fails on the correct design: test_abort",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_abort",
+    "message": "AssertionError: operation did not end | assert 2 == 0 | +  where 2 = <test_dut.Model object at 0xffffa37ebce0>.seq | +    where <test_dut.Model object at 0xffffa37ebce0> = <test_dut.Env object at 0xffffa37ebcb0>.m",
+    "line": 697,
+    "context": [
+     "  691 | ",
+     "  692 | async def wait_idle(e, limit):",
+     "  693 |     n = 0",
+     "  694 |     while e.m.seq != 0 and n < limit:",
+     "  695 |         await tick(e)",
+     "  696 |         n += 1",
+     "  697 >     assert e.m.seq == 0, \"operation did not end\""
+    ]
+   }
+  ]
+ }
+}

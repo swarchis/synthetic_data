@@ -1,0 +1,34 @@
+{
+  "task_id": "t_56ac2d5626",
+  "task_type": "multibug",
+  "label": "multi2",
+  "seed": "gen_r3_fable",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "logic_flip",
+      "line": 164,
+      "before": "wire rise     = det_in & ~det_prev;",
+      "after": "wire rise     = det_in | ~det_prev;"
+    },
+    {
+      "type": "compare_flip",
+      "line": 269,
+      "before": "wire at_zero = (cnt == 32'd0);",
+      "after": "wire at_zero = (cnt != 32'd0);"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "generator": "build_tasks.py v1"
+}

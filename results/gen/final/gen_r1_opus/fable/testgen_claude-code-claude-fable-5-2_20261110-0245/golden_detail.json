@@ -1,0 +1,144 @@
+{
+ "gen_r1_opus#3": {
+  "grade_reason": "fails on the correct design: t16_tx_break_frames",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "t16_tx_break_frames",
+    "message": "AssertionError: USR at 0: got 0x13, expected 0x3 | assert 19 == 3",
+    "line": 39,
+    "context": [
+     "   33 | ]",
+     "   34 | ",
+     "   35 | ALL_LCR = [w | s | p for p in (0x00, 0x08, 0x18, 0x28, 0x38) for s in (0, 4) for w in range(4)]",
+     "   36 | ",
+     "   37 | ",
+     "   38 | def eq(got, exp, what=\"\"):",
+     "   39 >     assert got == exp, f\"{what}: got {got:#x}, expected {exp:#x}\""
+    ]
+   }
+  ]
+ },
+ "gen_r1_opus#5": {
+  "grade_reason": "fails on the correct design: test_reg_rw, test_msr",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_reg_rw",
+    "message": "AssertionError: : reg 0x18 = 0xf, expected 0x0 | assert 15 == 0",
+    "line": 203,
+    "context": [
+     "  197 |     for i in range(len(exp)):",
+     "  198 |         assert got[i] == exp[i], \"%s: txd mismatch at cycle %d (got %d exp %d)\" % (what, i, got[i], exp[i])",
+     "  199 | ",
+     "  200 | ",
+     "  201 | async def expect(dut, addr, val, what=\"\"):",
+     "  202 |     v = await peek(dut, addr)",
+     "  203 >     assert v == val, \"%s: reg 0x%x = 0x%x, expected 0x%x\" % (what, addr, v, val)"
+    ]
+   },
+   {
+    "test": "test_msr",
+    "message": "AssertionError: : reg 0x8 = 0x2, expected 0x1 | assert 2 == 1",
+    "line": 203,
+    "context": [
+     "  197 |     for i in range(len(exp)):",
+     "  198 |         assert got[i] == exp[i], \"%s: txd mismatch at cycle %d (got %d exp %d)\" % (what, i, got[i], exp[i])",
+     "  199 | ",
+     "  200 | ",
+     "  201 | async def expect(dut, addr, val, what=\"\"):",
+     "  202 |     v = await peek(dut, addr)",
+     "  203 >     assert v == val, \"%s: reg 0x%x = 0x%x, expected 0x%x\" % (what, addr, v, val)"
+    ]
+   }
+  ]
+ },
+ "gen_r1_opus#4": {
+  "grade_reason": "fails on the correct design: test_register_rw, test_rx_timeout",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_register_rw",
+    "message": "AssertionError:  addr 0x18: got 0xf expected 0x0 | assert 15 == 0",
+    "line": 109,
+    "context": [
+     "  103 |     await ReadOnly()",
+     "  104 |     return int(dut.PRDATA.value)",
+     "  105 | ",
+     "  106 | ",
+     "  107 | async def expect(dut, addr, val, what=\"\"):",
+     "  108 |     got = await peek(dut, addr)",
+     "  109 >     assert got == val, \"%s addr %s: got %s expected %s\" % (what, hex(addr), hex(got), hex(val))"
+    ]
+   },
+   {
+    "test": "test_rx_timeout",
+    "message": "AssertionError:  addr 0x30: got 0x30 expected 0x10 | assert 48 == 16",
+    "line": 109,
+    "context": [
+     "  103 |     await ReadOnly()",
+     "  104 |     return int(dut.PRDATA.value)",
+     "  105 | ",
+     "  106 | ",
+     "  107 | async def expect(dut, addr, val, what=\"\"):",
+     "  108 |     got = await peek(dut, addr)",
+     "  109 >     assert got == val, \"%s addr %s: got %s expected %s\" % (what, hex(addr), hex(got), hex(val))"
+    ]
+   }
+  ]
+ },
+ "gen_r1_opus#1": {
+  "grade_reason": "fails on the correct design: t21_lcr_protection",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "t21_lcr_protection",
+    "message": "AssertionError: assert 81 == 17",
+    "line": 1321,
+    "context": [
+     " 1315 |     await wr(dut, RTO, 7)",
+     " 1316 |     await wr(dut, GLF, 0)",
+     " 1317 |     await wr(dut, IER, 0x00)",
+     " 1318 |     assert await rd(dut, SCR) == 0x3C",
+     " 1319 |     assert await rd(dut, ADR) == 0x21",
+     " 1320 |     assert await rd(dut, RTO) == 7",
+     " 1321 >     assert await peek(dut, USR) == 0x11"
+    ]
+   }
+  ]
+ },
+ "gen_r1_opus#7": {
+  "grade_reason": "fails on the correct design: t02_async_reset, t23_send_break_and_halt",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "t02_async_reset",
+    "message": "AssertionError: assert 0 == 1 | +  where 0 = irq(HierarchyObject(gen_uart with definition gen_uart))",
+    "line": 287,
+    "context": [
+     "  281 |     assert txd(dut) == 0",
+     "  282 |     await wr(dut, IER, 0x02)",
+     "  283 |     await wr(dut, FCR, 0x00)",
+     "  284 |     await wr(dut, THR, 0x00)",
+     "  285 |     await fe(dut, 30)",
+     "  286 |     assert txd(dut) == 0",
+     "  287 >     assert irq(dut) == 1"
+    ]
+   },
+   {
+    "test": "t23_send_break_and_halt",
+    "message": "AssertionError: break low time | assert [1, 0, 0, 0, 0, 0, ...] == ((([1] * 1) + ([0] * 176)) + ([1] * ((260 - 1) - 176)))",
+    "line": 1582,
+    "context": [
+     " 1576 |         tx.append(txd(dut))",
+     " 1577 |         u = await peek(dut, USR)",
+     " 1578 |         busy.append((u >> 1) & 1)",
+     " 1579 |         await FallingEdge(dut.PCLK)",
+     " 1580 |     i0 = tx.index(0)",
+     " 1581 |     assert 1 <= i0 <= 2, f\"break started at {i0}\"",
+     " 1582 >     assert tx == [1] * i0 + [0] * 176 + [1] * (260 - i0 - 176), \"break low time\""
+    ]
+   }
+  ]
+ }
+}

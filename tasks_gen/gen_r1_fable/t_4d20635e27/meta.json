@@ -1,0 +1,28 @@
+{
+  "task_id": "t_4d20635e27",
+  "task_type": "complete",
+  "label": "hole_case_item",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "case_item",
+    "lines": [
+      925,
+      925
+    ],
+    "removed": "            A_IER:   rdata = {29'd0, ier};\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

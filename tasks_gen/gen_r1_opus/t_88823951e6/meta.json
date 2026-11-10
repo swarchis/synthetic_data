@@ -1,0 +1,28 @@
+{
+  "task_id": "t_88823951e6",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      153,
+      155
+    ],
+    "removed": "  assign new_head       = pop_reveals || ovw ||\n                          (push_ok && (empty || (pop_ok && (cnt == 5'd1))));\n  assign new_head_flags = pop_reveals ? flg[rp_nxt*FW +: FW] : push_flags;\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

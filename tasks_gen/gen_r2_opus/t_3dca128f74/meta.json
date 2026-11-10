@@ -1,0 +1,26 @@
+{
+  "task_id": "t_3dca128f74",
+  "task_type": "bugfix",
+  "label": "logic_flip",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "logic_flip",
+    "line": 610,
+    "before": "wire wr_errsrc   = wr & (word == A_ERRSRC);",
+    "after": "wire wr_errsrc   = wr | (word == A_ERRSRC);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

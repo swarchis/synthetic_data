@@ -1,0 +1,22 @@
+{
+  "task_id": "t_465439d5f4",
+  "task_type": "bugfix",
+  "label": "drop_not",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bug": {
+    "type": "drop_not",
+    "line": 874,
+    "before": "wire overrun = rx_push & ~rx_clr & ~rx_push_ok;",
+    "after": "wire overrun = rx_push & rx_clr & ~rx_push_ok;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

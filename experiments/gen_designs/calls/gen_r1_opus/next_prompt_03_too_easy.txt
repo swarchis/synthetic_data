@@ -1,0 +1,8 @@
+The files you wrote earlier are in this folder. Strong engineers verified your block too easily: their suites passed
+your RTL and caught 92% of the hidden bugs on average. We need a block that is harder to verify.
+
+Make it harder the way `TASK.md` describes: more state that persists, more effects that land at a later event, more
+interacting modes and error paths, with every rule still stated exactly. Do not make it harder by making the spec
+vaguer, hiding behavior from the ports, or adding arbitrary logic. You may redesign parts of the block. Keep the
+same seed name, top module and APB ports. Rerun `./check.sh` until it passes, reread the spec against the RTL, and
+end with the same final message as before.

@@ -1,0 +1,26 @@
+{
+  "task_id": "t_d70ec268b6",
+  "task_type": "bugfix",
+  "label": "drop_not",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "drop_not",
+    "line": 291,
+    "before": "wire again    = hold_end & ~kill & k_poll & ~matched & ~pmax_hit;",
+    "after": "wire again    = hold_end & ~kill & k_poll & matched & ~pmax_hit;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

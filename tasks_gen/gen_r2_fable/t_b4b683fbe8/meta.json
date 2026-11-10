@@ -1,0 +1,28 @@
+{
+  "task_id": "t_b4b683fbe8",
+  "task_type": "complete",
+  "label": "hole_case_item",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "case_item",
+    "lines": [
+      400,
+      408
+    ],
+    "removed": "                GO_DATA: begin\n                    ph_n = PH_DATA;\n                    if (f_dir) begin\n                        tx_need = 1'b1;\n                    end else begin\n                        bcnt_n = 5'd7;\n                        to_low = 1'b1;\n                    end\n                end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no third-party code)",
+  "license": "Original work; no third-party license applies",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "gen_r2_fable",
+  "description": "SPI NOR flash controller with APB3 slave: software command register (opcode, 0/3/4 address bytes, 0-15 dummy clocks, data length, direction), SCK divider, SPI modes 0 and 3, programmable chip-select setup/hold/deselect times, 8-entry TX and RX byte FIFOs with clock-stalling backpressure, optional automatic write-enable frame, automatic status polling with interval and timeout, abort, and done/error/timeout/abort/FIFO-level interrupts",
+  "source": "Original design written from scratch for this benchmark (no third-party code)",
+  "license": "Original work; no third-party license applies",
+  "created": "2026-11-10",
+  "kind": "multi_module",
+  "top": "gen_spiflash",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

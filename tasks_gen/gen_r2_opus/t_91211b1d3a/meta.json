@@ -1,0 +1,40 @@
+{
+  "task_id": "t_91211b1d3a",
+  "task_type": "multibug",
+  "label": "multi3",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "bugs": [
+    {
+      "type": "arith_flip",
+      "line": 95,
+      "before": "mem[{wptr, 3'b000} +: 8] <= din;",
+      "after": "mem[{wptr, 3'b000} -: 8] <= din;"
+    },
+    {
+      "type": "logic_flip",
+      "line": 251,
+      "before": "wire cut      = abort & st_cells;                        // abort into hold",
+      "after": "wire cut      = abort | st_cells;                        // abort into hold"
+    },
+    {
+      "type": "delete_stmt",
+      "line": 710,
+      "before": "csd <= PWDATA[19:16];",
+      "after": "(line deleted)"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

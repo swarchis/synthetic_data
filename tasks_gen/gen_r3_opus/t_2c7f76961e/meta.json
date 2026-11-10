@@ -1,0 +1,28 @@
+{
+  "task_id": "t_2c7f76961e",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      94,
+      97
+    ],
+    "removed": "    assign wr_ccr[0] = wr_en & (word == A_CCR0);\n    assign wr_ccr[1] = wr_en & (word == A_CCR1);\n    assign wr_ccr[2] = wr_en & (word == A_CCR2);\n    assign wr_ccr[3] = wr_en & (word == A_CCR3);\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

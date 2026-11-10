@@ -1,0 +1,46 @@
+{
+  "task_id": "t_130bcb5ee5",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "bugs": [
+    {
+      "type": "drop_not",
+      "line": 29,
+      "before": "if (!rst_n)",
+      "after": "if (rst_n)"
+    },
+    {
+      "type": "const_change",
+      "line": 346,
+      "before": "wire maj      = (vote[0] & vote[1]) | (vote[0] & rxf) | (vote[1] & rxf);",
+      "after": "wire maj      = (vote[0] & vote[0]) | (vote[0] & rxf) | (vote[1] & rxf);"
+    },
+    {
+      "type": "compare_flip",
+      "line": 599,
+      "before": "else if (rd_iir & (iid == IID_THRE))",
+      "after": "else if (rd_iir & (iid != IID_THRE))"
+    },
+    {
+      "type": "signal_swap",
+      "line": 928,
+      "before": "A_MCR:   rdata = {27'd0, loop, 4'd0};",
+      "after": "A_MCR:   rdata = {27'd0, lcr_bc, 4'd0};"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

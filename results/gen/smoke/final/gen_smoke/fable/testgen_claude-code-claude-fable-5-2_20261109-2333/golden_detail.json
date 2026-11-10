@@ -1,0 +1,36 @@
+{
+ "gen_smoke#0": {
+  "grade_reason": "fails on the correct design: test_tx_lcr_copy, test_thre_interrupt",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_tx_lcr_copy",
+    "message": "AssertionError: txd_o mismatch at sample 289: got 1 exp 0 | assert 1 == 0",
+    "line": 289,
+    "context": [
+     "  283 |         s = mon.at(t0, i)",
+     "  284 |         c = (i - 1) if tc is None else tc[i]",
+     "  285 |         if c < 0 or (c // 16) >= len(stream):",
+     "  286 |             exp = 1",
+     "  287 |         else:",
+     "  288 |             exp = stream[c // 16]",
+     "  289 >         assert s[0] == exp, \"txd_o mismatch at sample %d: got %d exp %d\" % (i, s[0], exp)"
+    ]
+   },
+   {
+    "test": "test_thre_interrupt",
+    "message": "AssertionError: reg 0x08: got 0xc1 exp 0xc2 | assert (193 & 4294967295) == 194",
+    "line": 329,
+    "context": [
+     "  323 |             assert s[3] == exp, \"RFL at sample %d: got %d exp %d\" % (i, s[3], exp)",
+     "  324 |     return t0, res",
+     "  325 | ",
+     "  326 | ",
+     "  327 | async def expect(dut, addr, val, mask=0xFFFFFFFF, msg=\"\"):",
+     "  328 |     v = await st(dut, addr)",
+     "  329 >     assert (v & mask) == val, \"reg 0x%02x: got 0x%x exp 0x%x %s\" % (addr & 0xFF, v, val, msg)"
+    ]
+   }
+  ]
+ }
+}

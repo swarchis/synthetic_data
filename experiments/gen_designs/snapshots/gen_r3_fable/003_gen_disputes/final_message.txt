@@ -1,0 +1,26 @@
+No change was needed: the spec states the behaviour the RTL has, so `spec.md`, `gen_r3_fable.v`, `diff.json` and `meta.json` are byte-identical to before, and `./check.sh` passes (174 caught bugs, 108 bug tasks).
+
+The failure message only says that CNT read 3 higher than the engineer's model at cycle 18927; it does not show which rule the model applied. I could not name the exact rule the model got wrong, so I checked every rule that can move CNT:
+
+- **Reading:** I re-read the prescaler, counter, direction, counter-enable, repetition, auto-reload, trigger and capture-input rules against the RTL and found no mismatch and no sentence with a second reasonable reading.
+- **Simulation:** I temporarily added a reference model, transcribed rule by rule from `spec.md`, next to the RTL and ran it through `./check.sh`. It compared every register, flag, pin and PRDATA on every cycle and found zero mismatches over about 1.3 million cycles, including two wider stimulus sets with random CTRL data, more resets and aliased addresses.
+- **Sanity check:** a deliberately wrong model (a CNT write cancelling the same-edge overflow) was flagged at cycle 4491, so the comparison does detect deviations.
+
+Things you should know:
+
+- **Intermediate runs:** several `./check.sh` runs used the instrumented RTL and the wider `diff.json`. The last run is on the restored files.
+- **Leftover files:** `scratch/gen_r3_fable.v.orig` and `scratch/diff.json.orig` are identical copies of the deliverables; I could not delete them and they can be removed.
+- **Not simulated:** the checker's bus driver only issues legal two-cycle transfers, so accesses with PSEL and PENABLE held for several cycles, and reset pulses shorter than a cycle, were checked by reading only.
+
+For the record (restated from the unchanged files, not copied from the earlier message):
+
+1. **What the block does.** `gen_timer` is an APB3 general-purpose timer: a 32-bit counter behind a 16-bit prescaler counts up, down or center-aligned, with preload registers for prescaler, period and compare values that load at the update event (period end gated by an 8-bit repetition counter, software request, or trigger). Four channels each work as compare/PWM outputs or as captures through a synchronizer, a programmable filter with a shared sample divider, own/paired input select, edge select and an edge prescaler; the pin capture of channel 0 is a trigger that can start and restart the counter, and one-pulse mode stops it at the update event. Nine sticky write-1-to-clear flags (update, four channel, four overcapture) with enables drive a registered IRQ.
+
+2. **Five hardest interactions.**
+   - **Same-edge restart or CNT write** ("Time base: Events", "Counter", "Repetition counter"): the count tick is not cancelled, so the overflow, period end, update event, repetition reload, direction flip and compare matches still happen while CNT takes the written or restart value.
+   - **Preload against working values** ("Auto-reload", "Prescaler", "Compare value", "Counter"): ARR_A and CCR_A change only on a write with preload off or an update with preload on, so toggling ARPE/CCPE leaves stale values. The reload value uses the new ARR on the update edge, and CNT above ARR_A never overflows.
+   - **Trigger path and enable priority** ("Capture input path", "Capture events", "Counter enable"): the trigger passes the synchronizer, the filter on the shared sample divider, the input select, the edge detector and the edge prescaler. Switching ICX can create an edge, and on one edge a CTRL write beats a trigger start, which beats a one-pulse stop.
+   - **Flags** ("Flags and interrupt", "EVT"): set wins over clear; overcapture needs CCF already 1 and no clear on that edge (STAT write or CCRn read in capture mode). A software event sets CCF in both modes but captures only in capture mode; UIF depends on URS and on period end versus restart; IRQ lags by one edge.
+   - **Compare output** ("Compare match", "Output reference", "Output pin"): forced and PWM modes update REF on every edge even with the counter stopped, match modes only on count ticks, and REF freezes in capture mode. The pin is a second register stage, and the PWM comparison is `<` going up and `≤` going down.
+
+Failure 1 (suite 1, `exercise_timer`, CNT read `eded9b0d`, expected `eded9b0a`): the spec clearly and unambiguously states the behaviour the RTL has; nothing changed.

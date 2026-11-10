@@ -1,0 +1,36 @@
+I've redesigned the block and `./check.sh` passes: **178 of 200 injected bugs caught, 110 hidden-bug tasks**. The 20 survivors are on lines whose effect can't reach the ports or is very rare: reset-only assignments, an unused-wire list, timer saturation, and trigger level 14.
+
+One limit: shell access was restricted to the checker, so I couldn't run my own simulations or a reference model. The checker only compares the RTL against itself, so it says nothing about spec agreement. I checked that by rereading `spec.md` against the RTL rule by rule. That pass turned up three loosely worded statements, now fixed, and no behavioral mismatches.
+
+**What changed** (`gen_r1_opus.v` is now 1,167 lines and 7 modules; APB ports, pins and top module unchanged):
+- **Framing-error resync (classic 16550):** after a framing error that isn't a break, the bad stop bit is taken as the start bit of a new frame.
+- **Noise flag:** set when the three samples of a bit disagree. It is stored with each character and latched into USR.NE when that character reaches the FIFO head.
+- **One-cycle receive holding stage:** a completed character is pushed into the RX FIFO in the following "transfer cycle".
+- **Latched character timeout (16550 semantics):** it stays set until an RBR read or RX clear, even if more characters arrive.
+- **Send-break request (CTL.SBRK):** a break frame is sent at the next frame slot and the bit clears itself then.
+- **RS-485 auto address detection (CTL.AAD, ADR at 0x3C, USR.MATCH):** the match state persists across frames and filters which characters are stored.
+
+**Stimulus:** the first run never set MATCH and never caused an overrun. Random DLAB writes were setting the divisor so high that few frames completed, and FIFO clears and RBR reads kept the RX FIFO nearly empty. I fixed `diff.json` in three ways:
+- one phase makes no data-register or IER/divisor accesses, so loopback overfills the RX FIFO;
+- after each reset the block starts in even parity with AAD on;
+- the DLAB value is gone from the LCR list and runs are longer (8 × 16,000 cycles).
+
+---
+
+**1. What the block does**
+
+`gen_uart` is a 16550-style UART on an APB3 slave. It has 16-entry TX/RX FIFOs (1-entry 16450 holding registers when the FIFOs are off), a 16-bit plus fractional baud divisor with 16× oversampling, 5–8 data bits with any parity and 1/1.5/2 stop bits, and a receive path through a synchronizer, glitch filter and 3-sample majority vote. Each received character passes a one-cycle holding stage and RS-485 address filtering, then is stored with its PE/FE/BI/NE flags, which are latched into status when it reaches the FIFO head. Around that sit 16550 framing-error resync, break wait, a latched receive timeout, overrun, trigger levels, PTIME mode, send-break requests, transmit halt, line-control protection with busy detect, loopback with modem status, and prioritized interrupt identification behind a registered IRQ.
+
+**2. The five interactions I expect to be hardest**
+
+1. **Resync chains with noise** (Receiver: Stop bit, Data and flags). With noisy input, each non-break framing error starts the next frame at tick 9 with no start-bit decision and no start-bit noise, and re-captures LCR. So the data, flags and timing of every later character depend on exactly where the previous frame failed.
+2. **Latched timeout vs. the timer** (Receive timeout, Address detection). TOUT sets one edge after the timer reaches L, where L comes from the current LCR. It survives later pushes and RTO/LCR changes. The timer resets on stored characters but not discarded ones, so CTI can stay set while new data arrives.
+3. **Everything happens in the transfer cycle, not at the stop bit** (Receiver: Transfer cycle and Overrun; FIFOs; LSR; USR). These events are all decided one cycle after the receiver goes idle:
+   - overrun
+   - a same-cycle FCR clear or RBR pop
+   - head latching of PE/FE/BI/NE
+   - the AAD-based PE masking
+
+   With FIFOE = 0, each overrun replacement re-latches the new character's flags.
+4. **MATCH persistence** (Address detection). Address characters update MATCH even when the push is lost to an FCR clear. Data characters are accepted based on MATCH from earlier frames. Frames with P = 0 count as data characters, and AAD and ADR are sampled at the transfer cycle, not at frame start.
+5. **Deferred break frames** (Transmitter: Frame slots and Break frame; CTL; Line control protection). SBRK waits for a frame slot (HTX = 0, transmitter idle or on tick E), beats a non-empty TX FIFO without popping it, and lasts E + 32 ticks. A CTL write in the same cycle keeps it set, giving back-to-back breaks. In loopback it produces BI and break wait, and it keeps BUSY high, so LCR writes are refused.

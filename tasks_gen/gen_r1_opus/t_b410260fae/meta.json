@@ -1,0 +1,28 @@
+{
+  "task_id": "t_b410260fae",
+  "task_type": "complete",
+  "label": "hole_submodule",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "submodule",
+    "lines": [
+      395,
+      530
+    ],
+    "removed": "\n  localparam [1:0] R_IDLE = 2'd0,\n                   R_BUSY = 2'd1,\n                   R_MARK = 2'd2;\n\n  reg [1:0] st;\n  reg [3:0] ph;\n  reg [3:0] bpos;\n  reg       s7;\n  reg       s8;\n  reg [7:0] sh;\n  reg       pbit;\n  reg       nacc;\n  reg [1:0] f_wls;\n  reg       f_pen;\n  reg       f_eps;\n  reg       f_stick;\n\n  // Majority of the samples at phases 7, 8 and the current input (phase 9).\n  wire maj   = (s7 & s8) | (s7 & rin) | (s8 & rin);\n  wire noisy = (s7 != s8) | (s8 != rin);\n\n  // Bit positions: 0 start, 1..nb data, nb+1 parity (if enabled), then stop.\n  wire [3:0] nb       = 4'd5 + {2'b00, f_wls};\n  wire [3:0] par_pos  = nb + 4'd1;\n  wire [3:0] stop_pos = nb + 4'd1 + {3'b000, f_pen};\n  wire [2:0] didx     = bpos[2:0] - 3'd1;\n\n  wire at_start = (bpos == 4'd0);\n  wire at_par   = f_pen && (bpos == par_pos);\n  wire at_stop  = (bpos == stop_pos);\n\n  wire dx      = ^sh;\n  wire exp_par = f_stick ? ~f_eps : (f_eps ? dx : ~dx);\n  wire brk     = ~maj && (sh == 8'd0) && (!f_pen || !pbit);\n  wire perr    = f_pen && !brk && (pbit != exp_par);\n\n  assign busy     = (st == R_BUSY);\n  assign brk_wait = (st == R_MARK);\n\n  always @(posedge clk or negedge rst_n) begin\n    if (!rst_n) begin\n      st      <= R_IDLE;\n      ph      <= 4'd0;\n      bpos    <= 4'd0;\n      s7      <= 1'b1;\n      s8      <= 1'b1;\n      sh      <= 8'd0;\n      pbit    <= 1'b0;\n      nacc    <= 1'b0;\n      f_wls   <= 2'd0;\n      f_pen   <= 1'b0;\n      f_eps   <= 1'b0;\n      f_stick <= 1'b0;\n      cv      <= 1'b0;\n      cdata   <= 8'd0;\n      cpe     <= 1'b0;\n      cfe     <= 1'b0;\n      cbi     <= 1'b0;\n      cne     <= 1'b0;\n      caddr   <= 1'b0;\n    end else begin\n      // The holding stage is valid for one cycle only.\n      cv <= 1'b0;\n      if (tick) begin\n        case (st)\n          R_IDLE: begin\n            if (!rin) begin\n              st      <= R_BUSY;\n              ph      <= 4'd1;\n              bpos    <= 4'd0;\n              sh      <= 8'd0;\n              pbit    <= 1'b0;\n              nacc    <= 1'b0;\n              f_wls   <= wls;\n              f_pen   <= pen;\n              f_eps   <= eps;\n              f_stick <= stick;\n            end\n          end\n          R_BUSY: begin\n            ph <= ph + 4'd1;\n            if (ph == 4'd15)\n              bpos <= bpos + 4'd1;\n            if (ph == 4'd7)\n              s7 <= rin;\n            if (ph == 4'd8)\n              s8 <= rin;\n            if (ph == 4'd9) begin\n              nacc <= nacc | noisy;\n              if (at_start) begin\n                if (maj)\n                  st <= R_IDLE;\n              end else if (at_stop) begin\n                cv    <= 1'b1;\n                cdata <= sh;\n                cpe   <= perr;\n                cfe   <= ~maj;\n                cbi   <= brk;\n                cne   <= nacc | noisy;\n                caddr <= f_pen & pbit;\n                if (brk) begin\n                  st <= R_MARK;\n                end else if (maj) begin\n                  st <= R_IDLE;\n                end else begin\n                  // Framing error: this tick is phase 9 of a valid start\n                  // bit of the next frame.\n                  bpos    <= 4'd0;\n                  sh      <= 8'd0;\n                  pbit    <= 1'b0;\n                  nacc    <= 1'b0;\n                  f_wls   <= wls;\n                  f_pen   <= pen;\n                  f_eps   <= eps;\n                  f_stick <= stick;\n                end\n              end else if (at_par) begin\n                pbit <= maj;\n              end else begin\n                sh[didx] <= maj;\n              end\n            end\n          end\n          R_MARK: begin\n            if (rin)\n              st <= R_IDLE;\n          end\n          default: begin\n            st <= R_IDLE;\n          end\n        endcase\n      end\n    end\n  end\n\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

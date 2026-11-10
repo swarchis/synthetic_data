@@ -1,0 +1,28 @@
+{
+  "task_id": "t_660da73635",
+  "task_type": "complete",
+  "label": "hole_always",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "always",
+    "lines": [
+      563,
+      571
+    ],
+    "removed": "  always @(posedge clk or negedge rst_n) begin\n    if (!rst_n) begin\n      stat <= 4'b0000;\n      dlt  <= 4'b0000;\n    end else begin\n      stat <= src;\n      dlt  <= chg | (rd_clr ? 4'b0000 : dlt);\n    end\n  end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

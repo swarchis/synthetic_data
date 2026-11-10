@@ -1,0 +1,23 @@
+# Candidates the tests did NOT catch. Each is either harmless (no real behavior
+# change, redundant code, or bugs that cancel) or a blind spot in the seed's tests.
+
+gen_r3_fable      bug     arith_flip    L877 fdiv_cnt <= fdiv_cnt + 3'd1;
+                      -> fdiv_cnt <= fdiv_cnt - 3'd1;
+gen_r3_fable      bug     const_change  L543 ocm   <= wdata[6:4];
+                      -> ocm   <= wdata[7:4];
+gen_r3_fable      bug     const_change  L843 wire        unused_ok = &{1'b0, PADDR[31:12], PADDR[1:0], pin_cap[3:1]};
+                      -> wire        unused_ok = &{1'b0, PADDR[31:12], PADDR[0:0], pin_cap[3:1]};
+gen_r3_fable      bug     delete_stmt   L89  run   <= 4'd0;
+                      -> (line deleted)
+gen_r3_fable      bug     delete_stmt   L654 oref <= oref;
+                      -> (line deleted)
+gen_r3_fable      bug     delete_stmt   L721 uif <= 1'b0;
+                      -> (line deleted)
+gen_r3_fable      bug     signal_swap   L440 if (at_zero) begin
+                      -> if (unf) begin
+gen_r3_fable      bug     signal_swap   L669 pwm_r <= cce & ~ccs & (oref ^ pol);
+                      -> pwm_r <= cce & ~armed & (oref ^ pol);
+gen_r3_fable      bug     signal_swap   L843 wire        unused_ok = &{1'b0, PADDR[31:12], PADDR[1:0], pin_cap[3:1]};
+                      -> wire        unused_ok = &{1'b0, PADDR[31:12], ccr0_q[1:0], pin_cap[3:1]};
+gen_r3_fable      hole    case_item     L653 removing this changed nothing:
+                      -> default: begin

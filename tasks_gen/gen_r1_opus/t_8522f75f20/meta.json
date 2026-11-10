@@ -1,0 +1,28 @@
+{
+  "task_id": "t_8522f75f20",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      432,
+      433
+    ],
+    "removed": "  assign busy     = (st == R_BUSY);\n  assign brk_wait = (st == R_MARK);\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

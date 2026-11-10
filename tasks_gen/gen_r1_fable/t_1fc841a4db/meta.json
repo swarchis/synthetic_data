@@ -1,0 +1,34 @@
+{
+  "task_id": "t_1fc841a4db",
+  "task_type": "multibug",
+  "label": "multi2",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "bugs": [
+    {
+      "type": "arith_flip",
+      "line": 301,
+      "before": "fcnt <= fcnt + 4'd1;",
+      "after": "fcnt <= fcnt - 4'd1;"
+    },
+    {
+      "type": "delete_stmt",
+      "line": 382,
+      "before": "wls_q <= wls;",
+      "after": "(line deleted)"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

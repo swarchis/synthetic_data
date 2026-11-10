@@ -1,0 +1,23 @@
+{
+  "task_id": "t_5a5b4f1230",
+  "task_type": "bugfix",
+  "label": "drop_not",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "bug": {
+    "type": "drop_not",
+    "line": 351,
+    "before": "wire par_exp = sp_q ? ~eps_q : (eps_q ? par_x : ~par_x);",
+    "after": "wire par_exp = sp_q ? eps_q : (eps_q ? par_x : ~par_x);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

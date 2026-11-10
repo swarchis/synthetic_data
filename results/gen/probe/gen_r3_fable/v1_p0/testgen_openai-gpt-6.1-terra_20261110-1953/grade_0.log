@@ -1,0 +1,29 @@
+grading 4 answers (0 already graded), 6 at a time
+  [1/4] gen_r3_fable#2       graded       score 0.97 partial 0.97  caught 39/40
+  [2/4] gen_r3_fable#3       graded       score 1.00 partial 1.00  caught 40/40
+  [3/4] gen_r3_fable#1       fails_golden score 0.00 partial 0.00  fails on the correct design: exercise_timer; AssertionError: before edge cycle 18927 address a9b0401
+  [4/4] gen_r3_fable#0       graded       score 1.00 partial 1.00  caught 40/40
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      74.4% mean over 4 suites (strict: 0 unless the suite passes golden)
+partial    74.4% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 3, fails_golden 1
+cost       $0.3371 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r3_fable      74.4%   74.4%   0.97/0.97 1.00/1.00 FG/0.00 1.00/1.00 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       3/3
+  compare_flip     18/18
+  const_change     14/15
+  delete_stmt      12/12
+  drop_not         12/12
+  invert_if        9/9
+  logic_flip       12/12
+  multi2           6/6
+  multi3           6/6
+  multi4           15/15
+  signal_swap      12/12
+

@@ -1,0 +1,28 @@
+{
+  "task_id": "t_605b3d734a",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      135,
+      140
+    ],
+    "removed": "  assign full        = one_deep ? !empty : (cnt == 5'd16);\n  assign push_ok     = push && !clr && (!full || pop_ok);\n  assign ovw         = push && !clr && one_deep && full && !pop_ok;\n  assign count       = cnt;\n  assign head_data   = empty ? {DW{1'b0}} : mem[rp];\n  assign going_empty = !empty && (clr || ((cnt == 5'd1) && pop_ok && !push_ok));\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "gen_r3_opus",
+  "description": "General-purpose 32-bit timer with APB3 interface: 16-bit preloaded prescaler, up/down/center-aligned counting, repetition counter, auto-reload and compare preload, software event generation, one-pulse mode, slave mode controller (reset/gated/trigger), four capture/compare channels with synchronizer, digital filter, edge select, capture prescaler, overcapture, compare/PWM outputs, W1C flags and registered interrupt",
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "created": "2026-11-10",
+  "kind": "multi_module",
+  "top": "gen_timer",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

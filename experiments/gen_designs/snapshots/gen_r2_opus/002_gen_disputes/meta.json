@@ -1,0 +1,21 @@
+{
+  "name": "gen_r2_opus",
+  "description": "SPI NOR flash controller with APB3 slave: command register (opcode, 0/3/4 address bytes, 0-15 dummy cycles, data length and direction), SCK divider, SPI modes 0 and 3, CS setup/hold/minimum-deselect timing, two-flop MISO synchronizer with normal or late sampling, 8-entry TX and RX FIFOs with SCK backpressure, automatic status polling with interval and poll-count timeout, done/error/timeout interrupts, abort",
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "created": "2026-11-10",
+  "kind": "multi_module",
+  "top": "gen_spiflash",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 200
+  }
+}

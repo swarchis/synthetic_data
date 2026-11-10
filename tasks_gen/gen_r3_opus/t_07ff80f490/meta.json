@@ -1,0 +1,28 @@
+{
+  "task_id": "t_07ff80f490",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      100,
+      105
+    ],
+    "removed": "    assign rd_ccr[0] = rd_en & (word == A_CCR0);\n    assign rd_ccr[1] = rd_en & (word == A_CCR1);\n    assign rd_ccr[2] = rd_en & (word == A_CCR2);\n    assign rd_ccr[3] = rd_en & (word == A_CCR3);\n\n    assign PREADY = 1'b1;\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "t_ea42b3b49d",
+  "task_type": "complete",
+  "label": "hole_submodule_pair",
+  "seed": "gen_r3_fable",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "submodule_pair",
+    "lines": [
+      118,
+      751
+    ],
+    "removed": "(two module bodies)"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,22 @@
+{
+ "gen_r2_opus#3": {
+  "grade_reason": "fails on the correct design: polling; AssertionError: assert (65824 & 1)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "polling",
+    "message": "AssertionError: assert (65824 & 1)",
+    "line": 399,
+    "context": [
+     "  393 |         assert await peek(dut, 0x28) == ((index + 1) << 8) | byte",
+     "  394 |         s = await status(dut)",
+     "  395 |         assert s >> 16 == index + 1",
+     "  396 |         assert (s >> 8) & 15 == 1",
+     "  397 |         assert (s >> 12) & 15 == 0",
+     "  398 |         if index + 1 < len(values):",
+     "  399 >             assert s & 1"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "t_82a1ff8379",
+  "task_type": "complete",
+  "label": "hole_always",
+  "seed": "gen_r2_opus",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "always",
+    "lines": [
+      435,
+      442
+    ],
+    "removed": "    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            dsel <= 13'd0;\n        else if (hold_end)\n            dsel <= dsel_len - 13'd1;\n        else if (dsel != 13'd0)\n            dsel <= dsel - 13'd1;\n    end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (seed gen_r2_opus)",
+  "license": "original work, no third-party code",
+  "generator": "build_tasks.py v1"
+}

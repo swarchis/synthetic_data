@@ -1,0 +1,25 @@
+{
+  "task_id": "t_0e5dfe0a9f",
+  "task_type": "bugfix",
+  "label": "const_change",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bug": {
+    "type": "const_change",
+    "line": 882,
+    "before": "wire [3:0]  fr_bits    = 4'd6 + {2'b00, lcr[1:0]} + {3'b000, lcr[3]};",
+    "after": "wire [3:0]  fr_bits    = 4'd6 + {2'b00, lcr[1:0]} + {3'b001, lcr[3]};"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

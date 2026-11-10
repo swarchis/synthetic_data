@@ -1,0 +1,26 @@
+{
+  "task_id": "t_0849eb363f",
+  "task_type": "bugfix",
+  "label": "arith_flip",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "bug": {
+    "type": "arith_flip",
+    "line": 58,
+    "before": "wire [4:0]  sum    = {1'b0, acc} + {1'b0, frac};",
+    "after": "wire [4:0]  sum    = {1'b0, acc} - {1'b0, frac};"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

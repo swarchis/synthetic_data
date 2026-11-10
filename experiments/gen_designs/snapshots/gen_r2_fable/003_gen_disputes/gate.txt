@@ -1,0 +1,38 @@
+check.sh: gen_r2_fable (top module gen_spiflash); stops at the first failing step
+[1] files and rules
+  ok: 1336 lines, 5 modules, ports ok, 193 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_spiflash, 3100 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 8 runs x 24000 cycles in 14s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  193 single bugs simulated in 288s: 182 caught, 9 survived, 1 hang (counted as not caught), 1 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 18 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      18 /    0 /  10
+    compare_flip    25 /    1 /  10
+    const_change    25 /    5 /  10
+    delete_stmt     25 /    2 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    1 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    const_change  (5) L31 L391 L480 L924 L986
+    delete_stmt   (2) L31 L250
+    compare_flip  (1) L83
+    signal_swap   (1) L31
+  lines with the most surviving bugs:
+    L31     3 survived   stage1 <= 1'b0;
+    L83     1 survived   for (i = 0; i < 8; i = i + 1) begin
+    L391    1 survived   sh_n   = (f_alen == 2'd1) ? {f_addr[23:0], 8'd0} : f_addr;
+    L480    1 survived   rsh <= 8'h00;
+    L924    1 survived   wire _unused_ok = &{1'b0, PADDR[31:12], PADDR[1:0]};
+    L986    1 survived   hold_r  <= PWDATA[11:8];
+    L250    1 survived   sh_n     = sh;
+  removed blocks that changed nothing: case_item (1) L345
+RESULT: PASS (182 caught bugs, 110 bug tasks, 307s)

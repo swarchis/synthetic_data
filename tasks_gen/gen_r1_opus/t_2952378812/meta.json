@@ -1,0 +1,28 @@
+{
+  "task_id": "t_2952378812",
+  "task_type": "complete",
+  "label": "hole_submodule",
+  "seed": "gen_r1_opus",
+  "top": "gen_uart",
+  "hole": {
+    "kind": "submodule",
+    "lines": [
+      54,
+      79
+    ],
+    "removed": "\n  reg [16:0] cnt;\n  reg [3:0]  acc;\n\n  wire [4:0]  sum    = {1'b0, acc} + {1'b0, frac};\n  wire [16:0] reload = {1'b0, divisor} + {16'd0, sum[4]};\n\n  assign tick = (divisor != 16'd0) && (cnt == 17'd1);\n\n  always @(posedge clk or negedge rst_n) begin\n    if (!rst_n) begin\n      cnt <= 17'd0;\n      acc <= 4'd0;\n    end else if (divisor == 16'd0) begin\n      cnt <= 17'd0;\n      acc <= 4'd0;\n    end else if (cnt == 17'd0) begin\n      cnt <= {1'b0, divisor};\n    end else if (cnt == 17'd1) begin\n      cnt <= reload;\n      acc <= sum[3:0];\n    end else begin\n      cnt <= cnt - 17'd1;\n    end\n  end\n\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design (gen_r1_opus)",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

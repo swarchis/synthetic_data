@@ -1,0 +1,26 @@
+{
+  "task_id": "t_c25c2d61b3",
+  "task_type": "bugfix",
+  "label": "invert_if",
+  "seed": "gen_r3_fable",
+  "top": "gen_timer",
+  "bug": {
+    "type": "invert_if",
+    "line": 189,
+    "before": "end else if (edge_hit) begin",
+    "after": "end else if (!edge_hit) begin"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "gen_smoke",
+  "description": "16550-style UART with APB3 interface: 16-entry TX/RX FIFOs with character mode, 16-bit divisor with 16x oversampling, 5-8 data bits, none/even/odd/stick parity, 1 or 2 stop bits, majority-vote sampling, programmable glitch filter, per-character PE/FE/BI, character timeout, RX trigger levels, overrun, prioritized interrupt identification, internal loopback",
+  "source": "original design (generated for gen_smoke)",
+  "license": "Apache-2.0",
+  "created": "2026-11-09",
+  "kind": "multi_module",
+  "top": "gen_uart",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "task_id": "t_c93068c884",
+  "task_type": "bugfix",
+  "label": "logic_flip",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "bug": {
+    "type": "logic_flip",
+    "line": 712,
+    "before": "wire tx_clr     = (wr_fcr & PWDATA[2]) | fifoen_chg;",
+    "after": "wire tx_clr     = (wr_fcr | PWDATA[2]) | fifoen_chg;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

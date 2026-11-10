@@ -1,0 +1,35 @@
+The block is finished and `./check.sh` passes: **182 of 196 injected bugs caught, 110 bug tasks** (40 needed). It compiles with Icarus, lints clean except one expected warning (only PADDR[11:2] is decoded), synthesizes, and runs X-free against itself.
+
+One limitation: the shell here only let me run `./check.sh`, so I couldn't run my own directed testbench. The checker confirms the RTL is self-consistent and that bugs are observable, but it doesn't compare the spec to the RTL. I checked that by tracing the RTL by hand, rule by rule, and fixed six wording issues. The exact cycle formulas (frame length, deselect, poll gap, abort hold) were all traced against the counters.
+
+The 14 surviving bugs are almost all no-ops: reset values of registers that are always reloaded before use, and address padding bits that are never shifted out. The one real survivor is an ABORT landing on exactly the edge where chip select rises; the random stimulus hits that in some runs and misses it in others.
+
+Files are in the sandbox: `gen_r2_opus.v` (905 lines, 4 modules), `spec.md`, `diff.json`, `meta.json`.
+
+## 1. What the block does
+`gen_spiflash` is an APB3 single-lane SPI NOR flash controller. Software writes an opcode, 0/3/4 address bytes, 0–15 dummy cycles, a data length and a direction into registers and starts the command with one write. The controller runs the frame in SPI mode 0 or 3 with a programmable clock divider and chip-select setup, hold and minimum-deselect times. Data moves through 8-entry TX and RX FIFOs, and the serial clock pauses at byte boundaries when a FIFO can't keep up. It can also poll a status bit automatically, at a set interval with a read-count timeout, and it raises done, error and timeout interrupts and supports abort.
+
+## 2. The five interactions I expect to be hardest
+1. **MISO synchronizer, sample point and divider** (sections "MISO sampling" and "Frames"). MISO goes through two flops, and the sample is taken either mid-cell or at the end of the cell. A flash model that drives MISO on SCK falling edges therefore reads shifted data unless DIV ≥ 2 (mid-cell sampling) or DIV ≥ 1 (end-of-cell sampling).
+2. **Deselect time carries across commands** (sections "Starting a command" and "CLKDIV and CSTIME"). A start written right after DONE doesn't drop chip select one cycle later. It waits until R + (CSD+1)×(DIV+1), using the previous frame's captured CSD and DIV, not the current register values.
+3. **Pauses only resume on ticks** (sections "Data bytes and FIFO backpressure" and "Frames"). The half-period ticks keep running from the chip-select fall (or from an abort), and a paused byte can only start on one of them.
+   - A TXDATA write on a tick edge doesn't count.
+   - An RXDATA read on that edge does count.
+   - The RX room check includes the previous byte being written into the FIFO at that same edge.
+4. **Polling rules** (section "Status polling").
+   - Frame timing is captured again for every status read, but the poll settings are fixed when the command starts.
+   - The next read starts at R + max(D, INTERVAL).
+   - A match on the last allowed read gives DONE, not TIMEOUT.
+   - COUNT is reset when a command starts; LAST keeps its value.
+5. **Abort** (section "Abort"). What happens depends on the controller's state:
+   - **Waiting with chip select high:** the command ends at that edge and chip select stays high, even if it would have fallen there.
+   - **Setup, cells or a pause:** the frame goes straight to its hold, and the tick sequence restarts from the abort edge.
+   - **During the hold:** the timing is unchanged, but the command still ends as aborted. An abort on the exact edge where chip select rises turns DONE into ABORTED.
+   - **Always:** both FIFOs are emptied, even when the controller is idle.
+
+Smaller traps elsewhere in the spec:
+- While chip select is high, sck_o follows MODE one cycle late.
+- IRQ is registered, so it changes one cycle after the flags or enables.
+- INTSTAT.ERR is the OR of ERRSRC and can't be cleared by writing 1 to it.
+- A start written on the edge where the previous command ends is rejected as CMDBUSY.
+- CMD fields are stored even when the start is rejected.

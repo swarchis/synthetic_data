@@ -1,0 +1,17 @@
+# Candidates the tests did NOT catch. Each is either harmless (no real behavior
+# change, redundant code, or bugs that cancel) or a blind spot in the seed's tests.
+
+gen_r3_opus       bug     const_change  L74  wire [9:0] word  = PADDR[11:2];
+                      -> wire [9:0] word  = PADDR[12:2];
+gen_r3_opus       bug     const_change  L207 mode <= PWDATA[5:4];
+                      -> mode <= PWDATA[6:4];
+gen_r3_opus       bug     delete_stmt   L771 q    <= 1'b0;
+                      -> (line deleted)
+gen_r3_opus       bug     delete_stmt   L799 q <= 1'b0;
+                      -> (line deleted)
+gen_r3_opus       hole    case_item     L403 removing this changed nothing:
+                      -> A_EGR:   PRDATA = 32'h0000_0000;
+gen_r3_opus       hole    case_item     L415 removing this changed nothing:
+                      -> default: PRDATA = 32'h0000_0000;
+gen_r3_opus       hole    case_item     L712 removing this changed nothing:
+                      -> 3'b000:  ocref <= ocref;              // frozen

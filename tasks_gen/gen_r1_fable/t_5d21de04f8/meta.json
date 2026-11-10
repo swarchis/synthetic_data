@@ -1,0 +1,21 @@
+{
+  "task_id": "t_5d21de04f8",
+  "task_type": "bugfix",
+  "label": "const_change",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "bug": {
+    "type": "const_change",
+    "line": 568,
+    "before": "2'd2:    trig = 5'd8;",
+    "after": "2'd2:    trig = 5'd9;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

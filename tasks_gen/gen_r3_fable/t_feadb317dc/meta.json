@@ -1,0 +1,26 @@
+{
+  "task_id": "t_feadb317dc",
+  "task_type": "bugfix",
+  "label": "compare_flip",
+  "seed": "gen_r3_fable",
+  "top": "gen_timer",
+  "bug": {
+    "type": "compare_flip",
+    "line": 811,
+    "before": "wire wr_ccmr2 = apb_wr & (word == W_CCMR2);",
+    "after": "wire wr_ccmr2 = apb_wr & (word != W_CCMR2);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "generator": "build_tasks.py v1"
+}

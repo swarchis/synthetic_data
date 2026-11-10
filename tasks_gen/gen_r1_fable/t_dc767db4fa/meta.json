@@ -1,0 +1,26 @@
+{
+  "task_id": "t_dc767db4fa",
+  "task_type": "bugfix",
+  "label": "compare_flip",
+  "seed": "gen_r1_fable",
+  "top": "gen_uart",
+  "bug": {
+    "type": "compare_flip",
+    "line": 646,
+    "before": "wire wr_ier = acc_wr & (widx == A_IER);",
+    "after": "wire wr_ier = acc_wr & (widx != A_IER);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (seed gen_r1_fable); not derived from any existing core",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

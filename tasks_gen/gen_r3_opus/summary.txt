@@ -1,0 +1,6 @@
+seed           bugs made no_compile       hang   survived     capped     bugfix     multi2     multi3    multi4+   complete     module      total
+gen_r3_opus          182          0          1          4        100         77         10         10         10         23          1        131
+TOTAL                182          0          1          4        100         77         10         10         10         23          1        131
+
+by task type:  bugfix 77, complete 23, module 1, multibug 30
+by label:      arith_flip 7, compare_flip 10, const_change 10, delete_stmt 10, drop_not 10, hole_always 4, hole_assign 4, hole_assign_group 3, hole_case_item 4, hole_module 1, hole_submodule 4, hole_submodule_pair 4, invert_if 10, logic_flip 10, multi2 10, multi3 10, multi4 10, signal_swap 10

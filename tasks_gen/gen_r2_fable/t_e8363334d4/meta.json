@@ -1,0 +1,28 @@
+{
+  "task_id": "t_e8363334d4",
+  "task_type": "complete",
+  "label": "hole_case_item",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "case_item",
+    "lines": [
+      1309,
+      1309
+    ],
+    "removed": "            A_ADDR:     prdata_c = rv_addr;\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "Original design written from scratch for this benchmark (no third-party code)",
+  "license": "Original work; no third-party license applies",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,29 @@
+grading 4 answers (0 already graded), 6 at a time
+  [1/4] gen_r1_opus#0        graded       score 0.93 partial 0.93  caught 37/40
+  [2/4] gen_r1_opus#3        graded       score 0.93 partial 0.93  caught 37/40
+  [3/4] gen_r1_opus#1        graded       score 0.93 partial 0.93  caught 37/40
+  [4/4] gen_r1_opus#2        graded       score 0.93 partial 0.93  caught 37/40
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      92.5% mean over 4 suites (strict: 0 unless the suite passes golden)
+partial    92.5% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 4
+cost       $0.3517 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r1_opus       92.5%   92.5%   0.93/0.93 0.93/0.93 0.93/0.93 0.93/0.93 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       12/16
+  compare_flip     7/8
+  const_change     16/20
+  delete_stmt      8/8
+  drop_not         28/28
+  invert_if        12/12
+  logic_flip       14/16
+  multi2           16/16
+  multi3           12/12
+  multi4           8/8
+  signal_swap      15/16
+

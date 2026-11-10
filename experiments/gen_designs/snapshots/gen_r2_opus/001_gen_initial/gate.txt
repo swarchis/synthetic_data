@@ -1,0 +1,41 @@
+check.sh: gen_r2_opus (top module gen_spiflash); stops at the first failing step
+[1] files and rules
+  ok: 905 lines, 4 modules, ports ok, 196 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  1 warning(s) by type:
+    UNUSEDSIGNAL        1  e.g. L565: Bits of signal are not used: 'PADDR'[31:12,1:0]
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_spiflash, 3125 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 8 runs x 8000 cycles in 5s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  196 single bugs simulated in 62s: 182 caught, 14 survived, 0 hang (counted as not caught), 0 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 18 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      21 /    0 /  10
+    compare_flip    25 /    0 /  10
+    const_change    25 /    4 /  10
+    delete_stmt     25 /    8 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    2 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    delete_stmt   (8) L39 L85 L332 L336 L340 L361 L364 L542
+    const_change  (4) L39 L334 L377 L464
+    signal_swap   (2) L39 L290
+  lines with the most surviving bugs:
+    L39     3 survived   s1 <= 1'b0;
+    L334    1 survived   k_dir   <= 1'b0;
+    L377    1 survived   tcnt <= 8'd0;
+    L464    1 survived   osh <= k_amode[1] ? {k_addr[30:0], 1'b0} : {k_addr[22:0], 9'd0};
+    L85     1 survived   mem   <= 64'd0;
+    L332    1 survived   k_amode <= 2'd0;
+    L336    1 survived   k_addr  <= 32'd0;
+    L340    1 survived   k_pmax  <= 8'd0;
+    L361    1 survived   r_csh  <= 4'd0;
+    L364    1 survived   r_late <= 1'b0;
+RESULT: PASS (182 caught bugs, 110 bug tasks, 69s)
