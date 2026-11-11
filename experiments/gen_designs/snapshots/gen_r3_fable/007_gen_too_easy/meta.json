@@ -1,0 +1,21 @@
+{
+  "name": "gen_r3_fable",
+  "description": "General-purpose 32-bit timer with APB3 interface and registered read data: 16-bit prescaler, up/down/center-aligned counting, 4 capture/compare channels (event-driven PWM, toggle, forced output, dead time; filtered edge capture with event prescaler, tagged 4-entry FIFO and optional counter restart), preload registers applied at the update event with an optional software-armed load, repetition counter, slave modes with trigger and quadrature encoder, break with blanking, restart delay and off-state delay, write-once lock, activity watchdog, one-pulse mode, 15 sticky write-1-to-clear flags with overcapture detection and a registered interrupt",
+  "source": "Original design written from scratch for this benchmark (no upstream repository)",
+  "license": "Original work; no third-party code",
+  "created": "2026-11-10",
+  "kind": "multi_module",
+  "top": "gen_timer",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 240
+  }
+}

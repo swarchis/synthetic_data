@@ -1,0 +1,302 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_spiflash -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_and_registers (1/17)
+  9315.00ns INFO     cocotb.regression                  test_dut.test_reset_and_registers passed
+  9315.00ns INFO     cocotb.regression                  running test_dut.test_frames_modes (2/17)
+  9585.00ns WARNING  cocotb.regression                  test_dut.test_frames_modes failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 713, in test_frames_modes
+                                                            await env.finish()
+                                                          File "/w/test_dut.py", line 567, in finish
+                                                            await self.idle(1)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+  9585.00ns INFO     cocotb.regression                  running test_dut.test_abort_sweep_read (3/17)
+  9805.00ns WARNING  cocotb.regression                  test_dut.test_abort_sweep_read failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 756, in test_abort_sweep_read
+                                                            await env.finish()
+                                                          File "/w/test_dut.py", line 567, in finish
+                                                            await self.idle(1)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+  9805.00ns INFO     cocotb.regression                  running test_dut.test_abort_sweep_write_poll (4/17)
+ 10645.00ns WARNING  cocotb.regression                  test_dut.test_abort_sweep_write_poll failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 776, in test_abort_sweep_write_poll
+                                                            await env.idle(k)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 10645.00ns INFO     cocotb.regression                  running test_dut.test_deselect_sweep (5/17)
+ 11515.00ns WARNING  cocotb.regression                  test_dut.test_deselect_sweep failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 822, in test_deselect_sweep
+                                                            await env.idle(jj)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 11515.00ns INFO     cocotb.regression                  running test_dut.test_capture_at_frame_start (6/17)
+ 11825.00ns WARNING  cocotb.regression                  test_dut.test_capture_at_frame_start failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 851, in test_capture_at_frame_start
+                                                            await env.finish()
+                                                          File "/w/test_dut.py", line 567, in finish
+                                                            await self.idle(1)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 11825.00ns INFO     cocotb.regression                  running test_dut.test_w1c_races_and_irq (7/17)
+ 11995.01ns WARNING  cocotb.regression                  test_dut.test_w1c_races_and_irq failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 897, in test_w1c_races_and_irq
+                                                            await env.finish()
+                                                          File "/w/test_dut.py", line 567, in finish
+                                                            await self.idle(1)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 11995.01ns INFO     cocotb.regression                  running test_dut.test_backpressure (8/17)
+ 12755.01ns WARNING  cocotb.regression                  test_dut.test_backpressure failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 984, in test_backpressure
+                                                            await env.idle(420)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 12755.01ns INFO     cocotb.regression                  running test_dut.test_polling (9/17)
+ 12905.01ns WARNING  cocotb.regression                  test_dut.test_polling failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1061, in test_polling
+                                                            await env.idle(150)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 12905.01ns INFO     cocotb.regression                  running test_dut.test_long_transfers (10/17)
+ 13065.01ns WARNING  cocotb.regression                  test_dut.test_long_transfers failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1139, in test_long_transfers
+                                                            await env.finish(limit=40000)
+                                                          File "/w/test_dut.py", line 567, in finish
+                                                            await self.idle(1)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 236, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 13065.01ns INFO     cocotb.regression                  running test_dut.test_div255 (11/17)
+ 18315.01ns WARNING  cocotb.regression                  test_dut.test_div255 failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1163, in test_div255
+                                                            await env.finish(extra=0, limit=6000)
+                                                          File "/w/test_dut.py", line 567, in finish
+                                                            await self.idle(1)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 18315.01ns INFO     cocotb.regression                  running test_dut.test_reset_midflight (12/17)
+ 18705.01ns WARNING  cocotb.regression                  test_dut.test_reset_midflight failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1181, in test_reset_midflight
+                                                            await env.idle(47)
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 236, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 18705.01ns INFO     cocotb.regression                  running test_dut.test_random_t1 (13/17)
+ 18825.01ns WARNING  cocotb.regression                  test_dut.test_random_t1 failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1330, in test_random_t1
+                                                            await random_run(dut, 9001, 11000, [0], 0.2, [0, 1, 1, 2, 3, 5, 9, 12, 17])
+                                                          File "/w/test_dut.py", line 1265, in random_run
+                                                            await env.idle(r.randint(1, 20))
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 18825.01ns INFO     cocotb.regression                  running test_dut.test_random_mixed (14/17)
+ 18945.01ns WARNING  cocotb.regression                  test_dut.test_random_mixed failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1335, in test_random_mixed
+                                                            await random_run(dut, 9002, 11000, [0, 0, 0, 1, 1, 2, 3], 0.2, [0, 1, 1, 2, 3, 5, 9, 12])
+                                                          File "/w/test_dut.py", line 1265, in random_run
+                                                            await env.idle(r.randint(1, 20))
+                                                          File "/w/test_dut.py", line 531, in idle
+                                                            await self.cycle()
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 18945.01ns INFO     cocotb.regression                  running test_dut.test_random_t2 (15/17)
+ 20745.01ns WARNING  cocotb.regression                  test_dut.test_random_t2 failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1340, in test_random_t2
+                                                            await random_run(dut, 9003, 11000, [1, 1, 0, 2], 0.15, [0, 1, 2, 3, 4, 10, 11])
+                                                          File "/w/test_dut.py", line 1267, in random_run
+                                                            await env.write(al(CLKDIV), r.choice(divs) | (r.getrandbits(24) << 8), su)
+                                                          File "/w/test_dut.py", line 535, in write
+                                                            await self.cycle(1, 0, 1, addr, data)
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 236, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 20745.01ns INFO     cocotb.regression                  running test_dut.test_random_poll_heavy (16/17)
+ 20885.01ns WARNING  cocotb.regression                  test_dut.test_random_poll_heavy failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1345, in test_random_poll_heavy
+                                                            await random_run(dut, 9004, 11000, [0, 0, 1], 0.6, [0, 1, 2, 3])
+                                                          File "/w/test_dut.py", line 1267, in random_run
+                                                            await env.write(al(CLKDIV), r.choice(divs) | (r.getrandbits(24) << 8), su)
+                                                          File "/w/test_dut.py", line 535, in write
+                                                            await self.cycle(1, 0, 1, addr, data)
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 20885.01ns INFO     cocotb.regression                  running test_dut.test_random_long_data (17/17)
+ 21145.02ns WARNING  cocotb.regression                  test_dut.test_random_long_data failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1350, in test_random_long_data
+                                                            await random_run(dut, 9005, 11000, [0, 0, 1], 0.1, [8, 9, 10, 12, 16, 20, 30])
+                                                          File "/w/test_dut.py", line 1307, in random_run
+                                                            await env.write(al(TXDATA), r.getrandbits(32), r.random() > 0.15)
+                                                          File "/w/test_dut.py", line 536, in write
+                                                            await self.cycle(1, 1, 1, addr, data)
+                                                          File "/w/test_dut.py", line 523, in cycle
+                                                            self.m.step(psel, pen, pwr, paddr, pwdata, miso)
+                                                          File "/w/test_dut.py", line 362, in step
+                                                            self.tick()
+                                                          File "/w/test_dut.py", line 233, in tick
+                                                            self.shift = ((self.shift << 1) | miso) & 0xFF
+                                                                           ^^^^^^^^^^
+                                                        AttributeError: 'Model' object has no attribute 'shift'
+ 21145.02ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_dut.test_reset_and_registers      PASS        9315.00           0.03     314780.58  **
+                                                        ** test_dut.test_frames_modes             FAIL         270.00           0.00     275369.71  **
+                                                        ** test_dut.test_abort_sweep_read         FAIL         220.00           0.01      43689.80  **
+                                                        ** test_dut.test_abort_sweep_write_poll   FAIL         840.00           0.01     105596.73  **
+                                                        ** test_dut.test_deselect_sweep           FAIL         870.00           0.00     306270.63  **
+                                                        ** test_dut.test_capture_at_frame_start   FAIL         310.00           0.00     294455.13  **
+                                                        ** test_dut.test_w1c_races_and_irq        FAIL         170.00           0.00     283786.45  **
+                                                        ** test_dut.test_backpressure             FAIL         760.00           0.01     109732.11  **
+                                                        ** test_dut.test_polling                  FAIL         150.00           0.00      97363.08  **
+                                                        ** test_dut.test_long_transfers           FAIL         160.00           0.00     108233.01  **
+                                                        ** test_dut.test_div255                   FAIL        5250.00           0.02     250953.53  **
+                                                        ** test_dut.test_reset_midflight          FAIL         390.00           0.00     248137.69  **
+                                                        ** test_dut.test_random_t1                FAIL         120.00           0.00     246070.06  **
+                                                        ** test_dut.test_random_mixed             FAIL         120.00           0.00      76178.38  **
+                                                        ** test_dut.test_random_t2                FAIL        1800.00           0.01     280876.96  **
+                                                        ** test_dut.test_random_poll_heavy        FAIL         140.00           0.00     240636.24  **
+                                                        ** test_dut.test_random_long_data         FAIL         260.00           0.00     277493.76  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=17 PASS=1 FAIL=16 SKIP=0                    21145.02           0.13     161354.70  **
+                                                        **********************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 16

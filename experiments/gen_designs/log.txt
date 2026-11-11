@@ -474,3 +474,117 @@
 [2026-11-10 12:43:20] STOPPING THE RUN: signal 15
 [2026-11-10 12:43:25] gen_r3_fable: stopped (signal 15)
 [2026-11-10 12:43:31] runner run finished (stopped: signal 15)
+[2026-11-10 14:25:44] runner run started (pid 92358)
+[2026-11-10 14:25:44] gen_r1_opus: done
+[2026-11-10 14:25:44] gen_r1_fable: done
+[2026-11-10 14:25:44] gen_r2_opus: done
+[2026-11-10 14:25:44] gen_r2_fable: done
+[2026-11-10 14:25:44] gen_r3_opus: done
+[2026-11-10 14:25:44] gen_r3_fable: building tasks (install)
+[2026-11-10 14:27:19] gen_r3_fable: installed v2: 1068 lines, 174 caught bugs, pool 108
+[2026-11-10 14:27:19] gen_r3_fable: -> probe
+[2026-11-10 14:27:19] gen_r3_fable: Terra ask 4 suites -> results/gen/probe/gen_r3_fable/v2_p0 (budget for this call $1.09, night total spent $7.32 of $15.0)
+[2026-11-10 14:28:50] gen_r3_fable: Terra ask finished rc=0:  | answers in /work/results/gen/probe/gen_r3_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-2227/answers.jsonl, $0.3419 spent. Now grade them (no network): | docker run --rm --network none -v "$(pwd)/scripts":/work/scripts:ro -v "$(pwd)/tasks":/work/tasks:ro -v "$(pwd)/results":/work/results rtl-
+[2026-11-10 14:28:50] gen_r3_fable: grading results/gen/probe/gen_r3_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-2227 (4 suites)
+[2026-11-10 14:29:11] gen_r3_fable: probe v2: strict 98.8% partial 98.8% over 4 suites, 0 failing golden
+[2026-11-10 14:29:11] gen_r3_fable: -> decide
+[2026-11-10 14:29:11] gen_r3_fable: probe strict 98.8% >= 75% -> RETRY: TOO EASY (1/2)
+[2026-11-10 14:29:11] gen_r3_fable: -> gen
+[2026-11-10 14:29:11] gen_r3_fable: claude generate (too_easy) claude-fable-5-2 (gen_too_easy) started
+[2026-11-10 14:50:28] STOPPING THE RUN: signal 15
+[2026-11-10 14:50:29] gen_r3_fable: stopped (signal 15)
+[2026-11-10 14:50:34] runner run finished (stopped: signal 15)
+[2026-11-10 15:02:10] runner run started (pid 95694)
+[2026-11-10 15:02:10] gen_r1_opus: done
+[2026-11-10 15:02:10] gen_r1_fable: done
+[2026-11-10 15:02:11] gen_r2_opus: done
+[2026-11-10 15:02:11] gen_r2_fable: done
+[2026-11-10 15:02:11] gen_r3_opus: done
+[2026-11-10 15:02:11] gen_r3_fable: claude generate (too_easy) claude-fable-5-2 (gen_too_easy) started
+[2026-11-10 15:47:15] STOPPING THE RUN: signal 15
+[2026-11-10 15:47:16] gen_r3_fable: stopped (signal 15)
+[2026-11-10 15:47:21] runner run finished (stopped: signal 15)
+[2026-11-10 17:43:51] runner run started (pid 717)
+[2026-11-10 17:43:51] gen_r1_opus: done
+[2026-11-10 17:43:51] gen_r1_fable: done
+[2026-11-10 17:43:51] gen_r2_opus: done
+[2026-11-10 17:43:51] gen_r2_fable: done
+[2026-11-10 17:43:51] gen_r3_opus: done
+[2026-11-10 17:43:51] gen_r3_fable: claude generate (too_easy) claude-fable-5-2 (gen_too_easy) started
+[2026-11-10 19:13:51] gen_r3_fable: claude generate (too_easy) (006_gen_too_easy) TIMED OUT in 90.01 min, 0 out tokens, None turns: 'timed out; [claude-code:unrecognized_model] {"model":"claude-fable-5-2","query_source":"sdk"}'
+[2026-11-10 19:13:51] gen_r3_fable: -> gate
+[2026-11-10 19:13:53] gen_r3_fable: gate check started
+[2026-11-10 19:16:49] gen_r3_fable: gates PASS: RESULT: PASS (184 caught bugs, 110 bug tasks, 176s)
+[2026-11-10 19:16:49] gen_r3_fable: -> install
+[2026-11-10 19:16:50] gen_r3_fable: building tasks (install)
+[2026-11-10 19:20:59] gen_r3_fable: installed v3: 1758 lines, 184 caught bugs, pool 110
+[2026-11-10 19:20:59] gen_r3_fable: -> probe
+[2026-11-10 19:21:00] gen_r3_fable: Terra ask 4 suites -> results/gen/probe/gen_r3_fable/v3_p0 (budget for this call $1.12, night total spent $7.66 of $15.0)
+[2026-11-10 19:22:36] gen_r3_fable: Terra ask finished rc=0:  | answers in /work/results/gen/probe/gen_r3_fable/v3_p0/testgen_openai-gpt-6.1-terra_20261111-0321/answers.jsonl, $0.3965 spent. Now grade them (no network): | docker run --rm --network none -v "$(pwd)/scripts":/work/scripts:ro -v "$(pwd)/tasks":/work/tasks:ro -v "$(pwd)/results":/work/results rtl-
+[2026-11-10 19:22:36] gen_r3_fable: grading results/gen/probe/gen_r3_fable/v3_p0/testgen_openai-gpt-6.1-terra_20261111-0321 (4 suites)
+[2026-11-10 19:23:00] gen_r3_fable: probe v3: strict 95.0% partial 95.0% over 4 suites, 0 failing golden
+[2026-11-10 19:23:00] gen_r3_fable: -> decide
+[2026-11-10 19:23:00] gen_r3_fable: probe strict 95.0% >= 75% -> RETRY: TOO EASY (2/2)
+[2026-11-10 19:23:00] gen_r3_fable: -> gen
+[2026-11-10 19:23:00] gen_r3_fable: claude generate (too_easy) claude-fable-5-2 (gen_too_easy) started
+[2026-11-10 20:53:01] gen_r3_fable: claude generate (too_easy) (007_gen_too_easy) TIMED OUT in 90.02 min, 0 out tokens, None turns: 'timed out; [claude-code:unrecognized_model] {"model":"claude-fable-5-2","query_source":"sdk"}'
+[2026-11-10 20:53:01] gen_r3_fable: -> gate
+[2026-11-10 20:53:02] gen_r3_fable: gate check started
+[2026-11-10 21:01:38] gen_r3_fable: gates PASS: RESULT: PASS (196 caught bugs, 110 bug tasks, 515s)
+[2026-11-10 21:01:38] gen_r3_fable: -> install
+[2026-11-10 21:01:38] gen_r3_fable: building tasks (install)
+[2026-11-10 21:16:51] gen_r3_fable: installed v4: 1999 lines, 196 caught bugs, pool 110
+[2026-11-10 21:16:51] gen_r3_fable: -> probe
+[2026-11-10 21:16:52] gen_r3_fable: Terra ask 4 suites -> results/gen/probe/gen_r3_fable/v4_p0 (budget for this call $1.15, night total spent $8.06 of $15.0)
+[2026-11-10 21:18:23] gen_r3_fable: Terra ask finished rc=0:  | answers in /work/results/gen/probe/gen_r3_fable/v4_p0/testgen_openai-gpt-6.1-terra_20261111-0516/answers.jsonl, $0.3881 spent. Now grade them (no network): | docker run --rm --network none -v "$(pwd)/scripts":/work/scripts:ro -v "$(pwd)/tasks":/work/tasks:ro -v "$(pwd)/results":/work/results rtl-
+[2026-11-10 21:18:23] gen_r3_fable: grading results/gen/probe/gen_r3_fable/v4_p0/testgen_openai-gpt-6.1-terra_20261111-0516 (4 suites)
+[2026-11-10 21:18:50] gen_r3_fable: probe v4: strict 20.0% partial 53.8% over 4 suites, 3 failing golden
+[2026-11-10 21:18:50] gen_r3_fable: -> decide
+[2026-11-10 21:18:50] gen_r3_fable: -> final
+[2026-11-10 21:18:50] gen_r3_fable: claude-fable-5-2 solving 8 suites -> results/gen/final/gen_r3_fable/fable/testgen_claude-code-claude-fable-5-2_20261110-2118
+[2026-11-10 21:18:50] gen_r3_fable: claude-opus-5-5 solving 8 suites -> results/gen/final/gen_r3_fable/opus/testgen_claude-code-claude-opus-5-5_20261110-2118
+[2026-11-10 21:18:50] gen_r3_fable: claude solve claude-fable-5-2 (solve_fable_3) started
+[2026-11-10 21:18:50] gen_r3_fable: claude solve claude-fable-5-2 (solve_fable_0) started
+[2026-11-10 21:18:50] gen_r3_fable: claude solve claude-fable-5-2 (solve_fable_4) started
+[2026-11-10 21:18:51] gen_r3_fable: Terra ask 8 suites -> results/gen/final/gen_r3_fable/terra (budget for this call $2.29, night total spent $8.45 of $15.0)
+[2026-11-10 21:22:03] gen_r3_fable: Terra ask finished rc=0:  | answers in /work/results/gen/final/gen_r3_fable/terra/testgen_openai-gpt-6.1-terra_20261111-0518/answers.jsonl, $0.7984 spent. Now grade them (no network): | docker run --rm --network none -v "$(pwd)/scripts":/work/scripts:ro -v "$(pwd)/tasks":/work/tasks:ro -v "$(pwd)/results":/work/results rtl-
+[2026-11-10 21:22:04] gen_r3_fable: grading results/gen/final/gen_r3_fable/terra/testgen_openai-gpt-6.1-terra_20261111-0518 (8 suites)
+[2026-11-10 21:23:01] gen_r3_fable: final terra: strict 9.1% partial 56.2% over 8 suites
+[2026-11-10 21:26:47] gen_r3_fable: claude solve (010_solve_fable_4) ok in 7.94 min, 53782 out tokens, 1 turns
+[2026-11-10 21:26:47] gen_r3_fable: claude solve claude-opus-5-5 (solve_opus_3) started
+[2026-11-10 21:27:21] gen_r3_fable: claude solve (008_solve_fable_3) ok in 8.51 min, 56862 out tokens, 1 turns
+[2026-11-10 21:27:21] gen_r3_fable: claude solve claude-opus-5-5 (solve_opus_2) started
+[2026-11-10 21:28:12] gen_r3_fable: claude solve (009_solve_fable_0) ok in 9.37 min, 65352 out tokens, 1 turns
+[2026-11-10 21:28:12] gen_r3_fable: claude solve claude-opus-5-5 (solve_opus_4) started
+[2026-11-10 21:34:05] gen_r3_fable: claude solve (012_solve_opus_2) ok in 6.73 min, 49676 out tokens, 1 turns
+[2026-11-10 21:34:05] gen_r3_fable: claude solve claude-opus-5-5 (solve_opus_7) started
+[2026-11-10 21:34:10] gen_r3_fable: claude solve (011_solve_opus_3) ok in 7.38 min, 53150 out tokens, 1 turns
+[2026-11-10 21:34:10] gen_r3_fable: claude solve claude-fable-5-2 (solve_fable_5) started
+[2026-11-10 21:36:02] gen_r3_fable: claude solve (013_solve_opus_4) ok in 7.83 min, 58241 out tokens, 1 turns
+[2026-11-10 21:36:02] gen_r3_fable: claude solve claude-opus-5-5 (solve_opus_6) started
+[2026-11-10 21:44:34] gen_r3_fable: claude solve (016_solve_opus_6) ok in 8.53 min, 64391 out tokens, 1 turns
+[2026-11-10 21:44:34] gen_r3_fable: claude solve claude-opus-5-5 (solve_opus_1) started
+[2026-11-10 21:44:45] gen_r3_fable: claude solve (014_solve_opus_7) ok in 10.68 min, 77512 out tokens, 1 turns
+[2026-11-10 21:44:45] gen_r3_fable: claude solve claude-opus-5-5 (solve_opus_0) started
+[2026-11-10 21:45:08] gen_r3_fable: claude solve (015_solve_fable_5) ok in 10.97 min, 76208 out tokens, 1 turns
+[2026-11-10 21:45:08] gen_r3_fable: claude solve claude-fable-5-2 (solve_fable_7) started
+[2026-11-10 21:53:12] gen_r3_fable: claude solve (019_solve_fable_7) ok in 8.07 min, 53704 out tokens, 1 turns
+[2026-11-10 21:53:12] gen_r3_fable: claude solve claude-fable-5-2 (solve_fable_2) started
+[2026-11-10 21:54:24] gen_r3_fable: claude solve (018_solve_opus_0) ok in 9.65 min, 71522 out tokens, 1 turns
+[2026-11-10 21:54:24] gen_r3_fable: claude solve claude-opus-5-5 (solve_opus_5) started
+[2026-11-10 22:00:50] gen_r3_fable: claude solve (017_solve_opus_1) ok in 16.26 min, 111112 out tokens, 1 turns
+[2026-11-10 22:00:50] gen_r3_fable: claude solve claude-fable-5-2 (solve_fable_1) started
+[2026-11-10 22:03:20] gen_r3_fable: claude solve (021_solve_opus_5) ok in 8.92 min, 65530 out tokens, 1 turns
+[2026-11-10 22:03:20] gen_r3_fable: claude solve claude-fable-5-2 (solve_fable_6) started
+[2026-11-10 22:03:20] gen_r3_fable: grading results/gen/final/gen_r3_fable/opus/testgen_claude-code-claude-opus-5-5_20261110-2118 (8 suites)
+[2026-11-10 22:03:25] gen_r3_fable: claude solve (020_solve_fable_2) ok in 10.22 min, 67671 out tokens, 1 turns
+[2026-11-10 22:05:06] gen_r3_fable: final opus: strict 86.9% partial 97.8% over 8 suites
+[2026-11-10 22:09:32] gen_r3_fable: claude solve (022_solve_fable_1) ok in 8.7 min, 58644 out tokens, 1 turns
+[2026-11-10 22:11:32] gen_r3_fable: claude solve (023_solve_fable_6) ok in 8.21 min, 56129 out tokens, 1 turns
+[2026-11-10 22:11:33] gen_r3_fable: grading results/gen/final/gen_r3_fable/fable/testgen_claude-code-claude-fable-5-2_20261110-2118 (8 suites)
+[2026-11-10 22:15:23] gen_r3_fable: final fable: strict 100.0% partial 100.0% over 8 suites
+[2026-11-10 22:15:23] gen_r3_fable: claude group golden failures claude-opus-5-5 (cluster) started
+[2026-11-10 22:15:32] gen_r3_fable: claude group golden failures (024_cluster) ok in 0.15 min, 798 out tokens, 1 turns
+[2026-11-10 22:15:32] gen_r3_fable: -> done
+[2026-11-10 22:15:32] gen_r3_fable: done
+[2026-11-10 22:15:32] runner run finished

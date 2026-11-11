@@ -1,0 +1,82 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_spiflash -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_apb (1/7)
+    31.00ns WARNING  cocotb.regression                  test_dut.registers_and_apb failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 99, in registers_and_apb
+                                                            assert await b.peek(addr) == expected, (addr, await b.peek(addr))
+                                                        AssertionError: (0, 0)
+                                                        assert 0 == 5
+    31.00ns INFO     cocotb.regression                  running test_dut.fifo_errors_and_interrupts (2/7)
+    50.00ns WARNING  cocotb.regression                  test_dut.fifo_errors_and_interrupts failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 134, in fifo_errors_and_interrupts
+                                                            assert ((s >> 8) & 15) == i + 1
+                                                        AssertionError: assert ((40 >> 8) & 15) == (0 + 1)
+    50.00ns INFO     cocotb.regression                  running test_dut.frame_waveforms (3/7)
+    85.00ns WARNING  cocotb.regression                  test_dut.frame_waveforms failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 298, in frame_waveforms
+                                                            await run_frame(b, *case)
+                                                          File "/w/test_dut.py", line 213, in run_frame
+                                                            assert await b.status() & 1
+                                                        AssertionError: assert (40 & 1)
+    85.00ns INFO     cocotb.regression                  running test_dut.miso_sampling (4/7)
+   119.00ns WARNING  cocotb.regression                  test_dut.miso_sampling failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 314, in miso_sampling
+                                                            assert int(dut.cs_n_o.value) == 0
+                                                        AssertionError: assert 1 == 0
+                                                         +  where 1 = int(Logic('1'))
+                                                         +    where Logic('1') = LogicObject(gen_spiflash.cs_n_o).value
+                                                         +      where LogicObject(gen_spiflash.cs_n_o) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /w/design.v)).cs_n_o
+   119.00ns INFO     cocotb.regression                  running test_dut.backpressure_and_abort (5/7)
+  1774.00ns WARNING  cocotb.regression                  test_dut.backpressure_and_abort failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 388, in backpressure_and_abort
+                                                            assert s & 2
+                                                        AssertionError: assert (40 & 2)
+  1774.00ns INFO     cocotb.regression                  running test_dut.polling (6/7)
+  1816.01ns WARNING  cocotb.regression                  test_dut.polling failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 460, in polling
+                                                            assert int(dut.cs_n_o.value) == 0
+                                                        AssertionError: assert 1 == 0
+                                                         +  where 1 = int(Logic('1'))
+                                                         +    where Logic('1') = LogicObject(gen_spiflash.cs_n_o).value
+                                                         +      where LogicObject(gen_spiflash.cs_n_o) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /w/design.v)).cs_n_o
+  1816.01ns INFO     cocotb.regression                  running test_dut.captured_command_and_frame_settings (7/7)
+  1854.01ns WARNING  cocotb.regression                  test_dut.captured_command_and_frame_settings failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 505, in captured_command_and_frame_settings
+                                                            assert int(dut.cs_n_o.value) == 0
+                                                        AssertionError: assert 1 == 0
+                                                         +  where 1 = int(Logic('1'))
+                                                         +    where Logic('1') = LogicObject(gen_spiflash.cs_n_o).value
+                                                         +      where LogicObject(gen_spiflash.cs_n_o) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /w/design.v)).cs_n_o
+  1854.01ns INFO     cocotb.regression                  ******************************************************************************************************
+                                                        ** TEST                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************
+                                                        ** test_dut.registers_and_apb                     FAIL          31.00           0.00      30714.63  **
+                                                        ** test_dut.fifo_errors_and_interrupts            FAIL          19.00           0.00      35049.92  **
+                                                        ** test_dut.frame_waveforms                       FAIL          35.00           0.00      22788.31  **
+                                                        ** test_dut.miso_sampling                         FAIL          34.00           0.00      51031.89  **
+                                                        ** test_dut.backpressure_and_abort                FAIL        1655.00           0.01     195804.88  **
+                                                        ** test_dut.polling                               FAIL          42.00           0.00     148365.86  **
+                                                        ** test_dut.captured_command_and_frame_settings   FAIL          38.00           0.00     149459.19  **
+                                                        ******************************************************************************************************
+                                                        ** TESTS=7 PASS=0 FAIL=7 SKIP=0                               1854.01           0.03      71235.89  **
+                                                        ******************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 7

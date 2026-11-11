@@ -1,0 +1,98 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_uart -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/21)
+  1055.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+  1055.00ns INFO     cocotb.regression                  running test_dut.test_reg_rw (2/21)
+  3185.00ns WARNING  cocotb.regression                  test_dut.test_reg_rw failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 320, in test_reg_rw
+                                                            await expect(dut, MSR, 0x00)
+                                                          File "/w/test_dut.py", line 203, in expect
+                                                            assert v == val, "%s: reg 0x%x = 0x%x, expected 0x%x" % (what, addr, v, val)
+                                                        AssertionError: : reg 0x18 = 0xf, expected 0x0
+                                                        assert 15 == 0
+  3185.00ns INFO     cocotb.regression                  running test_dut.test_tx_formats (3/21)
+144415.00ns INFO     cocotb.regression                  test_dut.test_tx_formats passed
+144415.00ns INFO     cocotb.regression                  running test_dut.test_tx_divisor (4/21)
+225580.00ns INFO     cocotb.regression                  test_dut.test_tx_divisor passed
+225580.00ns INFO     cocotb.regression                  running test_dut.test_tx_status (5/21)
+238005.00ns INFO     cocotb.regression                  test_dut.test_tx_status passed
+238005.00ns INFO     cocotb.regression                  running test_dut.test_tx_fifo (6/21)
+268050.01ns INFO     cocotb.regression                  test_dut.test_tx_fifo passed
+268050.01ns INFO     cocotb.regression                  running test_dut.test_ptime (7/21)
+272610.01ns INFO     cocotb.regression                  test_dut.test_ptime passed
+272610.01ns INFO     cocotb.regression                  running test_dut.test_break (8/21)
+291315.01ns INFO     cocotb.regression                  test_dut.test_break passed
+291315.01ns INFO     cocotb.regression                  running test_dut.test_rx_formats (9/21)
+357255.01ns INFO     cocotb.regression                  test_dut.test_rx_formats passed
+357255.01ns INFO     cocotb.regression                  running test_dut.test_rx_errors (10/21)
+393305.01ns INFO     cocotb.regression                  test_dut.test_rx_errors passed
+393305.01ns INFO     cocotb.regression                  running test_dut.test_rx_noise (11/21)
+514045.01ns INFO     cocotb.regression                  test_dut.test_rx_noise passed
+514045.01ns INFO     cocotb.regression                  running test_dut.test_glitch_filter (12/21)
+560710.01ns INFO     cocotb.regression                  test_dut.test_glitch_filter passed
+560710.01ns INFO     cocotb.regression                  running test_dut.test_rx_trigger_overrun (13/21)
+601810.01ns INFO     cocotb.regression                  test_dut.test_rx_trigger_overrun passed
+601810.01ns INFO     cocotb.regression                  running test_dut.test_timeout (14/21)
+712430.01ns INFO     cocotb.regression                  test_dut.test_timeout passed
+712430.01ns INFO     cocotb.regression                  running test_dut.test_interrupt_priority (15/21)
+722810.01ns INFO     cocotb.regression                  test_dut.test_interrupt_priority passed
+722810.01ns INFO     cocotb.regression                  running test_dut.test_thre_flag (16/21)
+732950.02ns INFO     cocotb.regression                  test_dut.test_thre_flag passed
+732950.02ns INFO     cocotb.regression                  running test_dut.test_msr (17/21)
+733320.02ns WARNING  cocotb.regression                  test_dut.test_msr failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1327, in test_msr
+                                                            await expect(dut, IIR, 0x01)
+                                                          File "/w/test_dut.py", line 203, in expect
+                                                            assert v == val, "%s: reg 0x%x = 0x%x, expected 0x%x" % (what, addr, v, val)
+                                                        AssertionError: : reg 0x8 = 0x2, expected 0x1
+                                                        assert 2 == 1
+733320.02ns INFO     cocotb.regression                  running test_dut.test_loopback (18/21)
+789060.02ns INFO     cocotb.regression                  test_dut.test_loopback passed
+789060.02ns INFO     cocotb.regression                  running test_dut.test_lcr_protect (19/21)
+790340.02ns INFO     cocotb.regression                  test_dut.test_lcr_protect passed
+790340.02ns INFO     cocotb.regression                  running test_dut.test_address_detect (20/21)
+815570.02ns INFO     cocotb.regression                  test_dut.test_address_detect passed
+815570.02ns INFO     cocotb.regression                  running test_dut.test_async_reset (21/21)
+821180.02ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+821180.02ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** test_dut.test_reset_values         PASS        1055.00           0.01     165839.23  **
+                                                        ** test_dut.test_reg_rw               FAIL        2130.00           0.00     484857.65  **
+                                                        ** test_dut.test_tx_formats           PASS      141230.00           0.37     383143.37  **
+                                                        ** test_dut.test_tx_divisor           PASS       81165.00           0.28     286073.84  **
+                                                        ** test_dut.test_tx_status            PASS       12425.00           0.03     454197.22  **
+                                                        ** test_dut.test_tx_fifo              PASS       30045.00           0.10     315821.56  **
+                                                        ** test_dut.test_ptime                PASS        4560.00           0.02     233875.14  **
+                                                        ** test_dut.test_break                PASS       18705.00           0.06     303543.78  **
+                                                        ** test_dut.test_rx_formats           PASS       65940.00           0.18     361574.94  **
+                                                        ** test_dut.test_rx_errors            PASS       36050.00           0.11     322897.51  **
+                                                        ** test_dut.test_rx_noise             PASS      120740.00           0.35     341178.98  **
+                                                        ** test_dut.test_glitch_filter        PASS       46665.00           0.12     401225.64  **
+                                                        ** test_dut.test_rx_trigger_overrun   PASS       41100.00           0.13     305333.40  **
+                                                        ** test_dut.test_timeout              PASS      110620.00           0.22     496356.80  **
+                                                        ** test_dut.test_interrupt_priority   PASS       10380.00           0.03     378551.77  **
+                                                        ** test_dut.test_thre_flag            PASS       10140.00           0.02     569674.92  **
+                                                        ** test_dut.test_msr                  FAIL         370.00           0.01      63866.51  **
+                                                        ** test_dut.test_loopback             PASS       55740.00           0.15     379306.67  **
+                                                        ** test_dut.test_lcr_protect          PASS        1280.00           0.01     175400.52  **
+                                                        ** test_dut.test_address_detect       PASS       25230.00           0.05     491905.95  **
+                                                        ** test_dut.test_async_reset          PASS        5610.00           0.01     555328.71  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=21 PASS=19 FAIL=2 SKIP=0               821180.02           2.28     360817.95  **
+                                                        ******************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2

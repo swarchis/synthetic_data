@@ -1,0 +1,32 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_poll_timeouts COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_poll_timeouts (1/1)
+DBG F0 49 end 54 len 58 end_kind T
+DBG 48 cs 0 paddr 0x4 st 0x5000623 model None
+DBG 49 cs 1 paddr 0x4 st 0x5000031 model (3, 0)
+DBG 50 cs 1 paddr 0x4 st 0x5000031 model (3, 0)
+DBG 51 cs 1 paddr 0x4 st 0x5000031 model (3, 0)
+DBG 52 cs 1 paddr 0x4 st 0x5000031 model (3, 0)
+DBG 53 cs 1 paddr 0x4 st 0x50000b1 model (3, 1)
+DBG 54 cs 1 paddr 0x4 st 0x5000080 model (0, 1)
+DBG 55 cs 1 paddr 0x4 st 0x5000080 model None
+DBG 56 cs 1 paddr 0x4 st 0x5000080 model None
+DBG checked 6 of 6
+  8095.00ns INFO     cocotb.regression                  test_dut.test_poll_timeouts passed
+  8095.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.test_poll_timeouts    PASS        8095.00           0.02     357956.18  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               8095.00           0.02     355408.87  **
+                                                        **************************************************************************************

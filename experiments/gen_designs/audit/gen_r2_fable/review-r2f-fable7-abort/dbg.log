@@ -1,0 +1,40 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_abort COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_abort (1/1)
+DBG d=0 model_seq=2 model_rxlvl=0 dut_status=0x00000066
+DBG d=1 model_seq=2 model_rxlvl=1 dut_status=0x00000066
+DBG d=2 model_seq=2 model_rxlvl=2 dut_status=0x00000066
+DBG d=3 model_seq=2 model_rxlvl=3 dut_status=0x00000066
+DBG d=4 model_seq=2 model_rxlvl=4 dut_status=0x00000066
+DBG d=5 model_seq=2 model_rxlvl=5 dut_status=0x00000066
+DBG d=6 model_seq=2 model_rxlvl=6 dut_status=0x00000066
+DBG d=7 model_seq=2 model_rxlvl=7 dut_status=0x00000066
+DBG d=8 model_seq=2 model_rxlvl=8 dut_status=0x00000066
+269445.00ns WARNING  cocotb.regression                  test_dut.test_abort failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1093, in test_abort
+                                                            await wait_idle(e, 500)
+                                                          File "/w/test_dut.py", line 697, in wait_idle
+                                                            assert e.m.seq == 0, "operation did not end"
+                                                        AssertionError: operation did not end
+                                                        assert 2 == 0
+                                                         +  where 2 = <test_dut.Model object at 0xffffb0c67890>.seq
+                                                         +    where <test_dut.Model object at 0xffffb0c67890> = <test_dut.Env object at 0xffffb0d81dc0>.m
+269445.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.test_abort            FAIL      269445.00           0.63     427219.21  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0             269445.00           0.63     426443.33  **
+                                                        **************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

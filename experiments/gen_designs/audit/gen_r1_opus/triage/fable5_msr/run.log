@@ -1,0 +1,33 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_msr COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_msr (1/1)
+   320.00ns INFO     cocotb.gen_uart                    DBG edge@320.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000010001 ier=1000 tx_count=00000 thre_ip=0 iid=0000 msr=00100011
+   330.00ns INFO     cocotb.gen_uart                    DBG edge@330.0 PADDR=00000000000000000000000000000100 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000111 ier=1000 tx_count=00000 thre_ip=0 iid=0000 msr=00100011
+   340.00ns INFO     cocotb.gen_uart                    DBG edge@340.0 PADDR=00000000000000000000000000000100 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000111 ier=0111 tx_count=00000 thre_ip=1 iid=0010 msr=00100011
+   350.00ns INFO     cocotb.gen_uart                    DBG edge@350.0 PADDR=00000000000000000000000000000100 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000111 ier=0111 tx_count=00000 thre_ip=1 iid=0010 msr=00100011
+   360.00ns WARNING  cocotb.regression                  test_dut.test_msr failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1346, in test_msr
+                                                            await expect(dut, IIR, 0x01)
+                                                          File "/w/test_dut.py", line 221, in expect
+                                                            assert v == val, "%s: reg 0x%x = 0x%x, expected 0x%x" % (what, addr, v, val)
+                                                        AssertionError: : reg 0x8 = 0x2, expected 0x1
+                                                        assert 2 == 1
+   360.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.test_msr              FAIL         360.00           0.00     251126.23  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                360.00           0.00      97547.76  **
+                                                        **************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

@@ -1,0 +1,48 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_priority COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_priority (1/1)
+  3160.00ns INFO     cocotb.gen_uart                    DBG edge@3160.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=1 ls_fe=1 PRDATA=00000000000000000000000011000110
+  3170.00ns INFO     cocotb.gen_uart                    DBG edge@3170.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=0 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=1 ls_fe=1 PRDATA=00000000000000000000000011111001
+  3180.00ns INFO     cocotb.gen_uart                    DBG edge@3180.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=1 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011100001
+  3190.00ns INFO     cocotb.gen_uart                    DBG edge@3190.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011000100
+  3200.00ns INFO     cocotb.gen_uart                    DBG edge@3200.0 PADDR=00000000000000000000000000001000 PSEL=1 PENABLE=0 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011000100
+  3210.00ns INFO     cocotb.gen_uart                    DBG edge@3210.0 PADDR=00000000000000000000000000001000 PSEL=1 PENABLE=1 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011000100
+  3220.00ns INFO     cocotb.gen_uart                    DBG edge@3220.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011000100
+  3230.00ns INFO     cocotb.gen_uart                    DBG edge@3230.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=0 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000000000000
+  3240.00ns INFO     cocotb.gen_uart                    DBG edge@3240.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=1 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000000000000
+  3250.00ns INFO     cocotb.gen_uart                    DBG edge@3250.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011000010
+  3260.00ns INFO     cocotb.gen_uart                    DBG edge@3260.0 PADDR=00000000000000000000000000001000 PSEL=1 PENABLE=0 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011000010
+  3270.00ns INFO     cocotb.gen_uart                    DBG edge@3270.0 PADDR=00000000000000000000000000001000 PSEL=1 PENABLE=1 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011000000
+  3280.00ns INFO     cocotb.gen_uart                    DBG edge@3280.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011000000
+  3290.00ns INFO     cocotb.gen_uart                    DBG edge@3290.0 PADDR=00000000000000000000000000011000 PSEL=1 PENABLE=0 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000000001111
+  3300.00ns INFO     cocotb.gen_uart                    DBG edge@3300.0 PADDR=00000000000000000000000000011000 PSEL=1 PENABLE=1 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000000000000
+  3310.00ns INFO     cocotb.gen_uart                    DBG edge@3310.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011000111
+  3340.00ns INFO     cocotb.gen_uart                    DBG edge@3340.0 PADDR=00000000000000000000000000110000 PSEL=1 PENABLE=0 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000001010000
+  3350.00ns INFO     cocotb.gen_uart                    DBG edge@3350.0 PADDR=00000000000000000000000000110000 PSEL=1 PENABLE=1 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000000010000
+  3360.00ns INFO     cocotb.gen_uart                    DBG edge@3360.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000011000001
+  3376.00ns WARNING  cocotb.regression                  test_dut.test_priority failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 959, in test_priority
+                                                            await expect(dut, A_LSR, 0xE0)
+                                                          File "/w/test_dut.py", line 110, in expect
+                                                            assert v == exp, "peek " + hex(addr) + " got " + hex(v) + " exp " + hex(exp) + " " + msg
+                                                        AssertionError: peek 0x14 got 0x60 exp 0xe0 
+                                                        assert 96 == 224
+  3376.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.test_priority         FAIL        3376.00           0.01     274564.56  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0               3376.00           0.02     221519.27  **
+                                                        **************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

@@ -1,0 +1,26 @@
+rm -f results.xml
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_uart -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_timeout COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_timeout (1/1)
+  8186.00ns INFO     cocotb.gen_uart                    DBG t=8186.0 IRQ=0 iid=1100 tout=1 ier=0001 PRDATA=00000000000000000000000011001100 PRESETn=1
+  8190.00ns INFO     cocotb.gen_uart                    DBG after edge 0 t=8190.0 IRQ=1 iid=1100
+  8200.00ns INFO     cocotb.gen_uart                    DBG after edge 1 t=8200.0 IRQ=1 iid=1100
+  8210.00ns INFO     cocotb.gen_uart                    DBG after edge 2 t=8210.0 IRQ=1 iid=1100
+ 40450.00ns INFO     cocotb.regression                  test_dut.test_timeout passed
+ 40450.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.test_timeout          PASS       40450.00           0.06     731678.63  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0              40450.00           0.06     729541.94  **
+                                                        **************************************************************************************

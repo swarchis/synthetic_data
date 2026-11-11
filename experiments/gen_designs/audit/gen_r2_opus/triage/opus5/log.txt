@@ -1,0 +1,70 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_spiflash -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/15)
+   765.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+   765.00ns INFO     cocotb.regression                  running test_dut.test_async_reset (2/15)
+  1900.00ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+  1900.00ns INFO     cocotb.regression                  running test_dut.test_register_access (3/15)
+  8055.00ns INFO     cocotb.regression                  test_dut.test_register_access passed
+  8055.00ns INFO     cocotb.regression                  running test_dut.test_irq_timing (4/15)
+  8400.00ns INFO     cocotb.regression                  test_dut.test_irq_timing passed
+  8400.00ns INFO     cocotb.regression                  running test_dut.test_write_frames (5/15)
+ 24745.00ns INFO     cocotb.regression                  test_dut.test_write_frames passed
+ 24745.00ns INFO     cocotb.regression                  running test_dut.test_read_frames (6/15)
+ 43870.00ns INFO     cocotb.regression                  test_dut.test_read_frames passed
+ 43870.00ns INFO     cocotb.regression                  running test_dut.test_deselect_and_capture (7/15)
+ 46965.01ns WARNING  cocotb.regression                  test_dut.test_deselect_and_capture failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 797, in test_deselect_and_capture
+                                                            assert await peek(env, A_INTSTAT) == 2
+                                                        AssertionError: assert 3 == 2
+ 46965.01ns INFO     cocotb.regression                  running test_dut.test_mode_capture (8/15)
+ 48960.01ns INFO     cocotb.regression                  test_dut.test_mode_capture passed
+ 48960.01ns INFO     cocotb.regression                  running test_dut.test_cmd_busy (9/15)
+ 54215.01ns INFO     cocotb.regression                  test_dut.test_cmd_busy passed
+ 54215.01ns INFO     cocotb.regression                  running test_dut.test_write_backpressure (10/15)
+ 55990.01ns INFO     cocotb.regression                  test_dut.test_write_backpressure passed
+ 55990.01ns INFO     cocotb.regression                  running test_dut.test_read_backpressure (11/15)
+ 62565.01ns INFO     cocotb.regression                  test_dut.test_read_backpressure passed
+ 62565.01ns INFO     cocotb.regression                  running test_dut.test_poll (12/15)
+ 71040.01ns INFO     cocotb.regression                  test_dut.test_poll passed
+ 71040.01ns INFO     cocotb.regression                  running test_dut.test_poll_count_wrap (13/15)
+161985.01ns INFO     cocotb.regression                  test_dut.test_poll_count_wrap passed
+161985.01ns INFO     cocotb.regression                  running test_dut.test_abort (14/15)
+173510.01ns INFO     cocotb.regression                  test_dut.test_abort passed
+173510.01ns INFO     cocotb.regression                  running test_dut.test_fifo_corners (15/15)
+181335.01ns INFO     cocotb.regression                  test_dut.test_fifo_corners passed
+181335.01ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_dut.test_reset_values           PASS         765.00           0.01     151473.90  **
+                                                        ** test_dut.test_async_reset            PASS        1135.00           0.01     137609.12  **
+                                                        ** test_dut.test_register_access        PASS        6155.00           0.03     211649.92  **
+                                                        ** test_dut.test_irq_timing             PASS         345.00           0.00     131201.61  **
+                                                        ** test_dut.test_write_frames           PASS       16345.00           0.07     247392.41  **
+                                                        ** test_dut.test_read_frames            PASS       19125.00           0.10     193077.80  **
+                                                        ** test_dut.test_deselect_and_capture   FAIL        3095.00           0.02     183357.60  **
+                                                        ** test_dut.test_mode_capture           PASS        1995.00           0.01     149918.75  **
+                                                        ** test_dut.test_cmd_busy               PASS        5255.00           0.04     147236.51  **
+                                                        ** test_dut.test_write_backpressure     PASS        1775.00           0.01     145820.50  **
+                                                        ** test_dut.test_read_backpressure      PASS        6575.00           0.04     182188.69  **
+                                                        ** test_dut.test_poll                   PASS        8475.00           0.03     331280.07  **
+                                                        ** test_dut.test_poll_count_wrap        PASS       90945.00           0.32     285652.29  **
+                                                        ** test_dut.test_abort                  PASS       11525.00           0.04     285350.56  **
+                                                        ** test_dut.test_fifo_corners           PASS        7825.00           0.03     269433.51  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=15 PASS=14 FAIL=1 SKIP=0                 181335.01           0.75     242243.43  **
+                                                        ********************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

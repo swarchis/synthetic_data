@@ -1,0 +1,410 @@
+{
+ "audit_workflow": {
+  "summary": "For 4 generated designs, find why suites fail on the reference design (spec error, ambiguity or solver error), proven in simulation",
+  "agentCount": 26,
+  "logs": [
+   "gen_r1_fable: clusters lsr-error-flags-reveal-at-head (1), apb-write-same-timestep-race (14), thrip-set-by-ier-write (2), glitch-filter-left-enabled (2); unclustered 2",
+   "gen_r2_fable: clusters fifo-op-same-edge-wait-exit (4), tb-apb-drive-race-with-pclk-rise (16); unclustered 4",
+   "gen_r2_opus: clusters fable6-model-shift-uninitialized (16), probe2-apb-same-timestep-race (7), done-sticky-across-commands (2); unclustered 11",
+   "gen_r1_opus: clusters thre-on-fcr-clear-of-empty-tx-fifo (1), msr-delta-bits-on-loopback-exit (6); unclustered 13"
+  ]
+ },
+ "design": {
+  "seed": "gen_r1_fable",
+  "triage": {
+   "clusters": [
+    {
+     "id": "lsr-error-flags-reveal-at-head",
+     "behavior": "When LSR.PE/FE/BI (and so the RLS interrupt) get set for a received character that lands behind other entries in the RX FIFO",
+     "question": "With FIFOEN=1 and 4 good characters already in the RX FIFO, when a 5th character with a 0 stop bit (FE=1) completes and is stored, does LSR.FE become 1 (and IID become 0x6 with ELSI=1) at that completion edge, or only at the later edge where that entry becomes the head (after the 4 older entries are popped)?",
+     "checks": [
+      "terra-probe-v2 #2 interrupts_and_timeout"
+     ],
+     "first_divergence": "Line 353: after send_rx(0x55, lcr=3, stop=0) with 0x41..0x44 already queued (FCR=0x41, IER=7), the test expects IIR=0xC6 (RLS pending, i.e. LSR.FE set at completion). Golden gives IIR=0xC4, LSR=0xE1 (FE=0, RFE=1, DR=1), FSR RXLVL=5. Directed run (triage/tp2dir) popping the 4 good entries: IIR/LSR stay 0xC4/0xC2 and 0xE1 until the pop of 0x44, at which edge LSR becomes 0xE9 (FE=1) and IIR becomes 0xC6, with RBR head 0x255. So golden reveals the flag when the entry becomes the head; the test sets it on completion. Another terra suite (final #5 receive_fifo_errors_and_status, which passes once its write race is fixed) models the at-head rule and agrees with golden.",
+     "spec_lines": "spec.md 259-273 (Line status: 'PE, FE, BI. An entry becomes the head ...'; 'At that edge LSR.PE, LSR.FE and LSR.BI each become 1 if the same flag of the entry that becomes the head is 1'; 'These four bits change in no other way'); 134 (LSR.RFE); 293 (RLS pending condition); 253 (entry pushed at completion)",
+     "rtl_refs": "gen_uart.v gen_uart_rxstat lines 462-496 (head_din = wr_new & (rx_empty | (rd_ok & level==1)) | wr_over; head_next = rd_ok & level>1; reveal selects din_flags/next_flags); 498-513 (errcnt/fifo_err for RFE); gen_uart_intr 575, 581-584 (pend_rls)"
+    },
+    {
+     "id": "apb-write-same-timestep-race",
+     "behavior": "APB write helper changes PENABLE (and PSEL/PADDR/PWDATA) in the same simulation timestep as the PCLK rising edge, so the RTL samples PENABLE=0 and no write ever happens",
+     "question": "Is a write that the testbench drives by setting PENABLE=1 in the same timestep as the PCLK 0->1 transition (no delay between them) a write 'at an edge with PSEL=1, PENABLE=1, PWRITE=1' (values in the cycle that ends at that edge)? Golden under Icarus treats PENABLE as 0 at that edge, so every write is dropped.",
+     "checks": [
+      "terra-final #0 registers_and_apb",
+      "terra-final #0 transmit_formats_and_timing",
+      "terra-final #0 transmit_fifo_and_capture",
+      "terra-final #0 receive_formats_errors_and_fifo",
+      "terra-final #0 receive_filter",
+      "terra-final #0 interrupts_and_timeout",
+      "terra-final #0 loopback_and_break",
+      "terra-final #5 registers_and_apb",
+      "terra-final #5 transmit_formats_and_timing",
+      "terra-final #5 transmit_fifo_and_back_to_back",
+      "terra-final #5 receive_fifo_errors_and_status",
+      "terra-final #5 receive_word_lengths_and_parity",
+      "terra-final #5 interrupts_timeout_and_fifo_clears",
+      "terra-final #5 receive_synchronizer_and_filter"
+     ],
+     "first_divergence": "Both suites' write() set PSEL/PENABLE/PWRITE/PADDR/PWDATA and then immediately call edge()/step(), which sets PCLK=1 in that same timestep with no Timer between. So the setup edge and the access edge both race with the input changes. On golden no register write takes effect. Examples: #0 registers_and_apb, IER readback after writing 0xD02B...D4 expected 4, got 0. #0 transmit_fifo_and_capture, TXLVL expected 16 after 16 THR writes, got 0. #0 interrupts_and_timeout, IIR expected 0x2 after IER=2, got 0x1. #5 registers_and_apb, IER readback 0 for 0xFFFFFFFF. #5 interrupts_timeout_and_fifo_clears, THRIP 0 after IER=2. Every other #0/#5 failure follows because DIV, LCR, FCR, GFR and IER writes never land. Evidence: copies whose only change is a 1 ns Timer before each clock rise in write() (triage/tf0fix, triage/tf5fix) pass 7/7 (#0) and 6/7 (#5). The remaining #5 failure is a second, independent cause (see the glitch-filter cluster).",
+     "spec_lines": "spec.md 26-27 (Timing conventions: a condition at an edge uses the values just before the edge); 35 (Write: at an edge with PSEL=1, PENABLE=1, PWRITE=1, the edge that ends the access cycle)",
+     "rtl_refs": "gen_uart.v 642 (acc_wr = PSEL & PENABLE & PWRITE, combinational), 645-652 (write strobes), 672-700 (config regs on posedge PCLK); every module samples on posedge"
+    },
+    {
+     "id": "thrip-set-by-ier-write",
+     "behavior": "THRIP (FSR[20]) is set by an IER write with PWDATA[1]=1 while ETBEI=0 and THRE=1, and stays set after IER is written back to 0",
+     "question": "After reset, a write of IER=0xFFFFFFFF and then IER=0 (no THR write, no IIR read with IID=0x2): is FSR[20] (THRIP) 1, so FSR reads 0x110000, or 0 so FSR reads its reset value 0x10000?",
+     "checks": [
+      "terra-final #2 registers_and_reset",
+      "terra-probe-v2 #3 registers_and_apb"
+     ],
+     "first_divergence": "Both tests write 0xFFFFFFFF then 0 to every RW register, then expect FSR == 0x10000 (#2 line 166, probe #3 line 165). Golden gives 0x110000. Directed run (triage/tf2fix, triage/tp3fix) shows FSR = 0x110000 right after the IER=0xFFFFFFFF write, and it stays that value through all later writes. Changing only that expectation to 0x110000 makes both suites pass on golden (5/5 and 7/7). Passing terra suites #6 and probe #2 assert this exact IER-write-sets-THRIP behavior.",
+     "spec_lines": "spec.md 302-309 (THRIP rules: rule 2 second clause 'a write to IER at this edge has PWDATA[1] = 1 while ETBEI is 0 and LSR.THRE is 1: THRIP becomes 1'; rule 3 clears only on IIR read with IID 0x2; rule 4 keeps); 161 (FSR[20] THRIP); 56 (FSR reset value 0x0001_0000)",
+     "rtl_refs": "gen_uart.v gen_uart_intr 588-603 (thre_ip update, etbei_rise term at 597); top 893 (etbei_rise = wr_ier & PWDATA[1] & ~ier[1]); 916 (fsr bit 20 = thre_ip)"
+    },
+    {
+     "id": "glitch-filter-left-enabled",
+     "behavior": "FSR.RXLINE in loopback with break: when GFW is nonzero, RXIN is the filter register F, which lags D by GFW edges",
+     "question": "With GFW left at a nonzero value (6 or 8) by earlier register tests, and BC=1 then LOOP=1 written: does FSR.RXLINE read 0 at the peek right after the MCR write (D = TXS AND NOT BC = 0), or still 1 because F has not yet taken D?",
+     "checks": [
+      "terra-final #3 registers_and_apb",
+      "terra-final #5 registers_and_apb (second cause, reached only after the write race is fixed)"
+     ],
+     "first_divergence": "#3 line 183: after writing LCR=0x40 then MCR=0x10, the test expects FSR[16]=0; golden gives 1 (FSR=0x110000). Directed print (triage/tf3fix) shows GFR = 0x6 at that point, left by the random final value of the register-mask loop. The test's helper never resets GFR. Adding only 'write GFR=0' before the break/loopback block makes #3 pass 5/5. #5 (with race fix, triage/tf5fix2): GFR = 0x8, left by the mask loop's last value 0x12345678. The same 'write GFR=0' makes #5 pass 7/7. Golden follows the filter rule: F changes only after GFW edges with D != F.",
+     "spec_lines": "spec.md 223-236 (Receive input path: loopback mux D, glitch filter rules 3.1-3.4, RXIN = F when GFW != 0, state kept when GFW changes); 157 (FSR.RXLINE = RXIN); 147 (GFR)",
+     "rtl_refs": "gen_uart.v gen_uart_rxfilt 280-306 (src mux, filt/fcnt update, rxf = width==0 ? src : filt); top 778 (tx_line = tx_serial & ~lcr_bc fed as loop_in), 916 (fsr bit 16 = rxf)"
+    }
+   ],
+   "unclustered": [
+    "terra-final #7 registers_and_apb: the test's register-mask loop leaves MCR at its last random value, which has LOOP=1 (directed print in triage/tf7fix: MCR = 0x10 before the break test). Then a write of LCR=0x40 (BC=1) is expected to drive txd_o=0 (line 174), but txd_o = (TXS AND NOT BC) OR LOOP = 1, per spec.md 210-212 and gen_uart.v 778-780. Evidence: a copy that only adds 'write MCR=0' before the break write passes 7/7 on golden. This is the test failing to track its own state, not a spec point.",
+    "terra-final #6 interrupts_and_timeout: the earlier part of the test uses FCR=0x41 (RXTRIG=1, trigger 4). It then writes FCR=0x03 to clear the RX FIFO, which also sets RXTRIG=0 (trigger 1), per spec.md 175-176 ('RXTRIG takes PWDATA[7:6], whatever the other bits are') and gen_uart.v 695-698. After the break character (1 entry) and the LSR read that clears OE/PE/FE/BI, RDA is pending (RXLVL 1 >= 1 with ERBFI=1), so IIR = 0xC4 where the test expects IID 0x1 (line 384). Evidence: directed print shows FCR=0x41 before. A copy that only changes that write to 0x43 (keeping RXTRIG=1) passes 7/7 on golden (triage/tf6fix). This is the test's own state-tracking error."
+   ],
+   "notes": "I reran all 20 failing checks on golden in experiments/gen_designs/audit/gen_r1_fable/triage/ (tf0, tf2, tf3, tf5, tf6, tf7 = terra-final suites #0/#2/#3/#5/#6/#7; tp2, tp3 = terra-probe-v2 #2/#3), using the grading seed 12345 in the rtl-env image with --network none. Every failure reproduced exactly. Every check now has a confirmed cause from either a directed print or a copy with one fix that then passes on golden. The *fix / *dir subfolders hold the evidence copies; run.log in each holds its output.\n\nNone of the 6 root causes looks like an RTL error. In each case golden matches the spec text cited.\n\n- The cluster most likely to be a spec dispute is lsr-error-flags-reveal-at-head. It is a semantic difference (flag set at completion vs at head), but spec lines 264-273 state it plainly, and another terra suite models it the golden way.\n- The largest group by far is a testbench race, 14 of 20 checks. Terra suites #0 and #5 change APB inputs in the same timestep as PCLK rising, so no write lands under Icarus. Fixing only that makes 13 of the 14 pass. The 14th (#5 registers_and_apb) then hits the stale-GFW cause, which I list as its second cause.\n- The rest (THRIP set by an IER write, stale GFW, stale MCR LOOP, an FCR write resetting RXTRIG) are tests losing track of state left by their own earlier register sweeps.\n\nI did not modify anything outside my own folder."
+  },
+  "results": [
+   {
+    "cluster": {
+     "id": "lsr-error-flags-reveal-at-head",
+     "behavior": "When LSR.PE/FE/BI (and so the RLS interrupt) get set for a received character that lands behind other entries in the RX FIFO",
+     "question": "With FIFOEN=1 and 4 good characters already in the RX FIFO, when a 5th character with a 0 stop bit (FE=1) completes and is stored, does LSR.FE become 1 (and IID become 0x6 with ELSI=1) at that completion edge, or only at the later edge where that entry becomes the head (after the 4 older entries are popped)?",
+     "checks": [
+      "terra-probe-v2 #2 interrupts_and_timeout"
+     ],
+     "first_divergence": "Line 353: after send_rx(0x55, lcr=3, stop=0) with 0x41..0x44 already queued (FCR=0x41, IER=7), the test expects IIR=0xC6 (RLS pending, i.e. LSR.FE set at completion). Golden gives IIR=0xC4, LSR=0xE1 (FE=0, RFE=1, DR=1), FSR RXLVL=5. Directed run (triage/tp2dir) popping the 4 good entries: IIR/LSR stay 0xC4/0xC2 and 0xE1 until the pop of 0x44, at which edge LSR becomes 0xE9 (FE=1) and IIR becomes 0xC6, with RBR head 0x255. So golden reveals the flag when the entry becomes the head; the test sets it on completion. Another terra suite (final #5 receive_fifo_errors_and_status, which passes once its write race is fixed) models the at-head rule and agrees with golden.",
+     "spec_lines": "spec.md 259-273 (Line status: 'PE, FE, BI. An entry becomes the head ...'; 'At that edge LSR.PE, LSR.FE and LSR.BI each become 1 if the same flag of the entry that becomes the head is 1'; 'These four bits change in no other way'); 134 (LSR.RFE); 293 (RLS pending condition); 253 (entry pushed at completion)",
+     "rtl_refs": "gen_uart.v gen_uart_rxstat lines 462-496 (head_din = wr_new & (rx_empty | (rd_ok & level==1)) | wr_over; head_next = rd_ok & level>1; reveal selects din_flags/next_flags); 498-513 (errcnt/fifo_err for RFE); gen_uart_intr 575, 581-584 (pend_rls)"
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "The failing check expects LSR.FE, and so the RLS interrupt (IIR=0xC6), to be set as soon as a framing-error character completes, even though it lands behind 4 good entries in the RX FIFO. The spec says plainly that PE/FE/BI are set only at the edge where the entry becomes the head, and lists 'a read of RBR removes the head while more entries are stored' as one such edge. It also says the bits change in no other way. The golden RTL does this: right after the bad character completes it shows IIR=0xC4 and LSR=0xE1 (RFE=1, FE=0), and it shows FE=1 / IIR=0xC6 only when 0x44 is popped and the bad entry becomes the head. Triage stated the question correctly.",
+     "spec_quotes": [
+      {
+       "line": 261,
+       "text": "PE, FE, BI. An entry *becomes the head* of the RX FIFO at an edge where one of these happens (and the RX FIFO is not cleared at that edge):"
+      },
+      {
+       "line": 262,
+       "text": "a completing character is stored into the empty RX FIFO;"
+      },
+      {
+       "line": 264,
+       "text": "a read of RBR removes the head while more entries are stored (the entry behind the old head becomes the head);"
+      },
+      {
+       "line": 267,
+       "text": "At that edge LSR.PE, LSR.FE and LSR.BI each become 1 if the same flag of the entry that becomes the head is 1. Flags that are 0 change nothing."
+      },
+      {
+       "line": 270,
+       "text": "These four bits change in no other way. In particular they are not changed by a FIFO clear or by a read of RBR as such."
+      },
+      {
+       "line": 134,
+       "text": "RFE: 1 while FIFOEN = 1 and at least one entry stored in the RX FIFO has its PE, FE or BI flag set."
+      },
+      {
+       "line": 253,
+       "text": "The entry {BI, FE, PE, DATA} is pushed into the RX FIFO at this edge (see \"FIFOs\" and \"Line status\")."
+      },
+      {
+       "line": 293,
+       "text": "Receiver line status | ELSI = 1 and at least one of LSR.OE, PE, FE, BI is 1"
+      }
+     ],
+     "rtl_behavior": "In gen_uart.v (gen_uart_rxstat, around lines 462-496), head_din = wr_new & (rx_empty | (rd_ok & level==1)) | wr_over, and head_next = rd_ok & level>1. The value of reveal comes from din_flags or next_flags only on those head-change edges, so pe/fe/bi are set only when the flagged entry becomes the head. The errcnt counter (lines 498-513) drives RFE as soon as the flagged entry is stored. pend_rls = ier[2] & ls_any. Directed sim results: after the bad character completes, IIR=0xc4, LSR=0xe1, RXLVL=5. LSR and IIR do not change on pops of 0x41, 0x42 and 0x43 (IIR drops to 0xc2 as the level falls below the trigger). On the pop of 0x44, LSR=0xe9 (FE=1), IIR=0xc6 and the RBR head is 0x255.",
+     "check_expectation": "The suite treats LSR.FE as set when the character completes and is pushed, whatever its FIFO position. This is like a 16550 that ignores the head rule, or a reading that confuses RFE (any stored flagged entry) with the sticky FE bit. At line 353 it expects IIR=0xC6 right after send_rx(0x55, stop=0) while 0x41..0x44 are still queued. The spec's head rule (lines 261-270) contradicts this.",
+     "per_check": [
+      "terra-probe-v2 #2 interrupts_and_timeout: SOLVER_ERROR. Line 353 expects IIR=0xC6 when the FE character completes behind 4 entries. The spec (lines 261-270) sets FE only when the entry becomes the head. Golden gives 0xC4, and gives 0xC6 only after the 4th pop."
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r1_fable/lsr-error-flags-reveal-at-head",
+     "sim_command": "docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/experiments/gen_designs/audit/gen_r1_fable/lsr-error-flags-reveal-at-head\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+     "sim_key_output": "BEFORE BAD: IIR=0xc4 LSR=0x61 FSR=0x110004\nAFTER BAD COMPLETES: IIR=0xc4 LSR=0xe1 FSR=0x110005 IRQ=1\nafter pop 0 (got 0x41): IIR=0xc4 LSR=0xe1 RBRhead=0x42\nafter pop 1 (got 0x42): IIR=0xc2 LSR=0xe1 RBRhead=0x43\nafter pop 2 (got 0x43): IIR=0xc2 LSR=0xe1 RBRhead=0x44\nafter pop 3 (got 0x44): IIR=0xc6 LSR=0xe9 RBRhead=0x255\nafter pop 4 (got 0x255): IIR=0xc6 LSR=0x68 RBRhead=0x0",
+     "other_solvers": "Many passing suites model the at-head rule explicitly. Fable final #0, #4, #5 and #7 set pe/fe/bi from the new head ('flag transfer when entries become head'). Opus final #2 and #3 do the same (head_change, then fe_ |= head flag). Terra final #1, #3 and #4 do too: #1 has the comment 'Errors behind a clean head contribute to RFE, but not yet to LSR flags', and #3 has 'The bad entry is behind clean entries, so FE becomes sticky only...'. Triage also reports that terra final #5 receive_fifo_errors_and_status models this rule. No passing suite models set-on-completion.",
+     "fix": "No spec or RTL change is needed. The check is wrong. To make it correct, line 353 should expect 0xC4 (with RFE=1 in LSR), and the test should expect 0xC6 only after 0x44 is read from RBR."
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I re-read the FIFOs, Receiver, Line status and Interrupts sections in full. In Receiver, the completion bullet says the entry is pushed \"see FIFOs and Line status\". It does not set LSR flags directly. Line status defines four head-change edges, and PE/FE/BI are set only at those edges. A character stored behind 4 entries is not one of them. Line 270 says the bits change \"in no other way\". RFE (line 134) is the only bit tied to \"any stored entry\". Nothing elsewhere in the spec (FIFO edge conventions, clear rule, IIR, reset) changes this.\n\nThe failing check (terra-probe-v2 #2 interrupts_and_timeout, line 353) expects IIR=0xC6 right after send_rx(0x55, stop=0), while 0x41..0x44 are still queued. Golden gives 196 (0xC4). The suite is also inconsistent under its own model. It expects IIR=0xC2 after popping all five entries. Under the spec, the pop of 0x44 makes the FE entry the head, sets FE again, and keeps IIR at 0xC6.\n\nI reran the analyst's directed test in Docker and got the same output:\n- After the bad character completes: IIR=0xc4, LSR=0xe1 (RFE=1, FE=0), RXLVL=5.\n- After the pop of 0x44: IIR=0xc6, LSR=0xe9 (FE=1).\n\nThe RTL follows the spec's head rule, and the check contradicts a specific spec statement.",
+     "extra_quotes": [
+      {
+       "line": 253,
+       "text": "The entry {BI, FE, PE, DATA} is pushed into the RX FIFO at this edge (see \"FIFOs\" and \"Line status\")."
+      },
+      {
+       "line": 265,
+       "text": "in non-FIFO mode, a completing character replaces the stored entry."
+      },
+      {
+       "line": 181,
+       "text": "\"Empty\", \"full\" and \"head\" in these rules refer to the FIFO as it is before the edge; a value pushed at an edge is in the FIFO from the next cycle on."
+      }
+     ]
+    }
+   },
+   {
+    "cluster": {
+     "id": "apb-write-same-timestep-race",
+     "behavior": "APB write helper changes PENABLE (and PSEL/PADDR/PWDATA) in the same simulation timestep as the PCLK rising edge, so the RTL samples PENABLE=0 and no write ever happens",
+     "question": "Is a write that the testbench drives by setting PENABLE=1 in the same timestep as the PCLK 0->1 transition (no delay between them) a write 'at an edge with PSEL=1, PENABLE=1, PWRITE=1' (values in the cycle that ends at that edge)? Golden under Icarus treats PENABLE as 0 at that edge, so every write is dropped.",
+     "checks": [
+      "terra-final #0 registers_and_apb",
+      "terra-final #0 transmit_formats_and_timing",
+      "terra-final #0 transmit_fifo_and_capture",
+      "terra-final #0 receive_formats_errors_and_fifo",
+      "terra-final #0 receive_filter",
+      "terra-final #0 interrupts_and_timeout",
+      "terra-final #0 loopback_and_break",
+      "terra-final #5 registers_and_apb",
+      "terra-final #5 transmit_formats_and_timing",
+      "terra-final #5 transmit_fifo_and_back_to_back",
+      "terra-final #5 receive_fifo_errors_and_status",
+      "terra-final #5 receive_word_lengths_and_parity",
+      "terra-final #5 interrupts_timeout_and_fifo_clears",
+      "terra-final #5 receive_synchronizer_and_filter"
+     ],
+     "first_divergence": "Both suites' write() set PSEL/PENABLE/PWRITE/PADDR/PWDATA and then immediately call edge()/step(), which sets PCLK=1 in that same timestep with no Timer between. So the setup edge and the access edge both race with the input changes. On golden no register write takes effect. Examples: #0 registers_and_apb, IER readback after writing 0xD02B...D4 expected 4, got 0. #0 transmit_fifo_and_capture, TXLVL expected 16 after 16 THR writes, got 0. #0 interrupts_and_timeout, IIR expected 0x2 after IER=2, got 0x1. #5 registers_and_apb, IER readback 0 for 0xFFFFFFFF. #5 interrupts_timeout_and_fifo_clears, THRIP 0 after IER=2. Every other #0/#5 failure follows because DIV, LCR, FCR, GFR and IER writes never land. Evidence: copies whose only change is a 1 ns Timer before each clock rise in write() (triage/tf0fix, triage/tf5fix) pass 7/7 (#0) and 6/7 (#5). The remaining #5 failure is a second, independent cause (see the glitch-filter cluster).",
+     "spec_lines": "spec.md 26-27 (Timing conventions: a condition at an edge uses the values just before the edge); 35 (Write: at an edge with PSEL=1, PENABLE=1, PWRITE=1, the edge that ends the access cycle)",
+     "rtl_refs": "gen_uart.v 642 (acc_wr = PSEL & PENABLE & PWRITE, combinational), 645-652 (write strobes), 672-700 (config regs on posedge PCLK); every module samples on posedge"
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "The failing checks expected register writes to land, but in their write() helper PENABLE goes to 1 in the same simulation timestep as the PCLK 0->1 change. So PENABLE is never 1 during the cycle before a rising edge. Spec line 27 says a condition at an edge uses the input values just before that edge. At this harness's access edge, those values are PENABLE=0, so the spec says no write happens. That is exactly what the golden RTL does. The triage question is framed correctly, and the answer is no: this is not a write under the spec.",
+     "spec_quotes": [
+      {
+       "line": 26,
+       "text": "\"Edge\" means a rising edge of PCLK. A *cycle* is the time between two consecutive edges."
+      },
+      {
+       "line": 27,
+       "text": "A condition \"at an edge\" is evaluated with the values that registers and inputs have in the cycle that ends at that edge (the values just before the edge)."
+      },
+      {
+       "line": 35,
+       "text": "**Write.** A write happens at an edge with PSEL = 1, PENABLE = 1 and PWRITE = 1 (the edge that ends the access cycle), using PADDR and PWDATA of that cycle."
+      },
+      {
+       "line": 13,
+       "text": "| PCLK | in | 1 | Clock. Everything is clocked on its rising edge. |"
+      }
+     ],
+     "rtl_behavior": "gen_uart.v 642: acc_wr = PSEL & PENABLE & PWRITE (combinational). Lines 645-652 decode the write strobes. Lines 672-700 update the config registers on posedge PCLK when their strobe is set. When PENABLE and PCLK change in the same cocotb write phase, the always block sees the value PENABLE had before the edge (0), so the register keeps its old value. With 1 ns between PENABLE=1 and the clock rise, the write lands. This is standard APB sampling and matches spec line 27.",
+     "check_expectation": "The checks treat \"set PENABLE=1, then edge()\" as an APB access phase. They assume inputs assigned in the same timestep as PCLK=1 count as values of the cycle that ends at that edge. Spec line 27 says the opposite: values just before the edge. In both suites the clock helper (edge() in #0, step() in #5) raises PCLK first, with no Timer before it. Every input change in write() therefore lands exactly on a rising edge, and PENABLE=1 is never stable before any edge. The other terra suites (#1, #3, #4, #7) use the same write() body but wait 5 ns before raising PCLK, and their writes land.",
+     "per_check": [
+      "terra-final #0 registers_and_apb: SOLVER_ERROR. IER readback is 0 because the write never happens (harness race).",
+      "terra-final #0 transmit_formats_and_timing, transmit_fifo_and_capture, receive_formats_errors_and_fifo, receive_filter, interrupts_and_timeout, loopback_and_break: SOLVER_ERROR. All follow from DIV, LCR, FCR, GFR, IER and THR writes being dropped by the same write() helper.",
+      "terra-final #5 registers_and_apb, transmit_formats_and_timing, transmit_fifo_and_back_to_back, receive_fifo_errors_and_status, receive_word_lengths_and_parity, interrupts_timeout_and_fifo_clears: SOLVER_ERROR. Same race in Bench.write()/step().",
+      "terra-final #5 receive_synchronizer_and_filter: SOLVER_ERROR for this race. Triage says that even with the timing fixed this test still fails from a separate cause (the glitch-filter cluster), which this audit did not judge."
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r1_fable/apb-write-same-timestep-race",
+     "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/experiments/gen_designs/audit/gen_r1_fable/apb-write-same-timestep-race\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+     "sim_key_output": "IER: write 0x5 with gap=0ns between PENABLE=1 and PCLK rise / gap=0ns before access edge: PENABLE=0 PCLK=0 / readback IER = 0x0\nIER: write 0x5 with gap=1ns ... / gap=1ns before access edge: PENABLE=1 PCLK=0 / readback IER = 0x5\nSCR: gap=0ns -> readback 0x0; gap=1ns -> readback 0xa5\nDIV: gap=0ns -> readback 0x0; gap=1ns -> readback 0x1234\nTESTS=1 PASS=1 FAIL=0",
+     "other_solvers": "Every passing suite writes registers, so every one exercises this point. The terra suites #1, #3, #4 and #7 from the same run (#1 and #4 pass fully; #3 and #7 fail only registers_and_apb, which is outside this cluster) have the same write() body, but their tick()/step() waits 5 ns before setting PCLK=1. PENABLE is therefore stable for a full half cycle before the edge, and the writes land on golden. The opus and fable final suites all pass on golden. Opus drives each bus cycle through a cycle() helper that sets the inputs and then clocks them. All of them model writes as values that are stable before the rising edge, which is the spec line 27 reading.",
+     "fix": "No spec or RTL change is needed. The failing suites need to settle inputs before the clock rises, for example await Timer(1 ns) or more before setting PCLK=1 in edge()/step(). Triage copies with only that change (triage/tf0fix, triage/tf5fix) pass 7/7 for #0 and 6/7 for #5. Optionally, the spec could add one sentence to the Timing conventions, such as \"inputs that change at the same instant as a rising edge belong to the cycle that starts at that edge\". That would make the testbench rule explicit, but line 27 already implies it."
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I read the Ports, Timing conventions and APB sections in full (spec lines 1-50) and searched the spec for every edge, sampling and timing statement. Nothing in it supports counting an input change made at the edge time as a value \"just before\" the edge. Line 27 defines a condition at an edge using the values in the cycle that ends at that edge, \"the values just before the edge\". Line 35 applies that rule to writes, and line 13 says everything is clocked on the rising edge. The failing helpers are write() with edge() in #0 and Bench.write() with step() in #5. Both set PENABLE=1 and then immediately set PCLK=1 with no await between them. So PENABLE is 0 for the whole cycle that ends at the access edge and becomes 1 only at the edge itself, and under the spec no write happens. The read() helpers in the same suites wait 1 ns after PENABLE=1, which is why their reads work.\n\nI reran the analyst's directed test and got the same result: with a 0 ns gap, IER, SCR and DIV read back 0; with a 1 ns gap they read back 0x5, 0xa5 and 0x1234. I also ran my own test in experiments/gen_designs/audit/gen_r1_fable/verify-apb-write-same-timestep-race. It is terra-final #0's exact code, changed only to add a 1 ns settle() between PENABLE=1 and the access edge() in write(). With that change, registers_and_apb passes on golden, so the only failure cause in that test is this harness race. The terra suites that pass (for example #1) set up the clock differently. In #5 receive_synchronizer_and_filter, a second, separate cause may also exist; I did not judge it. The verdict stands.",
+     "extra_quotes": [
+      {
+       "line": 36,
+       "text": "**Read.** A read happens at an edge with PSEL = 1, PENABLE = 1 and PWRITE = 0."
+      },
+      {
+       "line": 37,
+       "text": "PRDATA is combinational. In every cycle with PSEL = 1 and PWRITE = 0 (whatever PENABLE is) it shows the read value"
+      }
+     ]
+    }
+   },
+   {
+    "cluster": {
+     "id": "thrip-set-by-ier-write",
+     "behavior": "THRIP (FSR[20]) is set by an IER write with PWDATA[1]=1 while ETBEI=0 and THRE=1, and stays set after IER is written back to 0",
+     "question": "After reset, a write of IER=0xFFFFFFFF and then IER=0 (no THR write, no IIR read with IID=0x2): is FSR[20] (THRIP) 1, so FSR reads 0x110000, or 0 so FSR reads its reset value 0x10000?",
+     "checks": [
+      "terra-final #2 registers_and_reset",
+      "terra-probe-v2 #3 registers_and_apb"
+     ],
+     "first_divergence": "Both tests write 0xFFFFFFFF then 0 to every RW register, then expect FSR == 0x10000 (#2 line 166, probe #3 line 165). Golden gives 0x110000. Directed run (triage/tf2fix, triage/tp3fix) shows FSR = 0x110000 right after the IER=0xFFFFFFFF write, and it stays that value through all later writes. Changing only that expectation to 0x110000 makes both suites pass on golden (5/5 and 7/7). Passing terra suites #6 and probe #2 assert this exact IER-write-sets-THRIP behavior.",
+     "spec_lines": "spec.md 302-309 (THRIP rules: rule 2 second clause 'a write to IER at this edge has PWDATA[1] = 1 while ETBEI is 0 and LSR.THRE is 1: THRIP becomes 1'; rule 3 clears only on IIR read with IID 0x2; rule 4 keeps); 161 (FSR[20] THRIP); 56 (FSR reset value 0x0001_0000)",
+     "rtl_refs": "gen_uart.v gen_uart_intr 588-603 (thre_ip update, etbei_rise term at 597); top 893 (etbei_rise = wr_ier & PWDATA[1] & ~ier[1]); 916 (fsr bit 20 = thre_ip)"
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "Both failing checks write IER=0xFFFFFFFF and then IER=0 straight after reset, and later expect FSR to still read its reset value 0x10000. The spec's THRIP rule 2 says THRIP becomes 1 when an IER write has PWDATA[1]=1 while ETBEI=0 and LSR.THRE=1. After reset ETBEI is 0 and THRE is 1, so the first write sets THRIP. Rule 3 clears THRIP only on an IIR read while IID=0x2, and these tests never do that while ETBEI=1, so THRIP stays 1 and FSR must read 0x110000. The golden RTL does exactly that, so the checks contradict a specific spec statement.",
+     "spec_quotes": [
+      {
+       "line": 302,
+       "text": "**THRIP**, the THR-empty interrupt latch (reset 0, readable in FSR[20]), is updated at every edge:"
+      },
+      {
+       "line": 304,
+       "text": "1. If a write to THR happens at this edge (whether or not the value is stored): THRIP becomes 0."
+      },
+      {
+       "line": 305,
+       "text": "2. Otherwise, if LSR.THRE is 1 at this edge and was 0 at the previous edge; or a write to IER at this edge has PWDATA[1] = 1 while ETBEI is 0 and LSR.THRE is 1: THRIP becomes 1."
+      },
+      {
+       "line": 306,
+       "text": "3. Otherwise, if a read of IIR happens at this edge and IID is 0x2: THRIP becomes 0."
+      },
+      {
+       "line": 307,
+       "text": "4. Otherwise it keeps its value."
+      },
+      {
+       "line": 161,
+       "text": "| 20 | THRIP | THR-empty interrupt latch (see \"Interrupts\"). |"
+      },
+      {
+       "line": 56,
+       "text": "| 0x28 | FSR | R | 0x0001_0000 | FIFO levels and status. |"
+      },
+      {
+       "line": 132,
+       "text": "| 5 | THRE | 1 while the TX FIFO is empty. Combinational from the TX level. |"
+      }
+     ],
+     "rtl_behavior": "gen_uart_intr (gen_uart.v 593-599): when wr_thr is 0, thre_ip is set by (tx_empty & ~thre_prev) | (etbei_rise & tx_empty), and cleared only by rd_iir & (iid == IID_THRE). The top level (line 893) drives etbei_rise = wr_ier & PWDATA[1] & ~ier[1], and FSR bit 20 = thre_ip (line 916). Writing IER=0xFFFFFFFF after reset sets thre_ip. Writing IER=0 later leaves it unchanged. This matches spec rules 1-4 exactly.",
+     "check_expectation": "The checks treat FSR as a plain status register that returns to its reset value 0x10000 once every RW register is written back to 0. They assumed the IER write had no lasting side effect on FSR, which misses the second clause of THRIP rule 2 (spec line 305). The interrupt suites from the same solver (terra-final #6, probe #2) assert this exact IER-write-sets-THRIP behavior, so the register-sweep tests contradict the same solver's own reading elsewhere.",
+     "per_check": [
+      "terra-final #2 registers_and_reset (line 166, expects FSR==0x10000): SOLVER_ERROR. Line 146 writes IER=0xFFFFFFFF while ETBEI=0 and THRE=1, so THRIP=1 by spec line 305. There is no IIR read while IID=0x2 (the IIR peek at line 164 comes after IER=0, when IID=0x1), so THRIP stays 1 and FSR=0x110000.",
+      "terra-probe-v2 #3 registers_and_apb (line 165, expects FSR==0x10000): SOLVER_ERROR. The cause is the same: line 146 writes IER=0xFFFFFFFF and line 148 writes IER=0, and nothing clears THRIP, so FSR=0x110000."
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r1_fable/thrip-set-by-ier-write",
+     "sim_command": "docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/experiments/gen_designs/audit/gen_r1_fable/thrip-set-by-ier-write\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+     "sim_key_output": "after reset: FSR=0x10000 IIR=0x1 LSR=0x60 IER=0x0\nafter IER=0xFFFFFFFF: FSR=0x110000 IIR=0x2 IER=0x7 IRQ=0\nafter IER=0: FSR=0x110000 IIR=0x1 IER=0x0 IRQ=1\n5 idle cycles later: FSR=0x110000\ncontrol (IER=0xFFFFFFFD then 0): FSR=0x10000",
+     "other_solvers": "Passing suites test this point and agree with the RTL. terra-final #6 interrupts_and_timeout (lines 330-336) writes IER=2 after reset and asserts FSR[20]=1 and IIR=2, then clears FSR[20] with an IIR read. probe #2 asserts FSR[20] set and cleared the same way (lines 317-331). Opus-final reference models (#2, #4, #5, #6) model THRIP with the full rule. For example, opus #6 lines 330-338 set nthrip=1 on 'wr and a==1 and (pwdata & 2) and not (self.ier & 2) and thre' and clear it only on THR write or on an IIR read with iid==2. All opus and fable suites pass on golden.",
+     "fix": "No spec or RTL change is needed. The failing checks should expect FSR=0x110000 after the IER sweep, or do an IIR read while ETBEI=1 (or a THR write) to clear THRIP before checking FSR. Triage confirmed that changing only that expectation makes both suites pass on golden. Optionally, the spec could add one line under FSR or the register map saying that FSR[20] can be set by an IER write, but spec line 305 already states this plainly."
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I read the whole spec text that bears on this: Ports, Timing conventions, APB writes and reads, the register map, IER, FSR, Interrupts and Reset. I found nothing that would override THRIP rule 2's IER-write clause (line 305). The APB rule (line 35) says register fields take PWDATA bits at their positions. So IER=0xFFFFFFFF carries PWDATA[1]=1. After reset ETBEI=0, and THRE=1 because the TX FIFO is empty, so THRIP becomes 1 at that edge. Rule 1 (a THR write) and rule 3 (an IIR read while IID=0x2) are the only ways to clear it.\n\nI checked the sweep in both failing checks. Neither writes to offset 0x00. The aliased writes 0xABCD001F and 0xFFFFF01F decode to 0x1C, and 0x100 is unmapped. The FCR=0xFFFFFFFF write clears an already-empty TX FIFO, so THRE never goes from 0 to 1 and nothing changes. The writes to IIR, LSR and FSR do nothing (line 39). peek() uses only the setup phase, so it is not a read. THRIP therefore stays 1, and FSR must read 0x110000. The Reset section (line 315) only defines values while PRESETn=0 \"and until changed by the rules above\", so it does not make FSR's reset value hold after writes.\n\nThe golden_detail files confirm that both checks fail on exactly this: \"assert 1114112 == 65536\" at line 166 of terra-final #2 and line 165 of probe #3. I copied the analyst's directed test into my folder and reran it in Docker. Output matched: FSR=0x110000 after IER=0xFFFFFFFF, still 0x110000 after IER=0 and 5 idle cycles later, and 0x10000 in the control where bit 1=0. The RTL follows the spec, and the checks assumed FSR is unaffected by register writes, which contradicts spec line 305. Verdict SOLVER_ERROR stands.",
+     "extra_quotes": [
+      {
+       "line": 35,
+       "text": "Register fields take the PWDATA bits at their bit positions; all other PWDATA bits are ignored."
+      },
+      {
+       "line": 39,
+       "text": "Writes to the read-only registers IIR, LSR and FSR do nothing (in particular a write to LSR clears nothing)."
+      },
+      {
+       "line": 315,
+       "text": "While PRESETn = 0, and until changed by the rules above: all registers have the reset values given in this document"
+      },
+      {
+       "line": 309,
+       "text": "\"THRE at the previous edge\" is a register with reset value 1 that takes LSR.THRE at every edge."
+      }
+     ]
+    }
+   },
+   {
+    "cluster": {
+     "id": "glitch-filter-left-enabled",
+     "behavior": "FSR.RXLINE in loopback with break: when GFW is nonzero, RXIN is the filter register F, which lags D by GFW edges",
+     "question": "With GFW left at a nonzero value (6 or 8) by earlier register tests, and BC=1 then LOOP=1 written: does FSR.RXLINE read 0 at the peek right after the MCR write (D = TXS AND NOT BC = 0), or still 1 because F has not yet taken D?",
+     "checks": [
+      "terra-final #3 registers_and_apb",
+      "terra-final #5 registers_and_apb (second cause, reached only after the write race is fixed)"
+     ],
+     "first_divergence": "#3 line 183: after writing LCR=0x40 then MCR=0x10, the test expects FSR[16]=0; golden gives 1 (FSR=0x110000). Directed print (triage/tf3fix) shows GFR = 0x6 at that point, left by the random final value of the register-mask loop. The test's helper never resets GFR. Adding only 'write GFR=0' before the break/loopback block makes #3 pass 5/5. #5 (with race fix, triage/tf5fix2): GFR = 0x8, left by the mask loop's last value 0x12345678. The same 'write GFR=0' makes #5 pass 7/7. Golden follows the filter rule: F changes only after GFW edges with D != F.",
+     "spec_lines": "spec.md 223-236 (Receive input path: loopback mux D, glitch filter rules 3.1-3.4, RXIN = F when GFW != 0, state kept when GFW changes); 157 (FSR.RXLINE = RXIN); 147 (GFR)",
+     "rtl_refs": "gen_uart.v gen_uart_rxfilt 280-306 (src mux, filt/fcnt update, rxf = width==0 ? src : filt); top 778 (tx_line = tx_serial & ~lcr_bc fed as loop_in), 916 (fsr bit 16 = rxf)"
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "The failing checks expect FSR.RXLINE to read 0 straight after LCR.BC=1 and then MCR.LOOP=1 are written. They treat the receive input as combinational. But the earlier register-mask loop in the same test had left GFR.GFW at 6 (#3) or 8 (#5). The spec says plainly that when GFW is not 0, RXIN is the filter register F, and F only takes D after GFW edges in which D differs from F. The golden RTL follows those rules: RXLINE goes to 0 exactly 6 edges (GFW=6) or 8 edges (GFW=8) after the MCR write. So the checks have the model state wrong: they never put GFR back to 0, which the same #5 suite does itself in another test.",
+     "spec_quotes": [
+      {
+       "line": 147,
+       "text": "Bits 3:0: GFW, the glitch filter width in PCLK cycles, 0 to 15; 0 bypasses the filter (see \"Receive input path\")."
+      },
+      {
+       "line": 157,
+       "text": "| 16 | RXLINE | The receiver input RXIN (see \"Receive input path\"). Combinational. |"
+      },
+      {
+       "line": 226,
+       "text": "2. **Loopback mux** (combinational). D = (TXS AND NOT BC) if LOOP = 1, else S2."
+      },
+      {
+       "line": 227,
+       "text": "3. **Glitch filter.** A filter register F (reset 1) and a 4-bit filter counter (reset 0), updated at every edge:"
+      },
+      {
+       "line": 230,
+       "text": "3. Otherwise, if counter + 1 >= GFW: F takes D and the counter becomes 0."
+      },
+      {
+       "line": 232,
+       "text": "4. **Receiver input** (combinational). RXIN = D if GFW = 0, else F. FSR.RXLINE shows RXIN."
+      },
+      {
+       "line": 234,
+       "text": "The filter is updated at every edge whatever GFW is, and its state is kept when GFW changes."
+      }
+     ],
+     "rtl_behavior": "gen_uart_rxfilt (gen_uart.v 280-306): src = loop ? loop_in : s2. The filter register filt updates only when fcnt+1 >= width while src != filt. rxf = (width==0) ? src : filt. The top feeds loop_in = tx_serial & ~lcr_bc (line 778), and FSR[16] = rxf (line 916). In the directed run on golden, with GFW=0, RXLINE is 0 right after the MCR write. With GFW=6 it stays 1 for edges +1..+5 and becomes 0 at edge +6. With GFW=8 it becomes 0 at edge +8. This matches spec rules 3.2-3.4 and RXIN = F exactly.",
+     "check_expectation": "Both checks assumed the break/loopback path reaches FSR.RXLINE with no delay (#3's comment reads \"Break and loopback are combinational\"). That holds only when GFW = 0. Both suites' register-mask loops write GFR last with a random value (#3: Random(1301) gives 0x6) or 0x12345678 (#5: gives 0x8). Neither suite writes GFR=0 before the break/loopback block. So the expectation comes from the GFW=0 rule (RXIN = D) while the DUT is actually in the GFW!=0 state (RXIN = F).",
+     "per_check": [
+      "terra-final #3 registers_and_apb (line 183): SOLVER_ERROR. GFR=0x6 was left over from the mask loop. Per spec, F takes D 6 edges after LOOP=1, and the peek comes 0 edges after. Triage found that adding 'write GFR=0' makes it pass 5/5.",
+      "terra-final #5 registers_and_apb (line 178, second cause after the write race): SOLVER_ERROR. GFR=0x8 was left over from the 0x12345678 mask write. The same suite's filter test (lines 426-434) writes GFR=0 before an identical loopback/break check, which shows the author knew the filter applies. Triage found that adding 'write GFR=0' makes it pass 7/7."
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r1_fable/glitch-filter-left-enabled",
+     "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && A=experiments/gen_designs/audit/gen_r1_fable/glitch-filter-left-enabled && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/$A\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+     "sim_key_output": "GFW=0 after LCR=0x40,MCR=0x10 txd_o=1 FSR=0x0 RXLINE=0\nGFW=6 after LCR=0x40,MCR=0x10 txd_o=1 FSR=0x10000 RXLINE=1\nGFW=6 +5 edges RXLINE=1\nGFW=6 +6 edges RXLINE=0\nGFW=8 after LCR=0x40,MCR=0x10 txd_o=1 FSR=0x10000 RXLINE=1\nGFW=8 +7 edges RXLINE=1\nGFW=8 +8 edges RXLINE=0\nTESTS=3 PASS=3 FAIL=0",
+     "other_solvers": "All opus-final and fable-final suites pass on golden. Each one models RXIN cycle-accurately with a reference model: opus uses `rxin(): return self.dline() if self.gfw == 0 else self.f`, and fable #3 uses `rxin = d if self.gfw == 0 else self.f`. Both apply the filter update rules every edge, so they would track the lag correctly whatever GFR was left at. Terra #5's own filter test resets GFR=0 before its loopback/break RXLINE check and passes that point.",
+     "fix": "No spec or RTL change is needed. The suites should write GFR (0x24) = 0 before the break/loopback RXLINE check, or wait GFW edges before peeking. Optionally, the spec could repeat next to the BC/LOOP descriptions that RXLINE goes through the filter when GFW != 0, but lines 232 and 234 already state this unambiguously."
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I re-read the whole spec section on the receive input path (lines 222-234), plus GFR, FSR and the Transmitter section. None of it makes RXLINE combinational from D while GFW is not 0. FSR[16] is called \"Combinational\", but its meaning is \"The receiver input RXIN (see Receive input path)\", and that section defines RXIN = F when GFW != 0. The word \"Combinational\" only means there is no extra register between RXIN and FSR. The spec also says the filter state is kept across GFW changes. Nothing resets GFR outside PRESETn. The Transmitter section only says txd_o is combinational from BC/LOOP, which is a different signal.\n\nCheck code: in #3 (terra-final), the mask loop writes GFR last with rng.getrandbits(32) & 0xf. The cleanup that follows writes 0x0c, 0x10, 0x04 and 0x2c but never 0x24. Then the test writes LCR=0x40 and MCR=0x10 and peeks FSR with no clock edge in between, expecting RXLINE=0. In #5, the mask loop's last GFR value is 0x12345678 & 0xF = 8, and lines 137-178 never write 0x24 before the same break/loopback peek. The same suite's filter test writes GFR=0 before an identical check (lines 427-434).\n\nSimulation: I reran #3 unchanged in Docker in my folder. A print shows GFR=0x6 before the break check, and it fails at the RXLINE==0 assert (FSR=0x110000). Adding only 'write GFR=0' before the block makes it pass 5/5. I also reran the analyst's directed test. With GFW=0, RXLINE=0 right away. With GFW=6 it goes to 0 at edge +6, and with GFW=8 at edge +8. That matches spec rules 3.2-3.4: the counter goes 0\u2192GFW-1 over GFW-1 edges, then F takes D. RTL gen_uart_rxfilt (lines 280-306) implements this exactly.\n\nSo the checks applied the GFW=0 rule while the DUT was in the GFW!=0 state they had set up themselves. That is a model-state bug in the harness, not a spec problem.",
+     "extra_quotes": [
+      {
+       "line": 222,
+       "text": "The receiver does not look at `rxd_i` directly. From the pin to the receiver:"
+      },
+      {
+       "line": 207,
+       "text": "`txd_o` = (TXS AND NOT BC) OR LOOP"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "extra_reviews": []
+}

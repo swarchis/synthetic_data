@@ -1,0 +1,361 @@
+{
+ "audit_workflow": {
+  "summary": "For 4 generated designs, find why suites fail on the reference design (spec error, ambiguity or solver error), proven in simulation",
+  "agentCount": 26,
+  "logs": [
+   "gen_r1_fable: clusters lsr-error-flags-reveal-at-head (1), apb-write-same-timestep-race (14), thrip-set-by-ier-write (2), glitch-filter-left-enabled (2); unclustered 2",
+   "gen_r2_fable: clusters fifo-op-same-edge-wait-exit (4), tb-apb-drive-race-with-pclk-rise (16); unclustered 4",
+   "gen_r2_opus: clusters fable6-model-shift-uninitialized (16), probe2-apb-same-timestep-race (7), done-sticky-across-commands (2); unclustered 11",
+   "gen_r1_opus: clusters thre-on-fcr-clear-of-empty-tx-fifo (1), msr-delta-bits-on-loopback-exit (6); unclustered 13"
+  ]
+ },
+ "design": {
+  "seed": "gen_r2_fable",
+  "triage": {
+   "clusters": [
+    {
+     "id": "fifo-op-same-edge-wait-exit",
+     "behavior": "Whether the frame engine's byte fetch (TXWAIT) or byte store (RXWAIT) sees an APB TXDATA push or RXDATA pop that happens on the same edge",
+     "question": "While STATE = TXWAIT with the TX FIFO empty, or STATE = RXWAIT with the RX FIFO full, does the engine leave the wait state on the same edge as a TXDATA write (push) or RXDATA read (pop)? Or does it leave one edge later, because the fetch or store is judged on the FIFO level just before that edge? Golden: one edge later. The failing checks expect the same edge.",
+     "checks": [
+      "terra-final #0 stalls_abort_and_start_threshold",
+      "terra-probe-v2 #0 rx_full_stall_and_overrun",
+      "terra-probe-v2 #3 tx_stall_resume_and_nostall",
+      "terra-probe-v2 #3 rx_fifo_stall_and_overrun"
+     ],
+     "first_divergence": "TX (terra-final #0 line 386-388, terra-probe #3 line 364-366): CMD 0x4002 with LEN=2, CLKDIV=0, CSTIME=0, engine in TXWAIT with REMAIN=2. The test writes TXDATA 0xA5 on edge E, waits for STATE==4 and expects REMAIN==1, meaning it expects to find the second TXWAIT after byte 1. Golden directed run: after E, STATE=4, REMAIN=2, TXLVL=1, because the fetch on E saw an empty FIFO. After E+1, STATE=2 (LOW), REMAIN=2. So wait_state returns at once and REMAIN reads 2, not 1. RX (terra-probe #0 line 337-339, terra-probe #3 line 406-409): READ with LEN=10, miso=1, engine in RXWAIT with RXLVL=8 and REMAIN=2. The test pops RXDATA on edge E, waits for STATE==5 and expects REMAIN==1. Golden: after E, STATE=5, REMAIN=2, RXLVL=7. After E+1, STATE=2, REMAIN=1, RXLVL=8. Evidence: copies with one extra tick after the push/pop pass in full: triage/fix_terraF_0, fix_terraP_0, fix_terraP_3. Directed run: triage/directed. Fable's passing cycle model (fable-final #7, lines 164-165 and 290-312) also judges fetch and store on the pre-edge levels.",
+     "spec_lines": "spec.md 9-10 (Conventions: conditions use FIFO levels just before the edge); 112-116 (FIFOs: push and pop accepted on the pre-edge level); 118 (TX FIFO: 'the engine fetches only when the level is above 0'); 120 (RX FIFO: 'the engine stores only when the level is below 8'); 189-190 (TXWAIT and RXWAIT rules); 215 (Fetch a byte: 'If the TX FIFO is not empty'); 219 (Store the byte: 'if the RX FIFO is not full'); 225 (FIFO stalls: a stall on every edge where the fetch is tried again and fails)",
+     "rtl_refs": "gen_spiflash.v spif_fifo 72-78 (full/empty/do_push/do_pop from the registered count); spif_engine 318-332 (TXWAIT sets tx_need, RXWAIT sets rd_pend), 352-366 (store gated by rx_full), 416-426 (fetch gated by tx_empty); top 1040-1064 (tx_empty and rx_full from FIFO count, not the same-edge push/pop)"
+    },
+    {
+     "id": "tb-apb-drive-race-with-pclk-rise",
+     "behavior": "The test drives APB inputs (PSEL/PENABLE/PWRITE/PADDR/PWDATA) in the same simulation time step in which it sets PCLK to 1",
+     "question": "Is an APB write captured when its control signals change in the same simulator time step as the PCLK rising edge? Spec lines 9-10 say conditions use input values just before the edge, so the golden (and Icarus scheduling) may see the old values. In practice some such writes are lost and some land. This is a testbench race, not an RTL behavior.",
+     "checks": [
+      "terra-final #5 registers_fifos_and_interrupts",
+      "terra-final #5 serial_frame_timing_and_latching",
+      "terra-final #5 fifo_stalls_abort_and_receive",
+      "terra-final #5 polling_and_command_rejection",
+      "terra-final #6 registers_fifos_interrupts",
+      "terra-final #6 serial_frames_and_timing",
+      "terra-final #6 receive_fifo_and_stall",
+      "terra-final #6 stalls_abort_and_start_threshold",
+      "terra-final #6 polling",
+      "terra-probe-v2 #2 registers_and_interrupts",
+      "terra-probe-v2 #2 fifo_flags_and_errors",
+      "terra-probe-v2 #2 exact_frame_timing",
+      "terra-probe-v2 #2 write_start_stall_and_latching",
+      "terra-probe-v2 #2 receive_fifo_and_overrun",
+      "terra-probe-v2 #2 abort_and_tx_underrun",
+      "terra-probe-v2 #2 mode3_wren_and_polling"
+     ],
+     "first_divergence": "All three suites have a tick() helper that starts with `PCLK.value = 1` and no delay. The write helper (terra-final #5: single phase) or the access phase (terra-final #6, terra-probe #2: PENABLE=1) assigns inputs and then calls tick(), so the inputs and the PCLK rise land in the same time step. First divergences: CLKDIV written 0xFFFFFFFF reads 3 (reset value) instead of 0x3FF (terra-final #5 line 129, terra-final #6 line 103). CTRL reads 0 instead of 7 (terra-probe #2 line 159). A CTRL=3 write is lost, so sck_o is 0 instead of 1 (terra-final #5 line 192, terra-probe #2 line 425). CMD readback is 0 instead of 0xA5 (terra-final #6 line 189). BUSY is 0 after a CMD write (terra-final #6 line 331, terra-probe #2 line 301). TXLVL is 0 instead of 1 after a TXDATA write (terra-probe #2 line 218). No poll frames or operation end (terra-final #5 line 412, terra-final #6 line 429). STATE wrong (terra-probe #2 line 262). wait_state times out (terra-probe #2 line 93). ERRSTAT is 0 (terra-probe #2 line 391). TXLVL is 1 after wait_idle (terra-final #5 line 289). Some writes in the same suites do land, for example TXDATA in terra-final #5 fifo_stalls. Evidence: adding `await Timer(1, unit=\"ns\")` before `PCLK.value = 1` in tick() makes all 5 terra-final #6 tests pass, 3 of 4 terra-final #5 tests and 6 of 7 terra-probe #2 tests (triage/fix_terraF_5, fix_terraF_6, fix_terraP_2). The two that still fail hit a second, different cause (see notes).",
+     "spec_lines": "spec.md 9-10 (Conventions: edge semantics, values just before the edge); 36 (Writes: on an edge with PSEL=PENABLE=PWRITE=1)",
+     "rtl_refs": "gen_spiflash.v 903-921 (apb_wr = PSEL & PENABLE & PWRITE decode), 951-1017 (register write flops on posedge PCLK), 1019-1022 (CTRL command bits)"
+    }
+   ],
+   "unclustered": [
+    "opus-final #5 test_abort: stale LEN in the test. Section 'abort in hold' (line 1239-1245) issues CMD 0x42 (read, no address) and models a frame with no data bytes: std_frame(...,n=0). LEN still holds 2 from the 'abort mid-bit' loop (line 1219), and the RTL captures the command length from LEN at the accepted CMD write (spec line 133). First divergence: edge 328 (frame cycle 17). The test expects STATE 6 (HOLD after the opcode); golden shows STATE 2 (LOW, first data bit). Evidence: inserting `await env.write(LEN, 0)` before that CMD write makes test_abort pass (triage/fix_opusF_5).",
+    "opus-final #5 test_poll_timeouts: harness trace-length bound, no DUT disagreement. In 'timeout pwait' (POLLTIME TIMEOUT=4, PRESC=0, INTERVAL=10), the test's sim_poll predicts the operation ends TIMEOUT at edge 54. The instrumented trace (triage/dbg_opusF_5) shows golden STATUS SEQ=0 at rec[54] (0x5000080; TEXP=1 from rec[53]), which matches the model. But wait_idle plus cycles(3) leaves len(rec)=57, and poll_check requires `end + 3 < len(rec)` (line 483), so it fails with 'trace too short'. Evidence: adding `await env.cycles(1)` after wait_idle in poll_op makes the whole test pass, including the later TOSEL/PRESC timeout cases (triage/fix_opusF_5, 19/19 pass).",
+    "fable-final #7 test_abort: the test lets the RX FIFO fill. In the loops at lines 1090-1097 and 1100-1107, each iteration issues CMD 0x66 (read, LEN=1 left over from line 1087) and never reads or flushes RXDATA. The instrumented run (triage/dbg_fableF_7) shows the test's own model and the golden agree every cycle: RX level rises 1 to 8 over iterations d=0..7. At d=8 both sit in RXWAIT (DUT st=5, rxcount=8, seq=2), so wait_idle(e, 500) asserts 'operation did not end' (seq 2 != 0). Evidence: adding an RX flush `await wr(e, 0x00, ctrl_val(e, 0x400))` at the top of both loops makes test_abort pass (triage/fix_fableF_7, 9/9 pass).",
+    "terra-probe-v2 #1 receive_bytes_and_rx_stall: the test's flash model changes miso on the rising SCK edge. Bench.tick advances the miso stream when it sees sck go 0 to 1 (line ~66), so a new bit appears one PCLK edge after SCK rises. With CLKDIV.DIV=3 and SDLY=3, the shift on edge Erise+3 takes miso sampled on edge Erise+1 (spec 249: sampled on edge E-2), which is already the next bit. Golden therefore receives each byte one bit late. First divergence: SDLY=3 iteration, first RXDATA read 0x2C instead of 0x96 (0x96<<1). SDLY=0..2 read 0x96 (triage/dbg_terraP_1). Spec 249 (Receive path) defines the sample point exactly, and the RTL matches it (spif_engine 464-484, spif_sync 29-39). Evidence: changing the model to advance miso on the SCK falling edge (last_sck==1 and sck==0) makes all 7 tests pass (triage/dbg_terraP_1)."
+   ],
+   "notes": "All 24 failing checks reproduce on golden in experiments/gen_designs/audit/gen_r2_fable/triage/<run>_<n> (terraF_*, opusF_*, fableF_*, terraP_*). Each has its own run.log; runner: triage/run.sh <subdir>. Fixed copies: triage/fix_* and triage/dbg_terraP_1. Every fixed copy passes its whole suite on golden with only the stated fix(es). Directed run for cluster 1: triage/directed.\n\nSecondary causes hidden behind the race (cluster 2):\n(a) terra-probe #2 receive_fifo_and_overrun: after the race fix it fails with the cluster-1 symptom (REMAIN 2 vs 1 at line 358). It passes once a tick is added after the RXDATA pop (fix_terraP_2, 7/7).\n(b) terra-final #5 fifo_stalls_abort_and_receive: after the race fix it fails at line 318, RIS&0x0B = 0x0B instead of 0x0A. The test writes RIS=0x3F on the edge right after wait_idle sees BUSY=0, which is the edge where RIS.DONE is set. Spec 300 says the set wins, so the RTL is correct (top 1239). Adding one tick after that wait_idle makes the suite pass 4/4 (fix_terraF_5). This is a test bug, not a spec dispute.\n\nSpec-error candidates: cluster 1 is the only point that touches spec reading. The spec text (9-10, 114, 118, 120, 215, 219) explicitly says pre-edge levels and the golden matches it, but terra solvers misread it in 4 checks across 3 suites. Cluster 2 and all unclustered items are testbench or test-sequencing errors, and the golden behaves per spec in each."
+  },
+  "results": [
+   {
+    "cluster": {
+     "id": "fifo-op-same-edge-wait-exit",
+     "behavior": "Whether the frame engine's byte fetch (TXWAIT) or byte store (RXWAIT) sees an APB TXDATA push or RXDATA pop that happens on the same edge",
+     "question": "While STATE = TXWAIT with the TX FIFO empty, or STATE = RXWAIT with the RX FIFO full, does the engine leave the wait state on the same edge as a TXDATA write (push) or RXDATA read (pop)? Or does it leave one edge later, because the fetch or store is judged on the FIFO level just before that edge? Golden: one edge later. The failing checks expect the same edge.",
+     "checks": [
+      "terra-final #0 stalls_abort_and_start_threshold",
+      "terra-probe-v2 #0 rx_full_stall_and_overrun",
+      "terra-probe-v2 #3 tx_stall_resume_and_nostall",
+      "terra-probe-v2 #3 rx_fifo_stall_and_overrun"
+     ],
+     "first_divergence": "TX (terra-final #0 line 386-388, terra-probe #3 line 364-366): CMD 0x4002 with LEN=2, CLKDIV=0, CSTIME=0, engine in TXWAIT with REMAIN=2. The test writes TXDATA 0xA5 on edge E, waits for STATE==4 and expects REMAIN==1, meaning it expects to find the second TXWAIT after byte 1. Golden directed run: after E, STATE=4, REMAIN=2, TXLVL=1, because the fetch on E saw an empty FIFO. After E+1, STATE=2 (LOW), REMAIN=2. So wait_state returns at once and REMAIN reads 2, not 1. RX (terra-probe #0 line 337-339, terra-probe #3 line 406-409): READ with LEN=10, miso=1, engine in RXWAIT with RXLVL=8 and REMAIN=2. The test pops RXDATA on edge E, waits for STATE==5 and expects REMAIN==1. Golden: after E, STATE=5, REMAIN=2, RXLVL=7. After E+1, STATE=2, REMAIN=1, RXLVL=8. Evidence: copies with one extra tick after the push/pop pass in full: triage/fix_terraF_0, fix_terraP_0, fix_terraP_3. Directed run: triage/directed. Fable's passing cycle model (fable-final #7, lines 164-165 and 290-312) also judges fetch and store on the pre-edge levels.",
+     "spec_lines": "spec.md 9-10 (Conventions: conditions use FIFO levels just before the edge); 112-116 (FIFOs: push and pop accepted on the pre-edge level); 118 (TX FIFO: 'the engine fetches only when the level is above 0'); 120 (RX FIFO: 'the engine stores only when the level is below 8'); 189-190 (TXWAIT and RXWAIT rules); 215 (Fetch a byte: 'If the TX FIFO is not empty'); 219 (Store the byte: 'if the RX FIFO is not full'); 225 (FIFO stalls: a stall on every edge where the fetch is tried again and fails)",
+     "rtl_refs": "gen_spiflash.v spif_fifo 72-78 (full/empty/do_push/do_pop from the registered count); spif_engine 318-332 (TXWAIT sets tx_need, RXWAIT sets rd_pend), 352-366 (store gated by rx_full), 416-426 (fetch gated by tx_empty); top 1040-1064 (tx_empty and rx_full from FIFO count, not the same-edge push/pop)"
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "The failing checks push TXDATA (or pop RXDATA) on edge E while the engine sits in TXWAIT (or RXWAIT). They then call wait_state(4 or 5), which samples STATUS at once, and expect REMAIN to have advanced. That only works if the engine left the wait state on E itself. The spec says every condition, FIFO levels included, is judged on the value just before the edge, and that a fetch or store tests whether the FIFO is empty or full. So on E the fetch sees level 0 (or the store sees level 8), fails, and the engine stays in the wait state; it leaves on E+1. The golden RTL does exactly this, so the checks contradict the spec's conventions and FIFO rules.",
+     "spec_quotes": [
+      {
+       "line": 10,
+       "text": "Every rule of the form \"on an edge where *condition*, X becomes V\" evaluates the condition, and every value used to compute V, with the register values, FIFO levels and input pin values that exist **just before** that edge."
+      },
+      {
+       "line": 112,
+       "text": "On every edge, with the level as it is before the edge:"
+      },
+      {
+       "line": 118,
+       "text": "The pop is the frame engine's byte fetch (see \"Frame engine\"); the engine fetches only when the level is above 0."
+      },
+      {
+       "line": 120,
+       "text": "The push is the frame engine storing a received byte; the engine stores only when the level is below 8."
+      },
+      {
+       "line": 189,
+       "text": "| 4 TXWAIT | If ABORTP = 1, enter HOLD. Otherwise fetch a byte (see below). |"
+      },
+      {
+       "line": 190,
+       "text": "| 5 RXWAIT | If ABORTP = 1, enter HOLD. Otherwise store the byte (see below). |"
+      },
+      {
+       "line": 215,
+       "text": "**Fetch a byte** (write direction). If the TX FIFO is not empty: it is popped, ... Otherwise STATE becomes TXWAIT (or stays TXWAIT)."
+      },
+      {
+       "line": 219,
+       "text": "Command frame: if the RX FIFO is not full, the receive shift register ... is pushed, ... If the RX FIFO is full, STATE becomes RXWAIT (or stays RXWAIT), and nothing else changes."
+      },
+      {
+       "line": 225,
+       "text": "A **TX stall** happens on every edge on which a byte fetch finds the TX FIFO empty, that is, on the edge where STATE becomes TXWAIT and on every later edge where the fetch is tried again and fails."
+      }
+     ],
+     "rtl_behavior": "In spif_fifo, full, empty, do_push and do_pop all come from the registered count (gen_spiflash.v lines 72-78). The engine's TXWAIT state sets tx_need and its RXWAIT state sets rd_pend (lines 318-332). The fetch is gated by tx_empty (lines 416-426) and the store by rx_full (lines 352-366). Both signals come from the pre-edge FIFO count, so an APB push or pop on the same edge does not count. Directed run results: TX (CLKDIV=0, LEN=2): on edge E the TXDATA push happens, and after E STATE=4, TXLVL=1, REMAIN=2. After E+1 STATE=2 (LOW) and TXLVL=0, because the fetch happened on E+1. RX (CLKDIV=2, LEN=10, miso=1): on edge E the RXDATA pop happens, and after E STATE=5, RXLVL=7, REMAIN=2. After E+1 STATE=2, RXLVL=8, REMAIN=1, because the store happened on E+1.",
+     "check_expectation": "After the APB write or read helper returns (just after access edge E), each check calls wait_state(4 or 5). That helper samples STATUS before ticking. Because STATE is still 4 or 5 after E, the helper returns immediately. The check then expects REMAIN == 1. That expectation holds only if the engine took the byte on E (the same-edge reading) and had already moved on to the next wait. In other words, the checks assume the fetch or store sees the push or pop made on that same edge. In terra-probe #3, the RX check carries the comment 'The next byte can be stored only after the pop edge'. So that solver knew the store comes later but forgot that STATE is still RXWAIT right after E: a sampling slip.",
+     "per_check": [
+      "terra-final #0 stalls_abort_and_start_threshold (lines 386-388, TX): SOLVER_ERROR. The fetch on the push edge sees TX level 0 (lines 10, 118, 215, 225), so STATE is still 4 and REMAIN is 2 when wait_state samples.",
+      "terra-probe-v2 #3 tx_stall_resume_and_nostall (lines 364-366, TX): SOLVER_ERROR. Same cause as terra-final #0.",
+      "terra-probe-v2 #3 rx_fifo_stall_and_overrun (lines 406-409, RX): SOLVER_ERROR. The store on the pop edge sees RX level 8 (lines 10, 120, 219), so STATE is still 5 and REMAIN is 2. The test's own comment shows it intended the store to come after the pop edge but sampled too early.",
+      "terra-probe-v2 #0 rx_full_stall_and_overrun (lines 337-339, RX): SOLVER_ERROR. Same RX pattern."
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r2_fable/fifo-op-same-edge-wait-exit",
+     "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && A=experiments/gen_designs/audit/gen_r2_fable/fifo-op-same-edge-wait-exit && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/$A\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+     "sim_key_output": "TX in TXWAIT before push: STATE=4 TXLVL=0 REMAIN=2\nTX after push edge E: STATE=4 TXLVL=1 REMAIN=2\nTX after E+1: STATE=2 TXLVL=0 REMAIN=2\nRX in RXWAIT before pop: STATE=5 RXLVL=8 REMAIN=2\nRX after pop edge E: STATE=5 RXLVL=7 REMAIN=2\nRX after E+1: STATE=2 RXLVL=8 REMAIN=1",
+     "other_solvers": "Fable-final #7 has a cycle model that judges the fetch on txlvl = len(m.txf) and the store on rxlvl = len(m.rxf), both taken before the edge's updates (lines 164-165 and 289-314). Every test in that suite passes on golden except test_abort, which belongs to a different cluster. So another reader of the same spec modeled the fetch and store on the pre-edge level, matching golden. Triage copies of the failing suites with one extra tick added after the push or pop (triage/fix_terraF_0, fix_terraP_0, fix_terraP_3) pass in full.",
+     "fix": "No change to the spec or RTL is needed. If the spec should be harder to misread, add one sentence under \"Frame engine\" or \"FIFOs\", for example: \"A TXDATA write or RXDATA read on an edge where STATE is TXWAIT or RXWAIT is first seen by the fetch or store on the next edge.\""
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I upheld the verdict. I read the Conventions, APB, FIFOs, Frame engine (State and timing, End of a field, Fetch/Store, FIFO stalls) and Errors sections in full. Nothing in them supports the same-edge reading.\n\nWhat the spec says:\n- Line 10 says every condition, and every value used to compute the result, is judged on the register values and FIFO levels \"just before\" the edge.\n- Line 112 repeats this for the FIFOs: \"with the level as it is before the edge\". Lines 118 and 120 then say the engine fetches only when the level is above 0 and stores only when it is below 8.\n- So when TXDATA is pushed on edge E while STATE=TXWAIT, the fetch on E sees level 0. Line 225 calls that failed retry a TX stall, and STATE stays 4.\n- Likewise, when RXDATA is popped on E while STATE=RXWAIT, the store on E sees level 8 and STATE stays 5.\n- Line 120 also includes a same-edge clause, which runs the other way: a flush on the store edge loses a byte the engine stores on that same edge. That only makes sense if the store is judged on the pre-edge level.\n- Line 118 adds that a fetch on the same edge as a flush still gets the pre-edge oldest byte. This confirms the pre-edge convention applies to FIFO interactions.\n\nSimulation:\n- I reran the analyst's directed test on an identical copy of the golden RTL. TX: after the push edge E, STATE=4, TXLVL=1, REMAIN=2. After E+1, STATE=2 and TXLVL=0.\n- RX: after the pop edge E, STATE=5, RXLVL=7, REMAIN=2. After E+1, STATE=2, RXLVL=8, REMAIN=1. Both match the spec.\n\nThe checks:\n- I read terra-probe-v2 #3 myself. The write/read helper returns about 1 ns after the falling edge that follows access edge E. wait_state then samples STATUS before ticking, sees STATE still 4 or 5, and returns at once. The check asserts REMAIN==1 and gets 2 (golden_detail lines 366 and 409).\n- terra-final #0 (lines 386-388) and terra-probe-v2 #0 (lines 337-339) follow the same pattern.\n- The RX check's own comment (\"The next byte can be stored only after the pop edge\") shows the solver knew the spec rule but sampled one edge too early. That is a harness timing slip.\n\nConfirmation run: I copied terra-probe-v2 #3 and added a single `await tick(dut)` before each of the two wait_state calls. All 7 tests then pass on golden, including tx_stall_resume_and_nostall and rx_fifo_stall_and_overrun. The only defect is the sampling time.\n\nFiles: /Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r2_fable/verify-fifo-op-same-edge-wait-exit (rerun) and .../verify-fifo-op-same-edge-wait-exit/patched (patched suite).",
+     "extra_quotes": [
+      {
+       "line": 120,
+       "text": "The flush is a CTRL write with PWDATA[10] = 1; a byte the engine stores on that same edge is lost, and the engine continues as if it had been stored."
+      },
+      {
+       "line": 118,
+       "text": "A fetch on the same edge as a flush still obtains the byte that was the oldest before the edge."
+      },
+      {
+       "line": 112,
+       "text": "On every edge, with the level as it is before the edge:"
+      },
+      {
+       "line": 203,
+       "text": "What \"follows\" means, on the same edge:"
+      }
+     ]
+    }
+   },
+   {
+    "cluster": {
+     "id": "tb-apb-drive-race-with-pclk-rise",
+     "behavior": "The test drives APB inputs (PSEL/PENABLE/PWRITE/PADDR/PWDATA) in the same simulation time step in which it sets PCLK to 1",
+     "question": "Is an APB write captured when its control signals change in the same simulator time step as the PCLK rising edge? Spec lines 9-10 say conditions use input values just before the edge, so the golden (and Icarus scheduling) may see the old values. In practice some such writes are lost and some land. This is a testbench race, not an RTL behavior.",
+     "checks": [
+      "terra-final #5 registers_fifos_and_interrupts",
+      "terra-final #5 serial_frame_timing_and_latching",
+      "terra-final #5 fifo_stalls_abort_and_receive",
+      "terra-final #5 polling_and_command_rejection",
+      "terra-final #6 registers_fifos_interrupts",
+      "terra-final #6 serial_frames_and_timing",
+      "terra-final #6 receive_fifo_and_stall",
+      "terra-final #6 stalls_abort_and_start_threshold",
+      "terra-final #6 polling",
+      "terra-probe-v2 #2 registers_and_interrupts",
+      "terra-probe-v2 #2 fifo_flags_and_errors",
+      "terra-probe-v2 #2 exact_frame_timing",
+      "terra-probe-v2 #2 write_start_stall_and_latching",
+      "terra-probe-v2 #2 receive_fifo_and_overrun",
+      "terra-probe-v2 #2 abort_and_tx_underrun",
+      "terra-probe-v2 #2 mode3_wren_and_polling"
+     ],
+     "first_divergence": "All three suites have a tick() helper that starts with `PCLK.value = 1` and no delay. The write helper (terra-final #5: single phase) or the access phase (terra-final #6, terra-probe #2: PENABLE=1) assigns inputs and then calls tick(), so the inputs and the PCLK rise land in the same time step. First divergences: CLKDIV written 0xFFFFFFFF reads 3 (reset value) instead of 0x3FF (terra-final #5 line 129, terra-final #6 line 103). CTRL reads 0 instead of 7 (terra-probe #2 line 159). A CTRL=3 write is lost, so sck_o is 0 instead of 1 (terra-final #5 line 192, terra-probe #2 line 425). CMD readback is 0 instead of 0xA5 (terra-final #6 line 189). BUSY is 0 after a CMD write (terra-final #6 line 331, terra-probe #2 line 301). TXLVL is 0 instead of 1 after a TXDATA write (terra-probe #2 line 218). No poll frames or operation end (terra-final #5 line 412, terra-final #6 line 429). STATE wrong (terra-probe #2 line 262). wait_state times out (terra-probe #2 line 93). ERRSTAT is 0 (terra-probe #2 line 391). TXLVL is 1 after wait_idle (terra-final #5 line 289). Some writes in the same suites do land, for example TXDATA in terra-final #5 fifo_stalls. Evidence: adding `await Timer(1, unit=\"ns\")` before `PCLK.value = 1` in tick() makes all 5 terra-final #6 tests pass, 3 of 4 terra-final #5 tests and 6 of 7 terra-probe #2 tests (triage/fix_terraF_5, fix_terraF_6, fix_terraP_2). The two that still fail hit a second, different cause (see notes).",
+     "spec_lines": "spec.md 9-10 (Conventions: edge semantics, values just before the edge); 36 (Writes: on an edge with PSEL=PENABLE=PWRITE=1)",
+     "rtl_refs": "gen_spiflash.v 903-921 (apb_wr = PSEL & PENABLE & PWRITE decode), 951-1017 (register write flops on posedge PCLK), 1019-1022 (CTRL command bits)"
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "The failing checks expect an APB write to land when the test changes PENABLE (or all APB inputs) in the same simulator time step as it drives PCLK from 0 to 1. Spec lines 10 and 36 say a write happens on an edge where PSEL=PENABLE=PWRITE=1, judged by the input values just before that edge. Values that change in the same step as the edge are not yet there just before it. On the golden RTL, under Icarus, every such write is lost: CLKDIV, ADDR, CTRL, TXDATA and CMD all keep their old values. The same writes land once the inputs are set 1 ns before the rising edge. This is a testbench race in the solver's tick() helper, not an RTL or spec defect.",
+     "spec_quotes": [
+      {
+       "line": 9,
+       "text": "An **edge** is a rising edge of PCLK. A **cycle** is the time between two consecutive edges. Apart from the asynchronous reset, state changes only on edges."
+      },
+      {
+       "line": 10,
+       "text": "Every rule of the form \"on an edge where *condition*, X becomes V\" evaluates the condition, and every value used to compute V, with the register values, FIFO levels and input pin values that exist **just before** that edge."
+      },
+      {
+       "line": 36,
+       "text": "**Writes.** A write happens on an edge where PSEL = 1, PENABLE = 1 and PWRITE = 1. The register selected by PADDR[11:2] takes the fields listed for it from PWDATA."
+      }
+     ],
+     "rtl_behavior": "gen_spiflash.v 904-905: apb_wr = PSEL & PENABLE & PWRITE is a continuous assign. The per-register wr_* strobes (907-920) feed the posedge-PCLK register block at 951-1017, and the CTRL command bits at 1019-1022. The registers sample apb_wr at the rising edge. If the testbench changes PENABLE/PSEL/PWRITE in the same time step as PCLK rises, Icarus evaluates the always block with the old (0) strobe. The write is then dropped every time, in all three same-step orderings tried. This matches the spec's \"values just before the edge\" rule.",
+     "check_expectation": "The checks assume that whatever they assign to the APB inputs right before `PCLK.value = 1`, with no delay in between, is what the edge samples, so the write lands. terra-final #5 sets PSEL/PENABLE/PWRITE/PADDR/PWDATA in one go, then tick(). terra-final #6 and terra-probe #2 do a clean setup phase, then set PENABLE=1, then tick(). Each tick() starts with `PCLK.value = 1` and no delay. In effect they read 'just before the edge' as 'in the same delta as the edge'. The spec does not support that reading. Their first-failing asserts (CLKDIV reads 3 not 0x3FF, CTRL 0 not 7, CMD 0, BUSY 0, TXLVL 0, no frames, wait_state timeouts) all follow from the lost writes.",
+     "per_check": [
+      "terra-final #5 registers_fifos_and_interrupts: SOLVER_ERROR. Single-phase write sets all APB inputs in the same step as PCLK rises. The CLKDIV write is lost (reads 3).",
+      "terra-final #5 serial_frame_timing_and_latching: SOLVER_ERROR. Same helper. The CTRL=3 write is lost, so sck_o stays 0.",
+      "terra-final #5 fifo_stalls_abort_and_receive: SOLVER_ERROR on this cause. My replay of its opening shows every write lost (CLKDIV, CSTIME, CTRL, FIFOCTL, LEN, CMD, both TXDATA pushes; TXLVL stays 0). Triage reported that one of the 4 terra-final #5 tests still fails after the 1 ns fix. If that is this test, its second cause belongs to another cluster.",
+      "terra-final #5 polling_and_command_rejection: SOLVER_ERROR. Same lost writes, so there are no poll frames.",
+      "terra-final #6 registers_fifos_interrupts, serial_frames_and_timing, receive_fifo_and_stall, stalls_abort_and_start_threshold, polling: SOLVER_ERROR. The access phase sets PENABLE=1 in the same step as PCLK=1. Triage reports all 5 pass with a 1 ns delay before the rising edge.",
+      "terra-probe-v2 #2 registers_and_interrupts, fifo_flags_and_errors, exact_frame_timing, write_start_stall_and_latching, receive_fifo_and_overrun, abort_and_tx_underrun, mode3_wren_and_polling: SOLVER_ERROR. Same access-phase race (CTRL reads 0, TXLVL 0, BUSY 0, wait_state timeout). Triage reports 6 of 7 pass with the 1 ns fix; the remaining one hits a different cause."
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r2_fable/tb-apb-drive-race-with-pclk-rise",
+     "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && A=experiments/gen_designs/audit/gen_r2_fable/tb-apb-drive-race-with-pclk-rise && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/$A\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v   (and the same with $A/t5 for the terra-final #5 helper replay)",
+     "sim_key_output": "STYLE clean        {'CLKDIV(exp 0x3ff)': '0x3ff', 'ADDR(exp 0x12345678)': '0x12345678', 'CTRL(exp 7)': '0x7', 'TXLVL(exp 1)': 1, 'CMD(exp 0x9f)': '0x9f', 'BUSY(exp 1)': 1}\nSTYLE single_same  {'CLKDIV(exp 0x3ff)': '0x3', 'ADDR(exp 0x12345678)': '0x0', 'CTRL(exp 7)': '0x0', 'TXLVL(exp 1)': 0, 'CMD(exp 0x9f)': '0x0', 'BUSY(exp 1)': 0}\nSTYLE access_same  {... same as single_same: every write lost}\nSTYLE clk_first    {... same: every write lost}\nt5 replay with the terra-final #5 Bench: 'after write 0x8=0x0: reg=0x3', 'after write 0x0=0x1: reg=0x0', 'after write 0x10=0x4002: reg=0x0', 'TXLVL after 1st push 0', 'TXLVL after 2nd push 0'",
+     "other_solvers": "Every passing suite sets up the APB inputs before the rising edge. All opus-final and fable-final suites use cocotb Clock and drive on FallingEdge, or a time after RisingEdge. The passing manual-clock suites from the same solver also do it right. terra-final #2 and #4 drive PCLK=0, wait, then PCLK=1. terra-final #1 does `await Timer(5)` before `PCLK.value = 1`. So the inputs are stable before the edge. Only the terra suites whose tick() starts with an undelayed `PCLK.value = 1` lose writes.",
+     "fix": "No spec or RTL change is required. In the failing suites, add a delay (for example `await Timer(1, unit=\"ns\")`) before `PCLK.value = 1` in tick(), or drive inputs only after a falling edge. Optional spec clarification: in Conventions, add one sentence saying inputs that change in the same time step as a rising PCLK edge are not seen by that edge. Testbenches should change inputs only between edges."
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I read the whole Conventions and APB sections and the timing language across the spec (FIFOs, sequencer, frame engine, receive path, interrupts). Nothing in the spec says inputs that change at the same instant as the edge are sampled. Line 10 says conditions and values are taken from what exists \"just before\" the edge. Line 32 says outputs change \"just after an edge\". So the spec treats the edge as a point in time with a before and an after, and an input set in the same time step as PCLK rising does not exist before it. No other text changes that reading. There is no hold/setup exception and no \"inputs sampled at the edge\" wording.\n\nThe RTL is a plain textbook design. In gen_spiflash.v 904-920, apb_wr = PSEL & PENABLE & PWRITE and the wr_* strobes are continuous assigns that feed posedge-PCLK registers. There is no extra pipeline or quirk.\n\nI checked the code of the failing suites myself:\n- terra-final #5: Bench.write sets all APB inputs and then calls tick().\n- terra-final #6: write sets the setup phase, then sets PENABLE=1 and calls tick().\n- terra-probe-v2 #2: Bench.tick has the same shape.\n\nIn all three, tick() starts with PCLK.value = 1 and no time advance, so every write happens in the same step as the rising edge.\n\nI reran the analyst's directed test in my own folder and got identical results. With 1 ns of setup, every write lands. In all three same-step styles (single_same, access_same, clk_first), every write is lost. I also replayed the terra-final #6 write/tick helpers exactly. Without a delay, CLKDIV reads 0x3 and CTRL reads 0x0. With 1 ns before the rising edge, they read 0x3ff and 0x7. The loss is deterministic under Icarus, not intermittent.\n\nThe failures are a testbench race against a clear spec rule, so SOLVER_ERROR stands. One small correction to the disputed-point wording: the claim that \"some such writes are lost and some land\" does not hold here. Under Icarus with these helpers, all same-step writes were lost. Some individual checks may also have a second, unrelated cause; triage noted one terra-final #5 test and one terra-probe #2 test that still fail after the fix. That belongs to other clusters and does not change this verdict.\n\nDirected test: /Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r2_fable/verify-tb-apb-drive-race-with-pclk-rise/test_dut.py",
+     "extra_quotes": [
+      {
+       "line": 32,
+       "text": "`sck_o`, `cs_n_o` and `mosi_o` are functions of registers only, so they change only just after an edge (or at reset)."
+      },
+      {
+       "line": 9,
+       "text": "Apart from the asynchronous reset, state changes only on edges."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "extra_reviews": [
+  {
+   "item": "r2f-opus5-abort",
+   "seed": "gen_r2_fable",
+   "check": "opus-final #5 test_abort",
+   "review": {
+    "verdict": "SOLVER_ERROR",
+    "triage_upheld": true,
+    "orig_result": "Copied to experiments/gen_designs/audit/gen_r2_fable/review-r2f-opus5-abort/orig. design.v is byte-identical to designs/gen_r2_fable/gen_spiflash.v. Result on golden: 17 of 19 pass. test_abort fails with \"AssertionError: abort in hold: edge 328 (cycle 17) STATE 2 exp 6\". test_poll_timeouts also fails (\"timeout pwait: trace too short\"), but that is a different test and not part of this review.",
+    "fix_result": "Copied to experiments/gen_designs/audit/gen_r2_fable/review-r2f-opus5-abort/fix. design.v is identical to golden. Result: 19 of 19 pass, including test_abort. The diff against the original has two one-line additions. (1) Line 1241, inside test_abort: `await env.write(LEN, 0)` just before the 'abort in hold' CMD 0x42 write. (2) Line 534, `await env.cycles(1)` in the poll helper. That second change concerns test_poll_timeouts, not test_abort. Neither change removes or loosens an assertion. The 'abort in hold' section still writes CTRL.ABORT at F-1, during HOLD. It still checks the whole frame trace with seq=2, checks that ABORTP is 1 at F-1, and requires RIS & 0xD == 0x8, meaning the operation ended ABORTED. All of these now pass on golden.",
+    "fix_is_legit": true,
+    "reasons": "The test leaves LEN at 2 from the 'abort mid-bit' loop (`await env.write(LEN, 2)`). The 'abort in hold' section then issues CMD 0x42 (read, no address, no dummy) without rewriting LEN, yet it models the frame with std_frame(...,n=0), i.e. no data bytes. Spec line 133 says the command length takes the value of LEN at the accepted CMD write, so the command length is 2. Spec line 168 makes the command frame's data length equal to the command length. Spec line 203 says that at the end of the opcode field, data follows if REMAIN is not 0. Spec line 213 says that in the read direction, data follows means the bit counter becomes 7 and a bit starts, so STATE becomes LOW (2). Golden does exactly this: STATE 2 on the first edge after the opcode, where the test expected HOLD (6). In the RTL, len_r is captured from len_reg at the accepted CMD (line 742), and f_len = len_r for the command frame (line 834).\n\nView A says the RTL does not reach HOLD or end the operation ABORTED. That is not what happens. The divergence occurs before the abort is even written, and it comes from the test's wrong frame model, not from the abort rules. The test computes F from that wrong model, so the abort write lands while the engine is still in data bits. Once LEN is 0, the frame really has no data. The abort then lands in HOLD, the frame completes, and the operation ends ABORTED (RIS.ABORTED set), which matches spec lines 147 and 191. The abort-in-HOLD check stays fully intact and passes on golden. No spec text requires STATE 6 after the opcode when the command length is 2.\n\nThe fable gen_r2_fable#7 test_abort failure that view A cites was not examined here.",
+    "spec_quotes": [
+     {
+      "line": 133,
+      "text": "the *command address* takes the value of ADDR and the *command length* takes the value of LEN (later writes to ADDR and LEN do not affect the running operation);"
+     },
+     {
+      "line": 168,
+      "text": "| Data length | 0 | the command length | 1 |"
+     },
+     {
+      "line": 203,
+      "text": "**PHASE = 0 (opcode):** the address follows if this is a command frame and CMD.ADDRLEN is 1 or 2; otherwise dummy follows if the frame has dummy clocks; otherwise data follows if REMAIN is not 0; otherwise enter HOLD."
+     },
+     {
+      "line": 213,
+      "text": "**data:** PHASE becomes 3; in the write direction fetch a byte; in the read direction (and in a poll frame) the bit counter becomes 7 and a bit starts."
+     },
+     {
+      "line": 147,
+      "text": "| 2 CMD | On the frame-end edge: if ABORTP = 1 the operation ends ABORTED; ..."
+     },
+     {
+      "line": 191,
+      "text": "| 6 HOLD | If the phase timer is 0: `cs_n_o` becomes 1, STATE becomes IDLE ... ABORTP is not looked at in this state. |"
+     }
+    ]
+   }
+  },
+  {
+   "item": "r2f-fable7-abort",
+   "seed": "gen_r2_fable",
+   "check": "fable-final #7 test_abort",
+   "review": {
+    "verdict": "SOLVER_ERROR",
+    "triage_upheld": true,
+    "orig_result": "I copied the folder to review-r2f-fable7-abort/fableF_7. Its design.v is byte-identical to designs/gen_r2_fable/gen_spiflash.v (checked with cmp). On golden it runs TESTS=9, PASS=8, FAIL=1. The one failure is test_abort, with 'AssertionError: operation did not end / assert 2 == 0' at wait_idle line 697. Note that this assertion checks the test's own model (e.m.seq), not a value read from the DUT. I added one debug print before the first wait_idle of the loop at line 1090 (copy in review-r2f-fable7-abort/dbg). It shows the model's RX level going 0,1,2,...,8 over d=0..8. At d=8 the CMD 0x66 read is issued with the RX FIFO already full and NOSTALL=0. The model stays in SEQ=2 (RXWAIT) and the DUT agrees, so wait_idle(e, 500) times out.",
+    "fix_result": "I copied it to review-r2f-fable7-abort/fix_fableF_7 (design.v also matches golden byte for byte). It runs TESTS=9, PASS=9, FAIL=0 on golden. The diff against the original is exactly two added lines, `await wr(e, 0x00, ctrl_val(e, 0x400))`, one at the top of each of the two loops (`for d in range(15)` and `for d in range(14)`). Each one is a CTRL write that keeps EN/CPOL/NOSTALL and sets RXFLUSH. It empties the RX FIFO before each CMD 0x66 one-byte read. Nothing else changes: the abort writes, the idle(e, d) sweep and the wait_idle checks are all still there.",
+    "fix_is_legit": true,
+    "reasons": "B is right, and view A does not describe this failure. The operation that never ends is not an aborted one. It is the plain CMD 0x66 read issued at line 1091, and the test waits for it to finish without ever aborting it. Section D sets LEN=1 (line 1087), so each 0x66 command is a read (DIR=0) with command length 1 and pushes one byte into the RX FIFO. Neither loop ever reads or flushes RXDATA. After section C's 0x600 flush the RX level starts at 0 and reaches 8 after d=0..7.\n\nAt d=8 the spec mandates exactly what golden does. 'Store the byte': if the RX FIFO is full, STATE becomes RXWAIT. NOSTALL=0 (set by set_ctrl(e,1,0,0) in section C), so the RX stall 'has no other effect: the engine waits'. With ABORTP=0, SEQ stays 2 indefinitely. The RTL does the same at lines 326-364 (rd_pend with rx_full leads to ST_RXWAIT and stays there).\n\nThe test's own model predicts this stall too (model seq=2, rxlvl=8), so the model and the DUT agree. The bug is in the scenario: it assumes the read completes. The failing assertion has no expected value that any spec text could mandate against golden, because it is a model-internal liveness check that the test's own spec model fails.\n\nView A's grouping ('ABORTP should move the engine to HOLD...') attached this fable failure to the opus #5 STATE mismatch, but no abort is pending when this one hangs. The fix only adds RX flushes so the test's FIFO state matches its intent. It does not weaken or remove any abort or sequencer check.\n\nNot covered here: I did not examine the opus gen_r2_fable#5 test_abort failure that view A also cites.",
+    "spec_quotes": [
+     {
+      "line": 0,
+      "text": "Command frame: if the RX FIFO is not full, the receive shift register (see \"Receive path\") is pushed, REMAIN decrements, ... If the RX FIFO is full, STATE becomes RXWAIT (or stays RXWAIT), and nothing else changes."
+     },
+     {
+      "line": 0,
+      "text": "An RX stall happens on every edge on which the byte store of a command frame finds the RX FIFO full (STATE becomes or stays RXWAIT)."
+     },
+     {
+      "line": 0,
+      "text": "With CTRL.NOSTALL = 0 a stall has no other effect: the engine waits as described above."
+     },
+     {
+      "line": 0,
+      "text": "5 RXWAIT | If ABORTP = 1, enter HOLD. Otherwise store the byte (see below)."
+     },
+     {
+      "line": 0,
+      "text": "Neither FIFO is changed by the start, the end or the abort of an operation: bytes left in them stay there."
+     },
+     {
+      "line": 0,
+      "text": "2 CMD | On the frame-end edge: if ABORTP = 1 the operation ends ABORTED; ... otherwise the operation ends DONE. On any other edge: if ABORTP = 1 and STATE = 0 (IDLE), the operation ends ABORTED."
+     }
+    ]
+   }
+  },
+  {
+   "item": "r2f-opus5-poll",
+   "seed": "gen_r2_fable",
+   "check": "opus-final #5 test_poll_timeouts",
+   "review": {
+    "verdict": "SOLVER_ERROR",
+    "triage_upheld": true,
+    "orig_result": "Ran a copy at experiments/gen_designs/audit/gen_r2_fable/review-r2f-opus5-poll/opusF_5 on golden (design.v cmp-identical to designs/gen_r2_fable/gen_spiflash.v): TESTS=19 PASS=17 FAIL=2. test_poll_timeouts fails with 'AssertionError: timeout pwait: trace too short' (assert (54 + 3) < 57), raised from poll_check line 483. The other failure is test_abort ('abort in hold: edge 328 (cycle 17) STATE 2 exp 6'), which is a separate check and not the one under review.",
+    "fix_result": "Ran a copy at review-r2f-opus5-poll/fix_opusF_5 on golden: TESTS=19 PASS=19. The diff from the original has two lines. (1) In poll_op, `await env.cycles(1)` is added after `await env.wait_idle()`. This is the only change that affects test_poll_timeouts: it records one more trace edge, so the harness's own bound `end + 3 < len(rec)` holds (58 > 57). No expected value changes. (2) `await env.write(LEN, 0)` is added before the 'abort in hold' case in test_abort. That fixes a different failure (LEN=2 was left over from the case before) and has nothing to do with polling. An instrumented copy (review-r2f-opus5-poll/instr) dumped golden STATUS at each edge. F0=49 is the command frame-end edge (SEQ=3). Edges 50-52 show SEQ=3 with TEXP=0, edge 53 shows SEQ=3 with TEXP=1 (0x50000b1), and edge 54 shows SEQ=0 with TEXP=1 (0x5000080). That equals the test model exactly: end_edge=54, end='T'. All 6 per-edge model points had PADDR=STATUS and were actually checked. The later POLLSTAT, TEXP, RIS=TIMEOUT and outcome ('T', 0) checks pass, and so do the later not-armed, TOSEL=1 and PRESC cases.",
+    "fix_is_legit": true,
+    "reasons": "The check that fails is a harness self-check: the test asserts its recorded trace is long enough, before it compares anything against the DUT. No DUT value is wrong. wait_idle stops 3 cycles after BUSY drops, which gives len(rec)=57. poll_check wants end+3 < len, which needs 58. That is an off-by-one in the test's own wait budget.\n\nThe spec gives the timing directly. With PRESC=0, every edge with EN=1 is a poll tick. The poll sequence starts on the frame-end edge (49) with TOCNT=4 and armed. TOCNT decrements on each tick with SEQ=3, on edges 50, 51, 52 and 53, so TEXP=1 after edge 53. INTERVAL=10 cannot reach 0 first. On edge 54 the PWAIT rule 'Otherwise if TEXP = 1 it ends TIMEOUT' applies, so SEQ becomes 0. Golden does exactly this: SEQ=0 with TEXP=1 at rec[54], and RIS.TIMEOUT is set afterwards.\n\nView A says the poll operation 'ends at a different time or not at all'. The trace shows that is false: golden ends TIMEOUT on the edge the spec requires and the test predicts. There is no expectation here that the spec mandates and the RTL violates.\n\nThe fix adds one idle cycle of trace. It does not change any expected value, and it does not skip or loosen the SEQ, TEXP, POLLSTAT or RIS checks. With the fix, those checks run and pass on golden.",
+    "spec_quotes": [
+     {
+      "line": 148,
+      "text": "| 3 PWAIT | If ABORTP = 1 the operation ends ABORTED. Otherwise if TEXP = 1 it ends TIMEOUT. Otherwise if the interval counter is 0, SEQ becomes 4. |"
+     },
+     {
+      "line": 257,
+      "text": "PRESC = 0 is not a special case: the counter then reloads with 0, so once it is 0 every edge with EN = 1 is a poll tick."
+     },
+     {
+      "line": 261,
+      "text": "On that edge SEQ becomes 3, the interval counter takes POLLCFG.INTERVAL, the timeout counter (POLLSTAT.TOCNT) takes POLLTIME.TIMEOUT, and the timeout becomes *armed* if that TIMEOUT value is not 0"
+     },
+     {
+      "line": 264,
+      "text": "**Timeout counter** (TOCNT, 16 bits, reset 0): with POLLTIME.TOSEL = 0, it decrements, if it is not 0, on every poll tick with SEQ = 3 or 4."
+     },
+     {
+      "line": 265,
+      "text": "**TEXP** (STATUS[7]) is 1 when the timeout is armed and TOCNT is 0."
+     },
+     {
+      "line": 141,
+      "text": "On the edge where it ends, SEQ becomes 0 and ABORTP becomes 0. On the edge after that one, RIS.DONE, RIS.TIMEOUT or RIS.ABORTED respectively is set"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_timer -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_timer TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.randomized_timebase_and_outputs (1/4)
+FIRSTDIV
+H (5051, '0xabcd003b', '0x0', 0, 1, 0, 'm', '0x1d', 0, '0x10f', 0, 0, 1, 0, 'dut', '0x1d', 0, '0x10f', 0, 0, 1, 0)
+H (5052, '0x20', '0x0', 1, 1, 1, 'm', '0x19', 1, '0x10f', 0, 0, 1, 1, 'dut', '0x19', 1, '0x10f', 0, 0, 1, 1)
+H (5053, '0x2', '0x9', 1, 1, 1, 'm', '0xd', 0, '0x10f', 0, 0, 1, 0, 'dut', '0xd', 0, '0x10f', 0, 0, 1, 0)
+H (5054, '0x2e', '0x0', 0, 0, 0, 'm', '0x9', 1, '0x10f', 0, 0, 1, 0, 'dut', '0x9', 1, '0x10f', 0, 0, 1, 0)
+H (5055, '0x24', '0x0', 0, 1, 0, 'm', '0xd', 0, '0x10f', 0, 0, 1, 0, 'dut', '0xd', 0, '0x10f', 0, 0, 1, 0)
+H (5056, '0x39', '0x0', 0, 0, 0, 'm', '0x9', 1, '0x10f', 0, 0, 1, 0, 'dut', '0x9', 1, '0x10f', 0, 0, 1, 0)
+H (5057, '0x2c', '0xcc8', 1, 1, 1, 'm', '0xd', 0, '0x10f', 0, 0, 1, 0, 'dut', '0xd', 0, '0x10f', 0, 0, 1, 0)
+H (5058, '0x43', '0x0', 0, 1, 1, 'm', '0x9', 1, '0x10f', 0, 0, 1, 0, 'dut', '0x9', 1, '0x10f', 0, 0, 1, 0)
+H (5059, '0x1b', '0x4', 1, 1, 1, 'm', '0xd', 0, '0x10f', 0, 4, 1, 0, 'dut', '0xd', 0, '0x10f', 0, 0, 1, 0)
+H (5060, '0x33', '0x0', 1, 0, 1, 'm', '0xd', 0, '0x10f', 1, 4, 1, 0, 'dut', '0x9', 1, '0x10f', 0, 4, 1, 0)
+ 40532.00ns WARNING  cocotb.regression                  test_dut.randomized_timebase_and_outputs failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 447, in randomized_timebase_and_outputs
+                                                            assert actual[0] == expected_read, (
+                                                        AssertionError: cycle 5063, address 0x15: PRDATA 0x1, expected 0x0
+                                                        assert 1 == 0
+ 40532.00ns INFO     cocotb.regression                  running test_dut.capture_fifo_and_flags (2/4)
+ 42144.00ns INFO     cocotb.regression                  test_dut.capture_fifo_and_flags passed
+ 42144.00ns INFO     cocotb.regression                  running test_dut.filter_and_registered_reads (3/4)
+ 56564.00ns INFO     cocotb.regression                  test_dut.filter_and_registered_reads passed
+ 56564.00ns INFO     cocotb.regression                  running test_dut.lock_and_interrupt (4/4)
+ 56792.00ns INFO     cocotb.regression                  test_dut.lock_and_interrupt passed
+ 56792.00ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_dut.randomized_timebase_and_outputs   FAIL       40532.00           0.32     126025.63  **
+                                                        ** test_dut.capture_fifo_and_flags            PASS        1612.00           0.01     174672.34  **
+                                                        ** test_dut.filter_and_registered_reads       PASS       14420.00           0.08     185068.03  **
+                                                        ** test_dut.lock_and_interrupt                PASS         228.00           0.00     177535.53  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=4 PASS=3 FAIL=1 SKIP=0                          56792.00           0.41     138172.98  **
+                                                        **************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

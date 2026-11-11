@@ -1,0 +1,62 @@
+{
+ "gen_r3_fable#1": {
+  "grade_reason": "fails on the correct design: randomized_timebase_and_compare; AssertionError: cycle 24, address 0xf028, data 0xf069a553, bus True/True/True: got (1363, 0, 0, 1), expected (0, 0, 0, 1)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "randomized_timebase_and_compare",
+    "message": "AssertionError: cycle 24, address 0xf028, data 0xf069a553, bus True/True/True: got (1363, 0, 0, 1), expected (0, 0, 0, 1) | assert (1363, 0, 0, 1) == (0, 0, 0, 1)",
+    "line": 351,
+    "context": [
+     "  345 |             data = rng.choice([0, 1, 2, 3, 4, 5, 7, 0xffffffff])",
+     "  346 |         else:",
+     "  347 |             data = rng.getrandbits(32)",
+     "  348 |         addr = a | rng.randrange(4) | (rng.randrange(16) << 12)",
+     "  349 |         expected = model.step(addr, data, sel, enable, write)",
+     "  350 |         actual = await edge(dut, addr, data, sel, enable, write)",
+     "  351 >         assert actual == expected, ("
+    ]
+   }
+  ]
+ },
+ "gen_r3_fable#3": {
+  "grade_reason": "fails on the correct design: randomized_timebase",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "randomized_timebase",
+    "message": "AssertionError: (2235, 0, 1) | assert 0 == 1 | +  where 1 = <test_dut.TimeModel object at 0xffffb0a8b980>.irq",
+    "line": 325,
+    "context": [
+     "  319 | ",
+     "  320 |         bus_addr = addr | rng.choice([0, 1, 2, 3, 0xABCD0000])",
+     "  321 |         expected = m.read(bus_addr)",
+     "  322 |         m.edge(bus_addr, data, sel, enable, write)",
+     "  323 |         actual = await b.step(bus_addr, data, sel, enable, write)",
+     "  324 |         assert actual[0] == expected, (cycle, hex(addr), hex(actual[0]), hex(expected))",
+     "  325 >         assert actual[2] == m.irq, (cycle, actual[2], m.irq)"
+    ]
+   }
+  ]
+ },
+ "gen_r3_fable#0": {
+  "grade_reason": "fails on the correct design: randomized_timebase_and_outputs; AssertionError: cycle 5063, address 0x15: PRDATA 0x1, expected 0x0",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "randomized_timebase_and_outputs",
+    "message": "AssertionError: cycle 5063, address 0x15: PRDATA 0x1, expected 0x0 | assert 1 == 0",
+    "line": 437,
+    "context": [
+     "  431 |         if rng.randrange(4) == 0:",
+     "  432 |             addr |= 0xABCD0000",
+     "  433 | ",
+     "  434 |         expected_read = model.read(addr)",
+     "  435 |         model.advance(addr, data, sel, enable, write)",
+     "  436 |         actual = await cycle(dut, addr, data, sel, enable, write)",
+     "  437 >         assert actual[0] == expected_read, ("
+    ]
+   }
+  ]
+ }
+}

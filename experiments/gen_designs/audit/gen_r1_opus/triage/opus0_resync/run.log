@@ -1,0 +1,50 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_rx_fe_parity_resync COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_rx_fe_parity_resync (1/1)
+  4500.00ns INFO     cocotb.gen_uart                    DBG edge@4500.0 PADDR=00000000000000000000000000101100 PSEL=0 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000000000000 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=1 ls_fe=1 lsr_rd=0 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4510.00ns INFO     cocotb.gen_uart                    DBG edge@4510.0 PADDR=00000000000000000000000000100100 PSEL=1 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000000000010 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=1 ls_fe=1 lsr_rd=0 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4520.00ns INFO     cocotb.gen_uart                    DBG edge@4520.0 PADDR=00000000000000000000000000100100 PSEL=1 PENABLE=1 PWRITE=0 PRDATA=00000000000000000000000000000010 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=1 ls_fe=1 lsr_rd=0 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4530.00ns INFO     cocotb.gen_uart                    DBG edge@4530.0 PADDR=00000000000000000000000000100100 PSEL=0 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000000000010 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=1 ls_fe=1 lsr_rd=0 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4540.00ns INFO     cocotb.gen_uart                    DBG edge@4540.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000011101101 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=1 ls_fe=1 lsr_rd=0 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4550.00ns INFO     cocotb.gen_uart                    DBG edge@4550.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=1 PWRITE=0 PRDATA=00000000000000000000000011100001 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=1 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4560.00ns INFO     cocotb.gen_uart                    DBG edge@4560.0 PADDR=00000000000000000000000000010100 PSEL=0 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000011100001 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=0 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4570.00ns INFO     cocotb.gen_uart                    DBG edge@4570.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000011100001 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=0 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4580.00ns INFO     cocotb.gen_uart                    DBG edge@4580.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=1 PWRITE=0 PRDATA=00000000000000000000000011100001 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=1 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4590.00ns INFO     cocotb.gen_uart                    DBG edge@4590.0 PADDR=00000000000000000000000000010100 PSEL=0 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000011100001 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=0 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4600.00ns INFO     cocotb.gen_uart                    DBG edge@4600.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000000000000 rx_count=00010 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=0 rbr_rd=0 rx_flag_or=0011 rx_cv=0
+  4610.00ns INFO     cocotb.gen_uart                    DBG edge@4610.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=1 PWRITE=0 PRDATA=00000000000000000000000011111111 rx_count=00001 rx_nh=0 rx_nh_flags=0001 ls_pe=1 ls_fe=0 lsr_rd=0 rbr_rd=1 rx_flag_or=0001 rx_cv=0
+  4620.00ns INFO     cocotb.gen_uart                    DBG edge@4620.0 PADDR=00000000000000000000000000000000 PSEL=0 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000011111111 rx_count=00001 rx_nh=0 rx_nh_flags=0001 ls_pe=1 ls_fe=0 lsr_rd=0 rbr_rd=0 rx_flag_or=0001 rx_cv=0
+  4630.00ns INFO     cocotb.gen_uart                    DBG edge@4630.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000011100101 rx_count=00001 rx_nh=0 rx_nh_flags=0001 ls_pe=1 ls_fe=0 lsr_rd=0 rbr_rd=0 rx_flag_or=0001 rx_cv=0
+  4640.00ns INFO     cocotb.gen_uart                    DBG edge@4640.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=1 PWRITE=0 PRDATA=00000000000000000000000011100001 rx_count=00001 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=1 rbr_rd=0 rx_flag_or=0001 rx_cv=0
+  4650.00ns INFO     cocotb.gen_uart                    DBG edge@4650.0 PADDR=00000000000000000000000000010100 PSEL=0 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000011100001 rx_count=00001 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=0 rbr_rd=0 rx_flag_or=0001 rx_cv=0
+  4660.00ns INFO     cocotb.gen_uart                    DBG edge@4660.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000011111111 rx_count=00001 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=0 rbr_rd=0 rx_flag_or=0001 rx_cv=0
+  4670.00ns INFO     cocotb.gen_uart                    DBG edge@4670.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=1 PWRITE=0 PRDATA=00000000000000000000000000000000 rx_count=00000 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=0 rbr_rd=1 rx_flag_or=0000 rx_cv=0
+  4680.00ns INFO     cocotb.gen_uart                    DBG edge@4680.0 PADDR=00000000000000000000000000000000 PSEL=0 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000000000000 rx_count=00000 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=0 rbr_rd=0 rx_flag_or=0000 rx_cv=0
+  4690.00ns INFO     cocotb.gen_uart                    DBG edge@4690.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=0 PWRITE=0 PRDATA=00000000000000000000000001100000 rx_count=00000 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=0 rbr_rd=0 rx_flag_or=0000 rx_cv=0
+  4700.00ns INFO     cocotb.gen_uart                    DBG edge@4700.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=1 PWRITE=0 PRDATA=00000000000000000000000001100000 rx_count=00000 rx_nh=0 rx_nh_flags=0001 ls_pe=0 ls_fe=0 lsr_rd=1 rbr_rd=0 rx_flag_or=0000 rx_cv=0
+  4705.00ns WARNING  cocotb.regression                  test_dut.test_rx_fe_parity_resync failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 943, in test_rx_fe_parity_resync
+                                                            await expect(env, LSR, 0x64)
+                                                          File "/w/test_dut.py", line 146, in expect
+                                                            assert v == val, f"{msg} read {hex(addr)}: got {hex(v)} expected {hex(val)}"
+                                                        AssertionError:  read 0x14: got 0x60 expected 0x64
+                                                        assert 96 == 100
+  4705.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_dut.test_rx_fe_parity_resync   FAIL        4705.00           0.02     281321.70  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                    4705.00           0.02     247548.52  **
+                                                        *******************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

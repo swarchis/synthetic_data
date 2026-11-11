@@ -1,0 +1,51 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=t21_lcr_protection COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.t21_lcr_protection (1/1)
+   860.00ns INFO     cocotb.gen_uart                    DBG edge@860.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000011 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   870.00ns INFO     cocotb.gen_uart                    DBG edge@870.0 PADDR=00000000000000000000000000011100 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000111100 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   880.00ns INFO     cocotb.gen_uart                    DBG edge@880.0 PADDR=00000000000000000000000000011100 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000111100 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   890.00ns INFO     cocotb.gen_uart                    DBG edge@890.0 PADDR=00000000000000000000000000011100 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000111100 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   900.00ns INFO     cocotb.gen_uart                    DBG edge@900.0 PADDR=00000000000000000000000000111100 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000100001 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   910.00ns INFO     cocotb.gen_uart                    DBG edge@910.0 PADDR=00000000000000000000000000111100 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000100001 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   920.00ns INFO     cocotb.gen_uart                    DBG edge@920.0 PADDR=00000000000000000000000000111100 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000100001 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   930.00ns INFO     cocotb.gen_uart                    DBG edge@930.0 PADDR=00000000000000000000000000101100 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000111 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   940.00ns INFO     cocotb.gen_uart                    DBG edge@940.0 PADDR=00000000000000000000000000101100 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000111 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   950.00ns INFO     cocotb.gen_uart                    DBG edge@950.0 PADDR=00000000000000000000000000101100 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000111 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   960.00ns INFO     cocotb.gen_uart                    DBG edge@960.0 PADDR=00000000000000000000000000101000 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   970.00ns INFO     cocotb.gen_uart                    DBG edge@970.0 PADDR=00000000000000000000000000101000 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   980.00ns INFO     cocotb.gen_uart                    DBG edge@980.0 PADDR=00000000000000000000000000101000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+   990.00ns INFO     cocotb.gen_uart                    DBG edge@990.0 PADDR=00000000000000000000000000000100 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=0 dlm=00000000
+  1000.00ns INFO     cocotb.gen_uart                    DBG edge@1000.0 PADDR=00000000000000000000000000000100 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=1 ier_wr=0 bd_set=1 bdet=1 dlm=00000000
+  1010.00ns INFO     cocotb.gen_uart                    DBG edge@1010.0 PADDR=00000000000000000000000000000100 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=1 dlm=00000000
+  1020.00ns INFO     cocotb.gen_uart                    DBG edge@1020.0 PADDR=00000000000000000000000000011100 PSEL=1 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=1 dlm=00000000
+  1030.00ns INFO     cocotb.gen_uart                    DBG edge@1030.0 PADDR=00000000000000000000000000011100 PSEL=1 PENABLE=1 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=1 dlm=00000000
+  1040.00ns INFO     cocotb.gen_uart                    DBG edge@1040.0 PADDR=00000000000000000000000000011100 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=1 dlm=00000000
+  1050.00ns INFO     cocotb.gen_uart                    DBG edge@1050.0 PADDR=00000000000000000000000000111100 PSEL=1 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=1 dlm=00000000
+  1060.00ns INFO     cocotb.gen_uart                    DBG edge@1060.0 PADDR=00000000000000000000000000111100 PSEL=1 PENABLE=1 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=1 dlm=00000000
+  1070.00ns INFO     cocotb.gen_uart                    DBG edge@1070.0 PADDR=00000000000000000000000000111100 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=1 dlm=00000000
+  1080.00ns INFO     cocotb.gen_uart                    DBG edge@1080.0 PADDR=00000000000000000000000000101100 PSEL=1 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=1 dlm=00000000
+  1090.00ns INFO     cocotb.gen_uart                    DBG edge@1090.0 PADDR=00000000000000000000000000101100 PSEL=1 PENABLE=1 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=1 dlm=00000000
+  1100.00ns INFO     cocotb.gen_uart                    DBG edge@1100.0 PADDR=00000000000000000000000000110000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 lcr=10000000 lcrp=1 busy=1 dlm_try=0 ier_wr=0 bd_set=0 bdet=1 dlm=00000000
+  1105.00ns WARNING  cocotb.regression                  test_dut.t21_lcr_protection failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1340, in t21_lcr_protection
+                                                            assert await peek(dut, USR) == 0x11
+                                                        AssertionError: assert 81 == 17
+  1105.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.t21_lcr_protection    FAIL        1105.00           0.00     309458.80  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0               1105.00           0.01      97525.10  **
+                                                        **************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

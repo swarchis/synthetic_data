@@ -1,0 +1,57 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_timer -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_timer TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.random_timebase_compare_and_bus (1/7)
+FIRSTDIV ['dtc', 'ofc']
+H (232, '0xa038', '0x0', 0, 0, 0, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 13, 0], 'pwm': 4, 'brk': 14404, 'ofc': 14}, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 13, 0], 'pwm': 4, 'brk': 14404, 'ofc': 14})
+H (233, '0xd049', '0xc4b909b7', 0, 1, 1, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 14, 0], 'pwm': 4, 'brk': 14404, 'ofc': 14}, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 14, 0], 'pwm': 4, 'brk': 14404, 'ofc': 14})
+H (234, '0x701c', '0x3', 1, 1, 1, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 14, 0], 'pwm': 4, 'brk': 14404, 'ofc': 14}, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 14, 0], 'pwm': 4, 'brk': 14404, 'ofc': 14})
+H (235, '0xd03c', '0x0', 0, 0, 0, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 14, 0], 'pwm': 4, 'brk': 14404, 'ofc': 14}, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 14, 0], 'pwm': 4, 'brk': 14404, 'ofc': 14})
+H (236, '0x2e', '0x14a8', 1, 1, 1, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 14, 0], 'pwm': 4, 'brk': 5280, 'ofc': 14}, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 14, 0], 'pwm': 4, 'brk': 5280, 'ofc': 14})
+H (237, '0x402c', '0x186c', 1, 1, 1, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [5, 0, 5, 0], 'pwm': 8, 'brk': 6244, 'ofc': 5}, {'ctrl': 1968, 'cnt': 1, 'stat': 1541, 'pcnt': 0, 'psca': 4, 'arra': 15, 'rcnt': 2, 'ref': [1, 0, 1, 0], 'ocma': [2, 6, 6, 4], 'pola': [1, 1, 1, 1], 'ccra': [5, 5, 5, 3], 'dtc': [14, 0, 14, 0], 'pwm': 8, 'brk': 6244, 'ofc': 14})
+  2413.00ns WARNING  cocotb.regression                  test_dut.random_timebase_compare_and_bus failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 379, in random_timebase_compare_and_bus
+                                                            assert int(dut.pwm_o.value) == pwm, ("pwm", cycle, hex(addr), pwm)
+                                                        AssertionError: ('pwm', 238, '0xe039', 13)
+                                                        assert 4 == 13
+                                                         +  where 4 = int(LogicArray('0100', Range(3, 'downto', 0)))
+                                                         +    where LogicArray('0100', Range(3, 'downto', 0)) = PackedObject(gen_timer.pwm_o).value
+                                                         +      where PackedObject(gen_timer.pwm_o) = HierarchyObject(gen_timer with definition gen_timer (at /w/design.v)).pwm_o
+  2413.00ns INFO     cocotb.regression                  running test_dut.capture_fifo_and_flags (2/7)
+  3679.00ns INFO     cocotb.regression                  test_dut.capture_fifo_and_flags passed
+  3679.00ns INFO     cocotb.regression                  running test_dut.capture_tags_and_restart (3/7)
+  3872.00ns INFO     cocotb.regression                  test_dut.capture_tags_and_restart passed
+  3872.00ns INFO     cocotb.regression                  running test_dut.input_filter_and_trigger_monitor (4/7)
+ 48895.00ns INFO     cocotb.regression                  test_dut.input_filter_and_trigger_monitor passed
+ 48895.00ns INFO     cocotb.regression                  running test_dut.lock_protection (5/7)
+ 49384.00ns INFO     cocotb.regression                  test_dut.lock_protection passed
+ 49384.00ns INFO     cocotb.regression                  running test_dut.watchdog_and_interrupt_modes (6/7)
+ 49747.00ns INFO     cocotb.regression                  test_dut.watchdog_and_interrupt_modes passed
+ 49747.00ns INFO     cocotb.regression                  running test_dut.asynchronous_reset_and_apb_qualification (7/7)
+ 49916.01ns INFO     cocotb.regression                  test_dut.asynchronous_reset_and_apb_qualification passed
+ 49916.01ns INFO     cocotb.regression                  ***********************************************************************************************************
+                                                        ** TEST                                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************************
+                                                        ** test_dut.random_timebase_compare_and_bus            FAIL        2413.00           0.03      96353.31  **
+                                                        ** test_dut.capture_fifo_and_flags                     PASS        1266.00           0.01     235964.76  **
+                                                        ** test_dut.capture_tags_and_restart                   PASS         193.00           0.00     222863.74  **
+                                                        ** test_dut.input_filter_and_trigger_monitor           PASS       45023.00           0.18     251933.95  **
+                                                        ** test_dut.lock_protection                            PASS         489.00           0.00     234476.14  **
+                                                        ** test_dut.watchdog_and_interrupt_modes               PASS         363.00           0.00     249434.48  **
+                                                        ** test_dut.asynchronous_reset_and_apb_qualification   PASS         169.00           0.00     238939.50  **
+                                                        ***********************************************************************************************************
+                                                        ** TESTS=7 PASS=6 FAIL=1 SKIP=0                                   49916.01           0.22     231636.82  **
+                                                        ***********************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

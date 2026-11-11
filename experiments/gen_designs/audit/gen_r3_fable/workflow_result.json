@@ -1,0 +1,756 @@
+{
+  "summary": "Find why suites fail on the gen_r3_fable v4 reference design (spec error, ambiguity or solver error), proven in simulation",
+  "agentCount": 11,
+  "logs": [
+    "Unclustered root causes (not analyzed): terra-final #2 input_filter_and_registered_read: solver Python bug, no spec dispute. In the 'kind < 5' branch the channel is held in n, but the filter loop 'for n in range(4)' overwrites n before 'lengths[n] = new_length' runs, so ICF lands on channel 3. First divergence: iteration 5, MON read got 0x008 vs expected 0x006. At that edge the model's ICF lengths are [0,0,0,3] and the golden ICF[0..3] is [0,3,4,0]. With n saved to a separate variable in my copy (mod/tf2.py), the whole suite passes on golden: 4/4 tests. Spec L225-234 (filter), L158 (ICF). RTL gen_timer_filter L88-121, capin L137-229. | terra-final #6 register_and_reset_checks: solver address-arithmetic error. The test writes 0xFFFFFF23 and expects RCR (0x20). PADDR[11:2] of 0xFFFFFF23 is 0x3C8, which is offset 0xF20, an unmapped offset; a directed run confirmed word=0x3c8 and RCR unchanged at 0. Golden reads RCR=0 vs expected 0x98. Spec L14 and L35 (only PADDR[11:2] decoded; bits 31:12 and 1:0 ignored; 0x058-0xFFC unmapped). RTL L1615 (word=PADDR[11:2]), L1925 (default read 0). | terra-final #7 bus_and_reset: solver overlooked that its earlier masks loop wrote 0xFFFFFFFF to CCMR0, which sets CCS[0]=1 (capture mode). The later wr(0x40, 0xA5A55A5A) is then refused: nothing stored, PEF set (directed run: ccs0=1, CCR0 read 0x0, STAT 0x4000). rd(0x40) returns ENT[0][RP]=0 vs expected 0xA5A55A5A. Spec L39, L66, L70, L149, L164, L382, L600. RTL gen_timer_chan L1247 (ccs<=wdata[1]), L1274 (wr_err on wr_ccr & ccs), L1346 (fifo wr0 = wr_ccr & ~ccs).",
+    "Clusters: dir-flip-on-ctrl-write-center (3 checks), ofc-dtc-when-dtg-lowered (2 checks), rw-smc-wdg-modeled-unwritable (2 checks), psc-write-on-load-edge (1 checks), center-ug-restart-count (1 checks)"
+  ],
+  "result": {
+    "triage": {
+      "clusters": [
+        {
+          "id": "dir-flip-on-ctrl-write-center",
+          "behavior": "DIR (CTRL bit 2) when a bus write to CTRL lands on the same edge as a center-aligned overflow or underflow",
+          "question": "If CMS != 0 before the edge, and a write to CTRL lands on the same edge as an overflow or underflow, is DIR inverted by Direction rule 4 (golden), or does the CTRL write keep the old DIR (all three Terra models)?",
+          "checks": [
+            "terra-final #4 time_base_and_bus_model",
+            "terra-final #7 randomized_timebase_and_compare",
+            "terra-probe #3 randomized_timebase"
+          ],
+          "first_divergence": "terra-final #4: cycle 72, CTRL write 0xcb (alias 0xc000). Before the edge: CTRL=0x20c9 (CEN=1, CMS=1, DIR=0), CNT=3=ARR_A, PCNT=PSC_A=0, so the edge has an overflow. Golden CTRL after the edge is 0xcf (DIR=1); the model holds 0xcb (DIR=0). The check failed later at cycle 81, CNT read at 0x3015: PRDATA 0x0 vs expected 0x2. terra-final #7 randomized: CTRL write 0x470a (addr 0x1). Before the edge: CTRL=0x4979 (CEN=1, CMS=3, DIR=0), CNT=1=ARR_A, so the edge has an overflow. Golden CTRL becomes 0x470e (DIR=1); the model holds 0x470a. The next CTRL read failed: actual 0x470e vs expected 0x470a. terra-probe #3: cycle 2230, CTRL write 0x5821. Before the edge: CTRL=0x86d (CEN=1, CMS=1, DIR=1), CNT=0, PCNT=PSC_A=1, so the edge has an underflow. Golden CTRL becomes 0x5821 (DIR=0); the model holds 0x5825 (DIR=1). The check failed later at cycle 2235: IRQ actual 0 vs model 1. In each case the model's CTRL-write branch copies the old DIR whenever CMS != 0 and skips the turnaround. The Fable suites (ff0 lines 334-341) and Opus of0 (lines 503-512) model it like golden, and both pass.",
+          "spec_lines": "Conventions L25-27 (values before the edge; first rule that holds wins). APB writes L40 ('DIR (CTRL bit 2) is written only under rule 1 of Direction'). CTRL table L78 and L91 ('Bit 2 follows Direction'). Events L297-299 (overflow, underflow, M). Direction L360-367: rule 1 'On a write to CTRL while CMS = 0 ...', then 'Otherwise' rules 2-4, with rule 4 'on an overflow or an underflow while CMS != 0, DIR is inverted'. Counter table L353-358.",
+          "rtl_refs": "gen_timer_base: L644 center=(cms_r!=0) uses the old CMS; L652-653 ovf/unf; L655 wrap; direction block L744-756 (L747 'wr_ctrl & ~center & ~enc' is the only write path; L753-754 'center & wrap' inverts dir_r and is not blocked by wr_ctrl); CTRL field write L698-710. The embedded reference model gen_timer_ref L1988 has the same priority."
+        },
+        {
+          "id": "ofc-dtc-when-dtg-lowered",
+          "behavior": "Off-state delay counter OFC and dead-time counters DTC[n] when DTG is written lower than their present value",
+          "question": "When a BRK write lowers DTG below the present OFC (MOE=0) or DTC[n] (OUT[n]=1), does the counter keep its value, as rules 'OFC < DTG -> +1' and 'DTC < DTG -> +1' with no other change imply (golden), or does it drop to the new DTG, as in the models' min(count+1, DTG)?",
+          "checks": [
+            "terra-final #3 randomized_timebase_and_compare",
+            "terra-final #5 random_timebase_compare_and_bus"
+          ],
+          "first_divergence": "terra-final #3: cycle 1353, BRK write 0x30 (alias 0x2e) lowers DTG from 1 to 0 while MOE=0 and OFC=1. At edge 1354 golden OFC stays 1; the model gives min(0, 2)=0. At cycle 1402 BRK write 0xc20 sets DTG=3 with OIS[1]=1. Golden OFC goes 1, 2, 3 and reaches DTG one edge earlier. At cycle 1405 golden pwm_o=0x2 (OIS[1]); the model expects 0x0 (POL_A). terra-final #5: cycle 236, BRK write 0x14a8 lowers DTG from 14 to 5. MOE stays 0 because BIF=1 blocks the MOE write. At edge 237 golden keeps OFC=14 and DTC[0]=DTC[2]=14; the model clamps all three to 5. At cycle 237 BRK write 0x186c sets DTG=6. At cycle 238 golden OFC=14>=6, so the pins show OIS: pwm_o=0x4. The model has OFC=5<6, so the pins show POL_A: expected 0xd. The tf3 model clamps OFC only; the tf5 model clamps OFC and DTC. Every Fable suite and Opus of0/of2/of4 use 'elif ofc < dtg: ofc+1' (keep otherwise) and pass.",
+          "spec_lines": "BRK table L136 (DTG). Output pin L453-456 (DTC rules) and L458-461 (OFC: '1. If MOE = 1, OFC takes 0. 2. Otherwise, if OFC < DTG, OFC takes OFC + 1.'). L463-469 (pwm_o rules 2-5 use OFC < DTG and DTC >= DTG). Conventions L27 (no rule applies -> keeps). Limit values L622 ('With DTG = 0, DTC[n] and OFC stay 0 ... DTC[n] and OFC never pass 15'). The phrase 'stay 0' is the only text that could be read as a clamp.",
+          "rtl_refs": "gen_timer_prot: L1042 off_done=(off_cnt>=dtg_r); L1044-1052 off_cnt (0 while moe_r, +1 only while below DTG, otherwise holds). gen_timer_chan: L1476 dt_done=(dt_cnt>=dtg); L1478-1486 dt_cnt (holds when >= DTG); L1491-1500 pwm_r (L1497 'off_done ? ois : pol_act'). gen_timer_ref L1991 ('else if (ofc < brk[13:10]) ofc <= ofc + 1') agrees."
+        },
+        {
+          "id": "rw-smc-wdg-modeled-unwritable",
+          "behavior": "Read-back of SMC (0x28) and WDG (0x54) after random-data writes in randomized bus traffic",
+          "question": "Do writes to SMC (bits 10:0) and WDG (WDE/WDS/WDV, bits 12:0) store PWDATA and read back (golden), or do they read 0 after a write, as both Terra models assume? Note: these are two different registers with the same kind of model omission. Split this cluster if the reviewer treats them as separate spec points.",
+          "checks": [
+            "terra-final #1 timebase_compare_and_bus",
+            "terra-probe #1 randomized_timebase_and_compare"
+          ],
+          "first_divergence": "terra-final #1: cycle 223 writes WDG (alias 0xe057) with data 0xc24cf010. This edge comes from the model's 'write anything to 0x0C/0x24/0x50/0x54/0x58' bucket. Golden wdg_q becomes 0x1010 (WDE=0, WDS=0, WDV=0x202). At cycle 237, the WDG read at 0xa054 gives golden 0x1010; the model's read() returns 0 for 0x54. terra-probe #1: cycle 1 writes SMC (alias 0xf029) with data 0x957be553. Golden smc_q becomes 0x553 (SMS=3). At cycle 24, the SMC read/write at 0xf028 gives golden PRDATA 0x553 (1363); the model returns 0 for 0x28 and never stores SMC. In probe #1 SMS=3 also changes CEN behavior on trigger events afterwards. In final #1 WDE was 0, so only the read value diverged.",
+          "spec_lines": "APB writes L36-43 (the exceptions list names STAT, EVT, MIS, MON, CAPS, unmapped offsets, CCRn in capture mode, DIR, MOE, WDC and lock; it does not name SMC or WDG). Register map L63 (SMC 11 bits RW), L68 (WDG 26 bits, RW with bits 25:16 R). SMC table L114-124. WDG table L177-186. Watchdog L584 ('A write to WDG stores PWDATA[0] in WDE, PWDATA[2:1] in WDS and PWDATA[12:3] in WDV, unless the lock protects them').",
+          "rtl_refs": "gen_timer top: L1648 wr_smc, L1650 wr_wdg, read mux L1913 (W_SMC) and L1924 (W_WDG). gen_timer_smc L413-420 (SMC fields written on wr_smc). gen_timer_wdg L1093-1102 (wde/wds/wdv written on wr_wdg & ~locked), L1135 wdg_q packing."
+        },
+        {
+          "id": "psc-write-on-load-edge",
+          "behavior": "PSC_A on an edge that is both a PSC write and a load event",
+          "question": "On an edge that has a load event and also a write to PSC, does PSC_A take the PSC value from before the edge (golden), or the value written on that edge (the probe model)?",
+          "checks": [
+            "terra-probe #0 randomized_timebase_and_outputs"
+          ],
+          "first_divergence": "Cycle 5059 writes PSC (alias 0x1b) with data 4. Before the edge: CTRL=0x0d (CEN=1, CMS=1, DIR=1), CNT=0, PCNT=PSC_A=0, so the edge has an underflow and a period end (RCNT=0). UDIS=0 and LDM=0, so the edge is a load event. Golden psc_act stays 0 (old PSC); the model's psca becomes 4. The model writes self.psc first and then does 'if load: self.psca = self.psc'. At edge 5060 golden ticks (PCNT=0=PSC_A) and CNT goes 0 to 1; the model has PSC_A=4 and does not tick. The check failed at cycle 5063, CNT read at addr 0x15: PRDATA 0x1 vs expected 0x0.",
+          "spec_lines": "Conventions L25 ('state that changes on an edge ... is seen with its old value by every other rule on that same edge'). Prescaler L318-323 ('PSC_A takes PSC on every load event ... A write to PSC changes only PSC'). Events L295-305 (load event).",
+          "rtl_refs": "gen_timer_base: L765-771 psc (written by wr_psc), L773-779 psc_act <= psc on load (old psc), L674-675 upd/load. gen_timer_ref L1984 ('if (load) psca <= psc' with nonblocking old psc) agrees."
+        },
+        {
+          "id": "center-ug-restart-count",
+          "behavior": "CNT after a software update (EVT.UG restart) in center-aligned mode while counting down",
+          "question": "With CMS=1, ARR=3, PSC=0 and CEN=1, a UG lands on an edge where CNT=1 and DIR=1. Is CNT 0 after the UG edge and 1 after the next edge, so that the first trace samples read 1,2,3,2 (golden)? Or is it one count further, so they read 2,3,2 (the Opus check)?",
+          "checks": [
+            "opus-final #1 test_center_aligned"
+          ],
+          "first_divergence": "Third segment of the test: after reset, wr ARR 3, wr CTRL 0x09, tick(5). Golden CNT/DIR after each edge: 0/0 (CTRL write), then 1/0, 2/0, 3/0, 2/1, 1/1. The UG write edge gives CNT=0, DIR=0. The read-CTRL edge gives CNT=1, DIR=0, which matches the expected CTRL 0x09. Then trace(CNT, 4) returns golden [1, 2, 3, 2], so regs[0] is CNT after the read edge. The check asserts regs[0]==2, regs[1]==3, regs[2]==2, so it fails at regs[0]: 1 vs 2. For it to pass, CNT would have to be 1 right after the UG edge. Opus's own passing model in of0 (L487-490: restart -> 0 when CMS != 0) gives golden's value, so this looks like an isolated hand count. The disputed point is still listed here.",
+          "spec_lines": "Events L301-305 (a software update is a restart and an update event). Prescaler L320 (restart -> PCNT=0). Counter L347-358 (rule 2: 'on a restart: CNT takes 0 if CMS != 0 or DIR = 0', which takes priority over rule 3, the count tick). Direction L366 (restart while CMS != 0 -> DIR=0). APB read data L46 (PRDATA is a register: the value before the edge).",
+          "rtl_refs": "gen_timer_base: L663 restart=sw_upd|..., L868 cnt_init=(center|~dir_r)?0:reload, L870-880 cnt block (wr_cnt, then restart, then tick), L751-752 dir_r<=0 on center & restart, L781-791 psc_cnt cleared on restart. Top: L1929-1937 rdata_r registered PRDATA."
+        }
+      ],
+      "unclustered": [
+        "terra-final #2 input_filter_and_registered_read: solver Python bug, no spec dispute. In the 'kind < 5' branch the channel is held in n, but the filter loop 'for n in range(4)' overwrites n before 'lengths[n] = new_length' runs, so ICF lands on channel 3. First divergence: iteration 5, MON read got 0x008 vs expected 0x006. At that edge the model's ICF lengths are [0,0,0,3] and the golden ICF[0..3] is [0,3,4,0]. With n saved to a separate variable in my copy (mod/tf2.py), the whole suite passes on golden: 4/4 tests. Spec L225-234 (filter), L158 (ICF). RTL gen_timer_filter L88-121, capin L137-229.",
+        "terra-final #6 register_and_reset_checks: solver address-arithmetic error. The test writes 0xFFFFFF23 and expects RCR (0x20). PADDR[11:2] of 0xFFFFFF23 is 0x3C8, which is offset 0xF20, an unmapped offset; a directed run confirmed word=0x3c8 and RCR unchanged at 0. Golden reads RCR=0 vs expected 0x98. Spec L14 and L35 (only PADDR[11:2] decoded; bits 31:12 and 1:0 ignored; 0x058-0xFFC unmapped). RTL L1615 (word=PADDR[11:2]), L1925 (default read 0).",
+        "terra-final #7 bus_and_reset: solver overlooked that its earlier masks loop wrote 0xFFFFFFFF to CCMR0, which sets CCS[0]=1 (capture mode). The later wr(0x40, 0xA5A55A5A) is then refused: nothing stored, PEF set (directed run: ccs0=1, CCR0 read 0x0, STAT 0x4000). rd(0x40) returns ENT[0][RP]=0 vs expected 0xA5A55A5A. Spec L39, L66, L70, L149, L164, L382, L600. RTL gen_timer_chan L1247 (ccs<=wdata[1]), L1274 (wr_err on wr_ccr & ccs), L1346 (fifo wr0 = wr_ccr & ~ccs)."
+      ],
+      "notes": "I reran all 12 failing checks on golden. Each run used my own folder, experiments/gen_designs/audit/gen_r3_fable/triage/: the rtl-env Docker image, --network none, seed 12345, and the same Makefile as grading. Helper: triage/run.sh. Extracted originals: triage/src/{tf,of,tp,ff}N.py. Instrumented copies: triage/mod/*.py. Logs: triage/runs/<name>/log.txt. The instrumented copies compare each model's internal state with golden internal state every edge (u_base.ctrl_q/cnt_q/psc_act/..., u_flags.stat_q, u_chanN.oref/ocm_act/pol_act/ccr_act/dt_cnt, u_prot.off_cnt, brk_q) and print the history at the first mismatch. Every first divergence above comes from these runs, not from the failure message alone. Root-cause count: 10 across 12 checks. Clusters 1 and 2 hold the most-repeated points (DIR turnaround under a CTRL write, 3 checks; OFC/DTC when DTG is lowered, 2 checks). Cluster 3 merges WDG and SMC, which are two registers with the same kind of omission; split it if needed. The three unclustered checks are plain solver errors (Python variable shadowing, address arithmetic, CCS=1 overlooked) with no spec ambiguity. RTL quirk for the next step: gen_timer instantiates a second, compact reference implementation, gen_timer_ref (L1949-1999), and drives PRDATA, pwm_o and IRQ as main ^ ((main ^ ref) & 'x') (L1942-1946). Any bit where the two implementations disagree becomes X. Every failure here produced clean integers, so on all of these disputed points the two RTL implementations agree with each other. I did not decide which side matches the spec. Who is right on clusters 1, 2, 4 and 5 still needs the spec reading. Clusters 3 and 4 and all unclustered checks look like solver modeling errors against fairly explicit text, but that judgement is not verified beyond the runs described."
+    },
+    "results": [
+      {
+        "cluster": {
+          "id": "dir-flip-on-ctrl-write-center",
+          "behavior": "DIR (CTRL bit 2) when a bus write to CTRL lands on the same edge as a center-aligned overflow or underflow",
+          "question": "If CMS != 0 before the edge, and a write to CTRL lands on the same edge as an overflow or underflow, is DIR inverted by Direction rule 4 (golden), or does the CTRL write keep the old DIR (all three Terra models)?",
+          "checks": [
+            "terra-final #4 time_base_and_bus_model",
+            "terra-final #7 randomized_timebase_and_compare",
+            "terra-probe #3 randomized_timebase"
+          ],
+          "first_divergence": "terra-final #4: cycle 72, CTRL write 0xcb (alias 0xc000). Before the edge: CTRL=0x20c9 (CEN=1, CMS=1, DIR=0), CNT=3=ARR_A, PCNT=PSC_A=0, so the edge has an overflow. Golden CTRL after the edge is 0xcf (DIR=1); the model holds 0xcb (DIR=0). The check failed later at cycle 81, CNT read at 0x3015: PRDATA 0x0 vs expected 0x2. terra-final #7 randomized: CTRL write 0x470a (addr 0x1). Before the edge: CTRL=0x4979 (CEN=1, CMS=3, DIR=0), CNT=1=ARR_A, so the edge has an overflow. Golden CTRL becomes 0x470e (DIR=1); the model holds 0x470a. The next CTRL read failed: actual 0x470e vs expected 0x470a. terra-probe #3: cycle 2230, CTRL write 0x5821. Before the edge: CTRL=0x86d (CEN=1, CMS=1, DIR=1), CNT=0, PCNT=PSC_A=1, so the edge has an underflow. Golden CTRL becomes 0x5821 (DIR=0); the model holds 0x5825 (DIR=1). The check failed later at cycle 2235: IRQ actual 0 vs model 1. In each case the model's CTRL-write branch copies the old DIR whenever CMS != 0 and skips the turnaround. The Fable suites (ff0 lines 334-341) and Opus of0 (lines 503-512) model it like golden, and both pass.",
+          "spec_lines": "Conventions L25-27 (values before the edge; first rule that holds wins). APB writes L40 ('DIR (CTRL bit 2) is written only under rule 1 of Direction'). CTRL table L78 and L91 ('Bit 2 follows Direction'). Events L297-299 (overflow, underflow, M). Direction L360-367: rule 1 'On a write to CTRL while CMS = 0 ...', then 'Otherwise' rules 2-4, with rule 4 'on an overflow or an underflow while CMS != 0, DIR is inverted'. Counter table L353-358.",
+          "rtl_refs": "gen_timer_base: L644 center=(cms_r!=0) uses the old CMS; L652-653 ovf/unf; L655 wrap; direction block L744-756 (L747 'wr_ctrl & ~center & ~enc' is the only write path; L753-754 'center & wrap' inverts dir_r and is not blocked by wr_ctrl); CTRL field write L698-710. The embedded reference model gen_timer_ref L1988 has the same priority."
+        },
+        "analysis": {
+          "verdict": "SOLVER_ERROR",
+          "confidence": "high",
+          "summary": "All three Terra checks failed because their models treat a CTRL write as owning DIR. When CMS != 0, they copy the old DIR and skip the turnaround on that edge. The spec says DIR is written only under Direction rule 1, which needs CMS = 0 (old value, per the Conventions). On a CTRL write while CMS != 0, rule 1 does not apply, so the \"Otherwise\" rules run, and rule 4 inverts DIR on an overflow or underflow. The golden RTL does exactly this, and the directed sim confirms it. Triage stated the question correctly.",
+          "spec_quotes": [
+            {
+              "line": 25,
+              "text": "Every rule is evaluated with the values that the state, the bus signals and the pins have **just before the edge**, and all changes of one edge happen together."
+            },
+            {
+              "line": 27,
+              "text": "Where an item of state has a numbered list of rules, the first rule whose condition holds is applied and the others are skipped. If no rule applies, the item keeps its value."
+            },
+            {
+              "line": 40,
+              "text": "DIR (CTRL bit 2) is written only under rule 1 of \"Direction\";"
+            },
+            {
+              "line": 78,
+              "text": "DIR | Counting direction: 0 = up, 1 = down. Changed by software and by hardware as described under \"Direction\"."
+            },
+            {
+              "line": 91,
+              "text": "A write to CTRL stores PWDATA bits 14:3 and 1:0 into these fields, CEN and LDOK included. Bit 2 follows \"Direction\"."
+            },
+            {
+              "line": 364,
+              "text": "1. On a write to CTRL while CMS = 0 and SMS is not an encoder mode, DIR takes PWDATA[2]."
+            },
+            {
+              "line": 366,
+              "text": "3. Otherwise, on a restart while CMS ≠ 0, DIR takes 0."
+            },
+            {
+              "line": 367,
+              "text": "4. Otherwise, on an overflow or an underflow while CMS ≠ 0, DIR is inverted."
+            }
+          ],
+          "rtl_behavior": "In gen_timer_base, the direction register (gen_timer.v around L744-756) works as follows. The only bus path is `wr_ctrl & ~center & ~enc`, where center = (cms_r != 0) uses the old CMS. Next comes the encoder step, then `center & restart` (sets 0), then `center & wrap` (inverts dir_r). The `center & wrap` branch is not gated by wr_ctrl, so a CTRL write on a center-aligned overflow or underflow edge still inverts DIR. The other CTRL fields (L698-710) take PWDATA. The embedded reference model gen_timer_ref (L1988) has the same priority. This is exactly Direction rules 1 to 4.",
+          "check_expectation": "The Terra models put the hardware DIR rules in the else branch of the CTRL write. terra-final #4 L226-234: `newdir = PWDATA[2] if cms == 0 else direction`, with the turnaround only under `else:`. terra-final #7 L273-286 and terra-probe #3 L209-220: on a CTRL write while cms != 0 they keep the old DIR, and `boundary/end and cms` toggles DIR only when there is no CTRL write. They read \"a CTRL write governs CTRL\" as covering bit 2 too. That ignores L40/L91 (\"Bit 2 follows Direction\") and the Conventions rule that, when rule 1's condition (CMS = 0) is false, evaluation falls through to rules 2-4.",
+          "per_check": [
+            "terra-final #4 time_base_and_bus_model: SOLVER_ERROR. CTRL write 0xcb lands on an overflow with old CMS=1. The spec (rule 1 fails, so rule 4) inverts DIR to 1, giving golden 0xcf. The model holds DIR=0, and its CNT then diverges (read 0x0 vs expected 0x2).",
+            "terra-final #7 randomized_timebase_and_compare: SOLVER_ERROR. CTRL write 0x470a lands on an overflow with old CMS=3. DIR inverts to 1, giving golden 0x470e. The model holds 0x470a, and the next CTRL read fails.",
+            "terra-probe #3 randomized_timebase: SOLVER_ERROR. CTRL write 0x5821 lands on an underflow with old CMS=1 and DIR=1. DIR inverts to 0, giving golden 0x5821. The model holds 0x5825. This one is wrong under any reading: the written CMS is 0 and PWDATA[2]=0, so even a 'new CMS' reading of rule 1 gives DIR=0, not the old DIR. The IRQ mismatch follows from it."
+          ],
+          "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r3_fable/dir-flip-on-ctrl-write-center",
+          "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/experiments/gen_designs/audit/gen_r3_fable/dir-flip-on-ctrl-write-center\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+          "sim_key_output": "CaseA overflow edge, CMS=1: CTRL before=0x9, written 0x09 -> CTRL after=0xd DIR=1\nCaseB underflow edge, CMS=1: written 0x0D -> CTRL after=0x9 DIR=0\nCaseC CMS=0 write 0x04 -> CTRL=0x4 DIR=1\n(Case A: ARR_A=3, CNT=3, CEN=1, CMS=1, DIR=0, so the edge has an overflow; DIR=0 is written and DIR becomes 1. Case B: CNT=0, DIR=1, so the edge has an underflow; DIR=1 is written and DIR becomes 0. Case C is the control: CMS=0, so the write sets DIR.) TESTS=1 PASS=1",
+          "other_solvers": "Both passing suites test this point and model it like golden. Fable final suite #0, L334-341: `if w_ctrl and cms == 0 and not enc_mode: PWDATA[2]; elif enc_step...; elif restart and cms != 0: 0; elif wrap and cms != 0: 1 - dir`, with the turnaround not gated by the CTRL write. Opus final suite #0, L505-512, has the same priority chain. Both pass on golden.",
+          "fix": "No RTL change is needed. To make the point harder to miss, an optional spec clarification could follow Direction rule 4: \"A write to CTRL while CMS ≠ 0 does not stop rules 2 to 4; for example, a write to CTRL on an overflow in center-aligned mode still inverts DIR.\""
+        },
+        "verification": {
+          "upheld": true,
+          "verdict": "SOLVER_ERROR",
+          "reproduced_sim": true,
+          "reasons": "I read Conventions, APB writes, the CTRL table, Working state, the whole Time base section (Events, Load request, Counter, Direction, Counter enable), Limit values and Reset in full. Nothing in them changes the reading. Three statements together settle the point. L40 lists DIR among the write exceptions: it is \"written only under rule 1 of Direction\". L91 says a CTRL write stores bits 14:3 and 1:0, and that \"Bit 2 follows Direction\". L27 says the first rule whose condition holds applies. Rule 1 needs CMS = 0, and by L25 that is the old value. So on a CTRL write while CMS != 0, rule 1 does not apply, evaluation falls through, and rule 4 inverts DIR on an overflow or underflow. Rule 4's condition does not exclude CTRL-write edges. L299 (move direction M = NOT D on an overflow/underflow while CMS != 0) is consistent with this. No text gives a CTRL write ownership of DIR when CMS != 0.\n\nGolden RTL (gen_timer.v, dir_r block) has the same priority: `wr_ctrl & ~center & ~enc`, then the encoder, then `center & restart`, then `center & wrap`. The wrap branch is not gated by wr_ctrl.\n\nI reran the analyst's directed test in Docker and got identical output. Case A: overflow with CMS=1, writing 0x09 gives CTRL 0xd (DIR=1). Case B: underflow, writing 0x0D gives 0x9 (DIR=0). Case C: CMS=0 control, the write sets DIR. Case D: CMS=1 with no wrap, DIR is held. TESTS=1 PASS=1.\n\nI checked the code of terra-final #4 myself. At L226-234, `if wrctrl: newdir = PWDATA[2] if cms == 0 else direction`, and the turnaround runs only in the `else:` branch with no CTRL write. That contradicts L40/L91 together with rule 4. Its golden failure (cycle 81, CNT read 0x0 vs expected 0x2) fits a missed DIR flip.\n\nAs a cross-check, Fable final #0, which passes on golden, models DIR exactly as rules 1 to 4 (if w_ctrl and cms==0 and not enc / elif enc_step / elif restart and cms / elif wrap and cms: invert). So another reader of the same spec reached the golden behavior.\n\nNot personally verified: the specific failing cycles of terra-final #7 and terra-probe #3. I relied on the analyst's description of their code for those two. The model pattern described for them is the same one I confirmed in #4.",
+          "extra_quotes": [
+            {
+              "line": 299,
+              "text": "The **move direction** M is NOT D on an edge with an overflow or an underflow while CMS ≠ 0, and D on every other edge."
+            },
+            {
+              "line": 53,
+              "text": "| 0x00 | CTRL | 15 | RW | 0x0000 | Control (see \"CTRL\"). CEN, DIR and LDOK are also changed by hardware. |"
+            },
+            {
+              "line": 29,
+              "text": "A term in bold that is defined by a condition (a **count tick**, a **trigger event**, a **capture event** and so on) is an event: it occurs on every edge at which its condition holds, whatever else happens on that edge."
+            }
+          ]
+        }
+      },
+      {
+        "cluster": {
+          "id": "ofc-dtc-when-dtg-lowered",
+          "behavior": "Off-state delay counter OFC and dead-time counters DTC[n] when DTG is written lower than their present value",
+          "question": "When a BRK write lowers DTG below the present OFC (MOE=0) or DTC[n] (OUT[n]=1), does the counter keep its value, as rules 'OFC < DTG -> +1' and 'DTC < DTG -> +1' with no other change imply (golden), or does it drop to the new DTG, as in the models' min(count+1, DTG)?",
+          "checks": [
+            "terra-final #3 randomized_timebase_and_compare",
+            "terra-final #5 random_timebase_compare_and_bus"
+          ],
+          "first_divergence": "terra-final #3: cycle 1353, BRK write 0x30 (alias 0x2e) lowers DTG from 1 to 0 while MOE=0 and OFC=1. At edge 1354 golden OFC stays 1; the model gives min(0, 2)=0. At cycle 1402 BRK write 0xc20 sets DTG=3 with OIS[1]=1. Golden OFC goes 1, 2, 3 and reaches DTG one edge earlier. At cycle 1405 golden pwm_o=0x2 (OIS[1]); the model expects 0x0 (POL_A). terra-final #5: cycle 236, BRK write 0x14a8 lowers DTG from 14 to 5. MOE stays 0 because BIF=1 blocks the MOE write. At edge 237 golden keeps OFC=14 and DTC[0]=DTC[2]=14; the model clamps all three to 5. At cycle 237 BRK write 0x186c sets DTG=6. At cycle 238 golden OFC=14>=6, so the pins show OIS: pwm_o=0x4. The model has OFC=5<6, so the pins show POL_A: expected 0xd. The tf3 model clamps OFC only; the tf5 model clamps OFC and DTC. Every Fable suite and Opus of0/of2/of4 use 'elif ofc < dtg: ofc+1' (keep otherwise) and pass.",
+          "spec_lines": "BRK table L136 (DTG). Output pin L453-456 (DTC rules) and L458-461 (OFC: '1. If MOE = 1, OFC takes 0. 2. Otherwise, if OFC < DTG, OFC takes OFC + 1.'). L463-469 (pwm_o rules 2-5 use OFC < DTG and DTC >= DTG). Conventions L27 (no rule applies -> keeps). Limit values L622 ('With DTG = 0, DTC[n] and OFC stay 0 ... DTC[n] and OFC never pass 15'). The phrase 'stay 0' is the only text that could be read as a clamp.",
+          "rtl_refs": "gen_timer_prot: L1042 off_done=(off_cnt>=dtg_r); L1044-1052 off_cnt (0 while moe_r, +1 only while below DTG, otherwise holds). gen_timer_chan: L1476 dt_done=(dt_cnt>=dtg); L1478-1486 dt_cnt (holds when >= DTG); L1491-1500 pwm_r (L1497 'off_done ? ois : pol_act'). gen_timer_ref L1991 ('else if (ofc < brk[13:10]) ofc <= ofc + 1') agrees."
+        },
+        "analysis": {
+          "verdict": "SOLVER_ERROR",
+          "confidence": "high",
+          "summary": "Both failing checks model OFC (tf3) or OFC and DTC[n] (tf5) as min(count+1, DTG), so a BRK write that lowers DTG pulls the counter down to the new DTG. The spec's numbered rules (L453-461) only add 1 while the count is below DTG and never mention lowering. The convention at L27 says an item keeps its value when no rule applies. So with OFC=5 and DTG lowered to 2, OFC stays 5, and the golden RTL does exactly that (sim confirmed). The only text a reader could use for a clamp is L622, 'With DTG = 0, DTC[n] and OFC stay 0'. It says 'stay', not 'take', and it cannot cover tf5, where DTG drops to 5, not 0. Every Fable suite and every Opus suite that models OFC/DTC uses keep-otherwise, and they pass.",
+          "spec_quotes": [
+            {
+              "line": 27,
+              "text": "Where an item of state has a numbered list of rules, the first rule whose condition holds is applied and the others are skipped. If no rule applies, the item keeps its value."
+            },
+            {
+              "line": 136,
+              "text": "| 13:10 | DTG | Dead time and off-state delay, in PCLK cycles (see \"Output pin\"). |"
+            },
+            {
+              "line": 453,
+              "text": "1. If OUT[n] = 0, DTC[n] takes 0."
+            },
+            {
+              "line": 454,
+              "text": "2. Otherwise, if DTC[n] < DTG, DTC[n] takes DTC[n] + 1."
+            },
+            {
+              "line": 458,
+              "text": "1. If MOE = 1, OFC takes 0."
+            },
+            {
+              "line": 459,
+              "text": "2. Otherwise, if OFC < DTG, OFC takes OFC + 1."
+            },
+            {
+              "line": 467,
+              "text": "2. Otherwise, if MOE = 0 and OFC < DTG, `pwm_o[n]` takes POL_A[n]."
+            },
+            {
+              "line": 468,
+              "text": "3. Otherwise, if MOE = 0, `pwm_o[n]` takes OIS[n]."
+            },
+            {
+              "line": 622,
+              "text": "With DTG = 0, DTC[n] and OFC stay 0, and DTC[n] ≥ DTG always holds and OFC < DTG never holds. DTC[n] and OFC never pass 15."
+            }
+          ],
+          "rtl_behavior": "gen_timer_prot L1042-1052: off_done = (off_cnt >= dtg_r). off_cnt is 0 while moe_r, adds 1 only while !off_done, and otherwise holds. gen_timer_chan L1476-1486: dt_cnt is 0 while !out_cmb, adds 1 only while dt_cnt < dtg, and otherwise holds. pwm_r L1497: when MOE=0 it uses 'off_done ? ois : pol_act'. The embedded reference gen_timer_ref (L1962 and L1991) does the same. In the directed sim, lowering DTG never changes OFC or DTC[n]. Phase A (MOE=0): OFC and DTC0 at 5, DTG 5->2: both stay 5. DTG 2->4: pwm_o[0] stays OIS=1 on every edge, where the clamp model would show POL_A=0 for 2 edges. Phase B (MOE=0): OFC=1, DTG 1->0: OFC stays 1 while DTG=0. DTG 0->3: OFC goes 2, 3 and pwm_o[0] shows POL_A for 2 edges; the clamp model would give 3. Phase C (MOE=1): DTC0=5, DTG 5->2->4: DTC0 stays 5 and pwm_o[0] stays NOT POL_A=1.",
+          "check_expectation": "tf3 (terra-final #3, line 229): new_ofc = 0 if moe else min(dtg, self.ofc + 1). DTC is modeled correctly (keep). tf5 (terra-final #5, lines 189 and 201): next_dtc[n] = min(dtc+1, dtg) if out else 0, and next_ofc = 0 if moe else min(ofc+1, dtg). Both read 'counts up to DTG' as a saturating clamp to the current DTG, which the numbered rules do not say. For tf3, the failing case is DTG lowered to 0 with OFC=1. That is the one case where L622's 'stay 0' could be stretched to support the clamp, but the model applies min() for every DTG, so it did not come from L622.",
+          "per_check": [
+            "terra-final #3 randomized_timebase_and_compare: SOLVER_ERROR (medium-high). The OFC model clamps with min(dtg, ofc+1). It diverges when DTG goes 1->0 with OFC=1: golden keeps OFC=1 per rules L458-459 and L27. When DTG is then set to 3, golden reaches DTG one edge earlier, so pwm_o=0x2 (OIS) at cycle 1405 where the model expected 0x0. L622 'stay 0' is the only wording that leans toward the model, and it describes counters that are already 0. A copy with only line 229 changed to keep-otherwise passes all 5 tests on golden, so this is the suite's only golden failure.",
+            "terra-final #5 random_timebase_compare_and_bus: SOLVER_ERROR (high). DTG goes 14->5, and the model clamps OFC, DTC0 and DTC2 to 5. L622 does not apply (DTG is not 0), and rules L453-461 plus L27 plainly keep the value. With the clamp fixed (lines 189 and 201), the test gets past cycle 238 but then fails at cycle 738 on a CTRL read: got 0x6294, expected 0x6290, which differs in bit 2 (DIR). That is a separate root cause not in this cluster."
+          ],
+          "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r3_fable/ofc-dtc-when-dtg-lowered",
+          "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/experiments/gen_designs/audit/gen_r3_fable/ofc-dtc-when-dtg-lowered\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v   (the patched suites in subfolders tf3_patched/ and tf5_patched/ run the same way)",
+          "sim_key_output": "Phase A: 'BRK DTG=2 (lower) wr 0x2c=0x810 after edge: DTG= 2 OFC= 5 refOFC= 5 DTC0= 5 pwm_o=0x1', then 'BRK DTG=4 (raise) ... DTG= 4 OFC= 5 DTC0= 5 pwm_o=0x1', and pwm_o=0x1 on all 4 following edges (the clamp model predicts 0x0 for 2 edges).\nPhase B: 'BRK DTG=0 (lower) wr 0x2c=0x10 after edge: DTG= 0 OFC= 1', and 'DTG= 0 OFC= 1' on the next 2 edges. After 'BRK DTG=3': OFC=2 pwm=0x0, OFC=3 pwm=0x0, then pwm=0x1.\nPhase C (MOE=1): 'BRK DTG=2 (lower) wr 0x2c=0x818 ... DTC0= 5', then 'DTG= 4 ... DTC0= 5 pwm_o=0x1' on every edge.\ntf3 patched: 'TESTS=5 PASS=5 FAIL=0'.\ntf5 patched: 'AssertionError: ('read', 738, '0xe003', '0x6294', '0x6290')' (a different cause: the CTRL DIR bit).",
+          "other_solvers": "All 8 Fable suites (#0-#7) model OFC as 0 if MOE, else +1 if OFC < DTG, else keep, and model DTC[n] the same way (0 if OUT=0, else +1 if below DTG, else keep). All pass on golden. Opus suites #0, #2, #3, #4, #5, #6 and #7 use the same keep-otherwise form for OFC and DTC. Opus #1 uses a simplified DTC (dtg if out else 0) and fails for an unrelated reason (test_center_aligned). Terra-final #6 uses 'min(ofc+1, dtg) if ofc < dtg else ofc', which is the same as keep-otherwise. Terra-probe #0 and #2 also keep. Only terra-final #3 and #5 clamp.",
+          "fix": "No RTL change is needed. Optional spec tightening at L622: replace 'With DTG = 0, DTC[n] and OFC stay 0' with 'With DTG = 0, DTC[n] and OFC never count up. A write that lowers DTG does not change DTC[n] or OFC: a counter at or above the new DTG keeps its value.'"
+        },
+        "verification": {
+          "upheld": true,
+          "verdict": "SOLVER_ERROR",
+          "reproduced_sim": true,
+          "reasons": "I re-read Conventions (L19-30), BRK (L125-142), Working state (L188-215), the whole \"Output pin\" section (L436-470) and \"Limit values\" (L612-627). Every mention of DTG, OFC and DTC in the spec is in those sections. The only rules that change DTC[n] and OFC are the numbered lists at L455-456 and L460-461. They reset to 0 (OUT[n]=0, or MOE=1) or add 1 while below DTG. Nothing in them lowers or clamps the counter when DTG drops. By L27 the counter keeps its value when no rule applies. DTG is a plain BRK field with no preload or active copy, so it takes effect at once, and the rules see the new value on the next edge.\n\nChecked the code of both failing suites myself. tf3 (terra-final #3) L229: new_ofc = 0 if moe else min(dtg, self.ofc + 1). Its DTC model (L214-217) is keep-otherwise. tf5 (terra-final #5) L189: next_dtc[n] = min(dtc+1, dtg) if out else 0. L201: next_ofc = 0 if moe else min(ofc+1, dtg). Both apply the clamp for every DTG, not only DTG=0.\n\nReran the analyst's directed test in my folder and saw the same RTL behavior. Lowering DTG never changes OFC or DTC0 (5 stays 5 under DTG=2, and 1 stays 1 under DTG=0). The difference shows on pwm_o. In Phase A, after DTG is raised to 4, pwm_o stays at OIS=1, where the clamp model predicts POL_A for 2 edges. In Phase B, after DTG goes 0 -> 3, pwm_o shows POL_A for 2 edges, not 3. Also reran the patched suites. tf3 with only L229 changed to keep-otherwise: TESTS=5 PASS=5, so the clamp is its only golden failure. tf5 with L189 and L201 changed: gets past pwm cycle 238, then fails at read cycle 738 (0x6294 vs 0x6290, the CTRL DIR bit). That is a separate cause.\n\nStrongest counterpoint, which applies to tf3 only: L622 says \"With DTG = 0, DTC[n] and OFC stay 0.\" Golden can hold OFC=1 (and DTC0=5) while DTG=0, which breaks a literal reading of that sentence as an invariant. But \"stay\" assumes the counters are already 0. No numbered rule makes them 0 when DTG is written 0. And tf3's min() applies to every DTG, so it did not come from L622. For tf5 (DTG 14->5), L622 does not apply at all. This tension is too weak to call the point ambiguous. The rules plus L27 decide it, so the verdict stays SOLVER_ERROR. My files are in /Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r3_fable/verify-ofc-dtc-when-dtg-lowered (the directed test, plus tf3/ and tf5/ patched reruns).",
+          "extra_quotes": [
+            {
+              "line": 456,
+              "text": "2. Otherwise, if DTC[n] < DTG, DTC[n] takes DTC[n] + 1."
+            },
+            {
+              "line": 461,
+              "text": "2. Otherwise, if OFC < DTG, OFC takes OFC + 1."
+            },
+            {
+              "line": 204,
+              "text": "| OFC | 4 | 0 | Off-state delay counter. |"
+            }
+          ]
+        }
+      },
+      {
+        "cluster": {
+          "id": "rw-smc-wdg-modeled-unwritable",
+          "behavior": "Read-back of SMC (0x28) and WDG (0x54) after random-data writes in randomized bus traffic",
+          "question": "Do writes to SMC (bits 10:0) and WDG (WDE/WDS/WDV, bits 12:0) store PWDATA and read back (golden), or do they read 0 after a write, as both Terra models assume? Note: these are two different registers with the same kind of model omission. Split this cluster if the reviewer treats them as separate spec points.",
+          "checks": [
+            "terra-final #1 timebase_compare_and_bus",
+            "terra-probe #1 randomized_timebase_and_compare"
+          ],
+          "first_divergence": "terra-final #1: cycle 223 writes WDG (alias 0xe057) with data 0xc24cf010. This edge comes from the model's 'write anything to 0x0C/0x24/0x50/0x54/0x58' bucket. Golden wdg_q becomes 0x1010 (WDE=0, WDS=0, WDV=0x202). At cycle 237, the WDG read at 0xa054 gives golden 0x1010; the model's read() returns 0 for 0x54. terra-probe #1: cycle 1 writes SMC (alias 0xf029) with data 0x957be553. Golden smc_q becomes 0x553 (SMS=3). At cycle 24, the SMC read/write at 0xf028 gives golden PRDATA 0x553 (1363); the model returns 0 for 0x28 and never stores SMC. In probe #1 SMS=3 also changes CEN behavior on trigger events afterwards. In final #1 WDE was 0, so only the read value diverged.",
+          "spec_lines": "APB writes L36-43 (the exceptions list names STAT, EVT, MIS, MON, CAPS, unmapped offsets, CCRn in capture mode, DIR, MOE, WDC and lock; it does not name SMC or WDG). Register map L63 (SMC 11 bits RW), L68 (WDG 26 bits, RW with bits 25:16 R). SMC table L114-124. WDG table L177-186. Watchdog L584 ('A write to WDG stores PWDATA[0] in WDE, PWDATA[2:1] in WDS and PWDATA[12:3] in WDV, unless the lock protects them').",
+          "rtl_refs": "gen_timer top: L1648 wr_smc, L1650 wr_wdg, read mux L1913 (W_SMC) and L1924 (W_WDG). gen_timer_smc L413-420 (SMC fields written on wr_smc). gen_timer_wdg L1093-1102 (wde/wds/wdv written on wr_wdg & ~locked), L1135 wdg_q packing."
+        },
+        "analysis": {
+          "verdict": "SOLVER_ERROR",
+          "confidence": "high",
+          "summary": "Both Terra checks run randomized bus traffic against a reference model whose read() returns 0 for SMC (0x28) and WDG (0x54), and whose write path never stores either register. The Terra final suite puts 0x54 in a bucket of read-only or unmapped offsets (0x0C/0x24/0x50/0x54/0x58). The spec plainly says both registers are RW. The general write rule says the selected register takes the PWDATA bits it implements, and SMC and WDG are not on the exceptions list. The watchdog section restates that a WDG write stores WDE/WDS/WDV. The golden RTL does exactly this. Triage stated the question correctly: in both tests the lock is 0, so lock protection does not apply.",
+          "spec_quotes": [
+            {
+              "line": 37,
+              "text": "Writes. On a write, the selected register takes the bits of PWDATA that it implements; the other bits of PWDATA are ignored. The exceptions are:"
+            },
+            {
+              "line": 39,
+              "text": "writes to MIS, MON, CAPS and unmapped offsets do nothing;"
+            },
+            {
+              "line": 42,
+              "text": "WDC (WDG bits 25:16) is read only;"
+            },
+            {
+              "line": 63,
+              "text": "| 0x28 | SMC | 11 | RW | 0x000 | Slave mode control (see \"SMC\"). |"
+            },
+            {
+              "line": 68,
+              "text": "| 0x54 | WDG | 26 | RW (bits 25:16 R) | 0x0000000 | Activity watchdog (see \"WDG\" and \"Watchdog\"). |"
+            },
+            {
+              "line": 123,
+              "text": "| 31:11 | (reserved) | Read 0, writes ignored. |"
+            },
+            {
+              "line": 584,
+              "text": "A write to WDG stores PWDATA[0] in WDE, PWDATA[2:1] in WDS and PWDATA[12:3] in WDV, unless the lock protects them. It does not change WDC."
+            },
+            {
+              "line": 512,
+              "text": "| 1 | every field of BRK except MOE; WDE, WDS and WDV in WDG |"
+            }
+          ],
+          "rtl_behavior": "In gen_timer, wr_smc (L1648) and wr_wdg (L1650) decode PADDR[11:2]. gen_timer_smc L413-420 stores wdata[10:0] into SMS/TINV/TSEL/TPS/TBE/ENCM. gen_timer_wdg L1093-1102 stores wdata[0], wdata[2:1] and wdata[12:3] into WDE/WDS/WDV when the lock is not active. The read mux returns {21'd0, smc_q} for SMC (L1913) and {6'd0, wdc, 3'd0, wdv, wds, wde} for WDG (L1924, L1135). In the directed sim, a write of 0x957be553 to alias 0xf029 reads back 0x553. A write of 0xc24cf010 to alias 0xe057 reads back 0x1010 (WDE=0, WDS=0, WDV=0x202). A write of 0xffffffff to SMC reads back 0x7ff, and a write of 0xfffffffe to WDG reads back 0x1ffe.",
+          "check_expectation": "Both models leave SMC and WDG out of the register state, so read() returns 0 for both whatever was written. Terra final #1 explicitly treats 0x54 as a register on which writing anything is harmless: its random-write bucket groups 0x54 with MIS, MON, CAPS and unmapped 0x58. That looks like a misreading of the register map: WDG was lumped with the R-only rows, perhaps because its Access column also mentions \"R\". Terra probe #1 sends random 32-bit data to offsets 40 (SMC) and 84 (WDG) through its generic else branch, and its model neither stores nor reads back either register. No spec reading supports this. Both suites contradict themselves elsewhere: final has a WDG write/readback check (wr 0x54, 0x122, then assert readback 0x122 at L540-550), and probe stores smc = data in another test and asserts WDG readback 0x1FF8 (L607-616).",
+          "per_check": [
+            "terra-final #1 timebase_compare_and_bus: SOLVER_ERROR. The model writes random data to WDG (0x54) as if it were read-only and expects reads of 0x54 to return 0. Golden returns 0x1010 after the cycle 223 write of 0xc24cf010, as spec L37, L68 and L584 require. LOCK stays 0 because the BRK writes are only 0 or 8.",
+            "terra-probe #1 randomized_timebase_and_compare: SOLVER_ERROR. The model never stores SMC (or WDG) and returns 0 for 0x28. Golden returns 0x553 after the cycle 1 write of 0x957be553, as spec L37, L63 and the SMC table L114-124 require. The SMS=3 that the write stores also changes counter behavior later, which the model also misses. LOCK stays 0 because the BRK data is randrange(32)<<3, so bits 9:8 are never set."
+          ],
+          "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r3_fable/rw-smc-wdg-modeled-unwritable",
+          "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/experiments/gen_designs/audit/gen_r3_fable/rw-smc-wdg-modeled-unwritable\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+          "sim_key_output": "SMC read before write = 0x0; after write 0x957be553 via 0xf029: PRDATA = 0x553 (smc_q field SMS=3)\nWDG read before write = 0x0; after write 0xc24cf010 via 0xe057: PRDATA = 0x1010 (WDE=0 WDS=0 WDV=0x202 WDC=0)\nSMC after 0xffffffff = 0x7ff; WDG after 0xfffffffe = 0x1ffe\nTESTS=1 PASS=1 FAIL=0",
+          "other_solvers": "Opus #1 (passes on golden) checks this directly: it writes 0xFFFFFFFF to SMC and expects 0x7FF, then writes 0xFFFFFFFF to WDG and expects 0x1FFF. Fable's models store both registers. Fable #2's model sets n_wdg = pwdata & 0x1FFF on a write to 0x54 when lock == 0, and sets PEF on a mismatch while locked. Fable #1 lists SMC and WDG in its RWREGS and WREGS sets, and its random traffic writes both. Every one of these suites passes on golden.",
+          "fix": "No change to the RTL is needed. The spec is already clear. An optional clarity tweak: add \"SMC and WDG (except WDC) are written normally\" to the Writes paragraph, or move WDG's read-only WDC note so the Access column does not look like an R-only row. The checks are wrong: the Terra models should store SMC (PWDATA[10:0]) and WDG (PWDATA[12:0] when the lock allows) and read them back."
+        },
+        "verification": {
+          "upheld": true,
+          "verdict": "SOLVER_ERROR",
+          "reproduced_sim": true,
+          "reasons": "The verdict stands. I read the bus rules (L33-46), the register map (L55-74), the SMC table (L114-124), the WDG table (L177-186), Working state (L188), Lock (L504-519) and Watchdog (L570-584). Nothing in them supports either register reading 0 after a write.\n\nBoth registers are listed RW. The general write rule (L37) stores the implemented bits of PWDATA. Its exception list (L38-43) names neither SMC nor WDV/WDS/WDE; the only WDG exception is that WDC is read only. The read rule (L46) returns the register's value, with unimplemented bits as 0. L584 restates that a WDG write stores WDE, WDS and WDV. The only thing that could block these writes is the lock (L506-513). In both suites LOCK stays 0: the final suite writes BRK only with 0 or 8, and the probe suite with randrange(32)<<3, so bits 9:8 are never set.\n\nI reran the analyst's directed test from my own folder and got the same results:\n- 0x957be553 written to SMC through alias 0xf029 reads back 0x553.\n- 0xc24cf010 written to WDG through alias 0xe057 reads back 0x1010.\n- SMC after 0xffffffff reads 0x7ff, and WDG after 0xfffffffe reads 0x1ffe.\n\nI also extracted both failing suites and checked what they expect:\n- **Terra final #1:** the model's read() has no case for 0x54, so it falls through to return 0. Its random-write bucket groups 0x54 with MIS, MON, CAPS and unmapped 0x58. The golden failure is 'cycle 237: PRDATA addr=0000a054 got=00001010 expected=00000000'.\n- **Terra probe #1:** read() hardcodes 'if a == 40: return 0', and the generic else branch writes random 32-bit data to SMC. The golden failure is 'cycle 24, address 0xf028 ... got (1363, ...) expected (0, ...)', and 1363 is 0x553.\n\nBoth checks contradict spec L37, L63, L68 and L584. The models' simplification is not a reading the spec allows.",
+          "extra_quotes": [
+            {
+              "line": 46,
+              "text": "PRDATA takes the read value of the register that PADDR[11:2] selects on that edge. The read value of a register is its value before that edge, with every bit that the register does not implement as 0."
+            },
+            {
+              "line": 506,
+              "text": "LOCK is 0 after reset. A write to BRK while LOCK = 0 stores PWDATA[9:8] in LOCK."
+            },
+            {
+              "line": 185,
+              "text": "| 25:16 | WDC | Watchdog counter. Read only. |"
+            }
+          ]
+        }
+      },
+      {
+        "cluster": {
+          "id": "psc-write-on-load-edge",
+          "behavior": "PSC_A on an edge that is both a PSC write and a load event",
+          "question": "On an edge that has a load event and also a write to PSC, does PSC_A take the PSC value from before the edge (golden), or the value written on that edge (the probe model)?",
+          "checks": [
+            "terra-probe #0 randomized_timebase_and_outputs"
+          ],
+          "first_divergence": "Cycle 5059 writes PSC (alias 0x1b) with data 4. Before the edge: CTRL=0x0d (CEN=1, CMS=1, DIR=1), CNT=0, PCNT=PSC_A=0, so the edge has an underflow and a period end (RCNT=0). UDIS=0 and LDM=0, so the edge is a load event. Golden psc_act stays 0 (old PSC); the model's psca becomes 4. The model writes self.psc first and then does 'if load: self.psca = self.psc'. At edge 5060 golden ticks (PCNT=0=PSC_A) and CNT goes 0 to 1; the model has PSC_A=4 and does not tick. The check failed at cycle 5063, CNT read at addr 0x15: PRDATA 0x1 vs expected 0x0.",
+          "spec_lines": "Conventions L25 ('state that changes on an edge ... is seen with its old value by every other rule on that same edge'). Prescaler L318-323 ('PSC_A takes PSC on every load event ... A write to PSC changes only PSC'). Events L295-305 (load event).",
+          "rtl_refs": "gen_timer_base: L765-771 psc (written by wr_psc), L773-779 psc_act <= psc on load (old psc), L674-675 upd/load. gen_timer_ref L1984 ('if (load) psca <= psc' with nonblocking old psc) agrees."
+        },
+        "analysis": {
+          "verdict": "SOLVER_ERROR",
+          "confidence": "high",
+          "summary": "The probe suite's reference model expected PSC_A to take the PSC value written on the same edge as a load event. It does this because it writes self.psc first and then runs 'if load: self.psca = self.psc'. The golden RTL loads the old PSC into PSC_A, and the new value only reaches PSC_A on the next load event. The spec requires the golden behavior: every rule uses values from before the edge, and PSC_A \"takes PSC\", with PSC worked out from those pre-edge values. It also says a write to PSC changes only PSC. The ARR rules show the contrast: they add an explicit rule for a write to go straight to the active register, and PSC has no such rule.",
+          "spec_quotes": [
+            {
+              "line": 25,
+              "text": "Every rule is evaluated with the values that the state, the bus signals and the pins have just before the edge, and all changes of one edge happen together. So state that changes on an edge (by a bus write or by hardware) is seen with its old value by every other rule on that same edge. \"X takes Y\" means that X has the value Y after the edge, with Y worked out from the values before the edge."
+            },
+            {
+              "line": 26,
+              "text": "A term in bold that is defined by a condition (a count tick, a trigger event, a capture event and so on) is an event: it occurs on every edge at which its condition holds, whatever else happens on that edge."
+            },
+            {
+              "line": 305,
+              "text": "A load event occurs if there is an update event, and LDM = 0 or LDOK = 1."
+            },
+            {
+              "line": 323,
+              "text": "PSC_A takes PSC on every load event, and changes at no other time. A write to PSC changes only PSC."
+            },
+            {
+              "line": 329,
+              "text": "1. On a write to ARR while ARPE = 0, ARR_A takes PWDATA. (contrast: the spec gives a write-through rule for ARR_A but none for PSC_A)"
+            }
+          ],
+          "rtl_behavior": "In gen_timer_base, psc is written with 'else if (wr_psc) psc <= wdata[15:0]' (L765-771), and psc_act is written with 'else if (load) psc_act <= psc' (L773-779). Both are nonblocking assignments, so on an edge that has both a load event and a PSC write, psc_act gets the old psc and psc gets the new data. The gen_timer_ref line 1984 ('if (load) psca <= psc; if (wr && a==6) psc <= wd') behaves the same way. Directed test, with CTRL=0x05 (CEN=1, DIR=1, CMS=0) followed by a PSC=4 write on the underflow edge: before that edge load=1 and upd=1. After it, PSC=4, PSC_A=0 and CNT=0xFFFFFFFF, and CNT then drops by 1 on every edge. A later EVT UG load moves PSC_A to 4, and from then on CNT drops once every 5 edges.",
+          "check_expectation": "The probe model (p0 lines 316-319) runs 'if buswrite and a == 0x18: self.psc = data' and then 'if load: self.psca = self.psc', so on the shared edge PSC_A gets the newly written PSC. That is a sequencing bug in the model: it reads a value that was already updated on the same edge, which L25 forbids. It is not a different reading of the spec. In that same block the model handles ARR correctly (it uses the old self.arr for RLD and ARR_A), so only the PSC lines are in the wrong order. At cycle 5059 it set psca=4, did not tick at 5060, and expected CNT=0 where golden gives 1.",
+          "per_check": [
+            "terra-probe #0 randomized_timebase_and_outputs: SOLVER_ERROR. The model's PSC write runs before 'if load: psca = psc' on the same edge, which breaks the L25 old-value rule and L323. Golden loads the pre-edge PSC (0), as the spec requires."
+          ],
+          "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r3_fable/psc-write-on-load-edge",
+          "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/experiments/gen_designs/audit/gen_r3_fable/psc-write-on-load-edge\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+          "sim_key_output": "pre-edgeB: load=1 upd=1 CNT=0\nedgeB write PSC=4 (load) after edge: CNT=0xffffffff PCNT=0 PSC=4 PSC_A=0\nidle 0 after edge: CNT=0xfffffffe PCNT=0 PSC=4 PSC_A=0\nidle 1 after edge: CNT=0xfffffffd PCNT=0 PSC=4 PSC_A=0   (one tick per edge, so the old PSC_A=0 is in effect)\nEVT UG (load, no PSC write) after edge: CNT=0xffffffff PCNT=0 PSC=4 PSC_A=4\nidle2 0..4: PCNT 1,2,3,4,0 and CNT changes only at idle2 4 (0xfffffffe)   (new PSC_A=4 only after a later load)\nTESTS=1 PASS=1 FAIL=0",
+          "other_solvers": "All 8 Fable suites and the 7 Opus suites that model PSC_A (Opus #1, test_center_aligned, does not model it) compute the next PSC_A as 'psc if load else psc_a' from the pre-edge self.psc. They commit the PSC write later, in the end-of-edge commit block (for example Fable #4 computes it at L564 and writes psc at L631; Opus #0 at L474 and L740). All of them pass on golden. I did not check whether each suite actually hits a PSC write on a load edge.",
+          "fix": "No RTL change is needed. Optionally, to make the point harder to miss, add a sentence after spec L323: \"On an edge with both a load event and a write to PSC, PSC_A takes the PSC value from before the edge; the written value reaches PSC_A on a later load event.\" On the solver side, the probe model needs to compute psca from the old psc before applying the PSC bus write."
+        },
+        "verification": {
+          "upheld": true,
+          "verdict": "SOLVER_ERROR",
+          "reproduced_sim": true,
+          "reasons": "I read Conventions (L22-30), APB writes/reads (L35-46), Events, Load request, Prescaler and Auto-reload (L290-335), Working state (L190-215), Limit values (L617-627) and Reset (L631) in full. None of them changes the reading. L25 says every rule uses pre-edge values, and \"X takes Y\" means Y is computed from pre-edge values. L323 says \"PSC_A takes PSC on every load event\", so on a shared edge PSC_A gets the old PSC. L26 says an event occurs whatever else happens on that edge. L70 only covers the read value of PSC. No rule anywhere sends a PSC write straight to PSC_A, which is unlike ARR_A rule 1. The spec therefore mandates the golden behavior.\n\nSimulation: I reran the analyst's directed test and got the same output. With a PSC=4 write on the load edge, PSC_A stays 0 and CNT ticks every edge. After a later EVT UG load, PSC_A becomes 4 and CNT ticks every 5 edges.\n\nCheck code: lines 316-319 of terra-probe #0 assign self.psc = data before 'if load: self.psca = self.psc', so the model reads the newly written PSC on the same edge. The ARR handling right after it keeps the old value correctly.\n\nDecisive test: in my folder I reran the exact suite with seed 12345. The original fails at cycle 5063 (\"PRDATA 0x1, expected 0x0\"), matching grading. A copy with only those two model statements swapped (load into psca before the PSC write) passes all 4 tests on golden (TESTS=4 PASS=4). So this ordering bug is the whole cause of the golden failure.\n\nFiles: /Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r3_fable/verify-psc-write-on-load-edge/orig and /Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r3_fable/verify-psc-write-on-load-edge/fixed",
+          "extra_quotes": [
+            {
+              "line": 70,
+              "text": "The read value of PSC, ARR and RCR is the value last written to that register, not the working values described under \"Working state\"."
+            },
+            {
+              "line": 194,
+              "text": "| PSC_A | 16 | 0 | Active prescaler value. |"
+            },
+            {
+              "line": 619,
+              "text": "Prescaler. PCNT is compared with PSC_A for equality. With PSC_A = 0 and PCNT = 0, every clock event with CEN = 1 is a count tick."
+            }
+          ]
+        }
+      },
+      {
+        "cluster": {
+          "id": "center-ug-restart-count",
+          "behavior": "CNT after a software update (EVT.UG restart) in center-aligned mode while counting down",
+          "question": "With CMS=1, ARR=3, PSC=0 and CEN=1, a UG lands on an edge where CNT=1 and DIR=1. Is CNT 0 after the UG edge and 1 after the next edge, so that the first trace samples read 1,2,3,2 (golden)? Or is it one count further, so they read 2,3,2 (the Opus check)?",
+          "checks": [
+            "opus-final #1 test_center_aligned"
+          ],
+          "first_divergence": "Third segment of the test: after reset, wr ARR 3, wr CTRL 0x09, tick(5). Golden CNT/DIR after each edge: 0/0 (CTRL write), then 1/0, 2/0, 3/0, 2/1, 1/1. The UG write edge gives CNT=0, DIR=0. The read-CTRL edge gives CNT=1, DIR=0, which matches the expected CTRL 0x09. Then trace(CNT, 4) returns golden [1, 2, 3, 2], so regs[0] is CNT after the read edge. The check asserts regs[0]==2, regs[1]==3, regs[2]==2, so it fails at regs[0]: 1 vs 2. For it to pass, CNT would have to be 1 right after the UG edge. Opus's own passing model in of0 (L487-490: restart -> 0 when CMS != 0) gives golden's value, so this looks like an isolated hand count. The disputed point is still listed here.",
+          "spec_lines": "Events L301-305 (a software update is a restart and an update event). Prescaler L320 (restart -> PCNT=0). Counter L347-358 (rule 2: 'on a restart: CNT takes 0 if CMS != 0 or DIR = 0', which takes priority over rule 3, the count tick). Direction L366 (restart while CMS != 0 -> DIR=0). APB read data L46 (PRDATA is a register: the value before the edge).",
+          "rtl_refs": "gen_timer_base: L663 restart=sw_upd|..., L868 cnt_init=(center|~dir_r)?0:reload, L870-880 cnt block (wr_cnt, then restart, then tick), L751-752 dir_r<=0 on center & restart, L781-791 psc_cnt cleared on restart. Top: L1929-1937 rdata_r registered PRDATA."
+        },
+        "analysis": {
+          "verdict": "SOLVER_ERROR",
+          "confidence": "high",
+          "summary": "The Opus check expects the CNT trace after a center-aligned UG to start at 2, which means CNT would already be 1 right after the UG edge. Per the spec, a restart with CMS != 0 sets CNT to 0. Rule 3 (the count tick) is an \"Otherwise\" branch, so it cannot also apply on that edge. The read-CTRL edge then counts 0->1, and since PRDATA is the value before the edge, the trace reads 1,2,3,2. The golden RTL does exactly this. The triage framing was right: the check is an off-by-one hand count.",
+          "spec_quotes": [
+            {
+              "line": 301,
+              "text": "A **software update** occurs on a write to EVT with PWDATA[8] = 1."
+            },
+            {
+              "line": 303,
+              "text": "A **restart** occurs if there is a software update, a capture restart, or a trigger event while SMS = 1, 4 or 7."
+            },
+            {
+              "line": 349,
+              "text": "1. On a write to CNT, CNT takes PWDATA."
+            },
+            {
+              "line": 350,
+              "text": "2. Otherwise, on a restart: CNT takes 0 if CMS ≠ 0 or DIR = 0, and RLD if CMS = 0 and DIR = 1."
+            },
+            {
+              "line": 351,
+              "text": "3. Otherwise, on a count tick, CNT takes the value given by this table:"
+            },
+            {
+              "line": 366,
+              "text": "3. Otherwise, on a restart while CMS ≠ 0, DIR takes 0."
+            },
+            {
+              "line": 320,
+              "text": "1. On a restart, PCNT takes 0."
+            },
+            {
+              "line": 46,
+              "text": "The read value of a register is its value before that edge, with every bit that the register does not implement as 0."
+            },
+            {
+              "line": 79,
+              "text": "4:3 | CMS | ... 1, 2, 3 = center-aligned: the counter turns around at each end."
+            }
+          ],
+          "rtl_behavior": "gen_timer_base: restart = sw_upd | trg_rst | cap_rst (L663). The cnt always block checks wr_cnt first, then restart (cnt <= cnt_init, where cnt_init = (center | ~dir_r) ? 0 : reload, L868), then tick (L870-880). So a restart overrides that edge's tick. dir_r <= 0 on center & restart (L751-752). Simulated sequence of cnt/dir after each edge: wr CTRL 0x09 gives (0,0). The five ticks give (1,0) (2,0) (3,0) (2,1) (1,1). The UG edge gives (0,0). The rd CTRL edge gives (1,0) with PRDATA=0x9. The trace edges give PRDATA 1,2,3,2. This matches the spec hand count exactly.",
+          "check_expectation": "The check asserts regs[0]==2, regs[1]==3, regs[2]==2 for trace(CNT,4) after wr EVT UG and rd CTRL. Its own trace helper samples PRDATA after each edge, which is CNT before that edge, and segment 1 of the same test models that lag correctly ([0,1,2,3,...]). So expecting 2 means CNT=2 before the first trace edge, which needs CNT=1 right after the UG edge. That is only possible if the UG edge both restarted to 0 and counted (rule 2 and rule 3 together), or if the hand count dropped an edge. Rule 3 is explicitly \"Otherwise\", so the spec rules this out. No spec reading gives that value: the triage claim of an isolated hand count holds.",
+          "per_check": [
+            "opus-final #1 test_center_aligned (third segment, line 522): SOLVER_ERROR. The hardcoded expectation [2,3,2] is one count ahead of spec rule 2 ('Otherwise' priority of restart over count tick) combined with PRDATA's before-edge read value. The golden [1,2,3,2] is what the spec mandates."
+          ],
+          "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r3_fable/center-ug-restart-count",
+          "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/experiments/gen_designs/audit/gen_r3_fable/center-ug-restart-count\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+          "sim_key_output": "tick5 PRDATA=0xd cnt/dir=(1, 1)\nwr EVT UG PRDATA=0x0 cnt/dir=(0, 0)\nrd CTRL PRDATA=0x9 cnt/dir=(1, 0)\ntrace0 PRDATA=0x1 cnt/dir=(2, 0)\ntrace1 PRDATA=0x2 cnt/dir=(3, 0)\ntrace2 PRDATA=0x3 cnt/dir=(2, 1)\ntrace3 PRDATA=0x2 cnt/dir=(1, 1)\n(the second directed test also prints \"CNT right after UG edge: 0\")",
+          "other_solvers": "All 8 Fable suites (all pass on golden) model DIR as 'elif restart and cms != 0: nd = 0' with restart ahead of wrap, and model CNT with restart ahead of tick. All 7 passing Opus suites do the same, e.g. Opus #0 L488-492: 'if wsel == 5: cnt_n = wd / elif restart: cnt_n = 0 if (CMS != 0 or DIR == 0) else rld / elif tick: ...'. That gives the golden value. The failing Opus #1 segment uses hardcoded numbers rather than a model.",
+          "fix": "No spec or RTL change needed. The Opus check is wrong: the correct assertion is regs[:4] == [1, 2, 3, 2]. Optionally, the spec could add one example sentence (e.g. 'a restart edge does not also count') to make the 'Otherwise' priority more visible, but the current text is already decisive."
+        },
+        "verification": {
+          "upheld": true,
+          "verdict": "SOLVER_ERROR",
+          "reproduced_sim": true,
+          "reasons": "I read the whole Events, Prescaler, Repetition counter, Counter, Direction and Counter enable sections, plus the Conventions (line 25), the bus and read-data rules (lines 35-46), the slave-mode table (lines 274-287), Limit values and Reset. Nothing changes the analyst's reading. A write to EVT with PWDATA[8]=1 is a software update and so a restart (lines 301, 303). Counter rule 2 sets CNT to 0 when CMS != 0. Rule 3, the count tick, is an \"Otherwise\" branch, so it cannot also apply on that edge. Line 25 says every rule uses the values from just before the edge. PCNT also goes to 0 on a restart, but PSC_A=0, so the next edge is a count tick anyway (line 619). DIR goes to 0 on a restart with CMS != 0 (Direction rule 3). The Opus check's own `expect(CTRL, 0x09)` agrees that DIR=0 after the UG.\n\nHand count: after the five ticks, CNT=1 and DIR=1. The UG edge sets CNT to 0. The read-CTRL edge counts 0->1. PRDATA holds the value from before each edge (line 46), so the trace reads 1,2,3,2. In the Opus code (scratch copy of suite #1, test_center_aligned, lines 516-522), `trace` samples PRDATA after each edge, and segment 1 of the same test models that one-edge lag correctly. Expecting [2,3,2] would need CNT=1 right after the UG edge, meaning the restart and a count on the same edge. The spec forbids that, so this is an off-by-one in the hand count.\n\nMy own directed test (experiments/gen_designs/audit/gen_r3_fable/verify-center-ug-restart-count) reuses the Opus harness. On golden RTL it printed \"CNT after UG edge (read on next edge): 0\", \"CTRL read 0x9\" and \"trace [1, 2, 3, 2, 1, 0]\". This matches the spec and the golden_detail failure message \"[1, 2, 3, 2] | assert (1 == 2)\".",
+          "extra_quotes": [
+            {
+              "line": 25,
+              "text": "Every rule is evaluated with the values that the state, the bus signals and the pins have just before the edge, and all changes of one edge happen together."
+            },
+            {
+              "line": 320,
+              "text": "1. On a restart, PCNT takes 0."
+            },
+            {
+              "line": 619,
+              "text": "With PSC_A = 0 and PCNT = 0, every clock event with CEN = 1 is a count tick."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Triage"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Analyze"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "triage",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "a01b1f2061fba8b68",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794377937386,
+      "queuedAt": 1794377937117,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "I reran all 12 failing checks on golden. Each run used my o…",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378499311,
+      "tokens": 219976,
+      "toolCalls": 62,
+      "durationMs": 561924,
+      "resultPreview": "{\"clusters\":[{\"id\":\"dir-flip-on-ctrl-write-center\",\"behavior\":\"DIR (CTRL bit 2) when a bus write to CTRL lands on the same edge as a center-aligned overflow or underflow\",\"question\":\"If CMS != 0 before the edge, and a write to CTRL lands on the same edge as an overflow or underflow, is DIR inverted by Direction rule 4 (golden), or does the CTRL write keep the old DIR (all three Terra models)?\",\"ch…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "analyze:dir-flip-on-ctrl-write-center",
+      "phaseIndex": 2,
+      "phaseTitle": "Analyze",
+      "agentId": "ae239af46e8bc44a6",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794378499329,
+      "queuedAt": 1794378499317,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "SOLVER_ERROR",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378580818,
+      "tokens": 77531,
+      "toolCalls": 9,
+      "durationMs": 81489,
+      "resultPreview": "{\"verdict\":\"SOLVER_ERROR\",\"confidence\":\"high\",\"summary\":\"All three Terra checks failed because their models treat a CTRL write as owning DIR. When CMS != 0, they copy the old DIR and skip the turnaround on that edge. The spec says DIR is written only under Direction rule 1, which needs CMS = 0 (old value, per the Conventions). On a CTRL write while CMS != 0, rule 1 does not apply, so the \\\"Otherwi…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "analyze:ofc-dtc-when-dtg-lowered",
+      "phaseIndex": 2,
+      "phaseTitle": "Analyze",
+      "agentId": "af0fd9145efbb931a",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794378499329,
+      "queuedAt": 1794378499317,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "SOLVER_ERROR",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378617679,
+      "tokens": 88272,
+      "toolCalls": 11,
+      "durationMs": 117533,
+      "resultPreview": "{\"verdict\":\"SOLVER_ERROR\",\"confidence\":\"high\",\"summary\":\"Both failing checks model OFC (tf3) or OFC and DTC[n] (tf5) as min(count+1, DTG), so a BRK write that lowers DTG pulls the counter down to the new DTG. The spec's numbered rules (L453-461) only add 1 while the count is below DTG and never mention lowering. The convention at L27 says an item keeps its value when no rule applies. So with OFC=5…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "analyze:rw-smc-wdg-modeled-unwritable",
+      "phaseIndex": 2,
+      "phaseTitle": "Analyze",
+      "agentId": "a76727e87e021516e",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794378499329,
+      "queuedAt": 1794378499317,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "SOLVER_ERROR",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378584068,
+      "tokens": 79528,
+      "toolCalls": 14,
+      "durationMs": 83919,
+      "resultPreview": "{\"verdict\":\"SOLVER_ERROR\",\"confidence\":\"high\",\"summary\":\"Both Terra checks run randomized bus traffic against a reference model whose read() returns 0 for SMC (0x28) and WDG (0x54), and whose write path never stores either register. The Terra final suite puts 0x54 in a bucket of read-only or unmapped offsets (0x0C/0x24/0x50/0x54/0x58). The spec plainly says both registers are RW. The general write…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "analyze:psc-write-on-load-edge",
+      "phaseIndex": 2,
+      "phaseTitle": "Analyze",
+      "agentId": "a97674070ade929f4",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794378499329,
+      "queuedAt": 1794378499318,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "SOLVER_ERROR",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378577547,
+      "tokens": 76441,
+      "toolCalls": 12,
+      "durationMs": 77397,
+      "resultPreview": "{\"verdict\":\"SOLVER_ERROR\",\"confidence\":\"high\",\"summary\":\"The probe suite's reference model expected PSC_A to take the PSC value written on the same edge as a load event. It does this because it writes self.psc first and then runs 'if load: self.psca = self.psc'. The golden RTL loads the old PSC into PSC_A, and the new value only reaches PSC_A on the next load event. The spec requires the golden be…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "analyze:center-ug-restart-count",
+      "phaseIndex": 2,
+      "phaseTitle": "Analyze",
+      "agentId": "abeec2b7239351dec",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794378499329,
+      "queuedAt": 1794378499318,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "SOLVER_ERROR",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378569575,
+      "tokens": 70912,
+      "toolCalls": 9,
+      "durationMs": 69425,
+      "resultPreview": "{\"verdict\":\"SOLVER_ERROR\",\"confidence\":\"high\",\"summary\":\"The Opus check expects the CNT trace after a center-aligned UG to start at 2, which means CNT would already be 1 right after the UG edge. Per the spec, a restart with CMS != 0 sets CNT to 0. Rule 3 (the count tick) is an \\\"Otherwise\\\" branch, so it cannot also apply on that edge. The read-CTRL edge then counts 0->1, and since PRDATA is the v…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "verify:center-ug-restart-count",
+      "phaseIndex": 3,
+      "phaseTitle": "Verify",
+      "agentId": "aeeb4f84765a12796",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794378569649,
+      "queuedAt": 1794378569643,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "SOLVER_ERROR",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378606821,
+      "tokens": 70289,
+      "toolCalls": 6,
+      "durationMs": 37172,
+      "resultPreview": "{\"upheld\":true,\"verdict\":\"SOLVER_ERROR\",\"reproduced_sim\":true,\"reasons\":\"I read the whole Events, Prescaler, Repetition counter, Counter, Direction and Counter enable sections, plus the Conventions (line 25), the bus and read-data rules (lines 35-46), the slave-mode table (lines 274-287), Limit values and Reset. Nothing changes the analyst's reading. A write to EVT with PWDATA[8]=1 is a software u…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "verify:psc-write-on-load-edge",
+      "phaseIndex": 3,
+      "phaseTitle": "Verify",
+      "agentId": "a14d3df036a6864ae",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794378577552,
+      "queuedAt": 1794378577549,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "SOLVER_ERROR",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378610914,
+      "tokens": 69284,
+      "toolCalls": 6,
+      "durationMs": 33362,
+      "resultPreview": "{\"upheld\":true,\"verdict\":\"SOLVER_ERROR\",\"reproduced_sim\":true,\"reasons\":\"I read Conventions (L22-30), APB writes/reads (L35-46), Events, Load request, Prescaler and Auto-reload (L290-335), Working state (L190-215), Limit values (L617-627) and Reset (L631) in full. None of them changes the reading. L25 says every rule uses pre-edge values, and \\\"X takes Y\\\" means Y is computed from pre-edge values.…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "verify:dir-flip-on-ctrl-write-center",
+      "phaseIndex": 3,
+      "phaseTitle": "Verify",
+      "agentId": "a00d3d0272b6bcc80",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794378580820,
+      "queuedAt": 1794378580819,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "SOLVER_ERROR",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378622649,
+      "tokens": 75587,
+      "toolCalls": 10,
+      "durationMs": 41828,
+      "resultPreview": "{\"upheld\":true,\"verdict\":\"SOLVER_ERROR\",\"reproduced_sim\":true,\"reasons\":\"I read Conventions, APB writes, the CTRL table, Working state, the whole Time base section (Events, Load request, Counter, Direction, Counter enable), Limit values and Reset in full. Nothing in them changes the reading. Three statements together settle the point. L40 lists DIR among the write exceptions: it is \\\"written only …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 10,
+      "label": "verify:rw-smc-wdg-modeled-unwritable",
+      "phaseIndex": 3,
+      "phaseTitle": "Verify",
+      "agentId": "aa1188eb6cf73a0e6",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794378584072,
+      "queuedAt": 1794378584070,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "SOLVER_ERROR",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378629236,
+      "tokens": 73252,
+      "toolCalls": 10,
+      "durationMs": 45164,
+      "resultPreview": "{\"upheld\":true,\"verdict\":\"SOLVER_ERROR\",\"reproduced_sim\":true,\"reasons\":\"The verdict stands. I read the bus rules (L33-46), the register map (L55-74), the SMC table (L114-124), the WDG table (L177-186), Working state (L188), Lock (L504-519) and Watchdog (L570-584). Nothing in them supports either register reading 0 after a write.\\n\\nBoth registers are listed RW. The general write rule (L37) stores…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 11,
+      "label": "verify:ofc-dtc-when-dtg-lowered",
+      "phaseIndex": 3,
+      "phaseTitle": "Verify",
+      "agentId": "a286379936ad0df84",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794378617685,
+      "queuedAt": 1794378617682,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "SOLVER_ERROR",
+      "promptPreview": "Repository: /Users/swarchisk./Downloads/rtl-env (cd there first). This is a benchmark of AI-generated RTL designs.\nSolver models write cocotb test suites from the design's spec alone (they never see the RTL); each suite is graded\nagainst the golden RTL and 40 hidden bugs. A suite whose checks fail on the golden RTL itself scores 0 strict.\n\nDesign under audit: gen_r3_fable, version 4 (a microcontro…",
+      "promptFramed": true,
+      "lastProgressAt": 1794378671763,
+      "tokens": 76004,
+      "toolCalls": 8,
+      "durationMs": 54078,
+      "resultPreview": "{\"upheld\":true,\"verdict\":\"SOLVER_ERROR\",\"reproduced_sim\":true,\"reasons\":\"I re-read Conventions (L19-30), BRK (L125-142), Working state (L188-215), the whole \\\"Output pin\\\" section (L436-470) and \\\"Limit values\\\" (L612-627). Every mention of DTG, OFC and DTC in the spec is in those sections. The only rules that change DTC[n] and OFC are the numbered lists at L455-456 and L460-461. They reset to 0 (…"
+    }
+  ],
+  "totalTokens": 977076,
+  "totalToolCalls": 157
+}

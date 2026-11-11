@@ -1,0 +1,80 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_spiflash -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_interrupts (1/7)
+    84.00ns WARNING  cocotb.regression                  test_dut.registers_and_interrupts failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 159, in registers_and_interrupts
+                                                            assert await b.peek(addr) == masks[addr], hex(addr)
+                                                        AssertionError: 0x0
+                                                        assert 0 == 7
+    84.00ns INFO     cocotb.regression                  running test_dut.fifo_flags_and_errors (2/7)
+   167.00ns WARNING  cocotb.regression                  test_dut.fifo_flags_and_errors failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 218, in fifo_flags_and_errors
+                                                            assert status_levels(status) == (i + 1, 0)
+                                                        AssertionError: assert (0, 0) == (1, 0)
+                                                         +  where (0, 0) = status_levels(83886080)
+   167.00ns INFO     cocotb.regression                  running test_dut.exact_frame_timing (3/7)
+   380.00ns WARNING  cocotb.regression                  test_dut.exact_frame_timing failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 269, in exact_frame_timing
+                                                            await check(1, 0, 0, 0, 0)
+                                                          File "/w/test_dut.py", line 262, in check
+                                                            assert ((status >> 8) & 7) == state
+                                                        AssertionError: assert ((67239969 >> 8) & 7) == 1
+   380.00ns INFO     cocotb.regression                  running test_dut.write_start_stall_and_latching (4/7)
+   663.00ns WARNING  cocotb.regression                  test_dut.write_start_stall_and_latching failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 301, in write_start_stall_and_latching
+                                                            assert (await b.peek(0x04)) & 1
+                                                        AssertionError: assert (83886080 & 1)
+   663.00ns INFO     cocotb.regression                  running test_dut.receive_fifo_and_overrun (5/7)
+110825.00ns WARNING  cocotb.regression                  test_dut.receive_fifo_and_overrun failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 351, in receive_fifo_and_overrun
+                                                            await b.wait_state(5)
+                                                          File "/w/test_dut.py", line 93, in wait_state
+                                                            assert False, "frame engine did not reach requested state"
+                                                        AssertionError: frame engine did not reach requested state
+                                                        assert False
+110825.00ns INFO     cocotb.regression                  running test_dut.abort_and_tx_underrun (6/7)
+110979.01ns WARNING  cocotb.regression                  test_dut.abort_and_tx_underrun failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 391, in abort_and_tx_underrun
+                                                            assert (await b.peek(0x2C)) & 0x10
+                                                        AssertionError: assert (0 & 16)
+110979.01ns INFO     cocotb.regression                  running test_dut.mode3_wren_and_polling (7/7)
+111171.01ns WARNING  cocotb.regression                  test_dut.mode3_wren_and_polling failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 425, in mode3_wren_and_polling
+                                                            assert int(dut.sck_o.value) == 1
+                                                        AssertionError: assert 0 == 1
+                                                         +  where 0 = int(Logic('0'))
+                                                         +    where Logic('0') = LogicObject(gen_spiflash.sck_o).value
+                                                         +      where LogicObject(gen_spiflash.sck_o) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /w/design.v)).sck_o
+111171.01ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_dut.registers_and_interrupts         FAIL          84.00           0.00     135202.34  **
+                                                        ** test_dut.fifo_flags_and_errors            FAIL          83.00           0.00     237029.76  **
+                                                        ** test_dut.exact_frame_timing               FAIL         213.00           0.00     178741.21  **
+                                                        ** test_dut.write_start_stall_and_latching   FAIL         283.00           0.00     220426.44  **
+                                                        ** test_dut.receive_fifo_and_overrun         FAIL      110162.00           0.29     375020.21  **
+                                                        ** test_dut.abort_and_tx_underrun            FAIL         154.00           0.00     351264.55  **
+                                                        ** test_dut.mode3_wren_and_polling           FAIL         192.00           0.00     396933.69  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=7 PASS=0 FAIL=7 SKIP=0                        111171.01           0.30     365790.01  **
+                                                        *************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 7

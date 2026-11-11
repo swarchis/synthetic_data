@@ -1,0 +1,55 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_timer -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_timer TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.bus_and_reset (1/7)
+   686.00ns INFO     cocotb.regression                  test_dut.bus_and_reset passed
+   686.00ns INFO     cocotb.regression                  running test_dut.randomized_timebase (2/7)
+FIRSTDIV ['ctrl']
+H (2225, '0x1d', '0xf', 1, 1, 1, {'ctrl': 2157, 'cnt': 2, 'stat': 1, 'pcnt': 1, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0}, {'ctrl': 2157, 'cnt': 2, 'stat': 1, 'pcnt': 1, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0})
+H (2226, '0xabcd0004', '0x56c8', 1, 0, 0, {'ctrl': 2157, 'cnt': 1, 'stat': 1, 'pcnt': 0, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0}, {'ctrl': 2157, 'cnt': 1, 'stat': 1, 'pcnt': 0, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0})
+H (2227, '0x3d', '0x8', 1, 1, 0, {'ctrl': 2157, 'cnt': 1, 'stat': 1, 'pcnt': 1, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0}, {'ctrl': 2157, 'cnt': 1, 'stat': 1, 'pcnt': 1, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0})
+H (2228, '0x45', '0x3', 1, 1, 0, {'ctrl': 2157, 'cnt': 0, 'stat': 1, 'pcnt': 0, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0}, {'ctrl': 2157, 'cnt': 0, 'stat': 1, 'pcnt': 0, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0})
+H (2229, '0x46', '0x7', 1, 1, 0, {'ctrl': 2157, 'cnt': 0, 'stat': 1, 'pcnt': 1, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0}, {'ctrl': 2157, 'cnt': 0, 'stat': 1, 'pcnt': 1, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0})
+H (2230, '0x1', '0x5821', 1, 1, 1, {'ctrl': 22565, 'cnt': 1, 'stat': 1, 'pcnt': 0, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0}, {'ctrl': 22561, 'cnt': 1, 'stat': 1, 'pcnt': 0, 'psca': 1, 'arra': 7, 'rcnt': 0, 'ccra': [1, 4294967295, 0, 0], 'irq': 0})
+ 23069.00ns WARNING  cocotb.regression                  test_dut.randomized_timebase failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 344, in randomized_timebase
+                                                            assert actual[2] == m.irq, (cycle, actual[2], m.irq)
+                                                        AssertionError: (2235, 0, 1)
+                                                        assert 0 == 1
+                                                         +  where 1 = <test_dut.TimeModel object at 0xffff9357af30>.irq
+ 23069.00ns INFO     cocotb.regression                  running test_dut.capture_fifo (3/7)
+ 23812.00ns INFO     cocotb.regression                  test_dut.capture_fifo passed
+ 23812.00ns INFO     cocotb.regression                  running test_dut.flags_interrupt_and_protection (4/7)
+ 24225.00ns INFO     cocotb.regression                  test_dut.flags_interrupt_and_protection passed
+ 24225.00ns INFO     cocotb.regression                  running test_dut.output_modes (5/7)
+ 24698.00ns INFO     cocotb.regression                  test_dut.output_modes passed
+ 24698.00ns INFO     cocotb.regression                  running test_dut.input_filter_model (6/7)
+ 54721.00ns INFO     cocotb.regression                  test_dut.input_filter_model passed
+ 54721.00ns INFO     cocotb.regression                  running test_dut.watchdog_and_set_priority (7/7)
+ 54874.01ns INFO     cocotb.regression                  test_dut.watchdog_and_set_priority passed
+ 54874.01ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_dut.bus_and_reset                    PASS         686.00           0.00     209559.01  **
+                                                        ** test_dut.randomized_timebase              FAIL       22383.00           0.20     113077.29  **
+                                                        ** test_dut.capture_fifo                     PASS         743.00           0.00     228976.46  **
+                                                        ** test_dut.flags_interrupt_and_protection   PASS         413.00           0.00     231540.14  **
+                                                        ** test_dut.output_modes                     PASS         473.00           0.00     235748.55  **
+                                                        ** test_dut.input_filter_model               PASS       30023.00           0.13     233822.17  **
+                                                        ** test_dut.watchdog_and_set_priority        PASS         153.00           0.00     221151.32  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=7 PASS=6 FAIL=1 SKIP=0                         54874.01           0.34     162050.48  **
+                                                        *************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

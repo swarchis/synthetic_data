@@ -1,0 +1,49 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_uart -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_apb (1/7)
+  3769.00ns WARNING  cocotb.regression                  test_dut.registers_and_apb failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 174, in registers_and_apb
+                                                            assert int(dut.txd_o.value) == 0
+                                                        AssertionError: assert 1 == 0
+                                                         +  where 1 = int(Logic('1'))
+                                                         +    where Logic('1') = LogicObject(gen_uart.txd_o).value
+                                                         +      where LogicObject(gen_uart.txd_o) = HierarchyObject(gen_uart with definition gen_uart (at /w/design.v)).txd_o
+  3769.00ns INFO     cocotb.regression                  running test_dut.fifo_control_and_thr_interrupt (2/7)
+  4534.00ns INFO     cocotb.regression                  test_dut.fifo_control_and_thr_interrupt passed
+  4534.00ns INFO     cocotb.regression                  running test_dut.transmit_waveforms (3/7)
+ 26638.00ns INFO     cocotb.regression                  test_dut.transmit_waveforms passed
+ 26638.00ns INFO     cocotb.regression                  running test_dut.receive_formats_and_errors (4/7)
+ 52537.00ns INFO     cocotb.regression                  test_dut.receive_formats_and_errors passed
+ 52537.00ns INFO     cocotb.regression                  running test_dut.receive_overrun_and_interrupt_priority (5/7)
+ 89226.00ns INFO     cocotb.regression                  test_dut.receive_overrun_and_interrupt_priority passed
+ 89226.00ns INFO     cocotb.regression                  running test_dut.timeout_boundary (6/7)
+ 98208.01ns INFO     cocotb.regression                  test_dut.timeout_boundary passed
+ 98208.01ns INFO     cocotb.regression                  running test_dut.input_filter_and_loopback (7/7)
+120208.01ns INFO     cocotb.regression                  test_dut.input_filter_and_loopback passed
+120208.01ns INFO     cocotb.regression                  *********************************************************************************************************
+                                                        ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************
+                                                        ** test_dut.registers_and_apb                        FAIL        3769.00           0.01     493744.68  **
+                                                        ** test_dut.fifo_control_and_thr_interrupt           PASS         765.00           0.00     153178.73  **
+                                                        ** test_dut.transmit_waveforms                       PASS       22104.00           0.04     561873.25  **
+                                                        ** test_dut.receive_formats_and_errors               PASS       25899.00           0.05     538289.21  **
+                                                        ** test_dut.receive_overrun_and_interrupt_priority   PASS       36689.00           0.07     559332.91  **
+                                                        ** test_dut.timeout_boundary                         PASS        8982.00           0.01     835389.18  **
+                                                        ** test_dut.input_filter_and_loopback                PASS       22000.00           0.04     569607.56  **
+                                                        *********************************************************************************************************
+                                                        ** TESTS=7 PASS=6 FAIL=1 SKIP=0                                120208.01           0.22     552688.85  **
+                                                        *********************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

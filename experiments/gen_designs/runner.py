@@ -1303,8 +1303,9 @@ def _write_report():
          + (f"Run STOPPED: {S['stopped']['reason']} ({S['stopped']['at']})." if S.get("stopped") else
             "All rounds finished." if designs and all(d["stage"] in ("done", "dropped") for d in designs.values())
             and len(designs) == 2 * len(ROUNDS) else "Run in progress or not finished."),
-         "", "Scores are strict / partial % caught of 40 hidden bugs, mean over the suites (n). All results are "
-         "unaudited: a low score is not trusted until its failures are checked.", "",
+         "", "Scores are strict / partial % caught of 40 hidden bugs, mean over the suites (n). "
+         + (S["audit"]["summary"] if S.get("audit") else
+            "All results are unaudited: a low score is not trusted until its failures are checked."), "",
          "| design | made by | lines | gate retries | regenerations (disputes, too easy) | caught bugs (bug tasks) "
          "| probe strict % by version | Opus | Fable | Terra |", "|---|---|---|---|---|---|---|---|---|---|"]
     for seed, d in designs.items():
@@ -1335,9 +1336,11 @@ def _write_report():
             and d["final"]["terra"]["strict"] < 0.5]
     L += ["", "## Hard designs (Terra final strict mean under 50%)", "",
           ", ".join(f"{s} ({pct(designs[s]['final']['terra']['strict'])}%)" for s in hard) or "none so far"]
-    L += ["", "## Likely spec errors (unaudited)", "",
+    L += ["", "## Likely spec errors" + (" (flagged during the run, then audited)" if S.get("audit") else " (unaudited)"), "",
           "Checks that failed on the golden design for 2 or more solvers on the same behavior (grouped by an Opus "
           "call over the failing checks; verify before trusting any of it)."]
+    if S.get("audit"):
+        L += ["", S["audit"]["spec_errors"], ""]
     for s, d in designs.items():
         groups = d.get("spec_error_groups")
         if groups is None and d.get("stage") == "done":

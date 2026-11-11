@@ -1,0 +1,39 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_interrupts (1/7)
+   519.00ns INFO     cocotb.regression                  test_dut.registers_and_interrupts passed
+   519.00ns INFO     cocotb.regression                  running test_dut.fifo_flags_and_errors (2/7)
+   898.00ns INFO     cocotb.regression                  test_dut.fifo_flags_and_errors passed
+   898.00ns INFO     cocotb.regression                  running test_dut.exact_frame_timing (3/7)
+  3667.00ns INFO     cocotb.regression                  test_dut.exact_frame_timing passed
+  3667.00ns INFO     cocotb.regression                  running test_dut.write_start_stall_and_latching (4/7)
+  8863.00ns INFO     cocotb.regression                  test_dut.write_start_stall_and_latching passed
+  8863.00ns INFO     cocotb.regression                  running test_dut.receive_fifo_and_overrun (5/7)
+ 13567.00ns INFO     cocotb.regression                  test_dut.receive_fifo_and_overrun passed
+ 13567.00ns INFO     cocotb.regression                  running test_dut.abort_and_tx_underrun (6/7)
+ 14191.00ns INFO     cocotb.regression                  test_dut.abort_and_tx_underrun passed
+ 14191.00ns INFO     cocotb.regression                  running test_dut.mode3_wren_and_polling (7/7)
+ 16594.01ns INFO     cocotb.regression                  test_dut.mode3_wren_and_polling passed
+ 16594.01ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_dut.registers_and_interrupts         PASS         519.00           0.00     305728.79  **
+                                                        ** test_dut.fifo_flags_and_errors            PASS         379.00           0.00     353091.88  **
+                                                        ** test_dut.exact_frame_timing               PASS        2769.00           0.01     439765.26  **
+                                                        ** test_dut.write_start_stall_and_latching   PASS        5196.00           0.01     550700.83  **
+                                                        ** test_dut.receive_fifo_and_overrun         PASS        4704.00           0.01     519896.26  **
+                                                        ** test_dut.abort_and_tx_underrun            PASS         624.00           0.00     502331.33  **
+                                                        ** test_dut.mode3_wren_and_polling           PASS        2403.00           0.00     508271.20  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                         16594.01           0.03     484799.08  **
+                                                        *************************************************************************************************

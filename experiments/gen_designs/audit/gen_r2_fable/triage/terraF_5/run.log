@@ -1,0 +1,53 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_spiflash -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_fifos_and_interrupts (1/4)
+    58.00ns WARNING  cocotb.regression                  test_dut.registers_fifos_and_interrupts failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 129, in registers_fifos_and_interrupts
+                                                            assert await b.peek(addr) == masks[addr]
+                                                        AssertionError: assert 3 == 1023
+    58.00ns INFO     cocotb.regression                  running test_dut.serial_frame_timing_and_latching (2/4)
+    85.00ns WARNING  cocotb.regression                  test_dut.serial_frame_timing_and_latching failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 192, in serial_frame_timing_and_latching
+                                                            assert int(dut.sck_o.value) == 1
+                                                        AssertionError: assert 0 == 1
+                                                         +  where 0 = int(Logic('0'))
+                                                         +    where Logic('0') = LogicObject(gen_spiflash.sck_o).value
+                                                         +      where LogicObject(gen_spiflash.sck_o) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /w/design.v)).sck_o
+    85.00ns INFO     cocotb.regression                  running test_dut.fifo_stalls_abort_and_receive (3/4)
+   196.00ns WARNING  cocotb.regression                  test_dut.fifo_stalls_abort_and_receive failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 289, in fifo_stalls_abort_and_receive
+                                                            assert ((await b.peek(0x04) >> 16) & 15) == 0
+                                                        AssertionError: assert ((67174400 >> 16) & 15) == 0
+   196.00ns INFO     cocotb.regression                  running test_dut.polling_and_command_rejection (4/4)
+   256.00ns WARNING  cocotb.regression                  test_dut.polling_and_command_rejection failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 412, in polling_and_command_rejection
+                                                            assert len(frames) == 4
+                                                        AssertionError: assert 0 == 4
+                                                         +  where 0 = len([])
+   256.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_dut.registers_fifos_and_interrupts     FAIL          58.00           0.00      41001.45  **
+                                                        ** test_dut.serial_frame_timing_and_latching   FAIL          27.00           0.00      42817.52  **
+                                                        ** test_dut.fifo_stalls_abort_and_receive      FAIL         111.00           0.00      68744.82  **
+                                                        ** test_dut.polling_and_command_rejection      FAIL          60.00           0.00      62459.34  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                             256.00           0.01      32378.97  **
+                                                        ***************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 4

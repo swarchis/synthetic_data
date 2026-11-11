@@ -1,0 +1,50 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_timer -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_timer TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.time_base_and_bus_model (1/5)
+FIRSTDIV model 0xcb 2 dut 0xcf 2
+H (65, '0xb009', '0x2ab9', 0, 1, 1, 'pre ctrl', '0x20c9', 'cnt', 2, 'pcnt', 0, 'psca', 0, 'arra', 3, 'rcnt', 0, 'stat', '0x0')
+H (66, '0x4010', '0x0', 1, 1, 0, 'pre ctrl', '0x20c9', 'cnt', 3, 'pcnt', 0, 'psca', 0, 'arra', 3, 'rcnt', 0, 'stat', '0x0')
+H (67, '0xd008', '0x7b94', 1, 1, 0, 'pre ctrl', '0x20cd', 'cnt', 2, 'pcnt', 0, 'psca', 0, 'arra', 3, 'rcnt', 0, 'stat', '0x0')
+H (68, '0x405a', '0xd4fd2335', 1, 1, 1, 'pre ctrl', '0x20cd', 'cnt', 1, 'pcnt', 0, 'psca', 0, 'arra', 3, 'rcnt', 0, 'stat', '0x0')
+H (69, '0xa019', '0x2', 1, 1, 0, 'pre ctrl', '0x20cd', 'cnt', 0, 'pcnt', 0, 'psca', 0, 'arra', 3, 'rcnt', 0, 'stat', '0x0')
+H (70, '0x3021', '0x2', 1, 1, 1, 'pre ctrl', '0x20c9', 'cnt', 1, 'pcnt', 0, 'psca', 0, 'arra', 3, 'rcnt', 0, 'stat', '0x0')
+H (71, '0xc00b', '0x6eb', 1, 1, 0, 'pre ctrl', '0x20c9', 'cnt', 2, 'pcnt', 0, 'psca', 0, 'arra', 3, 'rcnt', 0, 'stat', '0x0')
+H (72, '0xc000', '0xcb', 1, 1, 1, 'pre ctrl', '0x20c9', 'cnt', 3, 'pcnt', 0, 'psca', 0, 'arra', 3, 'rcnt', 0, 'stat', '0x0')
+   852.00ns WARNING  cocotb.regression                  test_dut.time_base_and_bus_model failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 179, in time_base_and_bus_model
+                                                            assert got == expected_read, (
+                                                        AssertionError: cycle 81 address 0x3015: PRDATA 0x0 expected 0x2
+                                                        assert 0 == 2
+   852.00ns INFO     cocotb.regression                  running test_dut.input_filter_and_registered_read (2/5)
+ 22884.00ns INFO     cocotb.regression                  test_dut.input_filter_and_registered_read passed
+ 22884.00ns INFO     cocotb.regression                  running test_dut.capture_fifo_and_flags (3/5)
+ 27836.00ns INFO     cocotb.regression                  test_dut.capture_fifo_and_flags passed
+ 27836.00ns INFO     cocotb.regression                  running test_dut.lock_and_register_masks (4/5)
+ 28604.00ns INFO     cocotb.regression                  test_dut.lock_and_register_masks passed
+ 28604.00ns INFO     cocotb.regression                  running test_dut.output_modes_and_break (5/5)
+ 29106.00ns INFO     cocotb.regression                  test_dut.output_modes_and_break passed
+ 29106.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_dut.time_base_and_bus_model            FAIL         852.00           0.00     182273.59  **
+                                                        ** test_dut.input_filter_and_registered_read   PASS       22032.00           0.09     252952.32  **
+                                                        ** test_dut.capture_fifo_and_flags             PASS        4952.00           0.02     259031.38  **
+                                                        ** test_dut.lock_and_register_masks            PASS         768.00           0.00     230072.10  **
+                                                        ** test_dut.output_modes_and_break             PASS         502.00           0.00     243158.15  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=5 PASS=4 FAIL=1 SKIP=0                           29106.00           0.12     248093.37  **
+                                                        ***************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

@@ -1,0 +1,38 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_rx_timeout COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_rx_timeout (1/1)
+ 57080.00ns INFO     cocotb.gen_uart                    DBG edge@57080.0 rx_count=00001 rx_push_ok=0 rto=0010 to_limit=000100010000 tout=1 rx_clr=0 lcr=00001100
+ 57100.00ns INFO     cocotb.gen_uart                    DBG edge@57100.0 rx_count=00000 rx_push_ok=0 rto=0010 to_limit=000100010000 tout=0 rx_clr=1 lcr=00001100
+ 57110.00ns INFO     cocotb.gen_uart                    DBG edge@57110.0 rx_count=00000 rx_push_ok=0 rto=0010 to_limit=000100010000 tout=0 rx_clr=0 lcr=00001100
+ 57130.00ns INFO     cocotb.gen_uart                    DBG edge@57130.0 rx_count=00000 rx_push_ok=0 rto=0010 to_limit=000101000000 tout=0 rx_clr=0 lcr=00000011
+ 58730.00ns INFO     cocotb.gen_uart                    DBG edge@58730.0 rx_count=00000 rx_push_ok=1 rto=0010 to_limit=000101000000 tout=0 rx_clr=0 lcr=00000011
+ 58740.00ns INFO     cocotb.gen_uart                    DBG edge@58740.0 rx_count=00001 rx_push_ok=0 rto=0010 to_limit=000101000000 tout=0 rx_clr=0 lcr=00000011
+ 61950.00ns INFO     cocotb.gen_uart                    DBG edge@61950.0 rx_count=00001 rx_push_ok=0 rto=0010 to_limit=000101000000 tout=1 rx_clr=0 lcr=00000011
+ 62400.00ns INFO     cocotb.gen_uart                    DBG edge@62400.0 rx_count=00001 rx_push_ok=1 rto=0010 to_limit=000101000000 tout=1 rx_clr=0 lcr=00000011
+ 62410.00ns INFO     cocotb.gen_uart                    DBG edge@62410.0 rx_count=00010 rx_push_ok=0 rto=0010 to_limit=000101000000 tout=1 rx_clr=0 lcr=00000011
+ 62525.00ns WARNING  cocotb.regression                  test_dut.test_rx_timeout failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1542, in test_rx_timeout
+                                                            await expect(dut, USR, 0x10)
+                                                          File "/w/test_dut.py", line 127, in expect
+                                                            assert got == val, "%s addr %s: got %s expected %s" % (what, hex(addr), hex(got), hex(val))
+                                                        AssertionError:  addr 0x30: got 0x30 expected 0x10
+                                                        assert 48 == 16
+ 62525.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.test_rx_timeout       FAIL       62525.00           0.13     468062.66  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0              62525.00           0.14     456869.72  **
+                                                        **************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

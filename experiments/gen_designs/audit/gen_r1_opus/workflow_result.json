@@ -1,0 +1,227 @@
+{
+ "audit_workflow": {
+  "summary": "For 4 generated designs, find why suites fail on the reference design (spec error, ambiguity or solver error), proven in simulation",
+  "agentCount": 26,
+  "logs": [
+   "gen_r1_fable: clusters lsr-error-flags-reveal-at-head (1), apb-write-same-timestep-race (14), thrip-set-by-ier-write (2), glitch-filter-left-enabled (2); unclustered 2",
+   "gen_r2_fable: clusters fifo-op-same-edge-wait-exit (4), tb-apb-drive-race-with-pclk-rise (16); unclustered 4",
+   "gen_r2_opus: clusters fable6-model-shift-uninitialized (16), probe2-apb-same-timestep-race (7), done-sticky-across-commands (2); unclustered 11",
+   "gen_r1_opus: clusters thre-on-fcr-clear-of-empty-tx-fifo (1), msr-delta-bits-on-loopback-exit (6); unclustered 13"
+  ]
+ },
+ "design": {
+  "seed": "gen_r1_opus",
+  "triage": {
+   "clusters": [
+    {
+     "id": "thre-on-fcr-clear-of-empty-tx-fifo",
+     "behavior": "THRE flag when an FCR write empties a TX FIFO that is already empty (here through a FIFOE 1 to 0 change)",
+     "question": "Does an FCR write that empties the TX FIFO set the THRE flag when the TX FIFO is already empty at the start of that cycle (FIFOE change 1 to 0 with TFL = 0)? Golden: no. The check expects yes.",
+     "checks": [
+      "opus-final #0 test_irq_thre"
+     ],
+     "first_divergence": "Sequence (D = 0, IER.ETBEI = 1): THR write with FIFOE = 0 (TFL 1, flag 0), then FCR = 0x01 (FIFOE 0 to 1 empties a non-empty TX FIFO, flag set, IIR 0xC2, as expected), then IIR read 0xC2 (clears the flag), then FCR = 0x00 at the edge at 370 ns (FIFOE 1 to 0, TX FIFO already empty). The check expects the flag to be set again, so the IIR read at test line 1192 (edge at 400 ns) should return 0x02. Golden: tx_count = 0 before the write, tx_going_empty = 0, thre_ip stays 0, IIR = 0x01. Trace: triage/opus0_thre/run.log. Changing only that expectation to 0x01 makes the test pass (triage/fix_opus0_thre). Other readers of the same point: fable-final #4 test_thre_flag_and_ptime (a passing test, line 917, `FCR 0x05  # already empty: no transition`) and opus-final #3 line 1168 (`no set when already empty`, passes before that test's later failure) model the golden behavior, but only for TXCLR with FIFOE already 1, not for the FIFOE-change path.",
+     "spec_lines": "spec.md 368-371 (THRE flag: 'becomes 1 if, at that edge, the TX FIFO goes from not empty to empty (the transmitter takes the last entry, or the TX FIFO is emptied by an FCR write)'). The parenthetical can be read as a list of ways the not-empty-to-empty change happens (golden) or as a separate trigger, 'emptied by an FCR write' (the check). Also 150-154 (FCR: a FIFOE change empties both FIFOs), 172-175 (FIFO empty request), 373.",
+     "rtl_refs": "gen_uart.v: gen_uart_fifo going_empty line 140 (requires !empty); tx_clr/fifoe_chg lines 698-700; THRE flag lines 1114-1122 (set on tx_going_empty or on an IER write with PWDATA[1] while empty; clear on a THR write or on an IIR read with iid 0010)."
+    },
+    {
+     "id": "msr-delta-bits-on-loopback-exit",
+     "behavior": "MSR delta bits [3:0] after a register sweep turns MCR.LOOP on (with DTR/RTS/OUT1/OUT2 set) and then off, with no MSR read between",
+     "question": "After MCR is written with LOOP = 1 and DTR/RTS/OUT1/OUT2 set, then with LOOP = 0 (and no MSR read since), do DCTS, DDSR, TERI and DDCD read as 1 (MSR = 0x0F)? Golden: yes, 0x0F. The checks expect 0x00.",
+     "checks": [
+      "opus-final #0 test_register_rw",
+      "opus-final #3 test_register_access",
+      "opus-final #5 test_register_rw",
+      "opus-final #6 test_register_rw",
+      "fable-final #4 test_register_rw",
+      "fable-final #5 test_reg_rw"
+     ],
+     "first_divergence": "In every check, the first disagreement is the MSR value read in a 'read-only registers ignore writes' step: expected 0x00, golden 0x0F. Earlier in each test an MCR mask sweep had set LOOP with the outputs set and then cleared LOOP. At the edge after LOOP = 1, CTS/DSR/RI/DCD go to 1 (DCTS, DDSR, DDCD set). When LOOP returns to 0 they all go to 0 (DCTS, DDSR, DDCD set again, TERI set by RI 1 to 0). No MSR read clears them. Sweeps: opus #0 MCR 0xFF,0xE0 (lines 381-382), MSR read at line 412-414; opus #3 MCR 0xFF,0x00,0xA5,0x5A,0x00 (409-412), MSR peek at 457; opus #5 MCR 0xFF,0xE0 (242-245), peek at 306; opus #6 MCR 0xFF,0xE3,0x00 (288-292), peek at 312; fable #4 MCR 0xFF,0xA5,0x5A,0x00 (436-438), peek at 486; fable #5 MCR 0xEF,0xFF,0x00 (248-253), peek at 320. Evidence: in each suite a copy whose only change is the expected value 0x0F passes that test (triage/fix_opus0_msr, fix_opus3_msr, fix_opus5_msr, fix_opus6_msr, fix_fable4_msr, fix_fable5_msr). Two of the same suites model 0x0F on loopback exit elsewhere (opus #5 lines 901-905, fable #5 lines 1165-1167). Passing suites do too (fable #0 line 1565, fable #2 line 1366, fable #6 lines 1359-1373, opus #2 line 1083 with 0x0B). This looks like a sweep oversight, not a different reading.",
+     "spec_lines": "spec.md 318 (MSR bits [7:4] are registers; with LOOP = 0 all four become 0), 320-323 (delta bit set when CTS/DSR/DCD changes at an edge, TERI on RI 1 to 0, cleared only by an MSR read), 126 (DTR, RTS, OUT1, OUT2 'only effect is on MSR while LOOP = 1'), 377 (Loopback), 69 (MSR read clears bits [3:0]).",
+     "rtl_refs": "gen_uart.v gen_uart_msr lines 543-575: src line 559 (0 when !loop_en), chg lines 560-561, stat/dlt update lines 568-569; MCR write line 1033; msr_rd line 690; PRDATA MSR line 1146."
+    }
+   ],
+   "unclustered": [
+    "opus-final #0 test_tx_break_control: test-harness bug, not a DUT disagreement. At test line 633 it calls check_tx(..., e_to = eb4 + 1) right after the LCR write ending at edge eb4 = 226, so check_tx asserts 227 <= env.edge (226) at line 246 and fails before comparing any txd value. Evidence: a copy that only adds `await cyc(env, 2)` before line 633 passes (triage/fix_opus0_brk).",
+    "opus-final #0 test_tx_halt: the FIFO is never enabled (FIFOE = 0), so the TX FIFO holds 1 entry. The second THR write (0x22) replaces 0x11 (spec 172, 178), so TFL reads 1, not the 2 the test expects at line 644. RTL: gen_uart_fifo full/ovw lines 135-137, one_deep = ~fifoe. Evidence: a copy that only adds an FCR = 0x01 write before the CTL write at line 640 passes (triage/fix_opus0_halt).",
+    "opus-final #0 test_rx_fe_parity_resync: at line 924 the test expects LSR = 0x64 (PE = 1) after the RBR read that pops the last entry (0xFF). But the LSR read at line 922 (returns 0xE5) already cleared PE, and no PE-flagged entry becomes the head after that read: popping the only entry reveals nothing. Spec 298-303 (sticky bits are set only when a flagged entry becomes the head, and keep their value on a pop). Trace (triage/opus0_resync): ls_pe goes 1 to 0 at the 4640 ns LSR read; the RBR pop at 4670 ns has rx_nh = 0; LSR = 0x60. Evidence: a copy expecting 0x60 (and dropping the now-duplicate 0x60 line) passes (triage/fix_opus0_resync).",
+    "opus-final #1 test_timeout: IRQ is sampled half a cycle after the edge that sets TOUT. IIR already shows 0xCC, but IRQ is a register and goes to 1 only at the next edge (spec 364). The drive task had ended long before (t1 - t0 = 641 cycles), so `await task` added no delay. Directed run (triage/opus1_dbg): at 8186 ns IIR = 0xCC, iid = 1100, IRQ = 0; IRQ = 1 after the 8190 ns edge. Evidence: a copy that waits one edge before the IRQ assert passes (triage/fix_opus1_irq).",
+    "opus-final #3 test_thre_ptime: IER.PTIME is still 1 from the IER = 0x82 write at line 1179 (only FIFOE was turned off at line 1198). The FCR = 0x01 at line 1203 sets FIFOE = 1 and TET = 0, so PTIME mode is active and TX level 0 <= 0 raises the THRE interrupt: IIR = 0xC2, not 0xC1 (spec 114, 358). Trace (triage/opus3_ptime): at 3180 ns ptime = 1, ier = 0010, fifoe = 1, tet = 00, iid = 0010. Evidence: a copy that writes IER = 0x00 before set_baud at line 1202 passes (triage/fix_opus3_ptime).",
+    "opus-final #5 test_priority: at line 940 the test expects LSR = 0xE0 (RXFE = 1 with an empty RX FIFO) after the RBR read at line 928 popped the only entry (the break character). RXFE has no state and is 1 only while a stored entry has PE/FE/BI (spec 294, 296). Trace (triage/opus5_prio): rx_count 1 to 0 and rx_flag_or 0110 to 0000 at 3240 ns; LSR = 0x60. The same suite models RXFE as stateless elsewhere (lines 506-510, and its test_rx_break where an RBR pop is followed by LSR = 0x60), so this is a local slip. Evidence: a copy expecting 0x60 passes (triage/fix_opus5_prio).",
+    "opus-final #6 test_rx_break: the LSR read at line 748, right after the RBR read that popped the only entry (RFL was 1 at line 745), is expected to be 0xF9 (DR = 1, RXFE = 1). Golden gives 0x78: DR = 0, RXFE = 0, and BI/FE still sticky (spec 59, 287, 294, 296). The next line expects 0x60, which is self-inconsistent, since DR cannot fall without a pop. The same suite models DR and RXFE after pops correctly at lines 686-692. Trace (triage/opus6_brk): rbr_rd at 3620 ns, rx_count 0, rx_flag_or 0. Evidence: a copy expecting 0x78 passes (triage/fix_opus6_brk).",
+    "fable-final #1 t21_lcr_protection: LCR is still 0x80 (DLAB = 1). The LCR = 0x03 write at line 1306 was refused, as the test itself asserts at line 1310. So `wr(IER, 0x00)` at line 1317 is a DLM write, which is refused under LCRP = 1 with BUSY = 1 and sets BDET. USR then reads 0x51 instead of 0x11 (spec 41-42, 345-347). Trace (triage/fable1_lcrp): at 1000 ns dlm_try = 1, bd_set = 1, bdet = 1. Evidence: a copy without that one write passes (triage/fix_fable1_dlab).",
+    "fable-final #3 t16_tx_break_frames: in the 'break alone' part (line 601) the test expects USR = 0x03 (RXIN = 0) while txd is low. But MCR.LOOP = 0 and rxd_i = 1, so the receiver input, and therefore RXIN, is 1, and USR = 0x13 (spec 228, 333). The same test expects 0x13 during the run-1 break at line 569. Trace (triage/fable3_rxin): mcr = 0, rxd_i = 1, rx_in = 1, tx_line = 0. Evidence: a copy expecting 0x13 passes (triage/fix_fable3_rxin).",
+    "fable-final #4 test_rx_timeout: timing arithmetic. With RTO = 2 and LCR = 0x03, L = 320 ticks (D = 1, one tick per cycle). The two pushes come about 367 ticks apart: the first at the edge ending 58740 ns, the second at 62410 ns (frame + 8 + 200 idle cycles + about 156 cycles into the next frame). So TOUT sets at 61950 ns, before the second push, and stays 1 (spec 269-281). The check at line 1523 expects 0x10. Trace: triage/fable4_to. Evidence: a copy with 100 idle cycles instead of 200 at line 1521 passes the whole test (triage/fix_fable4_to).",
+    "fable-final #5 test_msr: the IER = 0x07 write at line 1326 sets ETBEI while the TX FIFO is empty, which sets the THRE flag (spec 369). THRE (priority 4) outranks MSI, so IIR = 0x02, not the 0x01 the test expects at line 1327. Trace (triage/fable5_msr): thre_ip 0 to 1 and iid 0010 at 340 ns. Evidence: a copy expecting 0x02 there passes the rest of the test (triage/fix_fable5_ier).",
+    "fable-final #7 t02_async_reset: FCR = 0x00 at line 283 empties a 2-entry TX FIFO, which sets the THRE flag (IRQ = 1 at 750 ns). The THR write at line 284 then clears the flag (spec 370), so IRQ = 0 from 780 ns, and the check at line 287 expects 1. Trace: triage/fable7_reset. Evidence: a copy without the line-284 THR write passes (txd is still 0 there, since frame 1 is still running) (triage/fix_fable7_thr).",
+    "fable-final #7 t23_send_break_and_halt: arithmetic slip in the 8N1 break frame length. Spec 206: the line is low for 16 x (W + 1 + P) + S = 16 x 9 + 16 = 160 ticks, and E = 192. The test hard-codes 176 low and 208 busy (lines 1582-1583, also 1590 and 1604), while its own 5O1.5 case at line 1598 uses the spec formula (16*7+24). RTL: t_mark/t_end lines 253-254. Evidence: a copy with 160/192 in those four places passes (triage/fix_fable7_brk)."
+   ],
+   "notes": "All 20 failing checks reproduced on golden (gen_uart.v is byte-identical to tasks_gen/gen_r1_opus/t_027834e66d/golden.v) with grading's Makefile and seed 12345, in the rtl-env container with --network none. Every check was then root-caused with a per-edge trace of internal signals or a copy with exactly one fix. All 20 single-fix copies pass their target test, so each failure has exactly one root cause at the point named.\n\nCluster 1 (1 check) is the only spot where the spec wording could arguably support the check's reading: the parenthetical in spec line 369. Two other readers model the golden reading, but only for TXCLR with FIFOE already 1. Cluster 2 (6 checks across 4 Opus and 2 Fable suites) is one shared oversight about MSR delta bits on loopback exit. The spec is explicit there, and the same suites and several passing suites model it the golden way elsewhere. The 13 unclustered root causes are each one check. Each is a solver slip against an explicit spec rule, or a harness or arithmetic error, and none points at a spec ambiguity. opus #5 test_priority and opus #6 test_rx_break both concern LSR after popping the only error entry, but they diverge differently (RXFE only vs DR and RXFE), and both suites model RXFE as stateless elsewhere, so they were not merged.\n\nFolder: /Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r1_opus/triage/\n- opus0, opus1, opus3, opus5, opus6, fable1, fable3, fable4, fable5, fable7: full suite reruns (run.log, summary.txt).\n- *_dbg, *_resync, *_thre, *_ptime, *_prio, *_brk, *_lcrp, *_rxin, *_to, *_msr, *_reset: instrumented copies (DBG lines in run.log).\n- fix_*: single-fix copies.\n- run.sh, run1.sh (one test via COCOTB_TEST_FILTER='test_dut.NAME$'), mkdbg.py, mkfix.py: helpers.\n\nNothing outside this folder was modified."
+  },
+  "results": [
+   {
+    "cluster": {
+     "id": "thre-on-fcr-clear-of-empty-tx-fifo",
+     "behavior": "THRE flag when an FCR write empties a TX FIFO that is already empty (here through a FIFOE 1 to 0 change)",
+     "question": "Does an FCR write that empties the TX FIFO set the THRE flag when the TX FIFO is already empty at the start of that cycle (FIFOE change 1 to 0 with TFL = 0)? Golden: no. The check expects yes.",
+     "checks": [
+      "opus-final #0 test_irq_thre"
+     ],
+     "first_divergence": "Sequence (D = 0, IER.ETBEI = 1): THR write with FIFOE = 0 (TFL 1, flag 0), then FCR = 0x01 (FIFOE 0 to 1 empties a non-empty TX FIFO, flag set, IIR 0xC2, as expected), then IIR read 0xC2 (clears the flag), then FCR = 0x00 at the edge at 370 ns (FIFOE 1 to 0, TX FIFO already empty). The check expects the flag to be set again, so the IIR read at test line 1192 (edge at 400 ns) should return 0x02. Golden: tx_count = 0 before the write, tx_going_empty = 0, thre_ip stays 0, IIR = 0x01. Trace: triage/opus0_thre/run.log. Changing only that expectation to 0x01 makes the test pass (triage/fix_opus0_thre). Other readers of the same point: fable-final #4 test_thre_flag_and_ptime (a passing test, line 917, `FCR 0x05  # already empty: no transition`) and opus-final #3 line 1168 (`no set when already empty`, passes before that test's later failure) model the golden behavior, but only for TXCLR with FIFOE already 1, not for the FIFOE-change path.",
+     "spec_lines": "spec.md 368-371 (THRE flag: 'becomes 1 if, at that edge, the TX FIFO goes from not empty to empty (the transmitter takes the last entry, or the TX FIFO is emptied by an FCR write)'). The parenthetical can be read as a list of ways the not-empty-to-empty change happens (golden) or as a separate trigger, 'emptied by an FCR write' (the check). Also 150-154 (FCR: a FIFOE change empties both FIFOs), 172-175 (FIFO empty request), 373.",
+     "rtl_refs": "gen_uart.v: gen_uart_fifo going_empty line 140 (requires !empty); tx_clr/fifoe_chg lines 698-700; THRE flag lines 1114-1122 (set on tx_going_empty or on an IER write with PWDATA[1] while empty; clear on a THR write or on an IIR read with iid 0010)."
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "The check expects an FCR write that changes FIFOE from 1 to 0 to set the THRE flag even though the TX FIFO is already empty (TFL = 0), so IIR should read 0x02. The golden RTL sets the flag only when the TX FIFO goes from not empty to empty, so the flag stays 0 and IIR reads 0x01. The spec's trigger is \"the TX FIFO goes from not empty to empty\". The parenthetical only lists the two ways that change can happen (the transmitter pop, or an FCR clear). It is not a separate trigger, and an already-empty FIFO cannot go from not empty to empty. The spec mandates the golden behavior.",
+     "spec_quotes": [
+      {
+       "line": 369,
+       "text": "it becomes 1 if, at that edge, the TX FIFO goes from not empty to empty (the transmitter takes the last entry, or the TX FIFO is emptied by an FCR write), or if the cycle is an IER write with PWDATA[1] = 1 while the TX FIFO is empty;"
+      },
+      {
+       "line": 370,
+       "text": "otherwise it becomes 0 if the cycle is a THR write (whether or not the TX FIFO stores the value), or an IIR read during which IIR bits [3:0] are 0010;"
+      },
+      {
+       "line": 371,
+       "text": "otherwise it holds."
+      },
+      {
+       "line": 152,
+       "text": "If PWDATA[0] differs from FIFOE during the cycle, both FIFOs are emptied."
+      },
+      {
+       "line": 162,
+       "text": "A FIFO is *full* when its level equals its capacity and *empty* when its level is 0."
+      },
+      {
+       "line": 358,
+       "text": "| 4 | THR empty (THRE) | 0010 | ETBEI = 1 and: in PTIME mode, the TX FIFO level <= the TET level; otherwise, the THRE flag is 1. |"
+      }
+     ],
+     "rtl_behavior": "gen_uart_fifo line 140: going_empty = !empty && (clr || ((cnt == 1) && pop_ok && !push_ok)), so a clear only counts when the FIFO was not empty at the start of the cycle. Lines 698-700: fifoe_chg = fcr_wr & (PWDATA[0] != fifoe), and tx_clr = fifoe_chg | (fcr_wr & PWDATA[0] & PWDATA[2]). Lines 1114-1122: thre_ip is set on tx_going_empty or (ier_wr & PWDATA[1] & tx_empty), and cleared on thr_wr or (iir_rd & iid == 0010). Directed sim on golden: FCR=0x00 with FIFOE 1 to 0 and TFL = 0 leaves thre_ip 0 and IIR 0x01. FIFOE 0 to 1 with TFL 1, and FIFOE 1 to 0 with TFL 1, both set the flag. TXCLR (FCR 0x05) on an already-empty FIFO does not set it.",
+     "check_expectation": "The test (opus-final #0 test_irq_thre) runs: IER = 0x02, THR write with FIFOE = 0 (TFL 1), FCR 0x01 (IIR reads 0xC2), then FCR 0x00, then expect(IIR, 0x02). It treats the parenthetical 'or the TX FIFO is emptied by an FCR write' as its own trigger. Under that reading, any FCR write that issues an empty request to the TX FIFO sets the flag, here through the FIFOE change rule at line 152, even when the FIFO is already empty. That ignores the clause the parenthetical qualifies, 'goes from not empty to empty'. Golden failure: 'read 0x8: got 0x1 expected 0x2' at the expect helper (line 128), called from test line 1192.",
+     "per_check": [
+      "opus-final #0 test_irq_thre: SOLVER_ERROR. It expects IIR 0x02 after FCR 0x00 (FIFOE 1 to 0) with TFL = 0. The spec at line 369 requires a not-empty-to-empty change, and the FIFO was already empty. Golden returns 0x01, which matches the spec."
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r1_opus/thre-on-fcr-clear-of-empty-tx-fifo",
+     "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && A=experiments/gen_designs/audit/gen_r1_opus/thre-on-fcr-clear-of-empty-tx-fifo && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/$A\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+     "sim_key_output": "A after THR: IIR(peek)=0x01 TFL=1 thre_ip=0\nA after FCR=0x01 (non-empty -> empty): IIR(peek)=0xc2 TFL=0 thre_ip=1\nA IIR read returned 0xc2\nA after IIR read: IIR(peek)=0xc1 TFL=0 thre_ip=0\nA after FCR=0x00 (already empty): IIR(peek)=0x01 TFL=0 thre_ip=0   <- disputed point: flag not set\nB after FCR=0x05 (already empty): IIR(peek)=0xc1 TFL=0 thre_ip=0\nC after FCR=0x00 (non-empty): IIR(peek)=0x02 TFL=0 thre_ip=1        <- FIFOE 1->0 on non-empty FIFO does set it\nTESTS=3 PASS=3 FAIL=0",
+     "other_solvers": "No passing suite tests the exact FIFOE 1-to-0 path on an empty TX FIFO. Every suite that comments on the rule models golden's reading. fable-final #4 line 917 (passing) writes FCR 0x05 with the comment 'already empty: no transition' and expects no flag. opus-final #3 line 1168 checks 'no set when already empty' (IIR 0xC1), and that check passes on golden. terra-final #1 and terra-probe-v3 #1 (all suites pass) both say 'Clearing a nonempty FIFO sets the flag' / 'Emptying a nonempty FIFO sets the THRE flag'. No suite models a clear of an already-empty FIFO setting the flag. The failing check's author also used the not-empty-to-empty reading for the FCR 0x01 step just before.",
+     "fix": "No RTL change. In the test, change the expectation after FCR 0x00 at line 1192 from expect(env, IIR, 0x02) to 0x01 (triage confirmed this makes it pass). Optional spec hardening at line 369: '...goes from not empty to empty (whether the transmitter takes the last entry or an FCR write empties it); an FCR write that empties an already-empty TX FIFO does not set it'."
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I read the whole spec text on this point: FCR (lines 139-158), FIFOs (170-182), Interrupts and the THRE flag (350-373), and Reset. The set condition at line 369 is \"the TX FIFO goes from not empty to empty\". The parenthetical only names the two ways that change can happen (a transmitter pop or an FCR empty). It does not add a trigger of its own. Line 172 defines empty as level 0, so a FIFO at level 0 cannot go from not empty to empty. Nothing elsewhere changes this reading. The FCR rules (152-153) say only that the FIFO is emptied, and the FIFO rules (174-176) treat an empty request on an empty FIFO as leaving it empty. No line says that an FCR write or a FIFOE change sets THRE by itself.\n\nI checked the failing code in opus-final #0 test_irq_thre. Lines 1185-1192 do: THR write with FIFOE=0 (TFL 1); FCR 0x01, which empties a non-empty FIFO and sets the flag; expect(IIR, 0xC2), which is a real rd(), so this IIR read with code 0010 clears the flag; then FCR 0x00 with TFL=0; then expect(IIR, 0x02). The final expect needs the flag set by emptying a FIFO that is already empty, which contradicts line 369.\n\nI copied the analyst's directed test to my folder (experiments/gen_designs/audit/gen_r1_opus/verify-thre-on-fcr-clear-of-empty-tx-fifo) and reran it on golden. Results:\n- FCR 0x00 with FIFOE going 1 to 0 and TFL=0: thre_ip=0, IIR 0x01.\n- TXCLR on an empty FIFO: flag also stays 0.\n- FIFOE going 1 to 0 with TFL=1: thre_ip=1, IIR 0x02.\n\nThis matches the spec. The verdict stands.",
+     "extra_quotes": [
+      {
+       "line": 176,
+       "text": "Otherwise, a pop takes place only if the FIFO is not empty at the start of the cycle; it removes the head entry."
+      },
+      {
+       "line": 182,
+       "text": "TX FIFO: pushed by THR writes, popped when the transmitter takes a character, emptied by FCR."
+      }
+     ]
+    }
+   },
+   {
+    "cluster": {
+     "id": "msr-delta-bits-on-loopback-exit",
+     "behavior": "MSR delta bits [3:0] after a register sweep turns MCR.LOOP on (with DTR/RTS/OUT1/OUT2 set) and then off, with no MSR read between",
+     "question": "After MCR is written with LOOP = 1 and DTR/RTS/OUT1/OUT2 set, then with LOOP = 0 (and no MSR read since), do DCTS, DDSR, TERI and DDCD read as 1 (MSR = 0x0F)? Golden: yes, 0x0F. The checks expect 0x00.",
+     "checks": [
+      "opus-final #0 test_register_rw",
+      "opus-final #3 test_register_access",
+      "opus-final #5 test_register_rw",
+      "opus-final #6 test_register_rw",
+      "fable-final #4 test_register_rw",
+      "fable-final #5 test_reg_rw"
+     ],
+     "first_divergence": "In every check, the first disagreement is the MSR value read in a 'read-only registers ignore writes' step: expected 0x00, golden 0x0F. Earlier in each test an MCR mask sweep had set LOOP with the outputs set and then cleared LOOP. At the edge after LOOP = 1, CTS/DSR/RI/DCD go to 1 (DCTS, DDSR, DDCD set). When LOOP returns to 0 they all go to 0 (DCTS, DDSR, DDCD set again, TERI set by RI 1 to 0). No MSR read clears them. Sweeps: opus #0 MCR 0xFF,0xE0 (lines 381-382), MSR read at line 412-414; opus #3 MCR 0xFF,0x00,0xA5,0x5A,0x00 (409-412), MSR peek at 457; opus #5 MCR 0xFF,0xE0 (242-245), peek at 306; opus #6 MCR 0xFF,0xE3,0x00 (288-292), peek at 312; fable #4 MCR 0xFF,0xA5,0x5A,0x00 (436-438), peek at 486; fable #5 MCR 0xEF,0xFF,0x00 (248-253), peek at 320. Evidence: in each suite a copy whose only change is the expected value 0x0F passes that test (triage/fix_opus0_msr, fix_opus3_msr, fix_opus5_msr, fix_opus6_msr, fix_fable4_msr, fix_fable5_msr). Two of the same suites model 0x0F on loopback exit elsewhere (opus #5 lines 901-905, fable #5 lines 1165-1167). Passing suites do too (fable #0 line 1565, fable #2 line 1366, fable #6 lines 1359-1373, opus #2 line 1083 with 0x0B). This looks like a sweep oversight, not a different reading.",
+     "spec_lines": "spec.md 318 (MSR bits [7:4] are registers; with LOOP = 0 all four become 0), 320-323 (delta bit set when CTS/DSR/DCD changes at an edge, TERI on RI 1 to 0, cleared only by an MSR read), 126 (DTR, RTS, OUT1, OUT2 'only effect is on MSR while LOOP = 1'), 377 (Loopback), 69 (MSR read clears bits [3:0]).",
+     "rtl_refs": "gen_uart.v gen_uart_msr lines 543-575: src line 559 (0 when !loop_en), chg lines 560-561, stat/dlt update lines 568-569; MCR write line 1033; msr_rd line 690; PRDATA MSR line 1146."
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "The checks expect MSR = 0x00 in a 'read-only registers ignore writes' step that comes after an MCR sweep turned LOOP on with DTR/RTS/OUT1/OUT2 set and then turned it off, with no MSR read in between. The spec says MSR[7:4] follow MCR while LOOP = 1 and drop to 0 when LOOP = 0. It also says each delta bit is set when its status bit changes (TERI when RI goes 1 to 0) and is cleared only by an MSR read. Leaving loopback therefore has to leave MSR = 0x0F, and the golden RTL does exactly that. The checks never accounted for the side effect of their own earlier MCR sweep, which is a model-state bug in the suites, not a spec problem.",
+     "spec_quotes": [
+      {
+       "line": 318,
+       "text": "All eight bits reset to 0. Bits [7:4] are registers: at every edge, if MCR.LOOP = 1 during the cycle ending at that edge, CTS takes MCR.RTS, DSR takes MCR.DTR, RI takes MCR.OUT1 and DCD takes MCR.OUT2 (values during that cycle); if LOOP = 0, all four become 0."
+      },
+      {
+       "line": 321,
+       "text": "- becomes 1 if its event happens at that edge: for DCTS, DDSR and DDCD, the value of CTS, DSR or DCD (respectively) changes at that edge; for TERI, RI changes from 1 to 0 at that edge;"
+      },
+      {
+       "line": 322,
+       "text": "- otherwise becomes 0 if the cycle ending at that edge is an MSR read;"
+      },
+      {
+       "line": 69,
+       "text": "| 0x18 | MSR | 8 | R | 0x00 | Modem status (see \"Modem status register\"). An MSR read clears bits [3:0], except a bit set at the same edge. |"
+      },
+      {
+       "line": 126,
+       "text": "This UART has no modem pins. DTR, RTS, OUT1 and OUT2 are stored and read back; their only effect is on MSR while LOOP = 1."
+      },
+      {
+       "line": 377,
+       "text": "While MCR.LOOP = 1, ... and MSR bits [7:4] follow MCR (see \"Modem status register\")."
+      },
+      {
+       "line": 31,
+       "text": "Writes to read-only registers (LSR, MSR, TFL, RFL, USR) and to unmapped offsets have no effect."
+      }
+     ],
+     "rtl_behavior": "In gen_uart_msr (gen_uart.v 543-575), src = loop_en ? {out2,out1,dtr,rts} : 0 (line 559). At every edge stat <= src. chg sets DCTS/DDSR/DDCD on any change and TERI on RI 1 to 0 (lines 560-561). dlt <= chg | (rd_clr ? 0 : dlt) (lines 568-569), with rd_clr = msr_rd, an APB read transfer at 0x18 (line 690). In simulation: writing MCR = 0xFF gives MSR = 0xFB (status F; DCTS, DDSR, DDCD set; TERI not set because RI went 0 to 1). Writing MCR = 0xE0 (LOOP off) then gives 0x0F. A write of 0xFF to MSR leaves it at 0x0F. The next MSR read transfer returns 0x0F and clears it to 0x00. Even if MSR is read while LOOP = 1, leaving loopback afterwards produces 0x0F again. LOOP with all outputs at 0, entered and left, leaves 0x00. All of this matches spec lines 318 and 320-323 exactly.",
+     "check_expectation": "Each failing test sweeps MCR through a value with LOOP and the four outputs set (0xFF, 0x1F-like or 0xEF+0xFF) and then a value with LOOP = 0, to check MCR readback masking. Later it writes 0xFF to MSR and expects the reset value 0x00, treating MSR as still at reset. The tests did not model that the MCR sweep changed MSR[7:4] twice, which sets the sticky delta bits. No spec sentence supports MSR going back to 0x00 without an MSR read. Line 31 says only that the write itself has no effect, and it really has none: 0x0F before and after the write.",
+     "per_check": [
+      "opus-final #0 test_register_rw: SOLVER_ERROR. MCR 0xFF then 0xE0 (lines 380-382) leaves MSR = 0x0F; the MSR step at lines 412-414 expects 0x00.",
+      "opus-final #3 test_register_access: SOLVER_ERROR. The MCR sweep 0xFF,0x00,0xA5,0x5A,0x00 (409-412) sets the deltas; the MSR peek at 457 expects 0x00.",
+      "opus-final #5 test_register_rw: SOLVER_ERROR. MCR 0xFF,0xE0 (242-245); peek at 306 expects 0x00. The same suite expects 0x0F on loopback exit at lines 901-905, so it contradicts itself.",
+      "opus-final #6 test_register_rw: SOLVER_ERROR. MCR 0xFF,0xE3,0x00 (288-292); peek at 312 expects 0x00.",
+      "fable-final #4 test_register_rw: SOLVER_ERROR. MCR 0xFF,0xA5,0x5A,0x00 (436-438); peek at 486 expects 0x00.",
+      "fable-final #5 test_reg_rw: SOLVER_ERROR. MCR 0xEF,0xFF,0x00 (248-253); peek at 320 expects 0x00. The same suite models 0x0F on loopback exit at 1165-1167."
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r1_opus/msr-delta-bits-on-loopback-exit",
+     "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && A=experiments/gen_designs/audit/gen_r1_opus/msr-delta-bits-on-loopback-exit && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/$A\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+     "sim_key_output": "A: MSR after reset (peek, no read) = 0x00\nA: MSR after MCR=0xFF (peek) = 0xFB\nA: MCR readback = 0x00   (after MCR=0xE0)\nA: MSR after MCR=0xE0 (peek) = 0x0F\nA: MSR after write 0xFF to MSR (peek) = 0x0F\nA: MSR read transfer returns 0x0F\nA: MSR after that read (peek) = 0x00\nB: MSR read while LOOP=1 returns 0xFB; after read 0xF0; after LOOP off 0x0F\nC: MSR after LOOP=1 outputs=0 then LOOP off (peek) = 0x00\nTESTS=1 PASS=1 FAIL=0",
+     "other_solvers": "Passing suites model the golden behavior. fable #6 lines 1365-1374 expect 0xFB on loopback entry with MCR=0x1F, 0x0F on exit, still 0x0F 3 cycles later (\"sticky\"), and 0x00 only after an MSR read. Line 1359 also expects 0x0F on loop off. opus #5 lines 901-905, inside one of the failing suites, expect 0x0F after MCR 0x1F then 0x00. fable #5 1165-1167 does the same. The triage also cites fable #0 line 1565, fable #2 line 1366 and opus #2 line 1083 (0x0B, consistent with a sweep where RI did not go 1 to 0). The terra-final and terra-probe-v3 runs pass completely on golden. No reader of the spec modeled delta bits clearing without an MSR read.",
+     "fix": "No spec or RTL change is needed: lines 318 and 320-323 already decide this. If you want to make this test-writing slip less likely, the register map's MSR row (line 69) or the Loopback section (line 377) could add one sentence: \"Entering or leaving loopback with any of DTR, RTS, OUT2 at 1 sets the matching delta bits (and leaving with OUT1 = 1 sets TERI); they stay set until an MSR read.\""
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I read the whole Conventions, APB writes/reads, register map, MCR, MSR, Interrupts, Loopback and Reset sections. Nothing in them weakens the analyst's reading.\n\nWhat the spec says:\n- Line 318: MSR[7:4] are registers. They take MCR's outputs while LOOP = 1 and become 0 when LOOP = 0.\n- Lines 320-323: DCTS, DDSR and DDCD set on any change of their status bit. TERI sets when RI goes from 1 to 0. Only an MSR read clears them; otherwise they hold.\n- Line 69 adds that MSR's reset value applies while PRESETn = 0. Line 31 says a write to a read-only register has no effect. Neither sentence says the delta bits go back to 0 without a reset or an MSR read.\n- The Loopback section (377) says entering or leaving loopback resets only nothing in the transmitter and receiver. It gives MSR no exemption.\n\nSo a sweep that turns LOOP on with all four outputs set, then turns LOOP off, must leave MSR = 0x0F until the next MSR read.\n\nWhat the RTL does: gen_uart_msr (lines 543-575) implements exactly that rule. I confirmed the copied design.v matches the golden RTL byte for byte. I reran the analyst's directed test in Docker and got the same output: MCR = 0xFF gives MSR 0xFB, MCR = 0xE0 gives 0x0F, a write of 0xFF to MSR leaves it at 0x0F, and the next MSR read returns 0x0F and clears it to 0x00.\n\nWhat the checks expect:\n- opus-final #0 test_register_rw writes MCR 0xFF then 0xE0, never reads MSR, then writes 0xFF to MSR and expects 0x00. It fails with got 0xf. Its readback of MCR = 0xE0 as 0x00 is correct per the 5-bit MCR.\n- fable-final #5 test_reg_rw writes MCR 0xEF, 0xFF, 0x00, then expects MSR = 0x00 at line 320. The same suite's test_interrupt_priority (lines 1165-1167) expects MSR = 0x0F after the identical LOOP on/off sequence, so the suite contradicts itself.\n\nThe checks treat MSR as still at reset and ignore the side effect of their own MCR sweep. That is a model-state bug in the suites, so the verdict SOLVER_ERROR stands.",
+     "extra_quotes": [
+      {
+       "line": 323,
+       "text": "- otherwise holds."
+      },
+      {
+       "line": 366,
+       "text": "Apart from the THRE flag below, TOUT, and the sticky bits of LSR, MSR and USR, interrupts have no state of their own"
+      },
+      {
+       "line": 377,
+       "text": "Leaving or entering loopback does not reset the transmitter or the receiver."
+      },
+      {
+       "line": 81,
+       "text": "The reset values of IIR, LSR, MSR and USR are what those registers show while PRESETn = 0, given the reset values of everything else."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "extra_reviews": []
+}

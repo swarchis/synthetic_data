@@ -1,0 +1,80 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_spiflash -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_fifos_and_interrupts (1/5)
+   460.00ns INFO     cocotb.regression                  test_dut.registers_fifos_and_interrupts passed
+   460.00ns INFO     cocotb.regression                  running test_dut.serial_frames_and_capture (2/5)
+ 18598.00ns INFO     cocotb.regression                  test_dut.serial_frames_and_capture passed
+ 18598.00ns INFO     cocotb.regression                  running test_dut.fifo_backpressure_and_busy_error (3/5)
+AUDIT edge 1856 cs 1 sck 0 mosi 0 state 1 psel 1 pw 1 paddr 0xc
+AUDIT edge 1857 cs 0 sck 0 mosi 0 state 2 psel 0 pw 0 paddr 0x20
+AUDIT edge 1858 cs 0 sck 0 mosi 1 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1859 cs 0 sck 1 mosi 1 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1860 cs 0 sck 0 mosi 0 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1861 cs 0 sck 1 mosi 0 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1862 cs 0 sck 0 mosi 1 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1863 cs 0 sck 1 mosi 1 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1864 cs 0 sck 0 mosi 0 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1865 cs 0 sck 1 mosi 0 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1866 cs 0 sck 0 mosi 0 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1867 cs 0 sck 1 mosi 0 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1868 cs 0 sck 0 mosi 1 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1869 cs 0 sck 1 mosi 1 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1870 cs 0 sck 0 mosi 1 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1871 cs 0 sck 1 mosi 1 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1872 cs 0 sck 0 mosi 0 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1873 cs 0 sck 1 mosi 0 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1874 cs 0 sck 0 mosi 0 state 5 psel 0 pw 0 paddr 0x20
+AUDIT edge 1875 cs 0 sck 0 mosi 0 state 5 psel 1 pw 1 paddr 0x18
+AUDIT edge 1876 cs 0 sck 0 mosi 1 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1877 cs 0 sck 1 mosi 1 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1878 cs 0 sck 0 mosi 0 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1879 cs 0 sck 1 mosi 0 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1880 cs 0 sck 0 mosi 1 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1881 cs 0 sck 1 mosi 1 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1882 cs 0 sck 0 mosi 1 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1883 cs 0 sck 1 mosi 1 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1884 cs 0 sck 0 mosi 0 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1885 cs 0 sck 1 mosi 0 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1886 cs 0 sck 0 mosi 0 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1887 cs 0 sck 1 mosi 0 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1888 cs 0 sck 0 mosi 1 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1889 cs 0 sck 1 mosi 1 state 4 psel 0 pw 0 paddr 0x20
+AUDIT edge 1890 cs 0 sck 0 mosi 0 state 3 psel 0 pw 0 paddr 0x20
+AUDIT edge 1891 cs 0 sck 1 mosi 0 state 4 psel 1 pw 1 paddr 0xc
+AUDIT edge 1892 cs 0 sck 0 mosi 0 state 6 psel 0 pw 0 paddr 0x34
+ 19045.00ns WARNING  cocotb.regression                  test_dut.fifo_backpressure_and_busy_error failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 332, in fifo_backpressure_and_busy_error
+                                                            assert int(dut.cs_n_o.value) == 1
+                                                        AssertionError: assert 0 == 1
+                                                         +  where 0 = int(Logic('0'))
+                                                         +    where Logic('0') = LogicObject(gen_spiflash.cs_n_o).value
+                                                         +      where LogicObject(gen_spiflash.cs_n_o) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /w/design.v)).cs_n_o
+ 19045.00ns INFO     cocotb.regression                  running test_dut.polling_match_timeout_and_interval (4/5)
+ 25907.00ns INFO     cocotb.regression                  test_dut.polling_match_timeout_and_interval passed
+ 25907.00ns INFO     cocotb.regression                  running test_dut.abort_and_deselect (5/5)
+ 26437.00ns INFO     cocotb.regression                  test_dut.abort_and_deselect passed
+ 26437.00ns INFO     cocotb.regression                  *****************************************************************************************************
+                                                        ** TEST                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************
+                                                        ** test_dut.registers_fifos_and_interrupts       PASS         460.00           0.00     297943.67  **
+                                                        ** test_dut.serial_frames_and_capture            PASS       18138.00           0.03     632552.67  **
+                                                        ** test_dut.fifo_backpressure_and_busy_error     FAIL         447.00           0.00     399910.53  **
+                                                        ** test_dut.polling_match_timeout_and_interval   PASS        6862.00           0.01     630717.83  **
+                                                        ** test_dut.abort_and_deselect                   PASS         530.00           0.00     586418.76  **
+                                                        *****************************************************************************************************
+                                                        ** TESTS=5 PASS=4 FAIL=1 SKIP=0                             26437.00           0.04     595412.37  **
+                                                        *****************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

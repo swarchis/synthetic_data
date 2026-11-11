@@ -1,0 +1,53 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_spiflash -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_errors (1/5)
+   427.00ns WARNING  cocotb.regression                  test_dut.registers_and_errors failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 144, in registers_and_errors
+                                                            assert int(dut.IRQ.value) == 0
+                                                        AssertionError: assert 1 == 0
+                                                         +  where 1 = int(Logic('1'))
+                                                         +    where Logic('1') = LogicObject(gen_spiflash.IRQ).value
+                                                         +      where LogicObject(gen_spiflash.IRQ) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /w/design.v)).IRQ
+   427.00ns INFO     cocotb.regression                  running test_dut.serial_frames (2/5)
+  1424.00ns WARNING  cocotb.regression                  test_dut.serial_frames failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 291, in serial_frames
+                                                            await check_frame(dut, *case)
+                                                          File "/w/test_dut.py", line 256, in check_frame
+                                                            assert int(dut.PRDATA.value) == expected_status, (
+                                                        AssertionError: ('status', 36, 801, 66337)
+                                                        assert 801 == 66337
+                                                         +  where 801 = int(LogicArray('00000000000000000000001100100001', Range(31, 'downto', 0)))
+                                                         +    where LogicArray('00000000000000000000001100100001', Range(31, 'downto', 0)) = PackedObject(gen_spiflash.PRDATA).value
+                                                         +      where PackedObject(gen_spiflash.PRDATA) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /w/design.v)).PRDATA
+  1424.00ns INFO     cocotb.regression                  running test_dut.fifo_backpressure_and_abort (3/5)
+  6004.00ns INFO     cocotb.regression                  test_dut.fifo_backpressure_and_abort passed
+  6004.00ns INFO     cocotb.regression                  running test_dut.polling (4/5)
+ 14144.00ns INFO     cocotb.regression                  test_dut.polling passed
+ 14144.00ns INFO     cocotb.regression                  running test_dut.reset_during_activity (5/5)
+ 14310.00ns INFO     cocotb.regression                  test_dut.reset_during_activity passed
+ 14310.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_dut.registers_and_errors          FAIL         427.00           0.00     284398.01  **
+                                                        ** test_dut.serial_frames                 FAIL         997.00           0.01     180169.86  **
+                                                        ** test_dut.fifo_backpressure_and_abort   PASS        4580.00           0.01     606903.86  **
+                                                        ** test_dut.polling                       PASS        8140.00           0.06     135635.68  **
+                                                        ** test_dut.reset_during_activity         PASS         166.00           0.00     156875.05  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=5 PASS=3 FAIL=2 SKIP=0                      14310.00           0.08     173452.31  **
+                                                        **********************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2

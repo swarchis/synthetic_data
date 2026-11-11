@@ -1,0 +1,41 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_uart -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_apb (1/7)
+  4709.00ns INFO     cocotb.regression                  test_dut.registers_and_apb passed
+  4709.00ns INFO     cocotb.regression                  running test_dut.transmit_formats_and_timing (2/7)
+ 26450.00ns INFO     cocotb.regression                  test_dut.transmit_formats_and_timing passed
+ 26450.00ns INFO     cocotb.regression                  running test_dut.transmit_fifo_and_capture (3/7)
+ 56342.00ns INFO     cocotb.regression                  test_dut.transmit_fifo_and_capture passed
+ 56342.00ns INFO     cocotb.regression                  running test_dut.receive_formats_errors_and_fifo (4/7)
+122401.00ns INFO     cocotb.regression                  test_dut.receive_formats_errors_and_fifo passed
+122401.00ns INFO     cocotb.regression                  running test_dut.receive_filter (5/7)
+156817.00ns INFO     cocotb.regression                  test_dut.receive_filter passed
+156817.00ns INFO     cocotb.regression                  running test_dut.interrupts_and_timeout (6/7)
+181359.01ns INFO     cocotb.regression                  test_dut.interrupts_and_timeout passed
+181359.01ns INFO     cocotb.regression                  running test_dut.loopback_and_break (7/7)
+185829.01ns INFO     cocotb.regression                  test_dut.loopback_and_break passed
+185829.01ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_dut.registers_and_apb                 PASS        4709.00           0.01     467388.74  **
+                                                        ** test_dut.transmit_formats_and_timing       PASS       21741.00           0.02     884181.86  **
+                                                        ** test_dut.transmit_fifo_and_capture         PASS       29892.00           0.03     966423.41  **
+                                                        ** test_dut.receive_formats_errors_and_fifo   PASS       66059.00           0.07     937184.88  **
+                                                        ** test_dut.receive_filter                    PASS       34416.00           0.04     848215.74  **
+                                                        ** test_dut.interrupts_and_timeout            PASS       24542.00           0.03     949783.13  **
+                                                        ** test_dut.loopback_and_break                PASS        4470.00           0.01     857094.87  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                         185829.01           0.21     890839.13  **
+                                                        **************************************************************************************************

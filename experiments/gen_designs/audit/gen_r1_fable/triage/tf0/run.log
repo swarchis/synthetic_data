@@ -1,0 +1,76 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_uart -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_apb (1/7)
+   329.00ns WARNING  cocotb.regression                  test_dut.registers_and_apb failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 141, in registers_and_apb
+                                                            assert await read(dut, addr) == (value & mask)
+                                                        AssertionError: assert 0 == (3492595156 & 7)
+   329.00ns INFO     cocotb.regression                  running test_dut.transmit_formats_and_timing (2/7)
+   434.00ns WARNING  cocotb.regression                  test_dut.transmit_formats_and_timing failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 200, in transmit_formats_and_timing
+                                                            assert int(dut.txd_o.value) == bits[0]
+                                                        AssertionError: assert 1 == 0
+                                                         +  where 1 = int(Logic('1'))
+                                                         +    where Logic('1') = LogicObject(gen_uart.txd_o).value
+                                                         +      where LogicObject(gen_uart.txd_o) = HierarchyObject(gen_uart with definition gen_uart (at /w/design.v)).txd_o
+   434.00ns INFO     cocotb.regression                  running test_dut.transmit_fifo_and_capture (3/7)
+   825.00ns WARNING  cocotb.regression                  test_dut.transmit_fifo_and_capture failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 242, in transmit_fifo_and_capture
+                                                            assert (await peek(dut, 0x28) >> 8) & 31 == 16
+                                                        AssertionError: assert ((65536 >> 8) & 31) == 16
+   825.00ns INFO     cocotb.regression                  running test_dut.receive_formats_errors_and_fifo (4/7)
+  2261.00ns WARNING  cocotb.regression                  test_dut.receive_formats_errors_and_fifo failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 320, in receive_formats_errors_and_fifo
+                                                            assert (await peek(dut, 0x28) & 31) == 1
+                                                        AssertionError: assert (65536 & 31) == 1
+  2261.00ns INFO     cocotb.regression                  running test_dut.receive_filter (5/7)
+  4975.00ns WARNING  cocotb.regression                  test_dut.receive_filter failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 398, in receive_filter
+                                                            assert ((int(dut.PRDATA.value) >> 16) & 1) == expected
+                                                        AssertionError: assert ((0 >> 16) & 1) == 1
+                                                         +  where 0 = int(LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)))
+                                                         +    where LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)) = PackedObject(gen_uart.PRDATA).value
+                                                         +      where PackedObject(gen_uart.PRDATA) = HierarchyObject(gen_uart with definition gen_uart (at /w/design.v)).PRDATA
+  4975.00ns INFO     cocotb.regression                  running test_dut.interrupts_and_timeout (6/7)
+  5030.01ns WARNING  cocotb.regression                  test_dut.interrupts_and_timeout failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 414, in interrupts_and_timeout
+                                                            assert (await peek(dut, 8) & 15) == 2
+                                                        AssertionError: assert (1 & 15) == 2
+  5030.01ns INFO     cocotb.regression                  running test_dut.loopback_and_break (7/7)
+  7148.01ns WARNING  cocotb.regression                  test_dut.loopback_and_break failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 473, in loopback_and_break
+                                                            assert (await peek(dut, 0x28) & 31) == 1
+                                                        AssertionError: assert (0 & 31) == 1
+  7148.01ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_dut.registers_and_apb                 FAIL         329.00           0.00     151380.39  **
+                                                        ** test_dut.transmit_formats_and_timing       FAIL         105.00           0.00      58988.76  **
+                                                        ** test_dut.transmit_fifo_and_capture         FAIL         391.00           0.00     489591.49  **
+                                                        ** test_dut.receive_formats_errors_and_fifo   FAIL        1436.00           0.00     840893.17  **
+                                                        ** test_dut.receive_filter                    FAIL        2714.00           0.00     753113.18  **
+                                                        ** test_dut.interrupts_and_timeout            FAIL          55.00           0.00     330413.68  **
+                                                        ** test_dut.loopback_and_break                FAIL        2118.00           0.00     849749.25  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=7 PASS=0 FAIL=7 SKIP=0                           7148.01           0.02     450658.43  **
+                                                        **************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 7

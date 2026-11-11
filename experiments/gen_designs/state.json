@@ -1385,7 +1385,9 @@
      "golden_fail": []
     }
    },
-   "notes": [],
+   "notes": [
+    "2026-11-10 10:04:42 a pause killed the initial generator call about 12 min in; it restarted from the start at 10:26 with a fresh 90 min. The work folder was not reset, so the restarted call could see anything the killed call wrote; every final design file was last written by the restarted call."
+   ],
    "crashes": 0,
    "next_prompt": {
     "kind": "initial",
@@ -1404,7 +1406,7 @@
    "round": 3,
    "maker": "fable",
    "top": "gen_timer",
-   "stage": "install",
+   "stage": "done",
    "gen_calls": [
     {
      "name": "002_gen_initial",
@@ -1439,6 +1441,40 @@
      "error": "",
      "kind": "disputes",
      "snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/003_gen_disputes"
+    },
+    {
+     "name": "006_gen_too_easy",
+     "tag": "gen_too_easy",
+     "model": "claude-fable-5-2",
+     "start": "2026-11-10T17:43:51",
+     "minutes": 90.01,
+     "ok": false,
+     "timed_out": true,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "thinking_tokens": 0,
+     "num_turns": null,
+     "denials": 0,
+     "error": "timed out; [claude-code:unrecognized_model] {\"model\":\"claude-fable-5-2\",\"query_source\":\"sdk\"}",
+     "kind": "too_easy",
+     "snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/006_gen_too_easy"
+    },
+    {
+     "name": "007_gen_too_easy",
+     "tag": "gen_too_easy",
+     "model": "claude-fable-5-2",
+     "start": "2026-11-10T19:23:00",
+     "minutes": 90.02,
+     "ok": false,
+     "timed_out": true,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "thinking_tokens": 0,
+     "num_turns": null,
+     "denials": 0,
+     "error": "timed out; [claude-code:unrecognized_model] {\"model\":\"claude-fable-5-2\",\"query_source\":\"sdk\"}",
+     "kind": "too_easy",
+     "snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/007_gen_too_easy"
     }
    ],
    "versions": [
@@ -1484,42 +1520,283 @@
       }
      ],
      "from_call": "002_gen_initial"
+    },
+    {
+     "v": 2,
+     "lines": 1068,
+     "made": 184,
+     "no_compile": 1,
+     "hang": 0,
+     "survived": 9,
+     "caught": 174,
+     "bugfix": 78,
+     "multibug": 30,
+     "pool": 108,
+     "total_tasks": 133,
+     "installed": "2026-11-10 14:27:19",
+     "probes": [
+      {
+       "dir": "results/gen/probe/gen_r3_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-2227",
+       "n": 4,
+       "strict": 0.9875,
+       "partial": 0.9875,
+       "scores": [
+        0.975,
+        1.0,
+        0.975,
+        1.0
+       ],
+       "partials": [
+        0.975,
+        1.0,
+        0.975,
+        1.0
+       ],
+       "statuses": {
+        "graded": 4
+       },
+       "golden_fail": [],
+       "golden_detail": false
+      }
+     ],
+     "from_call": "003_gen_disputes"
+    },
+    {
+     "v": 3,
+     "lines": 1758,
+     "made": 189,
+     "no_compile": 0,
+     "hang": 0,
+     "survived": 5,
+     "caught": 184,
+     "bugfix": 80,
+     "multibug": 30,
+     "pool": 110,
+     "total_tasks": 135,
+     "installed": "2026-11-10 19:20:59",
+     "probes": [
+      {
+       "dir": "results/gen/probe/gen_r3_fable/v3_p0/testgen_openai-gpt-6.1-terra_20261111-0321",
+       "n": 4,
+       "strict": 0.95,
+       "partial": 0.95,
+       "scores": [
+        0.9,
+        0.975,
+        0.95,
+        0.975
+       ],
+       "partials": [
+        0.9,
+        0.975,
+        0.95,
+        0.975
+       ],
+       "statuses": {
+        "graded": 4
+       },
+       "golden_fail": [],
+       "golden_detail": false
+      }
+     ],
+     "from_call": "006_gen_too_easy"
+    },
+    {
+     "v": 4,
+     "lines": 1999,
+     "made": 200,
+     "no_compile": 0,
+     "hang": 0,
+     "survived": 4,
+     "caught": 196,
+     "bugfix": 80,
+     "multibug": 30,
+     "pool": 110,
+     "total_tasks": 135,
+     "installed": "2026-11-10 21:16:51",
+     "probes": [
+      {
+       "dir": "results/gen/probe/gen_r3_fable/v4_p0/testgen_openai-gpt-6.1-terra_20261111-0516",
+       "n": 4,
+       "strict": 0.2,
+       "partial": 0.5375,
+       "scores": [
+        0.0,
+        0.0,
+        0.8,
+        0.0
+       ],
+       "partials": [
+        0.4,
+        0.525,
+        0.8,
+        0.425
+       ],
+       "statuses": {
+        "fails_golden": 3,
+        "graded": 1
+       },
+       "golden_fail": [
+        "gen_r3_fable#1",
+        "gen_r3_fable#3",
+        "gen_r3_fable#0"
+       ],
+       "golden_detail": true
+      }
+     ],
+     "from_call": "007_gen_too_easy"
     }
    ],
    "gate_retries_phase": 0,
    "gate_retries_total": 0,
    "disputes_used": 1,
-   "too_easy_used": 0,
-   "final": {},
-   "notes": [],
+   "too_easy_used": 2,
+   "final": {
+    "terra": {
+     "dir": "results/gen/final/gen_r3_fable/terra/testgen_openai-gpt-6.1-terra_20261111-0518",
+     "done": true,
+     "golden_detail": true,
+     "n": 8,
+     "strict": 0.090625,
+     "partial": 0.5625,
+     "scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.725,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "partials": [
+      0.65,
+      0.45,
+      0.425,
+      0.725,
+      0.5,
+      0.75,
+      0.5,
+      0.5
+     ],
+     "statuses": {
+      "fails_golden": 7,
+      "graded": 1
+     },
+     "golden_fail": [
+      "gen_r3_fable#2",
+      "gen_r3_fable#3",
+      "gen_r3_fable#1",
+      "gen_r3_fable#4",
+      "gen_r3_fable#6",
+      "gen_r3_fable#5",
+      "gen_r3_fable#7"
+     ]
+    },
+    "opus": {
+     "dir": "results/gen/final/gen_r3_fable/opus/testgen_claude-code-claude-opus-5-5_20261110-2118",
+     "done": true,
+     "golden_detail": true,
+     "n": 8,
+     "strict": 0.86875,
+     "partial": 0.978125,
+     "scores": [
+      1.0,
+      1.0,
+      1.0,
+      0.975,
+      1.0,
+      1.0,
+      0.0,
+      0.975
+     ],
+     "partials": [
+      1.0,
+      1.0,
+      1.0,
+      0.975,
+      1.0,
+      1.0,
+      0.875,
+      0.975
+     ],
+     "statuses": {
+      "graded": 7,
+      "fails_golden": 1
+     },
+     "golden_fail": [
+      "gen_r3_fable#1"
+     ]
+    },
+    "fable": {
+     "dir": "results/gen/final/gen_r3_fable/fable/testgen_claude-code-claude-fable-5-2_20261110-2118",
+     "done": true,
+     "golden_detail": false,
+     "n": 8,
+     "strict": 1.0,
+     "partial": 1.0,
+     "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "partials": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "statuses": {
+      "graded": 8
+     },
+     "golden_fail": []
+    }
+   },
+   "notes": [
+    "2026-11-10 10:04:42 a pause killed the initial generator call about 12 min in; it restarted from the start at 10:26 with a fresh 90 min. The work folder was not reset, so the restarted call could see anything the killed call wrote; one scratch file from the killed call (scratch/envprobe.py) survived, and every final design file was last written by later calls.",
+    "2026-11-10 14:50:28 a pause killed the TOO EASY redesign call 21 min in, after it had rewritten the .v (1068 -> 1721 lines) but not spec.md, diff.json or meta.json. Before resuming, the .v was restored to v2 (snapshots/gen_r3_fable/003_gen_disputes) and the partial file kept in snapshots/gen_r3_fable/004_gen_too_easy_killed, so the redesign restarts clean from v2.",
+    "2026-11-10 15:47:15 a pause killed the restarted TOO EASY redesign call 45 min in, after it had rewritten spec.md, diff.json, meta.json and the .v (1068 -> 1978 lines). Before resuming, all four were restored to v2 (snapshots/gen_r3_fable/003_gen_disputes) and the partial files kept in snapshots/gen_r3_fable/005_gen_too_easy_killed, so the redesign restarts clean from v2 again.",
+    "2026-11-10 22:33:57 audit (AUDIT_gen_r3_fable.md): all 12 checks that fail on the v4 golden RTL (8 Terra final, 3 Terra probe, 1 Opus final) are solver errors, proven by directed simulations; 5 of the 8 root causes also survived an adversarial review. No spec errors, so Terra's 9.1% strict here is real difficulty. v4's RTL also holds a second implementation (gen_timer_ref) and turns PRDATA, pwm_o and IRQ to X wherever the two disagree."
+   ],
    "crashes": 0,
    "next_prompt": {
-    "kind": "disputes",
-    "file": "experiments/gen_designs/calls/gen_r3_fable/next_prompt_02_disputes.txt"
+    "kind": "too_easy",
+    "file": "experiments/gen_designs/calls/gen_r3_fable/next_prompt_04_too_easy.txt"
    },
    "step_failures": {
     "gate": 0,
     "install": 0,
-    "probe": 0
+    "probe": 0,
+    "final": 0
    },
-   "last_gate": "RESULT: PASS (174 caught bugs, 108 bug tasks, 87s)"
+   "last_gate": "RESULT: PASS (196 caught bugs, 110 bug tasks, 515s)",
+   "spec_error_groups": []
   }
  },
  "started": "2026-11-10 00:26:21",
- "runner_pid": 82827,
+ "runner_pid": 717,
  "running_pgids": {},
  "call_counter": {
   "gen_r1_opus": 20,
   "gen_r1_fable": 18,
   "gen_r2_fable": 20,
   "gen_r2_opus": 19,
-  "gen_r3_fable": 3,
+  "gen_r3_fable": 24,
   "gen_r3_opus": 18
  },
  "terra_inflight": {},
  "terra_unrecorded": 0.0,
- "stopped": {
-  "at": "2026-11-10 12:43:20",
-  "reason": "signal 15"
+ "audit": {
+  "summary": "Every check that failed on a golden design (115 checks across all 6 designs) was audited after the run (AUDIT.md): all are mistakes in the solvers' tests (testbench timing races, Python bugs, state the test lost track of, same-edge timing slips), and none is a spec error, spec ambiguity or RTL bug. So a low strict score here means the solver wrote suites that are wrong about the design, not that the design is broken.",
+  "spec_errors": "Audit result (AUDIT.md): none of the entries below is a spec error. Every check listed was traced to a test-side mistake, shown in simulation on the golden RTL, and upheld by an adversarial review."
  }
 }

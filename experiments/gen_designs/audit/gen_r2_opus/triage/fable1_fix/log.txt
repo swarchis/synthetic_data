@@ -1,0 +1,61 @@
+rm -f results.xml
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_spiflash -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_and_registers (1/14)
+  7100.00ns INFO     cocotb.regression                  test_dut.test_reset_and_registers passed
+  7100.00ns INFO     cocotb.regression                  running test_dut.test_fifo_flags (2/14)
+ 14945.00ns INFO     cocotb.regression                  test_dut.test_fifo_flags passed
+ 14945.00ns INFO     cocotb.regression                  running test_dut.test_errors_and_irq (3/14)
+ 33750.00ns INFO     cocotb.regression                  test_dut.test_errors_and_irq passed
+ 33750.00ns INFO     cocotb.regression                  running test_dut.test_generic_random (4/14)
+169185.00ns INFO     cocotb.regression                  test_dut.test_generic_random passed
+169185.00ns INFO     cocotb.regression                  running test_dut.test_deselect (5/14)
+204060.00ns INFO     cocotb.regression                  test_dut.test_deselect passed
+204060.00ns INFO     cocotb.regression                  running test_dut.test_capture_at_frame_start (6/14)
+222625.01ns INFO     cocotb.regression                  test_dut.test_capture_at_frame_start passed
+222625.01ns INFO     cocotb.regression                  running test_dut.test_post_start_writes_and_cmdbusy (7/14)
+236360.01ns INFO     cocotb.regression                  test_dut.test_post_start_writes_and_cmdbusy passed
+236360.01ns INFO     cocotb.regression                  running test_dut.test_read_backpressure (8/14)
+259845.01ns INFO     cocotb.regression                  test_dut.test_read_backpressure passed
+259845.01ns INFO     cocotb.regression                  running test_dut.test_write_backpressure (9/14)
+272710.01ns INFO     cocotb.regression                  test_dut.test_write_backpressure passed
+272710.01ns INFO     cocotb.regression                  running test_dut.test_abort (10/14)
+310725.01ns INFO     cocotb.regression                  test_dut.test_abort passed
+310725.01ns INFO     cocotb.regression                  running test_dut.test_div255 (11/14)
+325830.01ns INFO     cocotb.regression                  test_dut.test_div255 passed
+325830.01ns INFO     cocotb.regression                  running test_dut.test_poll_directed (12/14)
+437195.01ns INFO     cocotb.regression                  test_dut.test_poll_directed passed
+437195.01ns INFO     cocotb.regression                  running test_dut.test_poll_count_wrap (13/14)
+573610.01ns INFO     cocotb.regression                  test_dut.test_poll_count_wrap passed
+573610.01ns INFO     cocotb.regression                  running test_dut.test_async_reset (14/14)
+582995.01ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+582995.01ns INFO     cocotb.regression                  *****************************************************************************************************
+                                                        ** TEST                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************
+                                                        ** test_dut.test_reset_and_registers             PASS        7100.00           0.02     361622.98  **
+                                                        ** test_dut.test_fifo_flags                      PASS        7845.00           0.02     407892.68  **
+                                                        ** test_dut.test_errors_and_irq                  PASS       18805.00           0.05     410915.12  **
+                                                        ** test_dut.test_generic_random                  PASS      135435.00           0.31     430539.82  **
+                                                        ** test_dut.test_deselect                        PASS       34875.00           0.08     429982.69  **
+                                                        ** test_dut.test_capture_at_frame_start          PASS       18565.00           0.04     441110.52  **
+                                                        ** test_dut.test_post_start_writes_and_cmdbusy   PASS       13735.00           0.03     424365.07  **
+                                                        ** test_dut.test_read_backpressure               PASS       23485.00           0.05     432964.08  **
+                                                        ** test_dut.test_write_backpressure              PASS       12865.00           0.03     426026.88  **
+                                                        ** test_dut.test_abort                           PASS       38015.00           0.09     423400.93  **
+                                                        ** test_dut.test_div255                          PASS       15105.00           0.03     432075.51  **
+                                                        ** test_dut.test_poll_directed                   PASS      111365.00           0.25     440829.31  **
+                                                        ** test_dut.test_poll_count_wrap                 PASS      136415.00           0.31     435428.57  **
+                                                        ** test_dut.test_async_reset                     PASS        9385.00           0.02     421723.51  **
+                                                        *****************************************************************************************************
+                                                        ** TESTS=14 PASS=14 FAIL=0 SKIP=0                          582995.01           1.35     430622.65  **
+                                                        *****************************************************************************************************

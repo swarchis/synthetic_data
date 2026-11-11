@@ -1,0 +1,62 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_spiflash -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_fifos_interrupts (1/5)
+    39.00ns WARNING  cocotb.regression                  test_dut.registers_fifos_interrupts failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 103, in registers_fifos_interrupts
+                                                            assert await peek(dut, addr) == mask, hex(addr)
+                                                        AssertionError: 0x8
+                                                        assert 3 == 1023
+    39.00ns INFO     cocotb.regression                  running test_dut.serial_frames_and_timing (2/5)
+   115.00ns WARNING  cocotb.regression                  test_dut.serial_frames_and_timing failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 252, in serial_frames_and_timing
+                                                            await exact_frame(dut, 0, 0, 0, 0, 0, 0xa5, 0, 0, 0, [])
+                                                          File "/w/test_dut.py", line 189, in exact_frame
+                                                            assert await peek(dut, 0x10) == cmd
+                                                        AssertionError: assert 0 == 165
+   115.00ns INFO     cocotb.regression                  running test_dut.receive_fifo_and_stall (3/5)
+  1006.00ns WARNING  cocotb.regression                  test_dut.receive_fifo_and_stall failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 299, in receive_fifo_and_stall
+                                                            assert await peek(dut, 0x1c) == 1
+                                                        AssertionError: assert 55 == 1
+  1006.00ns INFO     cocotb.regression                  running test_dut.stalls_abort_and_start_threshold (4/5)
+  1162.00ns WARNING  cocotb.regression                  test_dut.stalls_abort_and_start_threshold failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 331, in stalls_abort_and_start_threshold
+                                                            assert status & 1
+                                                        AssertionError: assert (67239936 & 1)
+  1162.00ns INFO     cocotb.regression                  running test_dut.polling (5/5)
+ 51245.00ns WARNING  cocotb.regression                  test_dut.polling failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 447, in polling
+                                                            await poll_case(dut, 0, 0x00000235, (1 << 16) | (1 << 8),
+                                                          File "/w/test_dut.py", line 429, in poll_case
+                                                            assert False, "poll operation did not finish"
+                                                        AssertionError: poll operation did not finish
+                                                        assert False
+ 51245.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_dut.registers_fifos_interrupts         FAIL          39.00           0.00      35244.93  **
+                                                        ** test_dut.serial_frames_and_timing           FAIL          76.00           0.00      63044.38  **
+                                                        ** test_dut.receive_fifo_and_stall             FAIL         891.00           0.01      85849.87  **
+                                                        ** test_dut.stalls_abort_and_start_threshold   FAIL         156.00           0.00      49248.25  **
+                                                        ** test_dut.polling                            FAIL       50083.00           0.22     228698.46  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                           51245.00           0.24     212368.53  **
+                                                        ***************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 5

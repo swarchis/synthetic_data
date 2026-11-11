@@ -1,0 +1,33 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_rx_break COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_rx_break (1/1)
+  3590.00ns INFO     cocotb.gen_uart                    DBG edge@3590.0 PADDR=00000000000000000000000000100100 PSEL=0 PENABLE=0 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=1 ls_fe=1 PRDATA=00000000000000000000000000000001 rbr_rd=0 lsr_rd=0
+  3600.00ns INFO     cocotb.gen_uart                    DBG edge@3600.0 PADDR=00000000000000000000000000010100 PSEL=0 PENABLE=0 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=1 ls_fe=1 PRDATA=00000000000000000000000011111001 rbr_rd=0 lsr_rd=0
+  3610.00ns INFO     cocotb.gen_uart                    DBG edge@3610.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=0 PWRITE=0 rx_count=00001 rx_flag_or=0110 ls_bi=1 ls_fe=1 PRDATA=00000000000000000000000000000000 rbr_rd=0 lsr_rd=0
+  3620.00ns INFO     cocotb.gen_uart                    DBG edge@3620.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=1 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=1 ls_fe=1 PRDATA=00000000000000000000000000000000 rbr_rd=1 lsr_rd=0
+  3630.00ns INFO     cocotb.gen_uart                    DBG edge@3630.0 PADDR=00000000000000000000000000000000 PSEL=0 PENABLE=0 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=1 ls_fe=1 PRDATA=00000000000000000000000000000000 rbr_rd=0 lsr_rd=0
+  3640.00ns INFO     cocotb.gen_uart                    DBG edge@3640.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=0 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=1 ls_fe=1 PRDATA=00000000000000000000000001111000 rbr_rd=0 lsr_rd=0
+  3650.00ns INFO     cocotb.gen_uart                    DBG edge@3650.0 PADDR=00000000000000000000000000010100 PSEL=1 PENABLE=1 PWRITE=0 rx_count=00000 rx_flag_or=0000 ls_bi=0 ls_fe=0 PRDATA=00000000000000000000000001100000 rbr_rd=0 lsr_rd=1
+  3655.00ns WARNING  cocotb.regression                  test_dut.test_rx_break failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 767, in test_rx_break
+                                                            assert await apb_read(dut, LSR) == 0xF9
+                                                        AssertionError: assert 120 == 249
+  3655.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.test_rx_break         FAIL        3655.00           0.01     509106.10  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0               3655.00           0.01     403579.41  **
+                                                        **************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

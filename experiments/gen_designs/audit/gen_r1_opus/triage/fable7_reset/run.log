@@ -1,0 +1,55 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=t02_async_reset COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.t02_async_reset (1/1)
+   310.00ns INFO     cocotb.gen_uart                    DBG edge@310.0 PADDR=00000000000000000000000000010000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000001111 fifoe=0 ptime=0 ier=0000 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=0
+   320.00ns INFO     cocotb.gen_uart                    DBG edge@320.0 PADDR=00000000000000000000000000000100 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000010001111 fifoe=0 ptime=0 ier=0000 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=0
+   330.00ns INFO     cocotb.gen_uart                    DBG edge@330.0 PADDR=00000000000000000000000000000100 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000010001111 fifoe=0 ptime=1 ier=1111 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=0 thr_wr=0
+   340.00ns INFO     cocotb.gen_uart                    DBG edge@340.0 PADDR=00000000000000000000000000000100 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000010001111 fifoe=0 ptime=1 ier=1111 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   350.00ns INFO     cocotb.gen_uart                    DBG edge@350.0 PADDR=00000000000000000000000000001000 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000001 fifoe=0 ptime=1 ier=1111 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   360.00ns INFO     cocotb.gen_uart                    DBG edge@360.0 PADDR=00000000000000000000000000001000 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000001 fifoe=1 ptime=1 ier=1111 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   370.00ns INFO     cocotb.gen_uart                    DBG edge@370.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000001 fifoe=1 ptime=1 ier=1111 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   380.00ns INFO     cocotb.gen_uart                    DBG edge@380.0 PADDR=00000000000000000000000000111000 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000001010 fifoe=1 ptime=1 ier=1111 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   390.00ns INFO     cocotb.gen_uart                    DBG edge@390.0 PADDR=00000000000000000000000000111000 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000001010 fifoe=1 ptime=1 ier=1111 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   400.00ns INFO     cocotb.gen_uart                    DBG edge@400.0 PADDR=00000000000000000000000000111000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000001010 fifoe=1 ptime=1 ier=1111 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   410.00ns INFO     cocotb.gen_uart                    DBG edge@410.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000000 fifoe=1 ptime=1 ier=1111 tx_count=00000 tx_busy=0 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   420.00ns INFO     cocotb.gen_uart                    DBG edge@420.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000000 fifoe=1 ptime=1 ier=1111 tx_count=00001 tx_busy=0 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=1 thr_wr=1
+   430.00ns INFO     cocotb.gen_uart                    DBG edge@430.0 PADDR=00000000000000000000000000000000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 fifoe=1 ptime=1 ier=1111 tx_count=00000 tx_busy=1 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=0 thr_wr=0
+   440.00ns INFO     cocotb.gen_uart                    DBG edge@440.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000000 fifoe=1 ptime=1 ier=1111 tx_count=00000 tx_busy=1 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   450.00ns INFO     cocotb.gen_uart                    DBG edge@450.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000000 fifoe=1 ptime=1 ier=1111 tx_count=00001 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=1 thr_wr=1
+   460.00ns INFO     cocotb.gen_uart                    DBG edge@460.0 PADDR=00000000000000000000000000000000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 fifoe=1 ptime=1 ier=1111 tx_count=00001 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=0
+   470.00ns INFO     cocotb.gen_uart                    DBG edge@470.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000000 fifoe=1 ptime=1 ier=1111 tx_count=00001 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=0
+   480.00ns INFO     cocotb.gen_uart                    DBG edge@480.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000000 fifoe=1 ptime=1 ier=1111 tx_count=00010 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=1
+   490.00ns INFO     cocotb.gen_uart                    DBG edge@490.0 PADDR=00000000000000000000000000000000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 fifoe=1 ptime=1 ier=1111 tx_count=00010 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=0
+   700.00ns INFO     cocotb.gen_uart                    DBG edge@700.0 PADDR=00000000000000000000000000000100 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000010 fifoe=1 ptime=1 ier=1111 tx_count=00010 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=0
+   710.00ns INFO     cocotb.gen_uart                    DBG edge@710.0 PADDR=00000000000000000000000000000100 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000010 fifoe=1 ptime=0 ier=0010 tx_count=00010 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=0
+   720.00ns INFO     cocotb.gen_uart                    DBG edge@720.0 PADDR=00000000000000000000000000000100 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000010 fifoe=1 ptime=0 ier=0010 tx_count=00010 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=0
+   730.00ns INFO     cocotb.gen_uart                    DBG edge@730.0 PADDR=00000000000000000000000000001000 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000000 fifoe=1 ptime=0 ier=0010 tx_count=00010 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=0
+   740.00ns INFO     cocotb.gen_uart                    DBG edge@740.0 PADDR=00000000000000000000000000001000 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000000 fifoe=0 ptime=0 ier=0010 tx_count=00000 tx_busy=1 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=0 thr_wr=0
+   750.00ns INFO     cocotb.gen_uart                    DBG edge@750.0 PADDR=00000000000000000000000000001000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 fifoe=0 ptime=0 ier=0010 tx_count=00000 tx_busy=1 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   760.00ns INFO     cocotb.gen_uart                    DBG edge@760.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=0 PWRITE=1 PWDATA=00000000000000000000000000000000 fifoe=0 ptime=0 ier=0010 tx_count=00000 tx_busy=1 tx_going_empty=0 thre_ip=1 iid=0010 IRQ=1 thr_wr=0
+   770.00ns INFO     cocotb.gen_uart                    DBG edge@770.0 PADDR=00000000000000000000000000000000 PSEL=1 PENABLE=1 PWRITE=1 PWDATA=00000000000000000000000000000000 fifoe=0 ptime=0 ier=0010 tx_count=00001 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=1 thr_wr=1
+   780.00ns INFO     cocotb.gen_uart                    DBG edge@780.0 PADDR=00000000000000000000000000000000 PSEL=0 PENABLE=0 PWRITE=0 PWDATA=00000000000000000000000000000000 fifoe=0 ptime=0 ier=0010 tx_count=00001 tx_busy=1 tx_going_empty=0 thre_ip=0 iid=0001 IRQ=0 thr_wr=0
+  1075.00ns WARNING  cocotb.regression                  test_dut.t02_async_reset failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 306, in t02_async_reset
+                                                            assert irq(dut) == 1
+                                                        AssertionError: assert 0 == 1
+                                                         +  where 0 = irq(HierarchyObject(gen_uart with definition gen_uart (at /w/design.v)))
+  1075.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.t02_async_reset       FAIL        1075.00           0.00     246030.61  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0               1075.00           0.01     192070.06  **
+                                                        **************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

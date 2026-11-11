@@ -1,0 +1,73 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_uart -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_apb (1/7)
+   103.00ns WARNING  cocotb.regression                  test_dut.registers_and_apb failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 136, in registers_and_apb
+                                                            assert await b.peek(addr) == (value & masks[addr]), hex(addr)
+                                                        AssertionError: 0x4
+                                                        assert 0 == (4294967295 & 7)
+   103.00ns INFO     cocotb.regression                  running test_dut.transmit_formats_and_timing (2/7)
+   220.00ns WARNING  cocotb.regression                  test_dut.transmit_formats_and_timing failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 207, in transmit_formats_and_timing
+                                                            assert (await b.peek(0x28) & 0x1F00) == 0x100
+                                                        AssertionError: assert (65536 & 7936) == 256
+   220.00ns INFO     cocotb.regression                  running test_dut.transmit_fifo_and_back_to_back (3/7)
+   337.00ns WARNING  cocotb.regression                  test_dut.transmit_fifo_and_back_to_back failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 232, in transmit_fifo_and_back_to_back
+                                                            assert ((await b.peek(0x28) >> 8) & 31) == index + 1
+                                                        AssertionError: assert ((65536 >> 8) & 31) == (0 + 1)
+   337.00ns INFO     cocotb.regression                  running test_dut.receive_fifo_errors_and_status (4/7)
+  8454.00ns WARNING  cocotb.regression                  test_dut.receive_fifo_errors_and_status failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 274, in receive_fifo_errors_and_status
+                                                            assert (await b.peek(0x28) & 31) == 4
+                                                        AssertionError: assert (65536 & 31) == 4
+  8454.00ns INFO     cocotb.regression                  running test_dut.receive_word_lengths_and_parity (5/7)
+  9930.00ns WARNING  cocotb.regression                  test_dut.receive_word_lengths_and_parity failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 329, in receive_word_lengths_and_parity
+                                                            assert await b.read(0x00) == expected, (lcr, data)
+                                                        AssertionError: (0, 245)
+                                                        assert 0 == 21
+  9930.00ns INFO     cocotb.regression                  running test_dut.interrupts_timeout_and_fifo_clears (6/7)
+ 10005.00ns WARNING  cocotb.regression                  test_dut.interrupts_timeout_and_fifo_clears failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 340, in interrupts_timeout_and_fifo_clears
+                                                            assert (await b.peek(0x28) & 0x100000) != 0
+                                                        AssertionError: assert (65536 & 1048576) != 0
+ 10005.00ns INFO     cocotb.regression                  running test_dut.receive_synchronizer_and_filter (7/7)
+ 12327.01ns WARNING  cocotb.regression                  test_dut.receive_synchronizer_and_filter failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 424, in receive_synchronizer_and_filter
+                                                            assert line == expected, (width, pin, counter)
+                                                        AssertionError: (1, 1, 0)
+                                                        assert 0 == 1
+ 12327.01ns INFO     cocotb.regression                  *****************************************************************************************************
+                                                        ** TEST                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************
+                                                        ** test_dut.registers_and_apb                    FAIL         103.00           0.00     156317.35  **
+                                                        ** test_dut.transmit_formats_and_timing          FAIL         117.00           0.00     157522.72  **
+                                                        ** test_dut.transmit_fifo_and_back_to_back       FAIL         117.00           0.00     178830.72  **
+                                                        ** test_dut.receive_fifo_errors_and_status       FAIL        8117.00           0.01     606540.29  **
+                                                        ** test_dut.receive_word_lengths_and_parity      FAIL        1476.00           0.00     847484.39  **
+                                                        ** test_dut.interrupts_timeout_and_fifo_clears   FAIL          75.00           0.00     410958.90  **
+                                                        ** test_dut.receive_synchronizer_and_filter      FAIL        2322.00           0.00     561332.87  **
+                                                        *****************************************************************************************************
+                                                        ** TESTS=7 PASS=0 FAIL=7 SKIP=0                             12327.01           0.02     495507.39  **
+                                                        *****************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 7

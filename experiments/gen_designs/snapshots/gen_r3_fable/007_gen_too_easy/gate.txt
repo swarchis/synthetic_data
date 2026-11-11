@@ -1,0 +1,35 @@
+check.sh: gen_r3_fable (top module gen_timer); stops at the first failing step
+[1] files and rules
+  ok: 1999 lines, 14 modules, ports ok, 200 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  1 warning(s) by type:
+    UNUSEDSIGNAL        1  e.g. L1970: Bits of signal are not used: 'PADDR'[31:12,1:0]
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_timer, 6443 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 16 runs x 20000 cycles in 40s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  200 single bugs simulated in 458s: 196 caught, 4 survived, 0 hang (counted as not caught), 0 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 20 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      25 /    1 /  10
+    compare_flip    25 /    0 /  10
+    const_change    25 /    1 /  10
+    delete_stmt     25 /    2 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    0 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    delete_stmt   (2) L189 L1016
+    arith_flip    (1) L1983
+    const_change  (1) L1288
+  lines with the most surviving bugs:
+    L1983   1 survived   else begin fdc <= fdc + 3'd1; tprev <= trgl; if (tedge) tpc <= tpc + 3'd1; qap <= flt[0]; qbp <= flt[1]; if (r
+    L1288   1 survived   ocm_act <= wdata[6:4];
+    L189    1 survived   det_prev <= 1'b0;
+    L1016   1 survived   rs_cnt <= 2'd0;
+RESULT: PASS (196 caught bugs, 110 bug tasks, 515s)

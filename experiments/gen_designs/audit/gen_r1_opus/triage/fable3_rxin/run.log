@@ -1,0 +1,32 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=t16_tx_break_frames COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.t16_tx_break_frames (1/1)
+ 14110.00ns INFO     cocotb.gen_uart                    DBG edge@14110.0 mcr=00000 rxd_i=1 rx_in=1 tx_line=1 tx_busy=0 busy=0 PADDR=00000000000000000000000000111000 PRDATA=00000000000000000000000000000000
+ 14130.00ns INFO     cocotb.gen_uart                    DBG edge@14130.0 mcr=00000 rxd_i=1 rx_in=1 tx_line=1 tx_busy=0 busy=0 PADDR=00000000000000000000000000111000 PRDATA=00000000000000000000000000000100
+ 14140.00ns INFO     cocotb.gen_uart                    DBG edge@14140.0 mcr=00000 rxd_i=1 rx_in=1 tx_line=0 tx_busy=1 busy=1 PADDR=00000000000000000000000000110000 PRDATA=00000000000000000000000000010011
+ 16535.00ns WARNING  cocotb.regression                  test_dut.t16_tx_break_frames failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 620, in t16_tx_break_frames
+                                                            eq(s[i][1], (0x03 if i < 160 else 0x13) if i < 192 else 0x10, f"USR at {i}")
+                                                          File "/w/test_dut.py", line 57, in eq
+                                                            assert got == exp, f"{what}: got {got:#x}, expected {exp:#x}"
+                                                        AssertionError: USR at 0: got 0x13, expected 0x3
+                                                        assert 19 == 3
+ 16535.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dut.t16_tx_break_frames   FAIL       16535.00           0.06     264404.89  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0              16535.00           0.07     241400.22  **
+                                                        **************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

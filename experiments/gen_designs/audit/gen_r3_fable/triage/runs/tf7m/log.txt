@@ -1,0 +1,63 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_timer -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_timer TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.bus_and_reset (1/6)
+   538.00ns WARNING  cocotb.regression                  test_dut.bus_and_reset failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 103, in bus_and_reset
+                                                            assert await rd(dut, 0x40) == 0xA5A55A5A
+                                                        AssertionError: assert 0 == 2779077210
+   538.00ns INFO     cocotb.regression                  running test_dut.randomized_timebase_and_compare (2/6)
+FIRSTDIV
+H ('0x3c', '0x2a9', 1, 1, 1, 'pre', ('0x497d', 0, 0, 0, 1, 0), 'post m', '0x4979', 1, 'dut', '0x4979', 1)
+H ('0x16', '0x0', 0, 0, 0, 'pre', ('0x4979', 1, 0, 0, 1, 0), 'post m', '0x497d', 0, 'dut', '0x497d', 0)
+H ('0x1004', '0x0', 0, 0, 0, 'pre', ('0x497d', 0, 0, 0, 1, 0), 'post m', '0x4979', 1, 'dut', '0x4979', 1)
+H ('0x46', '0x0', 1, 1, 0, 'pre', ('0x4979', 1, 0, 0, 1, 0), 'post m', '0x497d', 0, 'dut', '0x497d', 0)
+H ('0x8000003c', '0x0', 1, 1, 0, 'pre', ('0x497d', 0, 0, 0, 1, 0), 'post m', '0x4979', 1, 'dut', '0x4979', 1)
+H ('0x26', '0x0', 0, 0, 0, 'pre', ('0x4979', 1, 0, 0, 1, 0), 'post m', '0x497d', 0, 'dut', '0x497d', 0)
+H ('0x26', '0x0', 0, 0, 0, 'pre', ('0x497d', 0, 0, 0, 1, 0), 'post m', '0x4979', 1, 'dut', '0x4979', 1)
+H ('0x15', '0x0', 1, 1, 1, 'pre', ('0x4979', 1, 0, 0, 1, 0), 'post m', '0x497d', 0, 'dut', '0x497d', 0)
+H ('0x3', '0x0', 0, 0, 0, 'pre', ('0x497d', 0, 0, 0, 1, 0), 'post m', '0x4979', 1, 'dut', '0x4979', 1)
+H ('0x80000014', '0x0', 0, 0, 0, 'pre', ('0x4979', 1, 0, 0, 1, 0), 'post m', '0x497d', 0, 'dut', '0x497d', 0)
+H ('0x15', '0x0', 0, 0, 0, 'pre', ('0x497d', 0, 0, 0, 1, 0), 'post m', '0x4979', 1, 'dut', '0x4979', 1)
+H ('0x1', '0x470a', 1, 1, 1, 'pre', ('0x4979', 1, 0, 0, 1, 0), 'post m', '0x470a', 0, 'dut', '0x470e', 0)
+ 37942.00ns WARNING  cocotb.regression                  test_dut.randomized_timebase_and_compare failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 458, in randomized_timebase_and_compare
+                                                            await run(addr, data, sel, enable, write)
+                                                          File "/w/test_dut.py", line 388, in run
+                                                            assert actual == expected, (
+                                                        AssertionError: read addr=1 expected=470a actual=470e
+                                                        assert 18190 == 18186
+ 37942.00ns INFO     cocotb.regression                  running test_dut.filter_and_trigger_level (3/6)
+ 59966.00ns INFO     cocotb.regression                  test_dut.filter_and_trigger_level passed
+ 59966.00ns INFO     cocotb.regression                  running test_dut.capture_fifo_and_flags (4/6)
+ 60790.00ns INFO     cocotb.regression                  test_dut.capture_fifo_and_flags passed
+ 60790.00ns INFO     cocotb.regression                  running test_dut.lock_break_and_interrupt (5/6)
+ 61104.00ns INFO     cocotb.regression                  test_dut.lock_break_and_interrupt passed
+ 61104.00ns INFO     cocotb.regression                  running test_dut.watchdog_and_pulse_irq (6/6)
+ 61348.00ns INFO     cocotb.regression                  test_dut.watchdog_and_pulse_irq passed
+ 61348.00ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_dut.bus_and_reset                     FAIL         538.00           0.00     199610.43  **
+                                                        ** test_dut.randomized_timebase_and_compare   FAIL       37404.00           0.19     192704.75  **
+                                                        ** test_dut.filter_and_trigger_level          PASS       22024.00           0.09     241266.36  **
+                                                        ** test_dut.capture_fifo_and_flags            PASS         824.00           0.00     235235.34  **
+                                                        ** test_dut.lock_break_and_interrupt          PASS         314.00           0.00     236713.15  **
+                                                        ** test_dut.watchdog_and_pulse_irq            PASS         244.00           0.00     251050.24  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=6 PASS=4 FAIL=2 SKIP=0                          61348.00           0.30     207699.48  **
+                                                        **************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2

@@ -1,0 +1,95 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_uart -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_uart TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/20)
+  1040.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+  1040.00ns INFO     cocotb.regression                  running test_dut.test_register_access (2/20)
+  2657.00ns WARNING  cocotb.regression                  test_dut.test_register_access failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 457, in test_register_access
+                                                            chk(await peek(dut, MSR), 0x00, "MSR RO")
+                                                          File "/w/test_dut.py", line 45, in chk
+                                                            assert got == exp, f"{msg}: got {hex(got)} expected {hex(exp)}"
+                                                        AssertionError: MSR RO: got 0xf expected 0x0
+                                                        assert 15 == 0
+  2657.00ns INFO     cocotb.regression                  running test_dut.test_tx_frames_a (3/20)
+153562.00ns INFO     cocotb.regression                  test_dut.test_tx_frames_a passed
+153562.00ns INFO     cocotb.regression                  running test_dut.test_tx_frames_b (4/20)
+257667.00ns INFO     cocotb.regression                  test_dut.test_tx_frames_b passed
+257667.00ns INFO     cocotb.regression                  running test_dut.test_tx_long_divisor (5/20)
+506097.00ns INFO     cocotb.regression                  test_dut.test_tx_long_divisor passed
+506097.00ns INFO     cocotb.regression                  running test_dut.test_rx_basic (6/20)
+525843.01ns INFO     cocotb.regression                  test_dut.test_rx_basic passed
+525843.01ns INFO     cocotb.regression                  running test_dut.test_rx_parity (7/20)
+594169.01ns INFO     cocotb.regression                  test_dut.test_rx_parity passed
+594169.01ns INFO     cocotb.regression                  running test_dut.test_rx_framing_break (8/20)
+618315.01ns INFO     cocotb.regression                  test_dut.test_rx_framing_break passed
+618315.01ns INFO     cocotb.regression                  running test_dut.test_rx_overrun_nonfifo (9/20)
+645021.01ns INFO     cocotb.regression                  test_dut.test_rx_overrun_nonfifo passed
+645021.01ns INFO     cocotb.regression                  running test_dut.test_rx_exact_timing (10/20)
+659187.01ns INFO     cocotb.regression                  test_dut.test_rx_exact_timing passed
+659187.01ns INFO     cocotb.regression                  running test_dut.test_rx_noise (11/20)
+674693.01ns INFO     cocotb.regression                  test_dut.test_rx_noise passed
+674693.01ns INFO     cocotb.regression                  running test_dut.test_loopback_fifo_trigger_overrun (12/20)
+713060.01ns INFO     cocotb.regression                  test_dut.test_loopback_fifo_trigger_overrun passed
+713060.01ns INFO     cocotb.regression                  running test_dut.test_timeout (13/20)
+742645.01ns INFO     cocotb.regression                  test_dut.test_timeout passed
+742645.01ns INFO     cocotb.regression                  running test_dut.test_glitch_filter_and_loop_input (14/20)
+762090.01ns INFO     cocotb.regression                  test_dut.test_glitch_filter_and_loop_input passed
+762090.01ns INFO     cocotb.regression                  running test_dut.test_msr (15/20)
+762651.01ns INFO     cocotb.regression                  test_dut.test_msr passed
+762651.01ns INFO     cocotb.regression                  running test_dut.test_lcr_protection (16/20)
+765598.02ns INFO     cocotb.regression                  test_dut.test_lcr_protection passed
+765598.02ns INFO     cocotb.regression                  running test_dut.test_address_detection (17/20)
+839123.02ns INFO     cocotb.regression                  test_dut.test_address_detection passed
+839123.02ns INFO     cocotb.regression                  running test_dut.test_thre_ptime (18/20)
+842309.02ns WARNING  cocotb.regression                  test_dut.test_thre_ptime failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1204, in test_thre_ptime
+                                                            chk(await peek(dut, IIR), 0xC1, "IIR")
+                                                          File "/w/test_dut.py", line 45, in chk
+                                                            assert got == exp, f"{msg}: got {hex(got)} expected {hex(exp)}"
+                                                        AssertionError: IIR: got 0xc2 expected 0xc1
+                                                        assert 194 == 193
+842309.02ns INFO     cocotb.regression                  running test_dut.test_interrupt_priority (19/20)
+848164.02ns INFO     cocotb.regression                  test_dut.test_interrupt_priority passed
+848164.02ns INFO     cocotb.regression                  running test_dut.test_fcr_control (20/20)
+868070.02ns INFO     cocotb.regression                  test_dut.test_fcr_control passed
+868070.02ns INFO     cocotb.regression                  *****************************************************************************************************
+                                                        ** TEST                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************
+                                                        ** test_dut.test_reset_values                    PASS        1040.00           0.00     347695.27  **
+                                                        ** test_dut.test_register_access                 FAIL        1617.00           0.01     270442.81  **
+                                                        ** test_dut.test_tx_frames_a                     PASS      150905.00           0.60     252674.36  **
+                                                        ** test_dut.test_tx_frames_b                     PASS      104105.00           0.43     240659.64  **
+                                                        ** test_dut.test_tx_long_divisor                 PASS      248430.00           0.42     584930.15  **
+                                                        ** test_dut.test_rx_basic                        PASS       19746.00           0.06     343212.71  **
+                                                        ** test_dut.test_rx_parity                       PASS       68326.00           0.17     406054.53  **
+                                                        ** test_dut.test_rx_framing_break                PASS       24146.00           0.10     237236.30  **
+                                                        ** test_dut.test_rx_overrun_nonfifo              PASS       26706.00           0.07     399614.44  **
+                                                        ** test_dut.test_rx_exact_timing                 PASS       14166.00           0.05     282058.73  **
+                                                        ** test_dut.test_rx_noise                        PASS       15506.00           0.06     280704.51  **
+                                                        ** test_dut.test_loopback_fifo_trigger_overrun   PASS       38367.00           0.07     576302.82  **
+                                                        ** test_dut.test_timeout                         PASS       29585.00           0.06     491816.23  **
+                                                        ** test_dut.test_glitch_filter_and_loop_input    PASS       19445.00           0.05     414585.28  **
+                                                        ** test_dut.test_msr                             PASS         561.00           0.00     159337.29  **
+                                                        ** test_dut.test_lcr_protection                  PASS        2947.00           0.01     235811.88  **
+                                                        ** test_dut.test_address_detection               PASS       73525.00           0.14     512338.69  **
+                                                        ** test_dut.test_thre_ptime                      FAIL        3186.00           0.01     436837.25  **
+                                                        ** test_dut.test_interrupt_priority              PASS        5855.00           0.01     433565.86  **
+                                                        ** test_dut.test_fcr_control                     PASS       19906.00           0.04     522994.52  **
+                                                        *****************************************************************************************************
+                                                        ** TESTS=20 PASS=18 FAIL=2 SKIP=0                          868070.02           2.37     366686.60  **
+                                                        *****************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2

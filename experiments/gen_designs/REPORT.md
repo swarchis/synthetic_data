@@ -1,8 +1,8 @@
 # AI-generated designs, cross-solved (overnight run)
 
-Started 2026-11-10 00:26:21, report written 2026-11-10 12:43:31. Run STOPPED: signal 15 (2026-11-10 12:43:20).
+Started 2026-11-10 00:26:21, report written 2026-11-10 22:54:30. All rounds finished.
 
-Scores are strict / partial % caught of 40 hidden bugs, mean over the suites (n). All results are unaudited: a low score is not trusted until its failures are checked.
+Scores are strict / partial % caught of 40 hidden bugs, mean over the suites (n). Every check that failed on a golden design (115 checks across all 6 designs) was audited after the run (AUDIT.md): all are mistakes in the solvers' tests (testbench timing races, Python bugs, state the test lost track of, same-edge timing slips), and none is a spec error, spec ambiguity or RTL bug. So a low strict score here means the solver wrote suites that are wrong about the design, not that the design is broken.
 
 | design | made by | lines | gate retries | regenerations (disputes, too easy) | caught bugs (bug tasks) | probe strict % by version | Opus | Fable | Terra |
 |---|---|---|---|---|---|---|---|---|---|
@@ -11,30 +11,35 @@ Scores are strict / partial % caught of 40 hidden bugs, mean over the suites (n)
 | gen_r2_opus | opus | 905 | 0 | 1, 0 | 182 (110) | v1: 70.0; v2: 45.0 | 60.6 / 97.5 (n=8) | 60.3 / 90.6 (n=8) | 57.5 / 88.1 (n=8) |
 | gen_r2_fable | fable | 1336 | 1 | 1, 0 | 182 (110) | v1: 48.8; v2: 0.0 | 87.5 / 100.0 (n=8) | 87.5 / 100.0 (n=8) | 61.3 / 73.1 (n=8) |
 | gen_r3_opus | opus | 810 | 0 | 0, 0 | 177 (107) | v1: 73.8 | 99.7 / 99.7 (n=8) | 87.5 / 87.5 (n=8) | 87.2 / 87.2 (n=8) |
-| gen_r3_fable (install) | fable | 1068 | 0 | 1, 0 | 174 (108) | v1: 74.4 | n/a | n/a | n/a |
+| gen_r3_fable | fable | 1999 | 0 | 1, 2 | 196 (110) | v1: 74.4; v2: 98.8; v3: 95.0; v4: 20.0 | 86.9 / 97.8 (n=8) | 100.0 / 100.0 (n=8) | 9.1 / 56.2 (n=8) |
 
 ## Own design vs the other model's design
 
-- Opus as solver: own designs 65.3% strict over 3 design(s), the other model's designs 93.6% over 2.
+- Opus as solver: own designs 65.3% strict over 3 design(s), the other model's designs 91.4% over 3.
   - gen_r1_opus (own): 35.6% strict, 93.4% partial, suites [0.975, 0.0, 0.0, 0.925, 0.0, 0.0, 0.0, 0.95]
   - gen_r1_fable (other): 99.7% strict, 99.7% partial, suites [1.0, 1.0, 1.0, 1.0, 0.975, 1.0, 1.0, 1.0]
   - gen_r2_opus (own): 60.6% strict, 97.5% partial, suites [0.0, 0.975, 0.975, 0.0, 0.975, 0.0, 0.95, 0.975]
   - gen_r2_fable (other): 87.5% strict, 100.0% partial, suites [1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0]
   - gen_r3_opus (own): 99.7% strict, 99.7% partial, suites [1.0, 1.0, 1.0, 1.0, 1.0, 0.975, 1.0, 1.0]
-- Fable as solver: own designs 93.8% strict over 2 design(s), the other model's designs 61.4% over 3.
+  - gen_r3_fable (other): 86.9% strict, 97.8% partial, suites [1.0, 1.0, 1.0, 0.975, 1.0, 1.0, 0.0, 0.975]
+- Fable as solver: own designs 95.8% strict over 3 design(s), the other model's designs 61.4% over 3.
   - gen_r1_opus (other): 36.2% strict, 96.2% partial, suites [0.975, 0.0, 0.0, 0.95, 0.0, 0.0, 0.0, 0.975]
   - gen_r1_fable (own): 100.0% strict, 100.0% partial, suites [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
   - gen_r2_opus (other): 60.3% strict, 90.6% partial, suites [0.975, 0.0, 0.0, 0.0, 0.975, 0.975, 0.975, 0.925]
   - gen_r2_fable (own): 87.5% strict, 100.0% partial, suites [1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0]
   - gen_r3_opus (other): 87.5% strict, 87.5% partial, suites [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0]
+  - gen_r3_fable (own): 100.0% strict, 100.0% partial, suites [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
 
 ## Hard designs (Terra final strict mean under 50%)
 
-gen_r1_fable (22.2%)
+gen_r1_fable (22.2%), gen_r3_fable (9.1%)
 
-## Likely spec errors (unaudited)
+## Likely spec errors (flagged during the run, then audited)
 
 Checks that failed on the golden design for 2 or more solvers on the same behavior (grouped by an Opus call over the failing checks; verify before trusting any of it).
+
+Audit result (AUDIT.md): none of the entries below is a spec error. Every check listed was traced to a test-side mistake, shown in simulation on the golden RTL, and upheld by an adversarial review.
+
 - gen_r1_opus: Modem status register: MSR bits [3:0] (DCTS, DDSR, TERI, DDCD) reset to 0 and read 0 after reset when loopback is off; the checks read 0xF instead.
   - opus gen_r1_opus#0 `test_register_rw`: AssertionError:  read 0x18: got 0xf expected 0x0 | assert 15 == 0
   - opus gen_r1_opus#3 `test_register_access`: AssertionError: MSR RO: got 0xf expected 0x0 | assert 15 == 0
@@ -56,11 +61,19 @@ Checks that failed on the golden design for 2 or more solvers on the same behavi
 
 none
 
+## Notes
+
+- gen_r3_opus: 2026-11-10 10:04:42 a pause killed the initial generator call about 12 min in; it restarted from the start at 10:26 with a fresh 90 min. The work folder was not reset, so the restarted call could see anything the killed call wrote; every final design file was last written by the restarted call.
+- gen_r3_fable: 2026-11-10 10:04:42 a pause killed the initial generator call about 12 min in; it restarted from the start at 10:26 with a fresh 90 min. The work folder was not reset, so the restarted call could see anything the killed call wrote; one scratch file from the killed call (scratch/envprobe.py) survived, and every final design file was last written by later calls.
+- gen_r3_fable: 2026-11-10 14:50:28 a pause killed the TOO EASY redesign call 21 min in, after it had rewritten the .v (1068 -> 1721 lines) but not spec.md, diff.json or meta.json. Before resuming, the .v was restored to v2 (snapshots/gen_r3_fable/003_gen_disputes) and the partial file kept in snapshots/gen_r3_fable/004_gen_too_easy_killed, so the redesign restarts clean from v2.
+- gen_r3_fable: 2026-11-10 15:47:15 a pause killed the restarted TOO EASY redesign call 45 min in, after it had rewritten spec.md, diff.json, meta.json and the .v (1068 -> 1978 lines). Before resuming, all four were restored to v2 (snapshots/gen_r3_fable/003_gen_disputes) and the partial files kept in snapshots/gen_r3_fable/005_gen_too_easy_killed, so the redesign restarts clean from v2 again.
+- gen_r3_fable: 2026-11-10 22:33:57 audit (AUDIT_gen_r3_fable.md): all 12 checks that fail on the v4 golden RTL (8 Terra final, 3 Terra probe, 1 Opus final) are solver errors, proven by directed simulations; 5 of the 8 root causes also survived an adversarial review. No spec errors, so Terra's 9.1% strict here is real difficulty. v4's RTL also holds a second implementation (gen_timer_ref) and turns PRDATA, pwm_o and IRQ to X wherever the two disagree.
+
 ## Terra spend
 
-$7.32 counted against the $15 cap, at $2/$10 per 1M tokens in/out (twice the list price): answered requests $7.32; failed requests charged at their worst case $0.00 (0 rows); asks killed before finishing $0.00 (granted, not recorded).
+$9.25 counted against the $15 cap, at $2/$10 per 1M tokens in/out (twice the list price): answered requests $9.25; failed requests charged at their worst case $0.00 (0 rows); asks killed before finishing $0.00 (granted, not recorded).
 
-Per run: results/gen/final/gen_r1_fable/terra/testgen_openai-gpt-6.1-terra_20261110-1054 $0.649; results/gen/final/gen_r1_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1045 $0.733; results/gen/final/gen_r2_fable/terra/testgen_openai-gpt-6.1-terra_20261110-1655 $0.722; results/gen/final/gen_r2_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1342 $0.666; results/gen/final/gen_r3_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1912 $0.680; results/gen/probe/gen_r1_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1015 $0.340; results/gen/probe/gen_r1_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1053 $0.323; results/gen/probe/gen_r1_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-0901 $0.336; results/gen/probe/gen_r1_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261110-0944 $0.352; results/gen/probe/gen_r1_opus/v3_p0/testgen_openai-gpt-6.1-terra_20261110-1043 $0.368; results/gen/probe/gen_r2_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1612 $0.338; results/gen/probe/gen_r2_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1653 $0.336; results/gen/probe/gen_r2_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1326 $0.335; results/gen/probe/gen_r2_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1338 $0.343; results/gen/probe/gen_r3_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1953 $0.337; results/gen/probe/gen_r3_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1910 $0.301; results/gen/smoke/final/gen_smoke/terra/testgen_openai-gpt-6.1-terra_20261110-0733 $0.087; results/gen/smoke/probe/gen_smoke/v1_p0/testgen_openai-gpt-6.1-terra_20261110-0732 $0.076
+Per run: results/gen/final/gen_r1_fable/terra/testgen_openai-gpt-6.1-terra_20261110-1054 $0.649; results/gen/final/gen_r1_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1045 $0.733; results/gen/final/gen_r2_fable/terra/testgen_openai-gpt-6.1-terra_20261110-1655 $0.722; results/gen/final/gen_r2_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1342 $0.666; results/gen/final/gen_r3_fable/terra/testgen_openai-gpt-6.1-terra_20261111-0518 $0.798; results/gen/final/gen_r3_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1912 $0.680; results/gen/probe/gen_r1_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1015 $0.340; results/gen/probe/gen_r1_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1053 $0.323; results/gen/probe/gen_r1_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-0901 $0.336; results/gen/probe/gen_r1_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261110-0944 $0.352; results/gen/probe/gen_r1_opus/v3_p0/testgen_openai-gpt-6.1-terra_20261110-1043 $0.368; results/gen/probe/gen_r2_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1612 $0.338; results/gen/probe/gen_r2_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1653 $0.336; results/gen/probe/gen_r2_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1326 $0.335; results/gen/probe/gen_r2_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1338 $0.343; results/gen/probe/gen_r3_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1953 $0.337; results/gen/probe/gen_r3_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-2227 $0.342; results/gen/probe/gen_r3_fable/v3_p0/testgen_openai-gpt-6.1-terra_20261111-0321 $0.397; results/gen/probe/gen_r3_fable/v4_p0/testgen_openai-gpt-6.1-terra_20261111-0516 $0.388; results/gen/probe/gen_r3_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1910 $0.301; results/gen/smoke/final/gen_smoke/terra/testgen_openai-gpt-6.1-terra_20261110-0733 $0.087; results/gen/smoke/probe/gen_smoke/v1_p0/testgen_openai-gpt-6.1-terra_20261110-0732 $0.076
 
 ## Claude usage
 
@@ -83,6 +96,10 @@ Generator calls:
 | gen_r3_opus | 002_gen_initial | claude-opus-5-5 | 30.76 | 3,495,731 | 146,852 | 42 | yes |
 | gen_r3_fable | 002_gen_initial | claude-fable-5-2 | 83.65 | 13,371,367 | 281,406 | 119 | yes |
 | gen_r3_fable | 003_gen_disputes | claude-fable-5-2 | 46.12 | 3,668,556 | 177,648 | 39 | yes |
+| gen_r3_fable | 004_gen_too_easy | claude-fable-5-2 | 21.3 | 0 | 0 | None | no |
+| gen_r3_fable | 005_gen_too_easy | claude-fable-5-2 | 45.08 | 0 | 0 | None | no |
+| gen_r3_fable | 006_gen_too_easy | claude-fable-5-2 | 90.01 | 0 | 0 | None | TIMEOUT |
+| gen_r3_fable | 007_gen_too_easy | claude-fable-5-2 | 90.02 | 0 | 0 | None | TIMEOUT |
 
 Solver calls (each row is one design and model; every call is in calls.jsonl):
 
@@ -96,10 +113,12 @@ Solver calls (each row is one design and model; every call is in calls.jsonl):
 | gen_r2_fable | claude-opus-5-5 | 8 | 0 | 11.0 / 18.3 | 14,030 | 76,303 |
 | gen_r2_opus | claude-fable-5-2 | 8 | 0 | 10.7 / 14.8 | 12,135 | 67,176 |
 | gen_r2_opus | claude-opus-5-5 | 8 | 0 | 14.1 / 18.8 | 12,146 | 95,902 |
+| gen_r3_fable | claude-fable-5-2 | 8 | 0 | 9.0 / 11.0 | 18,951 | 61,044 |
+| gen_r3_fable | claude-opus-5-5 | 8 | 0 | 9.5 / 16.3 | 18,962 | 68,891 |
 | gen_r3_opus | claude-fable-5-2 | 8 | 0 | 6.5 / 8.1 | 11,780 | 41,661 |
 | gen_r3_opus | claude-opus-5-5 | 8 | 0 | 4.9 / 7.1 | 11,791 | 34,013 |
 
-Other calls (failure grouping): 3, 0.6 minutes.
+Other calls (failure grouping): 4, 0.8 minutes.
 
 Plan usage-limit waits: 0 of 8.
 

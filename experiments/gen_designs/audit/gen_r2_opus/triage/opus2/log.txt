@@ -1,0 +1,94 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_spiflash -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_spiflash TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/20)
+   370.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+   370.00ns INFO     cocotb.regression                  running test_dut.test_register_access (2/20)
+  3136.00ns INFO     cocotb.regression                  test_dut.test_register_access passed
+  3136.00ns INFO     cocotb.regression                  running test_dut.test_errors_irq (3/20)
+  3206.00ns WARNING  cocotb.regression                  test_dut.test_errors_irq failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 523, in test_errors_irq
+                                                            assert s[L - 20][4] == 0
+                                                        AssertionError: assert 40 == 0
+  3206.00ns INFO     cocotb.regression                  running test_dut.test_fifo_basic (4/20)
+ 10922.00ns INFO     cocotb.regression                  test_dut.test_fifo_basic passed
+ 10922.00ns INFO     cocotb.regression                  running test_dut.test_write_frames (5/20)
+ 44528.00ns INFO     cocotb.regression                  test_dut.test_write_frames passed
+ 44528.00ns INFO     cocotb.regression                  running test_dut.test_read_frames (6/20)
+ 70134.01ns INFO     cocotb.regression                  test_dut.test_read_frames passed
+ 70134.01ns INFO     cocotb.regression                  running test_dut.test_read_stall (7/20)
+ 84430.01ns INFO     cocotb.regression                  test_dut.test_read_stall passed
+ 84430.01ns INFO     cocotb.regression                  running test_dut.test_write_stall (8/20)
+ 88676.01ns INFO     cocotb.regression                  test_dut.test_write_stall passed
+ 88676.01ns INFO     cocotb.regression                  running test_dut.test_same_edge_fifo (9/20)
+ 95242.01ns INFO     cocotb.regression                  test_dut.test_same_edge_fifo passed
+ 95242.01ns INFO     cocotb.regression                  running test_dut.test_poll_basic (10/20)
+103588.01ns INFO     cocotb.regression                  test_dut.test_poll_basic passed
+103588.01ns INFO     cocotb.regression                  running test_dut.test_poll_random (11/20)
+142434.01ns INFO     cocotb.regression                  test_dut.test_poll_random passed
+142434.01ns INFO     cocotb.regression                  running test_dut.test_poll_wrap (12/20)
+322380.01ns INFO     cocotb.regression                  test_dut.test_poll_wrap passed
+322380.01ns INFO     cocotb.regression                  running test_dut.test_abort_frames (13/20)
+340006.01ns INFO     cocotb.regression                  test_dut.test_abort_frames passed
+340006.01ns INFO     cocotb.regression                  running test_dut.test_abort_waiting (14/20)
+342202.01ns WARNING  cocotb.regression                  test_dut.test_abort_waiting failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1047, in test_abort_waiting
+                                                            assert await peek(env, INTSTAT) == 2
+                                                        AssertionError: assert 3 == 2
+342202.01ns INFO     cocotb.regression                  running test_dut.test_abort_poll (15/20)
+346008.01ns INFO     cocotb.regression                  test_dut.test_abort_poll passed
+346008.01ns INFO     cocotb.regression                  running test_dut.test_back_to_back_capture (16/20)
+357084.02ns INFO     cocotb.regression                  test_dut.test_back_to_back_capture passed
+357084.02ns INFO     cocotb.regression                  running test_dut.test_busy_start (17/20)
+359940.02ns INFO     cocotb.regression                  test_dut.test_busy_start passed
+359940.02ns INFO     cocotb.regression                  running test_dut.test_done_clear_same_edge (18/20)
+361460.02ns INFO     cocotb.regression                  test_dut.test_done_clear_same_edge passed
+361460.02ns INFO     cocotb.regression                  running test_dut.test_mode_follow (19/20)
+361530.02ns WARNING  cocotb.regression                  test_dut.test_mode_follow failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1209, in test_mode_follow
+                                                            assert s[W][1] == 0 and s[W + 10][1] == 1 and s[W + 20][1] == 1
+                                                                                                          ~^^^^^^^^
+                                                        KeyError: 361530
+361530.02ns INFO     cocotb.regression                  running test_dut.test_async_reset (20/20)
+366896.02ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+366896.02ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_dut.test_reset_values           PASS         370.00           0.00      78587.55  **
+                                                        ** test_dut.test_register_access        PASS        2766.00           0.02     182737.59  **
+                                                        ** test_dut.test_errors_irq             FAIL          70.00           0.00     131630.41  **
+                                                        ** test_dut.test_fifo_basic             PASS        7716.00           0.04     199825.19  **
+                                                        ** test_dut.test_write_frames           PASS       33606.00           0.20     169568.55  **
+                                                        ** test_dut.test_read_frames            PASS       25606.00           0.10     244336.33  **
+                                                        ** test_dut.test_read_stall             PASS       14296.00           0.06     240028.71  **
+                                                        ** test_dut.test_write_stall            PASS        4246.00           0.01     318458.96  **
+                                                        ** test_dut.test_same_edge_fifo         PASS        6566.00           0.02     313451.55  **
+                                                        ** test_dut.test_poll_basic             PASS        8346.00           0.03     262472.09  **
+                                                        ** test_dut.test_poll_random            PASS       38846.00           0.13     305609.31  **
+                                                        ** test_dut.test_poll_wrap              PASS      179946.00           0.60     300404.33  **
+                                                        ** test_dut.test_abort_frames           PASS       17626.00           0.06     298200.95  **
+                                                        ** test_dut.test_abort_waiting          FAIL        2196.00           0.01     321823.08  **
+                                                        ** test_dut.test_abort_poll             PASS        3806.00           0.01     314612.62  **
+                                                        ** test_dut.test_back_to_back_capture   PASS       11076.00           0.03     333899.41  **
+                                                        ** test_dut.test_busy_start             PASS        2856.00           0.01     308670.56  **
+                                                        ** test_dut.test_done_clear_same_edge   PASS        1520.00           0.01     289252.90  **
+                                                        ** test_dut.test_mode_follow            FAIL          70.00           0.00     128528.80  **
+                                                        ** test_dut.test_async_reset            PASS        5366.00           0.02     321011.42  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=20 PASS=17 FAIL=3 SKIP=0                 366896.02           1.36     269261.45  **
+                                                        ********************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 3

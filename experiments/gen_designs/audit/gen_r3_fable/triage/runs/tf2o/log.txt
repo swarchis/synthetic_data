@@ -1,0 +1,38 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_timer -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_timer TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.timebase_compare_and_bus (1/4)
+ 81322.00ns INFO     cocotb.regression                  test_dut.timebase_compare_and_bus passed
+ 81322.00ns INFO     cocotb.regression                  running test_dut.capture_fifo (2/4)
+ 84378.00ns INFO     cocotb.regression                  test_dut.capture_fifo passed
+ 84378.00ns INFO     cocotb.regression                  running test_dut.input_filter_and_registered_read (3/4)
+MONMISMATCH i 5 8 6 lengths [0, 0, 0, 3] icf [0, 3, 4, 0]
+ 84450.00ns WARNING  cocotb.regression                  test_dut.input_filter_and_registered_read failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 468, in input_filter_and_registered_read
+                                                            assert result[0] == expected_mon
+                                                        AssertionError: assert 8 == 6
+ 84450.00ns INFO     cocotb.regression                  running test_dut.lock_and_interrupt (4/4)
+ 85028.00ns INFO     cocotb.regression                  test_dut.lock_and_interrupt passed
+ 85028.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_dut.timebase_compare_and_bus           PASS       81322.00           0.39     206772.80  **
+                                                        ** test_dut.capture_fifo                       PASS        3056.00           0.01     221772.02  **
+                                                        ** test_dut.input_filter_and_registered_read   FAIL          72.00           0.00     138772.98  **
+                                                        ** test_dut.lock_and_interrupt                 PASS         578.00           0.00     218436.08  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=4 PASS=3 FAIL=1 SKIP=0                           85028.00           0.41     206724.07  **
+                                                        ***************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

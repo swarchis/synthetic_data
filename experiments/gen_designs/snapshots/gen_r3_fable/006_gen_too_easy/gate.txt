@@ -1,0 +1,35 @@
+check.sh: gen_r3_fable (top module gen_timer); stops at the first failing step
+[1] files and rules
+  ok: 1758 lines, 10 modules, ports ok, 189 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_timer, 6600 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 12 runs x 20000 cycles in 22s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  189 single bugs simulated in 149s: 184 caught, 5 survived, 0 hang (counted as not caught), 0 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 19 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      14 /    1 /  10
+    compare_flip    25 /    0 /  10
+    const_change    25 /    1 /  10
+    delete_stmt     25 /    1 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    2 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    signal_swap   (2) L661 L1381
+    arith_flip    (1) L1393
+    const_change  (1) L985
+    delete_stmt   (1) L270
+  lines with the most surviving bugs:
+    L1393   1 survived   fdiv_cnt <= fdiv_cnt + 3'd1;
+    L985    1 survived   ics   <= wdata[11:10];
+    L270    1 survived   wptr  <= 2'd0;
+    L661    1 survived   dir_r <= qdir;
+    L1381   1 survived   wire       unused_ok = &{1'b0, PADDR[31:12], PADDR[1:0]};
+RESULT: PASS (184 caught bugs, 110 bug tasks, 176s)

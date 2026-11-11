@@ -1,0 +1,405 @@
+{
+ "audit_workflow": {
+  "summary": "For 4 generated designs, find why suites fail on the reference design (spec error, ambiguity or solver error), proven in simulation",
+  "agentCount": 26,
+  "logs": [
+   "gen_r1_fable: clusters lsr-error-flags-reveal-at-head (1), apb-write-same-timestep-race (14), thrip-set-by-ier-write (2), glitch-filter-left-enabled (2); unclustered 2",
+   "gen_r2_fable: clusters fifo-op-same-edge-wait-exit (4), tb-apb-drive-race-with-pclk-rise (16); unclustered 4",
+   "gen_r2_opus: clusters fable6-model-shift-uninitialized (16), probe2-apb-same-timestep-race (7), done-sticky-across-commands (2); unclustered 11",
+   "gen_r1_opus: clusters thre-on-fcr-clear-of-empty-tx-fifo (1), msr-delta-bits-on-loopback-exit (6); unclustered 13"
+  ]
+ },
+ "design": {
+  "seed": "gen_r2_opus",
+  "triage": {
+   "clusters": [
+    {
+     "id": "fable6-model-shift-uninitialized",
+     "behavior": "MISO sampling during opcode cells (samples are taken but unused) as handled by fable#6's reference Model",
+     "question": "Once fable#6's Model initializes its input shift register (Model.shift) at reset, does any of the 16 fable#6 checks still disagree with golden on what the spec says about MISO samples in opcode, address and dummy cells (samples taken but unused, spec 181-183)?",
+     "checks": [
+      "fable-final #6 test_frames_modes",
+      "fable-final #6 test_abort_sweep_read",
+      "fable-final #6 test_abort_sweep_write_poll",
+      "fable-final #6 test_deselect_sweep",
+      "fable-final #6 test_capture_at_frame_start",
+      "fable-final #6 test_w1c_races_and_irq",
+      "fable-final #6 test_backpressure",
+      "fable-final #6 test_polling",
+      "fable-final #6 test_long_transfers",
+      "fable-final #6 test_div255",
+      "fable-final #6 test_reset_midflight",
+      "fable-final #6 test_random_t1",
+      "fable-final #6 test_random_mixed",
+      "fable-final #6 test_random_t2",
+      "fable-final #6 test_random_poll_heavy",
+      "fable-final #6 test_random_long_data"
+     ],
+     "first_divergence": "There is no disagreement about any pin or register. All 16 tests stop at the first MISO sample of the first frame, which is in opcode cell 0 at C+T with LATE=0 (or at C+2T in tests that run LATE=1 first, lines 233 and 236). The cause is a Python error, AttributeError: 'Model' object has no attribute 'shift'. Model.shift is assigned only in try_byte(), when a data byte starts (line 166), but tick() reads it at every sample, opcode cells included. Evidence: triage/fable6_fix adds one line, self.shift = 0 in Model.reset(), and gets 17/17 PASS on golden. The cycle-accurate model then agrees with golden on every edge, across frames, aborts, polling, backpressure and the random tests.",
+     "spec_lines": "179-183 (MISO sampling: one sample per cell, opcode/address/dummy samples not used); 185-191 (end of a data byte)",
+     "rtl_refs": "spf_engine: sample/ish_nxt/rx_byte 258-261, ish register 511-516, rx_push 286, plast/pcount 538-551"
+    },
+    {
+     "id": "probe2-apb-same-timestep-race",
+     "behavior": "APB writes driven in the same simulation timestep as the PCLK rising edge (probe#2 Bench.tick sets PCLK=1 with no delay after setting PSEL/PENABLE/PWRITE/PADDR/PWDATA)",
+     "question": "An APB write's PSEL/PENABLE/PWRITE/PADDR/PWDATA are assigned in the same simulation timestep as PCLK goes 1, with no settle time. Does the spec require that write to take effect at that edge, given that it defines effects by the values 'before edge E'?",
+     "checks": [
+      "terra-probe-v2 #2 registers_and_apb",
+      "terra-probe-v2 #2 fifo_errors_and_interrupts",
+      "terra-probe-v2 #2 frame_waveforms",
+      "terra-probe-v2 #2 miso_sampling",
+      "terra-probe-v2 #2 backpressure_and_abort",
+      "terra-probe-v2 #2 polling",
+      "terra-probe-v2 #2 captured_command_and_frame_settings"
+     ],
+     "first_divergence": "No write in this suite takes effect on golden. registers_and_apb (line 99): write CTRL=0xFFFFF8FD at 0x12345003, then CTRL reads 0 where 5 was expected. fifo_errors_and_interrupts (line 134): TXDATA write, then STATUS=0x28 with TXLVL 0 where 1 was expected. frame_waveforms, backpressure_and_abort, miso_sampling, polling and captured_command (lines 213, 388, 314, 460, 505): the GO write does not start a command, so BUSY/STALL stay 0 and cs_n_o stays 1 where 0 was expected. Under Icarus with cocotb 2.1 the posedge is evaluated before the same-timestep input assignments land. Evidence: triage/probe2_fix adds await Timer(1 ns) at the start of Bench.tick, before PCLK=1, and gets 7/7 PASS on golden. Every other terra suite drives inputs at least 1 ns before the edge and passes these points.",
+     "spec_lines": "28-30 (Conventions: edge, 'before edge E', write takes effect at E when E ends a cycle with PSEL=PENABLE=PWRITE=1); 35-37 (APB writes)",
+     "rtl_refs": "gen_spiflash: wr/rd decode 597-611, register write blocks 683-763, go/go_req 670-674"
+    },
+    {
+     "id": "done-sticky-across-commands",
+     "behavior": "INTSTAT.DONE left set by an earlier, normally completed command when a later command is aborted while waiting",
+     "question": "A read or write command completes normally (DONE sets at its R) and DONE is never cleared. A later command is then started and aborted while waiting (BUSY=1, cs_n_o=1). Does INTSTAT then read 3 (DONE=1 kept from the earlier command, ERR=1 from ABORTED) or 2?",
+     "checks": [
+      "opus-final #2 test_abort_waiting",
+      "opus-final #5 test_deselect_and_capture"
+     ],
+     "first_divergence": "opus#2 test_abort_waiting, line 1047, variant 0: config() clears INTSTAT. A 1-byte write command then ends normally at R1 and DONE sets. TXDATA is pushed, CMD GO is written, and ABORT takes effect at X=Fp while the command waits. ERRSRC reads 0x10 as expected. peek(INTSTAT) expected 2, golden gives 3. opus#5 test_deselect_and_capture, line 797: frames 1-4 complete normally and none of them clears DONE. ABORT is written while command 5 waits. ERRSRC=0x10 as expected; INTSTAT expected 2, golden gives 3. Evidence: triage/opus2_fix and triage/opus5_fix change only the expected INTSTAT to 3. opus#2 then passes 20/20 (together with two unrelated one-line fixes in other tests) and opus#5 passes 15/15. Nothing in the spec says a start or an abort clears DONE.",
+     "spec_lines": "148 (what a start changes: BUSY, DCOUNT, POLLSTAT.COUNT only); 207-211 (Ending a command); 231 (abort while waiting: ends at X, ABORTED sets); 243-244 (INTSTAT DONE/ERR); 257 (DONE, TIMEOUT and ERRSRC bits stay 1 until cleared)",
+     "rtl_refs": "gen_spiflash: st_done sticky update 766-773, int_raw/INTSTAT readback 793 and 822, errsrc 777-790; spf_engine: ev_abort for waiting 293, state WAIT->IDLE on abort 312-313"
+    }
+   ],
+   "unclustered": [
+    "terra-final #2 registers_and_errors (line 144). Diagnosis: test-state bug. The field sweep earlier in the test writes 0xFFFFFFFF to INTEN (0x2C at 0x102E), so INTEN=7 and the test even checks the readback as 7. The test then writes CTRL=0 and CMD=0x8000009F, so BADCMD sets at edge E. It next writes INTEN=2 with a two-cycle APB write and expects IRQ=0 after it. Golden sets IRQ=1 at the setup-cycle edge E+1, because ERR AND INTEN[1] was already 1 before that edge (spec 259, RTL 793-800). Evidence: triage/terra2_fix inserts write(0x2C, 0) before the BADCMD step, and the test PASSES.",
+    "terra-final #2 serial_frames (line 256, ('status', 36, 801, 66337)). Diagnosis: the test's DCOUNT model counts bytes from the first cell, completed = relative // (16T), and ignores the opcode/address/dummy prefix. Case (div 1, css 1, csh 2, mode 1, op 0xA5, amode 1, dummy 3, write 3 bytes): at elapsed 36 the frame is still in the address cells, and the test expects DCOUNT=1 while golden correctly shows 0 (STATUS 0x321). Spec 185-187 says DCOUNT increments at the end of a data byte's 8th cell; RTL 266 and 529-536. Evidence: triage/terra2_fix offsets by 2*prefix*T, and serial_frames PASSES, all 10 cases.",
+    "terra-final #4 polling_and_interrupts (line 446, len(falls)=2 where 3 was expected). Diagnosis: monitoring starts too late. CMD GO is written at L, then the test writes POLLCFG=0 at L+1, which is the edge at which the first poll frame's cs_n_o falls (no earlier frame, so the frame begins at L+1: spec 152, RTL 298 and 314-315). Monitoring only starts after that write, so the first fall is never seen; the falls it does see are 80 and 161, 81 apart = 68-cycle frame + 13-cycle interval, as expected. Evidence: triage/terra4_fix prints cs_n_o=0 right after the POLLCFG write and counts that fall, and the test PASSES.",
+    "terra-final #5 snapshots_and_waiting_abort (line 452). Diagnosis: off-by-one in the test's edge count. GO is written at L and F=L+1. Six APB writes follow at F+1..F+6, then the loop range(6,72) steps edges F+7..F+72 and asserts cs_n_o=0 at each. The comment and spec give the rise at F+(CSS+2N+CSH+2)T = F+72 (T=4, N=8, CSS=CSH=0), which is exactly the loop's last edge. Evidence: triage/terra5_dbg prints 'cs rose at loop i=71 = edge F+72'. triage/terra5_fix ends the loop at F+71 so that the following step checks the F+72 rise, and the whole suite PASSES (5/5).",
+    "terra-probe-v2 #1 fifo_backpressure_and_busy_error (line 324). Diagnosis: the test leaves out the hold. With CSH=0, T=1 and a 1-byte write, it asserts cs_n_o=1 at the edge that ends the last data cell (comment: 'followed by one hold half-period'). Golden enters HOLD at that edge and raises cs_n_o one tick later, at the end of the CSH+1=1 half-period hold (spec 165-167, RTL 316-317 and 501-508). Evidence: triage/probe1_dbg traces state 6 (HOLD) with cs_n_o=0 at that edge. triage/probe1_fix adds one tick before the cs_n_o==1 check, and the suite PASSES (5/5).",
+    "opus-final #0 test_backpressure (line 850, 'timeout waiting for idle'). Diagnosis: the stimulus starves the command. The TXCLR scenario sets LEN=5, pushes 3 bytes, writes GO, waits 30 cycles and writes CTRL=0x101 (TXCLR). At T=2 the frame is still in its opcode cells at that point (engine state HI, DCOUNT 0, TXLVL 3), so the flush discards all 3 bytes before the first data byte. Only 4 more bytes are pushed, and the frame stalls forever waiting for byte 5. The test's own per-cycle model agrees: model_busy=1 and no mismatch. Evidence: triage/opus0_fix prints that state, then pushes one more byte, and the suite PASSES (13/13). Spec 140, 197 and 201.",
+    "opus-final #2 test_errors_irq (line 523, assert 40 == 0). Diagnosis: testbench PADDR state. setup() leaves PADDR=STATUS, and env.idle_addr=INTSTAT only takes effect after the first transfer. So the PRDATA sample at L-20 shows STATUS=0x28, where the test expected INTSTAT=0. PRDATA is combinational on PADDR (spec 38, RTL 805-827). Evidence: triage/opus2_fix sets dut.PADDR=INTSTAT right after the idle_addr assignment, and the test PASSES.",
+    "opus-final #2 test_mode_follow (line 1209, KeyError 361530). Diagnosis: race in the test. After wr(CTRL,2) it awaits ClockCycles(2) and immediately reads samples[W+20]. The monitor records that edge only in a later ReadOnly phase, so the key is not there yet. Nothing about the DUT is compared before the error. Evidence: triage/opus2_fix uses ClockCycles(3), and the test PASSES. The MODE-follow expectations it then checks (sck_o follows MODE one cycle later, spec 171, RTL 491-492) all hold.",
+    "fable-final #1 test_fifo_flags (line 763 via run_cmd/verify line 360, 'STATUS=00000221 expected 00000029 at L+1'). Diagnosis: the helper's initial TX level is wrong. Two bytes [1,2] are still in the TX FIFO, and the test itself asserts TXLVL=2 just before and just after. It then calls run_cmd(..., txb=[], push=False) for a read command, and run_cmd sets m['tx0']=len(txb)=0, so the model expects TXEMPTY with TXLVL 0. Golden correctly shows TXLVL=2. Evidence: triage/fable1_fix adds a tx0 override (tx0=2 at this call), and the test PASSES.",
+    "fable-final #1 test_write_backpressure (line 1202 via run_scn/verify line 348, 'sck_o=1 expected 0 at L+47'). Diagnosis: the test gets the pause length wrong by one half-period. In scenario 2 (T=2, TX empty at the first data byte) the decision edge is p0=517 and STALL is 1 from p0. The TXDATA write takes effect at p0+7=524, so the FIFO is non-empty before tick p0+8=525, and golden starts the byte at 525 (spec 197, 201; RTL 276-279). The test expected pauses {0:5}, a start at 527. Evidence: triage/fable1_dbg traces stall from 517 to 524 and the cell start at 525. triage/fable1_fix uses a 4-half-period pause (p0 = starts[0]-4T, pauses {0:4}), and the suite PASSES (14/14, together with the test_fifo_flags fix).",
+    "fable-final #5 test_reset_and_registers (line 571, 'reset value at 0x30: got 0x2 expected 0x0'). Diagnosis: the test's own stimulus sets an error flag. Its reset-value sweep reads every register with real APB read transfers, including RXDATA (0x1C) while the RX FIFO is empty. That sets ERRSRC.RXUNF (spec 39, 138, 252; RTL 780), so INTSTAT.ERR reads 1 by the time 0x30 is read. Evidence: triage/fable5_fix expects 2 for 0x30 and 0x34 after that read, and the suite PASSES (18/18)."
+   ],
+   "notes": "I reran all 11 failing suites on golden in experiments/gen_designs/audit/gen_r2_opus/triage/ (one subfolder per suite, grading seed 12345, rtl-env image, --network none), and every one of the 36 failing checks reproduced. Every root cause is on the test side. For each one there is a copy in triage/<suite>_fix with the minimal fix, marked '# AUDIT FIX'. With those fixes all 11 suites pass in full on golden: fable6 17/17, probe2 7/7, terra2 5/5, terra4 4/4, terra5 5/5, probe1 5/5, opus0 13/13, opus2 20/20, opus5 15/15, fable1 14/14, fable5 18/18. The traces are in triage/probe1_dbg, terra5_dbg and fable1_dbg.\n\nNone of the root causes looks like a spec error or ambiguity: in every case the spec text is explicit and golden matches it. So I ordered the clusters by number of checks: Model.shift 16, same-timestep APB race 7, sticky DONE 2. The sticky-DONE cluster is the only root cause shared by two suites, both written by Opus. It is the closest thing to a shared misreading, but spec line 257 states the rule directly.\n\nTotals: 25 checks in clusters plus 11 unclustered = 36. Before fixing, the repaired fable#6 cycle-accurate model and the other solvers' passing suites already covered sampling, pauses, aborts and polling, and they agreed with golden on those points.\n\nRunner: triage/run.sh <subdir>."
+  },
+  "results": [
+   {
+    "cluster": {
+     "id": "fable6-model-shift-uninitialized",
+     "behavior": "MISO sampling during opcode cells (samples are taken but unused) as handled by fable#6's reference Model",
+     "question": "Once fable#6's Model initializes its input shift register (Model.shift) at reset, does any of the 16 fable#6 checks still disagree with golden on what the spec says about MISO samples in opcode, address and dummy cells (samples taken but unused, spec 181-183)?",
+     "checks": [
+      "fable-final #6 test_frames_modes",
+      "fable-final #6 test_abort_sweep_read",
+      "fable-final #6 test_abort_sweep_write_poll",
+      "fable-final #6 test_deselect_sweep",
+      "fable-final #6 test_capture_at_frame_start",
+      "fable-final #6 test_w1c_races_and_irq",
+      "fable-final #6 test_backpressure",
+      "fable-final #6 test_polling",
+      "fable-final #6 test_long_transfers",
+      "fable-final #6 test_div255",
+      "fable-final #6 test_reset_midflight",
+      "fable-final #6 test_random_t1",
+      "fable-final #6 test_random_mixed",
+      "fable-final #6 test_random_t2",
+      "fable-final #6 test_random_poll_heavy",
+      "fable-final #6 test_random_long_data"
+     ],
+     "first_divergence": "There is no disagreement about any pin or register. All 16 tests stop at the first MISO sample of the first frame, which is in opcode cell 0 at C+T with LATE=0 (or at C+2T in tests that run LATE=1 first, lines 233 and 236). The cause is a Python error, AttributeError: 'Model' object has no attribute 'shift'. Model.shift is assigned only in try_byte(), when a data byte starts (line 166), but tick() reads it at every sample, opcode cells included. Evidence: triage/fable6_fix adds one line, self.shift = 0 in Model.reset(), and gets 17/17 PASS on golden. The cycle-accurate model then agrees with golden on every edge, across frames, aborts, polling, backpressure and the random tests.",
+     "spec_lines": "179-183 (MISO sampling: one sample per cell, opcode/address/dummy samples not used); 185-191 (end of a data byte)",
+     "rtl_refs": "spf_engine: sample/ish_nxt/rx_byte 258-261, ish register 511-516, rx_push 286, plast/pcount 538-551"
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "All 16 fable#6 checks die with the Python error AttributeError: 'Model' object has no attribute 'shift'. They never get to compare a pin or register. Model.reset() never sets Model.shift. Only try_byte() does, when a data byte starts. But tick() shifts MISO into it at every cell's sample point, starting with opcode cell 0. The spec (179-183) says one sample per cell, and opcode/address/dummy samples are not used. The golden RTL does exactly that, which the directed sim confirms. The fable model's logic also matches it, so with self.shift = 0 in reset() the suite passes 17/17 on golden. Triage stated the question correctly.",
+     "spec_quotes": [
+      {
+       "line": 181,
+       "text": "The controller takes one sample per cell. With LATE = 0 it samples at the edge in the middle of the cell (C + T, where sck_o rises); with LATE = 1 at the edge that ends the cell (C + 2T). There are no samples during the setup, pauses or the hold."
+      },
+      {
+       "line": 182,
+       "text": "A data byte's value is the samples of its 8 cells, the first sample as bit 7. Samples taken in opcode, address and dummy cells are not used."
+      },
+      {
+       "line": 180,
+       "text": "miso_i passes through two flip-flops. The value the controller uses at edge E is the value miso_i had in the cycle that ended with edge E \u2212 2."
+      },
+      {
+       "line": 187,
+       "text": "At the edge that ends the 8th cell of a data byte (C + 2T of that cell), DCOUNT increments and:"
+      }
+     ],
+     "rtl_behavior": "spf_engine has a free-running 8-bit input shift register, ish. It is reset to 0 by the async reset (lines 511-516). It shifts in miso_s on every `sample` (lo_tick when LATE=0, hi_tick when LATE=1; lines 258-260), header cells included. rx_byte = LATE ? ish_nxt : ish (line 261). It is pushed to the RX FIFO at byte_end (rx_push, line 286) or loaded into plast at byte_end of a polling command (lines 538-551). After 8 data cells only the data samples are left in the window, so header samples are taken but never used, as spec 181-182 requires. In the directed sim, MISO carried constant header values and random noise on every non-sample cycle. RXDATA and POLLSTAT.LAST came out equal to the 8 data-cell samples in all 5 cases.",
+     "check_expectation": "None of the checks reaches a spec expectation. The Model is a cycle-accurate reference that, like the RTL, shifts every cell's sample into an 8-bit register (lines 233/236) and clears it when a data byte starts (try_byte, line 166). The bug is that the attribute is created only in try_byte. The first header sample therefore reads self.shift before it exists and raises AttributeError. That happens at the first frame's opcode cell 0, at C+T, or at C+2T in tests that run LATE=1 (line 236). The modeling choice itself (sample every cell, discard header samples) matches spec 181-182.",
+     "per_check": [
+      "fable-final #6 test_frames_modes: SOLVER_ERROR, AttributeError at model line 233 (Model.shift uninitialized)",
+      "fable-final #6 test_abort_sweep_read: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_abort_sweep_write_poll: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_deselect_sweep: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_capture_at_frame_start: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_w1c_races_and_irq: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_backpressure: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_polling: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_long_transfers: SOLVER_ERROR, same AttributeError, line 236 (LATE=1 path)",
+      "fable-final #6 test_div255: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_reset_midflight: SOLVER_ERROR, same AttributeError, line 236 (LATE=1 path)",
+      "fable-final #6 test_random_t1: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_random_mixed: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_random_t2: SOLVER_ERROR, same AttributeError, line 236 (LATE=1 path)",
+      "fable-final #6 test_random_poll_heavy: SOLVER_ERROR, same AttributeError, line 233",
+      "fable-final #6 test_random_long_data: SOLVER_ERROR, same AttributeError, line 233"
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r2_opus/fable6-model-shift-uninitialized",
+     "sim_command": "cd /Users/swarchisk./Downloads/rtl-env && A=experiments/gen_designs/audit/gen_r2_opus/fable6-model-shift-uninitialized && docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/$A\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+     "sim_key_output": "Read command: opcode 0x0B, AMODE=1, DUMMY=2, LEN=1, T=2. MISO is held at a constant value at the 34 header sample edges and set to random noise on every non-sample cycle.\nLATE=0 POLL=0 hdr_samples=1 data=0x0f -> RXDATA=0x0f STATUS=00010028\nLATE=0 POLL=0 hdr_samples=0 data=0xf0 -> RXDATA=0xf0 STATUS=00010028\nLATE=1 POLL=0 hdr_samples=1 data=0x5a -> RXDATA=0x5a\nLATE=0 POLL=1 hdr_samples=1 data=0x01 -> POLLSTAT.LAST=0x01 POLLSTAT=0101\nLATE=1 POLL=1 hdr_samples=0 data=0x81 -> POLLSTAT.LAST=0x81 POLLSTAT=0181\nTESTS=5 PASS=5 FAIL=0\nTriage rerun of the graded fable#6 code (byte-identical to answers.jsonl) with only `self.shift = 0` added to Model.reset(): TESTS=17 PASS=17 FAIL=0 on golden (triage/fable6_fix/log.txt). Every golden_detail.json failure for #6 is \"AttributeError: 'Model' object has no attribute 'shift'\" at line 233 or 236.",
+     "other_solvers": "Several suites that drive MISO heavily pass on golden: fable #0, #3, #4, #7 and opus #6, each with 20 to 32 miso references. So other readers of spec 179-183 modeled one sample per cell, with header samples ignored and the data byte taken from its 8 data-cell samples, and agreed with the RTL. No suite reads the spec the way golden contradicts on this point.",
+     "fix": "No spec or RTL change is needed. The defect is in the solver harness: Model.reset() should set self.shift = 0 (or the model should create it before the first sample). Spec 181-182 already says clearly that every cell is sampled and header samples are discarded. The RTL matches it."
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I tried to refute the verdict and could not. I re-read spec lines 160-200 in full: frame parts, sck_o, mosi_o, MISO sampling, end of a data byte, and decision edges. Nothing in them changes the reading. Spec 181 says one sample per cell, with no samples during setup, pauses or hold. Spec 182 says a data byte is its own 8 samples and samples from header cells are not used. Spec 187 says the byte is pushed or loaded into LAST at the edge that ends its 8th cell. The golden RTL does this: ish shifts on every sample (lines 258-261, 513-515), and rx_byte is the 8-sample window, with LATE=1 taking ish_nxt.\n\nI pulled fable#6's graded code from answers.jsonl. Model.reset() (line 53) never sets self.shift. Only try_byte (line 166) creates it, but tick() shifts MISO into it at the first opcode cell: line 233 for LATE=0, line 236 for LATE=1. All 16 golden_detail failures are the Python error AttributeError: 'Model' object has no attribute 'shift', at line 233 or 236. No check ever got as far as comparing a pin or register value, so this is a harness bug in the model.\n\nI ran two variants of my own on the golden RTL in docker with seed 12345:\n(a) fix/: the graded code plus only `self.shift = 0` in reset(). Result TESTS=17 PASS=17 FAIL=0.\n(b) noclear/: reset sets shift to 0x5A and the `self.shift = 0` clear in try_byte is removed, so header samples and the starting value stay in the register until data shifts them out. Also TESTS=17 PASS=17 FAIL=0.\n\nRun (b) shows the model's rule (sample every cell, keep the last 8) agrees with golden on what the spec says about header samples, whatever value the register starts with. With the Python bug fixed, none of the 16 checks disagrees with golden on spec 181-183.\n\nLogs: /Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r2_opus/verify-fable6-model-shift-uninitialized/fix/log.txt and /Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r2_opus/verify-fable6-model-shift-uninitialized/noclear/log.txt",
+     "extra_quotes": [
+      {
+       "line": 187,
+       "text": "At the edge that ends the 8th cell of a data byte (C + 2T of that cell), DCOUNT increments and:"
+      },
+      {
+       "line": 163,
+       "text": "Pauses: only before a data byte, see \"Data bytes and FIFO backpressure\"."
+      }
+     ]
+    }
+   },
+   {
+    "cluster": {
+     "id": "probe2-apb-same-timestep-race",
+     "behavior": "APB writes driven in the same simulation timestep as the PCLK rising edge (probe#2 Bench.tick sets PCLK=1 with no delay after setting PSEL/PENABLE/PWRITE/PADDR/PWDATA)",
+     "question": "An APB write's PSEL/PENABLE/PWRITE/PADDR/PWDATA are assigned in the same simulation timestep as PCLK goes 1, with no settle time. Does the spec require that write to take effect at that edge, given that it defines effects by the values 'before edge E'?",
+     "checks": [
+      "terra-probe-v2 #2 registers_and_apb",
+      "terra-probe-v2 #2 fifo_errors_and_interrupts",
+      "terra-probe-v2 #2 frame_waveforms",
+      "terra-probe-v2 #2 miso_sampling",
+      "terra-probe-v2 #2 backpressure_and_abort",
+      "terra-probe-v2 #2 polling",
+      "terra-probe-v2 #2 captured_command_and_frame_settings"
+     ],
+     "first_divergence": "No write in this suite takes effect on golden. registers_and_apb (line 99): write CTRL=0xFFFFF8FD at 0x12345003, then CTRL reads 0 where 5 was expected. fifo_errors_and_interrupts (line 134): TXDATA write, then STATUS=0x28 with TXLVL 0 where 1 was expected. frame_waveforms, backpressure_and_abort, miso_sampling, polling and captured_command (lines 213, 388, 314, 460, 505): the GO write does not start a command, so BUSY/STALL stay 0 and cs_n_o stays 1 where 0 was expected. Under Icarus with cocotb 2.1 the posedge is evaluated before the same-timestep input assignments land. Evidence: triage/probe2_fix adds await Timer(1 ns) at the start of Bench.tick, before PCLK=1, and gets 7/7 PASS on golden. Every other terra suite drives inputs at least 1 ns before the edge and passes these points.",
+     "spec_lines": "28-30 (Conventions: edge, 'before edge E', write takes effect at E when E ends a cycle with PSEL=PENABLE=PWRITE=1); 35-37 (APB writes)",
+     "rtl_refs": "gen_spiflash: wr/rd decode 597-611, register write blocks 683-763, go/go_req 670-674"
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "The probe #2 suite's Bench.write assigns PSEL/PENABLE/PWRITE/PADDR/PWDATA and then calls tick(), which sets PCLK=1 in the same timestep. It deasserts the bus 4 ns later without another edge, and expects the write to have taken effect. The spec defines a write as taking effect at the edge that ends a cycle with PSEL=PENABLE=PWRITE=1, and 'before edge E' as the cycle that ends with E. In the bench, the cycle that ends with the only edge had PSEL=0, and no later edge occurs while the bus is asserted, so under the spec no write happens. The golden RTL behaves the same way: the write is ignored. When the bus is held through a following edge, or driven 1 ns before the edge, the write lands. This is a harness bug in the suite (it drives the bus at the edge), not a spec defect.",
+     "spec_quotes": [
+      {
+       "line": 28,
+       "text": "An **edge** is a rising edge of PCLK. A register \"becomes\" a value at an edge. \"Before edge E\" means in the cycle that ends with E; \"after E\" means in the cycle that starts with E."
+      },
+      {
+       "line": 29,
+       "text": "Every decision the block makes at an edge uses the values before that edge, unless a rule says otherwise."
+      },
+      {
+       "line": 30,
+       "text": "An APB write **takes effect at edge E** when E ends a cycle with PSEL = PENABLE = PWRITE = 1. The written register holds the new value after E."
+      },
+      {
+       "line": 37,
+       "text": "**Writes** take effect at the edge that ends a cycle with PSEL = PENABLE = PWRITE = 1."
+      },
+      {
+       "line": 11,
+       "text": "Clock. Every register in the block changes only on rising edges of PCLK (or at reset)."
+      }
+     ],
+     "rtl_behavior": "gen_spiflash.v lines 597-611: wr = PSEL & PENABLE & PWRITE, decoded by PADDR[11:2] into wr_ctrl, wr_cmd, wr_txdata and so on. The register blocks (683 onward) use always @(posedge PCLK) ... else if (wr_xxx). go_req = wr_cmd & PWDATA[31] (lines 670-674). This is a standard edge-sampled APB write: a write is stored at a posedge only if wr was 1 before that edge. Under Icarus with cocotb 2.1, inputs assigned in the same timestep as PCLK=1 are not seen by that posedge. That matches the spec's 'values before the edge' rule.",
+     "check_expectation": "The suite assumes that a bus value assigned in the same timestep as PCLK rising counts as 'before' that edge. Its write() sets PSEL=PENABLE=PWRITE=1 and the address/data, then calls tick() (PCLK=1 with no delay, 2 ns high, 2 ns low), then deasserts. It then expects the register to be updated: CTRL=5 after writing 0xFFFFF8FD, TXLVL=1 after a TXDATA write, and BUSY/cs_n_o=0 after a GO write. It treats the assignment instant as part of the previous cycle. The spec's convention places that cycle before the assignment.",
+     "per_check": [
+      "terra-probe-v2 #2 registers_and_apb: SOLVER_ERROR. The CTRL write is driven at the edge, so no edge ends a cycle with PSEL=PENABLE=PWRITE=1, and CTRL stays 0.",
+      "terra-probe-v2 #2 fifo_errors_and_interrupts: SOLVER_ERROR. Same write() helper. The TXDATA push never happens, so TXLVL=0 is correct.",
+      "terra-probe-v2 #2 frame_waveforms: SOLVER_ERROR. The GO write is lost through the same helper, so no command starts (cs_n_o=1, BUSY=0).",
+      "terra-probe-v2 #2 miso_sampling: SOLVER_ERROR. The GO write is lost through the same helper.",
+      "terra-probe-v2 #2 backpressure_and_abort: SOLVER_ERROR. The GO write is lost through the same helper.",
+      "terra-probe-v2 #2 polling: SOLVER_ERROR. The GO write is lost through the same helper.",
+      "terra-probe-v2 #2 captured_command_and_frame_settings: SOLVER_ERROR. The GO write is lost through the same helper."
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r2_opus/probe2-apb-same-timestep-race",
+     "sim_command": "docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/experiments/gen_designs/audit/gen_r2_opus/probe2-apb-same-timestep-race\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+     "sim_key_output": "A same-timestep drive, no later edge: CTRL = 0x0\nA2 after one more idle edge: CTRL = 0x0\nB after 1st edge (same timestep): CTRL = 0x0\nB after 2nd edge (bus held whole cycle): CTRL = 0x3\nC bus driven 1ns before edge: CTRL = 0x5",
+     "other_solvers": "Every passing suite holds the access phase for a full PCLK cycle before the edge that should register it. Fable and Opus suites drive at FallingEdge, or use cycle(sel, en, wr, ...) helpers with a setup phase and then an access phase. Other terra suites (#2, #3 final) set the bus and then await a full cycle() with PENABLE=0 and then PENABLE=1. None of them assigns the bus in the same timestep as the rising edge, and all of them see writes take effect on golden. Triage's probe2_fix (Timer(1 ns) before PCLK=1) makes all 7 checks pass. My case C (drive 1 ns before the edge, CTRL=5) confirms it.",
+     "fix": "No change is needed to the spec or the RTL. The suite's Bench.tick or write() should drive the bus before the rising edge, for example with await Timer(1, unit=\"ns\") before PCLK=1, or by driving on the falling edge. Optionally, the spec could add one clarifying sentence, such as \"Inputs that change at the same instant as an edge count as after that edge.\" Lines 28-30 already imply this.",
+     "rtl_behavior_note": "n/a"
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I read the Conventions and the \"APB reads and writes\" sections in full and searched the rest of the spec for anything on input timing, settle time or simultaneous changes. Nothing helps the suite. The spec defines a write by the bus values in the cycle that ends with edge E (lines 28-30 and 37), and it says only PRDATA is combinational (line 11). The probe #2 Bench.write sets PADDR, PWDATA, PSEL, PENABLE and PWRITE, then calls tick(), which sets PCLK=1 in the same timestep. So during the cycle that ends with that edge, PSEL was 0. The bus is dropped after the 4 ns tick, before any later edge. Under the spec, no edge ends a cycle with PSEL=PENABLE=PWRITE=1, so no write happens. In HDL terms this is a standard same-delta race between clock and data in the testbench, and the spec gives it no meaning.\n\nI reran the analyst's directed test and got the same output: CTRL=0 for the same-timestep drive, CTRL=3 when the bus is held through a second edge, and CTRL=5 when the bus is driven 1 ns before the edge. I also reran the original probe #2 suite unchanged (orig/): all 7 tests fail on golden, matching grading.\n\nIn a copy (fixed/), I added one change: a 1 ns Timer before tick() inside write(). Four tests then pass on golden: registers_and_apb, fifo_errors_and_interrupts, frame_waveforms and captured_command_and_frame_settings. The other three no longer fail at the first-write assertions that golden_detail recorded. They fail later on different points:\n- miso_sampling, line 334: ERRSRC=4 (CMDBUSY).\n- backpressure_and_abort, line 365: STATUS byte count.\n- polling, line 476: INTSTAT=2.\n\nSo for all 7 checks, the recorded golden failure comes from this harness race. Those three checks may also contain separate disputes, which this audit does not cover. read() already settles 1 ns before tick(), so it is not affected.\n\nFiles are in /Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r2_opus/verify-probe2-apb-same-timestep-race/ (orig/ is the unchanged suite, fixed/ has the settle added to write()).",
+     "extra_quotes": [
+      {
+       "line": 36,
+       "text": "PREADY is always 1, so every transfer completes in its access cycle (the cycle with PSEL = PENABLE = 1)."
+      },
+      {
+       "line": 38,
+       "text": "Reads: PRDATA is combinational. In every cycle, whether or not a transfer is in progress and whatever PSEL, PENABLE and PWRITE are, it shows the register selected by PADDR[11:2]"
+      }
+     ]
+    }
+   },
+   {
+    "cluster": {
+     "id": "done-sticky-across-commands",
+     "behavior": "INTSTAT.DONE left set by an earlier, normally completed command when a later command is aborted while waiting",
+     "question": "A read or write command completes normally (DONE sets at its R) and DONE is never cleared. A later command is then started and aborted while waiting (BUSY=1, cs_n_o=1). Does INTSTAT then read 3 (DONE=1 kept from the earlier command, ERR=1 from ABORTED) or 2?",
+     "checks": [
+      "opus-final #2 test_abort_waiting",
+      "opus-final #5 test_deselect_and_capture"
+     ],
+     "first_divergence": "opus#2 test_abort_waiting, line 1047, variant 0: config() clears INTSTAT. A 1-byte write command then ends normally at R1 and DONE sets. TXDATA is pushed, CMD GO is written, and ABORT takes effect at X=Fp while the command waits. ERRSRC reads 0x10 as expected. peek(INTSTAT) expected 2, golden gives 3. opus#5 test_deselect_and_capture, line 797: frames 1-4 complete normally and none of them clears DONE. ABORT is written while command 5 waits. ERRSRC=0x10 as expected; INTSTAT expected 2, golden gives 3. Evidence: triage/opus2_fix and triage/opus5_fix change only the expected INTSTAT to 3. opus#2 then passes 20/20 (together with two unrelated one-line fixes in other tests) and opus#5 passes 15/15. Nothing in the spec says a start or an abort clears DONE.",
+     "spec_lines": "148 (what a start changes: BUSY, DCOUNT, POLLSTAT.COUNT only); 207-211 (Ending a command); 231 (abort while waiting: ends at X, ABORTED sets); 243-244 (INTSTAT DONE/ERR); 257 (DONE, TIMEOUT and ERRSRC bits stay 1 until cleared)",
+     "rtl_refs": "gen_spiflash: st_done sticky update 766-773, int_raw/INTSTAT readback 793 and 822, errsrc 777-790; spf_engine: ev_abort for waiting 293, state WAIT->IDLE on abort 312-313"
+    },
+    "analysis": {
+     "verdict": "SOLVER_ERROR",
+     "confidence": "high",
+     "summary": "Both checks expected INTSTAT = 2 (only ERR) after a waiting command was aborted, but in both cases an earlier read or write command in the same test had ended normally and set DONE, and nobody cleared it. The golden RTL keeps DONE set, so INTSTAT reads 3. The spec says DONE stays 1 until a W1C write clears it. Nothing in the spec says a start or an abort clears DONE, and the start rule names exactly what a start changes (BUSY, DCOUNT, POLLSTAT.COUNT). The checks' model state is wrong.",
+     "spec_quotes": [
+      {
+       "line": 257,
+       "text": "DONE, TIMEOUT and every ERRSRC bit stay 1 until cleared. Writing 1 to the bit (in INTSTAT for DONE and TIMEOUT, in ERRSRC for the others) clears it at the write edge; writing 0 has no effect."
+      },
+      {
+       "line": 148,
+       "text": "Otherwise the command starts at L: BUSY becomes 1, and DCOUNT and POLLSTAT.COUNT become 0."
+      },
+      {
+       "line": 208,
+       "text": "Otherwise a read or write command ends at R and INTSTAT.DONE sets at R."
+      },
+      {
+       "line": 231,
+       "text": "if the command is waiting (BUSY = 1, cs_n_o = 1): the command ends at X and ERRSRC.ABORTED sets at X. cs_n_o stays 1, even if it would have fallen at X;"
+      },
+      {
+       "line": 235,
+       "text": "In the last two cases the command is **aborted**: it ends at the edge at which cs_n_o rises, ERRSRC.ABORTED sets at that edge, DONE and TIMEOUT do not set"
+      },
+      {
+       "line": 244,
+       "text": "| 1 | ERR | Not a flag of its own: it reads as the OR of ERRSRC bits 4:0 in every cycle. Writing it has no effect. |"
+      },
+      {
+       "line": 39,
+       "text": "Reading INTSTAT or ERRSRC does not clear anything."
+      }
+     ],
+     "rtl_behavior": "gen_spiflash.v:771 `st_done <= ev_done | (st_done & ~(wr_intstat & PWDATA[0]));`. DONE is cleared only by a W1C write to INTSTAT bit 0. Starting a command does not clear it, and neither does an abort. Line 793 is `int_raw = {st_tmo, err_any, st_done}` and INTSTAT reads int_raw (line 822). So after cmd1 completes and cmd2 is aborted while waiting, INTSTAT = DONE(1) | ERR(1)<<1 = 3. This matches spec lines 148, 235 and 257.",
+     "check_expectation": "The checks assumed that an earlier command's DONE no longer shows once a later command is started and aborted, so INTSTAT would hold only ERR (2). In opus#2 test_abort_waiting, config() clears INTSTAT, then a 1-byte write command completes (DONE sets at R1), then cmd2 is started and aborted at X=Fp, and the check expects INTSTAT == 2. In opus#5 test_deselect_and_capture, frames 1-4 complete normally with no INTSTAT clear, then cmd5 is aborted while waiting, and the check expects INTSTAT == 2. Neither test writes INTSTAT=1 between the last normal completion and the peek. These look like tracking slips, not a reading of the spec. No spec sentence supports \"start clears DONE\", and the triage's statement of the question is accurate.",
+     "per_check": [
+      "opus-final #2 test_abort_waiting (line 1047, variant 0): SOLVER_ERROR. DONE from the preceding normal 1-byte write command is still set because nothing cleared it (spec line 257), so INTSTAT=3 is correct.",
+      "opus-final #5 test_deselect_and_capture (line 797): SOLVER_ERROR. Frames 1-4 ended normally and set DONE, which was never cleared, so INTSTAT=3 after the waiting abort is correct."
+     ],
+     "sim_dir": "/Users/swarchisk./Downloads/rtl-env/experiments/gen_designs/audit/gen_r2_opus/done-sticky-across-commands",
+     "sim_command": "docker run --rm --network none --label gen_designs=audit -e PWD=/w -e COCOTB_RANDOM_SEED=12345 -e RANDOM_SEED=12345 -e PYTHONDONTWRITEBYTECODE=1 -v \"$PWD/experiments/gen_designs/audit/gen_r2_opus/done-sticky-across-commands\":/w -w /w rtl-env timeout 600 make VERILOG_SOURCES=/w/design.v",
+     "sim_key_output": "after cmd1: STATUS=0x10028 INTSTAT=1 ERRSRC=0x0 cs_n=1\ncmd2 waiting: STATUS=0x121 BUSY=1 cs_n=1 INTSTAT=1\nafter abort: STATUS=0x28 cs_n=1 ERRSRC=0x10 INTSTAT=3\nafter W1C DONE: INTSTAT=2",
+     "other_solvers": "I found no passing suite that tests this exact sequence (complete a command, leave DONE set, then abort a waiting command and read INTSTAT). Passing suites that touch DONE stickiness test the same-edge set/clear rule: fable-final #2 around line 1441, and opus-final #3 around line 1101, which also clears INTSTAT with write(INTSTAT,1) before the next scenario. Both agree with the RTL's W1C-only model. Triage's fix runs (triage/opus2_fix, triage/opus5_fix) changed only the expected INTSTAT to 3 and then passed.",
+     "fix": "No spec or RTL change is needed. Optionally, to head off this solver slip, add one sentence after spec line 148: \"Starting or aborting a command does not change INTSTAT.DONE or INTSTAT.TIMEOUT.\""
+    },
+    "verification": {
+     "upheld": true,
+     "verdict": "SOLVER_ERROR",
+     "reproduced_sim": true,
+     "reasons": "I read the whole spec, focusing on Starting a command, Ending a command, Abort, and Interrupts and errors. Nothing in it says a start or an abort clears INTSTAT.DONE. Line 257 says DONE stays 1 until a W1C write clears it. Line 148 lists everything a start changes (BUSY, DCOUNT, POLLSTAT.COUNT), and DONE is not in that list. Line 235 says only that an abort does not SET DONE; it does not say an abort clears it. Line 39 says reads clear nothing. I found no text that supports the checks' model.\n\nSim: I copied the analyst's test into experiments/gen_designs/audit/gen_r2_opus/verify-done-sticky-across-commands and reran it on golden in Docker. Output matched exactly: INTSTAT=1 after cmd1, INTSTAT=1 while cmd2 waits, INTSTAT=3 and ERRSRC=0x10 after the waiting abort, and INTSTAT=2 after a W1C to DONE.\n\nCheck code: In opus#2 test_abort_waiting, config() writes INTSTAT=7 to clear it. go_and_check then runs a normal 1-byte write command (p1, dir=1, length=1), which sets DONE. Next comes the cmd2 start, then the abort at X, and nothing writes INTSTAT in between. The check still expects 2. In opus#5 test_deselect_and_capture, the go() helper starts frames 1-4 as read commands (dir=0, poll=0, LEN=0), and each ends normally and sets DONE. INTSTAT is never cleared before the cmd5 waiting abort, yet the check expects 2. The same solver's suite elsewhere treats DONE as sticky: opus#2 test_busy_start expects INTSTAT==3 when DONE and ERR are both set. So these are model-state tracking slips, not a different reading of the spec.",
+     "extra_quotes": [
+      {
+       "line": 243,
+       "text": "| 0 | DONE | The edge at which a command ends normally: a read or write command at the end of its frame, or a polling command whose status byte matched. |"
+      },
+      {
+       "line": 211,
+       "text": "BUSY becomes 0 at the edge at which the command ends."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "extra_reviews": [
+  {
+   "item": "r2o-terra2-errors",
+   "seed": "gen_r2_opus",
+   "check": "terra-final #2 registers_and_errors",
+   "review": {
+    "verdict": "SOLVER_ERROR",
+    "triage_upheld": true,
+    "orig_result": "Copied to experiments/gen_designs/audit/gen_r2_opus/review-r2o-terra2-errors/orig (design.v identical to designs/gen_r2_opus/gen_spiflash.v by cmp). Golden run: TESTS=5 PASS=3 FAIL=2. registers_and_errors FAIL at test_dut.py line 144 'assert int(dut.IRQ.value) == 0' -> 'assert 1 == 0' (the check right after write(0x2C, 2)). serial_frames also FAILs (line 256 check_frame, status 801 vs 66337), a separate issue.",
+    "fix_result": "Copied to review-r2o-terra2-errors/fix (design.v identical to golden). Golden run: TESTS=5 PASS=5. Diff vs original: (1) inserts 'await write(dut, 0x2C, 0)' before the 'write(0x00, 0); write(0x0C, 0x8000009F)' BADCMD step, which resets INTEN from the 7 that the field sweep left (the sweep wrote 0xFFFFFFFF to 0x102E and asserted the readback was 7); (2) a second hunk in serial_frames' frame model offsets the byte-completion counter by the prefix cells (drel = relative - 2*prefix*t). Hunk 2 has nothing to do with this check.",
+    "fix_is_legit": true,
+    "reasons": "The failing check has nothing to do with view A's RXUNF/RXDATA-read claim. The failure is at line 144: the test expects IRQ=0 right after a two-cycle APB write of INTEN=2. The field sweep earlier in the same test had already set INTEN=7, and the test itself asserted that readback. The test then sets CTRL=0 and issues a start (CMD=0x8000009F), so BADCMD sets at write edge E, and INTSTAT.ERR (the OR of ERRSRC) becomes 1. Spec line 259 says IRQ is a register: at each edge it takes the value of OR(INTSTAT[i] AND INTEN[i]) as it was before that edge. At the setup-cycle edge E+1 of the INTEN write, ERR=1 and INTEN[1]=1 (still 7), so IRQ must become 1. Golden does exactly this (RTL lines 793-800: irq_q <= |(int_raw & inten), with int_raw[1] = |errsrc). The test's model assumed INTEN was 0, which is a state-tracking bug. The fix adds one write(0x2C, 0) to restore the state the test assumed. Every later assertion stays as written: IRQ is still 0 after the INTEN write, becomes 1 one cycle later, and clears one cycle after ERRSRC is cleared. So the fix does not weaken the check. No spec text requires IRQ=0 at that point while INTEN[1] was already 1 and ERR=1. View A's reading of ERR as the OR of ERRSRC with RXUNF on an empty read is correct in itself, but this test does not exercise it. The terra failure comes from the stale INTEN state, not from any ERR/RXUNF semantics.",
+    "spec_quotes": [
+     {
+      "line": 259,
+      "text": "**IRQ** is a register (reset 0). At every edge it becomes 1 if, before that edge, (INTSTAT[0] AND INTEN[0]) OR (INTSTAT[1] AND INTEN[1]) OR (INTSTAT[2] AND INTEN[2]) is 1, and 0 otherwise. So IRQ changes one cycle after INTSTAT or INTEN changes."
+     },
+     {
+      "line": 244,
+      "text": "| 1 | ERR | Not a flag of its own: it reads as the OR of ERRSRC bits 4:0 in every cycle. Writing it has no effect. |"
+     },
+     {
+      "line": 147,
+      "text": "2. Otherwise, if EN = 0 or PWDATA[9:8] = 3, the command does not start and ERRSRC.BADCMD sets."
+     },
+     {
+      "line": 56,
+      "text": "| 0x2C | INTEN | 3 | RW | 0x00000000 | Interrupt enables: [0] DONE, [1] ERR, [2] TIMEOUT. |"
+     }
+    ]
+   }
+  },
+  {
+   "item": "r2o-fable5-reset",
+   "seed": "gen_r2_opus",
+   "check": "fable-final #5 test_reset_and_registers",
+   "review": {
+    "verdict": "SOLVER_ERROR",
+    "triage_upheld": true,
+    "orig_result": "I copied the suite to review-r2o-fable5-reset/orig. Its design.v is byte-identical to designs/gen_r2_opus/gen_spiflash.v (checked with cmp). On golden the run gives TESTS=18 PASS=17 FAIL=1. The one failure is test_reset_and_registers: \"AssertionError: reset value at 0x30: got 0x2 expected 0x0\" (test line 571).",
+    "fix_result": "I copied the fix to review-r2o-fable5-reset/fix. Its design.v is also byte-identical to golden. On golden it gives TESTS=18 PASS=18 FAIL=0. The whole diff is two added lines inside the RESET_VALS loop: `if a in (0x30, 0x34): v = 2`, with a comment saying the earlier RXDATA read transfer (0x1C, FIFO empty) set ERRSRC.RXUNF. The check still compares exact values at 0x30 and 0x34. The fix only changes the expected value to the one the spec requires after the test's own stimulus. No assertion is removed or loosened.",
+    "fix_is_legit": true,
+    "reasons": "The test's reset sweep reads RESET_VALS in order through tb.read. tb.read runs a setup cycle and then an access cycle with PSEL=PENABLE=1 and PWRITE=0, so it is a real APB read transfer. The sweep reads 0x1C (RXDATA) before 0x30 and 0x34, and the RX FIFO is empty after reset.\n\nThe spec makes that read set RXUNF in three places:\n- Line 39 says a read transfer of RXDATA on an empty RX FIFO sets ERRSRC.RXUNF.\n- Line 138 says the same in the FIFO rules.\n- Line 252 says RXUNF sets on an RXDATA read transfer while the RX FIFO is empty before its edge.\n\nLine 244 then says INTSTAT.ERR reads as the OR of ERRSRC[4:0] in every cycle. Line 257 says ERRSRC bits stay 1 until cleared. So after the sweep's 0x1C read, the spec requires INTSTAT = 0x2 and ERRSRC = 0x2.\n\nThe golden RTL does exactly this. err_set[1] is rd_rxdata & rx_empty (around line 780), and INTSTAT reads {st_tmo, |errsrc, st_done}.\n\nThe test expected 0x0 because its RESET_VALS table assumes every register still holds its reset value when read. That ignores the side effect of its own 0x1C read. This is test-side state tracking, not a spec defect.\n\nView A's claimed spec error has no supporting text. Nothing in the spec says a read with an empty RX FIFO leaves ERR at 0, or that a reset-value read is free of side effects. The 0x00000000 reset values in the register map hold only until the first access, and the spec is unambiguous that RXDATA reads have this side effect.\n\nI could not refute B. This review covers only fable #5. I did not examine terra #2 (IRQ 1 vs 0), which A grouped with it.",
+    "spec_quotes": [
+     {
+      "line": 39,
+      "text": "Read side effect: the only one is on RXDATA. A cycle with PSEL = PENABLE = 1, PWRITE = 0 and PADDR selecting RXDATA is a read transfer of RXDATA; at the edge that ends it, the oldest RX FIFO byte is removed, or, if the RX FIFO is empty, ERRSRC.RXUNF sets instead"
+     },
+     {
+      "line": 138,
+      "text": "A read when the FIFO is empty (level 0 before the edge) is ignored. For the RX FIFO this sets ERRSRC.RXUNF, and the read returns 0."
+     },
+     {
+      "line": 244,
+      "text": "| 1 | ERR | Not a flag of its own: it reads as the OR of ERRSRC bits 4:0 in every cycle. Writing it has no effect. |"
+     },
+     {
+      "line": 252,
+      "text": "| 1 | RXUNF | An RXDATA read transfer while the RX FIFO is empty before its edge."
+     },
+     {
+      "line": 257,
+      "text": "DONE, TIMEOUT and every ERRSRC bit stay 1 until cleared."
+     }
+    ]
+   }
+  }
+ ]
+}

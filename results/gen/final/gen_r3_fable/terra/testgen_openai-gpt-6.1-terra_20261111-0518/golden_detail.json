@@ -1,0 +1,156 @@
+{
+ "gen_r3_fable#2": {
+  "grade_reason": "fails on the correct design: input_filter_and_registered_read; AssertionError: assert 8 == 6",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "input_filter_and_registered_read",
+    "message": "AssertionError: assert 8 == 6",
+    "line": 467,
+    "context": [
+     "  461 |             data = 0",
+     "  462 |             sel, enable, write = 0, 0, 0",
+     "  463 | ",
+     "  464 |         expected_mon = flt | ((flt & 1) << 8)",
+     "  465 |         result = await edge(dut, addr, data, sel, enable, write, pins)",
+     "  466 |         if (addr & 0xFFC) == 0x24:",
+     "  467 >             assert result[0] == expected_mon"
+    ]
+   }
+  ]
+ },
+ "gen_r3_fable#3": {
+  "grade_reason": "fails on the correct design: randomized_timebase_and_compare",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "randomized_timebase_and_compare",
+    "message": "AssertionError: PWM cycle 1405 | assert 2 == 0 | +  where 2 = int(LogicArray('0010', Range(3, 'downto', 0))) | +    where LogicArray('0010', Range(3, 'downto', 0)) = PackedObject(gen_timer.pwm_o).value",
+    "line": 395,
+    "context": [
+     "  389 |         model.advance(addr, data, sel, enable, write)",
+     "  390 |         got = await bus.cycle(addr, data, sel, enable, write)",
+     "  391 |         assert got == expected_read, (",
+     "  392 |             \"cycle %d addr %08x read %08x expected %08x\"",
+     "  393 |             % (cycle, addr, got, expected_read)",
+     "  394 |         )",
+     "  395 >         assert int(dut.pwm_o.value) == model.pwm, \"PWM cycle %d\" % cycle"
+    ]
+   }
+  ]
+ },
+ "gen_r3_fable#1": {
+  "grade_reason": "fails on the correct design: timebase_compare_and_bus; AssertionError: cycle 237: PRDATA addr=0000a054 got=00001010 expected=00000000",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "timebase_compare_and_bus",
+    "message": "AssertionError: cycle 237: PRDATA addr=0000a054 got=00001010 expected=00000000 | assert 4112 == 0",
+    "line": 310,
+    "context": [
+     "  304 |     m = TimerModel()",
+     "  305 |     rng = Random(492851)",
+     "  306 | ",
+     "  307 |     async def run(addr=0, data=0, sel=0, enable=0, write=0):",
+     "  308 |         expected = m.edge(addr, data, sel, enable, write)",
+     "  309 |         got = await b.step(addr, data, sel, enable, write)",
+     "  310 >         assert got == expected, ("
+    ]
+   }
+  ]
+ },
+ "gen_r3_fable#4": {
+  "grade_reason": "fails on the correct design: time_base_and_bus_model; AssertionError: cycle 81 address 0x3015: PRDATA 0x0 expected 0x2",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "time_base_and_bus_model",
+    "message": "AssertionError: cycle 81 address 0x3015: PRDATA 0x0 expected 0x2 | assert 0 == 2",
+    "line": 173,
+    "context": [
+     "  167 |             0xFFC: 0,",
+     "  168 |         }",
+     "  169 |         expected_read = values[reg]",
+     "  170 |         expected_irq = int(bool((events if irqm else stat) & ien))",
+     "  171 | ",
+     "  172 |         got = await b.step(addr, data, int(sel), int(enable), int(write))",
+     "  173 >         assert got == expected_read, ("
+    ]
+   }
+  ]
+ },
+ "gen_r3_fable#6": {
+  "grade_reason": "fails on the correct design: register_and_reset_checks; AssertionError: assert 0 == 152",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "register_and_reset_checks",
+    "message": "AssertionError: assert 0 == 152",
+    "line": 73,
+    "context": [
+     "   67 |     # Selection ignores both high address bits and the two low bits.",
+     "   68 |     await wr(dut, 0xA5A5000B, 0xFFFFD5A5)",
+     "   69 |     assert await rd(dut, 0xF0000008) == (0xFFFFD5A5 & 0x7FFF)",
+     "   70 |     await wr(dut, 0x1234501B, 0xABCDEF12)",
+     "   71 |     assert await rd(dut, 0x18) == 0xEF12",
+     "   72 |     await wr(dut, 0xFFFFFF23, 0xFEDCBA98)",
+     "   73 >     assert await rd(dut, 0x20) == 0x98"
+    ]
+   }
+  ]
+ },
+ "gen_r3_fable#5": {
+  "grade_reason": "fails on the correct design: random_timebase_compare_and_bus",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "random_timebase_compare_and_bus",
+    "message": "AssertionError: ('pwm', 238, '0xe039', 13) | assert 4 == 13 | +  where 4 = int(LogicArray('0100', Range(3, 'downto', 0))) | +    where LogicArray('0100', Range(3, 'downto', 0)) = PackedObject(gen_timer.pwm_o).value",
+    "line": 360,
+    "context": [
+     "  354 |                 enable = 0",
+     "  355 |             data = rng.getrandbits(32)",
+     "  356 |         addr = a | rng.randrange(4) | (rng.randrange(16) << 12)",
+     "  357 |         expected, pwm, irq = model.edge(addr, data, sel, enable, write)",
+     "  358 |         got = await edge(dut, addr, data, sel, enable, write)",
+     "  359 |         assert got == expected, (\"read\", cycle, hex(addr), hex(got), hex(expected))",
+     "  360 >         assert int(dut.pwm_o.value) == pwm, (\"pwm\", cycle, hex(addr), pwm)"
+    ]
+   }
+  ]
+ },
+ "gen_r3_fable#7": {
+  "grade_reason": "fails on the correct design: bus_and_reset, randomized_timebase_and_compare; AssertionError: read addr=1 expected=470a actual=470e",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "bus_and_reset",
+    "message": "AssertionError: assert 0 == 2779077210",
+    "line": 103,
+    "context": [
+     "   97 | ",
+     "   98 |     await wr(dut, 0x14, 0x87654321)",
+     "   99 |     await wr(dut, 0x1C, 0x12345678)",
+     "  100 |     await wr(dut, 0x40, 0xA5A55A5A)",
+     "  101 |     assert await rd(dut, 0x14) == 0x87654321",
+     "  102 |     assert await rd(dut, 0x1C) == 0x12345678",
+     "  103 >     assert await rd(dut, 0x40) == 0xA5A55A5A"
+    ]
+   },
+   {
+    "test": "randomized_timebase_and_compare",
+    "message": "AssertionError: read addr=1 expected=470a actual=470e | assert 18190 == 18186",
+    "line": 379,
+    "context": [
+     "  373 |     rng = Random(77123)",
+     "  374 |     model = TimeModel()",
+     "  375 | ",
+     "  376 |     async def run(addr=0, data=0, sel=0, enable=0, write=0):",
+     "  377 |         expected = model.edge(addr, data, sel, enable, write)",
+     "  378 |         actual = await tick(dut, addr, data, sel, enable, write)",
+     "  379 >         assert actual == expected, ("
+    ]
+   }
+  ]
+ }
+}

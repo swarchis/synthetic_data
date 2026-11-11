@@ -1,0 +1,109 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_timer -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_timer TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_dut.test_reset_values (1/36)
+     0.00ns INFO     cocotb.regression                  skipping test_dut.test_async_reset (2/36)
+     0.00ns INFO     cocotb.regression                  skipping test_dut.test_register_masks (3/36)
+     0.00ns INFO     cocotb.regression                  skipping test_dut.test_flags_irq (4/36)
+     0.00ns INFO     cocotb.regression                  skipping test_dut.test_up_count_prescaler (5/36)
+     0.00ns INFO     cocotb.regression                  skipping test_dut.test_down_count (6/36)
+     0.00ns INFO     cocotb.regression                  skipping test_dut.test_arr_preload (7/36)
+     0.00ns INFO     cocotb.regression                  skipping test_dut.test_load_mode (8/36)
+     0.00ns INFO     cocotb.regression                  skipping test_dut.test_update_control (9/36)
+     0.00ns INFO     cocotb.regression                  skipping test_dut.test_repetition (10/36)
+     0.00ns INFO     cocotb.regression                  running test_dut.test_center_aligned (11/36)
+ST after CTRL wr edges 2 cnt 0 dir 0 pcnt 0
+ST tick edges 3 cnt 1 dir 0 pcnt 0
+ST tick edges 4 cnt 2 dir 0 pcnt 0
+ST tick edges 5 cnt 3 dir 0 pcnt 0
+ST tick edges 6 cnt 2 dir 1 pcnt 0
+ST tick edges 7 cnt 1 dir 1 pcnt 0
+ST after UG edges 8 cnt 0 dir 0 pcnt 0
+ST after rd CTRL edges 9 cnt 1 dir 0 pcnt 0
+ST after trace edges 13 cnt 1 dir 1 pcnt 0
+REGS [1, 2, 3, 2]
+   515.00ns WARNING  cocotb.regression                  test_dut.test_center_aligned failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 526, in test_center_aligned
+                                                            assert regs[0] == 2 and regs[1] == 3 and regs[2] == 2, regs
+                                                        AssertionError: [1, 2, 3, 2]
+                                                        assert (1 == 2)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_one_pulse (12/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_pwm_modes (13/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_dead_time_combine (14/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_center_flags (15/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_asymmetric (16/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_forced_and_modes (17/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_output_preload (18/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_compare_preload (19/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_output_clear (20/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_soft_break (21/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_break_halt (22/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_auto_output_enable (23/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_break_input (24/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_lock_levels (25/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_capture_fifo (26/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_capture_overwrite (27/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_pin_capture (28/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_capture_prescaler (29/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_capture_tags_restart (30/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_filter_model (31/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_trigger_basic (32/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_ext_clock (33/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_slave_modes (34/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_encoder (35/36)
+   515.00ns INFO     cocotb.regression                  skipping test_dut.test_watchdog (36/36)
+   515.00ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_dut.test_reset_values           SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_async_reset            SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_register_masks         SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_flags_irq              SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_up_count_prescaler     SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_down_count             SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_arr_preload            SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_load_mode              SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_update_control         SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_repetition             SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_center_aligned         FAIL         515.00           0.00     189698.52  **
+                                                        ** test_dut.test_one_pulse              SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_pwm_modes              SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_dead_time_combine      SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_center_flags           SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_asymmetric             SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_forced_and_modes       SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_output_preload         SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_compare_preload        SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_output_clear           SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_soft_break             SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_break_halt             SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_auto_output_enable     SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_break_input            SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_lock_levels            SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_capture_fifo           SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_capture_overwrite      SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_pin_capture            SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_capture_prescaler      SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_capture_tags_restart   SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_filter_model           SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_trigger_basic          SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_ext_clock              SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_slave_modes            SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_encoder                SKIP           0.00           0.00          -.--  **
+                                                        ** test_dut.test_watchdog               SKIP           0.00           0.00          -.--  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=36 PASS=0 FAIL=1 SKIP=35                    515.00           0.00     123070.78  **
+                                                        ********************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1
