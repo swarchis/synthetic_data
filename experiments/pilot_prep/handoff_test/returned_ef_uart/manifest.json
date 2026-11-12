@@ -1,0 +1,19 @@
+{
+ "format": "rtl-env handoff v1",
+ "created": "2026-11-11T23:58:00",
+ "suites_per_design": 2,
+ "requests": [
+  {
+   "request": "ef_uart-0",
+   "design": "ef_uart",
+   "top": "EF_UART_APB",
+   "suite_index": 0
+  },
+  {
+   "request": "ef_uart-1",
+   "design": "ef_uart",
+   "top": "EF_UART_APB",
+   "suite_index": 1
+  }
+ ]
+}

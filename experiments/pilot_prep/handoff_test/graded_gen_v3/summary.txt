@@ -1,0 +1,10 @@
+agent      handoff:gen-test
+suites     3 over 1 designs
+strict     27.5% mean (0 unless the suite passes on the correct design)
+partial    27.5% mean (tests that fail on the correct design dropped)
+outcomes   no_answer 2, graded 1
+
+by design (strict mean; partial mean; each suite strict/partial)
+  gen_r1_opus       27.5%   27.5%   0.82/0.82 NA NA
+
+run folders: gen_r1_opus

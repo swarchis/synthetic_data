@@ -1,0 +1,12 @@
+agent      handoff:claude-opus-5-5
+suites     6 over 3 designs
+strict     59.6% mean (0 unless the suite passes on the correct design)
+partial    90.4% mean (tests that fail on the correct design dropped)
+outcomes   graded 4, fails_golden 2
+
+by design (strict mean; partial mean; each suite strict/partial)
+  ef_uart           87.5%   87.5%   0.88/0.88 0.88/0.88
+  oc_ac97           47.5%   91.2%   FG/0.88 0.95/0.95
+  oc_i2c            43.8%   92.5%   0.88/0.88 FG/0.97
+
+run folders: main

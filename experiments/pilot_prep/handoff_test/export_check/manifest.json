@@ -1,0 +1,31 @@
+{
+ "format": "rtl-env handoff v1",
+ "created": "2026-11-12T00:11:37",
+ "suites_per_design": 1,
+ "requests": [
+  {
+   "request": "counter-0",
+   "design": "counter",
+   "top": "counter",
+   "suite_index": 0
+  },
+  {
+   "request": "priority_encoder-0",
+   "design": "priority_encoder",
+   "top": "priority_encoder",
+   "suite_index": 0
+  },
+  {
+   "request": "apb_intc-0",
+   "design": "apb_intc",
+   "top": "apb_intc",
+   "suite_index": 0
+  },
+  {
+   "request": "ef_uart-0",
+   "design": "ef_uart",
+   "top": "EF_UART_APB",
+   "suite_index": 0
+  }
+ ]
+}

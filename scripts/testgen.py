@@ -24,12 +24,14 @@ Model-written code is untrusted. Three layers:
 """
 
 import ast
+import io
 import json
 import os
 import re
 import shutil
 import sys
 import tempfile
+import tokenize
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -76,6 +78,15 @@ FORBIDDEN_ATTRS = {"format", "format_map", "mro", "cr_frame", "gi_frame", "ag_fr
                    "ag_code", "cr_await", "gi_yieldfrom", "f_globals", "f_locals", "f_builtins", "f_back",
                    "f_code", "tb_frame", "tb_next", "func_globals"}
 ALLOWED_PRIVATE = {"_log"}
+# The rules ban every name containing "__". The only exception is the name in a def: a test class may define these
+# special methods, and private methods named __x (Python calls only __x__ names implicitly, and self.__x is refused
+# as an attribute anyway); none of them gives access to anything the rest of the rules ban. All other names
+# containing "__" are refused wherever they appear,
+# including def and class names and class-pattern keywords in match statements, which the AST checks below do
+# not see as names (a "case C(__builtins__=b)" pattern once reached the builtins that way).
+SAFE_DUNDER_DEFS = {"__init__", "__repr__", "__str__", "__eq__", "__ne__", "__lt__", "__le__", "__gt__", "__ge__",
+                    "__hash__", "__len__", "__iter__", "__next__", "__contains__", "__getitem__", "__setitem__",
+                    "__bool__", "__call__", "__enter__", "__exit__", "__aenter__", "__aexit__"}
 
 MAKEFILE = """SIM ?= icarus
 TOPLEVEL_LANG = verilog
@@ -113,6 +124,7 @@ def check_source(src):
                     modules[a.asname or a.name] = sub
                 elif a.name not in MODULE_API[mod]:
                     bad.append(f"from {mod} import {a.name}")
+    bad += _dunder_tokens(src)
     parents = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
     for node in ast.walk(tree):
         if isinstance(node, ast.Name):
@@ -127,9 +139,30 @@ def check_source(src):
                 bad.append(f"attribute .{a}")
         elif isinstance(node, ast.arg) and node.arg.startswith("__"):
             bad.append(f"argument {node.arg}")
+        elif isinstance(node, ast.MatchClass):       # case C(x=...) reads attribute x, like an ast.Attribute
+            for a in node.kwd_attrs:
+                if a in FORBIDDEN_ATTRS or (a.startswith("_") and a not in ALLOWED_PRIVATE):
+                    bad.append(f"pattern attribute .{a}")
         elif isinstance(node, ast.Constant) and isinstance(node.value, str) and "__" in node.value:
             bad.append("string containing __")
     return sorted(set(bad))
+
+
+def _dunder_tokens(src):
+    """Every name token containing "__" (the rules ban them all), except the name in a def of a SAFE_DUNDER_DEFS
+    method or of a private (not __x__) method."""
+    bad, prev = [], None
+    try:
+        for t in tokenize.generate_tokens(io.StringIO(src).readline):
+            dunder = t.string.startswith("__") and t.string.endswith("__")
+            if t.type == tokenize.NAME and "__" in t.string and not (
+                    prev is not None and prev.string == "def" and (t.string in SAFE_DUNDER_DEFS or not dunder)):
+                bad.append(f"name {t.string}")
+            if t.type not in (tokenize.NL, tokenize.NEWLINE, tokenize.COMMENT, tokenize.INDENT, tokenize.DEDENT):
+                prev = t
+    except (tokenize.TokenError, SyntaxError):
+        bad.append("file could not be tokenized")
+    return bad
 
 
 def _module_use(name_node, path, parents):

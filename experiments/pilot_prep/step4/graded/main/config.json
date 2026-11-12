@@ -1,0 +1,21 @@
+{
+  "model": "handoff:claude-opus-5-5",
+  "effort": "n/a",
+  "mode": "suite",
+  "prompt_version": "handoff-ts2",
+  "started": "2026-11-12T09:39:58",
+  "tasks": "/work/tasks",
+  "seeds": "ef_uart,oc_ac97,oc_i2c",
+  "per_seed": 5,
+  "samples": 2,
+  "max_output": null,
+  "price_in": 0.0,
+  "price_out": 0.0,
+  "budget": 0.0,
+  "handoff": {
+    "format": "rtl-env handoff v1",
+    "in": "/in",
+    "expected": "/expected/manifest.json",
+    "label": "claude-opus-5-5"
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "format": "rtl-env handoff v1",
+ "created": "2026-11-11T23:59:34",
+ "suites_per_design": 3,
+ "requests": [
+  {
+   "request": "gen_r1_opus-0",
+   "design": "gen_r1_opus",
+   "top": "gen_uart",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r1_opus-1",
+   "design": "gen_r1_opus",
+   "top": "gen_uart",
+   "suite_index": 1
+  },
+  {
+   "request": "gen_r1_opus-2",
+   "design": "gen_r1_opus",
+   "top": "gen_uart",
+   "suite_index": 2
+  }
+ ]
+}

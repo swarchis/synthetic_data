@@ -1,0 +1,91 @@
+{
+ "format": "rtl-env handoff v1",
+ "created": "2026-11-12T10:14:16",
+ "suites_per_design": 2,
+ "requests": [
+  {
+   "request": "apb_intc-0",
+   "design": "apb_intc",
+   "top": "apb_intc",
+   "suite_index": 0
+  },
+  {
+   "request": "apb_intc-1",
+   "design": "apb_intc",
+   "top": "apb_intc",
+   "suite_index": 1
+  },
+  {
+   "request": "gen_r1_fable-0",
+   "design": "gen_r1_fable",
+   "top": "gen_uart",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r1_fable-1",
+   "design": "gen_r1_fable",
+   "top": "gen_uart",
+   "suite_index": 1
+  },
+  {
+   "request": "gen_r1_opus-0",
+   "design": "gen_r1_opus",
+   "top": "gen_uart",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r1_opus-1",
+   "design": "gen_r1_opus",
+   "top": "gen_uart",
+   "suite_index": 1
+  },
+  {
+   "request": "gen_r2_fable-0",
+   "design": "gen_r2_fable",
+   "top": "gen_spiflash",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r2_fable-1",
+   "design": "gen_r2_fable",
+   "top": "gen_spiflash",
+   "suite_index": 1
+  },
+  {
+   "request": "gen_r2_opus-0",
+   "design": "gen_r2_opus",
+   "top": "gen_spiflash",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r2_opus-1",
+   "design": "gen_r2_opus",
+   "top": "gen_spiflash",
+   "suite_index": 1
+  },
+  {
+   "request": "gen_r3_fable-0",
+   "design": "gen_r3_fable",
+   "top": "gen_timer",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r3_fable-1",
+   "design": "gen_r3_fable",
+   "top": "gen_timer",
+   "suite_index": 1
+  },
+  {
+   "request": "gen_r3_opus-0",
+   "design": "gen_r3_opus",
+   "top": "gen_timer",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r3_opus-1",
+   "design": "gen_r3_opus",
+   "top": "gen_timer",
+   "suite_index": 1
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "format": "rtl-env handoff v1",
+ "created": "2026-11-12T01:50:53",
+ "suites_per_design": 1,
+ "requests": [
+  {
+   "request": "ef_uart-0",
+   "design": "ef_uart",
+   "top": "EF_UART_APB",
+   "suite_index": 0
+  },
+  {
+   "request": "oc_i2c-0",
+   "design": "oc_i2c",
+   "top": "i2c_sys",
+   "suite_index": 0
+  },
+  {
+   "request": "oc_ac97-0",
+   "design": "oc_ac97",
+   "top": "ac97_top",
+   "suite_index": 0
+  },
+  {
+   "request": "apb_intc-0",
+   "design": "apb_intc",
+   "top": "apb_intc",
+   "suite_index": 0
+  },
+  {
+   "request": "ef_tmr32-0",
+   "design": "ef_tmr32",
+   "top": "EF_TMR32_APB",
+   "suite_index": 0
+  },
+  {
+   "request": "oc_fpu-0",
+   "design": "oc_fpu",
+   "top": "fpu",
+   "suite_index": 0
+  },
+  {
+   "request": "ef_psram-0",
+   "design": "ef_psram",
+   "top": "EF_PSRAM_CTRL_AHBL",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r1_fable-0",
+   "design": "gen_r1_fable",
+   "top": "gen_uart",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r1_opus-0",
+   "design": "gen_r1_opus",
+   "top": "gen_uart",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r2_fable-0",
+   "design": "gen_r2_fable",
+   "top": "gen_spiflash",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r2_opus-0",
+   "design": "gen_r2_opus",
+   "top": "gen_spiflash",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r3_fable-0",
+   "design": "gen_r3_fable",
+   "top": "gen_timer",
+   "suite_index": 0
+  },
+  {
+   "request": "gen_r3_opus-0",
+   "design": "gen_r3_opus",
+   "top": "gen_timer",
+   "suite_index": 0
+  }
+ ]
+}

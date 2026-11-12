@@ -1,0 +1,153 @@
+{
+ "note": "Baselines for scripts/report.py: our earlier runs of the same spec-only suite task (same hidden bugs, same grader). Each entry lists run folders; rows are grouped by design. Terra and Luna: results/reported_runs.json (13 suites per model per design) plus the AI-written designs' final runs (8 suites); Astra: its only runs (5, 5 and 3 suites); Opus and Fable: the AI-written designs' final runs (Claude Code, one reply, no tools).",
+ "baselines": [
+  {
+   "label": "GPT-6.1 Terra",
+   "runs": [
+    "results/testgen_openai-gpt-6.1-terra_20261105-0207",
+    "results/testgen_openai-gpt-6.1-terra_20261105-0408",
+    "results/testgen_openai-gpt-6.1-terra_20261106-0026",
+    "results/testgen_openai-gpt-6.1-terra_20261106-0649",
+    "results/testgen_openai-gpt-6.1-terra_20261106-0750",
+    "results/testgen_openai-gpt-6.1-terra_20261106-0807",
+    "results/testgen_openai-gpt-6.1-terra_20261106-1040",
+    "results/testgen_openai-gpt-6.1-terra_20261106-2007",
+    "results/testgen_openai-gpt-6.1-terra_20261106-2012",
+    "results/testgen_openai-gpt-6.1-terra_20261107-0604",
+    "results/testgen_openai-gpt-6.1-terra_20261107-0800",
+    "results/gen/final/gen_r1_fable/terra/testgen_openai-gpt-6.1-terra_20261110-1054",
+    "results/gen/final/gen_r1_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1045",
+    "results/gen/final/gen_r2_fable/terra/testgen_openai-gpt-6.1-terra_20261110-1655",
+    "results/gen/final/gen_r2_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1342",
+    "results/gen/final/gen_r3_fable/terra/testgen_openai-gpt-6.1-terra_20261111-0518",
+    "results/gen/final/gen_r3_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1912"
+   ],
+   "only_designs": null
+  },
+  {
+   "label": "GPT-6 Luna",
+   "runs": [
+    "results/testgen_openai-gpt-6-luna_20261105-0155",
+    "results/testgen_openai-gpt-6-luna_20261105-0405",
+    "results/testgen_openai-gpt-6-luna_20261106-0028",
+    "results/testgen_openai-gpt-6-luna_20261106-0652",
+    "results/testgen_openai-gpt-6-luna_20261106-0753",
+    "results/testgen_openai-gpt-6-luna_20261106-0809",
+    "results/testgen_openai-gpt-6-luna_20261106-1042",
+    "results/testgen_openai-gpt-6-luna_20261106-2015",
+    "results/testgen_openai-gpt-6-luna_20261106-2049",
+    "results/testgen_openai-gpt-6-luna_20261107-0604",
+    "results/testgen_openai-gpt-6-luna_20261107-0800"
+   ],
+   "only_designs": null
+  },
+  {
+   "label": "GPT-6 Astra",
+   "runs": [
+    "results/testgen_openai-gpt-6-astra_20261106-0708",
+    "results/testgen_openai-gpt-6-astra_20261107-0852"
+   ],
+   "only_designs": null
+  },
+  {
+   "label": "Claude Opus 5.5 (one reply)",
+   "runs": [
+    "results/gen/final/gen_r1_fable/opus/testgen_claude-code-claude-opus-5-5_20261110-0254",
+    "results/gen/final/gen_r1_opus/opus/testgen_claude-code-claude-opus-5-5_20261110-0245",
+    "results/gen/final/gen_r2_fable/opus/testgen_claude-code-claude-opus-5-5_20261110-0855",
+    "results/gen/final/gen_r2_opus/opus/testgen_claude-code-claude-opus-5-5_20261110-0542",
+    "results/gen/final/gen_r3_fable/opus/testgen_claude-code-claude-opus-5-5_20261110-2118",
+    "results/gen/final/gen_r3_opus/opus/testgen_claude-code-claude-opus-5-5_20261110-1112"
+   ],
+   "only_designs": null
+  },
+  {
+   "label": "Claude Fable 5.2 (one reply)",
+   "runs": [
+    "results/gen/final/gen_r1_fable/fable/testgen_claude-code-claude-fable-5-2_20261110-0254",
+    "results/gen/final/gen_r1_opus/fable/testgen_claude-code-claude-fable-5-2_20261110-0245",
+    "results/gen/final/gen_r2_fable/fable/testgen_claude-code-claude-fable-5-2_20261110-0855",
+    "results/gen/final/gen_r2_opus/fable/testgen_claude-code-claude-fable-5-2_20261110-0542",
+    "results/gen/final/gen_r3_fable/fable/testgen_claude-code-claude-fable-5-2_20261110-2118",
+    "results/gen/final/gen_r3_opus/fable/testgen_claude-code-claude-fable-5-2_20261110-1112"
+   ],
+   "only_designs": null
+  }
+ ],
+ "run_designs": {
+  "results/testgen_openai-gpt-6-luna_20261105-0155": [
+   "apb_intc",
+   "ef_tmr32",
+   "ef_uart"
+  ],
+  "results/testgen_openai-gpt-6-luna_20261105-0405": [
+   "apb_intc",
+   "ef_tmr32",
+   "ef_uart"
+  ],
+  "results/testgen_openai-gpt-6-luna_20261106-0028": [
+   "ef_gpio8"
+  ],
+  "results/testgen_openai-gpt-6-luna_20261106-0652": [
+   "oc_i2c"
+  ],
+  "results/testgen_openai-gpt-6-luna_20261106-0753": [
+   "oc_aes"
+  ],
+  "results/testgen_openai-gpt-6-luna_20261106-0809": [
+   "oc_spi"
+  ],
+  "results/testgen_openai-gpt-6-luna_20261106-1042": [
+   "oc_fpu"
+  ],
+  "results/testgen_openai-gpt-6-luna_20261106-2015": [
+   "ef_i2s"
+  ],
+  "results/testgen_openai-gpt-6-luna_20261106-2049": [
+   "ef_psram"
+  ],
+  "results/testgen_openai-gpt-6-luna_20261107-0604": [
+   "oc_sasc"
+  ],
+  "results/testgen_openai-gpt-6-luna_20261107-0800": [
+   "oc_ac97"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261105-0207": [
+   "apb_intc",
+   "ef_tmr32",
+   "ef_uart"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261105-0408": [
+   "apb_intc",
+   "ef_tmr32",
+   "ef_uart"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261106-0026": [
+   "ef_gpio8"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261106-0649": [
+   "oc_i2c"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261106-0750": [
+   "oc_aes"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261106-0807": [
+   "oc_spi"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261106-1040": [
+   "oc_fpu"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261106-2007": [
+   "ef_psram"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261106-2012": [
+   "ef_i2s"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261107-0604": [
+   "oc_sasc"
+  ],
+  "results/testgen_openai-gpt-6.1-terra_20261107-0800": [
+   "oc_ac97"
+  ]
+ }
+}

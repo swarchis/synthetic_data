@@ -1,0 +1,40 @@
+== main: 2 suites -> /out/main
+grading 2 answers (0 already graded), 10 at a time
+  [1/2] ef_uart#0            graded       score 0.82 partial 0.82  caught 33/40
+  [2/2] ef_uart#1            fails_golden score 0.00 partial 0.70  fails on the correct design: receiver_formats_and_errors, loopback_filter_and_timeout; AssertionErro
+
+model      handoff:equivalence-test (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      41.2% mean over 2 suites (strict: 0 unless the suite passes golden)
+partial    76.2% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1, fails_golden 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  ef_uart           41.2%   76.2%   0.82/0.82 FG/0.70                  40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       1/4
+  compare_flip     2/2
+  const_change     4/5
+  drop_not         2/3
+  invert_if        5/6
+  logic_flip       4/4
+  multi2           1/1
+  multi3           3/3
+  multi4           3/3
+  signal_swap      5/6
+  state_swap       3/3
+
+
+agent      handoff:equivalence-test
+suites     2 over 1 designs
+strict     41.2% mean (0 unless the suite passes on the correct design)
+partial    76.2% mean (tests that fail on the correct design dropped)
+outcomes   graded 1, fails_golden 1
+
+by design (strict mean; partial mean; each suite strict/partial)
+  ef_uart           41.2%   76.2%   0.82/0.82 FG/0.70
+
+run folders: main
+

@@ -21,6 +21,7 @@ import os
 import shutil
 import signal
 import subprocess
+import threading
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
@@ -111,12 +112,23 @@ def run_once(work, make_args, extra_env, timeout, sources=("design.v",), base_en
     # New session so a timeout can kill make and the simulator under it.
     proc = subprocess.Popen(cmd, cwd=work, env=env, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    # Only the end of the output is ever used (result() keeps 3000 characters), so keep a bounded tail: a test that
+    # prints without end must not fill the grader's memory.
+    tail = [""]
+    def drain():
+        for chunk in iter(lambda: proc.stdout.read(65536), ""):
+            tail[0] = (tail[0] + chunk)[-LOG_TAIL:]
+    reader = threading.Thread(target=drain, daemon=True)
+    reader.start()
     try:
-        log, _ = proc.communicate(timeout=timeout)
+        proc.wait(timeout=timeout)
     except subprocess.TimeoutExpired:
         os.killpg(proc.pid, signal.SIGKILL)
-        log, _ = proc.communicate()
-        return result("timeout", [], [], log)
+        proc.wait()
+        reader.join(30)
+        return result("timeout", [], [], tail[0])
+    reader.join(30)
+    log = tail[0]
 
     if not results.exists():
         return result("compile_error", [], [], log)
@@ -128,6 +140,9 @@ def run_once(work, make_args, extra_env, timeout, sources=("design.v",), base_en
     if not passed and not failed:
         return result("compile_error", [], [], log)
     return result("fail" if failed else "pass", passed, failed, log)
+
+
+LOG_TAIL = 65536          # characters of simulator output kept while it runs (result() keeps the last 3000)
 
 
 def result(status, passed, failed, log):

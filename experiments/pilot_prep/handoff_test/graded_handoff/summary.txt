@@ -1,0 +1,10 @@
+agent      handoff:equivalence-test
+suites     2 over 1 designs
+strict     41.2% mean (0 unless the suite passes on the correct design)
+partial    76.2% mean (tests that fail on the correct design dropped)
+outcomes   graded 1, fails_golden 1
+
+by design (strict mean; partial mean; each suite strict/partial)
+  ef_uart           41.2%   76.2%   0.82/0.82 FG/0.70
+
+run folders: main

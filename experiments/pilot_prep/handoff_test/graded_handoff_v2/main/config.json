@@ -1,0 +1,21 @@
+{
+  "model": "handoff:equivalence-test",
+  "effort": "n/a",
+  "mode": "suite",
+  "prompt_version": "handoff-ts2",
+  "started": "2026-11-12T09:36:48",
+  "tasks": "/work/tasks",
+  "seeds": "ef_uart",
+  "per_seed": 5,
+  "samples": 2,
+  "max_output": null,
+  "price_in": 0.0,
+  "price_out": 0.0,
+  "budget": 0.0,
+  "handoff": {
+    "format": "rtl-env handoff v1",
+    "in": "/in",
+    "expected": "/expected",
+    "label": "equivalence-test"
+  }
+}

@@ -1,0 +1,49 @@
+== main: 6 suites -> /out/main
+grading 6 answers (0 already graded), 10 at a time
+  [1/6] ef_uart#0            graded       score 0.88 partial 0.88  caught 35/40
+  [2/6] ef_uart#1            graded       score 0.88 partial 0.88  caught 35/40
+  [3/6] oc_ac97#0            fails_golden score 0.00 partial 0.88  fails on the correct design: test_codec_register_access; AssertionError: frame 1 slot2 X exp 0x12340
+  [4/6] oc_ac97#1            graded       score 0.95 partial 0.95  caught 38/40
+  [5/6] oc_i2c#0             graded       score 0.88 partial 0.88  caught 35/40
+  [6/6] oc_i2c#1             fails_golden score 0.00 partial 0.97  fails on the correct design: test_combined_model
+
+model      handoff:claude-opus-5-5 (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      59.6% mean over 6 suites (strict: 0 unless the suite passes golden)
+partial    90.4% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 4, fails_golden 2
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  ef_uart           87.5%   87.5%   0.88/0.88 0.88/0.88                40
+  oc_ac97           47.5%   91.2%   FG/0.88 0.95/0.95                  40
+  oc_i2c            43.8%   92.5%   0.88/0.88 FG/0.97                  40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       10/16
+  compare_flip     17/18
+  const_change     12/16
+  delete_stmt      5/6
+  drop_not         12/14
+  invert_if        18/20
+  logic_flip       12/12
+  multi2           5/5
+  multi3           12/12
+  multi4           15/15
+  signal_swap      19/20
+  state_swap       6/6
+
+
+agent      handoff:claude-opus-5-5
+suites     6 over 3 designs
+strict     59.6% mean (0 unless the suite passes on the correct design)
+partial    90.4% mean (tests that fail on the correct design dropped)
+outcomes   graded 4, fails_golden 2
+
+by design (strict mean; partial mean; each suite strict/partial)
+  ef_uart           87.5%   87.5%   0.88/0.88 0.88/0.88
+  oc_ac97           47.5%   91.2%   FG/0.88 0.95/0.95
+  oc_i2c            43.8%   92.5%   0.88/0.88 FG/0.97
+
+run folders: main
+
