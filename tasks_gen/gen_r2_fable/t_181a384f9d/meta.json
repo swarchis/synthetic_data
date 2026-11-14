@@ -1,0 +1,28 @@
+{
+  "task_id": "t_181a384f9d",
+  "task_type": "complete",
+  "label": "hole_assign",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "assign",
+    "lines": [
+      554,
+      554
+    ],
+    "removed": "    assign abort_pend  = abort_pend_r;\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

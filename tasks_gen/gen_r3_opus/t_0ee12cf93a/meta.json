@@ -1,0 +1,32 @@
+{
+  "task_id": "t_0ee12cf93a",
+  "task_type": "multibug",
+  "label": "multi2",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "const_change",
+      "line": 454,
+      "before": "udis    <= 1'b0;",
+      "after": "udis    <= 1'b1;"
+    },
+    {
+      "type": "delete_stmt",
+      "line": 1315,
+      "before": "irq_q <= |({bif, comif, terr, tif, ccif, uif} & ier);",
+      "after": "(line deleted)"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,20 @@
+The files you wrote earlier are in this folder. Engineers wrote test suites from your spec, and some of their checks
+failed on your RTL. Each failure below shows what the check expected and what your RTL did:
+
+Failure 1 (suite 3, test `polling`):
+  the failing check is test file line 399 (marked >), with the lines before it:
+      393 |         assert await peek(dut, 0x28) == ((index + 1) << 8) | byte
+      394 |         s = await status(dut)
+      395 |         assert s >> 16 == index + 1
+      396 |         assert (s >> 8) & 15 == 1
+      397 |         assert (s >> 12) & 15 == 0
+      398 |         if index + 1 < len(values):
+      399 >             assert s & 1
+  what happened: AssertionError: assert (65824 & 1)
+
+For each one, decide from your spec text alone who is right:
+- If your spec is wrong, ambiguous, or silent on that behavior, fix the spec. Change the RTL only if the RTL does
+  something a real product never would.
+- If your spec clearly and unambiguously states the behavior your RTL has, change nothing for that item.
+Rerun `./check.sh` until it passes. End with the same final message as before, plus one line per failure saying
+which case it was.

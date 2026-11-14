@@ -1,0 +1,46 @@
+{
+  "task_id": "t_86828e11c4",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bugs": [
+    {
+      "type": "drop_not",
+      "line": 175,
+      "before": "else if (do_pop && !do_push)",
+      "after": "else if (do_pop && do_push)"
+    },
+    {
+      "type": "arith_flip",
+      "line": 523,
+      "before": "tmo_r       <= tmo_r - 24'd1;",
+      "after": "tmo_r       <= tmo_r + 24'd1;"
+    },
+    {
+      "type": "compare_flip",
+      "line": 768,
+      "before": "wire ev_hold_dec  = act && st_hold && (cnt != 4'd0);",
+      "after": "wire ev_hold_dec  = act && st_hold && (cnt == 4'd0);"
+    },
+    {
+      "type": "invert_if",
+      "line": 841,
+      "before": "else if (ev_end)",
+      "after": "else if (!ev_end)"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

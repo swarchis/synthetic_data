@@ -1,0 +1,34 @@
+[
+ {
+  "task_id": "gen_r2_opus#2",
+  "model": "claude:claude-fable-5-2",
+  "golden_failed": [
+   "t14_poll_timebase",
+   "t18_abort_samples",
+   "t19_abort_late_sample",
+   "t20_abort_hold_pending_misc"
+  ],
+  "failures": [
+   {
+    "test": "t14_poll_timebase",
+    "message": "list index out of range",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_1o43w6te/test_dut.py\", line 1151, in t14_poll_timebase\n    assert F == tb.pred_fall(prev, 3, 3), \"status read %d start\" % k\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_1o43w6te/test_dut.py\", line 299, in pred_fall\n    if iv and self.tick[e - 1]:\n              ~~~~~~~~~^^^^^^^\nIndexError: list index out of range"
+   },
+   {
+    "test": "t18_abort_samples",
+    "message": "reg 0x34: got 0x1a exp 0xa\nassert 26 == 10",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_1o43w6te/test_dut.py\", line 1348, in t18_abort_samples\n    await chk(tb, INTSTAT, 0x0A)\n  File \"/tmp/gf_1o43w6te/test_dut.py\", line 313, in chk\n    assert got == exp, \"%s reg 0x%x: got 0x%x exp 0x%x\" % (msg, addr, got, exp)\nAssertionError:  reg 0x34: got 0x1a exp 0xa\nassert 26 == 10"
+   },
+   {
+    "test": "t19_abort_late_sample",
+    "message": "reg 0x34: got 0x19 exp 0x9\nassert 25 == 9",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_1o43w6te/test_dut.py\", line 1377, in t19_abort_late_sample\n    await chk(tb, INTSTAT, 0x09)\n  File \"/tmp/gf_1o43w6te/test_dut.py\", line 313, in chk\n    assert got == exp, \"%s reg 0x%x: got 0x%x exp 0x%x\" % (msg, addr, got, exp)\nAssertionError:  reg 0x34: got 0x19 exp 0x9\nassert 25 == 9"
+   },
+   {
+    "test": "t20_abort_hold_pending_misc",
+    "message": "reg 0x34: got 0x1a exp 0xa\nassert 26 == 10",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_1o43w6te/test_dut.py\", line 1419, in t20_abort_hold_pending_misc\n    await chk(tb, INTSTAT, 0x0A)\n  File \"/tmp/gf_1o43w6te/test_dut.py\", line 313, in chk\n    assert got == exp, \"%s reg 0x%x: got 0x%x exp 0x%x\" % (msg, addr, got, exp)\nAssertionError:  reg 0x34: got 0x1a exp 0xa\nassert 26 == 10"
+   }
+  ]
+ }
+]

@@ -1,0 +1,33 @@
+grading 8 answers (0 already graded), 8 at a time
+  [1/8] gen_r2_opus#2        fails_golden score 0.00 partial 0.95  fails on the correct design: t19d_abort_cancel_sample
+  [2/8] gen_r2_opus#1        rejected     score 0.00 partial 0.00  not allowed: syntax error: unexpected indent (<unknown>, line 1)
+  [3/8] gen_r2_opus#4        fails_golden score 0.00 partial 0.90  fails on the correct design: test_stall_watchdog, test_abort_cases
+  [4/8] gen_r2_opus#0        fails_golden score 0.00 partial 0.90  fails on the correct design: test_register_access, test_watchdog_exact, test_watchdog_timebase_disca
+  [5/8] gen_r2_opus#3        fails_golden score 0.00 partial 0.95  fails on the correct design: test_queue
+  [6/8] gen_r2_opus#5        graded       score 0.97 partial 0.97  caught 39/40
+  [7/8] gen_r2_opus#6        graded       score 0.97 partial 0.97  caught 39/40
+  [8/8] gen_r2_opus#7        fails_golden score 0.00 partial 0.20  fails on the correct design: test_reg_rw, test_mode3_sck, test_simple_cmd, test_write_cmd, test_div_
+
+model      claude:claude-opus-5-5 (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      24.4% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    73.1% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 5, graded 2, rejected 1
+cost       $0.0000 (prices in/out per 1M: $0 / $0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r2_opus       24.4%   73.1%   FG/0.95 RJ FG/0.90 FG/0.90 FG/0.95 0.97/0.97 0.97/0.97 FG/0.20 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       6/6
+  compare_flip     4/4
+  const_change     6/6
+  delete_stmt      10/12
+  drop_not         10/10
+  invert_if        8/8
+  logic_flip       4/4
+  multi2           8/8
+  multi3           6/6
+  multi4           12/12
+  signal_swap      4/4
+

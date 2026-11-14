@@ -1,0 +1,26 @@
+{
+  "task_id": "t_64ad75d609",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      943,
+      950
+    ],
+    "removed": "    assign en[0] = ~ccs[0] & cce_use[0];\n    assign en[1] = (pair ? ~ccs[0] : ~ccs[1]) & cce_use[1];\n\n    assign lv[0] = pair ? lvl_main : ocref[0];\n    assign lv[1] = pair ? lvl_comp : ocref[1];\n\n    assign pwm   = moe ? (en & (lv ^ ccp))\n                       : ({2{ossi}} & en & ois);\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

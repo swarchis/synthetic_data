@@ -1,0 +1,16 @@
+[
+ {
+  "task_id": "gen_r3_opus#1",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "timer_functional"
+  ],
+  "failures": [
+   {
+    "test": "timer_functional",
+    "message": "read before edge cycle 120 addr 00000008: got 0000003f expected 00000021\nassert 63 == 33",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_eiuj8wkq/test_dut.py\", line 490, in timer_functional\n    await b.idle(3, 0x08)\n  File \"/tmp/gf_eiuj8wkq/test_dut.py\", line 463, in idle\n    await self.cycle(addr=addr)\n  File \"/tmp/gf_eiuj8wkq/test_dut.py\", line 422, in cycle\n    assert actual == expected, (\nAssertionError: read before edge cycle 120 addr 00000008: got 0000003f expected 00000021\nassert 63 == 33"
+   }
+  ]
+ }
+]

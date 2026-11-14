@@ -1,0 +1,12 @@
+Bash: ls -la && cat check.sh
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/TASK.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/spec.md
+Bash: cat meta.json diff.json && ls -R examples references
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/gen_r3_opus.v
+Bash: ls -la /tmp/gf_eiuj8wkq 2>&1 | head; ls /tmp | head -50; ls -la /Users/Shared/rtl-gen-fresh/sandboxes/ /Users/Shared/rtl
+Bash: grep -n -i "enable\|CC\*n\*E\|CCnE\|frozen" spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/spec.md
+Bash: ./check.sh 2>&1 | tail -60

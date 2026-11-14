@@ -1,0 +1,80 @@
+Bash: ls -la && ls -la references examples 2>/dev/null && cat check.sh
+Bash: cat TASK.md && echo ------- && cat examples/diff_format.md && echo ------- && cat examples/diff.json && echo ------- && 
+Bash: cat references/uart_spec.md && echo ------- && cat references/i2c_spec.md
+Bash: cat references/ac97_spec.md; ls /Users/mac/Downloads/rtl-env/scripts /Users/mac/Downloads/rtl-env/experiments/gen_design
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/references/ac97_spec.md
+Bash: which iverilog vvp verilator yosys python3 docker; python3 --version; docker images 2>/dev/null | head -5
+Bash: docker run --rm --network none -v "$PWD":/in:ro rtl-env sh -c 'which iverilog vvp verilator yosys python3; iverilog -V |
+Bash: python3 -m pip list 2>/dev/null | head -60; ls /opt/homebrew/bin 2>/dev/null | head -80; ls /usr/local/bin | head -80
+Bash: python3 -c "import sys; print(sys.version)"; python3 -c "import cocotb" 2>&1 | tail -1; python3 -c "import pyverilog" 2>
+Bash: ./check.sh 2>&1 | tail -30
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/scratch/hello.py
+Bash: python3 scratch/hello.py
+Bash: rm -r scratch && ls -la
+Bash: rm /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/scratch/hello.py
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/meta.json
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Bash: wc -l gen_r2_fable.v spec.md && ./check.sh 2>&1 | tail -80
+Bash: sed -n '28,40p;455,466p;622,632p;650,660p;696,720p;868,875p;903,910p;590,600p' gen_r2_fable.v | cat -A | cut -c1-110 | h
+Bash: grep -c '' gen_r2_fable.v && grep -n 'meta <= 1\|desel <= 8.d0\|unit  <= U_OPC\|default: begin\|reg \[7:0\] rxsh\|input 
+Bash: grep -n 'rxsh\|poll_count\|8.hFF' gen_r2_fable.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Bash: sed -i '' \
+ -e '238s/output wire \[7:0\]  poll_count,/output wire [3:0]  poll_count,/' \
+ -e '254s/reg \[7:0\]  poll_co
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/meta.json
+Bash: ./check.sh 2>&1 | tail -60
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Bash: grep -n -A 22 '"init_writes"' diff.json && grep -n -B2 -A3 '"transfers": 600' diff.json | head -30 && grep -n -A 50 '"ru
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Bash: ./check.sh 2>&1 | tail -40
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/meta.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/meta.json
+Bash: ./check.sh 2>&1 | tail -60
+Bash: grep -n -B3 -A50 '"init_writes"' diff.json | head -120
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Bash: grep -n -A 60 '"rules"' diff.json && grep -n 'random_rate' diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Bash: grep -n 'tx_low\|rx_high\|u_rxfifo\|Sequencer and frame engine\|wire  *\[5:0\] ris_all' gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/diff.json
+Bash: ./check.sh 2>&1 | tail -45
+Bash: grep -n '' gen_r2_fable.v | grep -E '^(484|487|551|568|590|604|605|635|636|637|708|725|817|870|880|881|904|927|972):'
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/meta.json
+Bash: ./check.sh 2>&1 | tail -40
+Bash: sed -n '178,186p;214,232p' spec.md && wc -l spec.md gen_r2_fable.v && ls -la
+Bash: cat meta.json && sed -n '1,12p;258,312p' diff.json

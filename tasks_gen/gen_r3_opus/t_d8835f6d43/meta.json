@@ -1,0 +1,24 @@
+{
+  "task_id": "t_d8835f6d43",
+  "task_type": "bugfix",
+  "label": "logic_flip",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "logic_flip",
+    "line": 652,
+    "before": "comif <= com | (comif & ~clr_comif);",
+    "after": "comif <= com | (comif | ~clr_comif);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

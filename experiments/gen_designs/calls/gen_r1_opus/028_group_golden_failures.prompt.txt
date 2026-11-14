@@ -1,0 +1,87 @@
+Below are test checks, written by three different solvers from the same hardware spec, that failed when run on the reference RTL. Group them by the behavior being checked (same register/flag/timing rule), so that each group is one disputed behavior. Reply with only a JSON list, no prose, like [{"behavior": "<one line>", "items": [0, 3, 7]}]. Every item index must appear in exactly one group.
+
+[0] solver=terra suite=gen_r1_opus#7 test=registers_and_reset
+    message: assert 1 == 0
+ +  where 1 = int(Logic('1'))
+ +    where Logic('1') = LogicObject(gen_uart.txd_o).value
+ +      where LogicObject(gen_uart.txd_o) = HierarchyObject(gen_uart with definition gen_uart (at /tmp/gf__o40u1ra/design.v)).txd_o
+    detail:   File "/tmp/gf__o40u1ra/test_dut.py", line 126, in registers_and_reset
+    assert int(dut.txd_o.value) == 0
+AssertionError: assert 1 == 0
+ +  where 1 = int(Logic('1'))
+ +    where Logic('1') = LogicObject(gen_uart.txd_o).value
+ +      where LogicObject(gen_uart.txd_o) = HierarchyObject(gen_uart with definition gen_uart (at /tmp/gf__o40u1ra/design.v)).txd_o
+[1] solver=terra suite=gen_r1_opus#2 test=transmitter_timing_and_fifo
+    message: assert 0 == 4
+ +  where 0 = int(LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)))
+ +    where LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)) = PackedObject(gen_uart.PRDATA).value
+ +      where PackedObject(gen_uart.PRDATA) = HierarchyObject(gen_uart with definition gen_uart (at /tmp/gf_4qutknsq/design.v)).PRDATA
+ +  and   4 = len([48, 487, 150, 240])
+ 
+    detail: AssertionError: assert 0 == 4
+ +  where 0 = int(LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)))
+ +    where LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)) = PackedObject(gen_uart.PRDATA).value
+ +      where PackedObject(gen_uart.PRDATA) = HierarchyObject(gen_uart with definition gen_uart (at /tmp/gf_4qutknsq/design.v)).PRDATA
+ +  and   4 = len([48, 487, 150, 240])
+ +    where [48, 487, 150, 240] = <test_dut.TxModel object at 0xffff7f7a2720>.queue
+[2] solver=fable suite=gen_r1_opus#2 test=t23_irq_rda
+    message: : reg 0x08 = 0xc2, expected 0xc1
+assert 194 == 193
+    detail:   File "/tmp/gf_g74rlumq/test_dut.py", line 1451, in t23_irq_rda
+    await expect(dut, IIR, 0xC1)
+  File "/tmp/gf_g74rlumq/test_dut.py", line 72, in expect
+    assert got == val, f"{tag}: reg 0x{addr:02x} = 0x{got:x}, expected 0x{val:x}"
+AssertionError: : reg 0x08 = 0xc2, expected 0xc1
+assert 194 == 193
+[3] solver=opus suite=gen_r1_opus#2 test=test_tx_frames_a
+    message: lcr=0x3 mde=0 dlr=1 dlf=0: txd at edge 443 got 1
+assert 1 == 0
+    detail:   File "/tmp/gf_algjagr8/test_dut.py", line 559, in test_tx_frames_a
+    await tx_case(dut, 0x03, 0, 1, 0, [0x55, 0xA3, 0x0F, 0x1F0])
+  File "/tmp/gf_algjagr8/test_dut.py", line 535, in tx_case
+    assert rec[0] == exp, tag + ": txd at edge " + str(e) + " got " + str(rec[0])
+AssertionError: lcr=0x3 mde=0 dlr=1 dlf=0: txd at edge 443 got 1
+assert 1 == 0
+[4] solver=opus suite=gen_r1_opus#2 test=test_tx_controls
+    message: txd at edge 5969
+assert 1 == 0
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_algjagr8/test_dut.py", line 638, in test_tx_controls
+    assert st["data"][e][0] == exp, "txd at edge " + str(e)
+AssertionError: txd at edge 5969
+assert 1 == 0
+[5] solver=opus suite=gen_r1_opus#2 test=test_timeout_counter_rules
+    message: CTI after RBR read at 33493 exp 33492
+assert 33493 == (33332 + 160)
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_algjagr8/test_dut.py", line 1309, in test_timeout_counter_rules
+    assert ec == er + T, "CTI after RBR read at " + str(ec) + " exp " + str(er + T)
+AssertionError: CTI after RBR read at 33493 exp 33492
+assert 33493 == (33332 + 160)
+[6] solver=opus suite=gen_r1_opus#4 test=test_baud_zero
+    message: 512
+    detail:     st = check_frames(mon, e, [frame_ticks(0x00)])[0]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/gf_f3p5uaf8/test_dut.py", line 194, in check_frames
+    while s[st][0] != 0:
+          ~^^^^
+KeyError: 512
+[7] solver=opus suite=gen_r1_opus#4 test=test_thre_interrupt
+    message: read 0x008: got 0xc1 expected 0xc2 
+assert 193 == 194
+    detail:   File "/tmp/gf_f3p5uaf8/test_dut.py", line 1082, in test_thre_interrupt
+    await expect(dut, IIR, 0xC2)
+  File "/tmp/gf_f3p5uaf8/test_dut.py", line 130, in expect
+    assert got == val, f"read 0x{addr:03x}: got 0x{got:x} expected 0x{val:x} {msg}"
+AssertionError: read 0x008: got 0xc1 expected 0xc2
+assert 193 == 194
+[8] solver=opus suite=gen_r1_opus#5 test=test_rx_sampling_points
+    message: RFL 1 exp 0
+assert 1 == 0
+ +  where 0 = len([])
+    detail:     await drain_check(dut, chars, 1)
+  File "/tmp/gf_66t3vwb1/test_dut.py", line 367, in drain_check
+    assert rfl == len(ents), f"RFL {rfl} exp {len(ents)}"
+AssertionError: RFL 1 exp 0
+assert 1 == 0
+ +  where 0 = len([])

@@ -1,0 +1,288 @@
+Below are test checks, written by three different solvers from the same hardware spec, that failed when run on the reference RTL. Group them by the behavior being checked (same register/flag/timing rule), so that each group is one disputed behavior. Reply with only a JSON list, no prose, like [{"behavior": "<one line>", "items": [0, 3, 7]}]. Every item index must appear in exactly one group.
+
+[0] solver=terra suite=gen_r2_opus#3 test=write_enable_queue_and_address
+    message: [(15, 84), (88, 349)]
+assert 2 == 3
+ +  where 2 = len([(15, 84), (88, 349)])
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_f_zxr71j/test_dut.py", line 339, in write_enable_queue_and_address
+    assert len(txns) == 3, txns
+AssertionError: [(15, 84), (88, 349)]
+assert 2 == 3
+ +  where 2 = len([(15, 84), (88, 349)])
+[1] solver=fable suite=gen_r2_opus#2 test=t14_poll_timebase
+    message: list index out of range
+    detail:     assert F == tb.pred_fall(prev, 3, 3), "status read %d start" % k
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/gf_1o43w6te/test_dut.py", line 299, in pred_fall
+    if iv and self.tick[e - 1]:
+              ~~~~~~~~~^^^^^^^
+IndexError: list index out of range
+[2] solver=fable suite=gen_r2_opus#2 test=t18_abort_samples
+    message: reg 0x34: got 0x1a exp 0xa
+assert 26 == 10
+    detail:   File "/tmp/gf_1o43w6te/test_dut.py", line 1348, in t18_abort_samples
+    await chk(tb, INTSTAT, 0x0A)
+  File "/tmp/gf_1o43w6te/test_dut.py", line 313, in chk
+    assert got == exp, "%s reg 0x%x: got 0x%x exp 0x%x" % (msg, addr, got, exp)
+AssertionError:  reg 0x34: got 0x1a exp 0xa
+assert 26 == 10
+[3] solver=fable suite=gen_r2_opus#2 test=t19_abort_late_sample
+    message: reg 0x34: got 0x19 exp 0x9
+assert 25 == 9
+    detail:   File "/tmp/gf_1o43w6te/test_dut.py", line 1377, in t19_abort_late_sample
+    await chk(tb, INTSTAT, 0x09)
+  File "/tmp/gf_1o43w6te/test_dut.py", line 313, in chk
+    assert got == exp, "%s reg 0x%x: got 0x%x exp 0x%x" % (msg, addr, got, exp)
+AssertionError:  reg 0x34: got 0x19 exp 0x9
+assert 25 == 9
+[4] solver=fable suite=gen_r2_opus#2 test=t20_abort_hold_pending_misc
+    message: reg 0x34: got 0x1a exp 0xa
+assert 26 == 10
+    detail:   File "/tmp/gf_1o43w6te/test_dut.py", line 1419, in t20_abort_hold_pending_misc
+    await chk(tb, INTSTAT, 0x0A)
+  File "/tmp/gf_1o43w6te/test_dut.py", line 313, in chk
+    assert got == exp, "%s reg 0x%x: got 0x%x exp 0x%x" % (msg, addr, got, exp)
+AssertionError:  reg 0x34: got 0x1a exp 0xa
+assert 26 == 10
+[5] solver=opus suite=gen_r2_opus#2 test=t19d_abort_cancel_sample
+    message: assert (65536 == 65536 and 26 == 10)
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_oh69l0d8/test_dut.py", line 1357, in t19d_abort_cancel_sample
+    assert s == 0x10000 and i == 0xA and er == 0x5010
+AssertionError: assert (65536 == 65536 and 26 == 10)
+[6] solver=opus suite=gen_r2_opus#4 test=test_stall_watchdog
+    message: assert 14 == 12
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_opq6wydz/test_dut.py", line 865, in test_stall_watchdog
+    assert await peek(dut, A_INTSTAT) == 0x0C
+AssertionError: assert 14 == 12
+[7] solver=opus suite=gen_r2_opus#4 test=test_abort_cases
+    message: assert 10 == 8
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_opq6wydz/test_dut.py", line 1093, in test_abort_cases
+    assert await peek(dut, A_INTSTAT) == 0x08
+AssertionError: assert 10 == 8
+[8] solver=opus suite=gen_r2_opus#0 test=test_register_access
+    message: list index out of range
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_3fj6pc8r/test_dut.py", line 383, in test_register_access
+    assert tb.txns[-1]["bits"] == b8(0x9F)
+           ~~~~~~~^^^^
+IndexError: list index out of range
+[9] solver=opus suite=gen_r2_opus#0 test=test_watchdog_exact
+    message: assert 15 == 13
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_3fj6pc8r/test_dut.py", line 696, in test_watchdog_exact
+    assert await rd(tb, A_INTSTAT) == 0xD
+AssertionError: assert 15 == 13
+[10] solver=opus suite=gen_r2_opus#0 test=test_watchdog_timebase_discard
+    message: assert 14 == 12
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_3fj6pc8r/test_dut.py", line 725, in test_watchdog_timebase_discard
+    assert await rd(tb, A_INTSTAT) == 0xC
+AssertionError: assert 14 == 12
+[11] solver=opus suite=gen_r2_opus#0 test=test_stall_abort
+    message: assert 10 == 8
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_3fj6pc8r/test_dut.py", line 745, in test_stall_abort
+    assert await rd(tb, A_INTSTAT) == 0x8
+AssertionError: assert 10 == 8
+[12] solver=opus suite=gen_r2_opus#0 test=test_abort_bits
+    message: assert 10 == 8
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_3fj6pc8r/test_dut.py", line 1079, in test_abort_bits
+    assert await rd(tb, A_INTSTAT) == 0x8
+AssertionError: assert 10 == 8
+[13] solver=opus suite=gen_r2_opus#0 test=test_abort_wait_pending
+    message: assert 10 == 8
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_3fj6pc8r/test_dut.py", line 1113, in test_abort_wait_pending
+    assert await rd(tb, A_INTSTAT) == 0x8
+AssertionError: assert 10 == 8
+[14] solver=opus suite=gen_r2_opus#0 test=test_abort_samples
+    message: assert 10 == 8
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_3fj6pc8r/test_dut.py", line 1158, in test_abort_samples
+    assert await rd(tb, A_INTSTAT) == 0x8
+AssertionError: assert 10 == 8
+[15] solver=opus suite=gen_r2_opus#0 test=test_txst_start_level
+    message: assert 459 == (617 + 1)
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_3fj6pc8r/test_dut.py", line 1255, in test_txst_start_level
+    assert tb.txns[-1]["start"] == W + 1
+AssertionError: assert 459 == (617 + 1)
+[16] solver=opus suite=gen_r2_opus#0 test=test_address_autoinc
+    message: assert 16 == (8 + (262 * 8))
+ +  where 16 = len([0, 0, 0, 0, 0, 1, ...])
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_3fj6pc8r/test_dut.py", line 1322, in test_address_autoinc
+    assert len(tb.txns[-1]["bits"]) == 8 + 0x106 * 8
+AssertionError: assert 16 == (8 + (262 * 8))
+ +  where 16 = len([0, 0, 0, 0, 0, 1, ...])
+[17] solver=opus suite=gen_r2_opus#0 test=test_fifo_watermarks
+    message: list index out of range
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_3fj6pc8r/test_dut.py", line 1361, in test_fifo_watermarks
+    assert tb.txns[-1]["bits"] == b8(0x02) + bytes_bits(vals[:8])
+           ~~~~~~~^^^^
+IndexError: list index out of range
+[18] solver=opus suite=gen_r2_opus#3 test=test_queue
+    message: assert (11 & 5) == 0
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_oit9pq_3/test_dut.py", line 1310, in test_queue
+    assert (await apb_read(dut, A_INTSTAT)) & 5 == 0
+AssertionError: assert (11 & 5) == 0
+[19] solver=opus suite=gen_r2_opus#7 test=test_reg_rw
+    message: to_fall(42) too late (time 431)
+assert 43 <= 42
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(42) too late (time 431)
+assert 43 <= 42
+[20] solver=opus suite=gen_r2_opus#7 test=test_mode3_sck
+    message: to_fall(47) too late (time 476)
+assert 48 <= 47
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(47) too late (time 476)
+assert 48 <= 47
+[21] solver=opus suite=gen_r2_opus#7 test=test_simple_cmd
+    message: to_fall(52) too late (time 531)
+assert 53 <= 52
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(52) too late (time 531)
+assert 53 <= 52
+[22] solver=opus suite=gen_r2_opus#7 test=test_write_cmd
+    message: to_fall(57) too late (time 576)
+assert 58 <= 57
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(57) too late (time 576)
+assert 58 <= 57
+[23] solver=opus suite=gen_r2_opus#7 test=test_div_change_mode_capture
+    message: to_fall(62) too late (time 631)
+assert 63 <= 62
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(62) too late (time 631)
+assert 63 <= 62
+[24] solver=opus suite=gen_r2_opus#7 test=test_read_cmd
+    message: to_fall(67) too late (time 676)
+assert 68 <= 67
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(67) too late (time 676)
+assert 68 <= 67
+[25] solver=opus suite=gen_r2_opus#7 test=test_wen
+    message: to_fall(72) too late (time 731)
+assert 73 <= 72
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(72) too late (time 731)
+assert 73 <= 72
+[26] solver=opus suite=gen_r2_opus#7 test=test_poll
+    message: to_fall(77) too late (time 776)
+assert 78 <= 77
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(77) too late (time 776)
+assert 78 <= 77
+[27] solver=opus suite=gen_r2_opus#7 test=test_queue_and_badcmd
+    message: to_fall(82) too late (time 831)
+assert 83 <= 82
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(82) too late (time 831)
+assert 83 <= 82
+[28] solver=opus suite=gen_r2_opus#7 test=test_stall_write
+    message: to_fall(87) too late (time 876)
+assert 88 <= 87
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(87) too late (time 876)
+assert 88 <= 87
+[29] solver=opus suite=gen_r2_opus#7 test=test_stall_read
+    message: to_fall(92) too late (time 931)
+assert 93 <= 92
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(92) too late (time 931)
+assert 93 <= 92
+[30] solver=opus suite=gen_r2_opus#7 test=test_watchdog
+    message: to_fall(97) too late (time 976)
+assert 98 <= 97
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(97) too late (time 976)
+assert 98 <= 97
+[31] solver=opus suite=gen_r2_opus#7 test=test_drop
+    message: to_fall(102) too late (time 1031)
+assert 103 <= 102
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(102) too late (time 1031)
+assert 103 <= 102
+[32] solver=opus suite=gen_r2_opus#7 test=test_abort
+    message: to_fall(107) too late (time 1076)
+assert 108 <= 107
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(107) too late (time 1076)
+assert 108 <= 107
+[33] solver=opus suite=gen_r2_opus#7 test=test_fifo_err_int
+    message: to_fall(112) too late (time 1131)
+assert 113 <= 112
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(112) too late (time 1131)
+assert 113 <= 112
+[34] solver=opus suite=gen_r2_opus#7 test=test_txst
+    message: to_fall(117) too late (time 1176)
+assert 118 <= 117
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(117) too late (time 1176)
+assert 118 <= 117
+[35] solver=opus suite=gen_r2_opus#7 test=test_async_reset
+    message: to_fall(122) too late (time 1231)
+assert 123 <= 122
+    detail:   File "/tmp/gf_hvevb124/test_dut.py", line 211, in access
+    await self.to_fall(edge - 2)
+  File "/tmp/gf_hvevb124/test_dut.py", line 206, in to_fall
+    assert nxt <= k, f"to_fall({k}) too late (time {t})"
+AssertionError: to_fall(122) too late (time 1231)
+assert 123 <= 122

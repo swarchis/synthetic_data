@@ -1,0 +1,72 @@
+{
+ "steps": [
+  {
+   "step": "rules (files, ports, Verilog-2005 subset, size)",
+   "ok": true,
+   "lines": 1120,
+   "modules": 9
+  },
+  {
+   "step": "Icarus compile (iverilog -g2005 -Wall)",
+   "ok": true
+  },
+  {
+   "step": "Verilator lint (errors fail; warnings listed)",
+   "ok": true
+  },
+  {
+   "step": "Yosys synthesis (synth, check -assert, no latches or tristates)",
+   "ok": true
+  },
+  {
+   "step": "golden vs golden differential check under diff.json (X/Z outputs fail)",
+   "ok": true,
+   "seconds": 9
+  },
+  {
+   "step": "build_tasks.py (bugs injected, caught by the differential check)",
+   "ok": true,
+   "caught": 178,
+   "bug_tasks": 110,
+   "counts": {
+    "made": 200,
+    "no_compile": 4,
+    "hang": 0,
+    "survived": 18,
+    "capped": 98,
+    "bugfix": 80,
+    "multi2": 10,
+    "multi3": 10,
+    "multi4": 10,
+    "complete": 23,
+    "module": 1,
+    "total": 134
+   },
+   "seconds": 194
+  }
+ ],
+ "pass": true,
+ "lines": 1120,
+ "modules": 9,
+ "lint_warnings": {
+  "UNUSEDSIGNAL": 4
+ },
+ "caught": 178,
+ "bug_tasks": 110,
+ "counts": {
+  "made": 200,
+  "no_compile": 4,
+  "hang": 0,
+  "survived": 18,
+  "capped": 98,
+  "bugfix": 80,
+  "multi2": 10,
+  "multi3": 10,
+  "multi4": 10,
+  "complete": 23,
+  "module": 1,
+  "total": 134
+ },
+ "survivors": 18,
+ "output": "gates for gen_r1_opus (top gen_uart)\n[PASS] rules (files, ports, Verilog-2005 subset, size)\n[PASS] Icarus compile (iverilog -g2005 -Wall)\n[PASS] Verilator lint (errors fail; warnings listed)\n    4 warnings: UNUSEDSIGNAL 4\n    %Warning-UNUSEDSIGNAL: gen_r1_opus.v:715:24: Bits of signal are not used: 'PADDR'[31:12,1:0]\n    %Warning-UNUSEDSIGNAL: gen_r1_opus.v:716:24: Bits of signal are not used: 'PWDATA'[31:16]\n    %Warning-UNUSEDSIGNAL: gen_r1_opus.v:120:18: Bits of signal are not used: 'head_sh'[143:9]\n    %Warning-UNUSEDSIGNAL: gen_r1_opus.v:211:18: Bits of signal are not used: 'head_sh'[191:12]\n[PASS] Yosys synthesis (synth, check -assert, no latches or tristates)\n[PASS] golden vs golden differential check under diff.json (X/Z outputs fail)\n    pass in 9s, runs passed: 6\n    predicted build time: 370 checks (200 single bugs, up to 60 multi-bug, 110 holes) x at most 9s each / 8 in parallel = at most about 439s (caught bugs usually stop early, so typically much less), plus 30s for every bug that hangs (per-check limit); 1164s left of the 20 minutes\n[PASS] build_tasks.py (bugs injected, caught by the differential check)\n    built in 194s\n    single bugs: 200 made, 178 caught, 18 survived, 0 hung, 4 did not compile\n    caught bugs: 178 (need 40); bug tasks kept (bugfix + multibug, the pool hidden bugs are drawn from): 110 (need 40)\n    caught bug tasks by type: arith_flip 10, compare_flip 10, const_change 10, delete_stmt 10, drop_not 10, hole_always 4, hole_assign 4, hole_assign_group 3, hole_case_item 4, hole_module 1, hole_submodule 4, hole_submodule_pair 4, invert_if 10, logic_flip 10, multi2 10, multi3 10, multi4 10, signal_swap 10\n    survivors by bug type (18 single bugs the check did not catch; each is harmless or a blind spot of diff.json):\n      const_change     7: L104, L299, L317, L525, L824, L929, L970\n      delete_stmt      6: L61, L110, L215, L314, L431, L527\n      compare_flip     2: L644, L971\n      arith_flip       1: L190\n      logic_flip       1: L650\n      signal_swap      1: L111\n        e.g. const_change L104: localparam [3:0] IDX = g; -> localparam [4:0] IDX = g;\n        e.g. const_change L299: (cfg[1:0] == 2'b01) ? 8'h3F : -> (cfg[2:0] == 2'b01) ? 8'h3F :\n        e.g. delete_stmt L61: cnt <= 17'd0; -> (line deleted)\n        e.g. delete_stmt L110: q <= 9'd0; -> (line deleted)\n        e.g. compare_flip L644: (wls == 2'b00)  ? 8'd24 : 8'd32; -> (wls != 2'b00)  ? 8'd24 : 8'd32;\n        e.g. compare_flip L971: (rtrig == 2'd2) ? 5'd8 : 5'd14; -> (rtrig != 2'd2) ? 5'd8 : 5'd14;\n        e.g. arith_flip L190: wire [3:0]  offs  = IDX - rp; -> wire [3:0]  offs  = IDX + rp;\n        e.g. logic_flip L650: wire hold_clear = !fifoe || (toc == 4'd0) || !nemp -> wire hold_clear = !fifoe || (toc == 4'd0) && !nemp\n        e.g. signal_swap L111: end else if (!clr && wr && (wp == IDX)) begin -> end else if (!rd && wr && (wp == IDX)) begin\n    removed logic that changed nothing (3): L387 default: begin; L602 default: begin; L1116 default: PRDATA      = 32'd0;\ntotal 211s\n\nRESULT: PASS"
+}

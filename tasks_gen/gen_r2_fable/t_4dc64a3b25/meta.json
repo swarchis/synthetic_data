@@ -1,0 +1,26 @@
+{
+  "task_id": "t_4dc64a3b25",
+  "task_type": "bugfix",
+  "label": "signal_swap",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "signal_swap",
+    "line": 457,
+    "before": "else if (done_w || tmo_w || cmd_fail)",
+    "after": "else if (done_w || abort_op || cmd_fail)"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

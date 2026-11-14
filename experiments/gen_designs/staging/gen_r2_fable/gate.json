@@ -1,0 +1,72 @@
+{
+ "steps": [
+  {
+   "step": "rules (files, ports, Verilog-2005 subset, size)",
+   "ok": true,
+   "lines": 1597,
+   "modules": 8
+  },
+  {
+   "step": "Icarus compile (iverilog -g2005 -Wall)",
+   "ok": true
+  },
+  {
+   "step": "Verilator lint (errors fail; warnings listed)",
+   "ok": true
+  },
+  {
+   "step": "Yosys synthesis (synth, check -assert, no latches or tristates)",
+   "ok": true
+  },
+  {
+   "step": "golden vs golden differential check under diff.json (X/Z outputs fail)",
+   "ok": true,
+   "seconds": 20
+  },
+  {
+   "step": "build_tasks.py (bugs injected, caught by the differential check)",
+   "ok": true,
+   "caught": 184,
+   "bug_tasks": 110,
+   "counts": {
+    "made": 191,
+    "no_compile": 0,
+    "hang": 0,
+    "survived": 7,
+    "capped": 104,
+    "bugfix": 80,
+    "multi2": 10,
+    "multi3": 10,
+    "multi4": 10,
+    "complete": 24,
+    "module": 1,
+    "total": 135
+   },
+   "seconds": 157
+  }
+ ],
+ "pass": true,
+ "lines": 1597,
+ "modules": 8,
+ "lint_warnings": {
+  "UNUSEDSIGNAL": 1
+ },
+ "caught": 184,
+ "bug_tasks": 110,
+ "counts": {
+  "made": 191,
+  "no_compile": 0,
+  "hang": 0,
+  "survived": 7,
+  "capped": 104,
+  "bugfix": 80,
+  "multi2": 10,
+  "multi3": 10,
+  "multi4": 10,
+  "complete": 24,
+  "module": 1,
+  "total": 135
+ },
+ "survivors": 7,
+ "output": "gates for gen_r2_fable (top gen_spiflash)\n[PASS] rules (files, ports, Verilog-2005 subset, size)\n[PASS] Icarus compile (iverilog -g2005 -Wall)\n[PASS] Verilator lint (errors fail; warnings listed)\n    1 warnings: UNUSEDSIGNAL 1\n    %Warning-UNUSEDSIGNAL: gen_r2_fable.v:1024:24: Bits of signal are not used: 'PADDR'[31:8,1:0]\n[PASS] Yosys synthesis (synth, check -assert, no latches or tristates)\n[PASS] golden vs golden differential check under diff.json (X/Z outputs fail)\n    pass in 20s, runs passed: 8\n    predicted build time: 450 checks (191 single bugs, up to 60 multi-bug, 199 holes) x at most 20s each / 8 in parallel = at most about 1125s (caught bugs usually stop early, so typically much less), plus 100s for every bug that hangs (per-check limit); 1153s left of the 20 minutes\n    warning: the per-check limit (100s, meta.json build.timeout / diff.json timeout) is far above the 20s a check takes; each hanging bug costs the full limit. About 3x the check time is enough.\n[PASS] build_tasks.py (bugs injected, caught by the differential check)\n    built in 157s\n    single bugs: 191 made, 184 caught, 7 survived, 0 hung, 0 did not compile\n    caught bugs: 184 (need 40); bug tasks kept (bugfix + multibug, the pool hidden bugs are drawn from): 110 (need 40)\n    caught bug tasks by type: arith_flip 10, compare_flip 10, const_change 10, delete_stmt 10, drop_not 10, hole_always 4, hole_assign 4, hole_assign_group 4, hole_case_item 4, hole_module 1, hole_submodule 4, hole_submodule_pair 4, invert_if 10, logic_flip 10, multi2 10, multi3 10, multi4 10, signal_swap 10\n    survivors by bug type (7 single bugs the check did not catch; each is harmless or a blind spot of diff.json):\n      const_change     3: L42, L958, L1179\n      delete_stmt      2: L42, L848\n      signal_swap      2: L42, L695\n        e.g. const_change L42: meta <= 1'b1; -> meta <= 1'b0;\n        e.g. const_change L958: txsh   <= {ubyte[6:0], 1'b0}; -> txsh   <= {ubyte[7:0], 1'b0};\n        e.g. delete_stmt L42: meta <= 1'b1; -> (line deleted)\n        e.g. delete_stmt L848: unit  <= U_OPC; -> (line deleted)\n        e.g. signal_swap L42: meta <= 1'b1; -> sync <= 1'b1;\n        e.g. signal_swap L695: end else if (st_wait) begin -> end else if (ev_block) begin\n    removed logic that changed nothing (1): L816 default: begin\ntotal 185s\n\nRESULT: PASS"
+}

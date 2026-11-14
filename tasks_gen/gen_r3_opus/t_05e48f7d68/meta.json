@@ -1,0 +1,24 @@
+{
+  "task_id": "t_05e48f7d68",
+  "task_type": "bugfix",
+  "label": "invert_if",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "invert_if",
+    "line": 391,
+    "before": "if (!sdir)",
+    "after": "if (!(!sdir))"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,8 @@
+Bash: ls -la && cat check.sh
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r1_opus/spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r1_opus/TASK.md
+Bash: cat diff.json meta.json && ls -R examples references | head -50
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r1_opus/gen_r1_opus.v
+Bash: ls -d /tmp/gf_* 2>/dev/null; ls /tmp | head -30; ls /Users/Shared/rtl-gen-fresh/sandboxes/
+Bash: which iverilog vvp verilator python3; python3 -c "import cocotb; print(cocotb.__version__)" 2>&1 | head -2
+Bash: ./check.sh 2>&1 | tail -40

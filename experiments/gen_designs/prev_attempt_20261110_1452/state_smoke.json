@@ -1,0 +1,33 @@
+{
+ "designs": {
+  "gen_smoke": {
+   "round": 1,
+   "maker": "opus",
+   "top": "gen_uart",
+   "stage": "gen",
+   "gen_calls": [],
+   "versions": [],
+   "gate_retries_phase": 0,
+   "gate_retries_total": 0,
+   "disputes_used": 0,
+   "too_easy_used": 0,
+   "final": {},
+   "notes": [],
+   "crashes": 0,
+   "next_prompt": {
+    "kind": "initial",
+    "file": "experiments/gen_designs/calls/gen_smoke/next_prompt_01_initial.txt"
+   }
+  }
+ },
+ "started": "2026-11-10 14:52:49",
+ "runner_pid": 73267,
+ "running_pgids": {},
+ "call_counter": {
+  "gen_smoke": 1
+ },
+ "stopped": {
+  "at": "2026-11-10 14:55:57",
+  "reason": "signal 15"
+ }
+}

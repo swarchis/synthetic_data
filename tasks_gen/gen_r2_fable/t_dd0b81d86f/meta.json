@@ -1,0 +1,26 @@
+{
+  "task_id": "t_dd0b81d86f",
+  "task_type": "bugfix",
+  "label": "delete_stmt",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "delete_stmt",
+    "line": 1167,
+    "before": "rdsr_op <= PWDATA[7:0];",
+    "after": "(line deleted)"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

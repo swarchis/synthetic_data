@@ -1,0 +1,26 @@
+{
+  "task_id": "t_de8eb3135c",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      101,
+      103
+    ],
+    "removed": "    assign lvl  = filt;\n    assign rise =  filt & ~filt_d;\n    assign fall = ~filt &  filt_d;\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

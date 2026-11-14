@@ -1,16 +1,73 @@
 The files you wrote earlier are in this folder. Engineers wrote test suites from your spec, and some of their checks
 failed on your RTL. Each failure below shows what the check expected and what your RTL did:
 
-Failure 1 (suite 3, test `polling`):
-  the failing check is test file line 399 (marked >), with the lines before it:
-      393 |         assert await peek(dut, 0x28) == ((index + 1) << 8) | byte
-      394 |         s = await status(dut)
-      395 |         assert s >> 16 == index + 1
-      396 |         assert (s >> 8) & 15 == 1
-      397 |         assert (s >> 12) & 15 == 0
-      398 |         if index + 1 < len(values):
-      399 >             assert s & 1
-  what happened: AssertionError: assert (65824 & 1)
+1. Suite gen_r2_opus#1, test `registers_fifos_and_interrupts`
+   Assertion message: 0x4
+assert 3 == 255
+   Failure detail (expected vs actual, from the test log):
+    Traceback (most recent call last):
+      File "/tmp/gf_3zd6ka7h/test_dut.py", line 137, in registers_fifos_and_interrupts
+        assert await peek(dut, addr) == mask, hex(addr)
+    AssertionError: 0x4
+    assert 3 == 255
+
+2. Suite gen_r2_opus#1, test `command_formats_and_timing`
+   Assertion message: assert 0 == 180093094
+   Failure detail (expected vs actual, from the test log):
+    Traceback (most recent call last):
+      File "/tmp/gf_3zd6ka7h/test_dut.py", line 217, in command_formats_and_timing
+        assert await peek(dut, 0x10) == cmd
+    AssertionError: assert 0 == 180093094
+
+3. Suite gen_r2_opus#1, test `polling_and_deselect`
+   Assertion message: ('fall', (1, 0, 0))
+assert (1, 0, 0) == (0, 0, 0)
+ +  where (1, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))
+   Failure detail (expected vs actual, from the test log):
+    Traceback (most recent call last):
+      File "/tmp/gf_3zd6ka7h/test_dut.py", line 260, in polling_and_deselect
+        await transaction(dut, bits(0x9f, 8), [0] * 8, 0, css, csh, 0, 0)
+      File "/tmp/gf_3zd6ka7h/test_dut.py", line 83, in transaction
+        assert pins(dut) == (0, mode, 0), ("fall", pins(dut))
+    AssertionError: ('fall', (1, 0, 0))
+    assert (1, 0, 0) == (0, 0, 0)
+     +  where (1, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))
+
+4. Suite gen_r2_opus#1, test `invalid_busy_abort_and_reset`
+   Assertion message: assert 0 == (786 & 536870911)
+   Failure detail (expected vs actual, from the test log):
+    Traceback (most recent call last):
+      File "/tmp/gf_3zd6ka7h/test_dut.py", line 283, in invalid_busy_abort_and_reset
+        assert await peek(dut, 0x10) == (cmd & 0x1fffffff)
+    AssertionError: assert 0 == (786 & 536870911)
+
+5. Suite gen_r2_opus#1, test `write_fifo_stall_and_resume`
+   Assertion message: assert (0, 0, 0) == (0, 0, 1)
+ +  where (0, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))
+   Failure detail (expected vs actual, from the test log):
+    Traceback (most recent call last):
+      File "/tmp/gf_3zd6ka7h/test_dut.py", line 342, in write_fifo_stall_and_resume
+        assert pins(dut) == (0, 0, bit)
+    AssertionError: assert (0, 0, 0) == (0, 0, 1)
+     +  where (0, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))
+
+6. Suite gen_r2_opus#1, test `read_fifo_full_stall`
+   Assertion message: assert (0, 0, 0) == (0, 0, 1)
+ +  where (0, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))
+   Failure detail (expected vs actual, from the test log):
+    Traceback (most recent call last):
+      File "/tmp/gf_3zd6ka7h/test_dut.py", line 384, in read_fifo_full_stall
+        assert pins(dut) == (0, 0, bit)
+    AssertionError: assert (0, 0, 0) == (0, 0, 1)
+     +  where (0, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))
+
+7. Suite gen_r2_opus#2, test `polling_success_and_timeout`
+   Assertion message: assert (0 & 3) == 3
+   Failure detail (expected vs actual, from the test log):
+    Traceback (most recent call last):
+      File "/tmp/gf_0_vabmvu/test_dut.py", line 351, in polling_success_and_timeout
+        assert (await peek(dut, 0x14) & 3) == 3
+    AssertionError: assert (0 & 3) == 3
 
 For each one, decide from your spec text alone who is right:
 - If your spec is wrong, ambiguous, or silent on that behavior, fix the spec. Change the RTL only if the RTL does

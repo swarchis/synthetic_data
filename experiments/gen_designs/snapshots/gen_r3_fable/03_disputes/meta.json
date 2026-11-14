@@ -1,0 +1,21 @@
+{
+  "name": "gen_r3_fable",
+  "description": "gen_timer: general-purpose 32-bit timer with APB3 slave port. 16-bit preloaded prescaler; up, down and center-aligned counting; one-pulse mode; repetition counter; period and compare shadow registers loaded at the update event; software update; slave modes on a selected channel input (reset, gated, start, reset+start, external clock with trigger prescaler, quadrature encoder); 4 channels, each input capture (synchronizer, sampled consecutive-sample filter with a shared sample divider, transition select, event prescaler, paired-input select) or output compare / PWM with registered outputs; output protection (break input or software break, safe levels, re-arm command, automatic re-enable at the update event, write lock); sticky write-1-to-clear flags with overcapture; interrupt enables and a registered IRQ",
+  "source": "original design, written from scratch for this benchmark (no third-party code)",
+  "license": "original work, no third-party code",
+  "created": "2026-11-12",
+  "kind": "multi_module",
+  "top": "gen_timer",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 30
+  }
+}

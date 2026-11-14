@@ -1,17 +1,23 @@
 # Candidates the tests did NOT catch. Each is either harmless (no real behavior
 # change, redundant code, or bugs that cancel) or a blind spot in the seed's tests.
 
-gen_r3_opus       bug     const_change  L74  wire [9:0] word  = PADDR[11:2];
-                      -> wire [9:0] word  = PADDR[12:2];
-gen_r3_opus       bug     const_change  L207 mode <= PWDATA[5:4];
-                      -> mode <= PWDATA[6:4];
-gen_r3_opus       bug     delete_stmt   L771 q    <= 1'b0;
+gen_r3_opus       bug     const_change  L78  sync1  <= 1'b0;
+                      -> sync1  <= 1'b1;
+gen_r3_opus       bug     const_change  L516 rcr <= wdata[7:0];
+                      -> rcr <= wdata[8:0];
+gen_r3_opus       bug     const_change  L832 icpsc <= wdata[13:12];
+                      -> icpsc <= wdata[14:12];
+gen_r3_opus       bug     const_change  L959 dtc     <= 8'd0;
+                      -> dtc     <= 8'd1;
+gen_r3_opus       bug     const_change  L1269 .ocref  (ocref[gk*2 +: 2]),
+                      -> .ocref  (ocref[gk*2 +: 3]),
+gen_r3_opus       bug     delete_stmt   L78  sync1  <= 1'b0;
                       -> (line deleted)
-gen_r3_opus       bug     delete_stmt   L799 q <= 1'b0;
+gen_r3_opus       bug     delete_stmt   L245 clrl <= 1'b0;
                       -> (line deleted)
-gen_r3_opus       hole    case_item     L403 removing this changed nothing:
-                      -> A_EGR:   PRDATA = 32'h0000_0000;
-gen_r3_opus       hole    case_item     L415 removing this changed nothing:
-                      -> default: PRDATA = 32'h0000_0000;
-gen_r3_opus       hole    case_item     L712 removing this changed nothing:
-                      -> 3'b000:  ocref <= ocref;              // frozen
+gen_r3_opus       bug     delete_stmt   L817 ocm_act <= 3'd0;
+                      -> (line deleted)
+gen_r3_opus       bug     signal_swap   L78  sync1  <= 1'b0;
+                      -> filt  <= 1'b0;
+gen_r3_opus       hole    case_item     L874 removing this changed nothing:
+                      -> default: ocref <= ocref;

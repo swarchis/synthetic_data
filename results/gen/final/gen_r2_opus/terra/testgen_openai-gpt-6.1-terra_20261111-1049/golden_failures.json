@@ -1,0 +1,16 @@
+[
+ {
+  "task_id": "gen_r2_opus#3",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "write_enable_queue_and_address"
+  ],
+  "failures": [
+   {
+    "test": "write_enable_queue_and_address",
+    "message": "[(15, 84), (88, 349)]\nassert 2 == 3\n +  where 2 = len([(15, 84), (88, 349)])",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_f_zxr71j/test_dut.py\", line 339, in write_enable_queue_and_address\n    assert len(txns) == 3, txns\nAssertionError: [(15, 84), (88, 349)]\nassert 2 == 3\n +  where 2 = len([(15, 84), (88, 349)])"
+   }
+  ]
+ }
+]

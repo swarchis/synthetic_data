@@ -1,0 +1,21 @@
+{
+  "name": "gen_r1_opus",
+  "description": "16550-style UART with APB3 interface: 16-entry TX/RX FIFOs with character mode, 16-bit baud divisor with 16x oversampling, 5-8 data bits, none/even/odd/stick parity, 1/1.5/2 stop bits, RX synchronizer, glitch filter and 3-sample majority vote, per-character PE/FE/BI flags, character-time receiver timeout, programmable RX trigger, overrun, prioritized IIR, registered IRQ, internal loopback",
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "created": "2026-11-10",
+  "kind": "multi_module",
+  "top": "gen_uart",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 30
+  }
+}

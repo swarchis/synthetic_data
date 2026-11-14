@@ -1,0 +1,62 @@
+[
+ {
+  "task_id": "gen_r1_opus#2",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_tx_frames_a",
+   "test_tx_controls",
+   "test_timeout_counter_rules"
+  ],
+  "failures": [
+   {
+    "test": "test_tx_frames_a",
+    "message": "lcr=0x3 mde=0 dlr=1 dlf=0: txd at edge 443 got 1\nassert 1 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_algjagr8/test_dut.py\", line 559, in test_tx_frames_a\n    await tx_case(dut, 0x03, 0, 1, 0, [0x55, 0xA3, 0x0F, 0x1F0])\n  File \"/tmp/gf_algjagr8/test_dut.py\", line 535, in tx_case\n    assert rec[0] == exp, tag + \": txd at edge \" + str(e) + \" got \" + str(rec[0])\nAssertionError: lcr=0x3 mde=0 dlr=1 dlf=0: txd at edge 443 got 1\nassert 1 == 0"
+   },
+   {
+    "test": "test_tx_controls",
+    "message": "txd at edge 5969\nassert 1 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_algjagr8/test_dut.py\", line 638, in test_tx_controls\n    assert st[\"data\"][e][0] == exp, \"txd at edge \" + str(e)\nAssertionError: txd at edge 5969\nassert 1 == 0"
+   },
+   {
+    "test": "test_timeout_counter_rules",
+    "message": "CTI after RBR read at 33493 exp 33492\nassert 33493 == (33332 + 160)",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_algjagr8/test_dut.py\", line 1309, in test_timeout_counter_rules\n    assert ec == er + T, \"CTI after RBR read at \" + str(ec) + \" exp \" + str(er + T)\nAssertionError: CTI after RBR read at 33493 exp 33492\nassert 33493 == (33332 + 160)"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r1_opus#4",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_baud_zero",
+   "test_thre_interrupt"
+  ],
+  "failures": [
+   {
+    "test": "test_baud_zero",
+    "message": "512",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_f3p5uaf8/test_dut.py\", line 553, in test_baud_zero\n    st = check_frames(mon, e, [frame_ticks(0x00)])[0]\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_f3p5uaf8/test_dut.py\", line 194, in check_frames\n    while s[st][0] != 0:\n          ~^^^^\nKeyError: 512"
+   },
+   {
+    "test": "test_thre_interrupt",
+    "message": "read 0x008: got 0xc1 expected 0xc2 \nassert 193 == 194",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_f3p5uaf8/test_dut.py\", line 1082, in test_thre_interrupt\n    await expect(dut, IIR, 0xC2)\n  File \"/tmp/gf_f3p5uaf8/test_dut.py\", line 130, in expect\n    assert got == val, f\"read 0x{addr:03x}: got 0x{got:x} expected 0x{val:x} {msg}\"\nAssertionError: read 0x008: got 0xc1 expected 0xc2\nassert 193 == 194"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r1_opus#5",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_rx_sampling_points"
+  ],
+  "failures": [
+   {
+    "test": "test_rx_sampling_points",
+    "message": "RFL 1 exp 0\nassert 1 == 0\n +  where 0 = len([])",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_66t3vwb1/test_dut.py\", line 744, in test_rx_sampling_points\n    await drain_check(dut, chars, 1)\n  File \"/tmp/gf_66t3vwb1/test_dut.py\", line 367, in drain_check\n    assert rfl == len(ents), f\"RFL {rfl} exp {len(ents)}\"\nAssertionError: RFL 1 exp 0\nassert 1 == 0\n +  where 0 = len([])"
+   }
+  ]
+ }
+]

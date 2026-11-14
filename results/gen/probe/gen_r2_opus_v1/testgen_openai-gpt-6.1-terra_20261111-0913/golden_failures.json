@@ -1,0 +1,60 @@
+[
+ {
+  "task_id": "gen_r2_opus#1",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "registers_fifos_and_interrupts",
+   "command_formats_and_timing",
+   "polling_and_deselect",
+   "invalid_busy_abort_and_reset",
+   "write_fifo_stall_and_resume",
+   "read_fifo_full_stall"
+  ],
+  "failures": [
+   {
+    "test": "registers_fifos_and_interrupts",
+    "message": "0x4\nassert 3 == 255",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3zd6ka7h/test_dut.py\", line 137, in registers_fifos_and_interrupts\n    assert await peek(dut, addr) == mask, hex(addr)\nAssertionError: 0x4\nassert 3 == 255"
+   },
+   {
+    "test": "command_formats_and_timing",
+    "message": "assert 0 == 180093094",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3zd6ka7h/test_dut.py\", line 217, in command_formats_and_timing\n    assert await peek(dut, 0x10) == cmd\nAssertionError: assert 0 == 180093094"
+   },
+   {
+    "test": "polling_and_deselect",
+    "message": "('fall', (1, 0, 0))\nassert (1, 0, 0) == (0, 0, 0)\n +  where (1, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3zd6ka7h/test_dut.py\", line 260, in polling_and_deselect\n    await transaction(dut, bits(0x9f, 8), [0] * 8, 0, css, csh, 0, 0)\n  File \"/tmp/gf_3zd6ka7h/test_dut.py\", line 83, in transaction\n    assert pins(dut) == (0, mode, 0), (\"fall\", pins(dut))\nAssertionError: ('fall', (1, 0, 0))\nassert (1, 0, 0) == (0, 0, 0)\n +  where (1, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))"
+   },
+   {
+    "test": "invalid_busy_abort_and_reset",
+    "message": "assert 0 == (786 & 536870911)",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3zd6ka7h/test_dut.py\", line 283, in invalid_busy_abort_and_reset\n    assert await peek(dut, 0x10) == (cmd & 0x1fffffff)\nAssertionError: assert 0 == (786 & 536870911)"
+   },
+   {
+    "test": "write_fifo_stall_and_resume",
+    "message": "assert (0, 0, 0) == (0, 0, 1)\n +  where (0, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3zd6ka7h/test_dut.py\", line 342, in write_fifo_stall_and_resume\n    assert pins(dut) == (0, 0, bit)\nAssertionError: assert (0, 0, 0) == (0, 0, 1)\n +  where (0, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))"
+   },
+   {
+    "test": "read_fifo_full_stall",
+    "message": "assert (0, 0, 0) == (0, 0, 1)\n +  where (0, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3zd6ka7h/test_dut.py\", line 384, in read_fifo_full_stall\n    assert pins(dut) == (0, 0, bit)\nAssertionError: assert (0, 0, 0) == (0, 0, 1)\n +  where (0, 0, 0) = pins(HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_3zd6ka7h/design.v)))"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r2_opus#2",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "polling_success_and_timeout"
+  ],
+  "failures": [
+   {
+    "test": "polling_success_and_timeout",
+    "message": "assert (0 & 3) == 3",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_0_vabmvu/test_dut.py\", line 351, in polling_success_and_timeout\n    assert (await peek(dut, 0x14) & 3) == 3\nAssertionError: assert (0 & 3) == 3"
+   }
+  ]
+ }
+]

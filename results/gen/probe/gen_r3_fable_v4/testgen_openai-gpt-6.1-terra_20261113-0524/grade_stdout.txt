@@ -1,0 +1,29 @@
+grading 4 answers (0 already graded), 8 at a time
+  [1/4] gen_r3_fable#0       graded       score 0.80 partial 0.80  caught 32/40
+  [2/4] gen_r3_fable#3       fails_golden score 0.00 partial 0.62  fails on the correct design: counter_reference_model; AssertionError: (119, 'IRQ', 1, 0)
+  [3/4] gen_r3_fable#1       graded       score 0.82 partial 0.82  caught 33/40
+  [4/4] gen_r3_fable#2       fails_golden score 0.00 partial 0.00  fails on the correct design: timer_exercise; AttributeError: 'TimerModel' object has no attribute 'r
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      40.6% mean over 4 suites (strict: 0 unless the suite passes golden)
+partial    56.2% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 2, fails_golden 2
+cost       $0.3717 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r3_fable      40.6%   56.2%   0.80/0.80 FG/0.62 0.82/0.82 FG/0.00 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       4/6
+  compare_flip     3/4
+  const_change     2/2
+  delete_stmt      10/14
+  drop_not         14/14
+  invert_if        6/8
+  logic_flip       4/6
+  multi2           4/4
+  multi3           8/8
+  multi4           6/6
+  signal_swap      4/8
+

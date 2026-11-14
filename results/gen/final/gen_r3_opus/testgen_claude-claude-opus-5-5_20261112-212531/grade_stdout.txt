@@ -1,0 +1,32 @@
+grading 8 answers (0 already graded), 8 at a time
+  [1/8] gen_r3_opus#0        graded       score 1.00 partial 1.00  caught 40/40
+  [2/8] gen_r3_opus#1        graded       score 0.97 partial 0.97  caught 39/40
+  [3/8] gen_r3_opus#2        graded       score 0.97 partial 0.97  caught 39/40
+  [4/8] gen_r3_opus#3        graded       score 1.00 partial 1.00  caught 40/40
+  [5/8] gen_r3_opus#4        graded       score 1.00 partial 1.00  caught 40/40
+  [6/8] gen_r3_opus#5        graded       score 1.00 partial 1.00  caught 40/40
+  [7/8] gen_r3_opus#6        fails_golden score 0.00 partial 1.00  fails on the correct design: test_output_stage, test_chaos; AssertionError: cycle 1769: PRDATA off 0
+  [8/8] gen_r3_opus#7        graded       score 1.00 partial 1.00  caught 40/40
+
+model      claude:claude-opus-5-5 (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      86.9% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    99.4% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 7, fails_golden 1
+cost       $0.0000 (prices in/out per 1M: $0 / $0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r3_opus       86.9%   99.4%   1.00/1.00 0.97/0.97 0.97/0.97 1.00/1.00 1.00/1.00 1.00/1.00 FG/1.00 1.00/1.00 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       21/21
+  compare_flip     14/14
+  const_change     21/21
+  delete_stmt      54/56
+  drop_not         14/14
+  invert_if        28/28
+  logic_flip       42/42
+  multi2           14/14
+  multi3           21/21
+  signal_swap      49/49
+

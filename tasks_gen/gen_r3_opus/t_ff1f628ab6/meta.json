@@ -1,0 +1,24 @@
+{
+  "task_id": "t_ff1f628ab6",
+  "task_type": "bugfix",
+  "label": "logic_flip",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "logic_flip",
+    "line": 1046,
+    "before": "wire [3:0] sw_ccg    = {4{wr_egr}} & PWDATA[4:1];",
+    "after": "wire [3:0] sw_ccg    = {4{wr_egr}} | PWDATA[4:1];"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

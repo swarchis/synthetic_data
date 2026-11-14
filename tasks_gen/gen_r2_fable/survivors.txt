@@ -1,25 +1,19 @@
 # Candidates the tests did NOT catch. Each is either harmless (no real behavior
 # change, redundant code, or bugs that cancel) or a blind spot in the seed's tests.
 
-gen_r2_fable      bug     compare_flip  L83  for (i = 0; i < 8; i = i + 1) begin
-                      -> for (i = 0; i <= 8; i = i + 1) begin
-gen_r2_fable      bug     const_change  L31  stage1 <= 1'b0;
-                      -> stage1 <= 1'b1;
-gen_r2_fable      bug     const_change  L391 sh_n   = (f_alen == 2'd1) ? {f_addr[23:0], 8'd0} : f_addr;
-                      -> sh_n   = (f_alen == 2'd1) ? {f_addr[23:0], 8'd1} : f_addr;
-gen_r2_fable      bug     const_change  L480 rsh <= 8'h00;
-                      -> rsh <= 8'h01;
-gen_r2_fable      bug     const_change  L924 wire _unused_ok = &{1'b0, PADDR[31:12], PADDR[1:0]};
-                      -> wire _unused_ok = &{1'b0, PADDR[31:11], PADDR[1:0]};
-gen_r2_fable      bug     const_change  L986 hold_r  <= PWDATA[11:8];
-                      -> hold_r  <= PWDATA[12:8];
-gen_r2_fable      bug     delete_stmt   L31  stage1 <= 1'b0;
+gen_r2_fable      bug     const_change  L42  meta <= 1'b1;
+                      -> meta <= 1'b0;
+gen_r2_fable      bug     const_change  L958 txsh   <= {ubyte[6:0], 1'b0};
+                      -> txsh   <= {ubyte[7:0], 1'b0};
+gen_r2_fable      bug     const_change  L1179 poll_match <= PWDATA[15:8];
+                      -> poll_match <= PWDATA[16:8];
+gen_r2_fable      bug     delete_stmt   L42  meta <= 1'b1;
                       -> (line deleted)
-gen_r2_fable      bug     delete_stmt   L250 sh_n     = sh;
+gen_r2_fable      bug     delete_stmt   L848 unit  <= U_OPC;
                       -> (line deleted)
-gen_r2_fable      bug     signal_swap   L31  stage1 <= 1'b0;
-                      -> stage2 <= 1'b0;
-gen_r2_fable      hole    case_item     L345 removing this changed nothing:
-                      -> default: begin
-gen_r2_fable      hole    case_item     L712 removing this changed nothing:
+gen_r2_fable      bug     signal_swap   L42  meta <= 1'b1;
+                      -> sync <= 1'b1;
+gen_r2_fable      bug     signal_swap   L695 end else if (st_wait) begin
+                      -> end else if (ev_block) begin
+gen_r2_fable      hole    case_item     L816 removing this changed nothing:
                       -> default: begin

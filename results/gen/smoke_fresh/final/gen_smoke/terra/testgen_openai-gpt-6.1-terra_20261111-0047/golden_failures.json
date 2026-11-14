@@ -1,0 +1,16 @@
+[
+ {
+  "task_id": "gen_smoke#0",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "transmitter_model"
+  ],
+  "failures": [
+   {
+    "test": "transmitter_model",
+    "message": "assert 0 == (16 << 8)\n +  where 16 = len([64, 65, 66, 67, 68, 69, ...])\n +    where [64, 65, 66, 67, 68, 69, ...] = <test_dut.TxBench object at 0xffffaa7977a0>.fifo",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_883jf93m/test_dut.py\", line 341, in transmitter_model\n    await b.check_status()\n  File \"/tmp/gf_883jf93m/test_dut.py\", line 319, in check_status\n    assert level == len(self.fifo) << 8\nAssertionError: assert 0 == (16 << 8)\n +  where 16 = len([64, 65, 66, 67, 68, 69, ...])\n +    where [64, 65, 66, 67, 68, 69, ...] = <test_dut.TxBench object at 0xffffaa7977a0>.fifo"
+   }
+  ]
+ }
+]

@@ -1,0 +1,11 @@
+Bash: ls -la && cat check.sh
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/TASK.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Bash: cat meta.json diff.json && ls -R examples references
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/gen_r2_opus.v
+Bash: cd /Users/Shared/rtl-gen-fresh/sandboxes && ls -la . gen_r2_opus/examples gen_r2_opus/references; which iverilog verilat
+Bash: which iverilog verilator yosys python3; python3 -c "import cocotb; print(cocotb.__version__)" 2>&1 | tail -1; /usr/local
+Read: /tmp/gf_3zd6ka7h/test_dut.py
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/examples/diff_format.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/examples/spec.md
+Bash: ./check.sh 2>&1 | tail -40

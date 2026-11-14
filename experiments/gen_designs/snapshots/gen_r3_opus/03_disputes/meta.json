@@ -1,0 +1,21 @@
+{
+  "name": "gen_r3_opus",
+  "description": "gen_timer: 32-bit general-purpose timer with 16-bit buffered prescaler, edge-aligned up/down and three center-aligned counting modes, 8-bit preloaded repetition counter, auto-reload and compare preload applied at the update event, software update and trigger events, one-pulse mode, slave mode controller (reset, gated, trigger and external clock modes on a selectable, polarity-controlled filtered trigger pin; three quadrature encoder modes with transition-error detection), four capture/compare channels (output compare, toggle, force, PWM 1/2 with output reference clear latched until the next update; input capture with 2-flop synchronizer, sampled digital filter, edge select, paired-pin source and 1/2/4/8 capture prescaler), write-1-to-clear status flags with overcapture, interrupt enables and a registered IRQ, APB3 slave",
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "created": "2026-11-12",
+  "kind": "multi_module",
+  "top": "gen_timer",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 25
+  }
+}

@@ -1,0 +1,24 @@
+Below are test checks, written by three different solvers from the same hardware spec, that failed when run on the reference RTL. Group them by the behavior being checked (same register/flag/timing rule), so that each group is one disputed behavior. Reply with only a JSON list, no prose, like [{"behavior": "<one line>", "items": [0, 3, 7]}]. Every item index must appear in exactly one group.
+
+[0] solver=terra suite=gen_smoke#0 test=transmitter_model
+    message: assert 0 == (16 << 8)
+ +  where 16 = len([64, 65, 66, 67, 68, 69, ...])
+ +    where [64, 65, 66, 67, 68, 69, ...] = <test_dut.TxBench object at 0xffffaa7977a0>.fifo
+    detail:     await b.check_status()
+  File "/tmp/gf_883jf93m/test_dut.py", line 319, in check_status
+    assert level == len(self.fifo) << 8
+AssertionError: assert 0 == (16 << 8)
+ +  where 16 = len([64, 65, 66, 67, 68, 69, ...])
+ +    where [64, 65, 66, 67, 68, 69, ...] = <test_dut.TxBench object at 0xffffaa7977a0>.fifo
+[1] solver=opus suite=gen_smoke#0 test=test_fifo_overrun
+    message: assert 33 == 97
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_78otzupz/test_dut.py", line 770, in test_fifo_overrun
+    assert await tb.read(0x14) == 0x61
+AssertionError: assert 33 == 97
+[2] solver=opus suite=gen_smoke#0 test=test_div
+    message: assert (96 & 64) == 0
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_78otzupz/test_dut.py", line 987, in test_div
+    assert (await tb.read(0x14)) & 0x40 == 0
+AssertionError: assert (96 & 64) == 0

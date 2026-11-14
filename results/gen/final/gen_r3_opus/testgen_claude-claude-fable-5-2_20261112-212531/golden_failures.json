@@ -1,0 +1,46 @@
+[
+ {
+  "task_id": "gen_r3_opus#3",
+  "model": "claude:claude-fable-5-2",
+  "golden_failed": [
+   "test_capture_script",
+   "test_slave_script",
+   "test_break_script",
+   "test_rand_slave",
+   "test_rand_enc",
+   "test_rand_all"
+  ],
+  "failures": [
+   {
+    "test": "test_capture_script",
+    "message": "PRDATA addr 24 got ffffffff exp 00000000 cyc 982\nassert 4294967295 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 1208, in test_capture_script\n    await e.reset(var & 1)\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 645, in reset\n    await self.check(self.idle_addr)\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 553, in check\n    assert got == exp, \"PRDATA addr %x got %08x exp %08x cyc %d\" % (addr, got, exp, self.ncyc)\nAssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 982\nassert 4294967295 == 0"
+   },
+   {
+    "test": "test_slave_script",
+    "message": "PRDATA addr 24 got ffffffff exp 00000000 cyc 1152\nassert 4294967295 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 1249, in test_slave_script\n    await e.reset(i & 1)\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 648, in reset\n    await self.check(self.idle_addr)\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 553, in check\n    assert got == exp, \"PRDATA addr %x got %08x exp %08x cyc %d\" % (addr, got, exp, self.ncyc)\nAssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 1152\nassert 4294967295 == 0"
+   },
+   {
+    "test": "test_break_script",
+    "message": "PRDATA addr 24 got ffffffff exp 00000000 cyc 436\nassert 4294967295 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 1319, in test_break_script\n    await e.reset(i & 1)\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 645, in reset\n    await self.check(self.idle_addr)\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 553, in check\n    assert got == exp, \"PRDATA addr %x got %08x exp %08x cyc %d\" % (addr, got, exp, self.ncyc)\nAssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 436\nassert 4294967295 == 0"
+   },
+   {
+    "test": "test_rand_slave",
+    "message": "PRDATA addr 24 got ffffffff exp 00000000 cyc 1923\nassert 4294967295 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 1411, in test_rand_slave\n    await random_test(dut, 33, [\"slave\", \"slave\", \"com\", \"slave\", \"mix\", \"slave\", \"slave\"])\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 979, in random_test\n    await e.reset(rng.randrange(2))\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 648, in reset\n    await self.check(self.idle_addr)\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 553, in check\n    assert got == exp, \"PRDATA addr %x got %08x exp %08x cyc %d\" % (addr, got, exp, self.ncyc)\nAssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 1923\nassert 4294967295 == 0"
+   },
+   {
+    "test": "test_rand_enc",
+    "message": "PRDATA addr 24 got ffffffff exp 00000000 cyc 966\nassert 4294967295 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 1416, in test_rand_enc\n    await random_test(dut, 44, [\"enc\", \"enc\", \"enc\", \"mix\", \"enc\", \"enc\", \"enc\"])\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 979, in random_test\n    await e.reset(rng.randrange(2))\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 648, in reset\n    await self.check(self.idle_addr)\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 553, in check\n    assert got == exp, \"PRDATA addr %x got %08x exp %08x cyc %d\" % (addr, got, exp, self.ncyc)\nAssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 966\nassert 4294967295 == 0"
+   },
+   {
+    "test": "test_rand_all",
+    "message": "PRDATA addr 24 got ffffffff exp 00000000 cyc 1923\nassert 4294967295 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 1436, in test_rand_all\n    await random_test(dut, 88, [\"com\", \"enc\", \"brk\", \"cap\", \"pwm\", \"slave\", \"mix\"])\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 979, in random_test\n    await e.reset(rng.randrange(2))\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 648, in reset\n    await self.check(self.idle_addr)\n  File \"/tmp/gf_80274rzi/test_dut.py\", line 553, in check\n    assert got == exp, \"PRDATA addr %x got %08x exp %08x cyc %d\" % (addr, got, exp, self.ncyc)\nAssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 1923\nassert 4294967295 == 0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,21 @@
+{
+  "name": "gen_r2_opus",
+  "description": "SPI NOR flash controller with APB3 slave: software command register (opcode, 0/3/4 address bytes, 0-15 dummy cycles, 1-4096 data bytes, read/write) with a one-deep command queue and start-time address capture, SCK divider with per-half-period reload, SPI modes 0 and 3, selectable MISO sample point, programmable CS setup/hold/minimum deselect, 8-entry TX and RX FIFOs with clock-stall backpressure or drop mode (TX underrun / RX overrun), automatic status polling with a free-running timebase for the interval, read-count timeout and error mask, address auto-increment, abort, sticky error sources, done/error/timeout/watermark interrupts",
+  "source": "original design",
+  "license": "Apache-2.0",
+  "created": "2026-11-11",
+  "kind": "multi_module",
+  "top": "gen_spiflash",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 30
+  }
+}

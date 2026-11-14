@@ -1,0 +1,24 @@
+{
+  "task_id": "t_7d4586045f",
+  "task_type": "bugfix",
+  "label": "drop_not",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "drop_not",
+    "line": 347,
+    "before": "wire        step    = tick & (arr_use != 32'd0) & ~wr_cnt & ~reinit;",
+    "after": "wire        step    = tick & (arr_use != 32'd0) & wr_cnt & ~reinit;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "task_id": "gen_r3_fable#7",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "registers_and_locks"
+  ],
+  "failures": [
+   {
+    "test": "registers_and_locks",
+    "message": "assert 372606 == 371582",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_o2zrl5j0/test_dut.py\", line 333, in registers_and_locks\n    assert await b.read(0x30) == expected\nAssertionError: assert 372606 == 371582"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r3_fable#5",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "counter_prescaler_flags_model"
+  ],
+  "failures": [
+   {
+    "test": "counter_prescaler_flags_model",
+    "message": "cycle 51 addr 6: got 10d expected 0\nassert 269 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_e__ba6_f/test_dut.py\", line 311, in counter_prescaler_flags_model\n    assert got == expected, (\nAssertionError: cycle 51 addr 6: got 10d expected 0\nassert 269 == 0"
+   }
+  ]
+ }
+]

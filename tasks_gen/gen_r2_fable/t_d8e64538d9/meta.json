@@ -1,0 +1,28 @@
+{
+  "task_id": "t_d8e64538d9",
+  "task_type": "complete",
+  "label": "hole_always",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "always",
+    "lines": [
+      528,
+      533
+    ],
+    "removed": "    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            poll_status_r <= 8'h00;\n        else if (sr_done)\n            poll_status_r <= sr_data;\n    end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

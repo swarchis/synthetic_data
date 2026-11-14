@@ -1,0 +1,28 @@
+{
+  "task_id": "t_4e17eaf251",
+  "task_type": "complete",
+  "label": "hole_case_item",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "case_item",
+    "lines": [
+      699,
+      712
+    ],
+    "removed": "                U_OPC: begin\n                    if (is_wren)\n                        nxt = N_HOLD;\n                    else if (is_sr)\n                        nxt = N_DATA;\n                    else if (cmd_abytes != 2'd0)\n                        nxt = N_ADDR;\n                    else if (cmd_dummy != 4'd0)\n                        nxt = N_DUMMY;\n                    else if (remain_nz)\n                        nxt = N_DATA;\n                    else\n                        nxt = N_HOLD;\n                end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

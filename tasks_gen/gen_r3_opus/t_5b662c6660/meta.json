@@ -1,0 +1,26 @@
+{
+  "task_id": "t_5b662c6660",
+  "task_type": "complete",
+  "label": "hole_always",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "always",
+    "lines": [
+      411,
+      430
+    ],
+    "removed": "    always @(*) begin\n        dir_nx = dir;\n\n        // center-aligned counting turns around at the limits\n        if (center & reinit)\n            dir_nx = 1'b0;\n        else if (center & ovf)\n            dir_nx = 1'b1;\n        else if (center & unf)\n            dir_nx = 1'b0;\n\n        // encoder modes follow every count pulse\n        if (enc_pulse)\n            dir_nx = enc_down;\n\n        // DIR is software-writable only by a CTRL write selecting edge mode,\n        // outside encoder modes; such a write wins over hardware\n        if (wr_ctrl & (wdata[6:5] == 2'b00) & ~enc)\n            dir_nx = wdata[4];\n    end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

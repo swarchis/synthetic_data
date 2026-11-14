@@ -1,0 +1,21 @@
+{
+  "name": "gen_r3_fable",
+  "description": "gen_timer: microcontroller-style general-purpose timer with APB3 interface: 32-bit up/down/center-aligned counter, 16-bit prescaler, 4 capture or compare/PWM channels with input filter, edge select and capture prescaler, preload (shadow) registers applied at the update event, software update, capture-input trigger, one-pulse mode, write-1-to-clear flags with overcapture, interrupt enables",
+  "source": "written from scratch for this benchmark (no upstream core)",
+  "license": "original work, no third-party code",
+  "created": "2026-11-11",
+  "kind": "multi_module",
+  "top": "gen_timer",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 25
+  }
+}

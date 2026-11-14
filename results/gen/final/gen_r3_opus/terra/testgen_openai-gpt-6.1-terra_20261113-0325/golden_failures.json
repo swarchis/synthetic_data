@@ -1,0 +1,58 @@
+[
+ {
+  "task_id": "gen_r3_opus#2",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "output_control_and_break"
+  ],
+  "failures": [
+   {
+    "test": "output_control_and_break",
+    "message": "assert 2 == 3\n +  where 2 = int(LogicArray('0010', Range(3, 'downto', 0)))\n +    where LogicArray('0010', Range(3, 'downto', 0)) = PackedObject(gen_timer.pwm_o).value\n +      where PackedObject(gen_timer.pwm_o) = HierarchyObject(gen_timer with definition gen_timer (at /tmp/gf_sy09qe5c/design.v)).pwm_o",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_sy09qe5c/test_dut.py\", line 475, in output_control_and_break\n    assert int(dut.pwm_o.value) == 0x3\nAssertionError: assert 2 == 3\n +  where 2 = int(LogicArray('0010', Range(3, 'downto', 0)))\n +    where LogicArray('0010', Range(3, 'downto', 0)) = PackedObject(gen_timer.pwm_o).value\n +      where PackedObject(gen_timer.pwm_o) = HierarchyObject(gen_timer with definition gen_timer (at /tmp/gf_sy09qe5c/design.v)).pwm_o"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r3_opus#7",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "output_modes_preload_and_break"
+  ],
+  "failures": [
+   {
+    "test": "output_modes_preload_and_break",
+    "message": "addr=48 actual=fe000 expected=0 mask=2000\nassert (1040384 & 8192) == (0 & 8192)",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_cg4y0vfz/test_dut.py\", line 511, in output_modes_preload_and_break\n    await b.expect(0x48, 0, 0x2000)\n  File \"/tmp/gf_cg4y0vfz/test_dut.py\", line 67, in expect\n    assert (actual & mask) == (value & mask), (\nAssertionError: addr=48 actual=fe000 expected=0 mask=2000\nassert (1040384 & 8192) == (0 & 8192)"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r3_opus#5",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "registers_and_events"
+  ],
+  "failures": [
+   {
+    "test": "registers_and_events",
+    "message": "assert (447 & 511) == 511",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_n_nkd9gs/test_dut.py\", line 124, in registers_and_events\n    assert await peek(dut, 0x08) & 0x1FF == 0x1FF\nAssertionError: assert (447 & 511) == 511"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r3_opus#3",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "outputs_commutation_and_break"
+  ],
+  "failures": [
+   {
+    "test": "outputs_commutation_and_break",
+    "message": "assert (380928 & 8192)",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_j72p746o/test_dut.py\", line 614, in outputs_commutation_and_break\n    assert await b.peek(0x48) & 0x2000\nAssertionError: assert (380928 & 8192)"
+   }
+  ]
+ }
+]

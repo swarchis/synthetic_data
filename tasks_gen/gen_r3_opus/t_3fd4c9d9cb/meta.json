@@ -1,0 +1,32 @@
+{
+  "task_id": "t_3fd4c9d9cb",
+  "task_type": "multibug",
+  "label": "multi2",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "drop_not",
+      "line": 182,
+      "before": "wire       trl_fall = ~trl &  trld;",
+      "after": "wire       trl_fall = trl &  trld;"
+    },
+    {
+      "type": "logic_flip",
+      "line": 1032,
+      "before": "wire       wr_ccer  = apb_wr & sel_ccer;",
+      "after": "wire       wr_ccer  = apb_wr | sel_ccer;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

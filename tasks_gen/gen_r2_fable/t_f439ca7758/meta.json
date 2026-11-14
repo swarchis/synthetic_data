@@ -1,0 +1,21 @@
+{
+  "task_id": "t_f439ca7758",
+  "task_type": "bugfix",
+  "label": "const_change",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "const_change",
+    "line": 142,
+    "before": "m6 <= 8'h00;",
+    "after": "m6 <= 8'h01;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

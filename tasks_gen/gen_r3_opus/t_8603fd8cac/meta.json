@@ -1,0 +1,24 @@
+{
+  "task_id": "t_8603fd8cac",
+  "task_type": "bugfix",
+  "label": "const_change",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "const_change",
+    "line": 1050,
+    "before": "wire       clr_uif   = wr_sr & PWDATA[0];",
+    "after": "wire       clr_uif   = wr_sr & PWDATA[1];"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

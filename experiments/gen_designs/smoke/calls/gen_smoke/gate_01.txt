@@ -1,0 +1,43 @@
+gates for gen_smoke (top gen_uart)
+[PASS] rules (files, ports, Verilog-2005 subset, size)
+[PASS] Icarus compile (iverilog -g2005 -Wall)
+[PASS] Verilator lint (errors fail; warnings listed)
+    3 warnings: UNUSEDSIGNAL 3
+    %Warning-UNUSEDSIGNAL: gen_smoke.v:482:24: Bits of signal are not used: 'PADDR'[31:12]
+    %Warning-UNUSEDSIGNAL: gen_smoke.v:483:24: Bits of signal are not used: 'PWDATA'[31:16]
+    %Warning-UNUSEDSIGNAL: gen_smoke.v:339:24: Bits of signal are not used: 'lcr'[2]
+[PASS] Yosys synthesis (synth, check -assert, no latches or tristates)
+[PASS] golden vs golden differential check under diff.json (X/Z outputs fail)
+    pass in 3s, runs passed: 4
+    predicted build time: 322 checks (180 single bugs, up to 60 multi-bug, 82 holes) x at most 3s each / 8 in parallel = at most about 130s (caught bugs usually stop early, so typically much less), plus 90s for every bug that hangs (per-check limit); 1174s left of the 20 minutes
+    warning: the per-check limit (90s, meta.json build.timeout / diff.json timeout) is far above the 3s a check takes; each hanging bug costs the full limit. About 3x the check time is enough.
+[PASS] build_tasks.py (bugs injected, caught by the differential check)
+    built in 388s
+    single bugs: 180 made, 154 caught, 25 survived, 0 hung, 1 did not compile
+    caught bugs: 154 (need 40); bug tasks kept (bugfix + multibug, the pool hidden bugs are drawn from): 119 (need 40)
+    caught bug tasks by type: arith_flip 10, compare_flip 10, const_change 10, delete_stmt 9, drop_not 10, hole_always 4, hole_assign 4, hole_assign_group 4, hole_case_item 4, hole_module 1, hole_submodule 4, hole_submodule_pair 4, invert_if 10, logic_flip 10, multi2 10, multi3 10, multi4 10, signal_swap 10, state_swap 10
+    survivors by bug type (25 single bugs the check did not catch; each is harmless or a blind spot of diff.json):
+      delete_stmt     11: L50, L107, L239, L249, L259, L304, L381, L388, L403, L466, L554
+      const_change     6: L163, L217, L312, L614, L723, L768
+      arith_flip       2: L89, L721
+      compare_flip     2: L88, L734
+      drop_not         1: L373
+      invert_if        1: L440
+      logic_flip       1: L373
+      signal_swap      1: L660
+        e.g. delete_stmt L50: cnt <= 16'd0; -> (line deleted)
+        e.g. delete_stmt L107: rp  <= 4'd0; -> (line deleted)
+        e.g. const_change L163: gcnt <= 2'd0; -> gcnt <= 2'd1;
+        e.g. const_change L217: (lcr[1:0] == 2'd2) ? 8'h7F : 8'hFF; -> (lcr[2:0] == 2'd2) ? 8'h7F : 8'hFF;
+        e.g. arith_flip L89: reg [W-1:0] q; -> reg [W+1:0] q;
+        e.g. arith_flip L721: wire [3:0] nbits    = 4'd6 + {2'b00, lcr[1:0]} + { -> wire [3:0] nbits    = 4'd6 - {2'b00, lcr[1:0]} + {
+        e.g. compare_flip L88: for (g = 0; g < 16; g = g + 1) begin : ent -> for (g = 0; g <= 16; g = g + 1) begin : ent
+        e.g. compare_flip L734: end else if (tick && (tocnt < to_thr)) begin -> end else if (tick && (tocnt <= to_thr)) begin
+        e.g. drop_not L373: wire       w_bi = (shreg == 8'd0) && (!c_pen || !p -> wire       w_bi = (shreg == 8'd0) && (!c_pen || pb
+        e.g. invert_if L440: if (decide) begin -> if (!decide) begin
+        e.g. logic_flip L373: wire       w_bi = (shreg == 8'd0) && (!c_pen || !p -> wire       w_bi = (shreg == 8'd0) && (!c_pen && !p
+        e.g. signal_swap L660: wire rx_push   = rx_done && (!rx_full || rx_pop) & -> wire rx_push   = rx_done && (!rx_full || tx_pop) &
+    removed logic that changed nothing (6): L123 default: cnt <= cnt;; L258 S_IDLE: begin; L310 default: begin; L464 default: begin; L696 default: errcnt <= errcnt;; L814 default: PRDATA = 32'h0000_0000;
+total 395s
+
+RESULT: PASS

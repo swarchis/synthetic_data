@@ -1,0 +1,26 @@
+{
+  "task_id": "t_54b987ee3b",
+  "task_type": "bugfix",
+  "label": "compare_flip",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "compare_flip",
+    "line": 415,
+    "before": "wire in_poll  = (stage_r == SG_POLL) || (stage_r == SG_WAIT);",
+    "after": "wire in_poll  = (stage_r != SG_POLL) || (stage_r == SG_WAIT);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

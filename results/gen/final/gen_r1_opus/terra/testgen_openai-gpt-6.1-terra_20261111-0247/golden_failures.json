@@ -1,0 +1,30 @@
+[
+ {
+  "task_id": "gen_r1_opus#7",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "registers_and_reset"
+  ],
+  "failures": [
+   {
+    "test": "registers_and_reset",
+    "message": "assert 1 == 0\n +  where 1 = int(Logic('1'))\n +    where Logic('1') = LogicObject(gen_uart.txd_o).value\n +      where LogicObject(gen_uart.txd_o) = HierarchyObject(gen_uart with definition gen_uart (at /tmp/gf__o40u1ra/design.v)).txd_o",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf__o40u1ra/test_dut.py\", line 126, in registers_and_reset\n    assert int(dut.txd_o.value) == 0\nAssertionError: assert 1 == 0\n +  where 1 = int(Logic('1'))\n +    where Logic('1') = LogicObject(gen_uart.txd_o).value\n +      where LogicObject(gen_uart.txd_o) = HierarchyObject(gen_uart with definition gen_uart (at /tmp/gf__o40u1ra/design.v)).txd_o"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r1_opus#2",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "transmitter_timing_and_fifo"
+  ],
+  "failures": [
+   {
+    "test": "transmitter_timing_and_fifo",
+    "message": "assert 0 == 4\n +  where 0 = int(LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)))\n +    where LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)) = PackedObject(gen_uart.PRDATA).value\n +      where PackedObject(gen_uart.PRDATA) = HierarchyObject(gen_uart with definition gen_uart (at /tmp/gf_4qutknsq/design.v)).PRDATA\n +  and   4 = len([48, 487, 150, 240])\n +    where [48, 487, 150, 240] = <test_dut.TxModel object at 0xffff7f7a2720>.queue",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_4qutknsq/test_dut.py\", line 363, in transmitter_timing_and_fifo\n    await model.write(0x3C, 0)\n  File \"/tmp/gf_4qutknsq/test_dut.py\", line 313, in write\n    await self.step()\n  File \"/tmp/gf_4qutknsq/test_dut.py\", line 305, in step\n    assert int(dut.PRDATA.value) == len(self.queue)\nAssertionError: assert 0 == 4\n +  where 0 = int(LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)))\n +    where LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)) = PackedObject(gen_uart.PRDATA).value\n +      where PackedObject(gen_uart.PRDATA) = HierarchyObject(gen_uart with definition gen_uart (at /tmp/gf_4qutknsq/design.v)).PRDATA\n +  and   4 = len([48, 487, 150, 240])\n +    where [48, 487, 150, 240] = <test_dut.TxModel object at 0xffff7f7a2720>.queue"
+   }
+  ]
+ }
+]

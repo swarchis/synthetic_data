@@ -1,0 +1,28 @@
+{
+  "task_id": "t_475d126daf",
+  "task_type": "complete",
+  "label": "hole_submodule",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "submodule",
+    "lines": [
+      112,
+      193
+    ],
+    "removed": "\n    reg [7:0] m0;\n    reg [7:0] m1;\n    reg [7:0] m2;\n    reg [7:0] m3;\n    reg [7:0] m4;\n    reg [7:0] m5;\n    reg [7:0] m6;\n    reg [7:0] m7;\n\n    reg [2:0] wp;\n    reg [2:0] rp;\n    reg [3:0] cnt;\n\n    assign empty = (cnt == 4'd0);\n    assign full  = (cnt == 4'd8);\n    assign level = cnt;\n\n    wire do_push = push && !full && !flush;\n    wire do_pop  = pop && !empty && !flush;\n\n    // storage\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            m0 <= 8'h00;\n            m1 <= 8'h00;\n            m2 <= 8'h00;\n            m3 <= 8'h00;\n            m4 <= 8'h00;\n            m5 <= 8'h00;\n            m6 <= 8'h00;\n            m7 <= 8'h00;\n        end else if (do_push) begin\n            case (wp)\n                3'd0:    m0 <= wdata;\n                3'd1:    m1 <= wdata;\n                3'd2:    m2 <= wdata;\n                3'd3:    m3 <= wdata;\n                3'd4:    m4 <= wdata;\n                3'd5:    m5 <= wdata;\n                3'd6:    m6 <= wdata;\n                default: m7 <= wdata;\n            endcase\n        end\n    end\n\n    // positions and level\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wp  <= 3'd0;\n            rp  <= 3'd0;\n            cnt <= 4'd0;\n        end else if (flush) begin\n            wp  <= 3'd0;\n            rp  <= 3'd0;\n            cnt <= 4'd0;\n        end else begin\n            if (do_push)\n                wp <= wp + 3'd1;\n            if (do_pop)\n                rp <= rp + 3'd1;\n            if (do_push && !do_pop)\n                cnt <= cnt + 4'd1;\n            else if (do_pop && !do_push)\n                cnt <= cnt - 4'd1;\n        end\n    end\n\n    // read data: the entry at the read position\n    always @* begin\n        case (rp)\n            3'd0:    rdata = m0;\n            3'd1:    rdata = m1;\n            3'd2:    rdata = m2;\n            3'd3:    rdata = m3;\n            3'd4:    rdata = m4;\n            3'd5:    rdata = m5;\n            3'd6:    rdata = m6;\n            default: rdata = m7;\n        endcase\n    end\n\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

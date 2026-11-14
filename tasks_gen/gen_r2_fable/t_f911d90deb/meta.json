@@ -1,0 +1,34 @@
+{
+  "task_id": "t_f911d90deb",
+  "task_type": "multibug",
+  "label": "multi2",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bugs": [
+    {
+      "type": "drop_not",
+      "line": 130,
+      "before": "wire do_push = push && !full && !flush;",
+      "after": "wire do_push = push && full && !flush;"
+    },
+    {
+      "type": "const_change",
+      "line": 898,
+      "before": "desel <= desel - 8'd1;",
+      "after": "desel <= desel - 8'd0;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

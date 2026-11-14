@@ -1,0 +1,86 @@
+Below are test checks, written by three different solvers from the same hardware spec, that failed when run on the reference RTL. Group them by the behavior being checked (same register/flag/timing rule), so that each group is one disputed behavior. Reply with only a JSON list, no prose, like [{"behavior": "<one line>", "items": [0, 3, 7]}]. Every item index must appear in exactly one group.
+
+[0] solver=terra suite=gen_r1_fable#4 test=interrupts_timeout_and_priority
+    message: assert 196 == 193
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_ei1f6jld/test_dut.py", line 484, in interrupts_timeout_and_priority
+    assert await b.peek(8) == 0xc1  # only one byte, trigger remains 4
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: assert 196 == 193
+[1] solver=terra suite=gen_r1_fable#6 test=registers_and_reset
+    message: assert 0 == (3056017793 & 7)
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_mqo6v5kp/test_dut.py", line 144, in registers_and_reset
+    assert await b.peek(addr) == (value & mask)
+AssertionError: assert 0 == (3056017793 & 7)
+[2] solver=terra suite=gen_r1_fable#6 test=transmitter_formats_and_capture
+    message: assert 0 == 33024
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_mqo6v5kp/test_dut.py", line 211, in transmitter_formats_and_capture
+    assert await b.peek(0x18) == 0x8100
+AssertionError: assert 0 == 33024
+[3] solver=terra suite=gen_r1_fable#6 test=fifo_transmit_and_break
+    message: assert 0 == 36864
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_mqo6v5kp/test_dut.py", line 242, in fifo_transmit_and_break
+    assert await b.peek(0x18) == 0x9000
+AssertionError: assert 0 == 36864
+[4] solver=terra suite=gen_r1_fable#6 test=receiver_formats_and_majority
+    message: (0, 214)
+assert 0 == 22
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_mqo6v5kp/test_dut.py", line 297, in receiver_formats_and_majority
+    assert await b.peek(0x00) == expected, (lcr, data)
+AssertionError: (0, 214)
+assert 0 == 22
+[5] solver=terra suite=gen_r1_fable#6 test=receive_errors_fifo_and_overrun
+    message: assert 0 == 3
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_mqo6v5kp/test_dut.py", line 329, in receive_errors_fifo_and_overrun
+    assert await b.peek(0x18) == 3
+AssertionError: assert 0 == 3
+[6] solver=terra suite=gen_r1_fable#6 test=fifo_controls_and_trigger
+    message: assert 1 == 193
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_mqo6v5kp/test_dut.py", line 382, in fifo_controls_and_trigger
+    assert await b.peek(0x08) == 0xC1
+AssertionError: assert 1 == 193
+[7] solver=terra suite=gen_r1_fable#6 test=timeout_and_interrupt_priority
+    message: assert (0 & 8) == 8
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_mqo6v5kp/test_dut.py", line 420, in timeout_and_interrupt_priority
+    assert (await b.peek(0x24) & 8) == 8
+AssertionError: assert (0 & 8) == 8
+[8] solver=terra suite=gen_r1_fable#6 test=transmitter_interrupt_and_divisor
+    message: assert 0 == 8
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_mqo6v5kp/test_dut.py", line 485, in transmitter_interrupt_and_divisor
+    assert await b.peek(0x24) == 8
+AssertionError: assert 0 == 8
+[9] solver=opus suite=gen_r1_fable#0 test=test_rx_majority_and_abandon
+    message: read 0x0: got 0xf expected 0x86 (edge 344)
+assert 15 == 134
+    detail:   File "/tmp/gf_6axctn7n/test_dut.py", line 757, in rx_frame_check
+    await expect(tb, RBR, exp)
+  File "/tmp/gf_6axctn7n/test_dut.py", line 137, in expect
+    assert v == exp, f"{msg} read {hex(addr)}: got {hex(v)} expected {hex(exp)} (edge {tb.edge})"
+AssertionError:  read 0x0: got 0xf expected 0x86 (edge 344)
+assert 15 == 134
+[10] solver=opus suite=gen_r1_fable#0 test=test_rx_glitch_filter
+    message: read 0x0: got 0xc6 expected 0x39 (edge 579)
+assert 198 == 57
+    detail:   File "/tmp/gf_6axctn7n/test_dut.py", line 757, in rx_frame_check
+    await expect(tb, RBR, exp)
+  File "/tmp/gf_6axctn7n/test_dut.py", line 137, in expect
+    assert v == exp, f"{msg} read {hex(addr)}: got {hex(v)} expected {hex(exp)} (edge {tb.edge})"
+AssertionError:  read 0x0: got 0xc6 expected 0x39 (edge 579)
+assert 198 == 57
+[11] solver=opus suite=gen_r1_fable#0 test=test_overrun
+    message: read 0x8: got 0xc1 expected 0xc6 (edge 2746)
+assert 193 == 198
+    detail:   File "/tmp/gf_6axctn7n/test_dut.py", line 942, in test_overrun
+    await expect(tb, IIR, 0xC6)
+  File "/tmp/gf_6axctn7n/test_dut.py", line 137, in expect
+    assert v == exp, f"{msg} read {hex(addr)}: got {hex(v)} expected {hex(exp)} (edge {tb.edge})"
+AssertionError:  read 0x8: got 0xc1 expected 0xc6 (edge 2746)
+assert 193 == 198

@@ -1,0 +1,24 @@
+Below are test checks, written by three different solvers from the same hardware spec, that failed when run on the reference RTL. Group them by the behavior being checked (same register/flag/timing rule), so that each group is one disputed behavior. Reply with only a JSON list, no prose, like [{"behavior": "<one line>", "items": [0, 3, 7]}]. Every item index must appear in exactly one group.
+
+[0] solver=terra suite=gen_r3_fable#7 test=registers_and_locks
+    message: assert 372606 == 371582
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_o2zrl5j0/test_dut.py", line 333, in registers_and_locks
+    assert await b.read(0x30) == expected
+AssertionError: assert 372606 == 371582
+[1] solver=terra suite=gen_r3_fable#5 test=counter_prescaler_flags_model
+    message: cycle 51 addr 6: got 10d expected 0
+assert 269 == 0
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_e__ba6_f/test_dut.py", line 311, in counter_prescaler_flags_model
+    assert got == expected, (
+AssertionError: cycle 51 addr 6: got 10d expected 0
+assert 269 == 0
+[2] solver=opus suite=gen_r3_fable#7 test=test_break_clear
+    message: Int value (15449991407) out of range for assignment of 32-bit signal ('PWDATA')
+    detail:   File "/usr/local/lib/python3.12/dist-packages/cocotb/handle.py", line 883, in value
+    return self._set_value(value, _GPISetAction.DEPOSIT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/cocotb/handle.py", line 1269, in _set_value
+    raise ValueError(
+ValueError: Int value (15449991407) out of range for assignment of 32-bit signal ('PWDATA')

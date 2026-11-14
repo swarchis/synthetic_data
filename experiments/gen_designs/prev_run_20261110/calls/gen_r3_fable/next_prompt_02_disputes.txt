@@ -1,0 +1,20 @@
+The files you wrote earlier are in this folder. Engineers wrote test suites from your spec, and some of their checks
+failed on your RTL. Each failure below shows what the check expected and what your RTL did:
+
+Failure 1 (suite 1, test `exercise_timer`):
+  the failing check is test file line 313 (marked >), with the lines before it:
+      307 |         self.cycles = 0
+      308 | 
+      309 |     def check(self, addr, where):
+      310 |         d = self.dut
+      311 |         expected = self.model.read(addr)
+      312 |         actual = int(d.PRDATA.value)
+      313 >         assert actual == expected, (
+  what happened: AssertionError: before edge cycle 18927 address a9b04016: PRDATA eded9b0d, expected eded9b0a | assert 3991771917 == 3991771914
+
+For each one, decide from your spec text alone who is right:
+- If your spec is wrong, ambiguous, or silent on that behavior, fix the spec. Change the RTL only if the RTL does
+  something a real product never would.
+- If your spec clearly and unambiguously states the behavior your RTL has, change nothing for that item.
+Rerun `./check.sh` until it passes. End with the same final message as before, plus one line per failure saying
+which case it was.

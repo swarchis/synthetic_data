@@ -1,0 +1,200 @@
+{
+ "started": "2026-11-10 15:16:59",
+ "designs": {
+  "gen_smoke": {
+   "seed": "gen_smoke",
+   "round": 1,
+   "maker": "opus",
+   "top": "gen_uart",
+   "pins": [
+    "rxd_i",
+    "txd_o"
+   ],
+   "stage": "done",
+   "next_prompt": {
+    "kind": "initial"
+   },
+   "gen_calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "minutes": 202.86,
+     "input_tokens": 60,
+     "cache_read": 2391438,
+     "cache_write": 131992,
+     "output_tokens": 83922,
+     "num_turns": 56,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 9,
+     "denials": 5,
+     "api_equiv_usd": 3.2129035999999993
+    }
+   ],
+   "versions": [
+    {
+     "lines": 819,
+     "caught": 154,
+     "bug_tasks": 119,
+     "survivors": 25,
+     "snapshot": "experiments/gen_designs/smoke/snapshots/gen_smoke/01_initial",
+     "v": 1,
+     "installed": "2026-11-10 18:46:27",
+     "made_by": "initial",
+     "probe_run": "results/gen/smoke_fresh/probe/gen_smoke_v1/testgen_openai-gpt-6.1-terra_20261111-0046",
+     "probe": {
+      "run_dir": "results/gen/smoke_fresh/probe/gen_smoke_v1/testgen_openai-gpt-6.1-terra_20261111-0046",
+      "n": 1,
+      "strict": [
+       0.9
+      ],
+      "partial": [
+       0.9
+      ],
+      "mean_strict": 0.9,
+      "mean_partial": 0.9,
+      "fails_golden": 0,
+      "statuses": [
+       "graded"
+      ]
+     }
+    }
+   ],
+   "gate_retries_ep": 0,
+   "gate_retries_total": 0,
+   "disputes_used": 1,
+   "too_easy_used": 2,
+   "final": {
+    "terra": {
+     "run_dir": "results/gen/smoke_fresh/final/gen_smoke/terra/testgen_openai-gpt-6.1-terra_20261111-0047",
+     "grade": {
+      "run_dir": "results/gen/smoke_fresh/final/gen_smoke/terra/testgen_openai-gpt-6.1-terra_20261111-0047",
+      "n": 1,
+      "strict": [
+       0.0
+      ],
+      "partial": [
+       0.9
+      ],
+      "mean_strict": 0.0,
+      "mean_partial": 0.9,
+      "fails_golden": 1,
+      "statuses": [
+       "fails_golden"
+      ]
+     }
+    },
+    "opus": {
+     "run_dir": "results/gen/smoke_fresh/final/gen_smoke/testgen_claude-claude-opus-5-5_20261110-184755",
+     "grade": {
+      "run_dir": "results/gen/smoke_fresh/final/gen_smoke/testgen_claude-claude-opus-5-5_20261110-184755",
+      "n": 1,
+      "strict": [
+       0.0
+      ],
+      "partial": [
+       1.0
+      ],
+      "mean_strict": 0.0,
+      "mean_partial": 1.0,
+      "fails_golden": 1,
+      "statuses": [
+       "fails_golden"
+      ]
+     }
+    },
+    "fable": {
+     "run_dir": "results/gen/smoke_fresh/final/gen_smoke/testgen_claude-claude-fable-5-2_20261110-184755",
+     "grade": {
+      "run_dir": "results/gen/smoke_fresh/final/gen_smoke/testgen_claude-claude-fable-5-2_20261110-184755",
+      "n": 1,
+      "strict": [
+       1.0
+      ],
+      "partial": [
+       1.0
+      ],
+      "mean_strict": 1.0,
+      "mean_partial": 1.0,
+      "fails_golden": 0,
+      "statuses": [
+       "graded"
+      ]
+     }
+    }
+   },
+   "notes": [],
+   "fails": {
+    "gen": 0,
+    "gate": 0,
+    "install": 0,
+    "probe": 0,
+    "final": 0
+   },
+   "last_init": {
+    "model": "claude-opus-5-5",
+    "tools": [
+     "Bash",
+     "Edit",
+     "Read",
+     "Write"
+    ],
+    "mcp_servers": [],
+    "permissionMode": "dontAsk",
+    "apiKeySource": "none",
+    "slash_commands": [],
+    "skills": [],
+    "memory_paths": null,
+    "plugins": [
+     "cc-plugin-agents-md",
+     "cc-plugin-telemetry",
+     "cc-plugin-privacy",
+     "cc-plugin-plugin-authoring"
+    ]
+   },
+   "snap_count": 1,
+   "last_snapshot": "experiments/gen_designs/smoke/snapshots/gen_smoke/01_initial",
+   "gate_runs": 1,
+   "pending_gate": {
+    "lines": 819,
+    "caught": 154,
+    "bug_tasks": 119,
+    "survivors": 25,
+    "snapshot": "experiments/gen_designs/smoke/snapshots/gen_smoke/01_initial"
+   },
+   "spec_errors": [
+    {
+     "behavior": "TX FIFO level field in status register (bits [..:8]) should reflect number of queued bytes",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra transmitter_model: assert 0 == (16 << 8)\n +  where 16 = len([64, 65, 66, 67, 68, 69, ...])\n +    where [64, 65, 66, 67, 68, 69, ...] = <test_dut.TxBench object at 0xffffaa7977a0>.fifo"
+     ]
+    },
+    {
+     "behavior": "LSR (0x14) bit 6 TEMT (transmitter empty) set/clear timing",
+     "solvers": [
+      "opus"
+     ],
+     "count": 2,
+     "messages": [
+      "opus test_fifo_overrun: assert 33 == 97",
+      "opus test_div: assert (96 & 64) == 0"
+     ]
+    }
+   ],
+   "finished": "2026-11-10 18:59:31"
+  }
+ },
+ "call_counter": {
+  "gen_smoke": 4
+ },
+ "limit_waits": 0,
+ "runner_pid": 77002,
+ "finished": "2026-11-10 18:59:34"
+}

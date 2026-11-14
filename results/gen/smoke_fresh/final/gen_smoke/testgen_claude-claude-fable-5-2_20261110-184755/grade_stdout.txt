@@ -1,0 +1,26 @@
+grading 1 answers (0 already graded), 8 at a time
+  [1/1] gen_smoke#0          graded       score 1.00 partial 1.00  caught 40/40
+
+model      claude:claude-fable-5-2 (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      100.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    100.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0 / $0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_smoke        100.0%  100.0%   1.00/1.00                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       2/2
+  const_change     5/5
+  delete_stmt      4/4
+  drop_not         1/1
+  invert_if        5/5
+  logic_flip       4/4
+  multi2           1/1
+  multi3           3/3
+  multi4           4/4
+  signal_swap      6/6
+  state_swap       5/5
+

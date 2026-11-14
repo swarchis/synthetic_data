@@ -1,0 +1,40 @@
+{
+  "task_id": "t_11cd6d15bf",
+  "task_type": "multibug",
+  "label": "multi3",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bugs": [
+    {
+      "type": "logic_flip",
+      "line": 85,
+      "before": "assign tick = en && (cnt == 8'd0);",
+      "after": "assign tick = en || (cnt == 8'd0);"
+    },
+    {
+      "type": "const_change",
+      "line": 511,
+      "before": "ivl_r <= ivl_r - 16'd1;",
+      "after": "ivl_r <= ivl_r - 16'd0;"
+    },
+    {
+      "type": "delete_stmt",
+      "line": 1155,
+      "before": "rxwm <= 4'h0;",
+      "after": "(line deleted)"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

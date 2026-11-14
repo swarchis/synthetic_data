@@ -1,0 +1,22 @@
+gates for gen_r3_fable (top gen_timer)
+[PASS] rules (files, ports, Verilog-2005 subset, size)
+[PASS] Icarus compile (iverilog -g2005 -Wall)
+[PASS] Verilator lint (errors fail; warnings listed)
+[PASS] Yosys synthesis (synth, check -assert, no latches or tristates)
+[PASS] golden vs golden differential check under diff.json (X/Z outputs fail)
+    pass in 9s, runs passed: 8
+    predicted build time: 351 checks (179 single bugs, up to 60 multi-bug, 112 holes) x at most 9s each / 8 in parallel = at most about 381s (caught bugs usually stop early, so typically much less), plus 30s for every bug that hangs (per-check limit); 1169s left of the 20 minutes
+[PASS] build_tasks.py (bugs injected, caught by the differential check)
+    built in 63s
+    single bugs: 179 made, 176 caught, 2 survived, 0 hung, 1 did not compile
+    caught bugs: 176 (need 40); bug tasks kept (bugfix + multibug, the pool hidden bugs are drawn from): 107 (need 40)
+    caught bug tasks by type: arith_flip 7, compare_flip 10, const_change 10, delete_stmt 10, drop_not 10, hole_always 4, hole_assign 4, hole_assign_group 2, hole_case_item 4, hole_module 1, hole_submodule 4, hole_submodule_pair 4, invert_if 10, logic_flip 10, multi2 10, multi3 10, multi4 10, signal_swap 10
+    survivors by bug type (2 single bugs the check did not catch; each is harmless or a blind spot of diff.json):
+      const_change     1: L628
+      delete_stmt      1: L169
+        e.g. const_change L628: wire       _unused_ok = &{1'b0, PADDR[31:8], PADDR -> wire       _unused_ok = &{1'b0, PADDR[31:8], PADDR
+        e.g. delete_stmt L169: cnt_tick = cnt; -> (line deleted)
+    removed logic that changed nothing (1): L470 3'b000: begin                       // frozen
+total 75s
+
+RESULT: PASS

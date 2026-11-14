@@ -1,0 +1,28 @@
+{
+  "task_id": "t_7780b757b5",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      313,
+      315
+    ],
+    "removed": "    assign rx_done = tap[1];\n    assign sr_done = tap[2];\n    assign rbyte   = {sh, miso_s};\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

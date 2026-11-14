@@ -1,56 +1,56 @@
-# AI-generated designs, cross-solved (overnight run)
+# AI-generated designs, cross-solved
 
-Started 2026-11-10 00:26:21, report written 2026-11-10 12:43:31. Run STOPPED: signal 15 (2026-11-10 12:43:20).
+Started 2026-11-10 19:00:15, report written 2026-11-13 00:17:51. Run finished.
 
-Scores are strict / partial % caught of 40 hidden bugs, mean over the suites (n). All results are unaudited: a low score is not trusted until its failures are checked.
+Scores are strict / partial % of 40 hidden bugs caught, mean over n suites; FG = suites with a check that failed on the golden design (strict 0). All results are unaudited: a low score is not trusted until its failures are checked.
 
-| design | made by | lines | gate retries | regenerations (disputes, too easy) | caught bugs (bug tasks) | probe strict % by version | Opus | Fable | Terra |
+| design | made by | stage | lines | gate retries | caught bugs | probe strict % by version | Opus | Fable | Terra |
 |---|---|---|---|---|---|---|---|---|---|
-| gen_r1_opus | opus | 1167 | 0 | 0, 2 | 178 (110) | v1: 87.5; v2: 92.5; v3: 85.0 | 35.6 / 93.4 (n=8) | 36.2 / 96.2 (n=8) | 84.1 / 84.1 (n=8) |
-| gen_r1_fable | fable | 947 | 0 | 1, 0 | 181 (110) | v1: 66.9; v2: 43.8 | 99.7 / 99.7 (n=8) | 100.0 / 100.0 (n=8) | 22.2 / 65.3 (n=8) |
-| gen_r2_opus | opus | 905 | 0 | 1, 0 | 182 (110) | v1: 70.0; v2: 45.0 | 60.6 / 97.5 (n=8) | 60.3 / 90.6 (n=8) | 57.5 / 88.1 (n=8) |
-| gen_r2_fable | fable | 1336 | 1 | 1, 0 | 182 (110) | v1: 48.8; v2: 0.0 | 87.5 / 100.0 (n=8) | 87.5 / 100.0 (n=8) | 61.3 / 73.1 (n=8) |
-| gen_r3_opus | opus | 810 | 0 | 0, 0 | 177 (107) | v1: 73.8 | 99.7 / 99.7 (n=8) | 87.5 / 87.5 (n=8) | 87.2 / 87.2 (n=8) |
-| gen_r3_fable (install) | fable | 1068 | 0 | 1, 0 | 174 (108) | v1: 74.4 | n/a | n/a | n/a |
+| gen_r1_opus | opus | done | 1120 | 0 | 178 (110 bug tasks) | v1: 43.8 [0.9, 0.85, 0.0, 0.0], v2: 90.0 [0.9, 0.925, 0.9, 0.875], v3: 22.5 [0.0, 0.9, 0.0, 0.0] (+1 disputes, 1 too easy) | 59.7 / 94.7 (n=8, FG 3) | 85.9 / 97.8 (n=8, FG 1) | 66.2 / 87.2 (n=8, FG 2) |
+| gen_r1_fable | fable | done | 958 | 0 | 184 (110 bug tasks) | v1: 65.6 [0.875, 0.0, 0.9, 0.85], v2: 64.4 [0.0, 0.825, 0.85, 0.9] (+1 disputes, 0 too easy) | 86.9 / 98.4 (n=8, FG 1) | 99.4 / 99.4 (n=8, FG 0) | 64.7 / 75.0 (n=8, FG 2) |
+| gen_r2_opus | opus | done | 1191 | 0 | 180 (110 bug tasks) | v1: 48.8 [0.0, 0.975, 0.0, 0.975], v2: 75.0 [1.0, 0.0, 1.0, 1.0], v3: 88.8 [0.875, 0.875, 0.925, 0.875], v4: 44.4 [0.925, 0.85, 0.0, 0.0] (+1 disputes, 2 too easy) | 24.4 / 73.1 (n=8, FG 5) | 61.9 / 74.4 (n=8, FG 1) | 77.5 / 88.8 (n=8, FG 1) |
+| gen_r2_fable | fable | done | 1597 | 0 | 184 (110 bug tasks) | v1: 47.5 [0.0, 1.0, 0.0, 0.9], v2: 96.2 [1.0, 0.9, 0.975, 0.975], v3: 67.5 [0.925, 0.9, 0.875, 0.0] (+1 disputes, 1 too easy) | 98.4 / 98.4 (n=8, FG 0) | 100.0 / 100.0 (n=8, FG 0) | 34.4 / 86.9 (n=8, FG 5) |
+| gen_r3_opus | opus | done | 1350 | 0 | 182 (110 bug tasks) | v1: 100.0 [1.0, 1.0, 1.0, 1.0], v2: 74.4 [1.0, 0.0, 1.0, 0.975], v3: 98.8 [1.0, 0.975, 1.0, 0.975], v4: 88.8 [0.875, 0.925, 0.95, 0.8] (+1 disputes, 2 too easy) | 86.9 / 99.4 (n=8, FG 1) | 87.5 / 100.0 (n=8, FG 1) | 32.2 / 69.4 (n=8, FG 4) |
+| gen_r3_fable | fable | done | 1744 | 0 | 182 (110 bug tasks) | v1: 99.4 [1.0, 0.975, 1.0, 1.0], v2: 74.4 [1.0, 0.0, 1.0, 0.975], v3: 98.8 [1.0, 1.0, 0.975, 0.975], v4: 40.6 [0.8, 0.0, 0.825, 0.0] (+1 disputes, 2 too easy) | 87.5 / 99.7 (n=8, FG 1) | 100.0 / 100.0 (n=8, FG 0) | 64.4 / 82.5 (n=8, FG 2) |
 
 ## Own design vs the other model's design
 
-- Opus as solver: own designs 65.3% strict over 3 design(s), the other model's designs 93.6% over 2.
-  - gen_r1_opus (own): 35.6% strict, 93.4% partial, suites [0.975, 0.0, 0.0, 0.925, 0.0, 0.0, 0.0, 0.95]
-  - gen_r1_fable (other): 99.7% strict, 99.7% partial, suites [1.0, 1.0, 1.0, 1.0, 0.975, 1.0, 1.0, 1.0]
-  - gen_r2_opus (own): 60.6% strict, 97.5% partial, suites [0.0, 0.975, 0.975, 0.0, 0.975, 0.0, 0.95, 0.975]
-  - gen_r2_fable (other): 87.5% strict, 100.0% partial, suites [1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0]
-  - gen_r3_opus (own): 99.7% strict, 99.7% partial, suites [1.0, 1.0, 1.0, 1.0, 1.0, 0.975, 1.0, 1.0]
-- Fable as solver: own designs 93.8% strict over 2 design(s), the other model's designs 61.4% over 3.
-  - gen_r1_opus (other): 36.2% strict, 96.2% partial, suites [0.975, 0.0, 0.0, 0.95, 0.0, 0.0, 0.0, 0.975]
-  - gen_r1_fable (own): 100.0% strict, 100.0% partial, suites [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
-  - gen_r2_opus (other): 60.3% strict, 90.6% partial, suites [0.975, 0.0, 0.0, 0.0, 0.975, 0.975, 0.975, 0.925]
-  - gen_r2_fable (own): 87.5% strict, 100.0% partial, suites [1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0]
-  - gen_r3_opus (other): 87.5% strict, 87.5% partial, suites [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0]
+- Opus as solver: own designs 57.0% strict over 3 design(s); the other model's designs 90.9% over 3.
+- Fable as solver: own designs 99.8% strict over 3 design(s); the other model's designs 78.4% over 3.
+
+- Round 1: opus on opus's 59.7, opus on fable's 86.9, fable on opus's 85.9, fable on fable's 99.4
+- Round 2: opus on opus's 24.4, opus on fable's 98.4, fable on opus's 61.9, fable on fable's 100.0
+- Round 3: opus on opus's 86.9, opus on fable's 87.5, fable on opus's 87.5, fable on fable's 100.0
 
 ## Hard designs (Terra final strict mean under 50%)
 
-gen_r1_fable (22.2%)
+- gen_r2_fable: Terra 34.4%
+- gen_r3_opus: Terra 32.2%
 
 ## Likely spec errors (unaudited)
 
-Checks that failed on the golden design for 2 or more solvers on the same behavior (grouped by an Opus call over the failing checks; verify before trusting any of it).
-- gen_r1_opus: Modem status register: MSR bits [3:0] (DCTS, DDSR, TERI, DDCD) reset to 0 and read 0 after reset when loopback is off; the checks read 0xF instead.
-  - opus gen_r1_opus#0 `test_register_rw`: AssertionError:  read 0x18: got 0xf expected 0x0 | assert 15 == 0
-  - opus gen_r1_opus#3 `test_register_access`: AssertionError: MSR RO: got 0xf expected 0x0 | assert 15 == 0
-  - opus gen_r1_opus#5 `test_register_rw`: AssertionError: peek 0x18 got 0xf exp 0x0 | assert 15 == 0
-  - opus gen_r1_opus#6 `test_register_rw`: AssertionError: assert 15 == 0
-  - fable gen_r1_opus#4 `test_register_rw`: AssertionError:  addr 0x18: got 0xf expected 0x0 | assert 15 == 0
-  - fable gen_r1_opus#5 `test_reg_rw`: AssertionError: : reg 0x18 = 0xf, expected 0x0 | assert 15 == 0
-- gen_r2_opus: INTSTAT.ERR ("Interrupts and errors") reads as the OR of the ERRSRC bits. An RXDATA read transfer while the RX FIFO is empty sets ERRSRC.RXUNF, so ERR (and IRQ when INTEN.ERR = 1) is 1 after such a read.
-  - terra gen_r2_opus#2 `registers_and_errors`: AssertionError: assert 1 == 0 | +  where 1 = int(Logic('1')) | +    where Logic('1') = LogicObject(gen_spiflash.IRQ).value | +      where LogicObject(gen_spiflash.IRQ) = HierarchyObject(gen_spiflash with definition gen_s
-  - fable gen_r2_opus#5 `test_reset_and_registers`: AssertionError: reset value at 0x30: got 0x2 expected 0x0 | assert 2 == 0
-- gen_r2_fable: Abort and the Sequencer rules: ABORTP should move the engine to HOLD and end the operation ABORTED, but the implementation does not reach HOLD or end the operation as specified.
-  - opus gen_r2_fable#5 `test_abort`: AssertionError: abort in hold: edge 328 (cycle 17) STATE 2 exp 6 | assert ((83898915 >> 8) & 7) == 6
-  - fable gen_r2_fable#7 `test_abort`: AssertionError: operation did not end | assert 2 == 0 | +  where 2 = <test_dut.Model object at 0xffffa37ebce0>.seq | +    where <test_dut.Model object at 0xffffa37ebce0> = <test_dut.Env object at 0xffffa37ebcb0>.m
-- gen_r2_fable: Status polling (Poll sequence, PWAIT/TEXP timeout): a polling operation should end DONE or TIMEOUT at the specified edge, but in the implementation it ends at a different time or not at all.
-  - terra gen_r2_fable#6 `polling`: AssertionError: poll operation did not finish | assert False
-  - opus gen_r2_fable#5 `test_poll_timeouts`: AssertionError: timeout pwait: trace too short | assert (54 + 3) < 57 | +  where 57 = len([(1, 0, 0, 0, -1, 0), (1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 4, 83886080), (1, 0, 0, 0, 52, 15), (1, 0, 0, 0, 52, 15
+Checks that failed on the golden design in final suites, for 2 or more solvers on the same behavior (grouped by an Opus call; verify before trusting).
+
+- gen_r1_opus: THRE interrupt identification in IIR (when THR-empty interrupt is reported vs no interrupt pending) (fable, opus; 2 checks)
+    - fable t23_irq_rda: : reg 0x08 = 0xc2, expected 0xc1
+assert 194 == 193
+    - opus test_thre_interrupt: read 0x008: got 0xc1 expected 0xc2 
+assert 193 == 194
+- gen_r1_fable: Receiver bit sampling: majority vote / glitch filter determines the received data byte (opus, terra; 3 checks)
+    - terra receiver_formats_and_majority: (0, 214)
+assert 0 == 22
+    - opus test_rx_majority_and_abandon: read 0x0: got 0xf expected 0x86 (edge 344)
+assert 15 == 134
+    - opus test_rx_glitch_filter: read 0x0: got 0xc6 expected 0x39 (edge 579)
+assert 198 == 57
+- gen_r2_opus: INTSTAT bit 4 (0x10) unexpectedly set after an abort (fable, opus; 4 checks)
+    - fable t18_abort_samples: reg 0x34: got 0x1a exp 0xa
+assert 26 == 10
+    - fable t19_abort_late_sample: reg 0x34: got 0x19 exp 0x9
+assert 25 == 9
+    - fable t20_abort_hold_pending_misc: reg 0x34: got 0x1a exp 0xa
+assert 26 == 10
+    - opus t19d_abort_cancel_sample: assert (65536 == 65536 and 26 == 10)
 
 ## Dropped designs
 
@@ -58,48 +58,51 @@ none
 
 ## Terra spend
 
-$7.32 counted against the $15 cap, at $2/$10 per 1M tokens in/out (twice the list price): answered requests $7.32; failed requests charged at their worst case $0.00 (0 rows); asks killed before finishing $0.00 (granted, not recorded).
-
-Per run: results/gen/final/gen_r1_fable/terra/testgen_openai-gpt-6.1-terra_20261110-1054 $0.649; results/gen/final/gen_r1_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1045 $0.733; results/gen/final/gen_r2_fable/terra/testgen_openai-gpt-6.1-terra_20261110-1655 $0.722; results/gen/final/gen_r2_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1342 $0.666; results/gen/final/gen_r3_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1912 $0.680; results/gen/probe/gen_r1_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1015 $0.340; results/gen/probe/gen_r1_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1053 $0.323; results/gen/probe/gen_r1_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-0901 $0.336; results/gen/probe/gen_r1_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261110-0944 $0.352; results/gen/probe/gen_r1_opus/v3_p0/testgen_openai-gpt-6.1-terra_20261110-1043 $0.368; results/gen/probe/gen_r2_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1612 $0.338; results/gen/probe/gen_r2_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1653 $0.336; results/gen/probe/gen_r2_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1326 $0.335; results/gen/probe/gen_r2_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1338 $0.343; results/gen/probe/gen_r3_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1953 $0.337; results/gen/probe/gen_r3_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1910 $0.301; results/gen/smoke/final/gen_smoke/terra/testgen_openai-gpt-6.1-terra_20261110-0733 $0.087; results/gen/smoke/probe/gen_smoke/v1_p0/testgen_openai-gpt-6.1-terra_20261110-0732 $0.076
+$11.58 recorded in answers.jsonl files (cap $15, prices $2/$10 per 1M tokens in/out; failed requests are charged at their worst case).
 
 ## Claude usage
 
 Generator calls:
 
-| design | call | model | minutes | input tokens (incl. cache) | output tokens | turns | ok |
-|---|---|---|---|---|---|---|---|
-| gen_r1_opus | 001_gen_initial | claude-opus-5-5 | 29.68 | 3,495,416 | 136,477 | 47 | yes |
-| gen_r1_opus | 002_gen_too_easy | claude-opus-5-5 | 27.06 | 2,098,042 | 91,332 | 35 | yes |
-| gen_r1_fable | 001_gen_initial | claude-fable-5-2 | 90.01 | 0 | 0 | None | TIMEOUT |
-| gen_r1_opus | 003_gen_too_easy | claude-opus-5-5 | 44.73 | 3,972,562 | 133,745 | 46 | yes |
-| gen_r1_fable | 002_gen_disputes | claude-fable-5-2 | 13.58 | 230,607 | 16,851 | 11 | yes |
-| gen_r2_opus | 001_gen_initial | claude-opus-5-5 | 33.85 | 4,256,914 | 181,160 | 44 | yes |
-| gen_r2_opus | 002_gen_disputes | claude-opus-5-5 | 6.57 | 316,928 | 31,036 | 12 | yes |
-| gen_r2_fable | 001_gen_initial | claude-fable-5-2 | 90.01 | 0 | 0 | None | TIMEOUT |
-| gen_r2_fable | 002_gen_gates | claude-fable-5-2 | 62.38 | 9,956,770 | 210,958 | 125 | yes |
-| gen_r2_fable | 003_gen_disputes | claude-fable-5-2 | 28.92 | 1,400,153 | 103,080 | 21 | yes |
-| gen_r3_opus | 001_gen_initial | claude-opus-5-5 | 11.78 | 0 | 0 | None | no |
-| gen_r3_fable | 001_gen_initial | claude-fable-5-2 | 11.78 | 0 | 0 | None | no |
-| gen_r3_opus | 002_gen_initial | claude-opus-5-5 | 30.76 | 3,495,731 | 146,852 | 42 | yes |
-| gen_r3_fable | 002_gen_initial | claude-fable-5-2 | 83.65 | 13,371,367 | 281,406 | 119 | yes |
-| gen_r3_fable | 003_gen_disputes | claude-fable-5-2 | 46.12 | 3,668,556 | 177,648 | 39 | yes |
+| design | call | model | minutes | input tokens (incl. cache) | output tokens | turns | check.sh runs | ok |
+|---|---|---|---|---|---|---|---|---|
+| gen_r1_opus | 001_gen_initial | claude-opus-5-5 | 38.0 | 3696136 | 168841 | 47 | 5 | yes |
+| gen_r1_opus | 002_gen_disputes | claude-opus-5-5 | 10.61 | 245744 | 44354 | 9 | 1 | yes |
+| gen_r1_fable | 001_gen_initial | claude-fable-5-2 | 56.78 | 3572076 | 156431 | 54 | 4 | yes |
+| gen_r1_fable | 002_gen_disputes | claude-fable-5-2 | 13.31 | 275478 | 26607 | 9 | 1 | yes |
+| gen_r1_opus | 003_gen_too_easy | claude-opus-5-5 | 38.64 | 2748916 | 104544 | 45 | 5 | yes |
+| gen_r2_opus | 001_gen_initial | claude-opus-5-5 | 28.85 | 2802926 | 154377 | 36 | 3 | yes |
+| gen_r2_opus | 002_gen_disputes | claude-opus-5-5 | 17.78 | 421439 | 96545 | 12 | 1 | yes |
+| gen_r2_opus | 003_gen_too_easy | claude-opus-5-5 | 24.28 | 2795747 | 115762 | 42 | 3 | yes |
+| gen_r2_fable | 001_gen_initial | claude-fable-5-2 | 79.47 | 9836590 | 241172 | 79 | 6 | yes |
+| gen_r2_fable | 002_gen_disputes | claude-fable-5-2 | 7.63 | 333511 | 18906 | 18 | 1 | yes |
+| gen_r2_opus | 004_gen_too_easy | claude-opus-5-5 | 34.98 | 3980627 | 159440 | 66 | 4 | yes |
+| gen_r2_fable | 003_gen_too_easy | claude-fable-5-2 | 64.69 | 9225181 | 215147 | 133 | 6 | yes |
+| gen_r3_opus | 001_gen_initial | claude-opus-5-5 | 24.35 | 2187610 | 137758 | 28 | 2 | yes |
+| gen_r3_opus | 002_gen_too_easy | claude-opus-5-5 | 24.64 | 3192523 | 117457 | 40 | 3 | yes |
+| gen_r3_opus | 003_gen_disputes | claude-opus-5-5 | 5.78 | 369279 | 21206 | 13 | 1 | yes |
+| gen_r3_fable | 001_gen_initial | claude-fable-5-2 | 80.17 | 9769492 | 252681 | 136 | 15 | yes |
+| gen_r3_opus | 004_gen_too_easy | claude-opus-5-5 | 19.46 | 2773459 | 100120 | 41 | 2 | yes |
+| gen_r3_fable | 002_gen_too_easy | claude-fable-5-2 | 44.97 | 5978691 | 179526 | 99 | 6 | yes |
+| gen_r3_fable | 003_gen_disputes | claude-fable-5-2 | 17.86 | 649578 | 83323 | 15 | 1 | yes |
+| gen_r3_fable | 004_gen_too_easy | claude-fable-5-2 | 44.02 | 5232234 | 175310 | 47 | 4 | yes |
 
-Solver calls (each row is one design and model; every call is in calls.jsonl):
+Solver calls (one row per design and model; every call is in calls.jsonl):
 
 | design | model | calls | failed | minutes mean / max | input tokens mean | output tokens mean |
 |---|---|---|---|---|---|---|
-| gen_r1_fable | claude-fable-5-2 | 8 | 0 | 8.7 / 9.8 | 11,632 | 55,898 |
-| gen_r1_fable | claude-opus-5-5 | 8 | 0 | 7.1 / 7.7 | 11,643 | 48,968 |
-| gen_r1_opus | claude-fable-5-2 | 8 | 0 | 14.5 / 16.8 | 16,116 | 93,702 |
-| gen_r1_opus | claude-opus-5-5 | 8 | 0 | 14.8 / 18.9 | 16,127 | 98,571 |
-| gen_r2_fable | claude-fable-5-2 | 8 | 0 | 9.0 / 11.3 | 14,019 | 57,755 |
-| gen_r2_fable | claude-opus-5-5 | 8 | 0 | 11.0 / 18.3 | 14,030 | 76,303 |
-| gen_r2_opus | claude-fable-5-2 | 8 | 0 | 10.7 / 14.8 | 12,135 | 67,176 |
-| gen_r2_opus | claude-opus-5-5 | 8 | 0 | 14.1 / 18.8 | 12,146 | 95,902 |
-| gen_r3_opus | claude-fable-5-2 | 8 | 0 | 6.5 / 8.1 | 11,780 | 41,661 |
-| gen_r3_opus | claude-opus-5-5 | 8 | 0 | 4.9 / 7.1 | 11,791 | 34,013 |
-
-Other calls (failure grouping): 3, 0.6 minutes.
+| gen_r1_fable | claude-opus-5-5 | 9 | 1 | 12.3 / 30.9 | 10271 | 59452 |
+| gen_r1_fable | claude-fable-5-2 | 10 | 2 | 14.1 / 30.9 | 9244 | 50205 |
+| gen_r1_opus | claude-opus-5-5 | 10 | 2 | 16.7 / 20.0 | 10159 | 84396 |
+| gen_r1_opus | claude-fable-5-2 | 8 | 0 | 16.3 / 18.0 | 12699 | 102993 |
+| gen_r2_opus | claude-fable-5-2 | 8 | 0 | 16.2 / 19.0 | 45808 | 101656 |
+| gen_r2_opus | claude-opus-5-5 | 10 | 2 | 17.5 / 20.0 | 29109 | 92020 |
+| gen_r2_fable | claude-fable-5-2 | 8 | 0 | 11.5 / 12.9 | 18039 | 74510 |
+| gen_r2_fable | claude-opus-5-5 | 8 | 0 | 9.6 / 12.4 | 18039 | 66209 |
+| gen_r3_opus | claude-opus-5-5 | 8 | 0 | 7.6 / 10.0 | 18546 | 53863 |
+| gen_r3_opus | claude-fable-5-2 | 8 | 0 | 8.9 / 10.9 | 18546 | 58810 |
+| gen_r3_fable | claude-opus-5-5 | 8 | 0 | 7.7 / 9.0 | 16662 | 55384 |
+| gen_r3_fable | claude-fable-5-2 | 8 | 0 | 9.3 / 11.3 | 16662 | 62765 |
 
 Plan usage-limit waits: 0 of 8.
 
@@ -108,24 +111,15 @@ Plan usage-limit waits: 0 of 8.
 Generator (cwd = the sandbox, prompt on stdin):
 
 ```
-caffeinate -i /Users/swarchisk./.local/bin/claude -p --model <claude-opus-5-5|claude-fable-5-2> --effort xhigh --restricted --tools Read,Write,Edit,Bash --allowedTools 'Bash(./check.sh),Read,Write,Edit' --disallowedTools 'Write(//<sandbox>/check.sh),Edit(//<sandbox>/check.sh),Write(//<sandbox>/TASK.md),Edit(//<sandbox>/TASK.md)' --settings '{"autoMemoryEnabled": false}' --permission-mode dontAsk --strict-mcp-config --disable-slash-commands --no-session-persistence --output-format json
+caffeinate -i claude -p --model <opus|fable> --effort xhigh --restricted --tools Read,Write,Edit,Bash --allowedTools 'Bash(./check.sh),Read,Write,Edit' --disallowedTools 'Bash(git:*),Write(./check.sh),Edit(./check.sh),Write(./TASK.md),Edit(./TASK.md)' --permission-mode dontAsk --strict-mcp-config --disable-slash-commands --no-session-persistence --output-format stream-json --verbose
 ```
 
 Solver (cwd = an empty folder, prompt from run_testgen.build_prompt on stdin):
 
 ```
-caffeinate -i /Users/swarchisk./.local/bin/claude -p --model <model> --effort medium --restricted --tools '' --system-prompt 'You are an expert digital design and verification engineer.' --settings '{"autoMemoryEnabled": false}' --permission-mode dontAsk --strict-mcp-config --disable-slash-commands --no-session-persistence --output-format json
+caffeinate -i claude -p --model <opus|fable> --effort medium --restricted --tools '' --system-prompt 'You are an expert digital design and verification engineer.' --permission-mode dontAsk --strict-mcp-config --disable-slash-commands --no-session-persistence --output-format json
 ```
 
-Both run with a clean environment: HOME, USER, LOGNAME, TMPDIR, LANG, SHELL, PATH, CLAUDE_CODE_DISABLE_AUTO_MEMORY=1, CLAUDE_CODE_NO_MODEL_FALLBACK=1, CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK=1; generators also BASH_DEFAULT_TIMEOUT_MS=BASH_MAX_TIMEOUT_MS=1500000 and CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1. Generator check.sh runs use 6 parallel simulations, the runner's gates 8.
+Both run with a clean environment (HOME, USER, LOGNAME, TMPDIR, LANG, SHELL, PATH); generators also get BASH_DEFAULT_TIMEOUT_MS=BASH_MAX_TIMEOUT_MS=1500000 (check.sh can take 20 minutes) and CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1. `--model opus` resolved to claude-opus-5-5 and `--model fable` to claude-fable-5-2 (checked on every call from modelUsage; a mismatch stops the run). Call minutes are wall-clock time and include any time the Mac was asleep.
 
-Changes from RUN_OVERNIGHT.md, all found in the smoke test or before it:
-- `--model fable` resolves to claude-fable-5-1 in this Claude Code version (2.1.301); `--model claude-fable-5-2` reaches Fable 5.2, so it is used, and every call's modelUsage is checked (the run stops on a mismatch).
-- Sandboxes are in /Users/Shared/rtl-env-gen/sandboxes (experiments/gen_designs/sandboxes links there): Claude Code always asks before writing under /Users/swarchisk./ (trailing dot), and in -p mode that is a denial, so a generator in the repo could not write files.
-- `--allowedTools` also lists Read,Write,Edit (dontAsk otherwise denies every write); `--restricted` keeps them inside the sandbox. check.sh and TASK.md are denied to Write/Edit and carry the macOS uchg flag.
-- The installed RTL is designs/<seed>/<top>.v (build_tasks.py reads <top>.v), copied from <seed>.v.
-- A probe is repeated after a SPEC DISPUTES retry, so the too-easy decision uses the current design.
-- Solver calls time out after 40 minutes, not 20 (the same deadline Terra's requests get in llm.py): the smoke test's Fable suite took 16.3 minutes at medium effort (100k output tokens), so 20 would have cut many Fable suites on larger designs. A solver call that times out gets one more try.
-- Each sandbox's examples/ also has diff_format.md, a reference of every diff.json field the checker reads (TASK.md asks for phases, rules and timeouts, which examples/diff.json does not show; the smoke-test generator could not find the phases format).
-- The gate's self-check also fails when a compared output is X or Z (TASK.md bans behavior that depends on undefined values).
-- Solvers see, besides SYSTEM and the prompt: Claude Code's one-line SDK identity before SYSTEM, the account email, and a short environment block (cwd, platform, date).
+Changes from RUN_OVERNIGHT.md: see DEVIATIONS in experiments/gen_designs/NOTES.md.

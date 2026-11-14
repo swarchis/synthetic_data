@@ -1,0 +1,26 @@
+{
+  "task_id": "t_bd5862a25a",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      592,
+      593
+    ],
+    "removed": "    assign bdtr  = {ois, bkm, ossi, moe, aoe, bksel, bkp, bke, dtg};\n    assign ctrl2 = {pair, ccus, ccpc};\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

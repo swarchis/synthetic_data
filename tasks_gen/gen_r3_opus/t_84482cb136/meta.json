@@ -1,0 +1,44 @@
+{
+  "task_id": "t_84482cb136",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "delete_stmt",
+      "line": 84,
+      "before": "sync1  <= din;",
+      "after": "(line deleted)"
+    },
+    {
+      "type": "compare_flip",
+      "line": 192,
+      "before": "wire       m_trig   = (sms == 3'b110);",
+      "after": "wire       m_trig   = (sms != 3'b110);"
+    },
+    {
+      "type": "logic_flip",
+      "line": 372,
+      "before": "assign uif_set = ~udis & (last | (reinit & ~urs));",
+      "after": "assign uif_set = ~udis | (last | (reinit & ~urs));"
+    },
+    {
+      "type": "signal_swap",
+      "line": 1051,
+      "before": "wire [3:0] clr_ccif  = {4{wr_sr}} & PWDATA[4:1];",
+      "after": "wire [3:0] clr_ccif  = {4{moe}} & PWDATA[4:1];"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

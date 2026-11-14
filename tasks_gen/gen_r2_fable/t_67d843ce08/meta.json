@@ -1,0 +1,26 @@
+{
+  "task_id": "t_67d843ce08",
+  "task_type": "bugfix",
+  "label": "const_change",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "const_change",
+    "line": 780,
+    "before": "2'd3:    abyte = addr[31:24];",
+    "after": "2'd3:    abyte = addr[31:25];"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,28 @@
+[
+ {
+  "task_id": "gen_r1_fable#0",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_rx_majority_and_abandon",
+   "test_rx_glitch_filter",
+   "test_overrun"
+  ],
+  "failures": [
+   {
+    "test": "test_rx_majority_and_abandon",
+    "message": "read 0x0: got 0xf expected 0x86 (edge 344)\nassert 15 == 134",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_6axctn7n/test_dut.py\", line 778, in test_rx_majority_and_abandon\n    await rx_frame_check(tb, lv, 0, 0x86)\n  File \"/tmp/gf_6axctn7n/test_dut.py\", line 757, in rx_frame_check\n    await expect(tb, RBR, exp)\n  File \"/tmp/gf_6axctn7n/test_dut.py\", line 137, in expect\n    assert v == exp, f\"{msg} read {hex(addr)}: got {hex(v)} expected {hex(exp)} (edge {tb.edge})\"\nAssertionError:  read 0x0: got 0xf expected 0x86 (edge 344)\nassert 15 == 134"
+   },
+   {
+    "test": "test_rx_glitch_filter",
+    "message": "read 0x0: got 0xc6 expected 0x39 (edge 579)\nassert 198 == 57",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_6axctn7n/test_dut.py\", line 825, in test_rx_glitch_filter\n    await rx_frame_check(tb, lv, 0, ch ^ 0xFF)\n  File \"/tmp/gf_6axctn7n/test_dut.py\", line 757, in rx_frame_check\n    await expect(tb, RBR, exp)\n  File \"/tmp/gf_6axctn7n/test_dut.py\", line 137, in expect\n    assert v == exp, f\"{msg} read {hex(addr)}: got {hex(v)} expected {hex(exp)} (edge {tb.edge})\"\nAssertionError:  read 0x0: got 0xc6 expected 0x39 (edge 579)\nassert 198 == 57"
+   },
+   {
+    "test": "test_overrun",
+    "message": "read 0x8: got 0xc1 expected 0xc6 (edge 2746)\nassert 193 == 198",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_6axctn7n/test_dut.py\", line 942, in test_overrun\n    await expect(tb, IIR, 0xC6)\n  File \"/tmp/gf_6axctn7n/test_dut.py\", line 137, in expect\n    assert v == exp, f\"{msg} read {hex(addr)}: got {hex(v)} expected {hex(exp)} (edge {tb.edge})\"\nAssertionError:  read 0x8: got 0xc1 expected 0xc6 (edge 2746)\nassert 193 == 198"
+   }
+  ]
+ }
+]

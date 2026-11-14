@@ -1,0 +1,27 @@
+Bash: ls -la && ls -la references examples 2>/dev/null && cat check.sh
+Bash: cat TASK.md && echo ---- && cat examples/diff_format.md && echo ---- && cat examples/diff.json && echo ---- && cat examp
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/references/uart_spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/references/i2c_spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/references/ac97_spec.md
+Bash: ls -la /Users/mac/Downloads/rtl-env/scripts /Users/mac/Downloads/rtl-env/experiments/gen_designs/gate 2>&1 | head -50
+Bash: which iverilog vvp verilator yosys python3 docker; python3 -c "import cocotb; print(cocotb.__version__)" 2>&1 | tail -1
+Bash: ls /usr/local/bin /opt/homebrew/bin 2>/dev/null | grep -iE "iverilog|vvp|verilator|yosys|python|docker"
+Bash: iverilog -V 2>&1 | head -2
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/gen_r3_opus.v
+Bash: wc -l gen_r3_opus.v
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/spec.md
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/diff.json
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/meta.json
+Bash: ./check.sh 2>&1 | tail -80
+Bash: for l in 197 270 273 438 485 680; do sed -n "${l}p" gen_r3_opus.v | sed "s/^/L$l: /"; done
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/gen_r3_opus.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_opus/meta.json
+Bash: ./check.sh 2>&1 | tail -40
+Bash: grep -n -i -E "\b(about|shortly|soon|may|might|typically|usually|approximately|eventually|some|later|immediately|quickly

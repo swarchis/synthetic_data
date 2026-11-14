@@ -1,0 +1,27 @@
+gates for gen_r2_opus (top gen_spiflash)
+[PASS] rules (files, ports, Verilog-2005 subset, size)
+[PASS] Icarus compile (iverilog -g2005 -Wall)
+[PASS] Verilator lint (errors fail; warnings listed)
+[PASS] Yosys synthesis (synth, check -assert, no latches or tristates)
+[PASS] golden vs golden differential check under diff.json (X/Z outputs fail)
+    pass in 8s, runs passed: 8
+    predicted build time: 318 checks (189 single bugs, up to 60 multi-bug, 69 holes) x at most 8s each / 8 in parallel = at most about 300s (caught bugs usually stop early, so typically much less), plus 30s for every bug that hangs (per-check limit); 1170s left of the 20 minutes
+[PASS] build_tasks.py (bugs injected, caught by the differential check)
+    built in 72s
+    single bugs: 189 made, 180 caught, 9 survived, 0 hung, 0 did not compile
+    caught bugs: 180 (need 40); bug tasks kept (bugfix + multibug, the pool hidden bugs are drawn from): 110 (need 40)
+    caught bug tasks by type: arith_flip 10, compare_flip 10, const_change 10, delete_stmt 10, drop_not 10, hole_always 4, hole_assign 4, hole_assign_group 4, hole_case_item 4, hole_module 1, hole_submodule 3, hole_submodule_pair 3, invert_if 10, logic_flip 10, multi2 10, multi3 10, multi4 10, signal_swap 10
+    survivors by bug type (9 single bugs the check did not catch; each is harmless or a blind spot of diff.json):
+      delete_stmt      4: L48, L308, L315, L483
+      const_change     3: L316, L454, L593
+      signal_swap      2: L212, L275
+        e.g. delete_stmt L48: mem  <= 64'd0; -> (line deleted)
+        e.g. delete_stmt L308: sh       <= 32'd0; -> (line deleted)
+        e.g. const_change L316: sm       <= 1'b0; -> sm       <= 1'b1;
+        e.g. const_change L454: sh     <= 32'd0; -> sh     <= 32'd1;
+        e.g. signal_swap L212: wire smp_now  = in_shift & tick & (seg == SG_DAT)  -> wire smp_now  = busy & tick & (seg == SG_DAT) & is
+        e.g. signal_swap L275: assign rx_push = pushing & (~abort); -> assign rx_push = pushing & (~ev_tmo);
+    removed logic that changed nothing (2): L68 default: lvl <= lvl;; L521 default: begin
+total 83s
+
+RESULT: PASS

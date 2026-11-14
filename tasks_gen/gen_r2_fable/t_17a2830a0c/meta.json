@@ -1,0 +1,25 @@
+{
+  "task_id": "t_17a2830a0c",
+  "task_type": "bugfix",
+  "label": "compare_flip",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "compare_flip",
+    "line": 762,
+    "before": "wire ev_block     = boundary && (nxt == N_DATA) && !data_ok;",
+    "after": "wire ev_block     = boundary && (nxt != N_DATA) && !data_ok;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

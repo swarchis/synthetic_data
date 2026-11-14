@@ -49,308 +49,410 @@ Rules:
 
 ## Specification
 
-# gen_timer: 32-bit general-purpose timer with four capture/compare channels, APB interface
+# gen_timer: 32-bit general-purpose timer with slave mode controller, four capture/compare channels, complementary outputs with dead time and break input, APB interface
 
-A microcontroller-style timer. A 32-bit counter, clocked through a 16-bit prescaler, counts up, down or center-aligned (up then down), turning around or wrapping at 0 and at an auto-reload value. Counter wraps produce update events, optionally only every N-th wrap (repetition counter); update events load the preloaded (shadow) copies of the prescaler, auto-reload and compare registers. Four capture/compare channels each either capture the counter on selected edges of a filtered input pin, or compare the counter with a value to drive an output pin (set, clear or toggle on match, forced levels, two PWM modes). There are also a one-pulse mode, a slave mode controller that lets an input pin reset, gate or start the counter, software event generation, write-1-to-clear status flags with overcapture detection, and an interrupt output. Software controls it through an APB3 slave port.
+A general-purpose timer of the kind found in microcontrollers. A 32-bit counter, clocked through a 16-bit prescaler, counts up, down, or up and down (center-aligned) between 0 and an auto-reload value. A slave mode controller can take the prescaler's input from a trigger pin (gated or external clock mode) or from a quadrature encoder on pins 0 and 1, and can restart the counter or start it on a trigger edge. A repetition counter makes overflows and underflows cause an update event only once every (RCR + 1) of them, with RCR itself preloaded. The prescaler value is always buffered, and the auto-reload and compare values can be: a buffered value that software writes is copied into the active register at the next update event; software can also force an update. In one-pulse mode the counter stops itself at the overflow or underflow that completes the repetition count. Each of the four channels works either as an output compare / PWM generator (with an optional clear of its output reference from the trigger input), or as an input capture unit that copies the counter into a register on selected edges of a synchronized, digitally filtered `cap_i` pin, with an optional capture prescaler and an optional counter restart on each capture. The output enables and output modes can be preloaded and applied together at a commutation (COM) event. The channels drive `pwm_o` through an output stage that can pair two channels into a complementary output with dead time. A break (from a selectable, filtered input pin, or from software) clears the main output enable, which switches every pin to its off-state level; software, or with automatic output enable the next update event, sets it again, and an optional break latch blocks this until the break flag is cleared. Status flags (write 1 to clear) with overcapture, encoder transition-error, commutation and break flags, and per-source interrupt enables, drive one interrupt output. Software controls the block through an APB3 slave port.
 
-The file `gen_r3_opus.v` contains these modules: `gen_timer` (top: APB registers, flags, interrupt, slave mode controller), `gtm_timebase` (prescaler, counter, repetition counter, update events), `gtm_channel` (one capture/compare channel; four instances), `gtm_sync2` (two-flop synchronizer) and `gtm_filter` (input filter). Tests use only the top-level ports.
-
-## Ports (gen_timer)
-
-| Port | Dir | Width | Meaning |
-|---|---|---|---|
-| PCLK | in | 1 | Clock. Every register changes only on rising edges of PCLK, except when PRESETn falls. |
-| PRESETn | in | 1 | Reset, active low, **asynchronous**: while PRESETn = 0 every register holds its reset value (see "Reset state"). |
-| PSEL, PENABLE, PWRITE | in | 1 each | APB control. |
-| PADDR | in | 32 | Address. Only bits [11:2] are decoded. |
-| PWDATA | in | 32 | Write data. |
-| PRDATA | out | 32 | Read data (see "APB writes and reads"). |
-| PREADY | out | 1 | Always 1. |
-| cap_i | in | 4 | Channel input pins; bit i belongs to channel i. Asynchronous to PCLK. |
-| pwm_o | out | 4 | Channel output pins; bit i belongs to channel i (see "Output compare and PWM"). |
-| IRQ | out | 1 | Interrupt request, active high (see "Flags and interrupt"). |
-
-There is no PSLVERR: no access reports an error.
+The file `gen_r3_opus.v` contains these modules: `gen_timer` (top: APB decoding, register read-back, CCER, IER, the UIF, TIF and TERR flags, interrupt output), `gtm_timebase` (CTRL, CNT, PSC, ARR and RCR registers, prescaler, counter, direction, repetition counter, update event, sample counter), `gtm_slave` (SMCR register, trigger input, slave modes, encoder interface, output reference clear latch), `gtm_brk` (BDTR and CTRL2 registers, break, main output enable, COM event, the COMIF and BIF flags), `gtm_infilt` (one per `cap_i` pin: synchronizer, digital filter, edge detector), `gtm_channel` (one per channel: mode register, compare/capture register and its active copy, active output mode, output reference, capture prescaler, channel flags) and `gtm_outstage` (one per channel pair: active output enables, dead-time unit, pin values). Tests use only the top-level ports.
 
 ## Conventions
 
-- "Edge" means a rising edge of PCLK. A rule "at an edge, X takes Y" uses the values that registers, fields and input pins have **before** that edge (in the clock cycle that the edge ends); X shows its new value after the edge. This holds for every rule in this document unless a rule says otherwise.
-- "An APB write to R at an edge" means that edge ends the access cycle of a write transfer to register R.
-- Counter arithmetic is modulo 2^32 (0xFFFFFFFF + 1 = 0 and 0 - 1 = 0xFFFFFFFF). All comparisons are unsigned.
-- Channel fields are written with the channel number: CCSi is the CCS field of channel i, and so on.
-- `pwm_o` and `PRDATA` are combinational from register values (and, for PRDATA, from PSEL, PWRITE and PADDR). `IRQ` is a register.
+- An **edge** is a rising edge of PCLK. A **cycle** is the time between two consecutive edges. The cycle *ends at* the later edge; the cycle after an edge *begins at* that edge.
+- Every register changes only on edges (or asynchronously at reset). Unless a rule says otherwise, the value a register takes on an edge is computed from the values that registers and inputs have in the cycle that ends at that edge, called the values **before the edge**. A value written on an edge (by APB or by hardware) is first seen by any rule in the cycle after that edge.
+- A quantity said to hold "in a cycle" (for example TRL, a pin edge, a tick, a break) is computed from the register and input values of that cycle; an effect it has "on its edge" happens on the edge that ends that cycle.
+- "A write to X" is an APB write transfer to register X. It takes effect on the edge that ends its access cycle (see "APB writes and reads"); "the cycle of the write" is that access cycle. A **UG write** is a write to EGR with PWDATA[0] = 1; a **TG write** is a write to EGR with PWDATA[5] = 1; a **COMG write** is a write to EGR with PWDATA[6] = 1; a **BG write** is a write to EGR with PWDATA[7] = 1. One EGR write can be several of these.
+- Channels are numbered n = 0 to 3, pins p = 0 to 3, and pairs k = 0 and 1. All comparisons of counter and register values are unsigned.
+
+## Ports
+
+| Port | Dir | Width | Meaning |
+|---|---|---|---|
+| PCLK | in | 1 | Clock. All logic changes on its rising edge. |
+| PRESETn | in | 1 | Reset, active low, **asynchronous**: while PRESETn = 0, every register holds its reset value. |
+| PSEL, PENABLE, PWRITE | in | 1 each | APB control. |
+| PADDR | in | 32 | APB address. Only bits [11:2] are decoded. |
+| PWDATA | in | 32 | APB write data. |
+| PRDATA | out | 32 | APB read data, combinational (see "APB writes and reads"). |
+| PREADY | out | 1 | Always 1. |
+| cap_i | in | 4 | Capture / trigger / encoder / break input pins; bit p is pin p. Asynchronous to PCLK. |
+| pwm_o | out | 4 | Output pins; bit n is pin n (see "Output stage"). |
+| IRQ | out | 1 | Interrupt request, active high, a register (see "Interrupt"). |
 
 ## APB writes and reads
 
-- **Access cycle:** a cycle with PSEL = 1 and PENABLE = 1. PREADY is always 1, so every transfer ends with its first access cycle.
-- **Writes:** at an edge that ends an access cycle with PWRITE = 1, the register selected by PADDR[11:2] takes PWDATA as described for that register. PADDR[31:12] and PADDR[1:0] are ignored: the register map repeats every 4 KB, and an address that is not a multiple of 4 selects the word that contains it. Writes to the unmapped offsets 0x040 to 0xFFC, writes to STAT, and the reserved bits of any write are ignored.
-- **Reads:** while PSEL = 1 and PWRITE = 0 (in both the setup and the access cycle of a read transfer), PRDATA shows the current value of the register selected by PADDR[11:2], zero-extended to 32 bits. Reserved bits read 0. EGR and the unmapped offsets 0x040 to 0xFFC read 0. While PSEL = 0 or PWRITE = 1, PRDATA is 0. The bus master samples PRDATA at the edge that ends the access cycle, so a read returns the register value from before that edge.
-- **Read side effect:** an access cycle of a read transfer to CCRi while CCSi = 1 (capture mode) clears CCIFi at the edge that ends it (see "Flags and interrupt"). No other read has a side effect.
+- An **access cycle** is a cycle with PSEL = 1 and PENABLE = 1. PREADY is always 1, so every transfer completes in its access cycle; there are no wait states and no error response.
+- **Writes:** in an access cycle with PWRITE = 1, the register selected by PADDR[11:2] takes the low bits of PWDATA (as wide as the register) on the edge that ends the cycle. Reserved bits ignore the written data. Writes to unmapped offsets do nothing. Register-specific write behavior (write-1-to-clear SR, write-only EGR, the CEN and DIR bits of CTRL, the MOE bit of BDTR, CCRn in capture mode) is given in the register's section.
+- **Reads:** PRDATA is combinational. In every cycle, not only in read transfers, it shows the current value of the register selected by PADDR[11:2], zero-extended to 32 bits, with reserved bits as 0. EGR and unmapped offsets read as 0.
+- **Read side effect:** a read transfer (access cycle with PWRITE = 0) of CCRn while CCS = 1 in CCMRn clears CC*n*IF (see "Status flags"). No other read has a side effect, and a cycle with PSEL = 1, PENABLE = 0 never has one.
+- **Address decode:** PADDR[31:12] and PADDR[1:0] are ignored. So the register block repeats every 0x1000 bytes, and an address that is not a multiple of 4 selects the word that contains it. Offsets 0x050 to 0xFFC are unmapped.
 
 ## Register map
 
 | Offset | Name | Width | Access | Reset | Meaning |
 |---|---|---|---|---|---|
-| 0x00 | CTRL | 7 | RW | 0x00000000 | Counter control. |
-| 0x04 | SMCR | 6 | RW | 0x00000000 | Slave mode control. |
-| 0x08 | IER | 10 | RW | 0x00000000 | Interrupt enables. |
-| 0x0C | SR | 10 | R, W1C | 0x00000000 | Status flags. |
-| 0x10 | EGR | 10 | W | reads 0 | Event generation. |
-| 0x14 | CCMR | 32 | RW | 0x00000000 | Channel modes, one byte per channel. |
-| 0x18 | CCER | 15 | RW | 0x00000000 | Channel enables and polarities, one nibble per channel. |
-| 0x1C | CNT | 32 | RW | 0x00000000 | Counter. |
-| 0x20 | PSC | 16 | RW | 0x00000000 | Prescaler (preload). |
-| 0x24 | ARR | 32 | RW | 0xFFFFFFFF | Auto-reload (preload). |
-| 0x28 | RCR | 8 | RW | 0x00000000 | Repetition count. |
-| 0x2C | CCR0 | 32 | RW (R in capture mode) | 0x00000000 | Channel 0 capture/compare value. |
-| 0x30 | CCR1 | 32 | RW (R in capture mode) | 0x00000000 | Channel 1 capture/compare value. |
-| 0x34 | CCR2 | 32 | RW (R in capture mode) | 0x00000000 | Channel 2 capture/compare value. |
-| 0x38 | CCR3 | 32 | RW (R in capture mode) | 0x00000000 | Channel 3 capture/compare value. |
-| 0x3C | STAT | 9 | R | 0x00000000 | Live input, output and direction status. |
+| 0x00 | CTRL | 10 | RW | 0x000 | Control: counter enable, update control, one-pulse, direction, counting mode, preload enable, sample rate. |
+| 0x04 | IER | 9 | RW | 0x000 | Interrupt enables. |
+| 0x08 | SR | 13 | R, W1C | 0x0000 | Status flags. Writing 1 to a flag clears it; writing 0 has no effect. |
+| 0x0C | EGR | 8 | W | (none) | Event generation. Write-only, no storage: each 1 bit written starts an event on the write's edge. Reads return 0. |
+| 0x10, 0x14, 0x18, 0x1C | CCMR0 to CCMR3 | 14 | RW | 0x0000 | Mode of channel 0 to 3 (CCMRn at 0x10 + 4n). |
+| 0x20 | CCER | 16 | RW | 0x0000 | Per channel: enable, polarity / edge select, 4 bits per channel. |
+| 0x24 | CNT | 32 | RW | 0x00000000 | The counter. Reads return the current count; a write loads it. |
+| 0x28 | PSC | 16 | RW | 0x0000 | Prescaler preload value. |
+| 0x2C | ARR | 32 | RW | 0xFFFFFFFF | Auto-reload preload value. |
+| 0x30, 0x34, 0x38, 0x3C | CCR0 to CCR3 | 32 | RW / R | 0x00000000 | Channel n compare value (output mode, RW) or last captured counter value (capture mode, read-only). CCRn is at 0x30 + 4n. |
+| 0x40 | RCR | 8 | RW | 0x00 | Repetition counter preload value (see "Repetition counter"). |
+| 0x44 | SMCR | 6 | RW | 0x00 | Slave mode control: slave mode, trigger source, trigger polarity. |
+| 0x48 | BDTR | 20 | RW | 0x00000 | Break and dead time: dead-time length, break enable / polarity / source, automatic and main output enable, break latch, off-state levels. |
+| 0x4C | CTRL2 | 4 | RW | 0x0 | Output control: preload of output control, COM source, complementary pair modes. |
 
-### CTRL (0x00)
+All registers reset to 0 except ARR (0xFFFFFFFF). Bits not listed below are reserved.
+
+**CTRL (0x00)**
 
 | Bits | Name | Meaning |
 |---|---|---|
-| 0 | CEN | Counter enable. Besides software, set by a trigger in trigger mode and cleared by an update event in one-pulse mode. |
-| 1 | UDIS | Update disable: 1 = no update events are generated (see "Repetition counter and update events"). |
-| 2 | URS | Update request source: 1 = a re-initialization does not set UIF. |
+| 0 | CEN | Counter enable. Also set by hardware in trigger mode and cleared by hardware in one-pulse mode (see "One-pulse mode"). |
+| 1 | UDIS | Update disable: 1 = no update events. |
+| 2 | URS | Update request source: 1 = an update event caused by a reinitialization does not set UIF. |
 | 3 | OPM | One-pulse mode. |
-| 5:4 | MODE | 00 up, 01 down, 10 center-aligned with updates at both turns, 11 center-aligned with updates at the bottom turn only. |
-| 6 | ARPE | Auto-reload preload enable. |
-| 31:7 | | Reserved. |
+| 4 | DIR | Count direction: 0 = up, 1 = down. Written only under the conditions in "Direction". |
+| 6:5 | CMS | Counting mode: 00 = edge-aligned; 01, 10, 11 = center-aligned modes 1, 2, 3. |
+| 7 | ARPE | Auto-reload preload enable. |
+| 9:8 | CKD | Sample rate: sample edges (used by the capture filters and the dead-time units) every 1, 2, 4 or 8 cycles for CKD = 0, 1, 2, 3 (see "Capture input pins"). |
 
-A write stores PWDATA[6:0] in these fields, except that CEN follows the priority in "One-pulse mode" and "Slave mode controller".
+**IER (0x04):** bit 0 UIE (update interrupt enable); bit n + 1 CC*n*IE (channel n interrupt enable): bit 1 = CC0IE, bit 2 = CC1IE, bit 3 = CC2IE, bit 4 = CC3IE; bit 5 TIE (trigger interrupt enable); bit 6 TERRIE (transition error interrupt enable); bit 7 COMIE (COM interrupt enable); bit 8 BIE (break interrupt enable).
 
-### SMCR (0x04)
+**SR (0x08):** bit 0 UIF (update flag); bit n + 1 CC*n*IF (channel n flag: bits 1 to 4); bit 5 TIF (trigger flag); bit 6 TERR (encoder transition error flag); bit 7 COMIF (COM flag); bit 8 BIF (break flag); bit n + 9 CC*n*OF (channel n overcapture flag: bits 9 to 12).
 
-| Bits | Name | Meaning |
-|---|---|---|
-| 1:0 | SMS | Slave mode: 00 off, 01 reset mode, 10 gated mode, 11 trigger mode. |
-| 3:2 | | Reserved. |
-| 5:4 | TS | Trigger source: the channel (0 to 3) whose input path drives the trigger. |
-| 31:6 | | Reserved. |
+**EGR (0x0C):** bit 0 UG (generate an update); bit n + 1 CC*n*G (generate a channel n event: bits 1 to 4); bit 5 TG (generate a trigger); bit 6 COMG (generate a COM event); bit 7 BG (generate a break).
 
-### IER (0x08), SR (0x0C), EGR (0x10)
-
-These three share one bit layout:
-
-| Bit | IER | SR | EGR |
-|---|---|---|---|
-| 0 to 3 | CCIEi: enable CCIFi | CCIFi: channel i capture/compare flag | CCGi: channel i capture/compare event |
-| 4 to 7 | COIEi (bit 4 + i): enable CCOFi | CCOFi (bit 4 + i): channel i overcapture flag | (ignored) |
-| 8 | UIE: enable UIF | UIF: update flag | UG: update generation (re-initialization) |
-| 9 | TIE: enable TIF | TIF: trigger flag | TG: trigger generation |
-| 31:10 | reserved | reserved | ignored |
-
-- **IER** stores PWDATA[9:0].
-- **SR** is write-1-to-clear: a write with bit k = 1 clears flag k at that edge, unless the flag is set at the same edge (see "Flags and interrupt"); bits written as 0 leave their flags unchanged.
-- **EGR** stores nothing and reads 0. A write with a bit = 1 generates that event at the edge of the write: UG causes a re-initialization ("Re-initialization"), TG a trigger event ("Slave mode controller"), CCGi a channel event ("Input capture", "Output compare and PWM"). Several bits in one write generate all those events at the same edge.
-
-### CCMR (0x14)
-
-Channel i uses bits [8i+7:8i]. All 32 bits are stored and read back. Bit 0 of a channel's byte, CCSi, selects its mode (0 = compare, 1 = capture) and decides what bits 1 to 4 mean. Bit numbers below are within the channel's byte:
-
-| Field | Bits | Used when | Meaning |
-|---|---|---|---|
-| CCS | 0 | always | Mode select: 0 compare mode, 1 capture mode. |
-| OCPE | 1 | CCS = 0 | Compare preload enable. |
-| OCM | 4:2 | CCS = 0 | Output compare mode. |
-| ICPSC | 2:1 | CCS = 1 | Capture prescaler. |
-| ICF | 7:4 | always | Input filter setting. |
-
-The fields overlap: in compare mode bit 1 is OCPE and bits 4:2 are OCM; in capture mode the same bits 2:1 are ICPSC and bit 3 has no effect. The input path of every channel runs in both modes and always takes ICF from bits 7:4, so in compare mode bit 4 is both OCM[2] and ICF[0].
-
-### CCER (0x18)
-
-Channel i uses bits [4i+3:4i]:
-
-| Bit | Name | Compare mode (CCS = 0) | Capture mode (CCS = 1) |
-|---|---|---|---|
-| 4i | CCEi | Output enable. | Capture enable. |
-| 4i + 1 | CCPi | Output polarity: 1 = inverted. | Edge select (with CCNPi). |
-| 4i + 2 | CCNPi | No effect on the output. | Edge select (with CCPi). |
-| 4i + 3 | | Reserved. | Reserved. |
-
-Bits 31:15 are reserved. CCPi and CCNPi also select the edge for the channel's input path in compare mode, which matters when the channel is the trigger source (see "Channel input path").
-
-### CNT (0x1C), PSC (0x20), ARR (0x24), RCR (0x28)
-
-- **CNT** reads the counter. A write loads PWDATA into it, with the priority given in "Counter".
-- **PSC** stores PWDATA[15:0]. It only takes effect when it is copied to the active prescaler at an update event.
-- **ARR** stores PWDATA. It takes effect as described in "Auto-reload value".
-- **RCR** stores PWDATA[7:0]. It only takes effect when it is copied to the repetition counter.
-
-Reads return the stored register, not the active copies.
-
-### CCR0 to CCR3 (0x2C to 0x38)
-
-In compare mode (CCSi = 0 before the edge), a write stores PWDATA in CCRi. In capture mode (CCSi = 1 before the edge), writes are ignored; CCRi is loaded only by captures. A read returns CCRi (in compare mode this is the written value, not the compare shadow).
-
-### STAT (0x3C)
+**CCMRn (0x10 + 4n)**
 
 | Bits | Name | Meaning |
 |---|---|---|
-| 3:0 | TIi (bit i) | Filtered input level of channel i (see "Channel input path"). |
-| 7:4 | OCREFi (bit 4 + i) | Output reference of channel i (see "Output compare and PWM"). |
-| 8 | DIR | Counting direction: 0 up, 1 down (see "Counting modes"). |
-| 31:9 | | Reserved. |
+| 0 | CCS | Channel mode: 0 = output compare, 1 = input capture. |
+| 1 | ICSEL | Capture source pin: 0 = pin n, 1 = pin n XOR 1. |
+| 2 | CRST | Counter reset on capture (see "Input capture"). |
+| 3 | OCPE | Compare value preload enable. |
+| 6:4 | OCM | Output compare mode, as written (the mode used is the output mode in use, see "Output control preload and COM event"). |
+| 7 | OCCE | Output reference clear enable (see "Output compare and PWM"). |
+| 11:8 | ICF | Filter length of **pin n** (see "Capture input pins"). |
+| 13:12 | ICPSC | Capture prescaler setting: event counter threshold 0, 1, 3 or 7 for ICPSC = 0, 1, 2, 3 (see "Input capture"). |
 
-## Time base
+All CCMRn fields are stored and read back in both channel modes.
 
-The time base holds, besides CNT and the registers above, these registers that are not readable: the **active prescaler** (16 bits, reset 0), the **prescaler counter** (16 bits, reset 0), the **auto-reload shadow** (32 bits, reset 0xFFFFFFFF), the **repetition counter** (8 bits, reset 0) and the **step marker** (1 bit, reset 0), plus the direction flag DIR shown in STAT.
+**CCER (0x20):** for each channel n, bit 4n is CC*n*E, bit 4n + 1 is CC*n*P, bit 4n + 2 is CC*n*NP, and bit 4n + 3 is reserved (reads 0).
+- CC*n*E: as an output enable it reaches the output stage through the output control preload (see "Output control preload and COM event" and "Output stage"); in capture mode it enables input events directly (see "Input capture").
+- CC*n*P: the polarity of pin n in the output stage, and the edge select of channel n in capture mode. CC0P and CC1P are also the encoder input polarities (see "Encoder modes").
+- CC*n*NP: edge select in capture mode; no other effect.
 
-### Prescaler and ticks
+**RCR (0x40):** bits 7:0 RCR.
 
-The counter clock is **running** in a cycle where CEN = 1 and, if SMS = 10 (gated mode), the gate is open (see "Slave mode controller"). A **tick** happens at an edge where the counter clock is running and the prescaler counter equals the active prescaler.
+**SMCR (0x44)**
 
-At every edge the prescaler counter:
-1. becomes 0 at a re-initialization;
-2. otherwise, if the counter clock is running: becomes 0 at a tick, and increments otherwise;
-3. otherwise holds.
+| Bits | Name | Meaning |
+|---|---|---|
+| 2:0 | SMS | Slave mode: 000 = disabled; 001, 010, 011 = encoder modes 1, 2, 3; 100 = reset; 101 = gated; 110 = trigger; 111 = external clock (see "Trigger input and slave modes"). |
+| 4:3 | TS | Trigger source: pin TS (0 to 3). |
+| 5 | TP | Trigger polarity: 0 = the trigger level is the pin's filtered level, 1 = its inverse. |
 
-The active prescaler takes PSC at every update event and holds otherwise.
+**BDTR (0x48)**
 
-### Auto-reload value
+| Bits | Name | Meaning |
+|---|---|---|
+| 7:0 | DTG | Dead-time length, in sample edges (see "Output stage"). |
+| 8 | BKE | Break enable. |
+| 9 | BKP | Break polarity: 0 = the break level is the pin's filtered level, 1 = its inverse. |
+| 11:10 | BKSEL | Break source: pin BKSEL (0 to 3). |
+| 12 | AOE | Automatic output enable: an update event sets MOE (see "Break and main output enable"). |
+| 13 | MOE | Main output enable. Cleared by hardware on a break, set by hardware through AOE; a write takes effect only as given in "Break and main output enable". |
+| 14 | OSSI | Off-state selection: while MOE = 0, enabled pins show their OIS level (1) or 0 (0). |
+| 15 | BKM | Break latch: 1 = MOE cannot become 1 while BIF = 1 (see "Break and main output enable"). |
+| 19:16 | OIS0 to OIS3 | Bit 16 + n is OIS*n*, the level of pin n while MOE = 0 and OSSI = 1. |
 
-The **active auto-reload value** ARRA is ARR while ARPE = 0, and the auto-reload shadow while ARPE = 1. At every edge the auto-reload shadow takes ARR if ARPE = 0 or an update event happens at that edge, and holds otherwise.
+**CTRL2 (0x4C)**
 
-The **reload value** (used by down mode) is ARR if ARPE = 0 or an update event happens at that edge, and the auto-reload shadow otherwise.
+| Bits | Name | Meaning |
+|---|---|---|
+| 0 | CCPC | Output control preload: 1 = output enables and output modes take effect only at a COM event. |
+| 1 | CCUS | COM source: 0 = COMG writes only; 1 = COMG writes and trigger events. |
+| 2 | PAIR0 | Complementary mode for pair 0 (pins 0 and 1). |
+| 3 | PAIR1 | Complementary mode for pair 1 (pins 2 and 3). |
 
-### Count steps
+## Capture input pins
 
-A **count step** happens at an edge with a tick where ARRA ≠ 0, unless that edge is a re-initialization or has an APB write to CNT. A tick that is not a count step does not itself change CNT, DIR or the repetition counter and causes no overflow or underflow (a re-initialization or CNT write at that edge still has its own effects, and the prescaler counter still follows its rules).
+Each pin `cap_i[p]` has its own input path. Its filter length is the ICF field of **CCMRp** (the mode register with the same number as the pin), whatever mode channel p is in. The sample rate is set by CKD in CTRL and is common to all pins. The filtered levels and pin edges defined here are used by the input capture channels, by the trigger input, by the encoder modes and by the break input.
 
-At every edge the step marker takes 1 if the edge is a count step, and 0 otherwise.
+1. **Synchronizer.** Two flip-flops (reset 0) in series: the first takes `cap_i[p]` on every edge, the second takes the first on every edge. The second flip-flop's value is the synchronized input S*p*.
+2. **Sample edges.** A 3-bit sample counter D (reset 0, not readable) increments on every edge, 7 wrapping to 0, whatever else happens. An edge is a **sample edge** when the low CKD bits of D, before the edge, are all 1: with CKD = 0 every edge; with CKD = 1 the edges where D[0] = 1; with CKD = 2 the edges where D[1:0] = 11; with CKD = 3 the edges where D = 7. Sample edges are also used by the dead-time units (see "Output stage").
+3. **Filter.** Each pin has a filtered level F*p* (reset 0) and a 4-bit count C*p* (reset 0). On each sample edge: if S*p* = F*p*, C*p* becomes 0; otherwise, if C*p* ≥ ICF, F*p* becomes S*p* and C*p* becomes 0; otherwise C*p* increments by 1. On edges that are not sample edges, F*p* and C*p* hold.
+4. **Edge detector.** A register (reset 0) takes F*p* on every edge. Pin p has a **rising edge** in each cycle in which F*p* = 1 and that register is 0, and a **falling edge** in each cycle in which F*p* = 0 and that register is 1. A **pin-p edge** is a rising or a falling edge of pin p.
 
-### Counter
+## Trigger input and slave modes
 
-At every edge CNT takes, in this priority:
-1. at a re-initialization: 0 if MODE = 00, 10 or 11; the reload value if MODE = 01;
-2. at an APB write to CNT: PWDATA;
-3. at a count step: the next value given in "Counting modes";
-4. otherwise its current value.
+**Trigger level.** In every cycle, the trigger level is TRL = F*k* XOR TP, where k = TS (F*k*, TS and TP as they are in that cycle). TRL is computed in every slave mode, including SMS = 000.
 
-### Counting modes
+**Trigger edges.** A register TRD (reset 0, not readable) takes TRL on every edge. A cycle has a **trigger rising edge** when TRL = 1 and TRD = 0 in it, and a **trigger falling edge** when TRL = 0 and TRD = 1 in it.
 
-At a count step:
+**Trigger event.** A cycle has a **trigger event** when it has a trigger rising edge or contains a TG write (both together are one trigger event). Trigger events exist in every slave mode.
 
-| MODE | Condition | CNT becomes | DIR | Event |
+**Slave modes.** SMS (as it is in the cycle) selects which cycles have a **clock pulse**, the prescaler's input (see "Prescaler and counter ticks"), and what a trigger event does on its edge:
+
+| SMS | Mode | Cycles with a clock pulse | Effect of a trigger event |
+|---|---|---|---|
+| 000 | Disabled | every cycle | none |
+| 001, 010, 011 | Encoder modes 1, 2, 3 | cycles with a count pulse (see "Encoder modes") | none |
+| 100 | Reset | every cycle | a reinitialization (see "Update event and reinitialization") |
+| 101 | Gated | cycles with TRL = 1 | none |
+| 110 | Trigger | every cycle | CEN becomes 1 (priority in "One-pulse mode") |
+| 111 | External clock | cycles with a trigger event | none besides its clock pulse |
+
+In every slave mode, a trigger event is also a COM event while CCUS = 1 (see "Output control preload and COM event"). The trigger flag TIF is set as given in "Status flags".
+
+## Encoder modes
+
+The encoder modes are SMS = 001, 010 and 011. The encoder inputs are A = F0 XOR CC0P and B = F1 XOR CC1P (CCER bits 1 and 5), whatever modes channels 0 and 1 are in. In an encoder mode, in each cycle:
+
+- **Transition error:** if the cycle has both a pin-0 edge and a pin-1 edge, it has no count pulse, and TERR becomes 1 on its edge. This holds in all three encoder modes.
+- Otherwise, with SMS = 001 or 011, a cycle with a pin-0 edge has a **count pulse** whose direction is up if A ≠ B in that cycle and down if A = B.
+- Otherwise, with SMS = 010 or 011, a cycle with a pin-1 edge has a count pulse whose direction is up if A = B in that cycle and down if A ≠ B.
+- Any other cycle has no count pulse.
+
+On the edge that ends a cycle with a count pulse, DIR becomes the count pulse's direction (0 = up, 1 = down), whatever CEN is and whether or not the cycle has a tick or a step. Outside the encoder modes there are no count pulses and no transition errors.
+
+## Prescaler and counter ticks
+
+The prescaler has a 16-bit **prescaler counter** (reset 0) and a 16-bit **active prescaler value** (reset 0); neither is readable. The PSC register is only the preload of the active prescaler value, which changes only at update events (see "Update event and reinitialization").
+
+- A **tick** happens in each cycle in which CEN = 1, the cycle has a clock pulse (see "Trigger input and slave modes"), and the prescaler counter equals the active prescaler value.
+- On each edge, the prescaler counter becomes 0 if the cycle has a reinitialization. Otherwise, if CEN = 1 and the cycle has a clock pulse, it becomes 0 if the cycle has a tick and increments by 1 if it does not. Otherwise it holds.
+
+## Counter
+
+CNT is the 32-bit counter (reset 0). **AR**, the auto-reload value in use, is the ARR register while ARPE = 0, and the active auto-reload value while ARPE = 1 (see "Preload registers").
+
+**Counting mode.** **Center-aligned counting** is in effect while CMS ≠ 00 and SMS is not an encoder mode. Otherwise (CMS = 00, or SMS is an encoder mode) **edge-aligned counting** is in effect.
+
+A **step** happens on an edge when all of these hold in the cycle that ends at it: the cycle has a tick; AR ≠ 0; the cycle contains no write to CNT; the cycle has no reinitialization. CNT changes by counting only at steps. The **step direction** d is DIR, except in the encoder modes, where it is the direction of the cycle's count pulse (in an encoder mode, every cycle with a tick has a count pulse). The counting mode, d, CNT and AR are the values before the edge. A **wrap** is a step with an overflow or an underflow.
+
+**Edge-aligned counting:**
+
+| d | Condition | CNT after the step | Event |
+|---|---|---|---|
+| 0 (up) | CNT ≥ AR | 0 | overflow |
+| 0 (up) | CNT < AR | CNT + 1 | none |
+| 1 (down) | CNT = 0 | the reload value (below) | underflow |
+| 1 (down) | CNT ≠ 0 | CNT − 1 | none |
+
+The **reload value** of an edge-aligned underflow is the ARR register if ARPE = 0, or if ARPE = 1 and the underflow is an update event. If ARPE = 1 and the underflow is not an update event, it is the active auto-reload value. (Both values are taken before the edge.)
+
+**Center-aligned counting:**
+
+| d (= DIR) | Condition | CNT after the step | DIR after the step | Event |
 |---|---|---|---|---|
-| 00 (up) | CNT = ARRA | 0 | | overflow |
-| 00 (up) | CNT ≠ ARRA | CNT + 1 | | |
-| 01 (down) | CNT = 0 | the reload value | | underflow |
-| 01 (down) | CNT ≠ 0 | CNT - 1 | | |
-| 10, 11 (center), DIR = 0 | CNT = ARRA | CNT - 1 | becomes 1 | overflow (top turn) |
-| 10, 11 (center), DIR = 0 | CNT ≠ ARRA | CNT + 1 | | |
-| 10, 11 (center), DIR = 1 | CNT = 0 | 1 | becomes 0 | underflow (bottom turn) |
-| 10, 11 (center), DIR = 1 | CNT ≠ 0 | CNT - 1 | | |
+| 0 (up) | CNT ≥ AR | CNT − 1 | 1 | overflow |
+| 0 (up) | CNT = AR − 1 | CNT + 1 | 1 | overflow |
+| 0 (up) | CNT < AR − 1 | CNT + 1 | 0 | none |
+| 1 (down) | CNT = 0 | 1 | 0 | underflow |
+| 1 (down) | CNT = 1 | 0 | 0 | underflow |
+| 1 (down) | CNT > 1 | CNT − 1 | 1 | none |
 
-An up count from 0xFFFFFFFF to 0 is not an overflow; only the rows marked overflow are.
+The three center-aligned modes count identically; they differ only in which compare matches set the channel flags (see "Output compare and PWM").
 
-DIR (reset 0): in MODE 00 and 01, at every edge DIR takes MODE[0]. In MODE 10 and 11, DIR becomes 0 at a re-initialization, changes at the turns given in the table, and holds otherwise.
+**AR = 0:** an edge with AR = 0 before it is never a step. Ticks still happen and still restart the prescaler counter, but on such an edge CNT does not count, there is no overflow, underflow or wrap, and the cycle that begins at that edge has no compare match.
 
-### Repetition counter and update events
+**Writing CNT:** a write to CNT loads PWDATA into CNT on its edge. This wins over every other change of CNT on that edge, including a reinitialization (whose other effects still happen). A tick in the cycle of the write causes no step (so no count, overflow, underflow, wrap or one-pulse stop, and no center-aligned direction change), but the prescaler counter still becomes 0 as for any tick. A count pulse in that cycle still sets DIR (see "Encoder modes").
 
-An **update wrap** is an overflow while MODE = 00 or 10, or an underflow while MODE = 01, 10 or 11. In MODE 11 the top turn is not an update wrap.
+## Direction
 
-At every edge the repetition counter:
-1. takes RCR at a re-initialization;
-2. otherwise, at an update wrap: takes RCR if it is 0, and decrements if it is not 0;
-3. otherwise holds.
+DIR is CTRL bit 4 (reset 0); reading CTRL returns its current value. SMS and the counting mode in these rules are the values before the edge.
 
-An **update event** happens at an edge where either:
-- an update wrap happens while the repetition counter is 0 and UDIS = 0 (a **counter update**), or
-- a re-initialization happens while UDIS = 0.
+- A write to CTRL with PWDATA[6:5] = 00 sets DIR to PWDATA[4], except while SMS is an encoder mode.
+- A write to CTRL with PWDATA[6:5] ≠ 00, or any write to CTRL while SMS is an encoder mode, does not write DIR; PWDATA[4] is ignored.
+- In center-aligned counting, overflow steps set DIR to 1 and underflow steps set it to 0 (see the table in "Counter"), and a reinitialization sets it to 0.
+- In the encoder modes, every count pulse sets DIR to its direction (see "Encoder modes").
+- In edge-aligned counting outside the encoder modes, only CTRL writes change DIR.
+- If a CTRL write sets DIR on the same edge as a hardware change of DIR, the write wins.
 
-At an update event the active prescaler takes PSC, the auto-reload shadow takes ARR, and every channel's compare shadow may load (see "Output compare and PWM"). UIF sets at every counter update, and at every re-initialization that happens while UDIS = 0 and URS = 0.
+## Repetition counter
 
-### Re-initialization
+The repetition counter REP (8 bits, reset 0, not readable) counts wraps. The RCR register is its preload: REP takes RCR's value (before the edge) only as listed here. On each edge:
 
-A **re-initialization** happens at an edge with an APB write to EGR with UG = 1, and at an edge with a trigger event while SMS = 01 (reset mode). It happens whatever the values of CEN and UDIS. Its effects (prescaler counter, CNT, DIR, repetition counter, and the update event if UDIS = 0) are given in the sections above. An edge that is a re-initialization is not a count step.
+- if the cycle has a reinitialization, REP becomes RCR;
+- otherwise, if the edge is a wrap and REP = 0, the wrap is a **last wrap**, and REP becomes RCR;
+- otherwise, if the edge is a wrap, REP decrements by 1;
+- otherwise REP holds.
+
+REP counts wraps whatever UDIS is. In center-aligned counting, overflows and underflows are both wraps.
+
+## Update event and reinitialization
+
+A **reinitialization** happens in each cycle that contains a UG write, in each cycle with a trigger event while SMS = 100 (reset mode), and in each cycle whose edge has a capture on a channel with CRST = 1 (see "Input capture"). Two or three of these in one cycle are one reinitialization. On the edge that ends that cycle, whatever UDIS and CEN are:
+- the prescaler counter becomes 0;
+- CNT becomes the ARR register's value (before the edge) if edge-aligned counting is in effect and DIR = 1, and 0 otherwise (a CNT write in the same cycle wins, see "Counter");
+- in center-aligned counting, DIR becomes 0 (a CTRL write that sets DIR wins);
+- REP becomes RCR;
+- a tick in that cycle causes no step.
+
+An **update event** happens on an edge when UDIS = 0 and either the edge is a last wrap or the cycle has a reinitialization. While UDIS = 1 there are no update events.
+
+On an update event, using values before the edge:
+- the active prescaler value takes the PSC register's value;
+- the active auto-reload value takes the ARR register's value;
+- each channel's active compare value takes its CCRn register's value;
+- UIF becomes 1, except when the update event is caused by a reinitialization while URS = 1;
+- the output reference clear latch is released as described in "Output compare and PWM";
+- if AOE = 1, MOE becomes 1, unless the cycle has a MOE lock or a higher-priority rule in "Break and main output enable" applies.
+
+## Preload registers
+
+- **PSC** is always preloaded. A write to PSC changes only the PSC register; the prescaler uses the active prescaler value, which takes PSC only at update events.
+- **ARR:** the active auto-reload value (32 bits, reset 0xFFFFFFFF, not readable) takes the ARR register's value (before the edge) on every edge where ARPE = 0, and on every update event. AR, the value the counter uses, is ARR while ARPE = 0 and the active auto-reload value while ARPE = 1. Reading ARR returns the ARR register.
+- **CCRn:** each channel has an active compare value (32 bits, reset 0, not readable). It takes CCRn's value (before the edge) on every edge where OCPE = 0 in CCMRn, and on every update event. This happens in both channel modes. The channel's compare value in use, **CV*n***, is CCRn while OCPE = 0 and the active compare value while OCPE = 1. Reading CCRn returns the CCRn register.
+- **RCR** is always preloaded: see "Repetition counter".
+- **OCM and CC*n*E** (as output enable) are preloaded while CCPC = 1: see "Output control preload and COM event".
 
 ## One-pulse mode
 
-At an edge with an update event while OPM = 1, CEN becomes 0. This takes priority over a trigger setting CEN and over the CEN bit of an APB write to CTRL at the same edge; the other CTRL fields of that write are stored normally.
+While OPM = 1, a last wrap clears CEN, whatever UDIS is.
 
-## Slave mode controller
-
-The trigger input is the input path of channel TS (see "Channel input path"). A **trigger event** happens at an edge where channel TS has an edge event, or where an APB write to EGR has TG = 1. The edge event of channel TS uses that channel's CCP and CCNP bits whatever its CCS and CCE bits are.
-
-| SMS | Mode | Behavior |
-|---|---|---|
-| 00 | off | Trigger events have no effect. |
-| 01 | reset | A trigger event is a re-initialization. |
-| 10 | gated | The gate is open in a cycle where TI of channel TS is 1 and CCP of channel TS is 0, or TI is 0 and CCP is 1. The counter clock runs only while CEN = 1 and the gate is open. Trigger events have no other effect than setting TIF. |
-| 11 | trigger | At a trigger event, CEN becomes 1. This takes priority over the CEN bit of an APB write to CTRL at the same edge (the one-pulse clear still wins over both). |
-
-TIF sets at every trigger event that happens while SMS ≠ 00.
-
-## Channel input path
-
-Every channel runs its input path at every edge, whatever CCSi and CCEi are:
-
-1. **Synchronizer:** two registers (reset 0). At every edge the first takes cap_i[i] and the second takes the first. The second is the synchronized input S.
-2. **Filter:** the filtered level TIi (STAT bit i, reset 0) and a 4-bit filter counter (reset 0). ICF is bits [7:4] of the channel's CCMR byte. At every edge: if S = TIi, the filter counter becomes 0; otherwise, if the filter counter equals ICF, TIi takes S and the filter counter becomes 0; otherwise the filter counter increments (15 becomes 0).
-3. **Edge detector:** a delayed copy of TIi (reset 0) takes TIi at every edge. In a cycle where TIi = 1 and the delayed copy is 0 there is a rising edge; where TIi = 0 and the delayed copy is 1, a falling edge.
-4. **Edge event:** channel i has an edge event at an edge if, in the cycle before it, there is a rising edge and (CCNPi, CCPi) is (0, 0); or a falling edge and (CCNPi, CCPi) is (0, 1); or either edge and CCNPi = 1.
-
-For example, with ICF = 0 and cap_i[i] previously stable, a new level on cap_i[i] that is first sampled at edge t (present before edge t, but not before edge t - 1) becomes TIi at edge t + 2 and, if it is a selected edge, gives an edge event at edge t + 3.
-
-## Input capture
-
-Channel i is **capture-enabled** in a cycle where CCSi = 1 and CCEi = 1.
-
-**Capture prescaler.** Each channel has a 3-bit edge counter (reset 0) and a limit L = 0, 1, 3 or 7 for ICPSC = 00, 01, 10 or 11. At every edge the edge counter becomes 0 if the channel is not capture-enabled; otherwise, at an edge event, it becomes 0 if it equals L and increments otherwise (7 becomes 0); otherwise it holds.
-
-A **capture** of channel i happens at an edge where:
-- the channel is capture-enabled, it has an edge event, and its edge counter equals L (hardware capture); or
-- an APB write to EGR has CCGi = 1 while CCSi = 1 (software capture; CCEi may be 0).
-
-Both at the same edge are one capture. At a capture, CCRi takes the value CNT has before that edge, CCIFi sets, and CCOFi sets if CCIFi is 1 before that edge.
+CEN on each edge, in this priority: if CTRL is written, CEN takes PWDATA[0]; otherwise, if SMS = 110 and the cycle has a trigger event, CEN becomes 1; otherwise, if OPM = 1 and the edge is a last wrap, CEN becomes 0; otherwise CEN holds.
 
 ## Output compare and PWM
 
-Each channel has a **compare shadow** (32 bits, reset 0, not readable). Channel i's **active compare value** is the compare shadow while CCSi = 0 and OCPEi = 1, and CCRi otherwise. At every edge the compare shadow takes CCRi, except when CCSi = 0, OCPEi = 1 and no update event happens at that edge; then it holds.
+Channel n is in output mode while CCS = 0 in CCMRn. In output mode a write to CCRn loads PWDATA into CCRn on its edge.
 
-A **compare match** of channel i happens at an edge where the step marker is 1, CCSi = 0 and CNT equals the active compare value. At a compare match CCIFi sets, whatever OCM is.
+**Compare match.** Channel n has a compare match in a cycle when all of these hold in that cycle:
+1. the edge that began the cycle was a step;
+2. CCS = 0;
+3. CNT = CV*n*.
 
-The output reference OCREFi (STAT bit 4 + i, reset 0) at every edge takes:
+No other condition applies. In particular, compare matches and the CC*n*IF sets they cause do not depend on CC*n*E, CC*n*P, OCM, the output mode in use, OCCE, CLRL, CEN, CTRL2, BDTR or MOE: a channel in output mode compares while its pin is disabled, in frozen mode, and in the cycle after a step on whose edge CEN became 0 (one-pulse mode).
 
-| Condition | OCREFi becomes |
-|---|---|
-| CCSi = 1 | 0 |
-| CCSi = 0, OCM = 000 (frozen) | its current value |
-| CCSi = 0, OCM = 001 (active on match) | 1 at a compare match, otherwise its current value |
-| CCSi = 0, OCM = 010 (inactive on match) | 0 at a compare match, otherwise its current value |
-| CCSi = 0, OCM = 011 (toggle on match) | its inverse at a compare match, otherwise its current value |
-| CCSi = 0, OCM = 100 (force inactive) | 0 |
-| CCSi = 0, OCM = 101 (force active) | 1 |
-| CCSi = 0, OCM = 110 (PWM mode 1) | 1 if CNT < the active compare value, otherwise 0 |
-| CCSi = 0, OCM = 111 (PWM mode 2) | 1 if CNT ≥ the active compare value, otherwise 0 |
+A compare match takes effect on the edge that ends its cycle. On that edge CC*n*IF becomes 1 if CMS = 00, if CMS = 11, if CMS = 01 and DIR = 1, or if CMS = 10 and DIR = 0 (CMS and DIR as in the match cycle). This rule uses the CMS field itself, in every slave mode. The output reference actions below happen for every compare match, whatever CMS is.
 
-An APB write to EGR with CCGi = 1 while CCSi = 0 sets CCIFi; it does not change OCREFi, CCRi or CCOFi.
+**Output reference clear latch.** A latch CLRL (reset 0, not readable), common to all channels, works in every slave mode. On each edge: CLRL becomes 1 if TRL = 1 before the edge; otherwise CLRL becomes 0 if the edge is an update event; otherwise it holds.
 
-**Output pin:** pwm_o[i] = OCREFi XOR CCPi while CCSi = 0 and CCEi = 1, and 0 otherwise.
+**Output reference.** Each channel has an output reference OCREF*n* (reset 0). On every edge, using values before the edge: if CCS = 1, OCREF*n* becomes 0; otherwise, if OCCE = 1 and CLRL = 1, OCREF*n* becomes 0; otherwise it is updated according to the channel's **output mode in use** M (see "Output control preload and COM event"):
 
-## Flags and interrupt
+| M | Mode | OCREF*n* on each edge |
+|---|---|---|
+| 000 | Frozen | Holds. |
+| 001 | Active on match | Becomes 1 if the cycle has a compare match; otherwise holds. |
+| 010 | Inactive on match | Becomes 0 if the cycle has a compare match; otherwise holds. |
+| 011 | Toggle on match | Inverts if the cycle has a compare match; otherwise holds. |
+| 100 | Force inactive | Becomes 0. |
+| 101 | Force active | Becomes 1. |
+| 110 | PWM mode 1 | Becomes L. |
+| 111 | PWM mode 2 | Becomes NOT L. |
 
-The SR flags (all reset 0) set at these edges:
+The **PWM level** L is computed in the cycle before the edge: while DIR = 0, L = 1 if CNT < CV*n*, else 0; while DIR = 1, L = 1 if CNT ≤ CV*n*, else 0. This rule uses DIR in every counting and slave mode and is applied on every edge, whether or not the counter is enabled.
 
-| Flag | Sets at an edge with |
-|---|---|
-| CCIFi | a capture of channel i, a compare match of channel i, or an APB write to EGR with CCGi = 1 (either mode). |
-| CCOFi | a capture of channel i while CCIFi is 1 before the edge. |
-| UIF | a counter update, or a re-initialization while UDIS = 0 and URS = 0. |
-| TIF | a trigger event while SMS ≠ 00. |
+OCREF*n* reaches `pwm_o` only through the output stage (see "Output stage").
 
-A flag clears at an edge with an APB write to SR that has its bit = 1. CCIFi also clears at the edge that ends an access cycle of a read transfer to CCRi while CCSi = 1. If a flag is set and cleared at the same edge, it is 1 after the edge. Flags never clear otherwise.
+**Software event.** A write to EGR with CC*n*G = 1 while CCS = 0 sets CC*n*IF on its edge, whatever CC*n*E and OCM are. It does not change OCREF*n*.
 
-IRQ is a register (reset 0). At every edge it takes 1 if some SR bit and the same IER bit are both 1, and 0 otherwise.
+## Output control preload and COM event
 
-## Reset state
+**Active copies.** Each channel n has an **active output mode** (3 bits, reset 000) and an **active output enable** (1 bit, reset 0); neither is readable. On every edge where CCPC = 0 before the edge, and on the edge of every COM event, the active output mode takes the OCM field of CCMRn and the active output enable takes CC*n*E, both as they are before the edge. On all other edges they hold.
 
-Reset values (taken as soon as PRESETn falls and held while it is 0): CTRL, SMCR, IER, SR, CCMR, CCER, CNT, PSC, RCR and all CCRi are 0; ARR is 0xFFFFFFFF; STAT is 0 (all TIi, all OCREFi and DIR are 0). The hidden registers take the reset values given in their sections: active prescaler 0, prescaler counter 0, auto-reload shadow 0xFFFFFFFF, repetition counter 0, step marker 0, compare shadows 0, synchronizers, filter counters, delayed levels and edge counters 0. The outputs are pwm_o = 0, IRQ = 0, PREADY = 1, and PRDATA as given in "APB writes and reads".
+**Values in use.** While CCPC = 1, channel n's **output mode in use** is its active output mode and its **output enable in use** OE*n* is its active output enable. While CCPC = 0, they are the OCM field of CCMRn and CC*n*E themselves. The OCREF rule (see "Output compare and PWM") uses the output mode in use, and the output stage uses OE*n*. Input events use CC*n*E itself, whatever CCPC is (see "Input capture"). Reads of CCMRn and CCER return the registers as written.
+
+**COM event.** A cycle has a **COM event** if it contains a COMG write, or if CCUS = 1 and the cycle has a trigger event (see "Trigger input and slave modes"). A COMG write and a trigger event in the same cycle are one COM event. On the edge that ends it, COMIF becomes 1 (whatever CCPC is), and the active copies load as given above.
+
+## Output stage
+
+The four pins form two pairs: pair 0 is pins 0 and 1, pair 1 is pins 2 and 3. Channel 2k is the **lead channel** of pair k, and PAIRk (CTRL2 bit 2 + k) selects **complementary mode** for the pair.
+
+**Dead-time unit.** Each pair k has a dead-time unit with a **delayed reference** Q*k* (1 bit, reset 0) and a **dead-time count** DT*k* (8 bits, reset 0); neither is readable. The unit runs on every edge, whatever PAIRk, MOE and the channel modes are. On each edge, using values before the edge:
+- if OCREF of the lead channel (OCREF*2k*) differs from Q*k*, then Q*k* takes OCREF*2k* and DT*k* takes DTG;
+- otherwise, if DT*k* ≠ 0 and the edge is a sample edge (see "Capture input pins"), DT*k* decrements by 1;
+- otherwise Q*k* and DT*k* hold.
+
+The **main level** of pair k is 1 while Q*k* = 1 and DT*k* = 0, and 0 otherwise. Its **complementary level** is 1 while Q*k* = 0 and DT*k* = 0, and 0 otherwise.
+
+**Pin level and pin enable.** For pair k:
+
+| | PAIRk = 0 | PAIRk = 1 |
+|---|---|---|
+| Level of pin 2k | OCREF*2k* | main level of pair k |
+| Level of pin 2k + 1 | OCREF*(2k+1)* | complementary level of pair k |
+| Pin 2k is enabled while | CCS = 0 in CCMR*2k* and OE*2k* = 1 | CCS = 0 in CCMR*2k* and OE*2k* = 1 |
+| Pin 2k + 1 is enabled while | CCS = 0 in CCMR*(2k+1)* and OE*(2k+1)* = 1 | CCS = 0 in CCMR*2k* and OE*(2k+1)* = 1 |
+
+OE*n* is channel n's output enable in use (see "Output control preload and COM event"). In complementary mode, CC*(2k+1)*E (through OE*(2k+1)*) and CC*(2k+1)*P act on pin 2k + 1 whatever mode channel 2k + 1 is in; channel 2k + 1 keeps following all its own rules (its OCREF, compare matches, flags and captures), but its OCREF does not reach a pin.
+
+**Pin value.** For each pin n:
+- while MOE = 1: `pwm_o[n]` = (level of pin n) XOR CC*n*P if pin n is enabled, and 0 if it is not;
+- while MOE = 0: `pwm_o[n]` = OIS*n* if OSSI = 1 and pin n is enabled, and 0 otherwise.
+
+`pwm_o` is combinational from register bits only (OCREF, Q, DT, CCMR, CCER, the active output enables, CTRL2 and BDTR fields), so it changes right after the edge on which any of them changes.
+
+## Break and main output enable
+
+**Break level.** In every cycle, the break level is BRL = F*k* XOR BKP, where k = BKSEL (F*k*, BKSEL and BKP as they are in that cycle; F*k* is the filtered level of pin k, see "Capture input pins"). BRL is computed whatever BKE is.
+
+**Break.** A cycle has a **break** if BKE = 1 and BRL = 1 in it, or if it contains a BG write (whatever BKE is). The break is a level: every cycle in which the condition holds has a break.
+
+**Break latch.** A cycle has a **MOE lock** when BKM = 1 and BIF = 1 in it (BKM and BIF as they are in that cycle, that is, before the edge that ends it).
+
+**MOE.** MOE is BDTR bit 13 (reset 0); reading BDTR returns its current value. On each edge, in this priority:
+1. if the cycle has a break, MOE becomes 0;
+2. otherwise, if BDTR is written: MOE takes PWDATA[13] if the cycle has no MOE lock, and becomes 0 if it has one;
+3. otherwise, if AOE = 1 (before the edge), the edge is an update event and the cycle has no MOE lock, MOE becomes 1;
+4. otherwise MOE holds.
+
+BIF becomes 1 on the edge of every cycle with a break (see "Status flags"). A break has no other effect: the counter, the channels, OCREF, the dead-time units and the flags keep following their rules, and a BDTR write in a cycle with a break still writes every BDTR field except MOE. How MOE acts on the pins is given in "Output stage".
+
+## Input capture
+
+Channel n is in capture mode while CCS = 1 in CCMRn.
+
+**Source and edge select.** The source pin of channel n is pin n while ICSEL = 0, and pin n XOR 1 while ICSEL = 1 (channel 0 uses pin 1, channel 1 pin 0, channel 2 pin 3, channel 3 pin 2). The edge kind is set by CCER: CC*n*NP = 1 selects both rising and falling edges; CC*n*NP = 0 with CC*n*P = 0 selects rising edges; CC*n*NP = 0 with CC*n*P = 1 selects falling edges.
+
+**Input event.** Channel n has an input event in each cycle in which CCS = 1, CC*n*E = 1 and its source pin has an edge of the selected kind. (This uses the CCER register bit CC*n*E itself, not the output enable in use.)
+
+**Capture prescaler.** Each channel has a 3-bit event counter E*n* (reset 0, not readable). Its threshold T*n* is 0, 1, 3 or 7 for ICPSC = 0, 1, 2 or 3 (ICPSC as it is in the cycle). On each edge:
+- if CCS = 0 or CC*n*E = 0, E*n* becomes 0;
+- otherwise, if the cycle has an input event: if E*n* = T*n*, a capture happens on this edge and E*n* becomes 0; else E*n* increments by 1 (7 wraps to 0) and there is no capture;
+- otherwise E*n* holds.
+
+Changing ICPSC does not reset E*n*.
+
+**Software capture.** A write to EGR with CC*n*G = 1 while CCS = 1 causes a capture on its edge, whatever CC*n*E and E*n* are; it does not change E*n*. A software capture and an input-event capture on the same edge count as one capture.
+
+**Capture.** On an edge with a capture on channel n:
+- CCRn takes the value CNT has before the edge;
+- CC*n*IF becomes 1;
+- CC*n*OF becomes 1 if CC*n*IF is 1 before the edge (even if the same edge clears CC*n*IF).
+
+**Counter reset on capture.** While CRST = 1 in CCMRn (as in the cycle), the cycle that ends at an edge with a capture on channel n (an input-event capture or a software capture) has a reinitialization, with all its effects on that same edge (see "Update event and reinitialization"). The capture itself is unchanged: CCRn takes the value CNT has before the edge. CRST has no effect while CCS = 0.
+
+**CCRn in capture mode** is read-only: writes to it are ignored. A read transfer of CCRn while CCS = 1 clears CC*n*IF (see "Status flags").
+
+## Status flags
+
+SR holds UIF, CC0IF to CC3IF, TIF, TERR, COMIF, BIF and CC0OF to CC3OF (all reset 0). Each flag stays 1 until it is cleared. SMS in this table is the value before the edge.
+
+| Flag | Sets on an edge with | Cleared by |
+|---|---|---|
+| UIF | an update event, except one caused by a reinitialization while URS = 1 | SR write with PWDATA[0] = 1 |
+| CC*n*IF | a capture on channel n; a compare match on channel n allowed by CMS (see "Output compare and PWM"); an EGR write with CC*n*G = 1 while CCS = 0 | SR write with PWDATA[n + 1] = 1; a read transfer of CCRn while CCS = 1 |
+| TIF | a TG write (in every slave mode); a trigger rising edge while SMS = 100, 110 or 111; a trigger rising or falling edge while SMS = 101. Trigger edges do not set TIF while SMS = 000, 001, 010 or 011. | SR write with PWDATA[5] = 1 |
+| TERR | a transition error (see "Encoder modes") | SR write with PWDATA[6] = 1 |
+| COMIF | a COM event (see "Output control preload and COM event") | SR write with PWDATA[7] = 1 |
+| BIF | a break (see "Break and main output enable") | SR write with PWDATA[8] = 1 |
+| CC*n*OF | a capture on channel n while CC*n*IF is 1 before the edge | SR write with PWDATA[n + 9] = 1 |
+
+A clear takes effect on the edge of the SR write or of the CCRn read. If a flag's set condition and a clear of that flag happen on the same edge, the flag is 1 after the edge. Writing 0 to a flag, or anything to a reserved bit, has no effect. Overcapture flags are set only by captures, never by compare matches.
+
+## Interrupt
+
+IRQ is a register (reset 0). On every edge it takes (UIF AND UIE) OR (CC0IF AND CC0IE) OR (CC1IF AND CC1IE) OR (CC2IF AND CC2IE) OR (CC3IF AND CC3IE) OR (TIF AND TIE) OR (TERR AND TERRIE) OR (COMIF AND COMIE) OR (BIF AND BIE), using the flags and IER as they are before the edge. The overcapture flags do not affect IRQ.
+
+## Reset
+
+While PRESETn = 0: every register field has the reset value in the register map (so MOE = 0); the prescaler counter, the active prescaler value, the active compare values, the repetition counter REP, OCREF0 to OCREF3, the active output modes and active output enables, the delayed references Q0 and Q1, the dead-time counts DT0 and DT1, the synchronizer flip-flops, the filtered levels, the filter counts, the edge-detector registers, the sample counter D, the trigger edge register TRD, the clear latch CLRL and the event counters are 0; the active auto-reload value is 0xFFFFFFFF; IRQ is 0. A reset is not a step, so the first cycle after reset has no compare match. Outputs during and right after reset: PREADY = 1, IRQ = 0, `pwm_o` = 0, and PRDATA shows the register selected by PADDR (its reset value).
 
 ## Module header: gen_timer
 
@@ -358,6 +460,8 @@ Reset values (taken as soon as PRESETn falls and held while it is 0): CTRL, SMCR
 module gen_timer (
     input  wire        PCLK,
     input  wire        PRESETn,
+
+    // APB3 slave
     input  wire        PSEL,
     input  wire        PENABLE,
     input  wire        PWRITE,
@@ -365,9 +469,11 @@ module gen_timer (
     input  wire [31:0] PWDATA,
     output reg  [31:0] PRDATA,
     output wire        PREADY,
+
+    // device pins
     input  wire [3:0]  cap_i,
     output wire [3:0]  pwm_o,
-    output reg         IRQ
+    output wire        IRQ
 );
 ```
 

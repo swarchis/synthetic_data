@@ -1,0 +1,44 @@
+{
+  "task_id": "t_7c7ecbff2d",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "compare_flip",
+      "line": 343,
+      "before": "wire        center  = (cms != 2'b00) & ~enc;",
+      "after": "wire        center  = (cms == 2'b00) & ~enc;"
+    },
+    {
+      "type": "invert_if",
+      "line": 867,
+      "before": "3'd1:    if (match) ocref <= 1'b1;",
+      "after": "3'd1:    if (!match) ocref <= 1'b1;"
+    },
+    {
+      "type": "drop_not",
+      "line": 935,
+      "before": "wire       lvl_comp = ~dtq & dt_zero;",
+      "after": "wire       lvl_comp = dtq & dt_zero;"
+    },
+    {
+      "type": "const_change",
+      "line": 1079,
+      "before": "for (gp = 0; gp < 4; gp = gp + 1) begin : g_pin",
+      "after": "for (gp = 0; gp < 4; gp = gp + 2) begin : g_pin"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

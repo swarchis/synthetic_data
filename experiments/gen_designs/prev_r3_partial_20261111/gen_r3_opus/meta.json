@@ -1,0 +1,21 @@
+{
+  "name": "gen_r3_opus",
+  "description": "gen_timer: general-purpose 32-bit timer with 16-bit preloaded prescaler, up/down/center-aligned counting, auto-reload preload, software update event, one-pulse mode with input trigger start, and four capture/compare channels (input synchronizer, programmable filter, edge select, edge prescaler, overcapture; compare/PWM output modes with preload), W1C status flags and a registered interrupt, APB3 slave",
+  "source": "original design written for this benchmark",
+  "license": "original work",
+  "created": "2026-11-11",
+  "kind": "multi_module",
+  "top": "gen_timer",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 100
+  }
+}

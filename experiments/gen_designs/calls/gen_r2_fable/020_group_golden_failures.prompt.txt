@@ -1,0 +1,51 @@
+Below are test checks, written by three different solvers from the same hardware spec, that failed when run on the reference RTL. Group them by the behavior being checked (same register/flag/timing rule), so that each group is one disputed behavior. Reply with only a JSON list, no prose, like [{"behavior": "<one line>", "items": [0, 3, 7]}]. Every item index must appear in exactly one group.
+
+[0] solver=terra suite=gen_r2_fable#3 test=auxiliary_frames_and_polling
+    message: assert 1 == 4
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_qtk7wwya/test_dut.py", line 360, in auxiliary_frames_and_polling
+    assert events == 4
+AssertionError: assert 1 == 4
+[1] solver=terra suite=gen_r2_fable#0 test=command_frames_and_receive_fifo
+    message: assert 44 == 150
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_4pdaonhh/test_dut.py", line 306, in command_frames_and_receive_fifo
+    assert await read(dut, RXDATA) == value
+AssertionError: assert 44 == 150
+[2] solver=terra suite=gen_r2_fable#5 test=registers_errors_and_interrupts
+    message: assert 4 == 0
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_02n0kvux/test_dut.py", line 150, in registers_errors_and_interrupts
+    assert await apb_read(dut, addr) == expected
+AssertionError: assert 4 == 0
+[3] solver=terra suite=gen_r2_fable#5 test=receive_stall_and_resume
+    message: assert 1 == 2
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_02n0kvux/test_dut.py", line 322, in receive_stall_and_resume
+    assert await apb_read(dut, REMAIN) == 2
+AssertionError: assert 1 == 2
+[4] solver=terra suite=gen_r2_fable#7 test=registers_and_interrupts
+    message: assert 0 == 1
+ +  where 0 = int(Logic('0'))
+ +    where Logic('0') = LogicObject(gen_spiflash.sck_o).value
+ +      where LogicObject(gen_spiflash.sck_o) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_6uk0ryxx/design.v)).sck_o
+    detail:   File "/tmp/gf_6uk0ryxx/test_dut.py", line 201, in registers_and_interrupts
+    assert int(dut.sck_o.value) == 1
+AssertionError: assert 0 == 1
+ +  where 0 = int(Logic('0'))
+ +    where Logic('0') = LogicObject(gen_spiflash.sck_o).value
+ +      where LogicObject(gen_spiflash.sck_o) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_6uk0ryxx/design.v)).sck_o
+[5] solver=terra suite=gen_r2_fable#1 test=stalls_rejection_abort_and_disable
+    message: assert None is not None
+    detail:   File "/tmp/gf_l2xnk74r/test_dut.py", line 387, in stalls_rejection_abort_and_disable
+    frames, phases = await b.run_frames()
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/gf_l2xnk74r/test_dut.py", line 94, in run_frames
+    assert current is not None
+AssertionError: assert None is not None
+[6] solver=terra suite=gen_r2_fable#1 test=sample_delay_and_modes
+    message: assert 1 == 0
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_l2xnk74r/test_dut.py", line 555, in sample_delay_and_modes
+    assert await b.read(0x20) == 0
+AssertionError: assert 1 == 0

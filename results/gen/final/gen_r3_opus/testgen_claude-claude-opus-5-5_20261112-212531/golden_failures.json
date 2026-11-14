@@ -1,0 +1,22 @@
+[
+ {
+  "task_id": "gen_r3_opus#6",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_output_stage",
+   "test_chaos"
+  ],
+  "failures": [
+   {
+    "test": "test_output_stage",
+    "message": "cycle 3567: PRDATA off 0x24 got 0x6 exp 0x9\nassert 6 == 9",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_tq4p6vq0/test_dut.py\", line 938, in test_output_stage\n    await tb.run_random(3000, c)\n  File \"/tmp/gf_tq4p6vq0/test_dut.py\", line 750, in run_random\n    await self.idle()\n  File \"/tmp/gf_tq4p6vq0/test_dut.py\", line 728, in idle\n    await self.cycle(0, 0, r.getrandbits(1), a, r.getrandbits(32))\n  File \"/tmp/gf_tq4p6vq0/test_dut.py\", line 679, in cycle\n    self.check()\n  File \"/tmp/gf_tq4p6vq0/test_dut.py\", line 670, in check\n    assert got == exp, \"cycle %d: PRDATA off %s got %s exp %s\" % (self.n, hex(off * 4), hex(got), hex(exp))\nAssertionError: cycle 3567: PRDATA off 0x24 got 0x6 exp 0x9\nassert 6 == 9"
+   },
+   {
+    "test": "test_chaos",
+    "message": "cycle 1769: PRDATA off 0x24 got 0x4 exp 0x2\nassert 4 == 2",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_tq4p6vq0/test_dut.py\", line 951, in test_chaos\n    await tb.run_random(3000, c)\n  File \"/tmp/gf_tq4p6vq0/test_dut.py\", line 750, in run_random\n    await self.idle()\n  File \"/tmp/gf_tq4p6vq0/test_dut.py\", line 728, in idle\n    await self.cycle(0, 0, r.getrandbits(1), a, r.getrandbits(32))\n  File \"/tmp/gf_tq4p6vq0/test_dut.py\", line 679, in cycle\n    self.check()\n  File \"/tmp/gf_tq4p6vq0/test_dut.py\", line 670, in check\n    assert got == exp, \"cycle %d: PRDATA off %s got %s exp %s\" % (self.n, hex(off * 4), hex(got), hex(exp))\nAssertionError: cycle 1769: PRDATA off 0x24 got 0x4 exp 0x2\nassert 4 == 2"
+   }
+  ]
+ }
+]

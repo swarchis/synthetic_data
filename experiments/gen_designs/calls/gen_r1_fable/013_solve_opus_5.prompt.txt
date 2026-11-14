@@ -49,321 +49,276 @@ Rules:
 
 ## Specification
 
-# gen_uart: 16550-style UART with FIFOs and an APB interface
+# gen_uart: 16550-style UART with FIFOs and APB interface
 
-A UART in the style of a 16550 with a 32-bit APB3 slave port. It has a 16-bit baud divisor with 16x oversampling; 5 to 8 data bits; no, even, odd or stick parity; 1 or 2 stop bits; transmit and receive FIFOs of 16 entries (single holding registers while the FIFOs are disabled); a two-flop synchronizer and a programmable glitch filter on the receive pin; majority-vote bit sampling; parity, framing and break flags stored with every received character; overrun detection; a programmable receive trigger level; a character timeout; an interrupt identification register with fixed priorities; break control; and an internal loopback. Pins: `rxd_i`, `txd_o`, `IRQ`.
+A UART in the style of the 16550, with a 32-bit APB3 slave port. It has a 16-bit baud divisor with 16x oversampling; 5 to 8 data bits; no, even, odd or stick parity; 1 or 2 stop bits; 16-entry transmit and receive FIFOs that can be switched to single holding registers (non-FIFO mode); a two-flop synchronizer, an optional glitch filter and majority-vote sampling on the receive pin; parity, framing and break flags stored with every received character; overrun detection; a receiver timeout measured in character times; a programmable receive trigger level; a prioritized interrupt identification register; break generation; and an internal loopback.
 
-The block follows the 16550 only in style. It has no divisor latch access bit and no modem signals, FCR is a readable register at its own offset, there are extra registers, and several details differ. Only this document defines its behavior.
-
-The file `gen_r1_fable.v` contains: `gen_uart` (top: APB decode, configuration registers, read mux), `gen_uart_baud` (baud tick generator), `gen_uart_fifo` (FIFO, used twice), `gen_uart_tx` (transmitter), `gen_uart_rxfilt` (synchronizer, loopback mux, glitch filter), `gen_uart_rx` (receiver), `gen_uart_rxstat` (line status and timeout) and `gen_uart_intr` (interrupts). Tests use only the top-level ports.
+The file `gen_r1_fable.v` contains these modules: `gen_uart` (top: APB registers, line status, timeout, interrupts), `gen_uart_baud` (baud tick generator), `gen_uart_fifo` (FIFO, used twice), `gen_uart_tx` (transmitter), `gen_uart_rxin` (receive pin synchronizer and glitch filter) and `gen_uart_rx` (receiver). Tests use only the top-level ports.
 
 ## Ports (gen_uart)
 
 | Port | Dir | Width | Meaning |
 |---|---|---|---|
-| PCLK | in | 1 | Clock. Everything is clocked on its rising edge. |
-| PRESETn | in | 1 | Reset, active low, **asynchronous**: every register takes its reset value as soon as PRESETn falls and holds it while PRESETn = 0. |
+| PCLK | in | 1 | Clock. Everything happens on its rising edges. |
+| PRESETn | in | 1 | Reset, active low, **asynchronous** (see "Reset"). |
 | PSEL, PENABLE, PWRITE | in | 1 each | APB control. |
-| PADDR | in | 32 | Address. Only bits [11:2] are decoded. |
+| PADDR | in | 32 | Address. Only bits [11:2] are decoded; bits [31:12] and [1:0] are ignored. |
 | PWDATA | in | 32 | Write data. |
-| PRDATA | out | 32 | Read data (see "APB writes and reads"). |
+| PRDATA | out | 32 | Read data, combinational (see "APB writes and reads"). |
 | PREADY | out | 1 | Always 1. |
-| IRQ | out | 1 | Interrupt request, active high (see "Interrupts"). |
 | rxd_i | in | 1 | Serial input (idle high). |
 | txd_o | out | 1 | Serial output (idle high). |
+| IRQ | out | 1 | Interrupt request, active high, registered (see "Interrupts"). |
 
-## Timing conventions
+## Conventions
 
-- "Edge" means a rising edge of PCLK. A *cycle* is the time between two consecutive edges.
-- A condition "at an edge" is evaluated with the values that registers and inputs have in the cycle that ends at that edge (the values just before the edge). A register that "becomes" or "takes" a value at an edge shows the new value from the cycle that starts at that edge.
-- Signals described as *combinational* follow their sources within the same cycle.
-- Where numbered rules are given for a register, they are tried in order at every edge and the first rule whose condition holds applies.
-- "The k-th tick edge after edge T" does not count T itself.
+- An **edge** is a rising edge of PCLK with PRESETn = 1. Every register in the block changes only at edges (or by reset).
+- Every condition in a rule is evaluated with the values that registers and inputs have **before** the edge (the values in the clock cycle that the edge ends), unless the rule says otherwise. "At edge x, A becomes v" means A has the value v in the cycle after x.
+- Edges are counted: "edge x + 3" is the third edge after edge x.
+- A rule that says a register is "set", "cleared" or "takes" a value describes its only ways of changing; in every other case it holds.
 
 ## APB writes and reads
 
-- **Address decoding.** PADDR[11:2] selects the register. PADDR[31:12] and PADDR[1:0] are ignored, so an offset in the register map is PADDR[11:0] with bits [1:0] taken as 0.
-- **Write.** A write happens at an edge with PSEL = 1, PENABLE = 1 and PWRITE = 1 (the edge that ends the access cycle), using PADDR and PWDATA of that cycle. Register fields take the PWDATA bits at their bit positions; all other PWDATA bits are ignored.
-- **Read.** A read happens at an edge with PSEL = 1, PENABLE = 1 and PWRITE = 0. Only reads of RBR, IIR and LSR have side effects; the side effects happen at that edge.
-- **PRDATA** is combinational. In every cycle with PSEL = 1 and PWRITE = 0 (whatever PENABLE is) it shows the read value of the register selected by PADDR[11:2], built from the current register values. In every other cycle it is 0. So during the access cycle of a read, PRDATA shows the value before the side effects of that read.
-- Offsets not listed in the register map read as 0 and ignore writes. Reserved bits read as 0 and ignore writes. Writes to the read-only registers IIR, LSR and FSR do nothing (in particular a write to LSR clears nothing).
-- With PSEL = 0 the other APB inputs are ignored. PREADY is always 1; there is no error response.
+- An **access edge** is an edge with PSEL = 1 and PENABLE = 1. It is a **write access** if PWRITE = 1 and a **read access** if PWRITE = 0. PREADY is always 1, so every access takes one access cycle. The register is selected by PADDR[11:2] (so, for example, addresses 0x1004 and 0x0007 both select IER).
+- **Writes.** At a write access the selected register takes the low bits of PWDATA, as many as its width in the register map (IER takes PWDATA[2:0], LCR PWDATA[6:0], MCR PWDATA[3:0], SCR PWDATA[7:0], DIV PWDATA[15:0]; THR and FCR use PWDATA[7:0]); all other PWDATA bits are ignored. Writes to read-only registers (LSR, FLR, ISR), to reserved bits and to unmapped addresses do nothing. A write to offset 0x00 goes to THR and a write to offset 0x08 goes to FCR. There is no error response.
+- **Read data.** PRDATA is combinational. In every cycle with PSEL = 1 and PWRITE = 0 (setup cycle and access cycle alike, whatever PENABLE is) it shows the current read value of the register selected by PADDR[11:2], zero-extended to 32 bits. In every other cycle (PSEL = 0, or PWRITE = 1) PRDATA is 0. Unmapped addresses read 0. Reserved bits read 0. A read of offset 0x00 shows RBR and a read of offset 0x08 shows IIR; THR and FCR cannot be read back.
+- **Read side effects** happen only at a read access edge (not in the setup cycle): RBR pops the receive FIFO, LSR clears its four error bits, and IIR may clear the transmitter-empty interrupt request. The details are in the sections below. The value on PRDATA during the access cycle is the value from before those side effects.
 
 ## Register map
 
-| Offset | Name | Access | Reset value | Meaning |
-|---|---|---|---|---|
-| 0x00 | RBR | R | 0x0000_0000 | Receive buffer: head entry of the RX FIFO; a read pops it. |
-| 0x00 | THR | W | - | Transmit holding: a write pushes PWDATA[7:0] into the TX FIFO. Not readable: a read at 0x00 returns RBR. |
-| 0x04 | IER | RW | 0x0000_0000 | Interrupt enables (3 bits). |
-| 0x08 | IIR | R | 0x0000_0001 | Interrupt identification. |
-| 0x0C | LCR | RW | 0x0000_0000 | Line control (7 bits): frame format and break control. |
-| 0x10 | MCR | RW | 0x0000_0000 | Mode control: loopback (1 bit, at bit 4). |
-| 0x14 | LSR | R | 0x0000_0060 | Line status. A read clears bits 4:1. |
-| 0x1C | SCR | RW | 0x0000_0000 | Scratch (8 bits); no effect on the block. |
-| 0x20 | DIV | RW | 0x0000_0000 | Baud divisor (16 bits). |
-| 0x24 | GFR | RW | 0x0000_0000 | Glitch filter width (4 bits). |
-| 0x28 | FSR | R | 0x0001_0000 | FIFO levels and status. |
-| 0x2C | FCR | RW | 0x0000_0000 | FIFO control: FIFO enable, FIFO clears, RX trigger level. |
+| Offset | Name | Width | Access | Reset | Meaning |
+|---|---|---|---|---|---|
+| 0x00 | RBR | 11 | R (read pops) | 0x000 | Oldest receive FIFO entry: [7:0] data, [8] PE, [9] FE, [10] BI flags of that character. 0 when the receive FIFO is empty. |
+| 0x00 | THR | 8 | W | - | Pushes PWDATA[7:0] into the transmit FIFO. |
+| 0x04 | IER | 3 | RW | 0x0 | Interrupt enables: [0] ERBFI, [1] ETBEI, [2] ELSI. |
+| 0x08 | IIR | 8 | R (side effect) | 0x01 | Interrupt identification. |
+| 0x08 | FCR | 8 | W | FIFOEN = 0, RXTRIG = 0 | FIFO control. |
+| 0x0C | LCR | 7 | RW | 0x03 | Line control (frame format and break). |
+| 0x10 | MCR | 4 | RW | 0xC | Mode control (loopback, glitch filter, timeout length). |
+| 0x14 | LSR | 8 | R (read clears bits 4:1) | 0x60 | Line status. |
+| 0x18 | FLR | 16 | R | 0x0000 | FIFO levels. |
+| 0x1C | SCR | 8 | RW | 0x00 | Scratch register: stores PWDATA[7:0], no other function. |
+| 0x20 | DIV | 16 | RW | 0x0000 | Baud divisor: stores PWDATA[15:0]. Writing it also restarts the baud ticks. |
+| 0x24 | ISR | 4 | R | 0x0 | Raw interrupt status (before the IER enables). |
 
-Offset 0x18 and all offsets from 0x30 to 0xFFC are unmapped.
+All other offsets (0x28 to 0xFFC) are unmapped.
 
-### RBR (0x00, read)
+**IER** (0x04)
 
-| Bits | Name | Meaning |
-|---|---|---|
-| 7:0 | DATA | Received data bits of the head entry (see "Receiver"). |
-| 8 | PE | Parity error flag stored with this entry. |
-| 9 | FE | Framing error flag stored with this entry. |
-| 10 | BI | Break flag stored with this entry. |
-| 31:11 | | 0 |
-
-While the RX FIFO is empty RBR reads as 0. A read of RBR pops the RX FIFO at the read's edge (nothing happens if the FIFO is empty).
-
-### THR (0x00, write)
-
-A write pushes PWDATA[7:0] into the TX FIFO at the write's edge (see "FIFOs" for what happens when it is full).
-
-### IER (0x04)
-
-| Bits | Name | Meaning |
+| Bit | Name | Meaning |
 |---|---|---|
 | 0 | ERBFI | Enables the received-data-available and the character-timeout interrupts. |
-| 1 | ETBEI | Enables the THR-empty interrupt. |
+| 1 | ETBEI | Enables the transmitter-empty interrupt. |
 | 2 | ELSI | Enables the receiver-line-status interrupt. |
-| 31:3 | | Reserved. |
 
-### IIR (0x08, read only)
+**LCR** (0x0C)
 
-| Bits | Name | Meaning |
+| Bit | Name | Meaning |
 |---|---|---|
-| 3:0 | IID | Highest-priority pending interrupt (see "Interrupts"); 0x1 when none is pending. |
-| 5:4 | | 0 |
-| 7:6 | FEN | Both bits equal FCR.FIFOEN. |
-| 31:8 | | 0 |
-
-### LCR (0x0C)
-
-| Bits | Name | Meaning |
-|---|---|---|
-| 1:0 | WLS | Data bits per character: N = 5 + WLS. |
-| 2 | STB | 0: the transmitter sends 1 stop bit. 1: it sends 2 stop bits (for every word length). |
-| 3 | PEN | 1: a parity bit follows the data bits. |
-| 4 | EPS | Parity select (used when PEN = 1). |
+| 1:0 | WLS | Data bits per character: 5 + WLS (0 = 5 bits ... 3 = 8 bits). |
+| 2 | STB | Stop bits sent by the transmitter: 0 = one, 1 = two (for every word length). |
+| 3 | PEN | 1 = a parity bit follows the data bits. |
+| 4 | EPS | Parity select (used when PEN = 1; its meaning depends on SP). |
 | 5 | SP | Stick parity (used when PEN = 1). |
-| 6 | BC | Break control: 1 forces the serial output low (see "Transmitter"). |
-| 31:7 | | Reserved. |
+| 6 | BRK | 1 = break: the serial output is forced to 0 (see "Transmitter"). |
 
-The parity bit of a character, when PEN = 1 (X = XOR of the N data bits of the character):
+The parity bit of a character with data bits d (only the 5 + WLS bits that are sent or received) is:
 
 | SP | EPS | Parity bit |
 |---|---|---|
-| 0 | 0 | NOT X (odd parity) |
-| 0 | 1 | X (even parity) |
-| 1 | 0 | 1 |
-| 1 | 1 | 0 |
+| 0 | 0 | odd parity: NOT (XOR of the data bits) |
+| 0 | 1 | even parity: XOR of the data bits |
+| 1 | 0 | always 1 |
+| 1 | 1 | always 0 |
 
-### MCR (0x10)
+**MCR** (0x10)
 
-| Bits | Name | Meaning |
+| Bit | Name | Meaning |
 |---|---|---|
-| 3:0 | | Reserved. |
-| 4 | LOOP | 1: internal loopback (see "Transmitter" and "Receive input path"). |
-| 31:5 | | Reserved. |
+| 0 | LOOP | 1 = internal loopback (see "Receive input"). |
+| 1 | GFEN | 1 = the receiver uses the glitch-filtered pin value. |
+| 3:2 | RTOC | Receiver timeout length: RTOC + 1 character times. |
 
-### LSR (0x14, read only)
+**FCR** (0x08, write only)
 
-| Bits | Name | Meaning |
+| Bit | Name | Meaning |
 |---|---|---|
-| 0 | DR | 1 while the RX FIFO is not empty. Combinational from the RX level. |
-| 1 | OE | Overrun error. A register, reset 0 (see "Line status"). |
-| 2 | PE | Parity error. A register, reset 0 (see "Line status"). |
-| 3 | FE | Framing error. A register, reset 0 (see "Line status"). |
-| 4 | BI | Break. A register, reset 0 (see "Line status"). |
-| 5 | THRE | 1 while the TX FIFO is empty. Combinational from the TX level. |
-| 6 | TEMT | 1 while the TX FIFO is empty and the transmitter is idle. Combinational. |
-| 7 | RFE | 1 while FIFOEN = 1 and at least one entry stored in the RX FIFO has its PE, FE or BI flag set. Always 0 while FIFOEN = 0. Combinational. |
-| 31:8 | | 0 |
+| 0 | FIFOEN | 1 = FIFO mode (16-entry FIFOs), 0 = non-FIFO mode (each FIFO holds one entry). |
+| 1 | RXCLR | Written as 1 (with bit 0 = 1): clears the receive FIFO at this write. Not stored. |
+| 2 | TXCLR | Written as 1 (with bit 0 = 1): clears the transmit FIFO at this write. Not stored. |
+| 5:3 | - | Ignored. |
+| 7:6 | RXTRIG | Receive trigger level: 0 = 1 entry, 1 = 4, 2 = 8, 3 = 14. |
 
-### SCR (0x1C)
+At a write access to FCR:
+1. FIFOEN takes PWDATA[0]. If PWDATA[0] differs from the old FIFOEN, **both FIFOs are cleared** at this edge.
+2. If PWDATA[0] = 1: RXTRIG takes PWDATA[7:6]; the receive FIFO is cleared at this edge if PWDATA[1] = 1; the transmit FIFO is cleared at this edge if PWDATA[2] = 1.
+3. If PWDATA[0] = 0: PWDATA[7:1] have no effect (rule 1 still applies). In particular RXCLR and TXCLR written with bit 0 = 0 do not clear anything by themselves.
 
-Bits 7:0 are stored and read back. Bits 31:8 are reserved.
+**LSR** (0x14, read only)
 
-### DIV (0x20)
-
-Bits 15:0: the baud divisor (see "Baud generator"). Bits 31:16 are reserved.
-
-### GFR (0x24)
-
-Bits 3:0: GFW, the glitch filter width in PCLK cycles, 0 to 15; 0 bypasses the filter (see "Receive input path"). Bits 31:4 are reserved.
-
-### FSR (0x28, read only)
-
-| Bits | Name | Meaning |
+| Bit | Name | Value |
 |---|---|---|
-| 4:0 | RXLVL | Number of entries in the RX FIFO, 0 to 16. |
-| 7:5 | | 0 |
-| 12:8 | TXLVL | Number of entries in the TX FIFO, 0 to 16. |
-| 15:13 | | 0 |
-| 16 | RXLINE | The receiver input RXIN (see "Receive input path"). Combinational. |
-| 17 | RXACT | 1 while the receiver is not idle (see "Receiver"). |
-| 18 | TXACT | 1 while the transmitter is not idle (see "Transmitter"). |
-| 19 | TOF | Character timeout flag (see "Character timeout"). |
-| 20 | THRIP | THR-empty interrupt latch (see "Interrupts"). |
-| 31:21 | | 0 |
+| 0 | DR | 1 when the receive FIFO level is not 0. |
+| 1 | OE | Overrun error (latched, see "Line status"). |
+| 2 | PE | Parity error (latched). |
+| 3 | FE | Framing error (latched). |
+| 4 | BI | Break indication (latched). |
+| 5 | THRE | 1 when the transmit FIFO level is 0. |
+| 6 | TEMT | 1 when the transmit FIFO level is 0 and the transmitter is idle. |
+| 7 | RXFE | 1 when FIFOEN = 1 and at least one entry currently in the receive FIFO has its PE, FE or BI flag set. Always 0 in non-FIFO mode. |
 
-### FCR (0x2C)
+**FLR** (0x18, read only): [4:0] receive FIFO level (0 to 16), [6:5] 0, [7] receive FIFO full, [12:8] transmit FIFO level (0 to 16), [14:13] 0, [15] transmit FIFO full. "Full" means level = 16 in FIFO mode and level = 1 in non-FIFO mode.
 
-| Bits | Name | Meaning |
-|---|---|---|
-| 0 | FIFOEN | 1: FIFO mode (16-entry FIFOs). 0: non-FIFO mode (each FIFO holds one entry). Stored and read back. |
-| 1 | RXCLR | Writing 1 clears the RX FIFO. Not stored; reads as 0. |
-| 2 | TXCLR | Writing 1 clears the TX FIFO. Not stored; reads as 0. |
-| 5:3 | | Reserved. |
-| 7:6 | RXTRIG | RX trigger level select: 0 = 1 entry, 1 = 4, 2 = 8, 3 = 14. Stored and read back. |
-| 31:8 | | Reserved. |
-
-A write to FCR does all of this at the write's edge:
-- FIFOEN takes PWDATA[0] and RXTRIG takes PWDATA[7:6], whatever the other bits are.
-- If PWDATA[1] = 1 the RX FIFO is cleared; if PWDATA[2] = 1 the TX FIFO is cleared.
-- If PWDATA[0] differs from the value FIFOEN has before the edge, both FIFOs are cleared, whatever bits 1 and 2 are.
-
-## Baud generator
-
-A 16-bit baud counter (reset 0) is updated at every edge:
-
-1. If a write to DIV happens at this edge, the counter takes the written value PWDATA[15:0] (also when it equals the value DIV already has).
-2. Otherwise, if the counter is 0 or 1, it takes DIV.
-3. Otherwise it decrements by 1.
-
-A **tick edge** is an edge at which the baud counter is 1. An edge at which the counter is 1 is a tick edge even if DIV is written at that edge. The transmitter, the receiver and the timeout counter advance only at tick edges; one bit time is 16 tick edges.
-
-With DIV = 0 the counter stays at 0 and there are no tick edges. With DIV = 1 the counter stays at 1 and every edge is a tick edge.
-
-## FIFOs
-
-There are two FIFOs. A TX FIFO entry is 8 data bits. An RX FIFO entry is 11 bits: 8 data bits and the flags PE, FE and BI of that character. The *head* is the oldest entry. Each FIFO holds up to 16 entries while FIFOEN = 1 (FIFO mode) and one entry while FIFOEN = 0 (non-FIFO mode); it is *full* when it holds that many. Both are empty after reset. RXLVL and TXLVL show the number of stored entries.
-
-At an edge a FIFO can be cleared, popped and pushed. "Empty", "full" and "head" in these rules refer to the FIFO as it is before the edge; a value pushed at an edge is in the FIFO from the next cycle on.
-
-- **Clear** (FCR write): the FIFO becomes empty. A clear wins over a pop and a push at the same edge: the pushed value is not stored. A clear does not affect the character that is being transmitted or received, and it does not change LSR bits OE, PE, FE and BI.
-- **Pop**: the head is removed. A pop of an empty FIFO does nothing.
-- **Push**: if the FIFO is not full, or a pop removes an entry at the same edge, the pushed value is stored as the newest entry. Otherwise (the FIFO is full and nothing is removed at this edge) the pushed value is discarded in FIFO mode, and in non-FIFO mode it replaces the stored entry.
-
-The TX FIFO is pushed by a write to THR and popped by the transmitter. The RX FIFO is pushed when a character completes (see "Receiver") and popped by a read of RBR.
-
-If the TX FIFO is cleared at the same edge at which the transmitter takes its head, the transmitter still gets that entry and sends it.
-
-## Transmitter
-
-The transmitter drives an internal serial level TXS, a register with reset value 1. The pin is combinational:
-
-`txd_o` = (TXS AND NOT BC) OR LOOP
-
-So break control forces `txd_o` low, and loopback forces it high (loopback wins). BC and LOOP do not change what the transmitter does.
-
-The transmitter changes state only at tick edges. It is *idle* (TXS = 1) or sending a frame.
-
-- **Load.** At a tick edge where the TX FIFO is not empty, and the transmitter is idle or the frame it is sending ends at this edge, the transmitter takes the head entry (this pops the TX FIFO at this edge), captures WLS, STB, PEN, EPS and SP from LCR, and starts a frame: the start bit begins at this edge.
-- **Frame.** A frame is, in order: a start bit (0); N = 5 + WLS data bits, bit 0 of the entry first; a parity bit if PEN = 1 (see LCR, computed over the N data bits that are sent); one stop bit (1), or two if STB = 1. The frame uses the LCR values captured at load; later LCR writes affect later frames only. Bits of the entry above bit N - 1 are not sent and do not count for parity.
-- **Bit timing.** Each bit lasts 16 tick edges: a bit that begins at tick edge T (TXS takes the bit's value at T) ends at the 16th tick edge after T, where the next bit of the frame begins.
-- **End.** The frame ends at the edge where its last stop bit ends. If the TX FIFO is not empty at that edge, the load rule applies and the next start bit begins at that same edge. Otherwise the transmitter becomes idle at that edge and TXS stays 1.
-
-TXACT (FSR[18]) is 1 from the load edge until the transmitter becomes idle.
-
-## Receive input path
-
-The receiver does not look at `rxd_i` directly. From the pin to the receiver:
-
-1. **Synchronizer.** Two registers S1 and S2 (reset value 1 each). At every edge S1 takes `rxd_i` and S2 takes S1.
-2. **Loopback mux** (combinational). D = (TXS AND NOT BC) if LOOP = 1, else S2.
-3. **Glitch filter.** A filter register F (reset 1) and a 4-bit filter counter (reset 0), updated at every edge:
-   1. If GFW = 0: F takes D and the counter becomes 0.
-   2. Otherwise, if D equals F: the counter becomes 0.
-   3. Otherwise, if counter + 1 >= GFW: F takes D and the counter becomes 0.
-   4. Otherwise the counter increments by 1.
-4. **Receiver input** (combinational). RXIN = D if GFW = 0, else F. FSR.RXLINE shows RXIN.
-
-The filter is updated at every edge whatever GFW is, and its state is kept when GFW changes.
-
-## Receiver
-
-The receiver changes state only at tick edges, and it reads RXIN only at tick edges. It is *idle*, *receiving*, or in *hold*. RXACT (FSR[17]) is 1 while it is receiving or in hold.
-
-- **Start.** At a tick edge where the receiver is idle and RXIN = 0, it starts receiving. This tick edge is *sample 0* of the start bit. At this edge the receiver captures WLS, PEN, EPS and SP from LCR; they are used for the whole character.
-- **Samples.** While receiving, every tick edge is one sample. A bit has samples 0 to 15; the tick edge after sample 15 of a bit is sample 0 of the next bit.
-- **Bit value.** The value of a bit is the majority of RXIN at its samples 7, 8 and 9. The bit is acted on at its sample 9 (its *decision edge*).
-- **Start bit.** If the start bit's value is 1, the receiver becomes idle at the decision edge and nothing is stored. If it is 0, reception continues.
-- **Data bits.** N = 5 + WLS data bits follow, least significant first.
-- **Parity bit.** If PEN = 1 (as captured), one parity bit follows the data bits.
-- **Stop bit.** One stop bit follows; the receiver never looks at a second stop bit, whatever STB is. At the stop bit's decision edge the character **completes**:
-  - DATA = the N data bit values, right-aligned (bits N to 7 are 0).
-  - PE = 1 if PEN = 1 and the parity bit's value differs from the value the LCR parity table gives for the received data bits (with the captured EPS and SP); otherwise 0.
-  - FE = 1 if the stop bit's value is 0.
-  - BI = 1 if the stop bit's value is 0, all N data bit values are 0, and the parity bit's value (if there is a parity bit) is 0.
-  - The entry {BI, FE, PE, DATA} is pushed into the RX FIFO at this edge (see "FIFOs" and "Line status").
-  - If the stop bit's value is 1, the receiver becomes idle at this edge. If it is 0, the receiver goes to hold at this edge.
-- **Hold.** At a tick edge in hold with RXIN = 1 the receiver becomes idle. Nothing else happens in hold.
-
-A receiver that became idle at a tick edge can start a new character at the next tick edge.
-
-## Line status
-
-LSR bits OE, PE, FE and BI are registers.
-
-- **OE** becomes 1 at an edge where a character completes while the RX FIFO is full, no read of RBR removes an entry at that edge, and the RX FIFO is not cleared at that edge. (As "FIFOs" says, in FIFO mode that character is discarded and in non-FIFO mode it replaces the stored one.)
-- **PE, FE, BI.** An entry *becomes the head* of the RX FIFO at an edge where one of these happens (and the RX FIFO is not cleared at that edge):
-  - a completing character is stored into the empty RX FIFO;
-  - a read of RBR removes the only stored entry and a completing character is stored at the same edge (the new character becomes the head);
-  - a read of RBR removes the head while more entries are stored (the entry behind the old head becomes the head);
-  - in non-FIFO mode, a completing character replaces the stored entry.
-
-  At that edge LSR.PE, LSR.FE and LSR.BI each become 1 if the same flag of the entry that becomes the head is 1. Flags that are 0 change nothing.
-- **Read.** A read of LSR makes OE, PE, FE and BI 0 at the read's edge, except for any of them that the rules above set at that same edge (setting wins).
-
-These four bits change in no other way. In particular they are not changed by a FIFO clear or by a read of RBR as such.
-
-## Character timeout
-
-A 10-bit timeout counter (reset 0) is updated at every edge:
-
-1. If FIFOEN = 0, or the RX FIFO is empty, or a character completes at this edge (stored or not), or a read of RBR removes an entry at this edge, or the RX FIFO is cleared at this edge: the counter becomes 0.
-2. Otherwise, if this is a tick edge and the counter is less than LIMIT: the counter increments by 1.
-3. Otherwise it keeps its value.
-
-LIMIT = 64 x (7 + WLS + PEN + STB), using the current LCR value. This is four character times: a character is 1 start bit, 5 + WLS data bits, PEN parity bits and 1 + STB stop bits, at 16 tick edges per bit.
-
-TOF (FSR[19]) is combinational: TOF = 1 when the counter >= LIMIT.
-
-## Interrupts
-
-Four sources, in fixed priority order (highest first):
-
-| Priority | IID | Source | Pending when |
-|---|---|---|---|
-| 1 | 0x6 | Receiver line status | ELSI = 1 and at least one of LSR.OE, PE, FE, BI is 1 |
-| 2 | 0x4 | Received data available | ERBFI = 1 and: in FIFO mode, RXLVL >= the trigger level selected by RXTRIG; in non-FIFO mode, RXLVL is not 0 |
-| 3 | 0xC | Character timeout | ERBFI = 1 and TOF = 1 |
-| 4 | 0x2 | THR empty | ETBEI = 1 and THRIP = 1 |
-
-IID (IIR[3:0]) is combinational: the IID of the highest-priority pending source, or 0x1 if no source is pending.
-
-**IRQ** is a register (reset 0). At every edge it takes 1 if at least one source is pending (IID is not 0x1), else 0.
-
-**THRIP**, the THR-empty interrupt latch (reset 0, readable in FSR[20]), is updated at every edge:
-
-1. If a write to THR happens at this edge (whether or not the value is stored): THRIP becomes 0.
-2. Otherwise, if LSR.THRE is 1 at this edge and was 0 at the previous edge; or a write to IER at this edge has PWDATA[1] = 1 while ETBEI is 0 and LSR.THRE is 1: THRIP becomes 1.
-3. Otherwise, if a read of IIR happens at this edge and IID is 0x2: THRIP becomes 0.
-4. Otherwise it keeps its value.
-
-"THRE at the previous edge" is a register with reset value 1 that takes LSR.THRE at every edge.
-
-A read of IIR has no other side effect, and no effect at all when IID is not 0x2.
+**IIR** (0x08, read only) and **ISR** (0x24, read only) are described under "Interrupts".
 
 ## Reset
 
-While PRESETn = 0, and until changed by the rules above: all registers have the reset values given in this document; both FIFOs are empty; the transmitter is idle with TXS = 1, so `txd_o` = 1; the receiver is idle; S1 = S2 = F = 1; the baud counter, the filter counter and the timeout counter are 0; OE, PE, FE, BI, THRIP and IRQ are 0. PRDATA and PREADY follow their combinational rules during reset.
+While PRESETn = 0 every register holds its reset value; reset takes effect immediately when PRESETn falls, without a clock. Rising clock edges with PRESETn = 0 do nothing (no APB access, no side effect). The first rising clock edge with PRESETn = 1 is a normal edge.
+
+Reset state: the registers as in the table above; both FIFOs empty; no baud ticks scheduled; transmitter idle with serial level 1; receiver idle; the receive input history all 1 (see "Receive input"); OE, PE, FE, BI = 0; timeout counter and timeout flag 0; transmitter-empty interrupt request 0; IRQ = 0. So after reset `txd_o` = 1 and `IRQ` = 0. PRDATA stays combinational during reset and shows the reset values.
+
+## Baud ticks
+
+All serial timing is counted in **baud ticks**. One bit lasts 16 ticks. Whether an edge is a tick is decided by the last write to DIV:
+
+- Let f be the latest edge **before** edge x at which DIV was written (a write access to offset 0x20) since the last reset, and N the 16-bit value written there. Edge x is a **tick edge** if and only if N is not 0 and x - f is a multiple of N (x = f + N, f + 2N, ...).
+- If DIV has not been written since reset, there are no tick edges.
+
+So every write to DIV restarts the tick sequence from the write edge, even when the value does not change. With N = 1 every edge after the write is a tick edge; with N = 0 there are none. Because f must lie before x, a tick that falls on the same edge as a new DIV write still happens.
+
+The transmitter and the receiver change state only at tick edges; between ticks (and for as long as there are none) they hold their state. The timeout counter counts tick edges.
+
+## FIFOs
+
+There is a transmit FIFO (8-bit entries) and a receive FIFO (11-bit entries: data and the three flags). Both follow the same rules. Each has a level L (number of stored entries, reset 0) and a capacity C: C = 16 when FIFOEN = 1 and C = 1 when FIFOEN = 0. Entries leave in the order in which they were stored.
+
+At every edge a FIFO may get a clear, a pop request and a push request, in any combination:
+
+- **Clear** (from an FCR write): L becomes 0. A push request at the same edge is discarded with no other effect, and a pop request at the same edge removes nothing.
+
+When there is no clear at that edge:
+
+- A **pop** request removes the oldest entry if L > 0, and does nothing if L = 0.
+- A **push** request
+  - stores the new entry behind the existing ones if L < C, **or** if a pop removes an entry at the same edge (the pop makes room);
+  - else (the FIFO is full and nothing is popped at this edge): in FIFO mode the new entry is **discarded**; in non-FIFO mode the new entry **replaces** the stored one (L stays 1).
+
+The new level is L, plus 1 if an entry was stored, minus 1 if an entry was removed.
+
+- Transmit FIFO: the push request is a write access to THR (entry = PWDATA[7:0]); the pop request is a transmitter load (see "Transmitter").
+- Receive FIFO: the push request is the completion of a received character (see "Receiver"); the pop request is a read access to RBR. RBR shows the oldest entry, or 0 when L = 0. A read access to RBR while L = 0 changes nothing.
+
+## Transmitter
+
+The transmitter is **idle** or **sending a frame**. It drives a serial level TXS (reset 1) that changes only at tick edges.
+
+**Load.** At a tick edge x the transmitter loads a character if the transmit FIFO level is not 0 and either the transmitter is idle or x is the tick edge that ends the frame being sent. A load does three things at x: it takes the oldest entry of the transmit FIFO (this is the FIFO's pop request); it captures WLS, STB, PEN, EPS and SP from LCR; and it starts a frame. If the transmit FIFO is cleared at the same edge as a load, the load still takes and sends the character that was the oldest entry.
+
+**Frame.** Let x0 be the load edge, n = 5 + WLS, P = PEN and T = STB (captured values), and number the tick edges after x0 as tick 1, tick 2, and so on. TXS becomes
+
+- 0 at x0 (start bit);
+- bit i of the loaded character at tick 16(i + 1), for i = 0 to n - 1 (least significant bit first; bits n and above of the character are not used);
+- the parity bit at tick 16(n + 1), if P = 1, computed from the captured EPS and SP and the n data bits (table under LCR);
+- 1 at tick 16(n + 1 + P) (stop bits).
+
+The frame **ends** at tick 16(n + 2 + P + T). At that tick edge the transmitter loads the next character if the transmit FIFO level is not 0 (its start bit begins at this edge), and otherwise becomes idle with TXS = 1. Changes of LCR during a frame do not affect that frame.
+
+**Outputs.** With BRK = LCR[6] and LOOP = MCR[0], combinationally:
+
+- the **transmit line** TXL = 0 if BRK = 1, else TXS;
+- `txd_o` = 1 if LOOP = 1, else TXL.
+
+BRK only forces the line: the transmitter keeps loading and sending frames and the FIFO keeps draining while BRK = 1.
+
+LSR.THRE = (transmit FIFO level is 0). LSR.TEMT = THRE and the transmitter is idle. The transmitter is not idle from the load edge (in the cycle after it) until the tick edge that ends a frame without loading another.
+
+## Receive input
+
+`rxd_i` is sampled at every edge. Write rxd(x) for its value at edge x.
+
+- **Synchronized value U.** U(x), the synchronized value available to rules evaluated at edge x, is rxd(x - 2): the pin value two edges earlier. For the first two edges after reset, U is 1.
+- **Filtered value F.** F(x) = v if U(x - 4), U(x - 3) and U(x - 2) are all equal to v; otherwise F(x) = F(x - 1). The filter always runs, whatever GFEN is. After reset F is 1, and U counts as 1 for every edge before the reset ended.
+- **Receiver input R.** R(x) = TXL if LOOP = 1; else F(x) if GFEN = 1; else U(x). LOOP, GFEN and TXL are the values before edge x. In loopback the receiver sees the transmit line (including a break forced by BRK) with no synchronizer or filter delay, `rxd_i` has no effect on the receiver, and the synchronizer and filter keep following `rxd_i`.
+
+## Receiver
+
+The receiver acts only at tick edges, on the value R at that tick edge. It is **idle**, **receiving a frame**, or **waiting for mark**. After reset it is idle.
+
+**Start.** A tick edge x0 at which the receiver is idle and R = 0 is a **start tick**: the receiver begins a frame and captures WLS, PEN, EPS and SP from LCR (STB is not used by the receiver). Let n = 5 + WLS and P = PEN (captured), and number the tick edges after x0 as tick 1, tick 2, and so on.
+
+**Bit cells.** The frame consists of bit cells j = 0, 1, 2, ...: cell 0 is the start bit, cells 1 to n are the data bits, cell n + 1 is the parity bit if P = 1, and the next cell (n + 1 + P) is the stop bit. The **value** of cell j is the majority of the three values of R at ticks 16j + 7, 16j + 8 and 16j + 9. It is decided at tick 16j + 9. R is not looked at on any other tick of a frame.
+
+- **Start bit.** If cell 0 has the value 1, the frame is abandoned at tick 9: the receiver is idle again from that edge (so tick 10 can be a new start tick) and nothing is stored.
+- **Data.** Bit i of the received character is the value of cell i + 1. Bits n to 7 of the character are 0.
+- **Completion.** At the tick that decides the stop cell, tick 16(n + 1 + P) + 9, the character is complete: at that edge it is offered to the receive FIFO (push request) together with its three flags:
+  - PE = 1 if P = 1 and the value of the parity cell differs from the parity bit computed from the captured EPS and SP and the received data bits (table under LCR);
+  - FE = 1 if the stop cell has the value 0;
+  - BI = 1 if FE = 1, all data bits are 0 and (when P = 1) the parity cell has the value 0.
+- **After the stop cell.** If the stop cell has the value 1, the receiver is idle from the completion edge on, so the next tick can already be a start tick. If it has the value 0, the receiver waits for mark: it stays in that state until a tick edge at which R = 1, becomes idle at that edge, and can start a new frame at any later tick. A second stop bit is not checked.
+
+Changes of LCR during a frame do not affect that frame.
+
+## Line status
+
+What happens to a completed character follows the FIFO rules above:
+
+- it is **stored** as a new entry if the receive FIFO has room or an RBR read pops an entry at the same edge;
+- otherwise it is an **overrun**: in FIFO mode the character is lost and the FIFO is unchanged; in non-FIFO mode the character replaces the stored one (the old character is lost);
+- if the receive FIFO is cleared at the same edge, the character is lost without an overrun.
+
+LSR bits OE, PE, FE and BI are latches (reset 0):
+
+- **OE** is set at an edge where an overrun happens.
+- **PE**, **FE**, **BI** are set when a character whose corresponding flag is 1 **becomes the oldest entry** of the receive FIFO. That happens at an edge where
+  - the character is stored into a receive FIFO whose level was 0, or whose level was 1 with that one entry popped at the same edge; or
+  - the character replaces the stored one (non-FIFO overrun); or
+  - an RBR read pops the oldest entry while the level was 2 or more: the entry behind it becomes the oldest.
+- A read access to LSR clears all four at that edge. A bit whose set condition occurs at the same edge ends up 1.
+- Nothing else clears them: not an RBR read, not clearing the FIFO.
+
+The flags stored with a character stay with it in the FIFO and are shown in RBR[10:8] whatever has happened to the LSR latches.
+
+## Receiver timeout
+
+A timeout counter CT (reset 0) counts baud ticks while the receive FIFO holds unread data in FIFO mode. With WLS, PEN, STB and RTOC taken from LCR and MCR as they are before each edge:
+
+LIMIT = 16 x (RTOC + 1) x (7 + WLS + PEN + STB)
+
+(the number of ticks in RTOC + 1 characters of start bit, data bits, parity bit and stop bits). At every edge:
+
+- CT becomes 0 if any of these holds: FIFOEN = 0; the receive FIFO level is 0; a character is stored into the receive FIFO at this edge; an RBR read pops an entry at this edge; the receive FIFO is cleared at this edge.
+- Otherwise CT increments by 1 if the edge is a tick edge and CT < LIMIT.
+
+The **timeout flag** (reset 0), at every edge:
+
+- is cleared if an RBR read pops an entry at this edge or the receive FIFO is cleared at this edge;
+- otherwise is set if CT >= LIMIT;
+- otherwise holds. In particular a newly stored character restarts CT but does not clear the flag.
+
+## Interrupts
+
+There are four sources. Their **raw** conditions are readable in ISR; IIR and IRQ use the conditions gated by IER.
+
+| Priority | IIR[3:0] | ISR bit | Source | Raw condition | Enable |
+|---|---|---|---|---|---|
+| 1 (highest) | 0110 | 0 | Receiver line status | OE or PE or FE or BI is 1 | ELSI |
+| 2 | 0100 | 1 | Received data available | FIFO mode: receive FIFO level >= trigger level (RXTRIG). Non-FIFO mode: receive FIFO level = 1 | ERBFI |
+| 3 | 1100 | 2 | Character timeout | the timeout flag is 1 | ERBFI |
+| 4 (lowest) | 0010 | 3 | Transmitter empty | the transmitter-empty request (below) is 1 | ETBEI |
+
+A source is **pending** when its raw condition and its enable bit are both 1.
+
+- **ISR** = the four raw conditions in bits 3:0. Reading it has no side effect.
+- **IIR**: bits [3:0] are the code of the highest-priority pending source, or 0001 when none is pending. Bits [5:4] are 0. Bits [7:6] are both equal to FIFOEN.
+- **IRQ** is a register (reset 0). At every edge it takes 1 if at least one source is pending, else 0. So IRQ shows the pending state one clock later than IIR and ISR do.
+
+**Transmitter-empty request** (reset 0). At every edge:
+
+- it is set if the transmit FIFO level goes from non-zero to 0 at this edge (the last entry is loaded by the transmitter, or the FIFO is cleared while not empty); it is also set by a write access to IER with PWDATA[1] = 1 while ETBEI is 0 and the transmit FIFO level is 0;
+- otherwise it is cleared by a write access to THR (whether or not the character is stored), and by a read access to IIR in which IIR[3:0] reads 0010;
+- otherwise it holds. A read of IIR that returns any other code does not clear it.
+
+The other three raw conditions follow only from the rules in their own sections: the line-status condition is the OR of the four LSR latches, the received-data condition is a level comparison with no memory, and the timeout condition is the timeout flag. Reading IIR never changes them.
 
 ## Module header: gen_uart
 
@@ -378,9 +333,9 @@ module gen_uart (
     input  wire [31:0] PWDATA,
     output wire [31:0] PRDATA,
     output wire        PREADY,
-    output wire        IRQ,
     input  wire        rxd_i,
-    output wire        txd_o
+    output wire        txd_o,
+    output wire        IRQ
 );
 ```
 

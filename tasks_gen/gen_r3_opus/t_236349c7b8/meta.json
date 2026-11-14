@@ -1,0 +1,23 @@
+{
+  "task_id": "t_236349c7b8",
+  "task_type": "complete",
+  "label": "hole_case_item",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "case_item",
+    "lines": [
+      868,
+      868
+    ],
+    "removed": "                    3'd2:    if (match) ocref <= 1'b0;\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

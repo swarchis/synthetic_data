@@ -1,0 +1,16 @@
+[
+ {
+  "task_id": "gen_r3_fable#1",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "timer_full_test"
+  ],
+  "failures": [
+   {
+    "test": "timer_full_test",
+    "message": "cycle 358 after edge address 00000020 got 00000001 expected 00000000\nassert 1 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_8r4ov76h/test_dut.py\", line 529, in timer_full_test\n    await b.cycle((0x20, 0x24, 0x08)[i % 3])\n  File \"/tmp/gf_8r4ov76h/test_dut.py\", line 433, in cycle\n    assert actual == expected, (\nAssertionError: cycle 358 after edge address 00000020 got 00000001 expected 00000000\nassert 1 == 0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+{
+  "task_id": "t_4a06cf8611",
+  "task_type": "bugfix",
+  "label": "arith_flip",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "arith_flip",
+    "line": 392,
+    "before": "cnt_nx = ge_top  ? (cnt - 32'd1) : (cnt + 32'd1);",
+    "after": "cnt_nx = ge_top  ? (cnt + 32'd1) : (cnt + 32'd1);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

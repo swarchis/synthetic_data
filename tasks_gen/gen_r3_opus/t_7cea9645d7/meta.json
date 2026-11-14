@@ -1,0 +1,24 @@
+{
+  "task_id": "t_7cea9645d7",
+  "task_type": "bugfix",
+  "label": "signal_swap",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "signal_swap",
+    "line": 950,
+    "before": ": ({2{ossi}} & en & ois);",
+    "after": ": ({2{ossi}} & en & ccs);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

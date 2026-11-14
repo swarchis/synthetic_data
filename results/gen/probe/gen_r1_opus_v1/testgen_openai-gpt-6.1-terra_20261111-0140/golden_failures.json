@@ -1,0 +1,30 @@
+[
+ {
+  "task_id": "gen_r1_opus#0",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "receive_interrupts_and_timeout"
+  ],
+  "failures": [
+   {
+    "test": "receive_interrupts_and_timeout",
+    "message": "assert 193 == 194",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_lrrvn2ju/test_dut.py\", line 457, in receive_interrupts_and_timeout\n    assert await peek(dut, 0x08) == 0xc2\nAssertionError: assert 193 == 194"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r1_opus#2",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "receive_filter_and_break"
+  ],
+  "failures": [
+   {
+    "test": "receive_filter_and_break",
+    "message": "assert (105 & 25) == 25",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_2_ha_lfn/test_dut.py\", line 498, in receive_filter_and_break\n    assert (await peek(dut, 0x14) & 0x19) == 0x19\nAssertionError: assert (105 & 25) == 25"
+   }
+  ]
+ }
+]

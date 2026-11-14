@@ -1,0 +1,22 @@
+{
+  "task_id": "t_52e2500ae7",
+  "task_type": "bugfix",
+  "label": "const_change",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "const_change",
+    "line": 1500,
+    "before": "wire [5:0] err_clr  = wr_errstat ? PWDATA[5:0] : 6'b000000;",
+    "after": "wire [5:0] err_clr  = wr_errstat ? PWDATA[4:0] : 6'b000000;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_6"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,228 @@
+[
+ {
+  "task_id": "gen_r2_opus#2",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "t19d_abort_cancel_sample"
+  ],
+  "failures": [
+   {
+    "test": "t19d_abort_cancel_sample",
+    "message": "assert (65536 == 65536 and 26 == 10)",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_oh69l0d8/test_dut.py\", line 1357, in t19d_abort_cancel_sample\n    assert s == 0x10000 and i == 0xA and er == 0x5010\nAssertionError: assert (65536 == 65536 and 26 == 10)"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r2_opus#4",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_stall_watchdog",
+   "test_abort_cases"
+  ],
+  "failures": [
+   {
+    "test": "test_stall_watchdog",
+    "message": "assert 14 == 12",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_opq6wydz/test_dut.py\", line 865, in test_stall_watchdog\n    assert await peek(dut, A_INTSTAT) == 0x0C\nAssertionError: assert 14 == 12"
+   },
+   {
+    "test": "test_abort_cases",
+    "message": "assert 10 == 8",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_opq6wydz/test_dut.py\", line 1093, in test_abort_cases\n    assert await peek(dut, A_INTSTAT) == 0x08\nAssertionError: assert 10 == 8"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r2_opus#0",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_register_access",
+   "test_watchdog_exact",
+   "test_watchdog_timebase_discard",
+   "test_stall_abort",
+   "test_abort_bits",
+   "test_abort_wait_pending",
+   "test_abort_samples",
+   "test_txst_start_level",
+   "test_address_autoinc",
+   "test_fifo_watermarks"
+  ],
+  "failures": [
+   {
+    "test": "test_register_access",
+    "message": "list index out of range",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3fj6pc8r/test_dut.py\", line 383, in test_register_access\n    assert tb.txns[-1][\"bits\"] == b8(0x9F)\n           ~~~~~~~^^^^\nIndexError: list index out of range"
+   },
+   {
+    "test": "test_watchdog_exact",
+    "message": "assert 15 == 13",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3fj6pc8r/test_dut.py\", line 696, in test_watchdog_exact\n    assert await rd(tb, A_INTSTAT) == 0xD\nAssertionError: assert 15 == 13"
+   },
+   {
+    "test": "test_watchdog_timebase_discard",
+    "message": "assert 14 == 12",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3fj6pc8r/test_dut.py\", line 725, in test_watchdog_timebase_discard\n    assert await rd(tb, A_INTSTAT) == 0xC\nAssertionError: assert 14 == 12"
+   },
+   {
+    "test": "test_stall_abort",
+    "message": "assert 10 == 8",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3fj6pc8r/test_dut.py\", line 745, in test_stall_abort\n    assert await rd(tb, A_INTSTAT) == 0x8\nAssertionError: assert 10 == 8"
+   },
+   {
+    "test": "test_abort_bits",
+    "message": "assert 10 == 8",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3fj6pc8r/test_dut.py\", line 1079, in test_abort_bits\n    assert await rd(tb, A_INTSTAT) == 0x8\nAssertionError: assert 10 == 8"
+   },
+   {
+    "test": "test_abort_wait_pending",
+    "message": "assert 10 == 8",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3fj6pc8r/test_dut.py\", line 1113, in test_abort_wait_pending\n    assert await rd(tb, A_INTSTAT) == 0x8\nAssertionError: assert 10 == 8"
+   },
+   {
+    "test": "test_abort_samples",
+    "message": "assert 10 == 8",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3fj6pc8r/test_dut.py\", line 1158, in test_abort_samples\n    assert await rd(tb, A_INTSTAT) == 0x8\nAssertionError: assert 10 == 8"
+   },
+   {
+    "test": "test_txst_start_level",
+    "message": "assert 459 == (617 + 1)",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3fj6pc8r/test_dut.py\", line 1255, in test_txst_start_level\n    assert tb.txns[-1][\"start\"] == W + 1\nAssertionError: assert 459 == (617 + 1)"
+   },
+   {
+    "test": "test_address_autoinc",
+    "message": "assert 16 == (8 + (262 * 8))\n +  where 16 = len([0, 0, 0, 0, 0, 1, ...])",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3fj6pc8r/test_dut.py\", line 1322, in test_address_autoinc\n    assert len(tb.txns[-1][\"bits\"]) == 8 + 0x106 * 8\nAssertionError: assert 16 == (8 + (262 * 8))\n +  where 16 = len([0, 0, 0, 0, 0, 1, ...])"
+   },
+   {
+    "test": "test_fifo_watermarks",
+    "message": "list index out of range",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_3fj6pc8r/test_dut.py\", line 1361, in test_fifo_watermarks\n    assert tb.txns[-1][\"bits\"] == b8(0x02) + bytes_bits(vals[:8])\n           ~~~~~~~^^^^\nIndexError: list index out of range"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r2_opus#3",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_queue"
+  ],
+  "failures": [
+   {
+    "test": "test_queue",
+    "message": "assert (11 & 5) == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_oit9pq_3/test_dut.py\", line 1310, in test_queue\n    assert (await apb_read(dut, A_INTSTAT)) & 5 == 0\nAssertionError: assert (11 & 5) == 0"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r2_opus#7",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_reg_rw",
+   "test_mode3_sck",
+   "test_simple_cmd",
+   "test_write_cmd",
+   "test_div_change_mode_capture",
+   "test_read_cmd",
+   "test_wen",
+   "test_poll",
+   "test_queue_and_badcmd",
+   "test_stall_write",
+   "test_stall_read",
+   "test_watchdog",
+   "test_drop",
+   "test_abort",
+   "test_fifo_err_int",
+   "test_txst",
+   "test_async_reset"
+  ],
+  "failures": [
+   {
+    "test": "test_reg_rw",
+    "message": "to_fall(42) too late (time 431)\nassert 43 <= 42",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 366, in test_reg_rw\n    await env.wr(addr, data)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(42) too late (time 431)\nassert 43 <= 42"
+   },
+   {
+    "test": "test_mode3_sck",
+    "message": "to_fall(47) too late (time 476)\nassert 48 <= 47",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 383, in test_mode3_sck\n    W = await env.wr(CTRL, 1)\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(47) too late (time 476)\nassert 48 <= 47"
+   },
+   {
+    "test": "test_simple_cmd",
+    "message": "to_fall(52) too late (time 531)\nassert 53 <= 52",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 399, in test_simple_cmd\n    await env.wr(INTEN, 1)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(52) too late (time 531)\nassert 53 <= 52"
+   },
+   {
+    "test": "test_write_cmd",
+    "message": "to_fall(57) too late (time 576)\nassert 58 <= 57",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 446, in test_write_cmd\n    await env.wr(DIV, c[\"div\"])\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(57) too late (time 576)\nassert 58 <= 57"
+   },
+   {
+    "test": "test_div_change_mode_capture",
+    "message": "to_fall(62) too late (time 631)\nassert 63 <= 62",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 477, in test_div_change_mode_capture\n    await env.wr(CSTIM, 1 | (2 << 8) | (3 << 16))\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(62) too late (time 631)\nassert 63 <= 62"
+   },
+   {
+    "test": "test_read_cmd",
+    "message": "to_fall(67) too late (time 676)\nassert 68 <= 67",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 502, in test_read_cmd\n    await env.wr(ADDR, addr)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(67) too late (time 676)\nassert 68 <= 67"
+   },
+   {
+    "test": "test_wen",
+    "message": "to_fall(72) too late (time 731)\nassert 73 <= 72",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 538, in test_wen\n    await env.wr(DIV, 1)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(72) too late (time 731)\nassert 73 <= 72"
+   },
+   {
+    "test": "test_poll",
+    "message": "to_fall(77) too late (time 776)\nassert 78 <= 77",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 586, in test_poll\n    await env.wr(DIV, 1)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(77) too late (time 776)\nassert 78 <= 77"
+   },
+   {
+    "test": "test_queue_and_badcmd",
+    "message": "to_fall(82) too late (time 831)\nassert 83 <= 82",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 704, in test_queue_and_badcmd\n    await env.wr(DIV, 1)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(82) too late (time 831)\nassert 83 <= 82"
+   },
+   {
+    "test": "test_stall_write",
+    "message": "to_fall(87) too late (time 876)\nassert 88 <= 87",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 785, in test_stall_write\n    await env.wr(DIV, 1)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(87) too late (time 876)\nassert 88 <= 87"
+   },
+   {
+    "test": "test_stall_read",
+    "message": "to_fall(92) too late (time 931)\nassert 93 <= 92",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 822, in test_stall_read\n    await env.wr(DIV, 1)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(92) too late (time 931)\nassert 93 <= 92"
+   },
+   {
+    "test": "test_watchdog",
+    "message": "to_fall(97) too late (time 976)\nassert 98 <= 97",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 867, in test_watchdog\n    await env.wr(DIV, 1)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(97) too late (time 976)\nassert 98 <= 97"
+   },
+   {
+    "test": "test_drop",
+    "message": "to_fall(102) too late (time 1031)\nassert 103 <= 102",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 956, in test_drop\n    await env.wr(CTRL, 8)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(102) too late (time 1031)\nassert 103 <= 102"
+   },
+   {
+    "test": "test_abort",
+    "message": "to_fall(107) too late (time 1076)\nassert 108 <= 107",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 1012, in test_abort\n    await env.wr(CTRL, 0x40)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(107) too late (time 1076)\nassert 108 <= 107"
+   },
+   {
+    "test": "test_fifo_err_int",
+    "message": "to_fall(112) too late (time 1131)\nassert 113 <= 112",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 1218, in test_fifo_err_int\n    v, e = await env.rd(RXDATA)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 240, in rd\n    return await self.access(addr, 0, False, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(112) too late (time 1131)\nassert 113 <= 112"
+   },
+   {
+    "test": "test_txst",
+    "message": "to_fall(117) too late (time 1176)\nassert 118 <= 117",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 1311, in test_txst\n    await env.wr(DIV, 3)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(117) too late (time 1176)\nassert 118 <= 117"
+   },
+   {
+    "test": "test_async_reset",
+    "message": "to_fall(122) too late (time 1231)\nassert 123 <= 122",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 1404, in test_async_reset\n    await env.wr(INTEN, 0x8)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 232, in wr\n    v, e = await self.access(addr, data, True, self.nf() + 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 211, in access\n    await self.to_fall(edge - 2)\n  File \"/tmp/gf_hvevb124/test_dut.py\", line 206, in to_fall\n    assert nxt <= k, f\"to_fall({k}) too late (time {t})\"\nAssertionError: to_fall(122) too late (time 1231)\nassert 123 <= 122"
+   }
+  ]
+ }
+]

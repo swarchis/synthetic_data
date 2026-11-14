@@ -1,0 +1,26 @@
+{
+  "task_id": "t_ea6510293d",
+  "task_type": "bugfix",
+  "label": "compare_flip",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bug": {
+    "type": "compare_flip",
+    "line": 969,
+    "before": "wire data_unit = ev_unit && (nxt == N_DATA);",
+    "after": "wire data_unit = ev_unit && (nxt != N_DATA);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

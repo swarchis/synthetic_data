@@ -1,0 +1,24 @@
+{
+  "task_id": "t_a67e66fcd7",
+  "task_type": "bugfix",
+  "label": "const_change",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "const_change",
+    "line": 1297,
+    "before": "ier   <= 9'd0;",
+    "after": "ier   <= 9'd1;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

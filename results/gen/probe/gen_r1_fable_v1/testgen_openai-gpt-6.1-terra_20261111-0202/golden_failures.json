@@ -1,0 +1,16 @@
+[
+ {
+  "task_id": "gen_r1_fable#1",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "register_and_apb_checks"
+  ],
+  "failures": [
+   {
+    "test": "register_and_apb_checks",
+    "message": "assert 8 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_xia_x3a9/test_dut.py\", line 134, in register_and_apb_checks\n    assert await read(dut, 0x24) == 0\nAssertionError: assert 8 == 0"
+   }
+  ]
+ }
+]

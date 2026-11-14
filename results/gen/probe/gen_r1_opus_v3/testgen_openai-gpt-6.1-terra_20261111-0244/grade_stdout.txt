@@ -1,0 +1,29 @@
+grading 4 answers (0 already graded), 8 at a time
+  [1/4] gen_r1_opus#1        fails_golden score 0.00 partial 0.93  fails on the correct design: registers_and_reset
+  [2/4] gen_r1_opus#3        graded       score 0.90 partial 0.90  caught 36/40
+  [3/4] gen_r1_opus#2        fails_golden score 0.00 partial 0.88  fails on the correct design: fractional_baud_and_back_to_back
+  [4/4] gen_r1_opus#0        fails_golden score 0.00 partial 0.90  fails on the correct design: registers_and_apb, receive_filter_model; AssertionError: assert ((0 >> 
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      22.5% mean over 4 suites (strict: 0 unless the suite passes golden)
+partial    90.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 3, graded 1
+cost       $0.3609 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r1_opus       22.5%   90.0%   FG/0.93 0.90/0.90 FG/0.88 FG/0.90  40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       5/5
+  compare_flip     3/3
+  const_change     3/4
+  delete_stmt      6/6
+  drop_not         3/3
+  invert_if        3/3
+  logic_flip       2/3
+  multi2           2/2
+  multi3           3/3
+  multi4           4/4
+  signal_swap      2/4
+

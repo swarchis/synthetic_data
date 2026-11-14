@@ -1,0 +1,21 @@
+[2026-11-10 15:16:59] [smoke] runner smoke started (pid 77002)
+[2026-11-10 15:17:00] [smoke] gen_smoke: claude gen_initial (claude-opus-5-5) started
+[2026-11-10 18:39:51] [smoke] gen_smoke: claude gen_initial finished: ok in 202.9 min, out tokens 83922, models ['claude-opus-5-5']
+[2026-11-10 18:46:27] [smoke] gen_smoke: gate run 1: PASS in 6.6 min (caught 154, bug tasks 119, lines 819)
+[2026-11-10 18:46:27] [smoke] gen_smoke: installed version 1: 819 lines, 154 caught bugs, 144 tasks
+[2026-11-10 18:46:27] [smoke] gen_smoke: Terra ask: 1 suites, $15.00 left of the cap
+[2026-11-10 18:47:44] [smoke] gen_smoke: Terra ask done: 1/1 answered, total Terra spend now $0.08
+[2026-11-10 18:47:55] [smoke] gen_smoke: probe v1: strict mean 90.0%, partial 90.0%, failed golden 0/1, each [0.9]
+[2026-11-10 18:47:55] [smoke] gen_smoke: Terra ask: 1 suites, $14.92 left of the cap
+[2026-11-10 18:47:56] [smoke] gen_smoke: claude solve_opus_0 (claude-opus-5-5) started
+[2026-11-10 18:47:56] [smoke] gen_smoke: claude solve_fable_0 (claude-fable-5-2) started
+[2026-11-10 18:49:15] [smoke] gen_smoke: Terra ask done: 1/1 answered, total Terra spend now $0.16
+[2026-11-10 18:49:25] [smoke] gen_smoke: final terra: strict mean 0.0%, partial 90.0%, failed golden 1/1
+[2026-11-10 18:56:37] [smoke] gen_smoke: claude solve_opus_0 finished: ok in 8.7 min, out tokens 57877, models ['claude-opus-5-5']
+[2026-11-10 18:57:04] [smoke] gen_smoke: final opus: strict mean 0.0%, partial 100.0%, failed golden 1/1
+[2026-11-10 18:58:44] [smoke] gen_smoke: claude solve_fable_0 finished: ok in 10.8 min, out tokens 66495, models ['claude-fable-5-2']
+[2026-11-10 18:59:17] [smoke] gen_smoke: final fable: strict mean 100.0%, partial 100.0%, failed golden 0/1
+[2026-11-10 18:59:26] [smoke] gen_smoke: claude group_golden_failures (claude-opus-5-5) started
+[2026-11-10 18:59:31] [smoke] gen_smoke: claude group_golden_failures finished: ok in 0.1 min, out tokens 284, models ['claude-opus-5-5']
+[2026-11-10 18:59:34] [smoke] round 1 complete: gen_smoke done
+[2026-11-10 18:59:34] [smoke] runner smoke finished

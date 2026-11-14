@@ -1,0 +1,26 @@
+{
+  "task_id": "t_2763d0504a",
+  "task_type": "complete",
+  "label": "hole_submodule",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "submodule",
+    "lines": [
+      69,
+      104
+    ],
+    "removed": "\n    reg       sync1;\n    reg       sync2;\n    reg       filt;\n    reg       filt_d;\n    reg [3:0] fcnt;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            sync1  <= 1'b0;\n            sync2  <= 1'b0;\n            filt   <= 1'b0;\n            filt_d <= 1'b0;\n            fcnt   <= 4'd0;\n        end else begin\n            sync1  <= din;\n            sync2  <= sync1;\n            filt_d <= filt;\n\n            if (smp_en) begin\n                if (sync2 == filt) begin\n                    fcnt <= 4'd0;\n                end else if (fcnt >= icf) begin\n                    filt <= sync2;\n                    fcnt <= 4'd0;\n                end else begin\n                    fcnt <= fcnt + 4'd1;\n                end\n            end\n        end\n    end\n\n    assign lvl  = filt;\n    assign rise =  filt & ~filt_d;\n    assign fall = ~filt &  filt_d;\n\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

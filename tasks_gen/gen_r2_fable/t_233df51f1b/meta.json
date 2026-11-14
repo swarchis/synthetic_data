@@ -1,0 +1,28 @@
+{
+  "task_id": "t_233df51f1b",
+  "task_type": "complete",
+  "label": "hole_always",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "always",
+    "lines": [
+      1567,
+      1593
+    ],
+    "removed": "    always @* begin\n        case (reg_idx)\n            IDX_CTRL:     rdata = {29'd0, ainc, mode3, en};\n            IDX_CLKDIV:   rdata = {22'd0, rxdly, clkdiv};\n            IDX_CSTIME:   rdata = {8'd0, cs_stallmax, cs_desel, cs_hold, cs_setup};\n            IDX_CMD:      rdata = {11'd0, cmd_wait, cmd_wchk, cmd_wren, cmd_poll,\n                                   cmd_dir, cmd_dummy, 2'b00, cmd_abytes,\n                                   cmd_opcode};\n            IDX_ADDR:     rdata = addr;\n            IDX_LEN:      rdata = {16'd0, len};\n            IDX_REMAIN:   rdata = {16'd0, remain};\n            IDX_RXDATA:   rdata = {24'd0, rx_rdata};\n            IDX_STATUS:   rdata = status_w;\n            IDX_WMARK:    rdata = {20'd0, rxwm, 4'd0, txwm};\n            IDX_AUXOP:    rdata = {16'd0, wren_op, rdsr_op};\n            IDX_POLLCFG:  rdata = {15'd0, poll_any, poll_match, poll_mask};\n            IDX_POLLIVL:  rdata = {16'd0, poll_ivl};\n            IDX_POLLTMO:  rdata = {8'd0, poll_tmo};\n            IDX_POLLSTAT: rdata = {19'd0, poll_armed, poll_count, poll_status};\n            IDX_POLLTMR:  rdata = {8'd0, poll_timer};\n            IDX_ERRSTAT:  rdata = {26'd0, errstat};\n            IDX_RIS:      rdata = {25'd0, ris_all};\n            IDX_IE:       rdata = {25'd0, ie};\n            IDX_MIS:      rdata = {25'd0, mis};\n            default:      rdata = 32'h0000_0000;\n        endcase\n    end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

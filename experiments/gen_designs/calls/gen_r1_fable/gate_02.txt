@@ -1,0 +1,29 @@
+gates for gen_r1_fable (top gen_uart)
+[PASS] rules (files, ports, Verilog-2005 subset, size)
+[PASS] Icarus compile (iverilog -g2005 -Wall)
+[PASS] Verilator lint (errors fail; warnings listed)
+[PASS] Yosys synthesis (synth, check -assert, no latches or tristates)
+    Warning: Replacing memory \mem with list of registers. See gen_r1_fable.v:107
+[PASS] golden vs golden differential check under diff.json (X/Z outputs fail)
+    pass in 24s, runs passed: 8
+    predicted build time: 358 checks (198 single bugs, up to 60 multi-bug, 100 holes) x at most 24s each / 8 in parallel = at most about 1061s (caught bugs usually stop early, so typically much less), plus 70s for every bug that hangs (per-check limit); 1151s left of the 20 minutes
+[PASS] build_tasks.py (bugs injected, caught by the differential check)
+    built in 387s
+    single bugs: 198 made, 184 caught, 13 survived, 0 hung, 1 did not compile
+    caught bugs: 184 (need 40); bug tasks kept (bugfix + multibug, the pool hidden bugs are drawn from): 110 (need 40)
+    caught bug tasks by type: arith_flip 10, compare_flip 10, const_change 10, delete_stmt 10, drop_not 10, hole_always 4, hole_assign 4, hole_assign_group 4, hole_case_item 4, hole_module 1, hole_submodule 4, hole_submodule_pair 4, invert_if 10, logic_flip 10, multi2 10, multi3 10, multi4 10, signal_swap 10
+    survivors by bug type (13 single bugs the check did not catch; each is harmless or a blind spot of diff.json):
+      const_change     6: L203, L380, L550, L758, L952, L956
+      delete_stmt      5: L199, L206, L297, L371, L377
+      compare_flip     1: L106
+      signal_swap      1: L955
+        e.g. const_change L203: wls_l <= 2'd0; -> wls_l <= 2'd1;
+        e.g. const_change L380: sp_l   <= 1'b0; -> sp_l   <= 1'b1;
+        e.g. delete_stmt L199: bitn  <= 3'd0; -> (line deleted)
+        e.g. delete_stmt L206: par_l <= 1'b0; -> (line deleted)
+        e.g. compare_flip L106: for (i = 0; i < 16; i = i + 1) begin -> for (i = 0; i > 16; i = i + 1) begin
+        e.g. signal_swap L955: rx_going_empty_unused, rx_second[7:0], -> rx_going_empty_unused, rx_head[7:0],
+    removed logic that changed nothing (3): L262 default: begin; L461 default: begin; L943 default: rdata = 32'd0;
+total 416s
+
+RESULT: PASS

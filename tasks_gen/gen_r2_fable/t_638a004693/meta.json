@@ -1,0 +1,46 @@
+{
+  "task_id": "t_638a004693",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "bugs": [
+    {
+      "type": "drop_not",
+      "line": 41,
+      "before": "if (!rst_n) begin",
+      "after": "if (rst_n) begin"
+    },
+    {
+      "type": "const_change",
+      "line": 142,
+      "before": "m6 <= 8'h00;",
+      "after": "m6 <= 8'h01;"
+    },
+    {
+      "type": "logic_flip",
+      "line": 408,
+      "before": "wire wchk_end = frame_done && (stage_r == SG_WCHK);",
+      "after": "wire wchk_end = frame_done || (stage_r == SG_WCHK);"
+    },
+    {
+      "type": "compare_flip",
+      "line": 762,
+      "before": "wire ev_block     = boundary && (nxt == N_DATA) && !data_ok;",
+      "after": "wire ev_block     = boundary && (nxt != N_DATA) && !data_ok;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

@@ -1,0 +1,84 @@
+[
+ {
+  "task_id": "gen_r2_fable#3",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "auxiliary_frames_and_polling"
+  ],
+  "failures": [
+   {
+    "test": "auxiliary_frames_and_polling",
+    "message": "assert 1 == 4",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_qtk7wwya/test_dut.py\", line 360, in auxiliary_frames_and_polling\n    assert events == 4\nAssertionError: assert 1 == 4"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r2_fable#0",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "command_frames_and_receive_fifo"
+  ],
+  "failures": [
+   {
+    "test": "command_frames_and_receive_fifo",
+    "message": "assert 44 == 150",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_4pdaonhh/test_dut.py\", line 306, in command_frames_and_receive_fifo\n    assert await read(dut, RXDATA) == value\nAssertionError: assert 44 == 150"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r2_fable#5",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "registers_errors_and_interrupts",
+   "receive_stall_and_resume"
+  ],
+  "failures": [
+   {
+    "test": "registers_errors_and_interrupts",
+    "message": "assert 4 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_02n0kvux/test_dut.py\", line 150, in registers_errors_and_interrupts\n    assert await apb_read(dut, addr) == expected\nAssertionError: assert 4 == 0"
+   },
+   {
+    "test": "receive_stall_and_resume",
+    "message": "assert 1 == 2",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_02n0kvux/test_dut.py\", line 322, in receive_stall_and_resume\n    assert await apb_read(dut, REMAIN) == 2\nAssertionError: assert 1 == 2"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r2_fable#7",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "registers_and_interrupts"
+  ],
+  "failures": [
+   {
+    "test": "registers_and_interrupts",
+    "message": "assert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(gen_spiflash.sck_o).value\n +      where LogicObject(gen_spiflash.sck_o) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_6uk0ryxx/design.v)).sck_o",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_6uk0ryxx/test_dut.py\", line 201, in registers_and_interrupts\n    assert int(dut.sck_o.value) == 1\nAssertionError: assert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(gen_spiflash.sck_o).value\n +      where LogicObject(gen_spiflash.sck_o) = HierarchyObject(gen_spiflash with definition gen_spiflash (at /tmp/gf_6uk0ryxx/design.v)).sck_o"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r2_fable#1",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "stalls_rejection_abort_and_disable",
+   "sample_delay_and_modes"
+  ],
+  "failures": [
+   {
+    "test": "stalls_rejection_abort_and_disable",
+    "message": "assert None is not None",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_l2xnk74r/test_dut.py\", line 387, in stalls_rejection_abort_and_disable\n    frames, phases = await b.run_frames()\n                     ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/gf_l2xnk74r/test_dut.py\", line 94, in run_frames\n    assert current is not None\nAssertionError: assert None is not None"
+   },
+   {
+    "test": "sample_delay_and_modes",
+    "message": "assert 1 == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_l2xnk74r/test_dut.py\", line 555, in sample_delay_and_modes\n    assert await b.read(0x20) == 0\nAssertionError: assert 1 == 0"
+   }
+  ]
+ }
+]

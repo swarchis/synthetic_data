@@ -1,302 +1,394 @@
 # gen_spiflash: SPI NOR flash controller with APB interface
 
-A single-chip-select SPI master for serial NOR flash. Software describes one flash command in registers (opcode, 0, 3 or 4 address bytes, 0 to 15 dummy clocks, a data length and a direction) and starts it by writing the command register. Data bytes pass through an 8-entry TX FIFO and an 8-entry RX FIFO; the controller pauses the serial clock, with chip select still low, when it needs the next byte to send and the TX FIFO is empty, or when it has received a byte and the RX FIFO is full (or, if so configured, gives up the operation instead); "FIFO stalls" gives the exact rule. A command can be preceded by an automatic write-enable frame and followed by automatic status polling: the controller repeats a status-read frame at a programmable interval until a chosen status bit reads 0, or until a timeout expires. The serial clock is PCLK divided by a programmable ratio, in SPI mode 0 or 3, with a programmable receive sample point and programmable chip-select setup, hold and minimum deselect times. There are done, error, timeout, abort and FIFO-level interrupts, and a running operation can be aborted.
+A controller for a serial NOR flash on a single-bit SPI bus (`sck_o`, `cs_n_o`, `mosi_o`, `miso_i`). Software writes a command descriptor (opcode, 0 / 3 / 4 address bytes, 0 to 15 dummy clocks, data direction), an address and a data byte count, and the controller generates the whole frame: chip select with programmable setup, hold and minimum deselect times, SCK from a programmable divider in SPI mode 0 or mode 3, and data bytes taken from an 8-entry TX FIFO (through a one-byte holding register) or delivered into an 8-entry RX FIFO. MISO can be sampled up to three PCLK cycles after the SCK rising edge. When a FIFO cannot keep up, the controller stalls SCK and resumes at a programmable watermark; a stall can be given a time limit, after which the frame is cut short. An operation can begin with a wait for the flash to report ready and with a write-enable frame, optionally followed by a check of the flash's write-enable latch, and can end with automatic status polling. The ready wait and the status polling repeat a status-read frame at a programmable interval until the status byte matches a mask / match pair, or until a timeout expires. The address register can advance automatically with every data byte. There are done, error, timeout, abort and stall interrupts, two FIFO watermark interrupts, and an abort request.
 
-The file `gen_r2_fable.v` contains these modules: `gen_spiflash` (top: APB registers, error flags, interrupts), `spif_seq` (operation sequencer and status polling), `spif_engine` (frame engine and serial pins), `spif_fifo` (byte FIFO, used twice) and `spif_sync` (input synchronizer). Tests use only the top-level ports.
+The file contains these modules: `gen_spiflash` (top: APB registers, FIFOs, error flags, interrupts), `spiflash_tick` (SCK divider), `spiflash_sync` (MISO synchronizer), `spiflash_fifo` (8-entry FIFO, two instances), `spiflash_txhold` (TX holding register), `spiflash_rxpipe` (MISO sample timing and receive shifter), `spiflash_seq` (operation sequencer: stages, ready wait, write-enable check, polling, timeout, abort) and `spiflash_engine` (frame engine: chip-select timing and bit shifting). Tests use only the top-level ports.
 
-## Conventions
-
-- An **edge** is a rising edge of PCLK. A **cycle** is the time between two consecutive edges. Apart from the asynchronous reset, state changes only on edges.
-- Every rule of the form "on an edge where *condition*, X becomes V" evaluates the condition, and every value used to compute V, with the register values, FIFO levels and input pin values that exist **just before** that edge. X has its new value after the edge. In particular, a register written by an APB write on an edge is still seen with its old value by everything else that happens on that same edge.
-- When rules are given "in this order", only the first one whose condition holds is applied.
-- "Edge E - n" is the n-th edge before edge E.
-- Bit 0 is the least significant bit. Serial data is sent and received most significant bit first.
-
-## Ports
+## Ports (gen_spiflash)
 
 | Port | Dir | Width | Meaning |
 |---|---|---|---|
-| PCLK | in | 1 | Clock. |
-| PRESETn | in | 1 | Reset, active low, **asynchronous**: every register takes its reset value as soon as PRESETn falls and holds it while PRESETn is 0. |
+| PCLK | in | 1 | Clock. Everything is clocked by its rising edge. |
+| PRESETn | in | 1 | Reset, active low, **asynchronous** (see "Reset"). |
 | PSEL, PENABLE, PWRITE | in | 1 each | APB control. |
-| PADDR | in | 32 | Address. Only bits [11:2] are decoded; bits [31:12] and [1:0] are ignored. |
+| PADDR | in | 32 | Address. Only bits [7:2] are decoded. |
 | PWDATA | in | 32 | Write data. |
 | PRDATA | out | 32 | Read data (see "APB writes and reads"). |
 | PREADY | out | 1 | Always 1. |
-| IRQ | out | 1 | Interrupt request (see "Interrupts"). Reset value 0. |
-| sck_o | out | 1 | Serial clock. Reset value 0. |
-| cs_n_o | out | 1 | Chip select, active low. Reset value 1. |
-| mosi_o | out | 1 | Serial data out. Reset value 0. |
-| miso_i | in | 1 | Serial data in. |
+| IRQ | out | 1 | Interrupt request (a register, see "Interrupts"). |
+| sck_o | out | 1 | SPI clock. A register. |
+| cs_n_o | out | 1 | Chip select, active low. A register. |
+| mosi_o | out | 1 | Serial data to the flash. A register. |
+| miso_i | in | 1 | Serial data from the flash. |
 
-`sck_o`, `cs_n_o` and `mosi_o` are functions of registers only, so they change only just after an edge (or at reset). `miso_i` affects nothing except through the sampling described in "Receive path".
+## Conventions
+
+- An **edge** is a rising edge of PCLK. Every register in the block, including `sck_o`, `cs_n_o`, `mosi_o` and `IRQ`, changes only on an edge (or by reset).
+- A rule of the form "on an edge where X: Y" is evaluated with the values that all registers and all inputs have **just before** that edge. What the rule changes is visible after that edge. A condition written with a register or field name (BUSY, EN, STAGE, REMAIN, TXHOLD, a FIFO level, a counter, ...) always means its value before the edge, and so does a value that a rule copies ("X takes Y").
+- Where several rules could change the same register on the same edge, the text gives the priority. Rules for different registers apply independently on the same edge.
+- Bits not listed in a register's field table are **reserved**: they ignore writes and always read as 0, whatever was written to them. This holds for the bits above a register's highest field and equally for gaps between fields (CTRL[3] and [7:6], CMD[11:10], WMARK[7:4]). The "Read mask" column of the register map gives, for every register, exactly the bits that are not reserved.
+
+## Reset
+
+While PRESETn = 0 every register holds its reset value; it takes it as soon as PRESETn falls, without waiting for a clock. Writes during reset are lost. The reset state is: all registers as in the register map; both FIFOs empty with read and write positions 0 and all eight entries 0x00; the TX holding register empty with byte 0x00; no operation (STAGE = 0, PHASE = 0, FAIL = 0, abort-pending flag 0); every counter described below 0; the timeout-armed flag 0; the stall-limit flag 0; the active mode 0; the frame sample delay 0; no sample scheduled; both MISO synchronizer flip-flops 1; `sck_o` = 0, `cs_n_o` = 1, `mosi_o` = 0, `IRQ` = 0.
 
 ## APB writes and reads
 
-- **Writes.** A write happens on an edge where PSEL = 1, PENABLE = 1 and PWRITE = 1. The register selected by PADDR[11:2] takes the fields listed for it from PWDATA. Writes to unmapped offsets, to read-only registers and to reserved bits do nothing. There is no error response.
-- **Reads.** PRDATA is combinational: in every cycle (not only during a transfer, and whatever PSEL, PENABLE and PWRITE are) it shows the current value of the register selected by PADDR[11:2]. Reserved bits read 0. Unmapped offsets and the write-only register TXDATA read `0x00000000`.
-- **Read side effect.** The only read with a side effect is RXDATA: on an edge where PSEL = 1, PENABLE = 1, PWRITE = 0 and PADDR[11:2] selects RXDATA, the RX FIFO is popped (see "FIFOs"). No other read changes anything.
-- PREADY is always 1, so every transfer completes in its access cycle.
+- **Write transfer:** an edge with PSEL = 1, PENABLE = 1 and PWRITE = 1. It addresses the register selected by PADDR[7:2] (the offset divided by 4) and uses PWDATA at that edge. PADDR[31:8] and PADDR[1:0] are ignored, so every register is also reached at any address with the same bits [7:2]. A write to a read-only register or to an unmapped offset does nothing. There is no error response and PREADY is always 1.
+- **Read data:** PRDATA is combinational. In every cycle (whatever PSEL, PENABLE and PWRITE are) it shows the current value of the register selected by PADDR[7:2], with every reserved and write-only bit 0 (see the "Read mask" column of the register map). Offsets 0x54 to 0xFC (no register) and the write-only register TXDATA read as 0x00000000.
+- **Read transfer:** an edge with PSEL = 1, PENABLE = 1 and PWRITE = 0. The only read with a side effect is a read transfer at RXDATA, which pops the RX FIFO on that edge (see "FIFOs"). No other register changes when it is read.
 
 ## Register map
 
-| Offset | Name | Width | Access | Reset | Meaning |
-|---|---|---|---|---|---|
-| 0x00 | CTRL | 11 | RW | 0x00000000 | Enable, clock polarity, stall mode, and the abort and flush command bits. |
-| 0x04 | STATUS | 28 | R | 0x05000000 | Live status. |
-| 0x08 | CLKDIV | 10 | RW | 0x00000003 | [7:0] DIV: serial clock divider. [9:8] SDLY: receive sample delay. |
-| 0x0C | CSTIME | 24 | RW | 0x00030101 | [3:0] SETUP, [11:8] HOLD, [23:16] DESEL: chip-select times. |
-| 0x10 | CMD | 17 | RW | 0x00000000 | Command description. Writing it starts an operation. |
-| 0x14 | ADDR | 32 | RW | 0x00000000 | Flash address for the next command. |
-| 0x18 | LEN | 16 | RW | 0x00000000 | Number of data bytes for the next command (0 = no data). |
-| 0x1C | REMAIN | 16 | R | 0x00000000 | Data bytes of the current frame not yet transferred. |
-| 0x20 | TXDATA | 8 | W | (reads 0) | A write pushes PWDATA[7:0] into the TX FIFO. |
-| 0x24 | RXDATA | 8 | R | 0x00000000 | Oldest RX FIFO byte; 0x00 when the RX FIFO is empty. A read transfer pops it. |
-| 0x28 | FIFOCTL | 20 | RW | 0x00000000 | [3:0] TXTHR, [11:8] RXTHR: FIFO interrupt thresholds. [19:16] TXSTART: TX FIFO level needed to start a frame that sends data (see "Frame engine"). |
-| 0x2C | ERRSTAT | 6 | R, write 1 to clear | 0x00000000 | Error flags. |
-| 0x30 | POLLCFG | 24 | RW | 0x00100005 | [7:0] OPCODE, [10:8] BIT, [23:16] INTERVAL: status polling. |
-| 0x34 | POLLTIME | 32 | RW | 0x0000000F | [7:0] PRESC, [8] TOSEL, [31:16] TIMEOUT: poll time base and timeout. |
-| 0x38 | POLLSTAT | 32 | R | 0x00000000 | [7:0] STATUS, [15:8] COUNT, [31:16] TOCNT: polling results. |
-| 0x3C | WRENOP | 8 | RW | 0x00000006 | [7:0] OPCODE: opcode of the write-enable frame. |
-| 0x40 | IE | 6 | RW | 0x00000000 | Interrupt enables, same bit order as RIS. |
-| 0x44 | RIS | 6 | R, write 1 to clear | 0x00000010 | Raw interrupt status. |
-| 0x48 | MIS | 6 | R | 0x00000000 | RIS AND IE. |
+| Offset | Name | Width | Access | Reset | Read mask | Meaning |
+|---|---|---|---|---|---|---|
+| 0x00 | CTRL | 9 | RW / W | 0x00000000 | 0x00000007 | Enable, SPI mode, address auto-increment; write-only FIFO flush and abort bits. |
+| 0x04 | CLKDIV | 10 | RW | 0x00000001 | 0x000003FF | SCK divider and MISO sample delay. |
+| 0x08 | CSTIME | 24 | RW | 0x00000211 | 0x00FFFFFF | Chip-select setup, hold and deselect times, and the stall limit. |
+| 0x0C | CMD | 21 | RW | 0x00000000 | 0x001FF3FF | Command descriptor. A write starts an operation or is rejected (see "Operations"). |
+| 0x10 | ADDR | 32 | RW | 0x00000000 | 0xFFFFFFFF | Address sent in the address bytes of the command frame (see "Operations" for auto-increment). |
+| 0x14 | LEN | 16 | RW | 0x00000000 | 0x0000FFFF | Number of data bytes of the next operation. |
+| 0x18 | REMAIN | 16 | R | 0x00000000 | 0x0000FFFF | Data bytes of the current (or last) operation that have not started yet. |
+| 0x1C | TXDATA | 8 | W | reads 0 | 0x00000000 | A write pushes PWDATA[7:0] into the TX FIFO. |
+| 0x20 | RXDATA | 8 | R | 0x00000000 | 0x000000FF | The RX FIFO entry at the read position; a read transfer pops it. |
+| 0x24 | STATUS | 25 | R | 0x00005040 | 0x01FFFFFF | Controller and FIFO status. |
+| 0x28 | WMARK | 12 | RW | 0x00000000 | 0x00000F0F | FIFO watermarks, used by the TXLOW and RXHIGH interrupts and by the stall resume test. |
+| 0x2C | AUXOP | 16 | RW | 0x00000605 | 0x0000FFFF | Opcodes of the status-read and write-enable frames. |
+| 0x30 | POLLCFG | 17 | RW | 0x00000001 | 0x0001FFFF | Ready test of the ready wait and of status polling: mask, match value, match mode. |
+| 0x34 | POLLIVL | 16 | RW | 0x00000010 | 0x0000FFFF | INTERVAL: loaded into the poll interval counter, in PCLK cycles. |
+| 0x38 | POLLTMO | 24 | RW | 0x00001000 | 0x00FFFFFF | TIMEOUT: timeout of the ready wait and of status polling, in PCLK cycles; 0 = no timeout. |
+| 0x3C | POLLSTAT | 13 | R | 0x00000000 | 0x00001FFF | Last status byte, number of status bytes, timeout-armed flag. |
+| 0x40 | POLLTMR | 24 | R | 0x00000000 | 0x00FFFFFF | The polling timeout counter. |
+| 0x44 | ERRSTAT | 6 | R / W1C | 0x00000000 | 0x0000003F | Error cause flags. |
+| 0x48 | RIS | 7 | R / W1C | 0x00000020 | 0x0000007F | Raw interrupt status. |
+| 0x4C | IE | 7 | RW | 0x00000000 | 0x0000007F | Interrupt enable. |
+| 0x50 | MIS | 7 | R | 0x00000000 | 0x0000007F | Masked interrupt status: RIS AND IE. |
 
-Every other offset (0x4C to 0xFFC) is unmapped. Bits of a register that are not listed are reserved. RW fields read back the value last written, except CMD (see "Starting an operation") and the CTRL command bits.
+**Width** is the position of the register's highest defined bit plus one. It is not a count of implemented bits: CTRL, CMD and WMARK have reserved bits below their highest field.
+
+**Read mask** lists the bits of PRDATA that can read as 1 at that offset. Every PRDATA bit outside the read mask (reserved bits, the write-only CTRL bits, all of TXDATA) reads 0 at all times. For CTRL, CLKDIV, CSTIME, ADDR, LEN, WMARK, AUXOP, POLLCFG, POLLIVL, POLLTMO and IE the read mask is also exactly the set of bits that a write transfer stores, and for CMD the set of bits that an accepted write stores. PWDATA bits outside the read mask are never stored.
+
+Plain RW registers and fields (CLKDIV, CSTIME, LEN, WMARK, AUXOP, POLLCFG, POLLIVL, POLLTMO, IE, and CTRL.EN / CTRL.MODE3 / CTRL.AINC) take the PWDATA bits of their fields on every write transfer, whatever the controller is doing, and each field reads back what was last written to it. ADDR does the same and can in addition be incremented by the controller (see "Operations"). When and how the controller uses each value is stated in the sections below.
 
 ### CTRL (0x00)
 
+| Bits | Name | Access | Meaning |
+|---|---|---|---|
+| 0 | EN | RW | Block enable (see "Ticks" and "Disabling the block"). |
+| 1 | MODE3 | RW | Requested SPI mode. 0: mode 0, SCK rests low. 1: mode 3, SCK rests high. It becomes the active mode as described in "Frames". |
+| 2 | AINC | RW | Address auto-increment (see "Operations"). |
+| 3 | - | - | Reserved: ignores writes, reads 0. |
+| 4 | TXFLUSH | W | Writing 1 flushes the TX FIFO and empties the TX holding register on the edge of the write. Reads 0. |
+| 5 | RXFLUSH | W | Writing 1 flushes the RX FIFO on the edge of the write. Reads 0. |
+| 7:6 | - | - | Reserved: ignore writes, read 0. |
+| 8 | ABORT | W | Writing 1 requests an abort (see "Abort"). Reads 0. |
+
+Every write to CTRL updates EN, MODE3 and AINC from PWDATA[0], PWDATA[1] and PWDATA[2], including writes meant only to flush or abort.
+
+### CLKDIV (0x04)
+
 | Bits | Name | Meaning |
 |---|---|---|
-| 0 | EN | Controller enable. A CMD write is accepted only while EN = 1 (see "Starting an operation"), and the poll time base runs only while EN = 1 (see "Poll time base"). EN is used nowhere else: clearing it does not abort or reset an operation that is already running. |
-| 1 | CPOL | Clock polarity: 0 = SPI mode 0 (`sck_o` idles low), 1 = SPI mode 3 (`sck_o` idles high). See "Serial clock". |
-| 2 | NOSTALL | 0 = a FIFO stall (a byte fetch that finds the TX FIFO empty, or a byte store that finds the RX FIFO full) makes the frame wait. 1 = a FIFO stall is an error and aborts the operation. See "FIFO stalls". |
-| 8 | ABORT | Write 1 to request an abort (see "Abort"). Reads 0. |
-| 9 | TXFLUSH | Write 1 to empty the TX FIFO on the write edge. Reads 0. |
-| 10 | RXFLUSH | Write 1 to empty the RX FIFO on the write edge. Reads 0. |
+| 7:0 | DIV | SCK divider (see "Ticks"). Reset 1. |
+| 9:8 | RXDLY | MISO sample delay in PCLK cycles, 0 to 3 (see "Frames" and "MISO sampling"). Reset 0. |
 
-Every write to CTRL stores PWDATA[0] in EN, PWDATA[1] in CPOL and PWDATA[2] in NOSTALL, whatever bits 8 to 10 are. Bits 8 to 10 are not stored; each acts on its own, on the write edge.
-
-### STATUS (0x04, read only)
+### CSTIME (0x08)
 
 | Bits | Name | Meaning |
 |---|---|---|
-| 0 | BUSY | An operation is in progress: SEQ is not 0. |
-| 1 | CSACT | NOT `cs_n_o`. |
-| 2 | DESEL | The deselect counter is not 0. |
-| 3 | ABORTP | An abort is pending. |
-| 6:4 | SEQ | Sequencer state: 0 IDLE, 1 WREN, 2 CMD, 3 PWAIT, 4 POLL (see "Operation sequencer"). |
-| 7 | TEXP | The poll timeout has expired (see "Status polling"). |
-| 10:8 | STATE | Frame engine state: 0 IDLE, 1 SETUP, 2 LOW, 3 HIGH, 4 TXWAIT, 5 RXWAIT, 6 HOLD (see "Frame engine"). |
-| 13:12 | PHASE | Field of the frame: 0 opcode, 1 address, 2 dummy, 3 data. It becomes 0 when a frame starts, changes only as described in "Frame engine", and keeps its last value after the frame. |
+| 3:0 | SETUP | Loaded into the setup counter when a frame starts. |
+| 7:4 | HOLD | Loaded into the hold counter after the last unit of a frame. |
+| 15:8 | DESEL | Loaded into the deselect counter when a frame end or an abort raises chip select. |
+| 23:16 | STALLMAX | Loaded into the stall counter when a stall begins; 0 = no stall limit (see "Frames"). Reset 0. |
+
+### CMD (0x0C)
+
+| Bits | Name | Meaning |
+|---|---|---|
+| 7:0 | OPCODE | Opcode byte of the command frame. |
+| 9:8 | ABYTES | Address bytes: 00 none, 01 three (ADDR[23:0]), 10 or 11 four (ADDR[31:0]). |
+| 11:10 | - | Reserved: ignore writes, read 0. |
+| 15:12 | DUMMY | Number of dummy bit slots (SCK cycles) after the address, 0 to 15. |
+| 16 | DIR | Direction of the data bytes: 0 receive into the RX FIFO, 1 transmit from the TX holding register. |
+| 17 | POLL | 1: after the command frame, poll the flash status until it is ready (see "Status reads"). |
+| 18 | WREN | 1: send a write-enable frame before the command frame. |
+| 19 | WCHK | 1: after the write-enable frame, check the write-enable latch (see "Status reads"). Has no effect when WREN = 0. |
+| 20 | WAIT | 1: begin the operation with a ready wait (see "Status reads"). |
+
+CMD reads back the fields of the last accepted write.
+
+### STATUS (0x24)
+
+| Bits | Name | Meaning |
+|---|---|---|
+| 0 | BUSY | 1 while an operation is in progress: STAGE is not 0. |
+| 3:1 | STAGE | 0 idle, 1 write-enable frame, 2 write-enable check, 3 command frame, 4 status polling, 5 ready wait (see "Operations"). |
+| 4 | ABORTP | The abort-pending flag (see "Abort"). |
+| 5 | CSACT | NOT `cs_n_o`. |
+| 6 | MISO | The second MISO synchronizer flip-flop (see "MISO sampling"). |
+| 7 | MODE3A | The active SPI mode (see "Frames"). |
+| 10:8 | PHASE | Position inside a frame: 0 no frame (`cs_n_o` = 1), 1 setup, 2 opcode, 3 address, 4 dummy, 5 data, 6 hold, 7 stalled (see "Frames"). |
+| 11 | TXHOLD | 1 while the TX holding register is full (see "TX holding register"). |
+| 12 | TXEMPTY | TX FIFO level is 0. |
+| 13 | TXFULL | TX FIFO level is 8. |
+| 14 | RXEMPTY | RX FIFO level is 0. |
+| 15 | RXFULL | RX FIFO level is 8. |
 | 19:16 | TXLVL | TX FIFO level, 0 to 8. |
 | 23:20 | RXLVL | RX FIFO level, 0 to 8. |
-| 24 | TXEMPTY | TX FIFO level is 0. |
-| 25 | TXFULL | TX FIFO level is 8. |
-| 26 | RXEMPTY | RX FIFO level is 0. |
-| 27 | RXFULL | RX FIFO level is 8. |
+| 24 | FAIL | The failed-frame flag (see "Operations"). |
 
-### CMD (0x10)
+### WMARK (0x28), AUXOP (0x2C), POLLCFG (0x30), POLLSTAT (0x3C)
 
-| Bits | Name | Meaning |
-|---|---|---|
-| 7:0 | OPCODE | First byte of the command frame. |
-| 9:8 | ADDRLEN | 0 = no address, 1 = 3 address bytes (ADDR[23:0]), 2 = 4 address bytes (ADDR[31:0]), 3 = reserved, behaves as 0 (no address). |
-| 13:10 | DUMMY | Number of dummy clocks after the address, 0 to 15. |
-| 14 | DIR | Direction of the data bytes: 0 = read (flash to RX FIFO), 1 = write (TX FIFO to flash). |
-| 15 | POLL | 1 = run status polling after the command frame. |
-| 16 | WREN | 1 = send a write-enable frame before the command frame. |
+| Register | Bits | Name | Meaning |
+|---|---|---|---|
+| WMARK | 3:0 | TXWM | TX watermark, used by RIS.TXLOW and by the resume test of a stalled transmit byte (see "Frames"). |
+| WMARK | 7:4 | - | Reserved: ignore writes, read 0. |
+| WMARK | 11:8 | RXWM | RX watermark, used by RIS.RXHIGH and by the resume test of a stalled receive byte (see "Frames"). |
+| AUXOP | 7:0 | RDSR | Opcode of a status-read frame (reset 0x05). |
+| AUXOP | 15:8 | WREN | Opcode of the write-enable frame (reset 0x06). |
+| POLLCFG | 7:0 | MASK | Which bits of the status byte are tested (reset 0x01). |
+| POLLCFG | 15:8 | MATCH | The values of those bits that mean "ready" (reset 0x00). |
+| POLLCFG | 16 | ANY | 0: all tested bits must match. 1: one matching bit is enough (see "Status reads"). |
+| POLLSTAT | 7:0 | SR | The last status byte that completed. |
+| POLLSTAT | 11:8 | COUNT | Status byte counter; stops at 15. |
+| POLLSTAT | 12 | TMOARM | The timeout-armed flag. |
+
+### ERRSTAT (0x44), RIS (0x48), IE (0x4C), MIS (0x50)
+
+See "Errors" and "Interrupts".
+
+## Ticks
+
+The frame engine is timed by **tick edges**. An 8-bit divider counter (reset 0) changes on every edge:
+
+- if EN = 0 it becomes 0;
+- otherwise, if it is 0 it loads CLKDIV.DIV;
+- otherwise it decrements by 1.
+
+A **tick edge** is an edge at which EN = 1 and the divider counter is 0. The counter runs whenever EN = 1, whether or not an operation is in progress.
 
 ## FIFOs
 
-The TX FIFO and the RX FIFO each hold up to 8 bytes, first in first out, and each has a level (0 to 8, reset 0). On every edge, with the level as it is before the edge:
+There are two FIFOs, TX and RX. Each has eight one-byte entries, a write position and a read position (0 to 7, wrapping from 7 to 0) and a level (0 to 8). It is empty when the level is 0 and full when the level is 8. On each edge:
 
-- a push is accepted only if the level is below 8; a pop is accepted only if the level is above 0;
-- an accepted push without an accepted pop adds 1 to the level, an accepted pop without an accepted push subtracts 1, and both together leave it unchanged (the oldest byte leaves, the new byte becomes the newest);
-- a flush sets the level to 0 and discards every byte, including a byte pushed on that same edge.
+- **With a flush:** the positions and the level become 0. The entries keep their contents. A push or a pop requested on the same edge is ignored (a pushed byte is not stored).
+- **Without a flush:** a requested push is *accepted* if the FIFO is not full: the byte is stored in the entry at the write position and the write position advances by 1. A push while full is dropped: nothing is stored. Independently, a requested pop is *accepted* if the FIFO is not empty: the read position advances by 1. A pop while empty does nothing. The level goes up by 1 on an accepted push without an accepted pop, down by 1 on an accepted pop without an accepted push, and is unchanged when both or neither are accepted.
 
-**TX FIFO.** A write to TXDATA is a push of PWDATA[7:0]. If it is not accepted (level 8 before the edge) the byte is dropped and ERRSTAT.TXOVF is set, even if the frame engine pops a byte on that same edge. The pop is the frame engine's byte fetch (see "Frame engine"); the engine fetches only when the level is above 0. The flush is a CTRL write with PWDATA[9] = 1. A fetch on the same edge as a flush still obtains the byte that was the oldest before the edge.
+Full and empty are judged before the edge, so a push onto a full FIFO is dropped even if a pop is accepted on the same edge, and a pop from an empty FIFO is ignored even if a push is accepted on the same edge.
 
-**RX FIFO.** The push is the frame engine storing a received byte; the engine stores only when the level is below 8. A read transfer of RXDATA is a pop. If it is not accepted (level 0 before the edge) nothing is popped and ERRSTAT.RXUNF is set, even if the engine stores a byte on that same edge. The flush is a CTRL write with PWDATA[10] = 1; a byte the engine stores on that same edge is lost, and the engine continues as if it had been stored. RXDATA shows the oldest byte, or 0x00 while the level is 0.
+**TX FIFO.** Push: a write transfer to TXDATA, with PWDATA[7:0]. Pop: by the TX holding register (next section). Flush: a write transfer to CTRL with PWDATA[4] = 1. A write transfer to TXDATA while the TX FIFO is full sets ERRSTAT.TXOVF.
 
-Neither FIFO is changed by the start, the end or the abort of an operation: bytes left in them stay there.
+**RX FIFO.** Push: when a receive byte completes (see "MISO sampling"), with the received byte. Pop: a read transfer at RXDATA. Flush: a write transfer to CTRL with PWDATA[5] = 1. RXDATA always shows the entry at the read position, also when the FIFO is empty: it then shows whatever that entry last stored (0x00 if it was never written since reset). A read transfer at RXDATA while the RX FIFO is empty sets ERRSTAT.RXUNF. A receive byte that completes while the RX FIFO is full sets ERRSTAT.RXOVF.
 
-## Operation sequencer
+The FIFOs do not depend on EN. The end of an operation, an abort and EN = 0 do not flush them.
 
-An **operation** is an optional write-enable frame, then one command frame, optionally followed by status polling. A **frame** is one period with `cs_n_o` low; the **frame-end edge** is the edge on which `cs_n_o` goes from 0 to 1. The sequencer state SEQ (STATUS[6:4], reset 0) is IDLE (0), WREN (1), CMD (2), PWAIT (3) or POLL (4). BUSY is 1 whenever SEQ is not 0. While SEQ is 1, 2 or 4, a frame is *requested* from the frame engine.
+## TX holding register
 
-### Starting an operation
+Bytes leave the TX FIFO through a one-byte **holding register** with a full flag, shown as STATUS.TXHOLD (reset: empty, byte 0x00). On every edge the first matching rule applies:
 
-A write to CMD is **accepted** if EN = 1 and BUSY = 0. On that edge:
+1. This edge is a TX flush (a write transfer to CTRL with PWDATA[4] = 1): the holding register becomes empty.
+2. A transmit byte starts on this edge (see "Frames"): the holding register becomes empty.
+3. The holding register is empty and the TX FIFO is not empty: the TX FIFO is popped, and the holding register takes the popped byte (the entry at the TX FIFO read position) and becomes full.
+4. Otherwise nothing changes.
 
-- CMD takes PWDATA[16:0];
-- the *command address* takes the value of ADDR and the *command length* takes the value of LEN (later writes to ADDR and LEN do not affect the running operation);
-- POLLSTAT.COUNT becomes 0;
-- SEQ becomes 1 if PWDATA[16] (WREN) is 1, otherwise 2.
+Rule 3 is the only pop of the TX FIFO. The holding register does not depend on EN, BUSY or CMD.DIR, and the end of an operation, an abort and EN = 0 do not empty it.
 
-A CMD write that is not accepted changes none of these. It sets ERRSTAT.CMDBUSY if BUSY = 1 and ERRSTAT.CMDDIS if EN = 0 (both, if both hold). CMD therefore reads back the last accepted command.
+## Operations
 
-### Sequencer rules
+An operation is a sequence of up to five stages, shown in STATUS.STAGE (reset 0). In the order in which they run: 5 = ready wait, 1 = write-enable frame, 2 = write-enable check, 3 = command frame, 4 = status polling. STAGE = 0 means no operation. STATUS.BUSY is 1 exactly when STAGE is not 0.
 
-An operation **ends** in one of three ways: DONE, TIMEOUT or ABORTED. On the edge where it ends, SEQ becomes 0 and ABORTP becomes 0. On the edge after that one, RIS.DONE, RIS.TIMEOUT or RIS.ABORTED respectively is set (see "Interrupts"). On every edge:
+**Starting.** A write transfer to CMD is **accepted** if EN = 1 and BUSY = 0. On that edge CMD takes PWDATA (bits 7:0, 9:8, 15:12 and 20:16), REMAIN takes the value of LEN, and STAGE becomes 5 if PWDATA[20] (WAIT) is 1, else 1 if PWDATA[18] (WREN) is 1, else 3. If STAGE becomes 5, then on the same edge the poll interval counter becomes 0, the timeout counter (POLLTMR) loads POLLTMO.TIMEOUT, the timeout-armed flag becomes 1 if POLLTMO.TIMEOUT is not 0 and 0 if it is 0, and POLLSTAT.COUNT becomes 0. A write transfer to CMD with EN = 0 or BUSY = 1 is **rejected**: CMD, REMAIN and STAGE do not change, and ERRSTAT.CMDREJ is set.
 
-| SEQ | Rules, in this order |
-|---|---|
-| 0 IDLE | An accepted CMD write makes SEQ 1 or 2. |
-| 1 WREN | On the frame-end edge: if ABORTP = 1 the operation ends ABORTED; otherwise SEQ becomes 2. On any other edge: if ABORTP = 1 and STATE = 0 (IDLE), the operation ends ABORTED. |
-| 2 CMD | On the frame-end edge: if ABORTP = 1 the operation ends ABORTED; otherwise if CMD.POLL = 1 the poll sequence starts (SEQ becomes 3, see "Status polling"); otherwise the operation ends DONE. On any other edge: if ABORTP = 1 and STATE = 0 (IDLE), the operation ends ABORTED. |
-| 3 PWAIT | If ABORTP = 1 the operation ends ABORTED. Otherwise if TEXP = 1 it ends TIMEOUT. Otherwise if the interval counter is 0, SEQ becomes 4. |
-| 4 POLL | On the frame-end edge: if ABORTP = 1 the operation ends ABORTED; otherwise the poll is evaluated (see "Status polling"). On any other edge: if ABORTP = 1 and STATE = 0 (IDLE), the operation ends ABORTED. |
+**Frame requests.** The controller requests a frame while STAGE is 1, 2 or 3, and while STAGE is 4 or 5 with the poll interval counter equal to 0. A requested frame starts as described in "Frames". The kind of frame is given by STAGE: the write-enable frame (STAGE = 1), a status-read frame (STAGE = 2, 4 or 5) or the command frame (STAGE = 3).
 
-When an operation ends ABORTED on an edge that is not a frame-end edge, the frame that was requested never happens.
+**Frame end.** A frame *ends* on the edge where its hold time finishes and `cs_n_o` rises (see "Frames"; an abort or EN = 0 also raises `cs_n_o`, but that is not a frame end). On a frame end:
 
-### Abort
+- STAGE = 5: the status byte is evaluated (see "Status reads").
+- STAGE = 1: STAGE becomes 2 if CMD.WCHK = 1, else 3.
+- STAGE = 2: the write-enable check is made (see "Status reads").
+- STAGE = 3 and FAIL = 1: the operation ends. STAGE becomes 0; RIS.DONE is not set and polling does not start, whatever CMD.POLL is.
+- STAGE = 3, FAIL = 0 and CMD.POLL = 0: the operation is complete. STAGE becomes 0 and RIS.DONE is set.
+- STAGE = 3, FAIL = 0 and CMD.POLL = 1: STAGE becomes 4, the poll interval counter loads POLLIVL.INTERVAL, the timeout counter (POLLTMR) loads POLLTMO.TIMEOUT, the timeout-armed flag becomes 1 if POLLTMO.TIMEOUT is not 0 and 0 if it is 0, and POLLSTAT.COUNT becomes 0.
+- STAGE = 4: the status byte is evaluated (see "Status reads").
 
-ABORTP (STATUS[3], reset 0) becomes 1 on an edge with a CTRL write that has PWDATA[8] = 1 while BUSY = 1, unless the operation ends on that same edge (then ABORTP is 0 after the edge, and the operation ends the way it would have without the write). With BUSY = 0 the ABORT bit does nothing. ABORTP also becomes 1 on a FIFO stall while CTRL.NOSTALL = 1 (see "FIFO stalls"). ABORTP returns to 0 only when the operation ends. Its effects are the ones listed in the sequencer rules above and in the frame engine rules below, whichever way it was set.
+**Failed-frame flag.** STATUS.FAIL (reset 0) becomes 1 on the edge where a stall is given up (see "Frames") and 0 on the edge where a CMD write is accepted. It changes at no other time.
 
-## Frame engine
+**REMAIN** (reset 0) changes only when a CMD write is accepted (it loads LEN) and on the edge where a transmit or receive byte starts (it decrements by 1; see "Frames"). It keeps its value when the operation ends, is aborted or is cut off. Writing LEN during an operation does not change REMAIN.
 
-### Frame contents
+**Address auto-increment.** On an edge where a transmit or receive byte starts and CTRL.AINC = 1, ADDR increments by 1 (from 0xFFFFFFFF it wraps to 0), whatever CMD.ABYTES is. If the same edge is a write transfer to ADDR, ADDR takes PWDATA instead.
 
-A frame sends an opcode byte, then optionally an address, then optionally dummy clocks, then optionally data bytes.
+## Frames
 
-| | Write-enable frame (SEQ = 1) | Command frame (SEQ = 2) | Poll frame (SEQ = 4) |
+A frame is everything between `cs_n_o` falling and `cs_n_o` rising. The three kinds of frame (write-enable, status-read, command) follow the same rules and differ only where STAGE is named below. Frame start, setup, slot starts, slot midpoints, unit boundaries, stall tests, hold and frame end happen on tick edges and only on tick edges. On a tick edge where an abort is carried out, none of these steps happens (see "Abort").
+
+**Frame start.** On a tick edge where `cs_n_o` = 1, a frame is requested and the deselect counter is 0: `cs_n_o` becomes 0, PHASE becomes 1, the 4-bit setup counter loads CSTIME.SETUP, and the **frame sample delay** (2 bits, reset 0) takes CLKDIV.RXDLY. The frame sample delay changes at no other time.
+
+**Setup.** On each later tick edge with PHASE = 1: if the setup counter is 0, the opcode unit starts on this edge; otherwise the setup counter decrements by 1.
+
+**Units.** The frame's content is a sequence of *units*. A unit is a run of consecutive *bit slots*:
+
+| Unit | Bit slots | Bits driven on `mosi_o`, first slot first | PHASE |
 |---|---|---|---|
-| Opcode | WRENOP.OPCODE, taken on the edge where `cs_n_o` falls | CMD.OPCODE | POLLCFG.OPCODE, taken on the edge where `cs_n_o` falls |
-| Address | none | per CMD.ADDRLEN, from the command address | none |
-| Dummy clocks | 0 | CMD.DUMMY | 0 |
-| Data length | 0 | the command length | 1 |
-| Direction | (no data) | CMD.DIR | read; the byte is not stored in the RX FIFO |
+| opcode | 8 | The opcode byte, bit 7 first: AUXOP.WREN if STAGE = 1, AUXOP.RDSR if STAGE = 2, 4 or 5, CMD.OPCODE if STAGE = 3. | 2 |
+| address byte | 8 | One byte of ADDR, bit 7 first. | 3 |
+| dummy | CMD.DUMMY | All 0. | 4 |
+| data byte | 8 | A transmit byte: the byte in the TX holding register, bit 7 first. A receive byte or a status byte: all 0. | 5 |
 
-### State and timing
+A data byte of the command frame (STAGE = 3) is a **transmit byte** if CMD.DIR = 1 and a **receive byte** if CMD.DIR = 0. The data byte of a status-read frame (STAGE = 2, 4 or 5) is a **status byte**.
 
-The engine state is STATUS.STATE (reset 0, IDLE). The engine also has an 8-bit **phase timer**, a **bit counter**, the PHASE field, REMAIN, and an 8-bit **deselect counter**; all reset to 0.
+The byte of a unit is read on the edge where the unit starts (the start of its first bit slot), from the values AUXOP, CMD, ADDR or the TX holding register have before that edge; later changes do not affect the unit. Each address byte is a separate unit and reads ADDR at its own start. PHASE takes the unit's value on the edge where the unit starts.
 
-Three actions are used in the table:
+On the edge where a transmit or receive byte starts, REMAIN decrements by 1 and ADDR may increment (see "Operations"). On the edge where a transmit byte starts, the TX holding register becomes empty (see "TX holding register").
 
-- **start a bit:** STATE becomes LOW and the phase timer takes CLKDIV.DIV;
-- **enter HOLD:** STATE becomes HOLD and the phase timer takes CSTIME.HOLD;
-- **end of field:** see "End of a field".
+**Bit slots.** A bit slot takes two tick periods and has three tick edges:
 
-On every edge:
+- **Slot start:** `sck_o` becomes 0 and `mosi_o` takes the slot's bit.
+- **Slot midpoint** (the next tick edge): `sck_o` becomes 1 and one MISO sample is scheduled (see "MISO sampling").
+- **Slot end** (the tick edge after the midpoint): if the unit has more slots, the next slot starts on this same edge. If this was the unit's last slot, this edge is a **unit boundary**.
 
-| STATE | Rules, in this order |
+**Unit boundary.** On a unit boundary the controller picks what follows, and it begins on the same edge. The first matching line applies:
+
+| The unit that ended | What follows |
 |---|---|
-| 0 IDLE | If a frame is requested, ABORTP = 0, the deselect counter is 0 and the start level is met (see below), the frame starts: `cs_n_o` becomes 0, STATE becomes SETUP, the phase timer takes CSTIME.SETUP, PHASE becomes 0, the bit counter becomes 7, and REMAIN takes the frame's data length. Otherwise STATE stays IDLE and none of these change. |
-| 1 SETUP | If ABORTP = 1, enter HOLD. Otherwise if the phase timer is 0, start a bit. Otherwise the phase timer decrements. |
-| 2 LOW | If the phase timer is 0: STATE becomes HIGH and the phase timer takes CLKDIV.DIV. Otherwise the phase timer decrements. ABORTP is not looked at in this state. |
-| 3 HIGH | If the phase timer is not 0, it decrements. Otherwise the bit ends: if ABORTP = 1, enter HOLD; otherwise if the bit counter is not 0, it decrements and a bit starts (the next bit of the same field); otherwise the field ends. |
-| 4 TXWAIT | If ABORTP = 1, enter HOLD. Otherwise fetch a byte (see below). |
-| 5 RXWAIT | If ABORTP = 1, enter HOLD. Otherwise store the byte (see below). |
-| 6 HOLD | If the phase timer is 0: `cs_n_o` becomes 1, STATE becomes IDLE and the deselect counter takes CSTIME.DESEL (this is the frame-end edge). Otherwise the phase timer decrements. ABORTP is not looked at in this state. |
+| opcode, STAGE = 1 | hold |
+| opcode, STAGE = 2, 4 or 5 | the status byte |
+| opcode, STAGE = 3 | if CMD.ABYTES is not 00: the first address byte, ADDR[31:24] if ABYTES is 10 or 11, ADDR[23:16] if ABYTES is 01; else if CMD.DUMMY is not 0: the dummy unit; else if REMAIN is not 0: a data byte; else hold |
+| address byte | if it was not ADDR[7:0]: the next lower byte of ADDR; else if CMD.DUMMY is not 0: the dummy unit; else if REMAIN is not 0: a data byte; else hold |
+| dummy | if REMAIN is not 0: a data byte; else hold |
+| data byte, STAGE = 3 | if REMAIN is not 0: another data byte; else hold |
+| status byte | hold |
 
-CLKDIV.DIV, CSTIME.SETUP and CSTIME.HOLD are read only on the edges named above, and CSTIME.DESEL only on the frame-end edge. The value 0 is not a special case for any of them: a state that loads the phase timer with N lasts N + 1 cycles (one cycle for N = 0), except that SETUP ends on the first edge that finds ABORTP = 1.
+A transmit or receive byte that follows is subject to the stall rule. A status byte is not: it always starts on the unit boundary.
 
-**Deselect counter.** On the frame-end edge it takes CSTIME.DESEL. On every other edge it decrements if it is not 0. Nothing else changes it (in particular, an operation that ends without a frame does not).
+**Stall (FIFO backpressure).** On a unit boundary, a transmit or receive byte starts only if it passes the **start test**:
 
-**Start level.** A command frame in the write direction whose command length is not 0 can start only on an edge where the TX FIFO level is at least FIFOCTL.TXSTART. For every other frame (write-enable frames, poll frames, and command frames in the read direction or with command length 0) the start level is always met.
+- transmit byte: the TX holding register is full;
+- receive byte: the RX FIFO is not full.
 
-### End of a field
+If the start test fails, the byte does not start and a stall begins: PHASE becomes 7 (stalled), `sck_o` takes MODE3A, RIS.STALL is set, the 8-bit **stall counter** (reset 0) loads CSTIME.STALLMAX, and the **stall-limit flag** (reset 0) becomes 1 if CSTIME.STALLMAX is not 0 and 0 if it is 0. The stall counter and the stall-limit flag change only as stated in this paragraph and the next.
 
-When the last bit of a field ends (STATE = HIGH, phase timer 0, ABORTP = 0, bit counter 0), on that edge:
+On every following tick edge with PHASE = 7 the **resume test** is made instead of the start test:
 
-- **PHASE = 0 (opcode):** the address follows if this is a command frame and CMD.ADDRLEN is 1 or 2; otherwise dummy follows if the frame has dummy clocks; otherwise data follows if REMAIN is not 0; otherwise enter HOLD.
-- **PHASE = 1 (address):** dummy follows if the frame has dummy clocks; otherwise data follows if REMAIN is not 0; otherwise enter HOLD.
-- **PHASE = 2 (dummy):** data follows if REMAIN is not 0; otherwise enter HOLD.
-- **PHASE = 3 (data), write direction:** REMAIN decrements. If REMAIN was 1, enter HOLD; otherwise fetch a byte.
-- **PHASE = 3 (data), read direction or poll frame:** store the byte.
+- transmit byte: the TX holding register is full and the TX FIFO level >= WMARK.TXWM;
+- receive byte: the RX FIFO level <= WMARK.RXWM and the RX FIFO is not full;
 
-What "follows" means, on the same edge:
+and the first matching rule applies:
 
-- **address:** PHASE becomes 1, the bit counter becomes 23 (ADDRLEN = 1) or 31 (ADDRLEN = 2), and a bit starts;
-- **dummy:** PHASE becomes 2, the bit counter becomes DUMMY - 1, and a bit starts;
-- **data:** PHASE becomes 3; in the write direction fetch a byte; in the read direction (and in a poll frame) the bit counter becomes 7 and a bit starts.
+1. The resume test passes: the byte starts on this edge.
+2. The stall-limit flag is 1 and the stall counter is 0: the stall is **given up**. Hold begins on this edge as it does after a unit boundary (see "Hold"), ERRSTAT.STALLTO is set and STATUS.FAIL becomes 1.
+3. Otherwise the frame stays stalled, and the stall counter decrements by 1 if it is not 0.
 
-**Fetch a byte** (write direction). If the TX FIFO is not empty: it is popped, the popped byte becomes the byte to send, the bit counter becomes 7, and a bit starts. Otherwise STATE becomes TXWAIT (or stays TXWAIT).
+The start test is the only test made on a unit boundary, and the resume test is the only test made while stalled.
 
-**Store the byte** (read direction and poll frames).
-- Poll frame: REMAIN decrements (from 1 to 0) and the engine enters HOLD. Nothing is pushed.
-- Command frame: if the RX FIFO is not full, the receive shift register (see "Receive path") is pushed, REMAIN decrements, and then, if REMAIN was 1, the engine enters HOLD, otherwise the bit counter becomes 7 and a bit starts. If the RX FIFO is full, STATE becomes RXWAIT (or stays RXWAIT), and nothing else changes.
+**Hold.** When a unit boundary is followed by hold, or a stall is given up: PHASE becomes 6, `sck_o` takes MODE3A and the 4-bit hold counter loads CSTIME.HOLD. On each later tick edge with PHASE = 6: if the hold counter is 0 the frame ends on this edge: `cs_n_o` becomes 1, PHASE becomes 0, and the deselect counter loads CSTIME.DESEL (see "Operations" for what else a frame end does); otherwise the hold counter decrements by 1.
 
-A field has (initial bit counter + 1) bits: 8 for the opcode, 24 or 32 for the address, DUMMY for the dummy field, 8 for each data byte. REMAIN changes only as stated here and at the start of a frame; it keeps its value after the frame, including after an abort.
+**Deselect counter** (8 bits, reset 0). It loads CSTIME.DESEL on the edge where a frame ends and on the edge where an abort raises `cs_n_o`. On every other tick edge it decrements by 1 if it is not 0. A frame can start only when it is 0.
 
-### FIFO stalls
+**Active mode.** STATUS.MODE3A (reset 0) is the SPI mode in use. On every edge where `cs_n_o` = 1 it takes CTRL.MODE3; on an edge where `cs_n_o` = 0 it holds.
 
-A **TX stall** happens on every edge on which a byte fetch finds the TX FIFO empty, that is, on the edge where STATE becomes TXWAIT and on every later edge where the fetch is tried again and fails. An **RX stall** happens on every edge on which the byte store of a command frame finds the RX FIFO full (STATE becomes or stays RXWAIT).
+**`sck_o`** is a register (reset 0). On every edge the first matching rule applies:
 
-With CTRL.NOSTALL = 0 a stall has no other effect: the engine waits as described above. With CTRL.NOSTALL = 1, on the edge of a TX stall ERRSTAT.TXUNDR is set and ABORTP becomes 1, and on the edge of an RX stall ERRSTAT.RXOVR is set and ABORTP becomes 1. NOSTALL is looked at on the edge of each stall.
+1. EN = 0: it takes MODE3A.
+2. A bit slot starts on this edge: it becomes 0.
+3. This edge is a slot midpoint: it becomes 1.
+4. This is not a tick edge and PHASE is 2, 3, 4 or 5: it holds.
+5. Otherwise it takes MODE3A.
 
-### Serial clock
+**`mosi_o`** is a register (reset 0). On an edge with EN = 0 it becomes 0. Otherwise it changes only at a slot start, where it takes the slot's bit; at all other times it keeps its last value, also after the frame has ended.
 
-The **active polarity** is a 1-bit register (reset 0). On every edge where `cs_n_o` is 1 it takes CTRL.CPOL; while `cs_n_o` is 0 it holds.
+## MISO sampling
 
-`sck_o` is 1 while STATE = HIGH, 0 while STATE = LOW, and equal to the active polarity in every other state.
+`miso_i` passes through two flip-flops (both reset to 1). On every edge the first takes `miso_i` and the second takes the first; they run all the time, whatever EN is. STATUS.MISO shows the second flip-flop.
 
-### Serial data out
+Every slot midpoint schedules one **sample**. If the midpoint is edge m and the frame sample delay of the slot's frame is D, the sample is taken on edge m + D (for D = 0, on the midpoint edge itself). The value sampled is the value of the second flip-flop before the sample edge.
 
-`mosi_o` is 0 except while STATE is LOW or HIGH in one of these fields, where it carries the current bit for the whole bit (both states):
+Once scheduled, a sample is always taken on its sample edge, whatever happens after the midpoint (unit boundary, frame end, end of the operation, abort, EN = 0, a new operation).
 
-- opcode: bit i of the field (i = 0 first) is bit 7 - i of the frame's opcode;
-- address: with ADDRLEN = 1, bit i is command address bit 23 - i; with ADDRLEN = 2 it is command address bit 31 - i;
-- data in the write direction: bit i of a byte is bit 7 - i of the fetched byte.
+**Byte completion.** A data byte *completes* on the edge where the sample of its eighth bit slot is taken. The received byte consists of the samples of the byte's eight slots, the first slot in bit 7 and the eighth in bit 0. On the completion edge:
 
-`mosi_o` is 0 during dummy clocks, during data in the read direction, and in SETUP, TXWAIT, RXWAIT, HOLD and IDLE.
+- a receive byte is pushed into the RX FIFO (see "FIFOs");
+- a status byte is stored: POLLSTAT.SR takes the received byte, and POLLSTAT.COUNT increments by 1 unless it is 15;
+- a transmit byte has no effect.
 
-### Receive path
+The samples of opcode, address and dummy slots have no effect.
 
-`miso_i` is sampled on every edge into a two-stage synchronizer (both stages reset to 0).
+## Status reads
 
-The **receive shift register** is 8 bits wide (reset 0). On an edge E, with k = CLKDIV.SDLY: if STATE went from LOW to HIGH on edge E - k (on edge E itself when k = 0), the register shifts left by one on edge E, and its bit 0 takes the value of `miso_i` that was sampled on edge E - 2. On every other edge it holds.
+A status-read frame is the opcode AUXOP.RDSR followed by one status byte, during which `mosi_o` is 0. It does not use the FIFOs, the TX holding register, REMAIN or ADDR. Status-read frames are used by the ready wait (STAGE = 5, repeated frames), by the write-enable check (STAGE = 2, one frame) and by status polling (STAGE = 4, repeated frames).
 
-It shifts in this way for every bit of every field of every frame (opcode, address, dummy and data alike), and nothing clears it between bytes or frames. The byte pushed into the RX FIFO, and the byte evaluated by a poll, is the value of this register just before the edge of the push or of the evaluation.
+POLLSTAT.SR and POLLSTAT.COUNT (both reset 0) change only as stated here: SR and COUNT on the completion of a status byte of any of these stages (see "MISO sampling"), and COUNT also on the edge where STAGE becomes 4 or 5 (it becomes 0; if a status byte completes on the same edge, COUNT still becomes 0). They keep their values between operations.
 
-## Status polling
+**Write-enable check.** On the frame end of the status-read frame with STAGE = 2, using POLLSTAT.SR as it is before that edge: if bit 1 of POLLSTAT.SR is 1, STAGE becomes 3; otherwise the operation ends without a command frame: STAGE becomes 0 and ERRSTAT.WELERR is set (RIS.DONE is not set).
 
-### Poll time base
+**Ready wait and status polling.** The ready wait is stage 5 of an operation started with CMD.WAIT = 1; status polling is stage 4 of an operation started with CMD.POLL = 1. Both use the same registers:
 
-An 8-bit down counter (reset 0). On every edge: if EN = 0 or the counter is 0, it takes POLLTIME.PRESC; otherwise it decrements. A **poll tick** happens on every edge where EN = 1 and the counter is 0. The time base runs whenever EN = 1, whether or not an operation is in progress. PRESC = 0 is not a special case: the counter then reloads with 0, so once it is 0 every edge with EN = 1 is a poll tick.
+- the **poll interval counter** (16 bits, reset 0): it becomes 0 on the edge where STAGE becomes 5; it loads POLLIVL.INTERVAL on the edge where STAGE becomes 4 and on every "poll again" (below); on every other edge where STAGE is 4 or 5 and it is not 0, it decrements by 1; while STAGE is not 4 or 5 it holds;
+- the **timeout counter** (24 bits, reset 0, readable as POLLTMR) and the **timeout-armed flag** (POLLSTAT.TMOARM, reset 0): both are loaded on the edge where STAGE becomes 4 or 5 (see "Operations"); on every other edge where STAGE is 4 or 5 and the counter is not 0, the counter decrements by 1. While STAGE is not 4 or 5 the counter and the flag hold their values.
 
-### Poll sequence
+While STAGE is 4 or 5 a status-read frame is requested whenever the poll interval counter is 0.
 
-The poll sequence starts on the frame-end edge of a command frame with CMD.POLL = 1 and ABORTP = 0. On that edge SEQ becomes 3, the interval counter takes POLLCFG.INTERVAL, the timeout counter (POLLSTAT.TOCNT) takes POLLTIME.TIMEOUT, and the timeout becomes *armed* if that TIMEOUT value is not 0, and *not armed* if it is 0.
+**Evaluation.** On the frame end of a status-read frame with STAGE = 4 or 5, using POLLSTAT.SR, POLLCFG, the timeout counter and the timeout-armed flag as they are before that edge, the first matching rule applies:
 
-- **Interval counter** (8 bits, reset 0): takes POLLCFG.INTERVAL on every edge on which SEQ becomes 3. On a poll tick with SEQ = 3 it decrements if it is not 0.
-- **Timeout counter** (TOCNT, 16 bits, reset 0): with POLLTIME.TOSEL = 0, it decrements, if it is not 0, on every poll tick with SEQ = 3 or 4. With TOSEL = 1 it decrements, if it is not 0, on every edge on which a poll is evaluated, and poll ticks do not change it. It keeps its value when the operation ends.
-- **TEXP** (STATUS[7]) is 1 when the timeout is armed and TOCNT is 0. It is a level, so it stays 1 after the operation ends, until the next poll sequence starts. The armed flag resets to 0.
+1. **Ready.** With POLLCFG.ANY = 0: every bit position i with MASK[i] = 1 has SR[i] = MATCH[i] (this holds when MASK is 0x00). With POLLCFG.ANY = 1: at least one bit position i with MASK[i] = 1 has SR[i] = MATCH[i] (this never holds when MASK is 0x00). With STAGE = 4 the operation is complete: STAGE becomes 0 and RIS.DONE is set. With STAGE = 5 the operation goes on: STAGE becomes 1 if CMD.WREN = 1, else 3, and no interrupt is raised.
+2. **Timeout:** the timeout-armed flag is 1 and the timeout counter is 0. STAGE becomes 0 and RIS.TMO is set (RIS.DONE is not).
+3. **Poll again:** STAGE does not change and the poll interval counter loads POLLIVL.INTERVAL.
 
-In PWAIT the sequencer applies the rules of the table in "Sequencer rules". In POLL it requests a poll frame. On the frame-end edge of a poll frame with ABORTP = 0 the poll is **evaluated**:
+The timeout is tested only in this evaluation.
 
-- POLLSTAT.STATUS takes the received byte (the receive shift register), and POLLSTAT.COUNT increments unless it is 255;
-- then, in this order: if bit POLLCFG.BIT of the received byte is 0, the operation ends DONE; otherwise if TEXP = 1, it ends TIMEOUT; otherwise SEQ becomes 3 and the interval counter takes POLLCFG.INTERVAL.
+## Abort
 
-A poll frame that ends with ABORTP = 1 is not evaluated: POLLSTAT.STATUS, POLLSTAT.COUNT and (with TOSEL = 1) TOCNT do not change. POLLSTAT.STATUS changes only at an evaluation; POLLSTAT.COUNT only at an evaluation and at an accepted CMD write.
+The **abort-pending flag** (reset 0, shown as STATUS.ABORTP) changes on every edge, first matching rule:
+
+1. EN = 0: it becomes 0.
+2. A write transfer to CTRL with PWDATA[8] = 1 while BUSY = 1: it becomes 1.
+3. A tick edge: it becomes 0.
+4. Otherwise it holds.
+
+The abort is **carried out** on a tick edge where the abort-pending flag is 1 and BUSY = 1. On that edge nothing described in "Frames" for a tick edge happens (no frame start, setup or hold counting, slot start, slot midpoint, unit boundary, start or resume test, stall counting, give-up, byte start, frame end), and no frame-end rule of "Operations" or "Status reads" applies. Instead:
+
+- STAGE becomes 0 and RIS.ABT is set (RIS.DONE and RIS.TMO are not);
+- `cs_n_o` becomes 1 and PHASE becomes 0;
+- `sck_o` takes MODE3A; `mosi_o` holds;
+- if `cs_n_o` was 0, the deselect counter loads CSTIME.DESEL; if `cs_n_o` was 1, the deselect counter follows its normal rule for a tick edge.
+
+An abort does not flush the FIFOs, does not empty the TX holding register, does not discard scheduled samples, and does not reset REMAIN, ADDR, FAIL, POLLSTAT, the poll interval counter or the timeout counter; each of them keeps following its own rule on the abort edge and afterwards.
+
+## Disabling the block
+
+On every edge where EN = 0: the divider counter and the deselect counter become 0, STAGE becomes 0, the abort-pending flag becomes 0, `cs_n_o` becomes 1, PHASE becomes 0, `sck_o` takes MODE3A and `mosi_o` becomes 0. This has priority over every other rule for these registers. No interrupt is raised for an operation cut off this way.
+
+EN = 0 does not reset anything else: the configuration registers, CMD, REMAIN, ADDR, FAIL, the FIFOs, the TX holding register, POLLSTAT, ERRSTAT, RIS and IE keep their values and stay writable; TXDATA pushes, RXDATA pops, flushes and the TX holding register work as usual; the MISO flip-flops keep running; scheduled samples are still taken and their bytes still complete; and MODE3A, the frame sample delay, the poll interval counter and the timeout counter follow their own rules. No edge is a tick edge while EN = 0, and CMD writes are rejected.
 
 ## Errors
 
-ERRSTAT bits (reset 0):
+ERRSTAT has six flags (reset 0). Each is set on the edge of its event:
 
-| Bit | Name | Set on an edge with |
+| Bit | Name | Event |
 |---|---|---|
-| 0 | CMDBUSY | a CMD write while BUSY = 1 |
-| 1 | CMDDIS | a CMD write while EN = 0 |
-| 2 | TXOVF | a TXDATA write while the TX FIFO level is 8 |
-| 3 | RXUNF | a read transfer of RXDATA while the RX FIFO level is 0 |
-| 4 | TXUNDR | a TX stall while CTRL.NOSTALL = 1 |
-| 5 | RXOVR | an RX stall while CTRL.NOSTALL = 1 |
+| 0 | CMDREJ | A write transfer to CMD is rejected (EN = 0 or BUSY = 1). |
+| 1 | TXOVF | A write transfer to TXDATA while the TX FIFO is full (the byte is dropped). |
+| 2 | RXUNF | A read transfer at RXDATA while the RX FIFO is empty (nothing is popped). |
+| 3 | RXOVF | A receive byte completes while the RX FIFO is full (the byte is dropped). |
+| 4 | WELERR | The write-enable check fails (see "Status reads"). |
+| 5 | STALLTO | A stall is given up (see "Frames"). |
 
-A write to ERRSTAT clears each of bits 5:0 whose PWDATA bit is 1. If a bit's set condition occurs on the same edge as a write that clears it, the bit is 1 after the edge.
+"Full" and "empty" are the FIFO states before the edge, whatever else happens to the FIFO on that edge. A write transfer to ERRSTAT clears every flag whose PWDATA bit is 1 and leaves the others unchanged; a flag whose event occurs on the same edge stays (or becomes) 1. A flag stays 1 until it is cleared this way or by reset.
 
 ## Interrupts
 
-| RIS bit | Name | Type | Meaning |
+RIS has seven bits:
+
+| Bit | Name | Kind | Set when |
 |---|---|---|---|
-| 0 | DONE | sticky | An operation ended DONE. |
-| 1 | ERR | level | OR of ERRSTAT[5:0]. |
-| 2 | TIMEOUT | sticky | An operation ended TIMEOUT. |
-| 3 | ABORTED | sticky | An operation ended ABORTED. |
-| 4 | TXLVL | level | TX FIFO level <= FIFOCTL.TXTHR. |
-| 5 | RXLVL | level | RX FIFO level > FIFOCTL.RXTHR. |
+| 0 | DONE | event | An operation completes (see "Operations" and "Status reads"). |
+| 1 | ERR | event | Any of the six error events occurs, whether or not its ERRSTAT flag was already 1. |
+| 2 | TMO | event | A ready wait or status polling ends by timeout. |
+| 3 | ABT | event | An abort is carried out. |
+| 4 | STALL | event | A start test fails (see "Frames"). |
+| 5 | TXLOW | level | TX FIFO level <= WMARK.TXWM. |
+| 6 | RXHIGH | level | RX FIFO level > WMARK.RXWM. |
 
-A sticky bit (reset 0) is set on the edge after the edge on which the operation ends (so one cycle after BUSY goes to 0), and stays 1 until cleared. A write to RIS clears each of bits 0, 2 and 3 whose PWDATA bit is 1; if the write lands on the edge on which the bit is set, the bit is 1 after the edge. Level bits follow their condition combinationally and are not changed by writes to RIS.
-
-MIS = RIS AND IE. `IRQ` is a register (reset 0): on every edge it takes the OR of the six MIS bits.
+- **Event bits** (4:0, reset 0) are registers. On every edge each bit becomes 1 if its event occurs on that edge; otherwise 0 if this edge is a write transfer to RIS with the same PWDATA bit = 1; otherwise it holds. Clearing ERRSTAT does not clear RIS.ERR, and clearing RIS.ERR does not clear ERRSTAT.
+- **Level bits** (6:5) are not registers: they show the comparison of the current FIFO level with the current watermark at all times, and writes to RIS do not affect them.
+- **IE** (reset 0) is a plain 7-bit RW register. **MIS** = RIS AND IE, bit by bit, combinational.
+- **IRQ** is a register (reset 0). On every edge it takes 1 if MIS is not 0 and 0 if MIS is 0.

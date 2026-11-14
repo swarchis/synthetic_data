@@ -1,0 +1,106 @@
+Below are test checks, written by three different solvers from the same hardware spec, that failed when run on the reference RTL. Group them by the behavior being checked (same register/flag/timing rule), so that each group is one disputed behavior. Reply with only a JSON list, no prose, like [{"behavior": "<one line>", "items": [0, 3, 7]}]. Every item index must appear in exactly one group.
+
+[0] solver=terra suite=gen_r3_opus#2 test=output_control_and_break
+    message: assert 2 == 3
+ +  where 2 = int(LogicArray('0010', Range(3, 'downto', 0)))
+ +    where LogicArray('0010', Range(3, 'downto', 0)) = PackedObject(gen_timer.pwm_o).value
+ +      where PackedObject(gen_timer.pwm_o) = HierarchyObject(gen_timer with definition gen_timer (at /tmp/gf_sy09qe5c/design.v)).pwm_o
+    detail:   File "/tmp/gf_sy09qe5c/test_dut.py", line 475, in output_control_and_break
+    assert int(dut.pwm_o.value) == 0x3
+AssertionError: assert 2 == 3
+ +  where 2 = int(LogicArray('0010', Range(3, 'downto', 0)))
+ +    where LogicArray('0010', Range(3, 'downto', 0)) = PackedObject(gen_timer.pwm_o).value
+ +      where PackedObject(gen_timer.pwm_o) = HierarchyObject(gen_timer with definition gen_timer (at /tmp/gf_sy09qe5c/design.v)).pwm_o
+[1] solver=terra suite=gen_r3_opus#7 test=output_modes_preload_and_break
+    message: addr=48 actual=fe000 expected=0 mask=2000
+assert (1040384 & 8192) == (0 & 8192)
+    detail:   File "/tmp/gf_cg4y0vfz/test_dut.py", line 511, in output_modes_preload_and_break
+    await b.expect(0x48, 0, 0x2000)
+  File "/tmp/gf_cg4y0vfz/test_dut.py", line 67, in expect
+    assert (actual & mask) == (value & mask), (
+AssertionError: addr=48 actual=fe000 expected=0 mask=2000
+assert (1040384 & 8192) == (0 & 8192)
+[2] solver=terra suite=gen_r3_opus#5 test=registers_and_events
+    message: assert (447 & 511) == 511
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_n_nkd9gs/test_dut.py", line 124, in registers_and_events
+    assert await peek(dut, 0x08) & 0x1FF == 0x1FF
+AssertionError: assert (447 & 511) == 511
+[3] solver=terra suite=gen_r3_opus#3 test=outputs_commutation_and_break
+    message: assert (380928 & 8192)
+    detail: Traceback (most recent call last):
+  File "/tmp/gf_j72p746o/test_dut.py", line 614, in outputs_commutation_and_break
+    assert await b.peek(0x48) & 0x2000
+AssertionError: assert (380928 & 8192)
+[4] solver=opus suite=gen_r3_opus#6 test=test_output_stage
+    message: cycle 3567: PRDATA off 0x24 got 0x6 exp 0x9
+assert 6 == 9
+    detail:   File "/tmp/gf_tq4p6vq0/test_dut.py", line 679, in cycle
+    self.check()
+  File "/tmp/gf_tq4p6vq0/test_dut.py", line 670, in check
+    assert got == exp, "cycle %d: PRDATA off %s got %s exp %s" % (self.n, hex(off * 4), hex(got), hex(exp))
+AssertionError: cycle 3567: PRDATA off 0x24 got 0x6 exp 0x9
+assert 6 == 9
+[5] solver=opus suite=gen_r3_opus#6 test=test_chaos
+    message: cycle 1769: PRDATA off 0x24 got 0x4 exp 0x2
+assert 4 == 2
+    detail:   File "/tmp/gf_tq4p6vq0/test_dut.py", line 679, in cycle
+    self.check()
+  File "/tmp/gf_tq4p6vq0/test_dut.py", line 670, in check
+    assert got == exp, "cycle %d: PRDATA off %s got %s exp %s" % (self.n, hex(off * 4), hex(got), hex(exp))
+AssertionError: cycle 1769: PRDATA off 0x24 got 0x4 exp 0x2
+assert 4 == 2
+[6] solver=fable suite=gen_r3_opus#3 test=test_capture_script
+    message: PRDATA addr 24 got ffffffff exp 00000000 cyc 982
+assert 4294967295 == 0
+    detail:   File "/tmp/gf_80274rzi/test_dut.py", line 645, in reset
+    await self.check(self.idle_addr)
+  File "/tmp/gf_80274rzi/test_dut.py", line 553, in check
+    assert got == exp, "PRDATA addr %x got %08x exp %08x cyc %d" % (addr, got, exp, self.ncyc)
+AssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 982
+assert 4294967295 == 0
+[7] solver=fable suite=gen_r3_opus#3 test=test_slave_script
+    message: PRDATA addr 24 got ffffffff exp 00000000 cyc 1152
+assert 4294967295 == 0
+    detail:   File "/tmp/gf_80274rzi/test_dut.py", line 648, in reset
+    await self.check(self.idle_addr)
+  File "/tmp/gf_80274rzi/test_dut.py", line 553, in check
+    assert got == exp, "PRDATA addr %x got %08x exp %08x cyc %d" % (addr, got, exp, self.ncyc)
+AssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 1152
+assert 4294967295 == 0
+[8] solver=fable suite=gen_r3_opus#3 test=test_break_script
+    message: PRDATA addr 24 got ffffffff exp 00000000 cyc 436
+assert 4294967295 == 0
+    detail:   File "/tmp/gf_80274rzi/test_dut.py", line 645, in reset
+    await self.check(self.idle_addr)
+  File "/tmp/gf_80274rzi/test_dut.py", line 553, in check
+    assert got == exp, "PRDATA addr %x got %08x exp %08x cyc %d" % (addr, got, exp, self.ncyc)
+AssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 436
+assert 4294967295 == 0
+[9] solver=fable suite=gen_r3_opus#3 test=test_rand_slave
+    message: PRDATA addr 24 got ffffffff exp 00000000 cyc 1923
+assert 4294967295 == 0
+    detail:   File "/tmp/gf_80274rzi/test_dut.py", line 648, in reset
+    await self.check(self.idle_addr)
+  File "/tmp/gf_80274rzi/test_dut.py", line 553, in check
+    assert got == exp, "PRDATA addr %x got %08x exp %08x cyc %d" % (addr, got, exp, self.ncyc)
+AssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 1923
+assert 4294967295 == 0
+[10] solver=fable suite=gen_r3_opus#3 test=test_rand_enc
+    message: PRDATA addr 24 got ffffffff exp 00000000 cyc 966
+assert 4294967295 == 0
+    detail:   File "/tmp/gf_80274rzi/test_dut.py", line 648, in reset
+    await self.check(self.idle_addr)
+  File "/tmp/gf_80274rzi/test_dut.py", line 553, in check
+    assert got == exp, "PRDATA addr %x got %08x exp %08x cyc %d" % (addr, got, exp, self.ncyc)
+AssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 966
+assert 4294967295 == 0
+[11] solver=fable suite=gen_r3_opus#3 test=test_rand_all
+    message: PRDATA addr 24 got ffffffff exp 00000000 cyc 1923
+assert 4294967295 == 0
+    detail:   File "/tmp/gf_80274rzi/test_dut.py", line 648, in reset
+    await self.check(self.idle_addr)
+  File "/tmp/gf_80274rzi/test_dut.py", line 553, in check
+    assert got == exp, "PRDATA addr %x got %08x exp %08x cyc %d" % (addr, got, exp, self.ncyc)
+AssertionError: PRDATA addr 24 got ffffffff exp 00000000 cyc 1923
+assert 4294967295 == 0

@@ -1,16 +1,13 @@
 The files you wrote earlier are in this folder. Engineers wrote test suites from your spec, and some of their checks
 failed on your RTL. Each failure below shows what the check expected and what your RTL did:
 
-Failure 1 (suite 3, test `registers_and_apb`):
-  the failing check is test file line 185 (marked >), with the lines before it:
-      179 |         assert await peek(dut, addr) == 0
-      180 |     await write(dut, 0x08, 0xFFFFFFFF)
-      181 |     await write(dut, 0x14, 0xFFFFFFFF)
-      182 |     await write(dut, 0x28, 0xFFFFFFFF)
-      183 |     assert await peek(dut, 0x08) == 1
-      184 |     assert await peek(dut, 0x14) == 0x60
-      185 >     assert await peek(dut, 0x28) == 0x10000
-  what happened: AssertionError: assert 1114112 == 65536
+1. Suite gen_r1_fable#1, test `register_and_apb_checks`
+   Assertion message: assert 8 == 0
+   Failure detail (expected vs actual, from the test log):
+    Traceback (most recent call last):
+      File "/tmp/gf_xia_x3a9/test_dut.py", line 134, in register_and_apb_checks
+        assert await read(dut, 0x24) == 0
+    AssertionError: assert 8 == 0
 
 For each one, decide from your spec text alone who is right:
 - If your spec is wrong, ambiguous, or silent on that behavior, fix the spec. Change the RTL only if the RTL does

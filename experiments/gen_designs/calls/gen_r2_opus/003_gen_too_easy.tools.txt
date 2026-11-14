@@ -1,0 +1,41 @@
+Bash: ls -la && find . -type f | grep -v '/\.' | head -100
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/TASK.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/check.sh
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/meta.json
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/diff.json
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/gen_r2_opus.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/examples/diff_format.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/references/uart_spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/examples/diff.json
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/examples/meta.json
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/references/i2c_spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/references/ac97_spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/examples/spec.md
+Bash: which iverilog vvp verilator yosys python3; python3 --version; python3 -c "import cocotb; print(cocotb.__version__)" 2>&
+Bash: which iverilog verilator yosys python3
+Bash: /usr/local/bin/docker run --rm --network none rtl-env sh -c 'which iverilog vvp verilator yosys python3; python3 -c "imp
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/gen_r2_opus.v
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/diff.json
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/meta.json
+Bash: ./check.sh 2>&1 | tail -80
+Bash: for n in 311 364 492 515 654 740 792 827; do printf '%4d: ' $n; sed -n "${n}p" gen_r2_opus.v; done
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/gen_r2_opus.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/gen_r2_opus.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/gen_r2_opus.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/meta.json
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Bash: ./check.sh 2>&1 | tail -40
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_opus/spec.md
+Bash: ./check.sh 2>&1 | tail -25

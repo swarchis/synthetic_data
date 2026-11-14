@@ -1,0 +1,28 @@
+{
+  "task_id": "t_d9fbfddcaa",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      546,
+      564
+    ],
+    "removed": "    assign go = (stage_r == SG_WREN) ||\n                (stage_r == SG_WCHK) ||\n                (stage_r == SG_CMD)  ||\n                (in_poll && (ivl_r == 16'd0));\n\n    assign stage       = stage_r;\n    assign busy        = busy_w;\n    assign fail        = fail_r;\n    assign abort_pend  = abort_pend_r;\n    assign abort_op    = abort_w;\n    assign ev_done     = done_w;\n    assign ev_tmo      = tmo_w;\n    assign ev_abt      = abort_w;\n    assign ev_welerr   = welerr_w;\n    assign remain      = remain_r;\n    assign poll_status = poll_status_r;\n    assign poll_count  = poll_count_r;\n    assign poll_armed  = tmo_armed_r;\n    assign poll_timer  = tmo_r;\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

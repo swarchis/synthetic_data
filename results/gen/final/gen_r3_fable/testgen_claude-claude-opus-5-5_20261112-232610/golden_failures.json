@@ -1,0 +1,16 @@
+[
+ {
+  "task_id": "gen_r3_fable#7",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_break_clear"
+  ],
+  "failures": [
+   {
+    "test": "test_break_clear",
+    "message": "Int value (15449991407) out of range for assignment of 32-bit signal ('PWDATA')",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_8a7kqab1/test_dut.py\", line 1043, in test_break_clear\n    await tb.wr(BRK, rbrk())\n  File \"/tmp/gf_8a7kqab1/test_dut.py\", line 617, in wr\n    await self.cyc(1, 1, 1, off, data)\n  File \"/tmp/gf_8a7kqab1/test_dut.py\", line 608, in cyc\n    d.PWDATA.value = data\n    ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/cocotb/handle.py\", line 883, in value\n    return self._set_value(value, _GPISetAction.DEPOSIT)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/cocotb/handle.py\", line 1269, in _set_value\n    raise ValueError(\nValueError: Int value (15449991407) out of range for assignment of 32-bit signal ('PWDATA')"
+   }
+  ]
+ }
+]

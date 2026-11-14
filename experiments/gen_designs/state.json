@@ -1,1525 +1,2626 @@
 {
+ "started": "2026-11-10 19:00:15",
  "designs": {
   "gen_r1_opus": {
+   "seed": "gen_r1_opus",
    "round": 1,
    "maker": "opus",
    "top": "gen_uart",
+   "pins": [
+    "rxd_i",
+    "txd_o"
+   ],
    "stage": "done",
+   "next_prompt": {
+    "kind": "too_easy",
+    "fill": {
+     "CAUGHT_PCT": "90"
+    }
+   },
    "gen_calls": [
     {
      "name": "001_gen_initial",
      "tag": "gen_initial",
-     "model": "claude-opus-5-5",
-     "start": "2026-11-10T00:26:21",
-     "minutes": 29.68,
+     "minutes": 38.0,
+     "input_tokens": 54,
+     "cache_read": 3472207,
+     "cache_write": 223875,
+     "output_tokens": 168841,
+     "num_turns": 47,
      "ok": true,
      "timed_out": false,
-     "input_tokens": 3495416,
-     "output_tokens": 136477,
-     "thinking_tokens": 104800,
-     "num_turns": 47,
-     "denials": 5,
-     "error": "",
-     "kind": "initial",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r1_opus/001_gen_initial"
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 5,
+     "denials": 4,
+     "api_equiv_usd": 5.8624774
     },
     {
-     "name": "002_gen_too_easy",
-     "tag": "gen_too_easy",
-     "model": "claude-opus-5-5",
-     "start": "2026-11-10T01:02:48",
-     "minutes": 27.06,
+     "name": "002_gen_disputes",
+     "tag": "gen_disputes",
+     "minutes": 10.61,
+     "input_tokens": 14,
+     "cache_read": 172092,
+     "cache_write": 73638,
+     "output_tokens": 44354,
+     "num_turns": 9,
      "ok": true,
      "timed_out": false,
-     "input_tokens": 2098042,
-     "output_tokens": 91332,
-     "thinking_tokens": 56114,
-     "num_turns": 35,
-     "denials": 3,
-     "error": "",
-     "kind": "too_easy",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r1_opus/002_gen_too_easy"
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 1,
+     "denials": 2,
+     "api_equiv_usd": 1.5106584
     },
     {
      "name": "003_gen_too_easy",
      "tag": "gen_too_easy",
-     "model": "claude-opus-5-5",
-     "start": "2026-11-10T01:45:54",
-     "minutes": 44.73,
+     "minutes": 38.64,
+     "input_tokens": 52,
+     "cache_read": 2566974,
+     "cache_write": 181890,
+     "output_tokens": 104544,
+     "num_turns": 45,
      "ok": true,
      "timed_out": false,
-     "input_tokens": 3972562,
-     "output_tokens": 133745,
-     "thinking_tokens": 91927,
-     "num_turns": 46,
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 5,
      "denials": 5,
-     "error": "",
-     "kind": "too_easy",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r1_opus/003_gen_too_easy"
+     "api_equiv_usd": 4.0596028
     }
    ],
    "versions": [
     {
-     "v": 1,
-     "lines": 852,
-     "made": 200,
-     "no_compile": 1,
-     "hang": 0,
-     "survived": 17,
+     "lines": 941,
      "caught": 182,
-     "bugfix": 80,
-     "multibug": 30,
-     "pool": 110,
-     "total_tasks": 135,
-     "installed": "2026-11-10 01:01:00",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r1_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-0901",
-       "n": 4,
-       "strict": 0.875,
-       "partial": 0.875,
-       "scores": [
-        0.9,
-        0.875,
-        0.85,
-        0.875
-       ],
-       "partials": [
-        0.9,
-        0.875,
-        0.85,
-        0.875
-       ],
-       "statuses": {
-        "graded": 4
-       },
-       "golden_fail": [],
-       "golden_detail": false
-      }
-     ],
-     "from_call": "001_gen_initial"
+     "bug_tasks": 110,
+     "survivors": 15,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r1_opus/01_initial",
+     "v": 1,
+     "installed": "2026-11-10 19:40:47",
+     "made_by": "initial",
+     "probe_run": "results/gen/probe/gen_r1_opus_v1/testgen_openai-gpt-6.1-terra_20261111-0140",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r1_opus_v1/testgen_openai-gpt-6.1-terra_20261111-0140",
+      "n": 4,
+      "strict": [
+       0.9,
+       0.85,
+       0.0,
+       0.0
+      ],
+      "partial": [
+       0.9,
+       0.85,
+       0.775,
+       0.9
+      ],
+      "mean_strict": 0.4375,
+      "mean_partial": 0.85625,
+      "fails_golden": 2,
+      "statuses": [
+       "graded",
+       "graded",
+       "fails_golden",
+       "fails_golden"
+      ]
+     }
     },
     {
+     "lines": 941,
+     "caught": 182,
+     "bug_tasks": 110,
+     "survivors": 15,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r1_opus/02_disputes",
      "v": 2,
-     "lines": 1067,
-     "made": 200,
-     "no_compile": 1,
-     "hang": 1,
-     "survived": 19,
-     "caught": 179,
-     "bugfix": 80,
-     "multibug": 30,
-     "pool": 110,
-     "total_tasks": 135,
-     "installed": "2026-11-10 01:44:02",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r1_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261110-0944",
-       "n": 4,
-       "strict": 0.925,
-       "partial": 0.925,
-       "scores": [
-        0.925,
-        0.925,
-        0.925,
-        0.925
-       ],
-       "partials": [
-        0.925,
-        0.925,
-        0.925,
-        0.925
-       ],
-       "statuses": {
-        "graded": 4
-       },
-       "golden_fail": [],
-       "golden_detail": false
-      }
-     ],
-     "from_call": "002_gen_too_easy"
+     "installed": "2026-11-10 19:56:10",
+     "made_by": "disputes",
+     "probe_run": "results/gen/probe/gen_r1_opus_v2/testgen_openai-gpt-6.1-terra_20261111-0156",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r1_opus_v2/testgen_openai-gpt-6.1-terra_20261111-0156",
+      "n": 4,
+      "strict": [
+       0.9,
+       0.925,
+       0.9,
+       0.875
+      ],
+      "partial": [
+       0.9,
+       0.925,
+       0.9,
+       0.875
+      ],
+      "mean_strict": 0.9,
+      "mean_partial": 0.9,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
     },
     {
-     "v": 3,
-     "lines": 1167,
-     "made": 200,
-     "no_compile": 1,
-     "hang": 1,
-     "survived": 20,
+     "lines": 1120,
      "caught": 178,
-     "bugfix": 80,
-     "multibug": 30,
-     "pool": 110,
-     "total_tasks": 135,
-     "installed": "2026-11-10 02:43:11",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r1_opus/v3_p0/testgen_openai-gpt-6.1-terra_20261110-1043",
-       "n": 4,
-       "strict": 0.85,
-       "partial": 0.85,
-       "scores": [
-        0.85,
-        0.85,
-        0.85,
-        0.85
-       ],
-       "partials": [
-        0.85,
-        0.85,
-        0.85,
-        0.85
-       ],
-       "statuses": {
-        "graded": 4
-       },
-       "golden_fail": [],
-       "golden_detail": false
-      }
-     ],
-     "from_call": "003_gen_too_easy"
+     "bug_tasks": 110,
+     "survivors": 18,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r1_opus/03_too_easy",
+     "v": 3,
+     "installed": "2026-11-10 20:44:52",
+     "made_by": "too_easy",
+     "probe_run": "results/gen/probe/gen_r1_opus_v3/testgen_openai-gpt-6.1-terra_20261111-0244",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r1_opus_v3/testgen_openai-gpt-6.1-terra_20261111-0244",
+      "n": 4,
+      "strict": [
+       0.0,
+       0.9,
+       0.0,
+       0.0
+      ],
+      "partial": [
+       0.925,
+       0.9,
+       0.875,
+       0.9
+      ],
+      "mean_strict": 0.225,
+      "mean_partial": 0.9,
+      "fails_golden": 3,
+      "statuses": [
+       "fails_golden",
+       "graded",
+       "fails_golden",
+       "fails_golden"
+      ]
+     }
     }
    ],
-   "gate_retries_phase": 0,
+   "gate_retries_ep": 0,
    "gate_retries_total": 0,
-   "disputes_used": 0,
-   "too_easy_used": 2,
+   "disputes_used": 1,
+   "too_easy_used": 1,
    "final": {
     "terra": {
-     "dir": "results/gen/final/gen_r1_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1045",
-     "done": true,
-     "golden_detail": false,
-     "n": 8,
-     "strict": 0.840625,
-     "partial": 0.840625,
-     "scores": [
-      0.825,
-      0.8,
-      0.85,
-      0.875,
-      0.85,
-      0.825,
-      0.875,
-      0.825
-     ],
-     "partials": [
-      0.825,
-      0.8,
-      0.85,
-      0.875,
-      0.85,
-      0.825,
-      0.875,
-      0.825
-     ],
-     "statuses": {
-      "graded": 8
-     },
-     "golden_fail": []
-    },
-    "opus": {
-     "dir": "results/gen/final/gen_r1_opus/opus/testgen_claude-code-claude-opus-5-5_20261110-0245",
-     "done": true,
-     "golden_detail": true,
-     "n": 8,
-     "strict": 0.35625,
-     "partial": 0.934375,
-     "scores": [
-      0.975,
-      0.0,
-      0.0,
-      0.925,
-      0.0,
-      0.0,
-      0.0,
-      0.95
-     ],
-     "partials": [
-      0.975,
-      0.975,
-      0.925,
-      0.925,
-      0.9,
-      0.925,
-      0.9,
-      0.95
-     ],
-     "statuses": {
-      "graded": 3,
-      "fails_golden": 5
-     },
-     "golden_fail": [
-      "gen_r1_opus#0",
-      "gen_r1_opus#5",
-      "gen_r1_opus#1",
-      "gen_r1_opus#6",
-      "gen_r1_opus#3"
-     ]
+     "run_dir": "results/gen/final/gen_r1_opus/terra/testgen_openai-gpt-6.1-terra_20261111-0247",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r1_opus/terra/testgen_openai-gpt-6.1-terra_20261111-0247",
+      "n": 8,
+      "strict": [
+       0.85,
+       0.875,
+       0.925,
+       0.875,
+       0.0,
+       0.9,
+       0.875,
+       0.0
+      ],
+      "partial": [
+       0.85,
+       0.875,
+       0.925,
+       0.875,
+       0.875,
+       0.9,
+       0.875,
+       0.8
+      ],
+      "mean_strict": 0.6625,
+      "mean_partial": 0.871875,
+      "fails_golden": 2,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "fails_golden",
+       "graded",
+       "graded",
+       "fails_golden"
+      ]
+     }
     },
     "fable": {
-     "dir": "results/gen/final/gen_r1_opus/fable/testgen_claude-code-claude-fable-5-2_20261110-0245",
-     "done": true,
-     "golden_detail": true,
-     "n": 8,
-     "strict": 0.3625,
-     "partial": 0.9625,
-     "scores": [
-      0.975,
-      0.0,
-      0.0,
-      0.95,
-      0.0,
-      0.0,
-      0.0,
-      0.975
-     ],
-     "partials": [
-      0.975,
-      0.975,
-      0.975,
-      0.95,
-      0.925,
-      0.95,
-      0.975,
-      0.975
-     ],
-     "statuses": {
-      "graded": 3,
-      "fails_golden": 5
-     },
-     "golden_fail": [
-      "gen_r1_opus#3",
-      "gen_r1_opus#5",
-      "gen_r1_opus#4",
-      "gen_r1_opus#1",
-      "gen_r1_opus#7"
-     ]
+     "run_dir": "results/gen/final/gen_r1_opus/testgen_claude-claude-fable-5-2_20261110-204754",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r1_opus/testgen_claude-claude-fable-5-2_20261110-204754",
+      "n": 8,
+      "strict": [
+       1.0,
+       0.975,
+       0.0,
+       0.95,
+       1.0,
+       1.0,
+       0.95,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       0.975,
+       0.95,
+       0.95,
+       1.0,
+       1.0,
+       0.95,
+       1.0
+      ],
+      "mean_strict": 0.859375,
+      "mean_partial": 0.978125,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "graded",
+       "fails_golden",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    "opus": {
+     "run_dir": "results/gen/final/gen_r1_opus/testgen_claude-claude-opus-5-5_20261110-204754",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r1_opus/testgen_claude-claude-opus-5-5_20261110-204754",
+      "n": 8,
+      "strict": [
+       0.975,
+       0.0,
+       0.975,
+       0.925,
+       0.0,
+       0.0,
+       0.95,
+       0.95
+      ],
+      "partial": [
+       0.975,
+       0.925,
+       0.975,
+       0.925,
+       0.95,
+       0.925,
+       0.95,
+       0.95
+      ],
+      "mean_strict": 0.596875,
+      "mean_partial": 0.946875,
+      "fails_golden": 3,
+      "statuses": [
+       "graded",
+       "fails_golden",
+       "graded",
+       "graded",
+       "fails_golden",
+       "fails_golden",
+       "graded",
+       "graded"
+      ]
+     }
     }
    },
    "notes": [],
-   "crashes": 0,
-   "next_prompt": {
-    "kind": "too_easy",
-    "file": "experiments/gen_designs/calls/gen_r1_opus/next_prompt_03_too_easy.txt"
-   },
-   "step_failures": {
+   "fails": {
+    "gen": 0,
     "gate": 0,
     "install": 0,
     "probe": 0,
     "final": 0
    },
-   "last_gate": "RESULT: PASS (178 caught bugs, 110 bug tasks, 378s)",
-   "spec_error_groups": [
+   "last_init": {
+    "model": "claude-opus-5-5",
+    "tools": [
+     "Bash",
+     "Edit",
+     "Read",
+     "Write"
+    ],
+    "mcp_servers": [],
+    "permissionMode": "dontAsk",
+    "apiKeySource": "none",
+    "slash_commands": [],
+    "skills": [],
+    "memory_paths": null,
+    "plugins": [
+     "cc-plugin-agents-md",
+     "cc-plugin-telemetry",
+     "cc-plugin-privacy",
+     "cc-plugin-plugin-authoring"
+    ]
+   },
+   "snap_count": 3,
+   "last_snapshot": "experiments/gen_designs/snapshots/gen_r1_opus/03_too_easy",
+   "gate_runs": 3,
+   "pending_gate": {
+    "lines": 1120,
+    "caught": 178,
+    "bug_tasks": 110,
+    "survivors": 18,
+    "snapshot": "experiments/gen_designs/snapshots/gen_r1_opus/03_too_easy"
+   },
+   "spec_errors": [
     {
-     "behavior": "Modem status register: MSR bits [3:0] (DCTS, DDSR, TERI, DDCD) reset to 0 and read 0 after reset when loopback is off; the checks read 0xF instead.",
-     "items": [
-      {
-       "solver": "opus",
-       "suite": "gen_r1_opus#0",
-       "test": "test_register_rw",
-       "message": "AssertionError:  read 0x18: got 0xf expected 0x0 | assert 15 == 0",
-       "id": "opus.0.0"
-      },
-      {
-       "solver": "opus",
-       "suite": "gen_r1_opus#3",
-       "test": "test_register_access",
-       "message": "AssertionError: MSR RO: got 0xf expected 0x0 | assert 15 == 0",
-       "id": "opus.3.0"
-      },
-      {
-       "solver": "opus",
-       "suite": "gen_r1_opus#5",
-       "test": "test_register_rw",
-       "message": "AssertionError: peek 0x18 got 0xf exp 0x0 | assert 15 == 0",
-       "id": "opus.5.0"
-      },
-      {
-       "solver": "opus",
-       "suite": "gen_r1_opus#6",
-       "test": "test_register_rw",
-       "message": "AssertionError: assert 15 == 0",
-       "id": "opus.6.0"
-      },
-      {
-       "solver": "fable",
-       "suite": "gen_r1_opus#4",
-       "test": "test_register_rw",
-       "message": "AssertionError:  addr 0x18: got 0xf expected 0x0 | assert 15 == 0",
-       "id": "fable.4.0"
-      },
-      {
-       "solver": "fable",
-       "suite": "gen_r1_opus#5",
-       "test": "test_reg_rw",
-       "message": "AssertionError: : reg 0x18 = 0xf, expected 0x0 | assert 15 == 0",
-       "id": "fable.5.0"
-      }
+     "behavior": "txd_o idle/reset level (expected 0 after reset/register setup, got 1)",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra registers_and_reset: assert 1 == 0\n +  where 1 = int(Logic('1'))\n +    where Logic('1') = LogicObject(gen_uart.txd_o).value\n +      where LogicObject(gen_uart.txd_o) = HierarchyObject(gen_uart with definition gen_uart (at"
+     ]
+    },
+    {
+     "behavior": "TX FIFO level register readback while characters are queued for transmit",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra transmitter_timing_and_fifo: assert 0 == 4\n +  where 0 = int(LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)))\n +    where LogicArray('00000000000000000000000000000000', Range(31, 'downto', 0)) = PackedObjec"
+     ]
+    },
+    {
+     "behavior": "THRE interrupt identification in IIR (when THR-empty interrupt is reported vs no interrupt pending)",
+     "solvers": [
+      "fable",
+      "opus"
+     ],
+     "count": 2,
+     "messages": [
+      "fable t23_irq_rda: : reg 0x08 = 0xc2, expected 0xc1\nassert 194 == 193",
+      "opus test_thre_interrupt: read 0x008: got 0xc1 expected 0xc2 \nassert 193 == 194"
+     ]
+    },
+    {
+     "behavior": "Transmitter serial bit timing/waveform on txd (start/data bit edges)",
+     "solvers": [
+      "opus"
+     ],
+     "count": 2,
+     "messages": [
+      "opus test_tx_frames_a: lcr=0x3 mde=0 dlr=1 dlf=0: txd at edge 443 got 1\nassert 1 == 0",
+      "opus test_tx_controls: txd at edge 5969\nassert 1 == 0"
+     ]
+    },
+    {
+     "behavior": "Character timeout (CTI) counter restart timing after RBR read (off by one cycle)",
+     "solvers": [
+      "opus"
+     ],
+     "count": 1,
+     "messages": [
+      "opus test_timeout_counter_rules: CTI after RBR read at 33493 exp 33492\nassert 33493 == (33332 + 160)"
+     ]
+    },
+    {
+     "behavior": "Transmitter behavior when the baud divisor is zero",
+     "solvers": [
+      "opus"
+     ],
+     "count": 1,
+     "messages": [
+      "opus test_baud_zero: 512"
+     ]
+    },
+    {
+     "behavior": "Receiver sampling point / acceptance of a received character into RX FIFO",
+     "solvers": [
+      "opus"
+     ],
+     "count": 1,
+     "messages": [
+      "opus test_rx_sampling_points: RFL 1 exp 0\nassert 1 == 0\n +  where 0 = len([])"
      ]
     }
-   ]
+   ],
+   "finished": "2026-11-11 02:43:05"
   },
   "gen_r1_fable": {
+   "seed": "gen_r1_fable",
    "round": 1,
    "maker": "fable",
    "top": "gen_uart",
+   "pins": [
+    "rxd_i",
+    "txd_o"
+   ],
    "stage": "done",
+   "next_prompt": {
+    "kind": "disputes",
+    "fill": {
+     "GOLDEN_FAILURES": "1. Suite gen_r1_fable#1, test `register_and_apb_checks`\n   Assertion message: assert 8 == 0\n   Failure detail (expected vs actual, from the test log):\n    Traceback (most recent call last):\n      File \"/tmp/gf_xia_x3a9/test_dut.py\", line 134, in register_and_apb_checks\n        assert await read(dut, 0x24) == 0\n    AssertionError: assert 8 == 0"
+    }
+   },
    "gen_calls": [
     {
      "name": "001_gen_initial",
      "tag": "gen_initial",
-     "model": "claude-fable-5-2",
-     "start": "2026-11-10T00:26:21",
-     "minutes": 90.01,
-     "ok": false,
-     "timed_out": true,
-     "input_tokens": 0,
-     "output_tokens": 0,
-     "thinking_tokens": 0,
-     "num_turns": null,
-     "denials": 0,
-     "error": "timed out; [claude-code:unrecognized_model] {\"model\":\"claude-fable-5-2\",\"query_source\":\"sdk\"}",
-     "kind": "initial",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r1_fable/001_gen_initial"
+     "minutes": 56.78,
+     "input_tokens": 50,
+     "cache_read": 3343183,
+     "cache_write": 228843,
+     "output_tokens": 156431,
+     "num_turns": 54,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-fable-5-2"
+     ],
+     "check_runs": 4,
+     "denials": 4,
+     "api_equiv_usd": 10.587764600000002
     },
     {
      "name": "002_gen_disputes",
      "tag": "gen_disputes",
-     "model": "claude-fable-5-2",
-     "start": "2026-11-10T02:18:16",
-     "minutes": 13.58,
+     "minutes": 13.31,
+     "input_tokens": 16,
+     "cache_read": 213654,
+     "cache_write": 61808,
+     "output_tokens": 26607,
+     "num_turns": 9,
      "ok": true,
      "timed_out": false,
-     "input_tokens": 230607,
-     "output_tokens": 16851,
-     "thinking_tokens": 14448,
-     "num_turns": 11,
-     "denials": 2,
-     "error": "",
-     "kind": "disputes",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r1_fable/002_gen_disputes"
+     "models": [
+      "claude-fable-5-2"
+     ],
+     "check_runs": 1,
+     "denials": 1,
+     "api_equiv_usd": 2.0960668
     }
    ],
    "versions": [
     {
+     "lines": 958,
+     "caught": 184,
+     "bug_tasks": 110,
+     "survivors": 13,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r1_fable/01_initial",
      "v": 1,
-     "lines": 947,
-     "made": 197,
-     "no_compile": 1,
-     "hang": 0,
-     "survived": 15,
-     "caught": 181,
-     "bugfix": 80,
-     "multibug": 30,
-     "pool": 110,
-     "total_tasks": 134,
-     "installed": "2026-11-10 02:15:54",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r1_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1015",
-       "n": 4,
-       "strict": 0.66875,
-       "partial": 0.8875,
-       "scores": [
-        0.9,
-        0.0,
-        0.925,
-        0.85
-       ],
-       "partials": [
-        0.9,
-        0.875,
-        0.925,
-        0.85
-       ],
-       "statuses": {
-        "graded": 3,
-        "fails_golden": 1
-       },
-       "golden_fail": [
-        "gen_r1_fable#3"
-       ],
-       "golden_detail": true
-      }
-     ],
-     "from_call": "001_gen_initial"
+     "installed": "2026-11-10 20:02:03",
+     "made_by": "initial",
+     "probe_run": "results/gen/probe/gen_r1_fable_v1/testgen_openai-gpt-6.1-terra_20261111-0202",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r1_fable_v1/testgen_openai-gpt-6.1-terra_20261111-0202",
+      "n": 4,
+      "strict": [
+       0.875,
+       0.0,
+       0.9,
+       0.85
+      ],
+      "partial": [
+       0.875,
+       0.925,
+       0.9,
+       0.85
+      ],
+      "mean_strict": 0.65625,
+      "mean_partial": 0.8875,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "fails_golden",
+       "graded",
+       "graded"
+      ]
+     }
     },
     {
+     "lines": 958,
+     "caught": 184,
+     "bug_tasks": 110,
+     "survivors": 13,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r1_fable/02_disputes",
      "v": 2,
-     "lines": 947,
-     "made": 197,
-     "no_compile": 1,
-     "hang": 0,
-     "survived": 15,
-     "caught": 181,
-     "bugfix": 80,
-     "multibug": 30,
-     "pool": 110,
-     "total_tasks": 134,
-     "installed": "2026-11-10 02:53:04",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r1_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1053",
-       "n": 4,
-       "strict": 0.4375,
-       "partial": 0.85625,
-       "scores": [
-        0.0,
-        0.0,
-        0.9,
-        0.85
-       ],
-       "partials": [
-        0.85,
-        0.825,
-        0.9,
-        0.85
-       ],
-       "statuses": {
-        "fails_golden": 2,
-        "graded": 2
-       },
-       "golden_fail": [
-        "gen_r1_fable#3",
-        "gen_r1_fable#2"
-       ],
-       "golden_detail": true
-      }
-     ],
-     "from_call": "002_gen_disputes"
+     "installed": "2026-11-10 20:25:19",
+     "made_by": "disputes",
+     "probe_run": "results/gen/probe/gen_r1_fable_v2/testgen_openai-gpt-6.1-terra_20261111-0225",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r1_fable_v2/testgen_openai-gpt-6.1-terra_20261111-0225",
+      "n": 4,
+      "strict": [
+       0.0,
+       0.825,
+       0.85,
+       0.9
+      ],
+      "partial": [
+       0.0,
+       0.825,
+       0.85,
+       0.9
+      ],
+      "mean_strict": 0.64375,
+      "mean_partial": 0.64375,
+      "fails_golden": 1,
+      "statuses": [
+       "fails_golden",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
     }
    ],
-   "gate_retries_phase": 0,
+   "gate_retries_ep": 0,
    "gate_retries_total": 0,
    "disputes_used": 1,
    "too_easy_used": 0,
    "final": {
     "terra": {
-     "dir": "results/gen/final/gen_r1_fable/terra/testgen_openai-gpt-6.1-terra_20261110-1054",
-     "done": true,
-     "golden_detail": true,
-     "n": 8,
-     "strict": 0.221875,
-     "partial": 0.653125,
-     "scores": [
-      0.0,
-      0.9,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.875
-     ],
-     "partials": [
-      0.9,
-      0.9,
-      0.0,
-      0.875,
-      0.0,
-      0.825,
-      0.85,
-      0.875
-     ],
-     "statuses": {
-      "fails_golden": 6,
-      "graded": 2
-     },
-     "golden_fail": [
-      "gen_r1_fable#3",
-      "gen_r1_fable#0",
-      "gen_r1_fable#2",
-      "gen_r1_fable#5",
-      "gen_r1_fable#6",
-      "gen_r1_fable#7"
-     ]
+     "run_dir": "results/gen/final/gen_r1_fable/terra/testgen_openai-gpt-6.1-terra_20261111-0227",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r1_fable/terra/testgen_openai-gpt-6.1-terra_20261111-0227",
+      "n": 8,
+      "strict": [
+       0.85,
+       0.85,
+       0.9,
+       0.0,
+       0.85,
+       0.0,
+       0.85,
+       0.875
+      ],
+      "partial": [
+       0.85,
+       0.85,
+       0.9,
+       0.825,
+       0.85,
+       0.0,
+       0.85,
+       0.875
+      ],
+      "mean_strict": 0.646875,
+      "mean_partial": 0.75,
+      "fails_golden": 2,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "fails_golden",
+       "graded",
+       "fails_golden",
+       "graded",
+       "graded"
+      ]
+     }
     },
     "opus": {
-     "dir": "results/gen/final/gen_r1_fable/opus/testgen_claude-code-claude-opus-5-5_20261110-0254",
-     "done": true,
-     "golden_detail": false,
-     "n": 8,
-     "strict": 0.996875,
-     "partial": 0.996875,
-     "scores": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      0.975,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "partials": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      0.975,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "statuses": {
-      "graded": 8
-     },
-     "golden_fail": []
+     "run_dir": "results/gen/final/gen_r1_fable/testgen_claude-claude-opus-5-5_20261110-202707",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r1_fable/testgen_claude-claude-opus-5-5_20261110-202707",
+      "n": 8,
+      "strict": [
+       1.0,
+       0.0,
+       1.0,
+       1.0,
+       0.975,
+       0.975,
+       1.0,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       0.925,
+       1.0,
+       1.0,
+       0.975,
+       0.975,
+       1.0,
+       1.0
+      ],
+      "mean_strict": 0.86875,
+      "mean_partial": 0.984375,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "fails_golden",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
     },
     "fable": {
-     "dir": "results/gen/final/gen_r1_fable/fable/testgen_claude-code-claude-fable-5-2_20261110-0254",
-     "done": true,
-     "golden_detail": false,
-     "n": 8,
-     "strict": 1.0,
-     "partial": 1.0,
-     "scores": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "partials": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "statuses": {
-      "graded": 8
-     },
-     "golden_fail": []
+     "run_dir": "results/gen/final/gen_r1_fable/testgen_claude-claude-fable-5-2_20261110-202707",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r1_fable/testgen_claude-claude-fable-5-2_20261110-202707",
+      "n": 8,
+      "strict": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.975,
+       0.975,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.975,
+       0.975,
+       1.0
+      ],
+      "mean_strict": 0.99375,
+      "mean_partial": 0.99375,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
     }
    },
    "notes": [],
-   "crashes": 0,
-   "next_prompt": {
-    "kind": "disputes",
-    "file": "experiments/gen_designs/calls/gen_r1_fable/next_prompt_02_disputes.txt"
-   },
-   "step_failures": {
+   "fails": {
+    "gen": 0,
     "gate": 0,
     "install": 0,
     "probe": 0,
     "final": 0
    },
-   "last_gate": "RESULT: PASS (181 caught bugs, 110 bug tasks, 724s)",
-   "spec_error_groups": []
+   "last_init": {
+    "model": "claude-fable-5-2",
+    "tools": [
+     "Bash",
+     "Edit",
+     "Read",
+     "Write"
+    ],
+    "mcp_servers": [],
+    "permissionMode": "dontAsk",
+    "apiKeySource": "none",
+    "slash_commands": [],
+    "skills": [],
+    "memory_paths": null,
+    "plugins": [
+     "cc-plugin-agents-md",
+     "cc-plugin-telemetry",
+     "cc-plugin-privacy",
+     "cc-plugin-plugin-authoring"
+    ]
+   },
+   "snap_count": 2,
+   "last_snapshot": "experiments/gen_designs/snapshots/gen_r1_fable/02_disputes",
+   "gate_runs": 2,
+   "pending_gate": {
+    "lines": 958,
+    "caught": 184,
+    "bug_tasks": 110,
+    "survivors": 13,
+    "snapshot": "experiments/gen_designs/snapshots/gen_r1_fable/02_disputes"
+   },
+   "spec_errors": [
+    {
+     "behavior": "Registers at offsets 0x18/0x24 and masked register readback return 0 on the reference (register map / existence of extended status/capture registers)",
+     "solvers": [
+      "terra"
+     ],
+     "count": 6,
+     "messages": [
+      "terra registers_and_reset: assert 0 == (3056017793 & 7)",
+      "terra transmitter_formats_and_capture: assert 0 == 33024",
+      "terra fifo_transmit_and_break: assert 0 == 36864",
+      "terra receive_errors_fifo_and_overrun: assert 0 == 3",
+      "terra timeout_and_interrupt_priority: assert (0 & 8) == 8",
+      "terra transmitter_interrupt_and_divisor: assert 0 == 8"
+     ]
+    },
+    {
+     "behavior": "Receiver bit sampling: majority vote / glitch filter determines the received data byte",
+     "solvers": [
+      "opus",
+      "terra"
+     ],
+     "count": 3,
+     "messages": [
+      "terra receiver_formats_and_majority: (0, 214)\nassert 0 == 22",
+      "opus test_rx_majority_and_abandon: read 0x0: got 0xf expected 0x86 (edge 344)\nassert 15 == 134",
+      "opus test_rx_glitch_filter: read 0x0: got 0xc6 expected 0x39 (edge 579)\nassert 198 == 57"
+     ]
+    },
+    {
+     "behavior": "IIR FIFO-enabled bits [7:6] reflected after FCR enable",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra fifo_controls_and_trigger: assert 1 == 193"
+     ]
+    },
+    {
+     "behavior": "RX data-available interrupt raised versus trigger level with a single byte in the FIFO",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra interrupts_timeout_and_priority: assert 196 == 193"
+     ]
+    },
+    {
+     "behavior": "Overrun error raises a receiver line status interrupt (IIR=0xC6)",
+     "solvers": [
+      "opus"
+     ],
+     "count": 1,
+     "messages": [
+      "opus test_overrun: read 0x8: got 0xc1 expected 0xc6 (edge 2746)\nassert 193 == 198"
+     ]
+    }
+   ],
+   "finished": "2026-11-11 02:31:06"
   },
   "gen_r2_opus": {
+   "seed": "gen_r2_opus",
    "round": 2,
    "maker": "opus",
    "top": "gen_spiflash",
+   "pins": [
+    "sck_o",
+    "cs_n_o",
+    "mosi_o",
+    "miso_i"
+   ],
    "stage": "done",
+   "next_prompt": {
+    "kind": "too_easy",
+    "fill": {
+     "CAUGHT_PCT": "89"
+    }
+   },
    "gen_calls": [
     {
      "name": "001_gen_initial",
      "tag": "gen_initial",
-     "model": "claude-opus-5-5",
-     "start": "2026-11-10T04:50:04",
-     "minutes": 33.85,
+     "minutes": 28.85,
+     "input_tokens": 46,
+     "cache_read": 2594426,
+     "cache_write": 208454,
+     "output_tokens": 154377,
+     "num_turns": 36,
      "ok": true,
      "timed_out": false,
-     "input_tokens": 4256914,
-     "output_tokens": 181160,
-     "thinking_tokens": 147009,
-     "num_turns": 44,
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 3,
      "denials": 4,
-     "error": "",
-     "kind": "initial",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r2_opus/001_gen_initial"
+     "api_equiv_usd": 5.2742412000000005
     },
     {
      "name": "002_gen_disputes",
      "tag": "gen_disputes",
-     "model": "claude-opus-5-5",
-     "start": "2026-11-10T05:28:28",
-     "minutes": 6.57,
+     "minutes": 17.78,
+     "input_tokens": 18,
+     "cache_read": 288467,
+     "cache_write": 132954,
+     "output_tokens": 96545,
+     "num_turns": 12,
      "ok": true,
      "timed_out": false,
-     "input_tokens": 316928,
-     "output_tokens": 31036,
-     "thinking_tokens": 28319,
-     "num_turns": 12,
-     "denials": 2,
-     "error": "",
-     "kind": "disputes",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r2_opus/002_gen_disputes"
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 1,
+     "denials": 3,
+     "api_equiv_usd": 3.0522974000000005
+    },
+    {
+     "name": "003_gen_too_easy",
+     "tag": "gen_too_easy",
+     "minutes": 24.28,
+     "input_tokens": 46,
+     "cache_read": 2604569,
+     "cache_write": 191132,
+     "output_tokens": 115762,
+     "num_turns": 42,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 3,
+     "denials": 3,
+     "api_equiv_usd": 4.3653938000000005
+    },
+    {
+     "name": "004_gen_too_easy",
+     "tag": "gen_too_easy",
+     "minutes": 34.98,
+     "input_tokens": 60,
+     "cache_read": 3756999,
+     "cache_write": 223568,
+     "output_tokens": 159440,
+     "num_turns": 66,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 4,
+     "denials": 5,
+     "api_equiv_usd": 5.728983799999999
     }
    ],
    "versions": [
     {
+     "lines": 841,
+     "caught": 180,
+     "bug_tasks": 110,
+     "survivors": 9,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r2_opus/01_initial",
      "v": 1,
-     "lines": 905,
-     "made": 196,
-     "no_compile": 0,
-     "hang": 0,
-     "survived": 14,
-     "caught": 182,
-     "bugfix": 80,
-     "multibug": 30,
-     "pool": 110,
-     "total_tasks": 135,
-     "installed": "2026-11-10 05:26:28",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r2_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1326",
-       "n": 4,
-       "strict": 0.7,
-       "partial": 0.89375,
-       "scores": [
-        0.925,
-        0.95,
-        0.925,
-        0.0
-       ],
-       "partials": [
-        0.925,
-        0.95,
-        0.925,
-        0.775
-       ],
-       "statuses": {
-        "graded": 3,
-        "fails_golden": 1
-       },
-       "golden_fail": [
-        "gen_r2_opus#3"
-       ],
-       "golden_detail": true
-      }
-     ],
-     "from_call": "001_gen_initial"
+     "installed": "2026-11-11 03:13:24",
+     "made_by": "initial",
+     "probe_run": "results/gen/probe/gen_r2_opus_v1/testgen_openai-gpt-6.1-terra_20261111-0913",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r2_opus_v1/testgen_openai-gpt-6.1-terra_20261111-0913",
+      "n": 4,
+      "strict": [
+       0.0,
+       0.975,
+       0.0,
+       0.975
+      ],
+      "partial": [
+       0.0,
+       0.975,
+       0.95,
+       0.975
+      ],
+      "mean_strict": 0.4875,
+      "mean_partial": 0.725,
+      "fails_golden": 2,
+      "statuses": [
+       "fails_golden",
+       "graded",
+       "fails_golden",
+       "graded"
+      ]
+     }
     },
     {
+     "lines": 841,
+     "caught": 180,
+     "bug_tasks": 110,
+     "survivors": 9,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r2_opus/02_disputes",
      "v": 2,
-     "lines": 905,
-     "made": 196,
-     "no_compile": 0,
-     "hang": 0,
-     "survived": 14,
-     "caught": 182,
-     "bugfix": 80,
-     "multibug": 30,
-     "pool": 110,
-     "total_tasks": 135,
-     "installed": "2026-11-10 05:38:20",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r2_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1338",
-       "n": 4,
-       "strict": 0.45,
-       "partial": 0.6875,
-       "scores": [
-        0.9,
-        0.0,
-        0.0,
-        0.9
-       ],
-       "partials": [
-        0.9,
-        0.0,
-        0.95,
-        0.9
-       ],
-       "statuses": {
-        "graded": 2,
-        "fails_golden": 2
-       },
-       "golden_fail": [
-        "gen_r2_opus#2",
-        "gen_r2_opus#1"
-       ],
-       "golden_detail": true
-      }
-     ],
-     "from_call": "002_gen_disputes"
+     "installed": "2026-11-11 03:35:00",
+     "made_by": "disputes",
+     "probe_run": "results/gen/probe/gen_r2_opus_v2/testgen_openai-gpt-6.1-terra_20261111-0935",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r2_opus_v2/testgen_openai-gpt-6.1-terra_20261111-0935",
+      "n": 4,
+      "strict": [
+       1.0,
+       0.0,
+       1.0,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       0.95,
+       1.0,
+       1.0
+      ],
+      "mean_strict": 0.75,
+      "mean_partial": 0.9875,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "fails_golden",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    {
+     "lines": 947,
+     "caught": 183,
+     "bug_tasks": 110,
+     "survivors": 9,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r2_opus/03_too_easy",
+     "v": 3,
+     "installed": "2026-11-11 04:03:08",
+     "made_by": "too_easy",
+     "probe_run": "results/gen/probe/gen_r2_opus_v3/testgen_openai-gpt-6.1-terra_20261111-1003",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r2_opus_v3/testgen_openai-gpt-6.1-terra_20261111-1003",
+      "n": 4,
+      "strict": [
+       0.875,
+       0.875,
+       0.925,
+       0.875
+      ],
+      "partial": [
+       0.875,
+       0.875,
+       0.925,
+       0.875
+      ],
+      "mean_strict": 0.8875,
+      "mean_partial": 0.8875,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    {
+     "lines": 1191,
+     "caught": 180,
+     "bug_tasks": 110,
+     "survivors": 15,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r2_opus/04_too_easy",
+     "v": 4,
+     "installed": "2026-11-11 04:45:01",
+     "made_by": "too_easy",
+     "probe_run": "results/gen/probe/gen_r2_opus_v4/testgen_openai-gpt-6.1-terra_20261111-1045",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r2_opus_v4/testgen_openai-gpt-6.1-terra_20261111-1045",
+      "n": 4,
+      "strict": [
+       0.925,
+       0.85,
+       0.0,
+       0.0
+      ],
+      "partial": [
+       0.925,
+       0.85,
+       0.825,
+       0.15
+      ],
+      "mean_strict": 0.44375,
+      "mean_partial": 0.6875,
+      "fails_golden": 2,
+      "statuses": [
+       "graded",
+       "graded",
+       "fails_golden",
+       "fails_golden"
+      ]
+     }
     }
    ],
-   "gate_retries_phase": 0,
+   "gate_retries_ep": 0,
    "gate_retries_total": 0,
    "disputes_used": 1,
-   "too_easy_used": 0,
+   "too_easy_used": 2,
    "final": {
     "terra": {
-     "dir": "results/gen/final/gen_r2_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1342",
-     "done": true,
-     "golden_detail": true,
-     "n": 8,
-     "strict": 0.575,
-     "partial": 0.88125,
-     "scores": [
-      0.0,
-      0.925,
-      0.95,
-      0.9,
-      0.0,
-      0.925,
-      0.9,
-      0.0
-     ],
-     "partials": [
-      0.7,
-      0.925,
-      0.95,
-      0.9,
-      0.825,
-      0.925,
-      0.9,
-      0.925
-     ],
-     "statuses": {
-      "fails_golden": 3,
-      "graded": 5
-     },
-     "golden_fail": [
-      "gen_r2_opus#2",
-      "gen_r2_opus#4",
-      "gen_r2_opus#5"
-     ]
-    },
-    "opus": {
-     "dir": "results/gen/final/gen_r2_opus/opus/testgen_claude-code-claude-opus-5-5_20261110-0542",
-     "done": true,
-     "golden_detail": true,
-     "n": 8,
-     "strict": 0.60625,
-     "partial": 0.975,
-     "scores": [
-      0.0,
-      0.975,
-      0.975,
-      0.0,
-      0.975,
-      0.0,
-      0.95,
-      0.975
-     ],
-     "partials": [
-      0.975,
-      0.975,
-      0.975,
-      0.975,
-      0.975,
-      1.0,
-      0.95,
-      0.975
-     ],
-     "statuses": {
-      "fails_golden": 3,
-      "graded": 5
-     },
-     "golden_fail": [
-      "gen_r2_opus#2",
-      "gen_r2_opus#5",
-      "gen_r2_opus#0"
-     ]
+     "run_dir": "results/gen/final/gen_r2_opus/terra/testgen_openai-gpt-6.1-terra_20261111-1049",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r2_opus/terra/testgen_openai-gpt-6.1-terra_20261111-1049",
+      "n": 8,
+      "strict": [
+       0.825,
+       0.875,
+       0.825,
+       0.925,
+       0.9,
+       0.9,
+       0.0,
+       0.95
+      ],
+      "partial": [
+       0.825,
+       0.875,
+       0.825,
+       0.925,
+       0.9,
+       0.9,
+       0.9,
+       0.95
+      ],
+      "mean_strict": 0.775,
+      "mean_partial": 0.8875,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "fails_golden",
+       "graded"
+      ]
+     }
     },
     "fable": {
-     "dir": "results/gen/final/gen_r2_opus/fable/testgen_claude-code-claude-fable-5-2_20261110-0542",
-     "done": true,
-     "golden_detail": true,
-     "n": 8,
-     "strict": 0.603125,
-     "partial": 0.90625,
-     "scores": [
-      0.975,
-      0.0,
-      0.0,
-      0.0,
-      0.975,
-      0.975,
-      0.975,
-      0.925
-     ],
-     "partials": [
-      0.975,
-      0.975,
-      0.975,
-      0.475,
-      0.975,
-      0.975,
-      0.975,
-      0.925
-     ],
-     "statuses": {
-      "graded": 5,
-      "fails_golden": 3
-     },
-     "golden_fail": [
-      "gen_r2_opus#1",
-      "gen_r2_opus#5",
-      "gen_r2_opus#6"
-     ]
+     "run_dir": "results/gen/final/gen_r2_opus/testgen_claude-claude-fable-5-2_20261111-044907",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r2_opus/testgen_claude-claude-fable-5-2_20261111-044907",
+      "n": 8,
+      "strict": [
+       0.975,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.975,
+       1.0,
+       1.0
+      ],
+      "partial": [
+       0.975,
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       0.975,
+       1.0,
+       1.0
+      ],
+      "mean_strict": 0.61875,
+      "mean_partial": 0.74375,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "fails_golden",
+       "no_answer",
+       "no_answer",
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    "opus": {
+     "run_dir": "results/gen/final/gen_r2_opus/testgen_claude-claude-opus-5-5_20261111-044907",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r2_opus/testgen_claude-claude-opus-5-5_20261111-044907",
+      "n": 8,
+      "strict": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.975,
+       0.975,
+       0.0
+      ],
+      "partial": [
+       0.95,
+       0.0,
+       0.9,
+       0.9,
+       0.95,
+       0.975,
+       0.975,
+       0.2
+      ],
+      "mean_strict": 0.24375,
+      "mean_partial": 0.73125,
+      "fails_golden": 5,
+      "statuses": [
+       "fails_golden",
+       "rejected",
+       "fails_golden",
+       "fails_golden",
+       "fails_golden",
+       "graded",
+       "graded",
+       "fails_golden"
+      ]
+     }
     }
    },
    "notes": [],
-   "crashes": 0,
-   "next_prompt": {
-    "kind": "disputes",
-    "file": "experiments/gen_designs/calls/gen_r2_opus/next_prompt_02_disputes.txt"
-   },
-   "step_failures": {
+   "fails": {
+    "gen": 0,
     "gate": 0,
     "install": 0,
     "probe": 0,
     "final": 0
    },
-   "last_gate": "RESULT: PASS (182 caught bugs, 110 bug tasks, 115s)",
-   "spec_error_groups": [
+   "last_init": {
+    "model": "claude-opus-5-5",
+    "tools": [
+     "Bash",
+     "Edit",
+     "Read",
+     "Write"
+    ],
+    "mcp_servers": [],
+    "permissionMode": "dontAsk",
+    "apiKeySource": "none",
+    "slash_commands": [],
+    "skills": [],
+    "memory_paths": null,
+    "plugins": [
+     "cc-plugin-agents-md",
+     "cc-plugin-telemetry",
+     "cc-plugin-privacy",
+     "cc-plugin-plugin-authoring"
+    ]
+   },
+   "snap_count": 4,
+   "last_snapshot": "experiments/gen_designs/snapshots/gen_r2_opus/04_too_easy",
+   "gate_runs": 4,
+   "pending_gate": {
+    "lines": 1191,
+    "caught": 180,
+    "bug_tasks": 110,
+    "survivors": 15,
+    "snapshot": "experiments/gen_designs/snapshots/gen_r2_opus/04_too_easy"
+   },
+   "spec_errors": [
     {
-     "behavior": "INTSTAT.ERR (\"Interrupts and errors\") reads as the OR of the ERRSRC bits. An RXDATA read transfer while the RX FIFO is empty sets ERRSRC.RXUNF, so ERR (and IRQ when INTEN.ERR = 1) is 1 after such a read.",
-     "items": [
-      {
-       "solver": "terra",
-       "suite": "gen_r2_opus#2",
-       "test": "registers_and_errors",
-       "message": "AssertionError: assert 1 == 0 | +  where 1 = int(Logic('1')) | +    where Logic('1') = LogicObject(gen_spiflash.IRQ).value | +      where LogicObject(gen_spiflash.IRQ) = HierarchyObject(gen_spiflash with definition gen_spiflash).IRQ",
-       "id": "terra.2.0"
-      },
-      {
-       "solver": "fable",
-       "suite": "gen_r2_opus#5",
-       "test": "test_reset_and_registers",
-       "message": "AssertionError: reset value at 0x30: got 0x2 expected 0x0 | assert 2 == 0",
-       "id": "fable.5.0"
-      }
+     "behavior": "INTSTAT bit 4 (0x10) unexpectedly set after an abort",
+     "solvers": [
+      "fable",
+      "opus"
+     ],
+     "count": 4,
+     "messages": [
+      "fable t18_abort_samples: reg 0x34: got 0x1a exp 0xa\nassert 26 == 10",
+      "fable t19_abort_late_sample: reg 0x34: got 0x19 exp 0x9\nassert 25 == 9",
+      "fable t20_abort_hold_pending_misc: reg 0x34: got 0x1a exp 0xa\nassert 26 == 10",
+      "opus t19d_abort_cancel_sample: assert (65536 == 65536 and 26 == 10)"
+     ]
+    },
+    {
+     "behavior": "INTSTAT bit 1 (0x02) unexpectedly set after a watchdog timeout or stall abort",
+     "solvers": [
+      "opus"
+     ],
+     "count": 8,
+     "messages": [
+      "opus test_stall_watchdog: assert 14 == 12",
+      "opus test_abort_cases: assert 10 == 8",
+      "opus test_watchdog_exact: assert 15 == 13",
+      "opus test_watchdog_timebase_discard: assert 14 == 12",
+      "opus test_stall_abort: assert 10 == 8",
+      "opus test_abort_bits: assert 10 == 8"
+     ]
+    },
+    {
+     "behavior": "INTSTAT bit 0 still set after queued command completion",
+     "solvers": [
+      "opus"
+     ],
+     "count": 1,
+     "messages": [
+      "opus test_queue: assert (11 & 5) == 0"
+     ]
+    },
+    {
+     "behavior": "SCK falling-edge timing is one tick later than the testbench expects (access start latency)",
+     "solvers": [
+      "opus"
+     ],
+     "count": 17,
+     "messages": [
+      "opus test_reg_rw: to_fall(42) too late (time 431)\nassert 43 <= 42",
+      "opus test_mode3_sck: to_fall(47) too late (time 476)\nassert 48 <= 47",
+      "opus test_simple_cmd: to_fall(52) too late (time 531)\nassert 53 <= 52",
+      "opus test_write_cmd: to_fall(57) too late (time 576)\nassert 58 <= 57",
+      "opus test_div_change_mode_capture: to_fall(62) too late (time 631)\nassert 63 <= 62",
+      "opus test_read_cmd: to_fall(67) too late (time 676)\nassert 68 <= 67"
+     ]
+    },
+    {
+     "behavior": "Poll status-read falling-edge timing doesn't match the predicted timebase tick schedule",
+     "solvers": [
+      "fable"
+     ],
+     "count": 1,
+     "messages": [
+      "fable t14_poll_timebase: list index out of range"
+     ]
+    },
+    {
+     "behavior": "Expected SPI transaction never captured after register-triggered or FIFO command",
+     "solvers": [
+      "opus"
+     ],
+     "count": 2,
+     "messages": [
+      "opus test_register_access: list index out of range",
+      "opus test_fifo_watermarks: list index out of range"
+     ]
+    },
+    {
+     "behavior": "Address auto-increment transfer length (data bytes not clocked out)",
+     "solvers": [
+      "opus"
+     ],
+     "count": 1,
+     "messages": [
+      "opus test_address_autoinc: assert 16 == (8 + (262 * 8))\n +  where 16 = len([0, 0, 0, 0, 0, 1, ...])"
+     ]
+    },
+    {
+     "behavior": "TXST start-level transaction start time",
+     "solvers": [
+      "opus"
+     ],
+     "count": 1,
+     "messages": [
+      "opus test_txst_start_level: assert 459 == (617 + 1)"
+     ]
+    },
+    {
+     "behavior": "Write-enable queued command produces one fewer transaction than expected",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra write_enable_queue_and_address: [(15, 84), (88, 349)]\nassert 2 == 3\n +  where 2 = len([(15, 84), (88, 349)])"
      ]
     }
-   ]
+   ],
+   "finished": "2026-11-11 07:42:42"
   },
   "gen_r2_fable": {
+   "seed": "gen_r2_fable",
    "round": 2,
    "maker": "fable",
    "top": "gen_spiflash",
+   "pins": [
+    "sck_o",
+    "cs_n_o",
+    "mosi_o",
+    "miso_i"
+   ],
    "stage": "done",
+   "next_prompt": {
+    "kind": "too_easy",
+    "fill": {
+     "CAUGHT_PCT": "96"
+    }
+   },
    "gen_calls": [
     {
      "name": "001_gen_initial",
      "tag": "gen_initial",
-     "model": "claude-fable-5-2",
-     "start": "2026-11-10T04:50:04",
-     "minutes": 90.01,
-     "ok": false,
-     "timed_out": true,
-     "input_tokens": 0,
-     "output_tokens": 0,
-     "thinking_tokens": 0,
-     "num_turns": null,
-     "denials": 0,
-     "error": "timed out; [claude-code:unrecognized_model] {\"model\":\"claude-fable-5-2\",\"query_source\":\"sdk\"}",
-     "kind": "initial",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r2_fable/001_gen_initial"
-    },
-    {
-     "name": "002_gen_gates",
-     "tag": "gen_gates",
-     "model": "claude-fable-5-2",
-     "start": "2026-11-10T06:57:49",
-     "minutes": 62.38,
+     "minutes": 79.47,
+     "input_tokens": 96,
+     "cache_read": 9512860,
+     "cache_write": 323634,
+     "output_tokens": 241172,
+     "num_turns": 79,
      "ok": true,
      "timed_out": false,
-     "input_tokens": 9956770,
-     "output_tokens": 210958,
-     "thinking_tokens": 129912,
-     "num_turns": 125,
-     "denials": 6,
-     "error": "",
-     "kind": "gates",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r2_fable/002_gen_gates"
-    },
-    {
-     "name": "003_gen_disputes",
-     "tag": "gen_disputes",
-     "model": "claude-fable-5-2",
-     "start": "2026-11-10T08:14:28",
-     "minutes": 28.92,
-     "ok": true,
-     "timed_out": false,
-     "input_tokens": 1400153,
-     "output_tokens": 103080,
-     "thinking_tokens": 98929,
-     "num_turns": 21,
-     "denials": 4,
-     "error": "",
-     "kind": "disputes",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r2_fable/003_gen_disputes"
-    }
-   ],
-   "versions": [
-    {
-     "v": 1,
-     "lines": 1336,
-     "made": 193,
-     "no_compile": 1,
-     "hang": 1,
-     "survived": 9,
-     "caught": 182,
-     "bugfix": 80,
-     "multibug": 30,
-     "pool": 110,
-     "total_tasks": 135,
-     "installed": "2026-11-10 08:12:27",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r2_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1612",
-       "n": 4,
-       "strict": 0.4875,
-       "partial": 0.94375,
-       "scores": [
-        0.0,
-        0.975,
-        0.0,
-        0.975
-       ],
-       "partials": [
-        0.875,
-        0.975,
-        0.95,
-        0.975
-       ],
-       "statuses": {
-        "fails_golden": 2,
-        "graded": 2
-       },
-       "golden_fail": [
-        "gen_r2_fable#0",
-        "gen_r2_fable#3"
-       ],
-       "golden_detail": true
-      }
+     "models": [
+      "claude-fable-5-2"
      ],
-     "from_call": "002_gen_gates"
-    },
-    {
-     "v": 2,
-     "lines": 1336,
-     "made": 193,
-     "no_compile": 1,
-     "hang": 1,
-     "survived": 9,
-     "caught": 182,
-     "bugfix": 80,
-     "multibug": 30,
-     "pool": 110,
-     "total_tasks": 135,
-     "installed": "2026-11-10 08:53:31",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r2_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261110-1653",
-       "n": 4,
-       "strict": 0.0,
-       "partial": 0.7124999999999999,
-       "scores": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
-       ],
-       "partials": [
-        0.95,
-        0.95,
-        0.0,
-        0.95
-       ],
-       "statuses": {
-        "fails_golden": 4
-       },
-       "golden_fail": [
-        "gen_r2_fable#0",
-        "gen_r2_fable#3",
-        "gen_r2_fable#2",
-        "gen_r2_fable#1"
-       ],
-       "golden_detail": true
-      }
-     ],
-     "from_call": "003_gen_disputes"
-    }
-   ],
-   "gate_retries_phase": 0,
-   "gate_retries_total": 1,
-   "disputes_used": 1,
-   "too_easy_used": 0,
-   "final": {
-    "terra": {
-     "dir": "results/gen/final/gen_r2_fable/terra/testgen_openai-gpt-6.1-terra_20261110-1655",
-     "done": true,
-     "golden_detail": true,
-     "n": 8,
-     "strict": 0.6125,
-     "partial": 0.73125,
-     "scores": [
-      0.0,
-      0.975,
-      0.975,
-      0.975,
-      0.0,
-      0.975,
-      1.0,
-      0.0
-     ],
-     "partials": [
-      0.95,
-      0.975,
-      0.975,
-      0.975,
-      0.0,
-      0.975,
-      1.0,
-      0.0
-     ],
-     "statuses": {
-      "fails_golden": 3,
-      "graded": 5
-     },
-     "golden_fail": [
-      "gen_r2_fable#0",
-      "gen_r2_fable#6",
-      "gen_r2_fable#5"
-     ]
-    },
-    "opus": {
-     "dir": "results/gen/final/gen_r2_fable/opus/testgen_claude-code-claude-opus-5-5_20261110-0855",
-     "done": true,
-     "golden_detail": true,
-     "n": 8,
-     "strict": 0.875,
-     "partial": 1.0,
-     "scores": [
-      1.0,
-      1.0,
-      0.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "partials": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "statuses": {
-      "graded": 7,
-      "fails_golden": 1
-     },
-     "golden_fail": [
-      "gen_r2_fable#5"
-     ]
-    },
-    "fable": {
-     "dir": "results/gen/final/gen_r2_fable/fable/testgen_claude-code-claude-fable-5-2_20261110-0855",
-     "done": true,
-     "golden_detail": true,
-     "n": 8,
-     "strict": 0.875,
-     "partial": 1.0,
-     "scores": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      0.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "partials": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "statuses": {
-      "graded": 7,
-      "fails_golden": 1
-     },
-     "golden_fail": [
-      "gen_r2_fable#7"
-     ]
-    }
-   },
-   "notes": [],
-   "crashes": 0,
-   "next_prompt": {
-    "kind": "disputes",
-    "file": "experiments/gen_designs/calls/gen_r2_fable/next_prompt_03_disputes.txt"
-   },
-   "step_failures": {
-    "gate": 0,
-    "install": 0,
-    "probe": 0,
-    "final": 0
-   },
-   "last_gate": "RESULT: PASS (182 caught bugs, 110 bug tasks, 307s)",
-   "spec_error_groups": [
-    {
-     "behavior": "Abort and the Sequencer rules: ABORTP should move the engine to HOLD and end the operation ABORTED, but the implementation does not reach HOLD or end the operation as specified.",
-     "items": [
-      {
-       "solver": "opus",
-       "suite": "gen_r2_fable#5",
-       "test": "test_abort",
-       "message": "AssertionError: abort in hold: edge 328 (cycle 17) STATE 2 exp 6 | assert ((83898915 >> 8) & 7) == 6",
-       "id": "opus.5.0"
-      },
-      {
-       "solver": "fable",
-       "suite": "gen_r2_fable#7",
-       "test": "test_abort",
-       "message": "AssertionError: operation did not end | assert 2 == 0 | +  where 2 = <test_dut.Model object at 0xffffa37ebce0>.seq | +    where <test_dut.Model object at 0xffffa37ebce0> = <test_dut.Env object at 0xffffa37ebcb0>.m",
-       "id": "fable.7.0"
-      }
-     ]
-    },
-    {
-     "behavior": "Status polling (Poll sequence, PWAIT/TEXP timeout): a polling operation should end DONE or TIMEOUT at the specified edge, but in the implementation it ends at a different time or not at all.",
-     "items": [
-      {
-       "solver": "terra",
-       "suite": "gen_r2_fable#6",
-       "test": "polling",
-       "message": "AssertionError: poll operation did not finish | assert False",
-       "id": "terra.6.4"
-      },
-      {
-       "solver": "opus",
-       "suite": "gen_r2_fable#5",
-       "test": "test_poll_timeouts",
-       "message": "AssertionError: timeout pwait: trace too short | assert (54 + 3) < 57 | +  where 57 = len([(1, 0, 0, 0, -1, 0), (1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 4, 83886080), (1, 0, 0, 0, 52, 15), (1, 0, 0, 0, 52, 15), ...])",
-       "id": "opus.5.1"
-      }
-     ]
-    }
-   ]
-  },
-  "gen_r3_opus": {
-   "round": 3,
-   "maker": "opus",
-   "top": "gen_timer",
-   "stage": "done",
-   "gen_calls": [
-    {
-     "name": "002_gen_initial",
-     "tag": "gen_initial",
-     "model": "claude-opus-5-5",
-     "start": "2026-11-10T10:26:23",
-     "minutes": 30.76,
-     "ok": true,
-     "timed_out": false,
-     "input_tokens": 3495731,
-     "output_tokens": 146852,
-     "thinking_tokens": 114490,
-     "num_turns": 42,
-     "denials": 6,
-     "error": "",
-     "kind": "initial",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r3_opus/002_gen_initial"
-    }
-   ],
-   "versions": [
-    {
-     "v": 1,
-     "lines": 810,
-     "made": 182,
-     "no_compile": 0,
-     "hang": 1,
-     "survived": 4,
-     "caught": 177,
-     "bugfix": 77,
-     "multibug": 30,
-     "pool": 107,
-     "total_tasks": 131,
-     "installed": "2026-11-10 11:10:06",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r3_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1910",
-       "n": 4,
-       "strict": 0.7375,
-       "partial": 0.7375,
-       "scores": [
-        0.0,
-        0.975,
-        0.975,
-        1.0
-       ],
-       "partials": [
-        0.0,
-        0.975,
-        0.975,
-        1.0
-       ],
-       "statuses": {
-        "fails_golden": 1,
-        "graded": 3
-       },
-       "golden_fail": [],
-       "golden_detail": false
-      }
-     ],
-     "from_call": "002_gen_initial"
-    }
-   ],
-   "gate_retries_phase": 0,
-   "gate_retries_total": 0,
-   "disputes_used": 0,
-   "too_easy_used": 0,
-   "final": {
-    "terra": {
-     "dir": "results/gen/final/gen_r3_opus/terra/testgen_openai-gpt-6.1-terra_20261110-1912",
-     "done": true,
-     "golden_detail": true,
-     "n": 8,
-     "strict": 0.871875,
-     "partial": 0.871875,
-     "scores": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      0.0,
-      1.0,
-      0.975
-     ],
-     "partials": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      0.0,
-      1.0,
-      0.975
-     ],
-     "statuses": {
-      "graded": 7,
-      "fails_golden": 1
-     },
-     "golden_fail": [
-      "gen_r3_opus#7"
-     ]
-    },
-    "opus": {
-     "dir": "results/gen/final/gen_r3_opus/opus/testgen_claude-code-claude-opus-5-5_20261110-1112",
-     "done": true,
-     "golden_detail": false,
-     "n": 8,
-     "strict": 0.996875,
-     "partial": 0.996875,
-     "scores": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      0.975,
-      1.0,
-      1.0
-     ],
-     "partials": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      0.975,
-      1.0,
-      1.0
-     ],
-     "statuses": {
-      "graded": 8
-     },
-     "golden_fail": []
-    },
-    "fable": {
-     "dir": "results/gen/final/gen_r3_opus/fable/testgen_claude-code-claude-fable-5-2_20261110-1112",
-     "done": true,
-     "golden_detail": false,
-     "n": 8,
-     "strict": 0.875,
-     "partial": 0.875,
-     "scores": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      0.0,
-      1.0
-     ],
-     "partials": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      0.0,
-      1.0
-     ],
-     "statuses": {
-      "graded": 7,
-      "fails_golden": 1
-     },
-     "golden_fail": []
-    }
-   },
-   "notes": [],
-   "crashes": 0,
-   "next_prompt": {
-    "kind": "initial",
-    "file": "experiments/gen_designs/calls/gen_r3_opus/next_prompt_01_initial.txt"
-   },
-   "step_failures": {
-    "gate": 0,
-    "install": 0,
-    "probe": 0,
-    "final": 0
-   },
-   "last_gate": "RESULT: PASS (177 caught bugs, 107 bug tasks, 373s)",
-   "spec_error_groups": []
-  },
-  "gen_r3_fable": {
-   "round": 3,
-   "maker": "fable",
-   "top": "gen_timer",
-   "stage": "install",
-   "gen_calls": [
-    {
-     "name": "002_gen_initial",
-     "tag": "gen_initial",
-     "model": "claude-fable-5-2",
-     "start": "2026-11-10T10:26:23",
-     "minutes": 83.65,
-     "ok": true,
-     "timed_out": false,
-     "input_tokens": 13371367,
-     "output_tokens": 281406,
-     "thinking_tokens": 162399,
-     "num_turns": 119,
+     "check_runs": 6,
      "denials": 8,
-     "error": "",
-     "kind": "initial",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/002_gen_initial"
+     "api_equiv_usd": 16.728363999999996
     },
     {
-     "name": "003_gen_disputes",
+     "name": "002_gen_disputes",
      "tag": "gen_disputes",
-     "model": "claude-fable-5-2",
-     "start": "2026-11-10T11:55:12",
-     "minutes": 46.12,
+     "minutes": 7.63,
+     "input_tokens": 18,
+     "cache_read": 278471,
+     "cache_write": 55022,
+     "output_tokens": 18906,
+     "num_turns": 18,
      "ok": true,
      "timed_out": false,
-     "input_tokens": 3668556,
-     "output_tokens": 177648,
-     "thinking_tokens": 126756,
-     "num_turns": 39,
-     "denials": 7,
-     "error": "",
-     "kind": "disputes",
-     "snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/003_gen_disputes"
+     "models": [
+      "claude-fable-5-2"
+     ],
+     "check_runs": 1,
+     "denials": 1,
+     "api_equiv_usd": 1.6924302
+    },
+    {
+     "name": "003_gen_too_easy",
+     "tag": "gen_too_easy",
+     "minutes": 64.69,
+     "input_tokens": 86,
+     "cache_read": 8899712,
+     "cache_write": 325383,
+     "output_tokens": 215147,
+     "num_turns": 133,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-fable-5-2"
+     ],
+     "check_runs": 6,
+     "denials": 4,
+     "api_equiv_usd": 15.592638400000002
     }
    ],
    "versions": [
     {
+     "lines": 1253,
+     "caught": 180,
+     "bug_tasks": 110,
+     "survivors": 7,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r2_fable/01_initial",
      "v": 1,
-     "lines": 1068,
-     "made": 184,
-     "no_compile": 1,
-     "hang": 0,
-     "survived": 9,
-     "caught": 174,
-     "bugfix": 78,
-     "multibug": 30,
-     "pool": 108,
-     "total_tasks": 133,
-     "installed": "2026-11-10 11:53:09",
-     "probes": [
-      {
-       "dir": "results/gen/probe/gen_r3_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261110-1953",
-       "n": 4,
-       "strict": 0.74375,
-       "partial": 0.74375,
-       "scores": [
-        0.975,
-        1.0,
-        0.0,
-        1.0
-       ],
-       "partials": [
-        0.975,
-        1.0,
-        0.0,
-        1.0
-       ],
-       "statuses": {
-        "graded": 3,
-        "fails_golden": 1
-       },
-       "golden_fail": [
-        "gen_r3_fable#1"
-       ],
-       "golden_detail": true
-      }
-     ],
-     "from_call": "002_gen_initial"
+     "installed": "2026-11-11 04:07:07",
+     "made_by": "initial",
+     "probe_run": "results/gen/probe/gen_r2_fable_v1/testgen_openai-gpt-6.1-terra_20261111-1007",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r2_fable_v1/testgen_openai-gpt-6.1-terra_20261111-1007",
+      "n": 4,
+      "strict": [
+       0.0,
+       1.0,
+       0.0,
+       0.9
+      ],
+      "partial": [
+       0.85,
+       1.0,
+       0.9,
+       0.9
+      ],
+      "mean_strict": 0.475,
+      "mean_partial": 0.9125,
+      "fails_golden": 2,
+      "statuses": [
+       "fails_golden",
+       "graded",
+       "fails_golden",
+       "graded"
+      ]
+     }
+    },
+    {
+     "lines": 1253,
+     "caught": 180,
+     "bug_tasks": 110,
+     "survivors": 7,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r2_fable/02_disputes",
+     "v": 2,
+     "installed": "2026-11-11 04:20:36",
+     "made_by": "disputes",
+     "probe_run": "results/gen/probe/gen_r2_fable_v2/testgen_openai-gpt-6.1-terra_20261111-1020",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r2_fable_v2/testgen_openai-gpt-6.1-terra_20261111-1020",
+      "n": 4,
+      "strict": [
+       1.0,
+       0.9,
+       0.975,
+       0.975
+      ],
+      "partial": [
+       1.0,
+       0.9,
+       0.975,
+       0.975
+      ],
+      "mean_strict": 0.9625,
+      "mean_partial": 0.9625,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    {
+     "lines": 1597,
+     "caught": 184,
+     "bug_tasks": 110,
+     "survivors": 7,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r2_fable/03_too_easy",
+     "v": 3,
+     "installed": "2026-11-11 05:30:12",
+     "made_by": "too_easy",
+     "probe_run": "results/gen/probe/gen_r2_fable_v3/testgen_openai-gpt-6.1-terra_20261111-1130",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r2_fable_v3/testgen_openai-gpt-6.1-terra_20261111-1130",
+      "n": 4,
+      "strict": [
+       0.925,
+       0.9,
+       0.875,
+       0.0
+      ],
+      "partial": [
+       0.925,
+       0.9,
+       0.875,
+       0.9
+      ],
+      "mean_strict": 0.675,
+      "mean_partial": 0.9,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "fails_golden"
+      ]
+     }
     }
    ],
-   "gate_retries_phase": 0,
+   "gate_retries_ep": 0,
    "gate_retries_total": 0,
    "disputes_used": 1,
-   "too_easy_used": 0,
-   "final": {},
-   "notes": [],
-   "crashes": 0,
-   "next_prompt": {
-    "kind": "disputes",
-    "file": "experiments/gen_designs/calls/gen_r3_fable/next_prompt_02_disputes.txt"
+   "too_easy_used": 1,
+   "final": {
+    "terra": {
+     "run_dir": "results/gen/final/gen_r2_fable/terra/testgen_openai-gpt-6.1-terra_20261111-1132",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r2_fable/terra/testgen_openai-gpt-6.1-terra_20261111-1132",
+      "n": 8,
+      "strict": [
+       0.0,
+       0.0,
+       0.925,
+       0.0,
+       0.0,
+       0.925,
+       0.0,
+       0.9
+      ],
+      "partial": [
+       0.875,
+       0.8,
+       0.925,
+       0.775,
+       0.875,
+       0.925,
+       0.875,
+       0.9
+      ],
+      "mean_strict": 0.34375,
+      "mean_partial": 0.86875,
+      "fails_golden": 5,
+      "statuses": [
+       "fails_golden",
+       "fails_golden",
+       "graded",
+       "fails_golden",
+       "fails_golden",
+       "graded",
+       "fails_golden",
+       "graded"
+      ]
+     }
+    },
+    "fable": {
+     "run_dir": "results/gen/final/gen_r2_fable/testgen_claude-claude-fable-5-2_20261111-053207",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r2_fable/testgen_claude-claude-fable-5-2_20261111-053207",
+      "n": 8,
+      "strict": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mean_strict": 1.0,
+      "mean_partial": 1.0,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    "opus": {
+     "run_dir": "results/gen/final/gen_r2_fable/testgen_claude-claude-opus-5-5_20261111-053207",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r2_fable/testgen_claude-claude-opus-5-5_20261111-053207",
+      "n": 8,
+      "strict": [
+       1.0,
+       0.975,
+       1.0,
+       0.925,
+       0.975,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       0.975,
+       1.0,
+       0.925,
+       0.975,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mean_strict": 0.984375,
+      "mean_partial": 0.984375,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    }
    },
-   "step_failures": {
+   "notes": [],
+   "fails": {
+    "gen": 0,
     "gate": 0,
     "install": 0,
     "probe": 0
    },
-   "last_gate": "RESULT: PASS (174 caught bugs, 108 bug tasks, 87s)"
+   "last_init": {
+    "model": "claude-fable-5-2",
+    "tools": [
+     "Bash",
+     "Edit",
+     "Read",
+     "Write"
+    ],
+    "mcp_servers": [],
+    "permissionMode": "dontAsk",
+    "apiKeySource": "none",
+    "slash_commands": [],
+    "skills": [],
+    "memory_paths": null,
+    "plugins": [
+     "cc-plugin-agents-md",
+     "cc-plugin-telemetry",
+     "cc-plugin-privacy",
+     "cc-plugin-plugin-authoring"
+    ]
+   },
+   "snap_count": 3,
+   "last_snapshot": "experiments/gen_designs/snapshots/gen_r2_fable/03_too_easy",
+   "gate_runs": 3,
+   "pending_gate": {
+    "lines": 1597,
+    "caught": 184,
+    "bug_tasks": 110,
+    "survivors": 7,
+    "snapshot": "experiments/gen_designs/snapshots/gen_r2_fable/03_too_easy"
+   },
+   "spec_errors": [
+    {
+     "behavior": "Auxiliary-frame/polling event count (number of completion events or interrupts raised during status polling)",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra auxiliary_frames_and_polling: assert 1 == 4"
+     ]
+    },
+    {
+     "behavior": "Receive FIFO data contents and ordering after command frames (RXDATA value)",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra command_frames_and_receive_fifo: assert 44 == 150"
+     ]
+    },
+    {
+     "behavior": "Register reset or readback value of error/status/interrupt register (reads 4, expected 0)",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra registers_errors_and_interrupts: assert 4 == 0"
+     ]
+    },
+    {
+     "behavior": "REMAIN byte counter value after a receive stall and resume",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra receive_stall_and_resume: assert 1 == 2"
+     ]
+    },
+    {
+     "behavior": "SCK output idle level / clock polarity on sck_o",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra registers_and_interrupts: assert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(gen_spiflash.sck_o).value\n +      where LogicObject(gen_spiflash.sck_o) = HierarchyObject(gen_spiflash with definition "
+     ]
+    },
+    {
+     "behavior": "Frame start/phase detection on the bus during stall, rejection, abort and disable sequences",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra stalls_rejection_abort_and_disable: assert None is not None"
+     ]
+    },
+    {
+     "behavior": "Readback of register 0x20 (sample delay/mode config) after mode changes (reads 1, expected 0)",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra sample_delay_and_modes: assert 1 == 0"
+     ]
+    }
+   ],
+   "finished": "2026-11-11 07:47:17"
+  },
+  "gen_r3_opus": {
+   "seed": "gen_r3_opus",
+   "round": 3,
+   "maker": "opus",
+   "top": "gen_timer",
+   "pins": [
+    "cap_i",
+    "pwm_o"
+   ],
+   "stage": "done",
+   "next_prompt": {
+    "kind": "too_easy",
+    "fill": {
+     "CAUGHT_PCT": "99"
+    }
+   },
+   "gen_calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "minutes": 24.35,
+     "input_tokens": 40,
+     "cache_read": 2000468,
+     "cache_write": 187102,
+     "output_tokens": 137758,
+     "num_turns": 28,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 2,
+     "denials": 5,
+     "api_equiv_usd": 4.652229599999999
+    },
+    {
+     "name": "002_gen_too_easy",
+     "tag": "gen_too_easy",
+     "minutes": 24.64,
+     "input_tokens": 54,
+     "cache_read": 3005231,
+     "cache_write": 187238,
+     "output_tokens": 117457,
+     "num_turns": 40,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 3,
+     "denials": 5,
+     "api_equiv_usd": 4.448306200000001
+    },
+    {
+     "name": "003_gen_disputes",
+     "tag": "gen_disputes",
+     "minutes": 5.78,
+     "input_tokens": 18,
+     "cache_read": 310800,
+     "cache_write": 58461,
+     "output_tokens": 21206,
+     "num_turns": 13,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 1,
+     "denials": 1,
+     "api_equiv_usd": 0.95404
+    },
+    {
+     "name": "004_gen_too_easy",
+     "tag": "gen_too_easy",
+     "minutes": 19.46,
+     "input_tokens": 48,
+     "cache_read": 2598015,
+     "cache_write": 175396,
+     "output_tokens": 100120,
+     "num_turns": 41,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-opus-5-5"
+     ],
+     "check_runs": 2,
+     "denials": 1,
+     "api_equiv_usd": 3.925363
+    }
+   ],
+   "versions": [
+    {
+     "lines": 715,
+     "caught": 181,
+     "bug_tasks": 110,
+     "survivors": 5,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r3_opus/01_initial",
+     "v": 1,
+     "installed": "2026-11-12 20:20:44",
+     "made_by": "initial",
+     "probe_run": "results/gen/probe/gen_r3_opus_v1/testgen_openai-gpt-6.1-terra_20261113-0220",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r3_opus_v1/testgen_openai-gpt-6.1-terra_20261113-0220",
+      "n": 4,
+      "strict": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mean_strict": 1.0,
+      "mean_partial": 1.0,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    {
+     "lines": 1007,
+     "caught": 181,
+     "bug_tasks": 110,
+     "survivors": 6,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r3_opus/02_too_easy",
+     "v": 2,
+     "installed": "2026-11-12 20:49:10",
+     "made_by": "too_easy",
+     "probe_run": "results/gen/probe/gen_r3_opus_v2/testgen_openai-gpt-6.1-terra_20261113-0249",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r3_opus_v2/testgen_openai-gpt-6.1-terra_20261113-0249",
+      "n": 4,
+      "strict": [
+       1.0,
+       0.0,
+       1.0,
+       0.975
+      ],
+      "partial": [
+       1.0,
+       0.0,
+       1.0,
+       0.975
+      ],
+      "mean_strict": 0.74375,
+      "mean_partial": 0.74375,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "fails_golden",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    {
+     "lines": 1007,
+     "caught": 181,
+     "bug_tasks": 110,
+     "survivors": 6,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r3_opus/03_disputes",
+     "v": 3,
+     "installed": "2026-11-12 20:58:28",
+     "made_by": "disputes",
+     "probe_run": "results/gen/probe/gen_r3_opus_v3/testgen_openai-gpt-6.1-terra_20261113-0258",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r3_opus_v3/testgen_openai-gpt-6.1-terra_20261113-0258",
+      "n": 4,
+      "strict": [
+       1.0,
+       0.975,
+       1.0,
+       0.975
+      ],
+      "partial": [
+       1.0,
+       0.975,
+       1.0,
+       0.975
+      ],
+      "mean_strict": 0.9875,
+      "mean_partial": 0.9875,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    {
+     "lines": 1350,
+     "caught": 182,
+     "bug_tasks": 110,
+     "survivors": 9,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r3_opus/04_too_easy",
+     "v": 4,
+     "installed": "2026-11-12 21:22:06",
+     "made_by": "too_easy",
+     "probe_run": "results/gen/probe/gen_r3_opus_v4/testgen_openai-gpt-6.1-terra_20261113-0322",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r3_opus_v4/testgen_openai-gpt-6.1-terra_20261113-0322",
+      "n": 4,
+      "strict": [
+       0.875,
+       0.925,
+       0.95,
+       0.8
+      ],
+      "partial": [
+       0.875,
+       0.925,
+       0.95,
+       0.8
+      ],
+      "mean_strict": 0.8875,
+      "mean_partial": 0.8875,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    }
+   ],
+   "gate_retries_ep": 0,
+   "gate_retries_total": 0,
+   "disputes_used": 1,
+   "too_easy_used": 2,
+   "final": {
+    "terra": {
+     "run_dir": "results/gen/final/gen_r3_opus/terra/testgen_openai-gpt-6.1-terra_20261113-0325",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r3_opus/terra/testgen_openai-gpt-6.1-terra_20261113-0325",
+      "n": 8,
+      "strict": [
+       0.0,
+       0.825,
+       0.0,
+       0.875,
+       0.0,
+       0.0,
+       0.875,
+       0.0
+      ],
+      "partial": [
+       0.0,
+       0.825,
+       0.75,
+       0.875,
+       0.75,
+       0.675,
+       0.875,
+       0.8
+      ],
+      "mean_strict": 0.321875,
+      "mean_partial": 0.69375,
+      "fails_golden": 4,
+      "statuses": [
+       "rejected",
+       "graded",
+       "fails_golden",
+       "graded",
+       "fails_golden",
+       "fails_golden",
+       "graded",
+       "fails_golden"
+      ]
+     }
+    },
+    "opus": {
+     "run_dir": "results/gen/final/gen_r3_opus/testgen_claude-claude-opus-5-5_20261112-212531",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r3_opus/testgen_claude-claude-opus-5-5_20261112-212531",
+      "n": 8,
+      "strict": [
+       1.0,
+       0.975,
+       0.975,
+       1.0,
+       1.0,
+       1.0,
+       0.0,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       0.975,
+       0.975,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mean_strict": 0.86875,
+      "mean_partial": 0.99375,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "fails_golden",
+       "graded"
+      ]
+     }
+    },
+    "fable": {
+     "run_dir": "results/gen/final/gen_r3_opus/testgen_claude-claude-fable-5-2_20261112-212531",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r3_opus/testgen_claude-claude-fable-5-2_20261112-212531",
+      "n": 8,
+      "strict": [
+       1.0,
+       1.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mean_strict": 0.875,
+      "mean_partial": 1.0,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "fails_golden",
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    }
+   },
+   "notes": [],
+   "fails": {
+    "gen": 0,
+    "gate": 0,
+    "install": 0,
+    "probe": 0,
+    "final": 0
+   },
+   "last_init": {
+    "model": "claude-opus-5-5",
+    "tools": [
+     "Bash",
+     "Edit",
+     "Read",
+     "Write"
+    ],
+    "mcp_servers": [],
+    "permissionMode": "dontAsk",
+    "apiKeySource": "none",
+    "slash_commands": [],
+    "skills": [],
+    "memory_paths": null,
+    "plugins": [
+     "cc-plugin-agents-md",
+     "cc-plugin-telemetry",
+     "cc-plugin-privacy",
+     "cc-plugin-plugin-authoring"
+    ]
+   },
+   "snap_count": 4,
+   "last_snapshot": "experiments/gen_designs/snapshots/gen_r3_opus/04_too_easy",
+   "gate_runs": 4,
+   "pending_gate": {
+    "lines": 1350,
+    "caught": 182,
+    "bug_tasks": 110,
+    "survivors": 9,
+    "snapshot": "experiments/gen_designs/snapshots/gen_r3_opus/04_too_easy"
+   },
+   "spec_errors": [
+    {
+     "behavior": "pwm_o output pin levels under output control / break (inactive/idle level of a channel output)",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra output_control_and_break: assert 2 == 3\n +  where 2 = int(LogicArray('0010', Range(3, 'downto', 0)))\n +    where LogicArray('0010', Range(3, 'downto', 0)) = PackedObject(gen_timer.pwm_o).value\n +      where PackedObject(gen_ti"
+     ]
+    },
+    {
+     "behavior": "Register 0x48 bit 13 (break/main-output-enable related flag) set/clear behavior",
+     "solvers": [
+      "terra"
+     ],
+     "count": 2,
+     "messages": [
+      "terra output_modes_preload_and_break: addr=48 actual=fe000 expected=0 mask=2000\nassert (1040384 & 8192) == (0 & 8192)",
+      "terra outputs_commutation_and_break: assert (380928 & 8192)"
+     ]
+    },
+    {
+     "behavior": "Writable bit mask of register 0x08 low 9 bits (bit 6 not writable/read back)",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra registers_and_events: assert (447 & 511) == 511"
+     ]
+    },
+    {
+     "behavior": "Value of register 0x24 (counter) during output-stage and random operation",
+     "solvers": [
+      "opus"
+     ],
+     "count": 2,
+     "messages": [
+      "opus test_output_stage: cycle 3567: PRDATA off 0x24 got 0x6 exp 0x9\nassert 6 == 9",
+      "opus test_chaos: cycle 1769: PRDATA off 0x24 got 0x4 exp 0x2\nassert 4 == 2"
+     ]
+    },
+    {
+     "behavior": "Register 0x24 (counter) value right after reset reads 0xFFFFFFFF instead of 0",
+     "solvers": [
+      "fable"
+     ],
+     "count": 6,
+     "messages": [
+      "fable test_capture_script: PRDATA addr 24 got ffffffff exp 00000000 cyc 982\nassert 4294967295 == 0",
+      "fable test_slave_script: PRDATA addr 24 got ffffffff exp 00000000 cyc 1152\nassert 4294967295 == 0",
+      "fable test_break_script: PRDATA addr 24 got ffffffff exp 00000000 cyc 436\nassert 4294967295 == 0",
+      "fable test_rand_slave: PRDATA addr 24 got ffffffff exp 00000000 cyc 1923\nassert 4294967295 == 0",
+      "fable test_rand_enc: PRDATA addr 24 got ffffffff exp 00000000 cyc 966\nassert 4294967295 == 0",
+      "fable test_rand_all: PRDATA addr 24 got ffffffff exp 00000000 cyc 1923\nassert 4294967295 == 0"
+     ]
+    }
+   ],
+   "finished": "2026-11-12 22:33:19"
+  },
+  "gen_r3_fable": {
+   "seed": "gen_r3_fable",
+   "round": 3,
+   "maker": "fable",
+   "top": "gen_timer",
+   "pins": [
+    "cap_i",
+    "pwm_o"
+   ],
+   "stage": "done",
+   "next_prompt": {
+    "kind": "too_easy",
+    "fill": {
+     "CAUGHT_PCT": "99"
+    }
+   },
+   "gen_calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "minutes": 80.17,
+     "input_tokens": 104,
+     "cache_read": 9421901,
+     "cache_write": 347487,
+     "output_tokens": 252681,
+     "num_turns": 136,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-fable-5-2"
+     ],
+     "check_runs": 15,
+     "denials": 9,
+     "api_equiv_usd": 17.5522442
+    },
+    {
+     "name": "002_gen_too_easy",
+     "tag": "gen_too_easy",
+     "minutes": 44.97,
+     "input_tokens": 66,
+     "cache_read": 5687633,
+     "cache_write": 290992,
+     "output_tokens": 179526,
+     "num_turns": 99,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-fable-5-2"
+     ],
+     "check_runs": 6,
+     "denials": 4,
+     "api_equiv_usd": 12.974966600000002
+    },
+    {
+     "name": "003_gen_disputes",
+     "tag": "gen_disputes",
+     "minutes": 17.86,
+     "input_tokens": 20,
+     "cache_read": 517096,
+     "cache_write": 132462,
+     "output_tokens": 83323,
+     "num_turns": 15,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-fable-5-2"
+     ],
+     "check_runs": 1,
+     "denials": 5,
+     "api_equiv_usd": 5.5558912
+    },
+    {
+     "name": "004_gen_too_easy",
+     "tag": "gen_too_easy",
+     "minutes": 44.02,
+     "input_tokens": 62,
+     "cache_read": 4946892,
+     "cache_write": 285280,
+     "output_tokens": 175310,
+     "num_turns": 47,
+     "ok": true,
+     "timed_out": false,
+     "models": [
+      "claude-fable-5-2"
+     ],
+     "check_runs": 4,
+     "denials": 5,
+     "api_equiv_usd": 12.566754399999999
+    }
+   ],
+   "versions": [
+    {
+     "lines": 1007,
+     "caught": 176,
+     "bug_tasks": 107,
+     "survivors": 2,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/01_initial",
+     "v": 1,
+     "installed": "2026-11-12 21:16:00",
+     "made_by": "initial",
+     "probe_run": "results/gen/probe/gen_r3_fable_v1/testgen_openai-gpt-6.1-terra_20261113-0316",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r3_fable_v1/testgen_openai-gpt-6.1-terra_20261113-0316",
+      "n": 4,
+      "strict": [
+       1.0,
+       0.975,
+       1.0,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       0.975,
+       1.0,
+       1.0
+      ],
+      "mean_strict": 0.99375,
+      "mean_partial": 0.99375,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    {
+     "lines": 1552,
+     "caught": 184,
+     "bug_tasks": 110,
+     "survivors": 1,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/02_too_easy",
+     "v": 2,
+     "installed": "2026-11-12 22:05:35",
+     "made_by": "too_easy",
+     "probe_run": "results/gen/probe/gen_r3_fable_v2/testgen_openai-gpt-6.1-terra_20261113-0405",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r3_fable_v2/testgen_openai-gpt-6.1-terra_20261113-0405",
+      "n": 4,
+      "strict": [
+       1.0,
+       0.0,
+       1.0,
+       0.975
+      ],
+      "partial": [
+       1.0,
+       0.0,
+       1.0,
+       0.975
+      ],
+      "mean_strict": 0.74375,
+      "mean_partial": 0.74375,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "fails_golden",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    {
+     "lines": 1552,
+     "caught": 184,
+     "bug_tasks": 110,
+     "survivors": 1,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/03_disputes",
+     "v": 3,
+     "installed": "2026-11-12 22:35:25",
+     "made_by": "disputes",
+     "probe_run": "results/gen/probe/gen_r3_fable_v3/testgen_openai-gpt-6.1-terra_20261113-0435",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r3_fable_v3/testgen_openai-gpt-6.1-terra_20261113-0435",
+      "n": 4,
+      "strict": [
+       1.0,
+       1.0,
+       0.975,
+       0.975
+      ],
+      "partial": [
+       1.0,
+       1.0,
+       0.975,
+       0.975
+      ],
+      "mean_strict": 0.9875,
+      "mean_partial": 0.9875,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    {
+     "lines": 1744,
+     "caught": 182,
+     "bug_tasks": 110,
+     "survivors": 4,
+     "snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/04_too_easy",
+     "v": 4,
+     "installed": "2026-11-12 23:24:24",
+     "made_by": "too_easy",
+     "probe_run": "results/gen/probe/gen_r3_fable_v4/testgen_openai-gpt-6.1-terra_20261113-0524",
+     "probe": {
+      "run_dir": "results/gen/probe/gen_r3_fable_v4/testgen_openai-gpt-6.1-terra_20261113-0524",
+      "n": 4,
+      "strict": [
+       0.8,
+       0.0,
+       0.825,
+       0.0
+      ],
+      "partial": [
+       0.8,
+       0.625,
+       0.825,
+       0.0
+      ],
+      "mean_strict": 0.40625,
+      "mean_partial": 0.5625,
+      "fails_golden": 2,
+      "statuses": [
+       "graded",
+       "fails_golden",
+       "graded",
+       "fails_golden"
+      ]
+     }
+    }
+   ],
+   "gate_retries_ep": 0,
+   "gate_retries_total": 0,
+   "disputes_used": 1,
+   "too_easy_used": 2,
+   "final": {
+    "terra": {
+     "run_dir": "results/gen/final/gen_r3_fable/terra/testgen_openai-gpt-6.1-terra_20261113-0526",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r3_fable/terra/testgen_openai-gpt-6.1-terra_20261113-0526",
+      "n": 8,
+      "strict": [
+       0.775,
+       0.0,
+       0.0,
+       0.925,
+       0.85,
+       0.85,
+       0.85,
+       0.9
+      ],
+      "partial": [
+       0.775,
+       0.85,
+       0.6,
+       0.925,
+       0.85,
+       0.85,
+       0.85,
+       0.9
+      ],
+      "mean_strict": 0.64375,
+      "mean_partial": 0.825,
+      "fails_golden": 2,
+      "statuses": [
+       "graded",
+       "fails_golden",
+       "fails_golden",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    },
+    "opus": {
+     "run_dir": "results/gen/final/gen_r3_fable/testgen_claude-claude-opus-5-5_20261112-232610",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r3_fable/testgen_claude-claude-opus-5-5_20261112-232610",
+      "n": 8,
+      "strict": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.0
+      ],
+      "partial": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.975
+      ],
+      "mean_strict": 0.875,
+      "mean_partial": 0.996875,
+      "fails_golden": 1,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "fails_golden"
+      ]
+     }
+    },
+    "fable": {
+     "run_dir": "results/gen/final/gen_r3_fable/testgen_claude-claude-fable-5-2_20261112-232610",
+     "grade": {
+      "run_dir": "results/gen/final/gen_r3_fable/testgen_claude-claude-fable-5-2_20261112-232610",
+      "n": 8,
+      "strict": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "partial": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mean_strict": 1.0,
+      "mean_partial": 1.0,
+      "fails_golden": 0,
+      "statuses": [
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded",
+       "graded"
+      ]
+     }
+    }
+   },
+   "notes": [],
+   "fails": {
+    "gen": 0,
+    "gate": 0,
+    "install": 0,
+    "probe": 0,
+    "final": 0
+   },
+   "last_init": {
+    "model": "claude-fable-5-2",
+    "tools": [
+     "Bash",
+     "Edit",
+     "Read",
+     "Write"
+    ],
+    "mcp_servers": [],
+    "permissionMode": "dontAsk",
+    "apiKeySource": "none",
+    "slash_commands": [],
+    "skills": [],
+    "memory_paths": null,
+    "plugins": [
+     "cc-plugin-agents-md",
+     "cc-plugin-telemetry",
+     "cc-plugin-privacy",
+     "cc-plugin-plugin-authoring"
+    ]
+   },
+   "snap_count": 4,
+   "last_snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/04_too_easy",
+   "gate_runs": 4,
+   "pending_gate": {
+    "lines": 1744,
+    "caught": 182,
+    "bug_tasks": 110,
+    "survivors": 4,
+    "snapshot": "experiments/gen_designs/snapshots/gen_r3_fable/04_too_easy"
+   },
+   "spec_errors": [
+    {
+     "behavior": "Readback value of register at 0x30 under register lock/write-protect rules",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra registers_and_locks: assert 372606 == 371582"
+     ]
+    },
+    {
+     "behavior": "Counter/prescaler status flags value at address 6 (expected cleared, got 0x10d)",
+     "solvers": [
+      "terra"
+     ],
+     "count": 1,
+     "messages": [
+      "terra counter_prescaler_flags_model: cycle 51 addr 6: got 10d expected 0\nassert 269 == 0"
+     ]
+    },
+    {
+     "behavior": "Break flag clear write uses a value wider than 32 bits (testbench PWDATA overflow)",
+     "solvers": [
+      "opus"
+     ],
+     "count": 1,
+     "messages": [
+      "opus test_break_clear: Int value (15449991407) out of range for assignment of 32-bit signal ('PWDATA')"
+     ]
+    }
+   ],
+   "finished": "2026-11-13 00:17:48"
   }
  },
- "started": "2026-11-10 00:26:21",
- "runner_pid": 82827,
- "running_pgids": {},
  "call_counter": {
-  "gen_r1_opus": 20,
-  "gen_r1_fable": 18,
+  "gen_r1_opus": 28,
+  "gen_r1_fable": 26,
+  "gen_r2_opus": 23,
   "gen_r2_fable": 20,
-  "gen_r2_opus": 19,
-  "gen_r3_fable": 3,
-  "gen_r3_opus": 18
+  "gen_r3_fable": 21,
+  "gen_r3_opus": 21
  },
- "terra_inflight": {},
- "terra_unrecorded": 0.0,
- "stopped": {
-  "at": "2026-11-10 12:43:20",
-  "reason": "signal 15"
- }
+ "limit_waits": 0,
+ "runner_pid": 16694,
+ "finished": "2026-11-13 00:17:51"
 }

@@ -1,0 +1,28 @@
+{
+  "task_id": "t_7fd5596263",
+  "task_type": "complete",
+  "label": "hole_submodule",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "submodule",
+    "lines": [
+      36,
+      51
+    ],
+    "removed": "\n    reg meta;\n    reg sync;\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            meta <= 1'b1;\n            sync <= 1'b1;\n        end else begin\n            meta <= d;\n            sync <= meta;\n        end\n    end\n\n    assign q = sync;\n\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

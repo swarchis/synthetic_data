@@ -1,0 +1,14 @@
+Bash: ls -la && cat check.sh
+Bash: cat TASK.md && cat meta.json && cat diff.json && ls -la examples references scratch
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Bash: ls -la /tmp/gf_8r4ov76h 2>&1 | head; ls -d /tmp/gf_* 2>/dev/null | head; cat /Users/Shared/rtl-gen-fresh/sandboxes/gen_r
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Read: /tmp/gf_8r4ov76h/test_dut.py
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/scratch/t.py
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/examples/spec.md
+Bash: which iverilog vvp verilator yosys python3 docker
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/examples/diff_format.md
+Bash: docker run --rm --network none rtl-env sh -c 'which iverilog vvp python3; python3 -c "import cocotb; print(cocotb.__vers
+Bash: ls /opt/homebrew/bin 2>/dev/null | grep -i -E "iverilog|vvp|verilator|yosys|ghdl" ; python3 -m pip list 2>/dev/null | gr
+Bash: python3 scratch/t.py
+Bash: ./check.sh

@@ -1,0 +1,22 @@
+[
+ {
+  "task_id": "gen_smoke#0",
+  "model": "claude:claude-opus-5-5",
+  "golden_failed": [
+   "test_fifo_overrun",
+   "test_div"
+  ],
+  "failures": [
+   {
+    "test": "test_fifo_overrun",
+    "message": "assert 33 == 97",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_78otzupz/test_dut.py\", line 770, in test_fifo_overrun\n    assert await tb.read(0x14) == 0x61\nAssertionError: assert 33 == 97"
+   },
+   {
+    "test": "test_div",
+    "message": "assert (96 & 64) == 0",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_78otzupz/test_dut.py\", line 987, in test_div\n    assert (await tb.read(0x14)) & 0x40 == 0\nAssertionError: assert (96 & 64) == 0"
+   }
+  ]
+ }
+]

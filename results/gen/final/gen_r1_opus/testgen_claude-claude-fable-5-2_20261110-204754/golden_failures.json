@@ -1,0 +1,16 @@
+[
+ {
+  "task_id": "gen_r1_opus#2",
+  "model": "claude:claude-fable-5-2",
+  "golden_failed": [
+   "t23_irq_rda"
+  ],
+  "failures": [
+   {
+    "test": "t23_irq_rda",
+    "message": ": reg 0x08 = 0xc2, expected 0xc1\nassert 194 == 193",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_g74rlumq/test_dut.py\", line 1451, in t23_irq_rda\n    await expect(dut, IIR, 0xC1)\n  File \"/tmp/gf_g74rlumq/test_dut.py\", line 72, in expect\n    assert got == val, f\"{tag}: reg 0x{addr:02x} = 0x{got:x}, expected 0x{val:x}\"\nAssertionError: : reg 0x08 = 0xc2, expected 0xc1\nassert 194 == 193"
+   }
+  ]
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "task_id": "gen_r1_fable#4",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "interrupts_timeout_and_priority"
+  ],
+  "failures": [
+   {
+    "test": "interrupts_timeout_and_priority",
+    "message": "assert 196 == 193",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_ei1f6jld/test_dut.py\", line 484, in interrupts_timeout_and_priority\n    assert await b.peek(8) == 0xc1  # only one byte, trigger remains 4\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: assert 196 == 193"
+   }
+  ]
+ },
+ {
+  "task_id": "gen_r1_fable#6",
+  "model": "openai:gpt-6.1-terra",
+  "golden_failed": [
+   "registers_and_reset",
+   "transmitter_formats_and_capture",
+   "fifo_transmit_and_break",
+   "receiver_formats_and_majority",
+   "receive_errors_fifo_and_overrun",
+   "fifo_controls_and_trigger",
+   "timeout_and_interrupt_priority",
+   "transmitter_interrupt_and_divisor"
+  ],
+  "failures": [
+   {
+    "test": "registers_and_reset",
+    "message": "assert 0 == (3056017793 & 7)",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_mqo6v5kp/test_dut.py\", line 144, in registers_and_reset\n    assert await b.peek(addr) == (value & mask)\nAssertionError: assert 0 == (3056017793 & 7)"
+   },
+   {
+    "test": "transmitter_formats_and_capture",
+    "message": "assert 0 == 33024",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_mqo6v5kp/test_dut.py\", line 211, in transmitter_formats_and_capture\n    assert await b.peek(0x18) == 0x8100\nAssertionError: assert 0 == 33024"
+   },
+   {
+    "test": "fifo_transmit_and_break",
+    "message": "assert 0 == 36864",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_mqo6v5kp/test_dut.py\", line 242, in fifo_transmit_and_break\n    assert await b.peek(0x18) == 0x9000\nAssertionError: assert 0 == 36864"
+   },
+   {
+    "test": "receiver_formats_and_majority",
+    "message": "(0, 214)\nassert 0 == 22",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_mqo6v5kp/test_dut.py\", line 297, in receiver_formats_and_majority\n    assert await b.peek(0x00) == expected, (lcr, data)\nAssertionError: (0, 214)\nassert 0 == 22"
+   },
+   {
+    "test": "receive_errors_fifo_and_overrun",
+    "message": "assert 0 == 3",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_mqo6v5kp/test_dut.py\", line 329, in receive_errors_fifo_and_overrun\n    assert await b.peek(0x18) == 3\nAssertionError: assert 0 == 3"
+   },
+   {
+    "test": "fifo_controls_and_trigger",
+    "message": "assert 1 == 193",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_mqo6v5kp/test_dut.py\", line 382, in fifo_controls_and_trigger\n    assert await b.peek(0x08) == 0xC1\nAssertionError: assert 1 == 193"
+   },
+   {
+    "test": "timeout_and_interrupt_priority",
+    "message": "assert (0 & 8) == 8",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_mqo6v5kp/test_dut.py\", line 420, in timeout_and_interrupt_priority\n    assert (await b.peek(0x24) & 8) == 8\nAssertionError: assert (0 & 8) == 8"
+   },
+   {
+    "test": "transmitter_interrupt_and_divisor",
+    "message": "assert 0 == 8",
+    "trace": "Traceback (most recent call last):\n  File \"/tmp/gf_mqo6v5kp/test_dut.py\", line 485, in transmitter_interrupt_and_divisor\n    assert await b.peek(0x24) == 8\nAssertionError: assert 0 == 8"
+   }
+  ]
+ }
+]

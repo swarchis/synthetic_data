@@ -1,0 +1,16 @@
+{
+  "model": "claude:claude-opus-5-5",
+  "effort": "medium",
+  "mode": "suite",
+  "prompt_version": "ts2",
+  "started": "2026-11-10T18:47:55",
+  "tasks": "/work/tasks_gen/gen_smoke",
+  "seeds": "gen_smoke",
+  "per_seed": 5,
+  "samples": 1,
+  "max_output": null,
+  "price_in": 0,
+  "price_out": 0,
+  "budget": 0,
+  "via": "claude -p on the subscription: -p --model opus --effort medium --restricted --tools  --system-prompt <SYSTEM> --permission-mode dontAsk --strict-mcp-config --disable-slash-commands --no-session-persistence --output-format json"
+}

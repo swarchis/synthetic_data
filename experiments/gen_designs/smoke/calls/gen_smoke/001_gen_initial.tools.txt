@@ -1,0 +1,55 @@
+Bash: ls -la && ls -la examples references && cat check.sh && cat examples/diff.json examples/meta.json
+Bash: cat TASK.md examples/diff_format.md examples/spec.md
+Bash: cat references/uart_spec.md
+Bash: cat references/i2c_spec.md; head -c 8000 references/ac97_spec.md; ls /Users/mac/Downloads/rtl-env/experiments/gen_design
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/references/i2c_spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/references/ac97_spec.md
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/gen_smoke.v
+Bash: sed -i '' "s/wire \[2:0\] last_bit  = {1'b1, c_wls} - 3'd4;   \/\/ WLS + 4 = number of bits - 1/wire [2:0] last_bit  = {
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/gen_smoke.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/gen_smoke.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/gen_smoke.v
+Bash: wc -l /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/gen_smoke.v; which iverilog verilator yosys python3
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/meta.json
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/spec.md
+Bash: ./check.sh 2>&1 | tail -80
+Bash: (nohup ./check.sh > /tmp/gen_smoke_check1.log 2>&1 &) ; sleep 5; cat /tmp/gen_smoke_check1.log
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Bash: ./check.sh > /tmp/gen_smoke_check.log 2>&1; echo "exit=$?"; tail -60 /tmp/gen_smoke_check.log
+Bash: ./check.sh 2>&1 | tail -80
+Bash: /usr/local/bin/docker ps
+Bash: ./check.sh
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/meta.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/meta.json
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/spec.md
+Bash: ./check.sh
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Bash: ./check.sh
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/meta.json
+Bash: ./check.sh
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/gen_smoke.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Bash: ./check.sh
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_smoke/diff.json
+Bash: ./check.sh

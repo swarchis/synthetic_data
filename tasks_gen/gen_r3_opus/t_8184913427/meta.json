@@ -1,0 +1,44 @@
+{
+  "task_id": "t_8184913427",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "invert_if",
+      "line": 515,
+      "before": "if (wr_rcr)",
+      "after": "if (!wr_rcr)"
+    },
+    {
+      "type": "const_change",
+      "line": 872,
+      "before": "3'd6:    ocref <= pwm_lvl;",
+      "after": "3'd7:    ocref <= pwm_lvl;"
+    },
+    {
+      "type": "arith_flip",
+      "line": 1280,
+      "before": ".ois    (ois[gk*2 +: 2]),",
+      "after": ".ois    (ois[gk*2 -: 2]),"
+    },
+    {
+      "type": "drop_not",
+      "line": 1311,
+      "before": "uif   <= uif_set  | (uif  & ~clr_uif);",
+      "after": "uif   <= uif_set  | (uif  & clr_uif);"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

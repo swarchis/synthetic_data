@@ -1,0 +1,33 @@
+grading 8 answers (0 already graded), 8 at a time
+  [1/8] gen_r2_fable#3       fails_golden score 0.00 partial 0.88  fails on the correct design: auxiliary_frames_and_polling; AssertionError: assert 1 == 4
+  [2/8] gen_r2_fable#0       fails_golden score 0.00 partial 0.80  fails on the correct design: command_frames_and_receive_fifo; AssertionError: assert 44 == 150
+  [3/8] gen_r2_fable#2       graded       score 0.93 partial 0.93  caught 37/40
+  [4/8] gen_r2_fable#5       fails_golden score 0.00 partial 0.78  fails on the correct design: registers_errors_and_interrupts, receive_stall_and_resume
+  [5/8] gen_r2_fable#7       fails_golden score 0.00 partial 0.88  fails on the correct design: registers_and_interrupts
+  [6/8] gen_r2_fable#4       graded       score 0.93 partial 0.93  caught 37/40
+  [7/8] gen_r2_fable#1       fails_golden score 0.00 partial 0.88  fails on the correct design: stalls_rejection_abort_and_disable, sample_delay_and_modes; AssertionEr
+  [8/8] gen_r2_fable#6       graded       score 0.90 partial 0.90  caught 36/40
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      34.4% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    86.9% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 5, graded 3
+cost       $0.7627 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r2_fable      34.4%   86.9%   FG/0.88 FG/0.80 0.93/0.93 FG/0.78 FG/0.88 0.93/0.93 FG/0.88 0.90/0.90 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       17/18
+  compare_flip     6/6
+  const_change     6/12
+  delete_stmt      6/9
+  drop_not         15/15
+  invert_if        15/15
+  logic_flip       6/6
+  multi2           12/12
+  multi3           3/3
+  multi4           9/9
+  signal_swap      15/15
+

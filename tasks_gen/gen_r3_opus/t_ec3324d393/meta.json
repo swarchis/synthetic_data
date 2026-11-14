@@ -1,0 +1,38 @@
+{
+  "task_id": "t_ec3324d393",
+  "task_type": "multibug",
+  "label": "multi3",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "const_change",
+      "line": 212,
+      "before": "wire       b_lvl    = lvl[1] ^ pol_b;",
+      "after": "wire       b_lvl    = lvl[0] ^ pol_b;"
+    },
+    {
+      "type": "signal_swap",
+      "line": 347,
+      "before": "wire        step    = tick & (arr_use != 32'd0) & ~wr_cnt & ~reinit;",
+      "after": "wire        step    = tick & (arr_use != 32'd0) & ~wr_cnt & ~hit_bot;"
+    },
+    {
+      "type": "compare_flip",
+      "line": 1222,
+      "before": "for (gi = 0; gi < 4; gi = gi + 1) begin : g_ch",
+      "after": "for (gi = 0; gi > 4; gi = gi + 1) begin : g_ch"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

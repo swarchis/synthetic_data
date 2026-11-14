@@ -1,0 +1,135 @@
+Bash: ls -la && ls -la references examples 2>/dev/null && cat check.sh
+Bash: cat TASK.md | head -20 && echo ---- && cat examples/diff_format.md && echo ---- && cat examples/diff.json && echo ---- &
+Bash: cat references/uart_spec.md && echo ------- && cat references/i2c_spec.md
+Bash: cat references/ac97_spec.md; ls /Users/mac/Downloads/rtl-env/scripts 2>/dev/null | head -50; ls /Users/mac/Downloads/rtl
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/references/ac97_spec.md
+Bash: which iverilog verilator yosys docker python3; /usr/local/bin/docker ps 2>&1 | head -5
+Bash: which iverilog verilator yosys python3
+Bash: /usr/local/bin/docker run --rm --network none -v "/Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable":/in:ro rtl-env sh 
+Bash: python3 --version; ls /opt/homebrew/bin 2>/dev/null | head -50; ls /usr/local/bin | head -80
+Bash: python3 --version
+Bash: python3 -m pip --version; python3 -c "import sys; print(sys.prefix); import importlib.util as u; print([m for m in ['coc
+Bash: mkdir -p scratch && printf 'print("hello from scratch")\n' > scratch/t.py && python3 scratch/t.py
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/scratch/t.py
+Bash: python3 scratch/t.py
+Bash: rm -r scratch && ls -la
+Bash: cat TASK.md | sed -n 20,200p
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Bash: wc -l gen_r3_fable.v && grep -c "^module" gen_r3_fable.v && grep -n "initial\|#\|\$\|logic\|ifdef" gen_r3_fable.v | head
+Bash: wc -l gen_r3_fable.v
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/meta.json
+Bash: ./check.sh 2>&1 | tail -150
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Bash: ./check.sh 2>&1 | tail -200
+Bash: grep -n "" gen_r3_fable.v | sed -n '55,61p;164,170p;176,180p;210,215p;461,466p;537,541p;610,614p;639,643p'
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/meta.json
+Bash: ./check.sh 2>&1 | tail -60
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Bash: ./check.sh 2>&1 | tail -40
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Bash: ./check.sh 2>&1 | tail -40
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Bash: ./check.sh 2>&1 | sed -n '1,9p'
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Bash: ./check.sh 2>&1 | sed -n '1,7p'
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/meta.json
+Bash: ./check.sh 2>&1 | tail -45
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Bash: wc -l gen_r3_fable.v; grep -n "@@\|_dut\|_ref\|module " gen_r3_fable.v; tail -5 gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/meta.json
+Bash: ./check.sh 2>&1 | tail -60
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Bash: ./check.sh 2>&1 | tail -22
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Bash: ./check.sh 2>&1 | tail -20
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Bash: ./check.sh 2>&1 | tail -18
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/spec.md
+Bash: grep -n "input edge\|edge detect\|selected edge\|rising input\|falling input" spec.md; grep -c "" spec.md
+Write: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/meta.json
+Bash: ./check.sh 2>&1 | tail -40
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/meta.json
+Bash: ./check.sh 2>&1 | sed -n '1,8p'
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/gen_r3_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/diff.json
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r3_fable/meta.json
+Bash: wc -l gen_r3_fable.v; grep -n "@@\|_dut\|_ref\|^module " gen_r3_fable.v; tail -4 gen_r3_fable.v; ls -la . scratch
+Bash: ./check.sh 2>&1 | tail -30

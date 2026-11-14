@@ -1,0 +1,26 @@
+{
+  "task_id": "t_2d2e732948",
+  "task_type": "complete",
+  "label": "hole_always",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "hole": {
+    "kind": "always",
+    "lines": [
+      1324,
+      1348
+    ],
+    "removed": "    always @(*) begin\n        case (widx)\n            10'd0:   PRDATA = {22'd0, ckd, arpe, cms, dir, opm, urs, udis, cen};\n            10'd1:   PRDATA = {23'd0, ier};\n            10'd2:   PRDATA = {19'd0, ccof, bif, comif, terr, tif, ccif, uif};\n            10'd3:   PRDATA = 32'd0;\n            10'd4:   PRDATA = {18'd0, ch_ccmr[13:0]};\n            10'd5:   PRDATA = {18'd0, ch_ccmr[27:14]};\n            10'd6:   PRDATA = {18'd0, ch_ccmr[41:28]};\n            10'd7:   PRDATA = {18'd0, ch_ccmr[55:42]};\n            10'd8:   PRDATA = {16'd0, ccer};\n            10'd9:   PRDATA = cnt;\n            10'd10:  PRDATA = {16'd0, psc};\n            10'd11:  PRDATA = arr;\n            10'd12:  PRDATA = ch_ccr[31:0];\n            10'd13:  PRDATA = ch_ccr[63:32];\n            10'd14:  PRDATA = ch_ccr[95:64];\n            10'd15:  PRDATA = ch_ccr[127:96];\n            10'd16:  PRDATA = {24'd0, rcr};\n            10'd17:  PRDATA = {26'd0, smcr};\n            10'd18:  PRDATA = {12'd0, bdtr};\n            10'd19:  PRDATA = {28'd0, ctrl2};\n            default: PRDATA = 32'd0;\n        endcase\n    end\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

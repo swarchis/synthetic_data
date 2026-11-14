@@ -1,0 +1,44 @@
+{
+  "task_id": "t_2e20e08c3c",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bugs": [
+    {
+      "type": "compare_flip",
+      "line": 446,
+      "before": "assign smp_en = ((dts & dmask) == dmask);",
+      "after": "assign smp_en = ((dts & dmask) != dmask);"
+    },
+    {
+      "type": "delete_stmt",
+      "line": 645,
+      "before": "ccpc <= wdata[0];",
+      "after": "(line deleted)"
+    },
+    {
+      "type": "drop_not",
+      "line": 847,
+      "before": "if (~ccpc | com)",
+      "after": "if (ccpc | com)"
+    },
+    {
+      "type": "logic_flip",
+      "line": 1038,
+      "before": "wire       wr_bdtr  = apb_wr & sel_bdtr;",
+      "after": "wire       wr_bdtr  = apb_wr | sel_bdtr;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

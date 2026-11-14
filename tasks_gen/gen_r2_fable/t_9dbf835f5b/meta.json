@@ -1,0 +1,28 @@
+{
+  "task_id": "t_9dbf835f5b",
+  "task_type": "complete",
+  "label": "hole_assign_group",
+  "seed": "gen_r2_fable",
+  "top": "gen_spiflash",
+  "hole": {
+    "kind": "assign_group",
+    "lines": [
+      1480,
+      1482
+    ],
+    "removed": "    assign cs_n_o = cs_n;\n    assign sck_o  = sck;\n    assign mosi_o = mosi;\n"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "original work written for this benchmark; contains no third-party code",
+  "generator": "build_tasks.py v1"
+}

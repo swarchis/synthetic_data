@@ -1,0 +1,21 @@
+{
+  "name": "gen_r1_fable",
+  "description": "16550-style UART with APB3 slave: 16-entry TX and RX FIFOs with a one-entry non-FIFO mode, 16-bit baud divisor with 16x oversampling, 5 to 8 data bits, none/even/odd/stick parity, 1 or 2 stop bits, receive pin synchronizer, glitch filter and majority-vote sampling, per-character parity/framing/break flags, character timeout, programmable RX trigger level, overrun, prioritized interrupt identification, break control and internal loopback",
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "none (original work)",
+  "created": "2026-11-10",
+  "kind": "multi_module",
+  "top": "gen_uart",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 70
+  }
+}

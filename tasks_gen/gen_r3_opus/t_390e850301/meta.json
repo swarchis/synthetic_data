@@ -1,0 +1,23 @@
+{
+  "task_id": "t_390e850301",
+  "task_type": "bugfix",
+  "label": "drop_not",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "drop_not",
+    "line": 375,
+    "before": "wire [31:0] arr_act_nx = (~arpe | uev) ? arr : arr_act;",
+    "after": "wire [31:0] arr_act_nx = (arpe | uev) ? arr : arr_act;"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

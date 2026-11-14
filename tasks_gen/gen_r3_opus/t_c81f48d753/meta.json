@@ -1,0 +1,24 @@
+{
+  "task_id": "t_c81f48d753",
+  "task_type": "bugfix",
+  "label": "compare_flip",
+  "seed": "gen_r3_opus",
+  "top": "gen_timer",
+  "bug": {
+    "type": "compare_flip",
+    "line": 353,
+    "before": "wire        ge_top  = (cnt >= arr_use);",
+    "after": "wire        ge_top  = (cnt <= arr_use);"
+  },
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "generator": "build_tasks.py v1"
+}

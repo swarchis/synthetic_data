@@ -1,0 +1,17 @@
+Bash: ls -la && cat check.sh
+Bash: cat TASK.md && cat meta.json && cat diff.json && ls -R examples references scratch | head -50
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Bash: wc -l gen_r2_fable.v && grep -n -i "wmark\|txwm\|rxwm" gen_r2_fable.v | head -60; cat scratch/hello.py; ls -la scratch e
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Bash: cat examples/spec.md | head -60
+Bash: grep -n "^module\|^endmodule" gen_r2_fable.v && sed -n '/^module spiflash_seq/,/^endmodule/p' gen_r2_fable.v
+Read: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/gen_r2_fable.v
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Edit: /Users/Shared/rtl-gen-fresh/sandboxes/gen_r2_fable/spec.md
+Bash: ./check.sh
