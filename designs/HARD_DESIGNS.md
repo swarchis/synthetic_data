@@ -1,4 +1,4 @@
-# Hard designs
+# Hard designs (noel's experiment)
 
 AI-generated designs from the gen_designs run (2026-11-10 to 2026-11-13) where Terra's final strict score was under 50%.
 Only these two were kept. The other four generated designs from that run (gen_r1_opus, gen_r1_fable, gen_r2_opus,
