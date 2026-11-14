@@ -8,6 +8,14 @@ Each top-level input gets a rule from diff.json; unlisted inputs are random.
     {"kind": "values", "values": [0, 1, 7], "weights": [1, 1, 2]}
     {"kind": "toggle", "p_flip": 0.05}     each bit flips with probability p_flip per cycle
     {"kind": "const", "value": 0}
+    {"kind": "frame_sync", "clock": "bclk_i", "frame_bits": 64, "pulse": "half", "active": 0, "offset": 0,
+     "p_early": 0.003, "early_bits": [1, 8], "p_late": 0.003, "late_bits": [1, 8], "p_drop": 0.002, "p_glitch": 0.002}
+                                           frame sync following a "clock" input: counts its falling transitions,
+                                           starts a frame every frame_bits of them; pulse "half" (WS-style level),
+                                           "bit" or a length in bits; per frame: start early/late, drop the start,
+                                           or a one-bit glitch. Changes only on the clock's falling transitions.
+    {"kind": "clocked_random", "clock": "bclk_i", "p1": 0.5}
+                                           new random bit at each falling transition of the clock, held otherwise
 
 Buses: an "apb" section drives PSEL/PENABLE/PWRITE/PADDR/PWDATA with legal
 two-cycle transfers (setup, then access) and idle cycles in between.
@@ -36,7 +44,7 @@ class InputGen:
                 v |= 1 << b
         return v
 
-    def update(self, overrides=None):
+    def update(self, overrides=None, peers=None):
         rule = dict(self.rule, **(overrides or {}))
         kind = rule.get("kind", "random")
         if kind == "random":
@@ -51,6 +59,8 @@ class InputGen:
             self.value ^= flip
         elif kind == "const":
             self.value = rule["value"] & self.mask
+        elif kind in FOLLOWERS:
+            self._follow(rule, kind, peers)
         elif kind == "clock":
             # A slower clock made from the main one: toggles every `half` main cycles (inputs change
             # on the main clock's falling edge, so its edges never meet the main rising edge).
@@ -72,6 +82,65 @@ class InputGen:
         else:
             raise ValueError(f"unknown input kind {kind!r}")
         return self.value
+
+    def _follow(self, rule, kind, peers):
+        """frame_sync / clocked_random: change only on a falling transition of rule["clock"] (a "clock"
+        input updated earlier in the same cycle; see update_inputs). A stopped clock has no transitions,
+        so these hold their values too."""
+        if peers is None or rule.get("clock") not in peers:
+            raise ValueError(f"{kind} input needs its clock {rule.get('clock')!r} updated first")
+        clk = peers[rule["clock"]] & 1
+        st = self.__dict__.setdefault("_fol", {"clk": clk})
+        fell = st["clk"] == 1 and clk == 0
+        st["clk"] = clk
+        if kind == "clocked_random":
+            if fell:
+                self.value = 1 if self.rng.random() < rule.get("p1", 0.5) else 0
+            return
+        F = rule["frame_bits"]
+        if "pos" not in st:                       # first call: place the pattern, no perturbation yet
+            st.update(pos=(-rule.get("offset", 0)) % F, length=F, drop=False, glitch=-1)
+            self.value = self._fs_level(rule, st)
+            return
+        if not fell:
+            return
+        st["pos"] += 1
+        if st["pos"] >= st["length"]:             # a new frame starts on this falling transition
+            st["pos"], st["length"], st["drop"], st["glitch"] = 0, F, False, -1
+            r = self.rng.random
+            if r() < rule.get("p_early", 0.0):
+                st["length"] = F - self.rng.randint(*rule.get("early_bits", [1, 8]))
+            elif r() < rule.get("p_late", 0.0):
+                st["length"] = F + self.rng.randint(*rule.get("late_bits", [1, 8]))
+            if r() < rule.get("p_drop", 0.0):
+                st["drop"] = True
+            if r() < rule.get("p_glitch", 0.0):
+                st["glitch"] = self.rng.randrange(st["length"])
+        self.value = self._fs_level(rule, st)
+
+    @staticmethod
+    def _fs_level(rule, st):
+        F, active = rule["frame_bits"], rule.get("active", 1) & 1
+        pulse = rule.get("pulse", "bit")
+        width = F // 2 if pulse == "half" else 1 if pulse == "bit" else int(pulse)
+        on = st["pos"] < width and not st["drop"]
+        level = active if on else 1 - active
+        return level ^ 1 if st["pos"] == st["glitch"] else level
+
+
+FOLLOWERS = ("frame_sync", "clocked_random")
+
+
+def update_inputs(gens, overrides):
+    """Update every input generator for one cycle; returns {name: value}. Generators that follow
+    another input's clock (FOLLOWERS) run after all others so they see that clock's new value; the
+    others keep their original order, so configs without followers draw the same random stream."""
+    env = {}
+    lead = [n for n, g in gens.items() if g.rule.get("kind") not in FOLLOWERS]
+    follow = [n for n, g in gens.items() if g.rule.get("kind") in FOLLOWERS]
+    for n in lead + follow:
+        env[n] = gens[n].update(overrides.get(n), peers=env)
+    return env
 
 
 class ApbDriver:

@@ -51,11 +51,18 @@ CLAUDE = shutil.which("claude") or str(Path.home() / ".local/bin/claude")
 MODELS = {"opus": "claude-opus-5-5", "fable": "claude-fable-5-2"}
 TERRA = "openai:gpt-6.1-terra"
 PRICE_IN, PRICE_OUT, MAX_OUTPUT = 2.0, 10.0, 24000
-TERRA_CAP = 15.0
-CLAUDE_SLOTS = 3
+TERRA_CAP = 8.0                    # this run only: counted over MODE.results (see Ledger), at the 2x prices above
+CLAUDE_SLOTS = 5
+GEN_TIMEOUT_INITIAL = 120 * 60     # first generator call of a design; retries keep GEN_TIMEOUT
 GEN_TIMEOUT, SOLVE_TIMEOUT = 90 * 60, 40 * 60   # solver: same as Terra's per-request deadline (llm.py, 2400 s)
 LIMIT_WAIT, MAX_LIMIT_WAITS = 30 * 60, 8
-MAX_GATE_RETRIES, MAX_DISPUTES, MAX_TOO_EASY, TOO_EASY = 3, 1, 2, 0.75
+MAX_GATE_RETRIES, MAX_DISPUTES, MAX_TOO_EASY, TOO_EASY = 3, 1, 0, 0.75   # selection replaced the TOO EASY retry
+SUITE_PROMPT = "ts3"               # run_testgen suite prompt for every probe and final ask of this run
+RUN_RESULTS = "run2"               # results/gen/<this>: this run's probes and finals; the Terra cap counts only here
+REPROBE_BAND = (0.35, 0.65)        # pooled Terra strict in this band after one probe: probe once more
+CLAUDE_PROBE_GATE, CLAUDE_PROBE_SAMPLES = 0.65, 4   # Terra pooled strict <= gate: cross-family Claude probe
+TIE_MARGIN, HARD_FLOOR = 0.05, 0.50
+TERMINAL = ("done", "dropped", "not_selected")
 MAX_STEP_FAILURES = 3
 MUTANTS = 40
 GRADE_JOBS, BUILD_JOBS = 6, 6
@@ -87,7 +94,14 @@ ROUNDS = [
               "(programmable sample count) and edge select; preload (shadow) registers applied at the update event; "
               "software update event; one-pulse mode; per-channel flags, write-1-to-clear, with overcapture flags; "
               "interrupt enables. Pins: `cap_i[3:0]`, `pwm_o[3:0]`, `IRQ`."},
+    {"round": 4, "top": "gen_can", "pins": "can0_tx_o:out:1,can1_tx_o:out:1,can_rx_i:in:1",
+     "prompt": "prompts/can.md",
+     "brief": "A dual-channel classical CAN 2.0B controller (no CAN FD). Each channel: standard and extended identifiers, data and remote frames, one transmit buffer with abort, a 4-entry receive FIFO with overrun, one acceptance code/mask filter, bit timing registers (prescaler, PROP_SEG, PHASE_SEG1, PHASE_SEG2, SJW), transmit and receive error counters readable always and writable only in reset mode, error-warning, error-passive and bus-off status, arbitration-lost bit position capture, and reset, normal, listen-only and loopback modes. Both channels and the external pin share one modeled wired-AND bus with a fixed, stated loop delay."},
+    {"round": 5, "top": "gen_i2s", "pins": "bclk_i:in:1,fs_i:in:1,sd_i:in:1,sd_o:out:1,sd_oe:out:1",
+     "prompt": "prompts/i2s_tdm.md",
+     "brief": "A serial audio port in slave mode, I2S and TDM: the bit clock `bclk_i` and frame sync `fs_i` come from an external master. Transmit and receive on one data pin each (`sd_o` with `sd_oe`, `sd_i`); I2S (two-slot, WS-style frame sync) and TDM (2 to 8 slots, pulse frame sync) formats; programmable frame length, slot width, data width (data width at most slot width), data delay of 0 or 1 bit after the frame sync, frame-sync polarity and pulse/level shape, MSB-first or LSB-first; per-slot transmit and receive enable masks; 8-entry TX and RX FIFOs that cross between the bit-clock domain and PCLK; slot-aligned transmit underrun with mute value, receive overrun; early, late and missing frame-sync detection; bit-clock-loss detection timed in PCLK; soft reset and FIFO flush; FIFO level thresholds and interrupts."},
 ]
+ROUND_BY = {r["round"]: r for r in ROUNDS}
 
 
 class Mode:
@@ -97,12 +111,13 @@ class Mode:
         self.name = name
         smoke = name == "smoke"
         self.state_path = EXP / ("state_smoke.json" if smoke else "state.json")
-        self.results = REPO / "results" / "gen" / ("smoke" if smoke else "")
+        self.results = REPO / "results" / "gen" / ("smoke" if smoke else RUN_RESULTS)
         self.prefix = "[smoke] " if smoke else ""
         self.gen_effort = "medium" if smoke else "xhigh"
-        self.probe_samples = 1 if smoke else 4
+        self.probe_samples = 1 if smoke else 8
         self.final_samples = 1 if smoke else 8
         self.hardness_loop = not smoke
+        self.selection = not smoke      # re-probe, cross-family Claude probe, one winner per product
 
 
 MODE = None
@@ -306,14 +321,33 @@ def docker_cmd(name, seed, *args):
 
 
 # ---------------------------------------------------------------- prompts and sandboxes
-def load_prompts():
-    text = (EXP / "generate_prompt.md").read_text()
-    text = re.sub(r"\A\s*<!--.*?-->\s*", "", text, flags=re.S)
+def prompt_path(rnd=None):
+    """The generator prompt file of a round: its "prompt" (relative to this folder), else generate_prompt.md."""
+    return EXP / (rnd.get("prompt") if rnd and rnd.get("prompt") else "generate_prompt.md")
+
+
+def load_prompts(path=None):
+    """(main prompt, {retry kind: text}) from one prompt file. Raises ValueError if the file lacks a placeholder or a
+    retry section the runner fills."""
+    path = Path(path) if path else prompt_path()
+    text = re.sub(r"\A\s*<!--.*?-->\s*", "", path.read_text(), flags=re.S)
+    if text.count("=== RETRY PROMPTS ===") != 1:
+        raise ValueError(f"{path.name}: needs exactly one '=== RETRY PROMPTS ===' line")
     main, retry = text.split("=== RETRY PROMPTS ===")
     parts = re.split(r"^--- RETRY: (GATES|SPEC DISPUTES|TOO EASY) ---[ \t]*$", retry, flags=re.M)
     retries = {parts[i]: parts[i + 1].strip() + "\n" for i in range(1, len(parts), 2)}
-    assert set(retries) == {"GATES", "SPEC DISPUTES", "TOO EASY"}, retries.keys()
+    if set(retries) != {"GATES", "SPEC DISPUTES", "TOO EASY"}:
+        raise ValueError(f"{path.name}: retry sections {sorted(retries)}, need GATES, SPEC DISPUTES, TOO EASY")
+    missing = [p for p in ("{SEED}", "{TOP}", "{BRIEF}") if p not in main]
+    missing += [p for k, p in (("GATES", "{CHECK_OUTPUT}"), ("SPEC DISPUTES", "{GOLDEN_FAILURES}"),
+                               ("TOO EASY", "{CAUGHT_PCT}")) if p not in retries[k]]
+    if missing:
+        raise ValueError(f"{path.name}: missing placeholders {missing}")
     return main.strip() + "\n", retries
+
+
+def seed_prompts(seed):
+    return load_prompts(prompt_path(ROUND_BY.get(D(seed)["round"])))
 
 
 def fill(text, **values):
@@ -326,9 +360,8 @@ def preflight():
     doc = re.sub(r"\s+", " ", (EXP / "RUN_OVERNIGHT.md").read_text())
     for r in ROUNDS:
         assert re.sub(r"\s+", " ", r["brief"]) in doc, f"round {r['round']} brief does not match RUN_OVERNIGHT.md"
-    main, retries = load_prompts()
-    assert "{BRIEF}" in main and "{CHECK_OUTPUT}" in retries["GATES"]
-    assert "{GOLDEN_FAILURES}" in retries["SPEC DISPUTES"] and "{CAUGHT_PCT}" in retries["TOO EASY"]
+    for r in ROUNDS:
+        load_prompts(prompt_path(r))          # raises if a placeholder or retry section is missing
     assert (REPO / ".env").exists(), ".env is missing (Terra asks need it)"
     assert Path(CLAUDE).exists(), f"claude not found at {CLAUDE}"
     for d in (SB_ROOT, SOLVER_CWD, REPO / "tasks_gen", MODE.results, EXP / "calls", EXP / "snapshots"):
@@ -352,7 +385,7 @@ def ensure_sandbox(seed, rnd):
     shutil.copy(EXP / "diff_format.md", sb / "examples" / "diff_format.md")
     for name, src in REFERENCES.items():
         shutil.copy(REPO / "designs" / src / "spec.md", sb / "references" / name)
-    main, _ = load_prompts()
+    main, _ = load_prompts(prompt_path(rnd))
     (sb / "TASK.md").write_text(fill(main, SEED=seed, TOP=rnd["top"], BRIEF=rnd["brief"]))
     (sb / "check.sh").write_text(
         "#!/bin/bash\n# Checks the design in this folder as TASK.md describes. Takes about 5 to 20 minutes.\n"
@@ -368,7 +401,8 @@ def ensure_sandbox(seed, rnd):
 LIMIT = {"until": 0.0}
 LIMIT_LOCK = threading.Lock()
 AUTH_RE = re.compile(r"not logged in|please run /login|/login|invalid api key|oauth token|authentication_error|"
-                     r"\b401\b|credentials? (?:are |is )?(?:missing|invalid|expired)", re.I)
+                     r"\b401\b|credentials? (?:are |is )?(?:missing|invalid|expired)|failed to authenticate|"
+                     r"oauth session expired", re.I)
 LIMIT_KINDS = {"usage_limit_reached", "model_requires_usage_credits", "model_substitution_disabled",
                "no_allowed_fallback", "consent_unanswered"}
 LIMIT_RE = re.compile(r"usage limit|limit reached|hit your [\w' ]{0,40}?(?:limit|budget)|reached your \w+ limit|"
@@ -526,16 +560,17 @@ def claude_call(seed, model_key, prompt, *, kind, cwd, timeout, tag, generator, 
 
 # ---------------------------------------------------------------- Terra spend ledger
 class Ledger:
-    """Global cap across every Terra ask of the night: money granted to running asks is reserved, so
-    concurrent asks can never add up past the cap. Spent = sum of costs in every answers.jsonl of a
-    Terra run under results/gen (the costs run_testgen.py counts at --price-in 2 --price-out 10)."""
+    """Cap across every Terra ask of this run: money granted to running asks is reserved, so concurrent asks can
+    never add up past the cap. Spent = sum of costs in every answers.jsonl of a Terra run under MODE.results (this
+    run's folder, so earlier runs under results/gen do not count; the costs run_testgen.py counts at --price-in 2
+    --price-out 10), plus granted-but-unrecorded money of asks this run lost."""
 
     def __init__(self, cap):
         self.cap, self.reserved, self.lock = cap, 0.0, threading.Lock()
 
     def spent(self):
         total = 0.0
-        for cfg in (REPO / "results" / "gen").rglob("config.json"):
+        for cfg in MODE.results.rglob("config.json"):
             try:
                 if json.loads(cfg.read_text()).get("model") != TERRA:
                     continue
@@ -570,7 +605,8 @@ LEDGER = Ledger(TERRA_CAP)
 
 
 def host_config(seed, samples):
-    return {"mode": "suite", "tasks": str(REPO / "tasks_gen" / seed), "seeds": seed, "samples": samples}
+    return {"mode": "suite", "tasks": str(REPO / "tasks_gen" / seed), "seeds": seed, "samples": samples,
+            "prompt_version": SUITE_PROMPT}
 
 
 def read_rows(path):
@@ -654,7 +690,8 @@ def terra_ask(seed, samples, out_dir):
         else:
             args = ["--model", TERRA, "--effort", "medium", "--mode", "suite", "--samples", str(samples),
                     "--seeds", seed, "--tasks", f"/work/tasks_gen/{seed}", "--results-dir", f"/work/{rel(out_dir)}",
-                    "--price-in", str(PRICE_IN), "--price-out", str(PRICE_OUT), "--max-output", str(MAX_OUTPUT)] + common
+                    "--price-in", str(PRICE_IN), "--price-out", str(PRICE_OUT), "--max-output", str(MAX_OUTPUT),
+                    "--prompt-version", SUITE_PROMPT] + common
         cmd = docker_cmd("genask", seed, "--env-file", str(REPO / ".env"), "-v", f"{REPO}:/work", "-w", "/work",
                          "rtl-env", "python3", "scripts/run_testgen.py", "ask", *args)
         name = cmd[cmd.index("--name") + 1]
@@ -837,7 +874,7 @@ def give_up(seed, why):
         with STATE_LOCK:
             st.setdefault("notes", []).append(f"{now()} redesign abandoned ({why}); final uses installed version v{v}")
         log(f"{seed}: redesign abandoned ({why}); continuing with installed version v{v}")
-        set_stage(seed, "final")
+        set_stage(seed, "decide" if MODE.selection else "final")
     else:
         set_stage(seed, "dropped", dropped_reason=why)
 
@@ -858,7 +895,8 @@ def do_gen(seed, rnd, maker):
     np = st["next_prompt"]
     prompt = (REPO / np["file"]).read_text()
     sb = SB_ROOT / seed
-    rec = claude_call(seed, maker, prompt, kind=f"generate ({np['kind']})", cwd=sb, timeout=GEN_TIMEOUT,
+    timeout = GEN_TIMEOUT_INITIAL if np["kind"] == "initial" else GEN_TIMEOUT
+    rec = claude_call(seed, maker, prompt, kind=f"generate ({np['kind']})", cwd=sb, timeout=timeout,
                       tag=f"gen_{np['kind']}", generator=True, effort=MODE.gen_effort)
     snap = snapshot(seed, rec["name"], sb, {"final_message.txt": rec.get("result", "")})
     with STATE_LOCK:
@@ -901,7 +939,7 @@ def do_gate(seed, rnd):
     with STATE_LOCK:
         st["gate_retries_phase"] += 1
         st["gate_retries_total"] = st.get("gate_retries_total", 0) + 1
-    _, retries = load_prompts()
+    _, retries = seed_prompts(seed)
     write_prompt(seed, "gates", fill(retries["GATES"], CHECK_OUTPUT=out.strip()))
     set_stage(seed, "gen")
 
@@ -975,10 +1013,10 @@ def do_probe(seed):
     if run_dir is None or not [r for r in read_rows(run_dir / "answers.jsonl") if r["status"] != "error"]:
         if STATE.get("terra_paused") or LEDGER.available() < 0.35:
             why = f"Terra paused ({STATE['terra_paused']})" if STATE.get("terra_paused") else "no Terra budget left"
-            log(f"{seed}: {why}; no probe, going to the final solve")
+            log(f"{seed}: {why}; no probe, going to the " + ("selection" if MODE.selection else "final solve"))
             with STATE_LOCK:
                 D(seed).setdefault("notes", []).append(f"{now()} probe skipped: {why}")
-            set_stage(seed, "final")
+            set_stage(seed, "select" if MODE.selection else "final")
         else:
             step_failed(seed, "probe", "no Terra answers")
         return
@@ -1019,7 +1057,7 @@ def do_decide(seed):
     st = D(seed)
     ver = st["versions"][-1]
     p = ver["probes"][-1] if ver["probes"] else None
-    _, retries = load_prompts()
+    _, retries = seed_prompts(seed)
     if p and p["golden_fail"] and st["disputes_used"] < MAX_DISPUTES:
         det = json.loads((REPO / p["dir"] / "golden_detail.json").read_text()) if p.get("golden_detail") else {}
         if not det:      # no rerun detail: fall back to the grade output's first failure per suite
@@ -1032,6 +1070,15 @@ def do_decide(seed):
         write_prompt(seed, "disputes", fill(retries["SPEC DISPUTES"], GOLDEN_FAILURES=format_failures(det)))
         log(f"{seed}: {len(p['golden_fail'])} probe suites failed golden -> RETRY: SPEC DISPUTES")
         set_stage(seed, "gen")
+    elif MODE.selection:
+        t = pooled(ver)
+        if len(ver["probes"]) == 1 and t["n"] and REPROBE_BAND[0] <= t["strict"] <= REPROBE_BAND[1]:
+            log(f"{seed}: pooled Terra strict {t['strict']:.1%} over {t['n']} suites is in the re-probe band -> probe again")
+            set_stage(seed, "probe")
+        elif t["n"] and t["strict"] <= CLAUDE_PROBE_GATE and "cprobe" not in ver:
+            set_stage(seed, "cprobe")
+        else:
+            set_stage(seed, "select")
     elif p and p["n"] and p["strict"] >= TOO_EASY and st["too_easy_used"] < MAX_TOO_EASY:
         with STATE_LOCK:
             st["too_easy_used"] += 1
@@ -1069,7 +1116,7 @@ def make_claude_run(seed, model_key, samples, out_dir):
     run_dir = out_dir / f"testgen_claude-code-{MODELS[model_key]}_{datetime.now().strftime('%Y%m%d-%H%M')}"
     run_dir.mkdir()
     cfg = {"model": f"claude-code:{MODELS[model_key]}", "effort": "medium", "mode": "suite",
-           "prompt_version": run_testgen.SUITE_PROMPT_VERSION, "started": datetime.now().isoformat(timespec="seconds"),
+           "prompt_version": SUITE_PROMPT, "started": datetime.now().isoformat(timespec="seconds"),
            "tasks": f"/work/tasks_gen/{seed}", "seeds": seed, "per_seed": 5, "samples": samples, "max_output": None,
            "price_in": 0.0, "price_out": 0.0, "budget": 0.0,
            "via": "claude -p on the subscription: " + shlex.join(
@@ -1082,8 +1129,14 @@ def final_claude(seed, model_key):
     fs = solver_state(seed, model_key)
     if fs.get("done"):
         return
-    run_dir = make_claude_run(seed, model_key, MODE.final_samples, MODE.results / "final" / seed / model_key)
-    cfg = host_config(seed, MODE.final_samples)
+    run_dir = claude_suites(seed, model_key, MODE.final_samples, MODE.results / "final" / seed / model_key)
+    finish_solver(seed, model_key, run_dir)
+
+
+def claude_suites(seed, model_key, samples, out_dir):
+    """`samples` suites from one Claude model into a run dir under out_dir (resumes). Returns the run dir."""
+    run_dir = make_claude_run(seed, model_key, samples, out_dir)
+    cfg = host_config(seed, samples)
     units = run_testgen.pick_units(cfg)
     done = {r["task_id"] for r in read_rows(run_dir / "answers.jsonl") if r["status"] != "error"}
     todo = [u for u in units if u[0] not in done]
@@ -1111,7 +1164,125 @@ def final_claude(seed, model_key):
         with ThreadPoolExecutor(len(todo)) as pool:
             list(pool.map(one, todo))
     check_stop()
-    finish_solver(seed, model_key, run_dir)
+    return run_dir
+
+
+# ---------------------------------------------------------------- selection (one winner per product)
+def pooled(ver):
+    """Terra probes of one version, pooled over suites."""
+    scores = [x for p in ver.get("probes", []) for x in p.get("scores", [])]
+    partials = [x for p in ver.get("probes", []) for x in p.get("partials", [])]
+    n = len(scores)
+    return {"n": n, "strict": sum(scores) / n if n else None, "partial": sum(partials) / n if n else None,
+            "scores": scores}
+
+
+def interval(scores, reps=2000):
+    """95% bootstrap interval of the mean over suites (fixed seed, so the report is stable)."""
+    import random
+    if not scores:
+        return None
+    r = random.Random(12345)
+    means = sorted(sum(r.choice(scores) for _ in scores) / len(scores) for _ in range(reps))
+    return means[int(0.025 * reps)], means[int(0.975 * reps) - 1]
+
+
+def unresolved(st):
+    """Golden failures in the current version's probes after the SPEC DISPUTES retry is used up."""
+    ver = st["versions"][-1] if st.get("versions") else {}
+    return st.get("disputes_used", 0) >= MAX_DISPUTES and any(p.get("golden_fail") for p in ver.get("probes", []))
+
+
+def choose_winner(cands):
+    """cands: {seed: {"terra": pooled strict or None, "terra_partial", "claude": Claude probe strict or None,
+    "unresolved": bool}}. Hardness = max(Terra, Claude probe), lower is harder (a design is hard only if hard for
+    both families); a missing Terra probe counts as 1.0. Within TIE_MARGIN, lower Terra partial wins. A candidate
+    with unresolved golden failures wins only if every candidate has them (then the product is flagged for audit).
+    Returns {"winner", "scores", "tier", "audit"}."""
+    def hardness(c):
+        t = 1.0 if c.get("terra") is None else c["terra"]
+        return t if c.get("claude") is None else max(t, c["claude"])
+    scores = {s: hardness(c) for s, c in cands.items()}
+    clean = [s for s, c in cands.items() if not c.get("unresolved")]
+    pool = clean or list(cands)
+    best = min(pool, key=lambda s: scores[s])
+    close = [s for s in pool if scores[s] - scores[best] <= TIE_MARGIN]
+    if len(close) > 1:
+        best = min(close, key=lambda s: (1.0 if cands[s].get("terra_partial") is None else cands[s]["terra_partial"],
+                                         scores[s]))
+    return {"winner": best, "scores": scores, "tier": "hard" if scores[best] <= HARD_FLOOR else "medium",
+            "audit": not clean and len(cands) > 1}
+
+
+def do_cprobe(seed):
+    """Cross-family Claude probe: the model that did not generate the design writes CLAUDE_PROBE_SAMPLES suites."""
+    st = D(seed)
+    ver = st["versions"][-1]
+    other = "fable" if st["maker"] == "opus" else "opus"
+    run_dir = claude_suites(seed, other, CLAUDE_PROBE_SAMPLES, MODE.results / "cprobe" / seed / f"v{ver['v']}")
+    rows = grade(run_dir, seed)
+    if rows is not None:
+        rows = regrade_timeouts(run_dir, seed)
+    if rows is None:
+        step_failed(seed, "cprobe", f"grading {rel(run_dir)} did not finish")
+        return
+    s = summarize_rows(rows)
+    step_ok(seed, "cprobe")
+    with STATE_LOCK:
+        ver["cprobe"] = {"model": other, "dir": rel(run_dir), **s}
+        save_state()
+    if s["n"]:
+        log(f"{seed}: Claude probe ({MODELS[other]}): strict {s['strict']:.1%} partial {s['partial']:.1%} over {s['n']} suites")
+    set_stage(seed, "select")
+
+
+SELECT_LOCK = threading.Lock()
+
+
+def do_select(seed):
+    """Wait until the product's other candidate has finished probing (or dropped), then pick one winner: it goes on
+    to the final solve, the other stops as not_selected with its probes and installed tasks kept."""
+    st = D(seed)
+    rnd = st["round"]
+    seeds = [f"gen_r{rnd}_{m}" for m in ("opus", "fable")]
+    while True:
+        check_stop()
+        with STATE_LOCK:
+            prod = STATE.get("products", {}).get(str(rnd))
+            stages = {s: STATE["designs"].get(s, {}).get("stage") for s in seeds}
+        if prod:
+            return
+        if all(x in ("select", "dropped") for x in stages.values()):
+            break
+        sleep(30)
+    with SELECT_LOCK, STATE_LOCK:
+        if STATE.get("products", {}).get(str(rnd)):
+            return
+        cands = {}
+        for s in seeds:
+            d = STATE["designs"][s]
+            if d["stage"] == "dropped" or not d.get("versions"):
+                continue
+            ver = d["versions"][-1]
+            t = pooled(ver)
+            cands[s] = {"terra": t["strict"], "terra_partial": t["partial"], "terra_n": t["n"],
+                        "claude": (ver.get("cprobe") or {}).get("strict"), "unresolved": unresolved(d), "v": ver["v"]}
+        if not cands:
+            STATE.setdefault("products", {})[str(rnd)] = {"winner": None, "candidates": {}, "decided": now()}
+            save_state()
+            return
+        res = choose_winner(cands)
+        STATE.setdefault("products", {})[str(rnd)] = {**res, "candidates": cands, "decided": now(),
+                                                       "prompt_version": SUITE_PROMPT}
+        for s in cands:
+            STATE["designs"][s]["selected"] = s == res["winner"]
+            STATE["designs"][s]["tier"] = res["tier"] if s == res["winner"] else None
+        save_state()
+    log(f"round {rnd}: winner {res['winner']} (tier {res['tier']}; hardness "
+        + ", ".join(f"{s} {v:.1%}" for s, v in res["scores"].items()) + ")" + (" AUDIT: both have unresolved golden "
+        "failures" if res["audit"] else ""))
+    for s in cands:
+        set_stage(s, "final" if s == res["winner"] else "not_selected")
 
 
 def finish_solver(seed, solver, run_dir):
@@ -1234,15 +1405,16 @@ def pipeline(seed, rnd, maker):
             write_prompt(seed, "initial", (sb / "TASK.md").read_text())
         steps = {"gen": lambda: do_gen(seed, rnd, maker), "gate": lambda: do_gate(seed, rnd),
                  "install": lambda: do_install(seed, rnd), "probe": lambda: do_probe(seed),
-                 "decide": lambda: do_decide(seed), "final": lambda: do_final(seed)}
+                 "decide": lambda: do_decide(seed), "cprobe": lambda: do_cprobe(seed),
+                 "select": lambda: do_select(seed), "final": lambda: do_final(seed)}
         while True:
             check_stop()
             stage = D(seed)["stage"]
-            if stage in ("done", "dropped"):
+            if stage in TERMINAL:
                 log(f"{seed}: {stage}" + (f" ({D(seed).get('dropped_reason')})" if stage == "dropped" else ""))
                 write_report()
                 return
-            order = ["gen", "gate", "install", "probe", "decide", "final"]
+            order = ["gen", "gate", "install", "probe", "decide", "cprobe", "select", "final"]
             if MODE.stop_after and order.index(stage) > order.index(MODE.stop_after):
                 log(f"{seed}: already past {MODE.stop_after} (at {stage}); stopping as asked")
                 return
@@ -1283,6 +1455,36 @@ def cell(fs):
 REPORT_LOCK = threading.Lock()
 
 
+def products_section(S):
+    """Rounds decided by selection: both candidates, their probes with n and 95% intervals, winner and tier."""
+    prods = S.get("products", {})
+    if not prods:
+        return []
+    L = ["", "## Products (selection: Opus and Fable each made one candidate, the harder one was solved)", "",
+         f"Probes and finals use solver prompt {SUITE_PROMPT}. Hardness = max(Terra pooled strict, cross-family "
+         f"Claude probe strict); lower is harder; within {TIE_MARGIN:.0%} the lower Terra partial wins; hard tier "
+         f"<= {HARD_FLOOR:.0%}. Terra probes: {MODE.probe_samples} suites, one more {MODE.probe_samples} when pooled "
+         f"strict is {REPROBE_BAND[0]:.0%} to {REPROBE_BAND[1]:.0%}; Claude probe ({CLAUDE_PROBE_SAMPLES} suites, "
+         f"the model that did not make it) when Terra pooled strict <= {CLAUDE_PROBE_GATE:.0%}.", "",
+         "| round | candidate | version | Terra probe strict (n, 95% interval) | Terra partial | Claude probe strict (model, n) "
+         "| hardness | result |", "|---|---|---|---|---|---|---|---|"]
+    for rnd, pr in sorted(prods.items(), key=lambda kv: int(kv[0])):
+        for seed, c in pr.get("candidates", {}).items():
+            ver = S["designs"][seed]["versions"][-1]
+            t = pooled(ver)
+            ci = interval(t["scores"])
+            cp = ver.get("cprobe")
+            res = (f"**winner, {pr['tier']}**" if seed == pr.get("winner") else "not selected") + (
+                ", unresolved golden failures" if c.get("unresolved") else "")
+            L.append(f"| {rnd} | {seed} | v{ver['v']} | {pct(t['strict'])} (n={t['n']}"
+                     + (f", {pct(ci[0])} to {pct(ci[1])})" if ci else ")") + f" | {pct(t['partial'])} | "
+                     + (f"{pct(cp['strict'])} ({cp['model']}, n={cp['n']})" if cp and cp.get("n") else "skipped")
+                     + f" | {pct(pr['scores'].get(seed))} | {res} |")
+        if pr.get("audit"):
+            L.append(f"| {rnd} | | | | | | | AUDIT before reporting: both candidates have unresolved golden failures |")
+    return L
+
+
 def write_report():
     with REPORT_LOCK:
         _write_report()
@@ -1301,7 +1503,7 @@ def _write_report():
     L = [f"# AI-generated designs, cross-solved ({'smoke test' if MODE.name != 'run' else 'overnight run'})", "",
          f"Started {S.get('started')}, report written {now()}. "
          + (f"Run STOPPED: {S['stopped']['reason']} ({S['stopped']['at']})." if S.get("stopped") else
-            "All rounds finished." if designs and all(d["stage"] in ("done", "dropped") for d in designs.values())
+            "All rounds finished." if designs and all(d["stage"] in TERMINAL for d in designs.values())
             and len(designs) == 2 * len(ROUNDS) else "Run in progress or not finished."),
          "", "Scores are strict / partial % caught of 40 hidden bugs, mean over the suites (n). "
          + (S["audit"]["summary"] if S.get("audit") else
@@ -1317,6 +1519,7 @@ def _write_report():
         L.append(f"| {seed}{status} | {d['maker']} | {v.get('lines', 'n/a')} | {d.get('gate_retries_total', 0)} "
                  f"| {d.get('disputes_used', 0)}, {d.get('too_easy_used', 0)} | {v.get('caught', 'n/a')} ({v.get('pool', 'n/a')}) "
                  f"| {probes} | {cell(f.get('opus'))} | {cell(f.get('fable'))} | {cell(f.get('terra'))} |")
+    L += products_section(S)
     L += ["", "## Own design vs the other model's design", ""]
     for solver in ("opus", "fable"):
         own = [d["final"][solver]["strict"] for d in designs.values() if d["maker"] == solver
@@ -1356,7 +1559,7 @@ def _write_report():
     if notes:
         L += ["", "## Notes", ""] + notes
     runs = []
-    for c in sorted((REPO / "results" / "gen").rglob("config.json")):
+    for c in sorted(MODE.results.rglob("config.json")):
         try:
             if json.loads(c.read_text()).get("model") == TERRA:
                 runs.append(c.parent)
@@ -1366,7 +1569,7 @@ def _write_report():
     ok_cost = sum(x.get("cost", 0) for rs in rowsets.values() for x in rs if x["status"] != "error")
     err_rows = [x for rs in rowsets.values() for x in rs if x["status"] == "error"]
     unrec = S.get("terra_unrecorded", 0.0)
-    L += ["", "## Terra spend", "",
+    L += ["", f"## Terra spend (this run: {rel(MODE.results)})", "",
           f"${ok_cost + sum(x.get('cost', 0) for x in err_rows) + unrec:.2f} counted against the ${TERRA_CAP:.0f} cap, at "
           f"$2/$10 per 1M tokens in/out (twice the list price): answered requests ${ok_cost:.2f}; failed requests "
           f"charged at their worst case ${sum(x.get('cost', 0) for x in err_rows):.2f} ({len(err_rows)} rows); asks "
@@ -1480,9 +1683,11 @@ def main():
         return
     if a.cmd == "status":
         for s, d in STATE["designs"].items():
-            print(f"{s:<14} {d['stage']:<8} calls {len(d['gen_calls'])} versions {len(d['versions'])} "
-                  f"gate retries {d.get('gate_retries_total', 0)} disputes {d['disputes_used']} easy {d['too_easy_used']}")
-        print(f"runner alive: {runner_alive()} (last pid {STATE.get('runner_pid')}); Terra counted ${LEDGER.spent():.2f}; "
+            sel = "" if "selected" not in d else f" selected={d['selected']}" + (f" tier={d['tier']}" if d.get("tier") else "")
+            print(f"{s:<14} {d['stage']:<12} calls {len(d['gen_calls'])} versions {len(d['versions'])} "
+                  f"gate retries {d.get('gate_retries_total', 0)} disputes {d['disputes_used']} easy {d['too_easy_used']}{sel}")
+        print(f"runner alive: {runner_alive()} (last pid {STATE.get('runner_pid')}); Terra counted ${LEDGER.spent():.2f} "
+              f"of ${TERRA_CAP:.2f} this run ({rel(MODE.results)}), available ${LEDGER.available():.2f}; "
               f"limit waits {STATE.get('limit_waits', 0)}; stopped: {STATE.get('stopped')}")
         return
     try:
@@ -1492,6 +1697,10 @@ def main():
     keep_awake = subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())], start_new_session=True)
     STATE.pop("stopped", None)
     STATE.setdefault("started", now())
+    if MODE.name == "run" and RUN_RESULTS not in STATE.get("runs", {}):
+        old = {k: STATE.pop(k) for k in ("terra_unrecorded", "terra_error_rows", "terra_paused", "limit_waits")
+               if k in STATE}
+        STATE.setdefault("runs", {})[RUN_RESULTS] = {"started": now(), "previous_night_counters": old}
     STATE["runner_pid"] = os.getpid()
     try:
         preflight()
@@ -1510,9 +1719,11 @@ def main():
     signal.signal(signal.SIGINT, on_signal)
 
     if MODE.name == "smoke":
-        jobs = [[("gen_smoke", ROUNDS[0], "opus")]]
-    else:
-        jobs = [[(f"gen_r{r['round']}_{m}", r, m) for m in ("opus", "fable")] for r in ROUNDS]
+        jobs = [[("gen_smoke2", ROUNDS[0], "opus")]]
+    else:      # every unfinished round at once (rounds 1-3 finished on 2026-11-10)
+        todo = [r for r in ROUNDS if not all(STATE["designs"].get(f"gen_r{r['round']}_{m}", {}).get("stage") in TERMINAL
+                                             for m in ("opus", "fable"))]
+        jobs = [[(f"gen_r{r['round']}_{m}", r, m) for r in todo for m in ("opus", "fable")]]
     for round_jobs in jobs:
         if STOP.is_set():
             break

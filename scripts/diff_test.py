@@ -17,7 +17,7 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, FallingEdge, ReadOnly, RisingEdge, Timer
 
-from drivers import AhbLiteDriver, ApbDriver, InputGen, WishboneDriver, make_rng
+from drivers import AhbLiteDriver, ApbDriver, InputGen, WishboneDriver, make_rng, update_inputs
 
 CFG = json.loads(Path("diff_run.json").read_text())
 PARAMS = json.loads(os.environ.get("RTL_PARAMS", "{}"))
@@ -130,8 +130,7 @@ async def run_one(dut, run):
                     apb.reset()
         else:
             in_reset = False
-        for n, g in gens.items():
-            v = g.update(ph["inputs"].get(n))
+        for n, v in update_inputs(gens, ph["inputs"]).items():
             getattr(dut, n).value = v
             env[n] = v
         if apb:

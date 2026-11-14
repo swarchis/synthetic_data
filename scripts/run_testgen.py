@@ -52,6 +52,7 @@ from testgen import (FORBIDDEN_ATTRS, FORBIDDEN_NAMES, MODULE_API, TIMEOUT, grad
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT_VERSION = "tg3"         # bug mode. tg3/ts2: the rules list every allowed and banned name
 SUITE_PROMPT_VERSION = "ts2"   # (generated from testgen.py), so nothing is refused unannounced
+SUITE_PROMPT_VERSIONS = ("ts2", "ts3")   # ts3 = ts2 + TIMING_TS3 (testbench timing); pick with --prompt-version
 MAX_ERRORS_IN_A_ROW = 3
 SYSTEM = "You are an expert digital design and verification engineer."
 
@@ -134,6 +135,13 @@ leaves undefined.
 """
 
 
+# ts3 only: one paragraph against the testbench race (inputs changed in the same step as the PCLK rise).
+TIMING_TS3 = ("Testbench timing: the design samples inputs on the PCLK rising edge using the values present just "
+              "before it. Change inputs only after a FallingEdge(PCLK) (or after a Timer that ends strictly between "
+              "rising edges), never in the same simulation step as a RisingEdge(PCLK). Read outputs after the rising "
+              "edge has settled (for example after ReadOnly()).")
+
+
 FOCUS = """## Focus
 
 This suite is about one part of the design: {title}. {focus}
@@ -167,6 +175,8 @@ def build_prompt(unit, config):
     if config.get("mode") == "suite":
         prompt = SUITE_PROMPT.format(rules=rules, spec=spec, top=meta["top"], header=header(task_dir),
                                      skeleton=skeleton(task_dir))
+        if config.get("prompt_version") == "ts3":
+            prompt = prompt.replace("\n" + rules, "\n" + TIMING_TS3 + "\n\n" + rules, 1)
         if config.get("variants"):
             seed, area = unit[0].split("#")[0].split("/")
             a = load_areas(seed)[area]
@@ -239,7 +249,7 @@ def cmd_ask(args, ap):
             ap.error("--model openai:<name> is required")
         suite = args.mode == "suite"
         config = {"model": args.model, "effort": args.effort, "mode": args.mode,
-                  "prompt_version": SUITE_PROMPT_VERSION if suite else PROMPT_VERSION,
+                  "prompt_version": (args.prompt_version or SUITE_PROMPT_VERSION) if suite else PROMPT_VERSION,
                   "started": datetime.now().isoformat(timespec="seconds"), "tasks": args.tasks,
                   "seeds": args.seeds, "per_seed": args.per_seed, "samples": args.samples,
                   "max_output": args.max_output,
@@ -493,6 +503,7 @@ def main():
     a = sub.add_parser("ask")
     a.add_argument("--model")
     a.add_argument("--effort", choices=["minimal", "low", "medium", "high", "default"], default="medium")
+    a.add_argument("--prompt-version", choices=SUITE_PROMPT_VERSIONS, help="suite mode: prompt text (default ts2)")
     a.add_argument("--price-in", type=float)
     a.add_argument("--price-out", type=float)
     a.add_argument("--budget", type=float)
