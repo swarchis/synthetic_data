@@ -51,11 +51,17 @@ CLAUDE = shutil.which("claude") or str(Path.home() / ".local/bin/claude")
 MODELS = {"opus": "claude-opus-5-5", "fable": "claude-fable-5-2"}
 TERRA = "openai:gpt-6.1-terra"
 PRICE_IN, PRICE_OUT, MAX_OUTPUT = 2.0, 10.0, 24000
-TERRA_CAP = 8.0                    # this run only: counted over MODE.results (see Ledger), at the 2x prices above
+TERRA_CAP = 14.0                   # this run only: counted over MODE.results (see Ledger), at the 2x prices above
 CLAUDE_SLOTS = 5
 GEN_TIMEOUT_INITIAL = 120 * 60     # first generator call of a design; retries keep GEN_TIMEOUT
 GEN_TIMEOUT, SOLVE_TIMEOUT = 90 * 60, 40 * 60   # solver: same as Terra's per-request deadline (llm.py, 2400 s)
 LIMIT_WAIT, MAX_LIMIT_WAITS = 30 * 60, 8
+# Optional paid Fable: start the runner with FABLE_API_KEY set (never in a file) and Fable calls use that API key
+# instead of the plan. Opus stays on the plan. Each paid call is capped by claude -p --max-budget-usd, and the run
+# stops making paid calls once recorded spend plus one more call's cap would pass FABLE_API_CAP.
+FABLE_KEY = os.environ.pop("FABLE_API_KEY", None) or None   # popped: no child process (gates, docker) inherits it
+FABLE_CALL_CAP, FABLE_API_CAP = 8.0, 24.0
+FABLE_API_LOCK = threading.Lock()
 MAX_GATE_RETRIES, MAX_DISPUTES, MAX_TOO_EASY, TOO_EASY = 3, 1, 0, 0.75   # selection replaced the TOO EASY retry
 SUITE_PROMPT = "ts3"               # run_testgen suite prompt for every probe and final ask of this run
 RUN_RESULTS = "run2"               # results/gen/<this>: this run's probes and finals; the Terra cap counts only here
@@ -409,8 +415,23 @@ LIMIT_RE = re.compile(r"usage limit|limit reached|hit your [\w' ]{0,40}?(?:limit
                       r"requires usage credits|out of (?:extra )?usage|resets? (?:at |in )?\d|limit will reset", re.I)
 
 
-def clean_env(generator):
+def paid(model_key):
+    return model_key == "fable" and FABLE_KEY is not None
+
+
+def fable_api_spent():
+    """Paid Fable dollars recorded in calls.jsonl for this run (the API's own total_cost_usd per call)."""
+    total = 0.0
+    for r in read_rows(EXP / "calls.jsonl"):
+        if r.get("paid") and r.get("run") == RUN_RESULTS and r.get("mode") == "run":
+            total += r.get("cost_usd") or 0.0
+    return total
+
+
+def clean_env(generator, model_key=None):
     env = {k: os.environ[k] for k in ("HOME", "USER", "LOGNAME", "TMPDIR") if k in os.environ}
+    if paid(model_key):
+        env["ANTHROPIC_API_KEY"] = FABLE_KEY
     env.update(SHELL="/bin/zsh", LANG=os.environ.get("LANG", "en_US.UTF-8"),
                PATH=f"{Path(CLAUDE).parent}:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
                CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", CLAUDE_CODE_NO_MODEL_FALLBACK="1",
@@ -450,8 +471,18 @@ def claude_once(seed, model_key, prompt, *, cmd, cwd, timeout, tag, generator):
     d.mkdir(parents=True, exist_ok=True)
     name = next_call_name(seed, tag)
     (d / f"{name}.prompt.txt").write_text(prompt)
+    is_paid = paid(model_key)
+    if is_paid:
+        with FABLE_API_LOCK:
+            spent = fable_api_spent()
+            if spent + FABLE_CALL_CAP > FABLE_API_CAP + 1e-9:
+                log(f"{seed}: paid Fable cap ${FABLE_API_CAP} reached (spent ${spent:.2f}); not calling ({tag})")
+                return {"seed": seed, "tag": tag, "name": name, "ok": False, "limited": False, "auth": False,
+                        "timed_out": False, "budget_hit": True, "error": "paid Fable cap reached", "minutes": 0,
+                        "output_tokens": 0, "num_turns": 0, "result": ""}
+        cmd = cmd + ["--max-budget-usd", str(FABLE_CALL_CAP)]
     t0 = time.time()
-    rc, _, timed_out = run_proc(cmd, timeout, f"claude {seed} {tag}", cwd=cwd, env=clean_env(generator),
+    rc, _, timed_out = run_proc(cmd, timeout, f"claude {seed} {tag}", cwd=cwd, env=clean_env(generator, model_key),
                                 stdin_path=d / f"{name}.prompt.txt", out_path=d / f"{name}.json",
                                 err_path=d / f"{name}.err.txt")
     if generator and timed_out:
@@ -475,6 +506,11 @@ def claude_once(seed, model_key, prompt, *, cmd, cwd, timeout, tag, generator):
            "denials": len(data.get("permission_denials") or []),
            "result_chars": len(data.get("result") or "")}
     rec["ok"] = rc == 0 and bool(data) and not data.get("is_error") and data.get("subtype") == "success"
+    if is_paid:
+        # total_cost_usd is the API's own figure; a call with no figure (killed, no JSON) counts its full cap
+        cost = data.get("total_cost_usd")
+        rec.update(paid=True, run=RUN_RESULTS, cost_usd=float(cost) if cost is not None else FABLE_CALL_CAP,
+                   budget_hit="budget" in str(data.get("subtype", "")).lower())
     rec["api_error"], rec["api_error_status"] = data.get("api_error"), data.get("api_error_status")
     rec["safety_stops"] = data.get("safety_stops")
     # Only error text is searched: the result of a failed call, stderr, and the raw output when it is not JSON.
@@ -546,6 +582,8 @@ def claude_call(seed, model_key, prompt, *, kind, cwd, timeout, tag, generator, 
         if rec["auth"]:     # every later call would fail the same way: stop instead of dropping designs
             stop_run(f"Claude authentication failed ({rec['name']}): {rec['error'][:200]}")
             raise Stopped("auth")
+        if rec.get("budget_hit"):       # paid Fable: a call over its cap, or the run cap, is not retried
+            return rec
         if rec["ok"] or (generator and rec["timed_out"]):
             return rec
         if rec["timed_out"]:            # a solver that ran out of time once gets one more try, not two
@@ -1013,10 +1051,15 @@ def do_probe(seed):
     if run_dir is None or not [r for r in read_rows(run_dir / "answers.jsonl") if r["status"] != "error"]:
         if STATE.get("terra_paused") or LEDGER.available() < 0.35:
             why = f"Terra paused ({STATE['terra_paused']})" if STATE.get("terra_paused") else "no Terra budget left"
-            log(f"{seed}: {why}; no probe, going to the " + ("selection" if MODE.selection else "final solve"))
+            # selection: the Claude probe needs no Terra budget, so a candidate under the gate still gets it
+            t = pooled(ver)
+            nxt = ("cprobe" if t["n"] and t["strict"] <= CLAUDE_PROBE_GATE and "cprobe" not in ver else "select") \
+                if MODE.selection else "final"
+            log(f"{seed}: {why}; no probe, going to the "
+                + {"cprobe": "Claude probe", "select": "selection", "final": "final solve"}[nxt])
             with STATE_LOCK:
                 D(seed).setdefault("notes", []).append(f"{now()} probe skipped: {why}")
-            set_stage(seed, "select" if MODE.selection else "final")
+            set_stage(seed, nxt)
         else:
             step_failed(seed, "probe", "no Terra answers")
         return
@@ -1688,7 +1731,8 @@ def main():
                   f"gate retries {d.get('gate_retries_total', 0)} disputes {d['disputes_used']} easy {d['too_easy_used']}{sel}")
         print(f"runner alive: {runner_alive()} (last pid {STATE.get('runner_pid')}); Terra counted ${LEDGER.spent():.2f} "
               f"of ${TERRA_CAP:.2f} this run ({rel(MODE.results)}), available ${LEDGER.available():.2f}; "
-              f"limit waits {STATE.get('limit_waits', 0)}; stopped: {STATE.get('stopped')}")
+              f"limit waits {STATE.get('limit_waits', 0)}; stopped: {STATE.get('stopped')}; "
+              f"paid Fable ${fable_api_spent():.2f} of ${FABLE_API_CAP:.2f}")
         return
     try:
         os.setsid()          # own session: survives the terminal or app that launched it

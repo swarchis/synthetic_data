@@ -94,5 +94,77 @@ check("ts2 prompt identical to a config without prompt_version", p2 == p0)
 check("ts3 = ts2 + the timing paragraph", p3.replace(run_testgen.TIMING_TS3 + "\n\n", "", 1) == p2)
 check("runner asks with ts3", runner.host_config("x", 1)["prompt_version"] == "ts3" == runner.SUITE_PROMPT)
 
+# 5. Probe skipped for lack of Terra budget: a candidate under the Claude-probe gate still gets its Claude probe
+#    (bug in run2: gen_r4_fable went straight to selection without one).
+with tempfile.TemporaryDirectory() as td:
+    runner.MODE = runner.Mode("run")
+    runner.MODE.results = Path(td)
+    runner.STATE.clear()
+    runner.STATE["designs"] = {}
+    runner.LEDGER = runner.Ledger(0.0)
+    runner.save_state = lambda: None
+    runner.log = lambda msg: None          # never write test lines into the real log.txt
+    real_ask, runner.terra_ask = runner.terra_ask, lambda *a, **k: None
+    probe = {"scores": [1, 0, 0, 1, 1, 0, 1, 0], "partials": [1] * 8}
+    for name, scores, has_cp, want in [("low", [1, 0, 0, 1, 1, 0, 1, 0], False, "cprobe"),
+                                       ("high", [1] * 8, False, "select"),
+                                       ("done", [1, 0, 0, 1, 1, 0, 1, 0], True, "select")]:
+        ver = {"v": 2, "probes": [{"scores": scores, "partials": [1] * 8}]}
+        if has_cp:
+            ver["cprobe"] = {"strict": 0.5}
+        runner.STATE["designs"][name] = {"stage": "probe", "versions": [ver], "notes": []}
+        runner.do_probe(name)
+        got = runner.STATE["designs"][name]["stage"]
+        check(f"probe skipped ({name}): goes to {want}", got == want, got)
+    runner.terra_ask = real_ask
+
+# 6. Paid Fable (FABLE_API_KEY): only Fable calls get the key and a per-call budget; the run cap stops paid calls;
+#    a call over its budget is not retried. Uses a stub `claude` and a fake key: no real key, no money.
+import os  # noqa: E402
+import stat  # noqa: E402
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    stub = td / "claude"
+    stub.write_text("#!/usr/bin/env python3\nimport json, os, sys\n"
+                    "open(os.environ['STUB_LOG'] if 'STUB_LOG' in os.environ else '/dev/null', 'a')\n"
+                    "rec = {'has_key': os.environ.get('ANTHROPIC_API_KEY') == 'fake-test-key',\n"
+                    "       'any_key': 'ANTHROPIC_API_KEY' in os.environ, 'argv': sys.argv[1:]}\n"
+                    "open(os.path.join(os.path.dirname(__file__), 'seen.jsonl'), 'a').write(json.dumps(rec) + '\\n')\n"
+                    "sub = 'error_max_budget_usd' if 'BUDGET' in sys.stdin.read() else 'success'\n"
+                    "print(json.dumps({'type': 'result', 'subtype': sub, 'is_error': sub != 'success', 'result': 'ok',\n"
+                    "  'num_turns': 1, 'total_cost_usd': 8.5, 'modelUsage': {sys.argv[sys.argv.index('--model') + 1]:\n"
+                    "  {'outputTokens': 10}}}))\n")
+    stub.chmod(stub.stat().st_mode | stat.S_IEXEC)
+    seen = lambda: [json.loads(l) for l in (td / "seen.jsonl").read_text().splitlines()]
+    runner.EXP = td
+    runner.CLAUDE = str(stub)                       # claude_call builds its command from CLAUDE: never the real CLI
+    runner.kill_containers = lambda seed=None: None  # never touch a live run's containers
+    runner.MODE = runner.Mode("run")
+    runner.STATE.clear()
+    runner.STATE["designs"] = {}
+    runner.FABLE_KEY = "fake-test-key"
+    check("FABLE_API_KEY is not left in the runner's environment", "FABLE_API_KEY" not in os.environ)
+    call = lambda mk, prompt="p": runner.claude_once("t", mk, prompt, cmd=[str(stub), "-p", "--model", runner.MODELS[mk]],
+                                                    cwd=str(td), timeout=60, tag=f"solve_{mk}", generator=False)
+    r_opus = call("opus")
+    r_fab = call("fable")
+    s = seen()
+    check("Opus call gets no API key and no budget flag", not s[0]["any_key"] and "--max-budget-usd" not in s[0]["argv"])
+    check("Fable call gets the key and --max-budget-usd 8.0",
+          s[1]["has_key"] and s[1]["argv"][-2:] == ["--max-budget-usd", "8.0"], str(s[1]["argv"][-2:]))
+    check("paid call records the API's cost", r_fab.get("paid") and r_fab["cost_usd"] == 8.5 and abs(runner.fable_api_spent() - 8.5) < 1e-9)
+    call("fable")                                   # spent 17.0: 17 + 8 > 24, so the next paid call is refused
+    n = len(seen())
+    r_cap = call("fable")
+    check("run cap: no paid call once spent + one call's cap passes $24", r_cap.get("budget_hit") and len(seen()) == n,
+          f"spent {runner.fable_api_spent():.2f}")
+    check("Opus still runs after the paid cap", call("opus")["ok"])
+    runner.claude_once = (lambda real: (lambda *a, **k: dict(real(*a, **k), budget_hit=True)))(runner.claude_once)
+    runner.FABLE_API_CAP = 1000.0
+    n = len(seen())
+    rec = runner.claude_call("t", "fable", "BUDGET", kind="solve", cwd=str(td), timeout=60, tag="solve_fable",
+                             generator=False)
+    check("a call over its budget is not retried", len(seen()) == n + 1 and not rec["ok"], f"{len(seen()) - n} calls")
+
 print(f"\n{len(FAILS)} failed" if FAILS else "\nall passed")
 sys.exit(1 if FAILS else 0)
