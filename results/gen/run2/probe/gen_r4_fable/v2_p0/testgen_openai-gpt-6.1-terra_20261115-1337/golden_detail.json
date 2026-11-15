@@ -1,0 +1,42 @@
+{
+ "gen_r4_fable#2": {
+  "grade_reason": "fails on the correct design: register_map_and_access",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "register_map_and_access",
+    "message": "AssertionError: address 0xc: got 0x001462cb, expected 0x003777ff | assert 1336011 == 3635199",
+    "line": 53,
+    "context": [
+     "   47 |     await ClockCycles(dut.PCLK, count)",
+     "   48 |     await ReadOnly()",
+     "   49 | ",
+     "   50 | ",
+     "   51 | async def check_read(dut, addr, expected):",
+     "   52 |     actual = await read(dut, addr)",
+     "   53 >     assert actual == expected, ("
+    ]
+   }
+  ]
+ },
+ "gen_r4_fable#4": {
+  "grade_reason": "fails on the correct design: interrupts_requests_and_reset; AssertionError: assert (384 & 1792) == 0",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "interrupts_requests_and_reset",
+    "message": "AssertionError: assert (384 & 1792) == 0",
+    "line": 246,
+    "context": [
+     "  240 |     await write(dut, 0x11c, 0xe0)",
+     "  241 |     assert await read(dut, 0x200) == 2",
+     "  242 |     await idle(dut, 2)",
+     "  243 |     assert int(dut.IRQ.value) == 1",
+     "  244 |     await write(dut, 0x110, 0x007f005f)",
+     "  245 |     await idle(dut, 2)",
+     "  246 >     assert (await read(dut, 0x108) & 0x700) == 0"
+    ]
+   }
+  ]
+ }
+}

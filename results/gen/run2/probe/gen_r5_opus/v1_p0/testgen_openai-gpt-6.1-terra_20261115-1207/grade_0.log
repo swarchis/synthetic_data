@@ -1,0 +1,32 @@
+grading 8 answers (0 already graded), 6 at a time
+  [1/8] gen_r5_opus#2        graded       score 0.75 partial 0.75  caught 30/40
+  [2/8] gen_r5_opus#0        fails_golden score 0.00 partial 0.65  fails on the correct design: registers_fifo_interrupts; AssertionError: ('reset', 44)
+  [3/8] gen_r5_opus#1        graded       score 0.80 partial 0.80  caught 32/40
+  [4/8] gen_r5_opus#3        graded       score 0.80 partial 0.80  caught 32/40
+  [5/8] gen_r5_opus#4        fails_golden score 0.00 partial 0.00  fails on the correct design: test file did not run (import or syntax error, or no tests); ValueError
+  [6/8] gen_r5_opus#5        graded       score 0.78 partial 0.78  caught 31/40
+  [7/8] gen_r5_opus#6        graded       score 0.78 partial 0.78  caught 31/40
+  [8/8] gen_r5_opus#7        graded       score 0.82 partial 0.82  caught 33/40
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      59.1% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    67.2% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 6, fails_golden 2
+cost       $0.7026 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r5_opus       59.1%   67.2%   0.75/0.75 FG/0.65 0.80/0.80 0.80/0.80 FG/0.00 0.78/0.78 0.78/0.78 0.82/0.82 40
+
+bugs caught by label (over suites that passed golden)
+  compare_flip     7/18
+  const_change     21/30
+  delete_stmt      20/30
+  drop_not         24/30
+  invert_if        24/30
+  logic_flip       22/24
+  multi2           23/24
+  multi3           18/18
+  multi4           12/12
+  signal_swap      18/24
+

@@ -1,0 +1,33 @@
+grading 8 answers (0 already graded), 6 at a time
+  [1/8] gen_r5_fable#3       graded       score 0.97 partial 0.97  caught 39/40
+  [2/8] gen_r5_fable#1       graded       score 0.90 partial 0.90  caught 36/40
+  [3/8] gen_r5_fable#0       graded       score 0.97 partial 0.97  caught 39/40
+  [4/8] gen_r5_fable#2       graded       score 0.93 partial 0.93  caught 37/40
+  [5/8] gen_r5_fable#4       graded       score 0.97 partial 0.97  caught 39/40
+  [6/8] gen_r5_fable#5       graded       score 0.97 partial 0.97  caught 39/40
+  [7/8] gen_r5_fable#6       fails_golden score 0.00 partial 0.00  fails on the correct design: test file did not run (import or syntax error, or no tests); ValueError
+  [8/8] gen_r5_fable#7       graded       score 0.93 partial 0.93  caught 37/40
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      83.1% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    83.1% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 7, fails_golden 1
+cost       $0.7481 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r5_fable      83.1%   83.1%   0.97/0.97 0.90/0.90 0.97/0.97 0.93/0.93 0.97/0.97 0.97/0.97 FG/0.00 0.93/0.93 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       21/21
+  compare_flip     35/35
+  const_change     24/28
+  delete_stmt      14/21
+  drop_not         14/14
+  invert_if        28/28
+  logic_flip       34/35
+  multi2           26/28
+  multi3           28/28
+  multi4           14/14
+  signal_swap      28/28
+

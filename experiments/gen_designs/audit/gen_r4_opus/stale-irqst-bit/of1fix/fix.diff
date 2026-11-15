@@ -1,0 +1,42 @@
+--- of1/test_dut.py
++++ of1fix/test_dut.py
+@@ -333,7 +333,7 @@
+                  (0xFFFF0001, 1), (0x0001010C, 0x2281), (0xFFFF0204, 0)):
+         v = await peek(dut, a)
+         assert v == e, f"alias {hex(a)} read {hex(v)} exp {hex(e)}"
+-    await ReadOnly()
++    pass  # AUDIT: removed a second await ReadOnly() while already in ReadOnly (cocotb illegal transition)
+     assert int(dut.PREADY.value) == 1
+ 
+ 
+@@ -548,11 +548,11 @@
+     v = await peek_now(dut, A(0, IRQST))
+     assert v == 0
+     assert await peek(dut, IRQSUM) == 2
+-    await ReadOnly()
++    pass  # AUDIT: removed redundant ReadOnly
+     assert int(dut.IRQ.value) == 1
+     await apb_write(dut, A(1, IRQST), 0x80)
+     assert await peek(dut, A(1, IRQST)) == 0x40
+-    await ReadOnly()
++    pass  # AUDIT: removed redundant ReadOnly
+     assert int(dut.IRQ.value) == 0
+     assert await peek(dut, IRQSUM) == 0
+ 
+@@ -734,7 +734,7 @@
+         rx = await read_rx(dut, 0)
+         assert rx == expected_rx(word, dlc, data_bytes(d0, d1)), f"rx {rx}"
+         assert await peek(dut, A(0, IRQST)) == 0x3
+-        await ReadOnly()
++        pass  # AUDIT: removed redundant ReadOnly
+         assert int(dut.IRQ.value) == 1
+         assert await peek(dut, IRQSUM) == 1
+         await wait_idle(dut, 0)
+@@ -818,6 +818,7 @@
+         if k == 5:
+             await apb_write(dut, A(0, IRQST), 0x3FF)
+         await load_tx(dut, 0, word, 1, k, 0)
++        await apb_write(dut, A(0, IRQST), 0x2)  # AUDIT: clear TXI of the previous frame, else the wait returns at once
+         await apb_write(dut, A(0, CMD), 1)
+         await wait_until(dut, A(0, IRQST), lambda v: v & 2, 4000)
+         v = await peek(dut, A(0, STATUS))

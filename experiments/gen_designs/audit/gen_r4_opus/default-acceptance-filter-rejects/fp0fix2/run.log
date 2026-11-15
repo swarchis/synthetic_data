@@ -1,0 +1,198 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/fp0fix2/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/59)
+  3425.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+  3425.00ns INFO     cocotb.regression                  running test_dut.test_register_access (2/59)
+ 12280.00ns INFO     cocotb.regression                  test_dut.test_register_access passed
+ 12280.00ns INFO     cocotb.regression                  running test_dut.test_apb_protocol (3/59)
+ 12505.00ns INFO     cocotb.regression                  test_dut.test_apb_protocol passed
+ 12505.00ns INFO     cocotb.regression                  running test_dut.test_errcnt_status_irq (4/59)
+ 19970.00ns INFO     cocotb.regression                  test_dut.test_errcnt_status_irq passed
+ 19970.00ns INFO     cocotb.regression                  running test_dut.test_async_reset (5/59)
+ 23375.00ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+ 23375.00ns INFO     cocotb.regression                  running test_dut.test_integration_timing_default (6/59)
+ 28135.01ns INFO     cocotb.regression                  test_dut.test_integration_timing_default passed
+ 28135.01ns INFO     cocotb.regression                  running test_dut.test_integration_timing_ps2_zero (7/59)
+ 32125.01ns INFO     cocotb.regression                  test_dut.test_integration_timing_ps2_zero passed
+ 32125.01ns INFO     cocotb.regression                  running test_dut.test_integration_timing_wide (8/59)
+ 36895.01ns INFO     cocotb.regression                  test_dut.test_integration_timing_wide passed
+ 36895.01ns INFO     cocotb.regression                  running test_dut.test_integration_dominant_restart (9/59)
+                                                            A long dominant level during integration restarts the count of 11 recessive bits.
+ 41280.01ns INFO     cocotb.regression                  test_dut.test_integration_dominant_restart passed
+ 41280.01ns INFO     cocotb.regression                  running test_dut.test_lb_timeline_default (10/59)
+ 59425.01ns INFO     cocotb.regression                  test_dut.test_lb_timeline_default passed
+ 59425.01ns INFO     cocotb.regression                  running test_dut.test_lb_timeline_ext_passive (11/59)
+ 99770.01ns INFO     cocotb.regression                  test_dut.test_lb_timeline_ext_passive passed
+ 99770.01ns INFO     cocotb.regression                  running test_dut.test_lb_timeline_fast_ep_boundary (12/59)
+109305.01ns INFO     cocotb.regression                  test_dut.test_lb_timeline_fast_ep_boundary passed
+109305.01ns INFO     cocotb.regression                  running test_dut.test_lb_timeline_listen_bit_set (13/59)
+128260.01ns INFO     cocotb.regression                  test_dut.test_lb_timeline_listen_bit_set passed
+128260.01ns INFO     cocotb.regression                  running test_dut.test_tx_wave_ack_aligned (14/59)
+146445.01ns INFO     cocotb.regression                  test_dut.test_tx_wave_ack_aligned passed
+146445.01ns INFO     cocotb.regression                  running test_dut.test_tx_wave_ack_resync_limited (15/59)
+175810.01ns INFO     cocotb.regression                  test_dut.test_tx_wave_ack_resync_limited passed
+175810.01ns INFO     cocotb.regression                  running test_dut.test_tx_wave_ack_resync_within_sjw (16/59)
+187915.02ns INFO     cocotb.regression                  test_dut.test_tx_wave_ack_resync_within_sjw passed
+187915.02ns INFO     cocotb.regression                  running test_dut.test_tx_wave_ack_resync_sjw3_limited (17/59)
+204360.02ns INFO     cocotb.regression                  test_dut.test_tx_wave_ack_resync_sjw3_limited passed
+204360.02ns INFO     cocotb.regression                  running test_dut.test_tx_wave_ack_resync_e1 (18/59)
+228685.02ns INFO     cocotb.regression                  test_dut.test_tx_wave_ack_resync_e1 passed
+228685.02ns INFO     cocotb.regression                  running test_dut.test_lb_fifo (19/59)
+307920.02ns INFO     cocotb.regression                  test_dut.test_lb_fifo passed
+307920.02ns INFO     cocotb.regression                  running test_dut.test_lb_filter (20/59)
+449615.02ns INFO     cocotb.regression                  test_dut.test_lb_filter passed
+449615.02ns INFO     cocotb.regression                  running test_dut.test_lb_exact_edges (21/59)
+506980.02ns INFO     cocotb.regression                  test_dut.test_lb_exact_edges passed
+506980.02ns INFO     cocotb.regression                  running test_dut.test_lb_abort_and_cmds (22/59)
+527605.02ns INFO     cocotb.regression                  test_dut.test_lb_abort_and_cmds passed
+527605.02ns INFO     cocotb.regression                  running test_dut.test_lb_ignores_bus (23/59)
+540070.02ns INFO     cocotb.regression                  test_dut.test_lb_ignores_bus passed
+540070.02ns INFO     cocotb.regression                  running test_dut.test_rx_frame_std (24/59)
+557865.02ns INFO     cocotb.regression                  test_dut.test_rx_frame_std passed
+557865.02ns INFO     cocotb.regression                  running test_dut.test_rx_frame_ext_passive_receiver (25/59)
+586640.02ns INFO     cocotb.regression                  test_dut.test_rx_frame_ext_passive_receiver passed
+586640.02ns INFO     cocotb.regression                  running test_dut.test_rx_frame_remote (26/59)
+599215.03ns INFO     cocotb.regression                  test_dut.test_rx_frame_remote passed
+599215.03ns INFO     cocotb.regression                  running test_dut.test_rx_frame_rec1 (27/59)
+616290.03ns INFO     cocotb.regression                  test_dut.test_rx_frame_rec1 passed
+616290.03ns INFO     cocotb.regression                  running test_dut.test_rx_stuff_error (28/59)
+624425.03ns INFO     cocotb.regression                  test_dut.test_rx_stuff_error passed
+624425.03ns INFO     cocotb.regression                  running test_dut.test_rx_stuff_error_dominant_after_flag (29/59)
+633750.03ns INFO     cocotb.regression                  test_dut.test_rx_stuff_error_dominant_after_flag passed
+633750.03ns INFO     cocotb.regression                  running test_dut.test_rx_stuff_error_8_dominant_after_flag (30/59)
+644365.03ns INFO     cocotb.regression                  test_dut.test_rx_stuff_error_8_dominant_after_flag passed
+644365.03ns INFO     cocotb.regression                  running test_dut.test_rx_stuff_error_listen (31/59)
+652500.03ns INFO     cocotb.regression                  test_dut.test_rx_stuff_error_listen passed
+652500.03ns INFO     cocotb.regression                  running test_dut.test_rx_stuff_error_passive (32/59)
+660635.03ns INFO     cocotb.regression                  test_dut.test_rx_stuff_error_passive passed
+660635.03ns INFO     cocotb.regression                  running test_dut.test_rx_crc_error (33/59)
+679350.03ns INFO     cocotb.regression                  test_dut.test_rx_crc_error passed
+679350.03ns INFO     cocotb.regression                  running test_dut.test_rx_form_crc_delim (34/59)
+698065.03ns INFO     cocotb.regression                  test_dut.test_rx_form_crc_delim passed
+698065.03ns INFO     cocotb.regression                  running test_dut.test_rx_form_eof3 (35/59)
+716960.03ns INFO     cocotb.regression                  test_dut.test_rx_form_eof3 passed
+716960.03ns INFO     cocotb.regression                  running test_dut.test_rx_overload_eof7 (36/59)
+736005.04ns INFO     cocotb.regression                  test_dut.test_rx_overload_eof7 passed
+736005.04ns INFO     cocotb.regression                  running test_dut.test_rx_overload_int1 (37/59)
+755230.04ns INFO     cocotb.regression                  test_dut.test_rx_overload_int1 passed
+755230.04ns INFO     cocotb.regression                  running test_dut.test_rx_overload_int2 (38/59)
+774635.04ns INFO     cocotb.regression                  test_dut.test_rx_overload_int2 passed
+774635.04ns INFO     cocotb.regression                  running test_dut.test_rx_sof_in_int3 (39/59)
+807150.04ns INFO     cocotb.regression                  test_dut.test_rx_sof_in_int3 passed
+807150.04ns INFO     cocotb.regression                  running test_dut.test_rx_resync_slow_sender (40/59)
+855825.04ns INFO     cocotb.regression                  test_dut.test_rx_resync_slow_sender passed
+855825.04ns INFO     cocotb.regression                  running test_dut.test_rx_resync_fast_sender (41/59)
+903100.04ns INFO     cocotb.regression                  test_dut.test_rx_resync_fast_sender passed
+903100.04ns INFO     cocotb.regression                  running test_dut.test_two_channel_transfer (42/59)
+966945.04ns INFO     cocotb.regression                  test_dut.test_two_channel_transfer passed
+966945.04ns INFO     cocotb.regression                  running test_dut.test_arbitration_standard (43/59)
+1061960.04ns INFO     cocotb.regression                  test_dut.test_arbitration_standard passed
+1061960.04ns INFO     cocotb.regression                  running test_dut.test_arbitration_extended (44/59)
+1227475.04ns INFO     cocotb.regression                  test_dut.test_arbitration_extended passed
+1227475.04ns INFO     cocotb.regression                  running test_dut.test_tx_ack_error (45/59)
+1247960.04ns INFO     cocotb.regression                  test_dut.test_tx_ack_error passed
+1247960.04ns INFO     cocotb.regression                  running test_dut.test_tx_bit_error (46/59)
+1268445.04ns INFO     cocotb.regression                  test_dut.test_tx_bit_error passed
+1268445.04ns INFO     cocotb.regression                  running test_dut.test_tx_stuff_error (47/59)
+1290730.05ns INFO     cocotb.regression                  test_dut.test_tx_stuff_error passed
+1290730.05ns INFO     cocotb.regression                  running test_dut.test_tx_stuff_error_arbitration (48/59)
+1311215.05ns INFO     cocotb.regression                  test_dut.test_tx_stuff_error_arbitration passed
+1311215.05ns INFO     cocotb.regression                  running test_dut.test_tx_form_crc_delim (49/59)
+1331700.05ns INFO     cocotb.regression                  test_dut.test_tx_form_crc_delim passed
+1331700.05ns INFO     cocotb.regression                  running test_dut.test_tx_form_ack_delim (50/59)
+1352185.05ns INFO     cocotb.regression                  test_dut.test_tx_form_ack_delim passed
+1352185.05ns INFO     cocotb.regression                  running test_dut.test_tx_form_eof7 (51/59)
+1372670.05ns INFO     cocotb.regression                  test_dut.test_tx_form_eof7 passed
+1372670.05ns INFO     cocotb.regression                  running test_dut.test_tx_arbitration_lost_to_pin (52/59)
+1393155.05ns INFO     cocotb.regression                  test_dut.test_tx_arbitration_lost_to_pin passed
+1393155.05ns INFO     cocotb.regression                  running test_dut.test_tx_passive_ack_error (53/59)
+1413640.05ns INFO     cocotb.regression                  test_dut.test_tx_passive_ack_error passed
+1413640.05ns INFO     cocotb.regression                  running test_dut.test_tx_passive_ack_error_dominant_in_flag (54/59)
+1434125.05ns INFO     cocotb.regression                  test_dut.test_tx_passive_ack_error_dominant_in_flag passed
+1434125.05ns INFO     cocotb.regression                  running test_dut.test_ack_error_to_error_passive (55/59)
+1571780.05ns INFO     cocotb.regression                  test_dut.test_ack_error_to_error_passive passed
+1571780.05ns INFO     cocotb.regression                  running test_dut.test_bus_off_and_recovery (56/59)
+1704495.05ns INFO     cocotb.regression                  test_dut.test_bus_off_and_recovery passed
+1704495.05ns INFO     cocotb.regression                  running test_dut.test_leave_reset_bus_off (57/59)
+1712170.06ns INFO     cocotb.regression                  test_dut.test_leave_reset_bus_off passed
+1712170.06ns INFO     cocotb.regression                  running test_dut.test_abort_during_integration (58/59)
+1716015.06ns INFO     cocotb.regression                  test_dut.test_abort_during_integration passed
+1716015.06ns INFO     cocotb.regression                  running test_dut.test_enter_reset_mid_frame (59/59)
+1722080.06ns INFO     cocotb.regression                  test_dut.test_enter_reset_mid_frame passed
+1722080.06ns INFO     cocotb.regression                  *************************************************************************************************************
+                                                        ** TEST                                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************************
+                                                        ** test_dut.test_reset_values                            PASS        3425.00           0.01     479958.00  **
+                                                        ** test_dut.test_register_access                         PASS        8855.00           0.02     516714.44  **
+                                                        ** test_dut.test_apb_protocol                            PASS         225.00           0.00     415992.60  **
+                                                        ** test_dut.test_errcnt_status_irq                       PASS        7465.00           0.02     492454.85  **
+                                                        ** test_dut.test_async_reset                             PASS        3405.00           0.01     518284.56  **
+                                                        ** test_dut.test_integration_timing_default              PASS        4760.00           0.01     487205.73  **
+                                                        ** test_dut.test_integration_timing_ps2_zero             PASS        3990.00           0.01     496858.34  **
+                                                        ** test_dut.test_integration_timing_wide                 PASS        4770.00           0.01     496465.57  **
+                                                        ** test_dut.test_integration_dominant_restart            PASS        4385.00           0.01     651096.67  **
+                                                        ** test_dut.test_lb_timeline_default                     PASS       18145.00           0.03     697947.24  **
+                                                        ** test_dut.test_lb_timeline_ext_passive                 PASS       40345.00           0.06     732620.25  **
+                                                        ** test_dut.test_lb_timeline_fast_ep_boundary            PASS        9535.00           0.02     570434.31  **
+                                                        ** test_dut.test_lb_timeline_listen_bit_set              PASS       18955.00           0.03     719865.93  **
+                                                        ** test_dut.test_tx_wave_ack_aligned                     PASS       18185.00           0.04     445501.51  **
+                                                        ** test_dut.test_tx_wave_ack_resync_limited              PASS       29365.00           0.06     513586.25  **
+                                                        ** test_dut.test_tx_wave_ack_resync_within_sjw           PASS       12105.00           0.02     522513.29  **
+                                                        ** test_dut.test_tx_wave_ack_resync_sjw3_limited         PASS       16445.00           0.03     522420.76  **
+                                                        ** test_dut.test_tx_wave_ack_resync_e1                   PASS       24325.00           0.05     509112.22  **
+                                                        ** test_dut.test_lb_fifo                                 PASS       79235.00           0.14     546716.76  **
+                                                        ** test_dut.test_lb_filter                               PASS      141695.00           0.26     538459.20  **
+                                                        ** test_dut.test_lb_exact_edges                          PASS       57365.00           0.09     646796.48  **
+                                                        ** test_dut.test_lb_abort_and_cmds                       PASS       20625.00           0.04     544305.35  **
+                                                        ** test_dut.test_lb_ignores_bus                          PASS       12465.00           0.03     435079.17  **
+                                                        ** test_dut.test_rx_frame_std                            PASS       17795.00           0.04     484174.33  **
+                                                        ** test_dut.test_rx_frame_ext_passive_receiver           PASS       28775.00           0.06     473419.67  **
+                                                        ** test_dut.test_rx_frame_remote                         PASS       12575.00           0.03     436343.44  **
+                                                        ** test_dut.test_rx_frame_rec1                           PASS       17075.00           0.03     491574.97  **
+                                                        ** test_dut.test_rx_stuff_error                          PASS        8135.00           0.02     537722.36  **
+                                                        ** test_dut.test_rx_stuff_error_dominant_after_flag      PASS        9325.00           0.02     532497.05  **
+                                                        ** test_dut.test_rx_stuff_error_8_dominant_after_flag    PASS       10615.00           0.02     532619.71  **
+                                                        ** test_dut.test_rx_stuff_error_listen                   PASS        8135.00           0.01     555754.81  **
+                                                        ** test_dut.test_rx_stuff_error_passive                  PASS        8135.00           0.02     539575.49  **
+                                                        ** test_dut.test_rx_crc_error                            PASS       18715.00           0.04     517507.17  **
+                                                        ** test_dut.test_rx_form_crc_delim                       PASS       18715.00           0.04     518503.64  **
+                                                        ** test_dut.test_rx_form_eof3                            PASS       18895.00           0.04     516485.55  **
+                                                        ** test_dut.test_rx_overload_eof7                        PASS       19045.00           0.04     519536.01  **
+                                                        ** test_dut.test_rx_overload_int1                        PASS       19225.00           0.04     506245.24  **
+                                                        ** test_dut.test_rx_overload_int2                        PASS       19405.00           0.04     442605.80  **
+                                                        ** test_dut.test_rx_sof_in_int3                          PASS       32515.00           0.06     509279.62  **
+                                                        ** test_dut.test_rx_resync_slow_sender                   PASS       48675.00           0.06     759135.84  **
+                                                        ** test_dut.test_rx_resync_fast_sender                   PASS       47275.00           0.06     759888.39  **
+                                                        ** test_dut.test_two_channel_transfer                    PASS       63845.00           0.12     527708.23  **
+                                                        ** test_dut.test_arbitration_standard                    PASS       95015.00           0.18     529760.28  **
+                                                        ** test_dut.test_arbitration_extended                    PASS      165515.00           0.31     528572.39  **
+                                                        ** test_dut.test_tx_ack_error                            PASS       20485.00           0.04     509166.53  **
+                                                        ** test_dut.test_tx_bit_error                            PASS       20485.00           0.04     529143.58  **
+                                                        ** test_dut.test_tx_stuff_error                          PASS       22285.00           0.04     531574.01  **
+                                                        ** test_dut.test_tx_stuff_error_arbitration              PASS       20485.00           0.04     537094.29  **
+                                                        ** test_dut.test_tx_form_crc_delim                       PASS       20485.00           0.04     533924.69  **
+                                                        ** test_dut.test_tx_form_ack_delim                       PASS       20485.00           0.04     533151.72  **
+                                                        ** test_dut.test_tx_form_eof7                            PASS       20485.00           0.04     539400.70  **
+                                                        ** test_dut.test_tx_arbitration_lost_to_pin              PASS       20485.00           0.04     538680.25  **
+                                                        ** test_dut.test_tx_passive_ack_error                    PASS       20485.00           0.04     542731.07  **
+                                                        ** test_dut.test_tx_passive_ack_error_dominant_in_flag   PASS       20485.00           0.04     534791.23  **
+                                                        ** test_dut.test_ack_error_to_error_passive              PASS      137655.00           0.22     626696.10  **
+                                                        ** test_dut.test_bus_off_and_recovery                    PASS      132715.00           0.20     650822.14  **
+                                                        ** test_dut.test_leave_reset_bus_off                     PASS        7675.00           0.02     491640.51  **
+                                                        ** test_dut.test_abort_during_integration                PASS        3845.00           0.01     329331.48  **
+                                                        ** test_dut.test_enter_reset_mid_frame                   PASS        6065.00           0.01     557814.46  **
+                                                        *************************************************************************************************************
+                                                        ** TESTS=59 PASS=59 FAIL=0 SKIP=0                                 1722080.06           3.11     554223.07  **
+                                                        *************************************************************************************************************

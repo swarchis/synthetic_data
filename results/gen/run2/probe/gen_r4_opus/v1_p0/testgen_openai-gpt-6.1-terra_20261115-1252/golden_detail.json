@@ -1,0 +1,130 @@
+{
+ "gen_r4_opus#0": {
+  "grade_reason": "fails on the correct design: registers_and_decode, counter_thresholds_and_interrupts; AssertionError: address 0x120: got 0x0, expected 0xc0",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_decode",
+    "message": "AssertionError: address 0x0: got 0x0, expected 0x6 | assert 0 == 6",
+    "line": 47,
+    "context": [
+     "   41 |     assert int(dut.PREADY.value) == 1",
+     "   42 |     return int(dut.PRDATA.value)",
+     "   43 | ",
+     "   44 | ",
+     "   45 | async def expect(dut, addr, expected):",
+     "   46 |     actual = await read(dut, addr)",
+     "   47 >     assert actual == expected, ("
+    ]
+   },
+   {
+    "test": "counter_thresholds_and_interrupts",
+    "message": "AssertionError: address 0x120: got 0x0, expected 0xc0 | assert 0 == 192",
+    "line": 47,
+    "context": [
+     "   41 |     assert int(dut.PREADY.value) == 1",
+     "   42 |     return int(dut.PRDATA.value)",
+     "   43 | ",
+     "   44 | ",
+     "   45 | async def expect(dut, addr, expected):",
+     "   46 |     actual = await read(dut, addr)",
+     "   47 >     assert actual == expected, ("
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#1": {
+  "grade_reason": "fails on the correct design: modes_commands_and_abort, loopback_fifo_filter_and_overrun; AssertionError: assert 0 == 4",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "modes_commands_and_abort",
+    "message": "AssertionError: assert 0 == 2",
+    "line": 217,
+    "context": [
+     "  211 |     await write(dut, 0x04, 1)",
+     "  212 |     assert (await read(dut, 0x08)) & 1 == 0",
+     "  213 | ",
+     "  214 |     await write(dut, 0x00, 3)",
+     "  215 |     assert await read(dut, 0x00) == 3",
+     "  216 |     await write(dut, 0x00, 0)",
+     "  217 >     assert await read(dut, 0x00) == 2"
+    ]
+   },
+   {
+    "test": "loopback_fifo_filter_and_overrun",
+    "message": "AssertionError: assert 0 == 4",
+    "line": 313,
+    "context": [
+     "  307 |     await write(dut, 0x0C, BTR_FAST)",
+     "  308 |     await write(dut, 0x28, 0xA55A1234)",
+     "  309 |     await write(dut, 0x2C, 0xFFFFFFFF)",
+     "  310 |     await write(dut, 0x24, 0x3FF)",
+     "  311 |     await write(dut, 0x00, 5)",
+     "  312 |     await write(dut, 0x00, 0)",
+     "  313 >     assert await read(dut, 0x00) == 4"
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#2": {
+  "grade_reason": "fails on the correct design: error_status_and_interrupts",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "error_status_and_interrupts",
+    "message": "AssertionError: address 00000204: got 00000003 expected 00000002 | assert 3 == 2",
+    "line": 51,
+    "context": [
+     "   45 |     assert int(dut.PREADY.value) == 1",
+     "   46 |     return int(dut.PRDATA.value)",
+     "   47 | ",
+     "   48 | ",
+     "   49 | async def check(dut, addr, expected):",
+     "   50 |     got = await read(dut, addr)",
+     "   51 >     assert got == expected, ("
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#3": {
+  "grade_reason": "fails on the correct design: integration_and_recovery_timing",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "integration_and_recovery_timing",
+    "message": "AssertionError: Incorrect integration run timing | assert 1 == 2 | +  where 1 = int(LogicArray('00000000000000000000000000000001', Range(31, 'downto', 0))) | +    where LogicArray('00000000000000000000000000000001', Range(31, 'downto', 0)) = PackedObject(gen_can.PRDATA).value",
+    "line": 273,
+    "context": [
+     "  267 |             if edge < sample_first:",
+     "  268 |                 expected = 0",
+     "  269 |             else:",
+     "  270 |                 expected = (edge - sample_first) // bit_clocks + 1",
+     "  271 |                 if expected == 11:",
+     "  272 |                     expected = 0",
+     "  273 >             assert int(dut.PRDATA.value) == expected, \"Incorrect integration run timing\""
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#5": {
+  "grade_reason": "fails on the correct design: counter_status_interrupts_and_modes",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "counter_status_interrupts_and_modes",
+    "message": "AssertionError: address 204: got 3 expected 2 | assert 3 == 2",
+    "line": 48,
+    "context": [
+     "   42 |     assert int(dut.PREADY.value) == 1",
+     "   43 |     return int(dut.PRDATA.value)",
+     "   44 | ",
+     "   45 | ",
+     "   46 | async def expect(dut, addr, value):",
+     "   47 |     actual = await read(dut, addr)",
+     "   48 >     assert actual == value, \"address %x: got %x expected %x\" % (addr, actual, value)"
+    ]
+   }
+  ]
+ }
+}

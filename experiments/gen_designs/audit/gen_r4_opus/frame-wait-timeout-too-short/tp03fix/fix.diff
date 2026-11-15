@@ -1,0 +1,11 @@
+--- tp03/test_dut.py
++++ tp03fix/test_dut.py
+@@ -59,7 +59,7 @@
+     )
+ 
+ 
+-async def wait_irq_bit(dut, base, bit, limit=1800, loopback=False):
++async def wait_irq_bit(dut, base, bit, limit=6000, loopback=False):
+     for unused in range(limit):
+         value = await read(dut, base + 0x20)
+         if loopback:

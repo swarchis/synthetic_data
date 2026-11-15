@@ -1,0 +1,32 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/tf4fix/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_apb (1/4)
+  2186.00ns INFO     cocotb.regression                  test_dut.registers_and_apb passed
+  2186.00ns INFO     cocotb.regression                  running test_dut.error_status_and_interrupts (2/4)
+  3772.00ns INFO     cocotb.regression                  test_dut.error_status_and_interrupts passed
+  3772.00ns INFO     cocotb.regression                  running test_dut.integration_and_abort (3/4)
+  5958.00ns INFO     cocotb.regression                  test_dut.integration_and_abort passed
+  5958.00ns INFO     cocotb.regression                  running test_dut.loopback_fifo_filter_and_interrupts (4/4)
+ 86024.00ns INFO     cocotb.regression                  test_dut.loopback_fifo_filter_and_interrupts passed
+ 86024.00ns INFO     cocotb.regression                  ******************************************************************************************************
+                                                        ** TEST                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************
+                                                        ** test_dut.registers_and_apb                     PASS        2186.00           0.01     224240.59  **
+                                                        ** test_dut.error_status_and_interrupts           PASS        1586.00           0.00     422473.23  **
+                                                        ** test_dut.integration_and_abort                 PASS        2186.00           0.00     467647.80  **
+                                                        ** test_dut.loopback_fifo_filter_and_interrupts   PASS       80066.00           0.19     411940.81  **
+                                                        ******************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                              86024.00           0.21     402782.50  **
+                                                        ******************************************************************************************************

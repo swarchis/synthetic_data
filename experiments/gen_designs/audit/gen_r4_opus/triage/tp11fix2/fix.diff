@@ -1,0 +1,30 @@
+--- tp11/test_dut.py
++++ tp11fix2/test_dut.py
+@@ -236,14 +236,14 @@
+     await write(dut, MODE, 7)
+     assert await read(dut, MODE) == 7
+     await write(dut, MODE, 0)
+-    assert await read(dut, MODE) == 6
++    assert await read(dut, MODE) == 0  # AUDIT: spec 364
+     old_btr = await read(dut, BTR)
+     await write(dut, BTR, 0)
+     assert await read(dut, BTR) == old_btr
+     await write(dut, ERRCNT, 0x00FF01FF)
+     assert await read(dut, ERRCNT) == 0
+     await write(dut, MODE, 1)
+-    assert await read(dut, MODE) == 7
++    assert await read(dut, MODE) == 1  # AUDIT: spec 364
+     await write(dut, MODE, 1)
+     assert await read(dut, MODE) == 1
+     await write(dut, BTR, 0xFFFFFFFF)
+@@ -449,6 +449,10 @@
+         await write(dut, CMD, 4)
+ 
+     await write(dut, IRQST, 0x3FF)
++    await FallingEdge(dut.PCLK)  # AUDIT: end the APB write; write() leaves PSEL/PENABLE/PWRITE=1, so the W1C write repeats every edge (spec 33)
++    dut.PSEL.value = 0
++    dut.PENABLE.value = 0
++    dut.PWRITE.value = 0
+     bad = external_frame(frame_word(0x345), 3, 0x12345678, 0, bad_crc=True)
+     await drive_external_bits(dut, bad + [1] * 12, 28)
+     await ClockCycles(dut.PCLK, 100)

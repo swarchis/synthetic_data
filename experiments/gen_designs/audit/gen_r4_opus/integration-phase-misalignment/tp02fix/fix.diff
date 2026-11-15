@@ -1,0 +1,16 @@
+--- tp02/test_dut.py
++++ tp02fix/test_dut.py
+@@ -450,6 +450,13 @@
+     await write(dut, 0x104, 1)
+     await FallingEdge(dut.PCLK)
+     dut.can_rx_i.value = 1
++    # AUDIT: the channels left reset mode at different edges, so their bit phases differ and a constant
++    # dominant bus gives no edge to align them (spec 121, 141-150). One dominant pulse (falling edge)
++    # hard-synchronizes both in bus integration (spec 150, 157) so they finish integration together.
++    await ClockCycles(dut.PCLK, 3 * 14)
++    dut.can_rx_i.value = 0
++    await ClockCycles(dut.PCLK, 14)
++    dut.can_rx_i.value = 1
+ 
+     await wait_bits(dut, 0x120, 0x10, 0x10)
+     assert await read(dut, 0x118) == 0

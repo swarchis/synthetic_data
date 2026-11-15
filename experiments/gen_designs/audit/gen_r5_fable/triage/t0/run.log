@@ -1,0 +1,40 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_i2s -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_i2s TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_fifo_interrupts (1/5)
+  1415.00ns INFO     cocotb.regression                  test_dut.registers_and_fifo_interrupts passed
+  1415.00ns INFO     cocotb.regression                  running test_dut.stopped_clock_handshakes_and_soft_reset (2/5)
+  3270.00ns INFO     cocotb.regression                  test_dut.stopped_clock_handshakes_and_soft_reset passed
+  3270.00ns INFO     cocotb.regression                  running test_dut.clock_loss_and_interrupts (3/5)
+  3835.00ns INFO     cocotb.regression                  test_dut.clock_loss_and_interrupts passed
+  3835.00ns INFO     cocotb.regression                  running test_dut.frame_sync_events (4/5)
+  6670.00ns INFO     cocotb.regression                  test_dut.frame_sync_events passed
+  6670.00ns INFO     cocotb.regression                  running test_dut.tdm_transmit_and_receive (5/5)
+ 17115.00ns WARNING  cocotb.regression                  test_dut.tdm_transmit_and_receive failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 398, in tdm_transmit_and_receive
+                                                            assert await peek(dut, 0x1C) == word
+                                                        AssertionError: assert 67 == 195
+ 17115.00ns INFO     cocotb.regression                  **********************************************************************************************************
+                                                        ** TEST                                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************************
+                                                        ** test_dut.registers_and_fifo_interrupts             PASS        1415.00           0.00     454417.73  **
+                                                        ** test_dut.stopped_clock_handshakes_and_soft_reset   PASS        1855.00           0.00     630041.61  **
+                                                        ** test_dut.clock_loss_and_interrupts                 PASS         565.00           0.00     608781.76  **
+                                                        ** test_dut.frame_sync_events                         PASS        2835.00           0.00     717797.30  **
+                                                        ** test_dut.tdm_transmit_and_receive                  FAIL       10445.00           0.01     713202.52  **
+                                                        **********************************************************************************************************
+                                                        ** TESTS=5 PASS=4 FAIL=1 SKIP=0                                  17115.00           0.03     622494.87  **
+                                                        **********************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

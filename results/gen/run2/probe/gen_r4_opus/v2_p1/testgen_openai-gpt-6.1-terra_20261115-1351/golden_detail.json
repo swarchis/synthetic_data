@@ -1,0 +1,192 @@
+{
+ "gen_r4_opus#1": {
+  "grade_reason": "fails on the correct design: registers_and_decode, external_frames_and_crc_error_in_listen_mode; AssertionError: assert (0 & 33) == 32",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_decode",
+    "message": "AssertionError: assert 0 == 6",
+    "line": 239,
+    "context": [
+     "  233 |     assert (await read(dut, STATUS)) & 1 == 0",
+     "  234 | ",
+     "  235 |     # LISTEN and LOOPBACK are writable only when RESET was already set.",
+     "  236 |     await write(dut, MODE, 7)",
+     "  237 |     assert await read(dut, MODE) == 7",
+     "  238 |     await write(dut, MODE, 0)",
+     "  239 >     assert await read(dut, MODE) == 6"
+    ]
+   },
+   {
+    "test": "external_frames_and_crc_error_in_listen_mode",
+    "message": "AssertionError: assert (0 & 33) == 32",
+    "line": 456,
+    "context": [
+     "  450 | ",
+     "  451 |     await write(dut, IRQST, 0x3FF)",
+     "  452 |     bad = external_frame(frame_word(0x345), 3, 0x12345678, 0, bad_crc=True)",
+     "  453 |     await drive_external_bits(dut, bad + [1] * 12, 28)",
+     "  454 |     await ClockCycles(dut.PCLK, 100)",
+     "  455 |     assert ((await read(dut, STATUS)) >> 12) & 7 == 0",
+     "  456 >     assert (await read(dut, IRQST)) & 0x21 == 0x20"
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#4": {
+  "grade_reason": "fails on the correct design: error_thresholds_and_modes, integration_timing_and_abort, loopback_fifo_filter_and_interrupts, missing_ack_and_retry_abort; AssertionError: interrupt status did not reach requested value",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "error_thresholds_and_modes",
+    "message": "AssertionError: assert (0 & 64)",
+    "line": 198,
+    "context": [
+     "  192 |         assert await read(dut, 0x20) == changed",
+     "  193 |         assert await read(dut, 0x204) == int(changed != 0)",
+     "  194 |         assert int(dut.IRQ.value) == int(changed != 0)",
+     "  195 |         previous = expected",
+     "  196 | ",
+     "  197 |     await write(dut, 0x110, 96)",
+     "  198 >     assert (await read(dut, 0x120)) & 0x40"
+    ]
+   },
+   {
+    "test": "integration_timing_and_abort",
+    "message": "AssertionError: assert (261 & 7) == 0",
+    "line": 282,
+    "context": [
+     "  276 |         await write(dut, offset, 0xFFFFFFFF)",
+     "  277 |     assert await read(dut, 0x30) == 0x13540000",
+     "  278 |     assert await read(dut, 0x34) == 5",
+     "  279 |     assert await read(dut, 0x38) == 0x11223344",
+     "  280 |     assert await read(dut, 0x3C) == 0x55667788",
+     "  281 |     await write(dut, 0x04, 2)",
+     "  282 >     assert (await read(dut, 0x08)) & 7 == 0"
+    ]
+   },
+   {
+    "test": "loopback_fifo_filter_and_interrupts",
+    "message": "AssertionError: interrupt status did not reach requested value | assert False",
+    "line": 53,
+    "context": [
+     "   47 | ",
+     "   48 | async def wait_irq_bits(dut, base, bits, limit=1800):",
+     "   49 |     for _ in range(limit):",
+     "   50 |         value = await read(dut, base + 0x20)",
+     "   51 |         if value & bits == bits:",
+     "   52 |             return value",
+     "   53 >     assert False, \"interrupt status did not reach requested value\""
+    ]
+   },
+   {
+    "test": "missing_ack_and_retry_abort",
+    "message": "AssertionError: assert (1805 & 7) == 0",
+    "line": 379,
+    "context": [
+     "  373 |     status = await read(dut, 0x08)",
+     "  374 |     assert status & 1",
+     "  375 |     assert status & 2 == 0",
+     "  376 |     assert await read(dut, 0x204) == 1",
+     "  377 |     assert int(dut.IRQ.value) == 1",
+     "  378 |     await write(dut, 0x04, 2)",
+     "  379 >     assert (await read(dut, 0x08)) & 7 == 0"
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#3": {
+  "grade_reason": "fails on the correct design: registers_and_apb",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_apb",
+    "message": "AssertionError: address 00000000: got 00000000 expected 00000006 | assert 0 == 6",
+    "line": 47,
+    "context": [
+     "   41 |     await Timer(1, unit=\"ns\")",
+     "   42 |     return int(dut.PRDATA.value)",
+     "   43 | ",
+     "   44 | ",
+     "   45 | async def check_read(dut, addr, expected):",
+     "   46 |     actual = await read(dut, addr)",
+     "   47 >     assert actual == expected, ("
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#5": {
+  "grade_reason": "fails on the correct design: loopback_fifo_filter_and_overrun; AssertionError: transmit request did not complete",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "loopback_fifo_filter_and_overrun",
+    "message": "AssertionError: transmit request did not complete | assert False",
+    "line": 69,
+    "context": [
+     "   63 | ",
+     "   64 | async def wait_tx_done(dut, base):",
+     "   65 |     for unused in range(1500):",
+     "   66 |         status = await read(dut, base + 0x08)",
+     "   67 |         if not (status & 1):",
+     "   68 |             return",
+     "   69 >     assert False, \"transmit request did not complete\""
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#7": {
+  "grade_reason": "fails on the correct design: loopback_fifo_filter_and_overrun, second_channel_loopback_and_isolation; AssertionError: transmission did not complete",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "loopback_fifo_filter_and_overrun",
+    "message": "AssertionError: transmission did not complete | assert False",
+    "line": 64,
+    "context": [
+     "   58 | ",
+     "   59 | ",
+     "   60 | async def wait_tx_done(dut, base):",
+     "   61 |     for _ in range(1200):",
+     "   62 |         if (await read(dut, base + 0x20)) & 2:",
+     "   63 |             return",
+     "   64 >     assert False, \"transmission did not complete\""
+    ]
+   },
+   {
+    "test": "second_channel_loopback_and_isolation",
+    "message": "AssertionError: transmission did not complete | assert False",
+    "line": 64,
+    "context": [
+     "   58 | ",
+     "   59 | ",
+     "   60 | async def wait_tx_done(dut, base):",
+     "   61 |     for _ in range(1200):",
+     "   62 |         if (await read(dut, base + 0x20)) & 2:",
+     "   63 |             return",
+     "   64 >     assert False, \"transmission did not complete\""
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#6": {
+  "grade_reason": "fails on the correct design: loopback_fifo_filter_and_overrun; AssertionError: transmit request did not complete",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "loopback_fifo_filter_and_overrun",
+    "message": "AssertionError: transmit request did not complete | assert False",
+    "line": 66,
+    "context": [
+     "   60 | ",
+     "   61 | async def wait_tx_done(dut, base):",
+     "   62 |     for unused in range(1200):",
+     "   63 |         status = await read(dut, base + 0x08)",
+     "   64 |         if not (status & 1):",
+     "   65 |             return",
+     "   66 >     assert False, \"transmit request did not complete\""
+    ]
+   }
+  ]
+ }
+}

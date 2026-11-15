@@ -1,0 +1,38 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/tp02dbg/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=arbitration_and_retransmission COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.arbitration_and_retransmission (1/1)
+  5700.00ns INFO     test                               MON ch1 t=5700 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 4:0T 5:1T 5:0T 5:1T 5:0T 5:0T 5:0T 5:0T 5:0T 5:1T 5:0T 5:0T 5:0T 6:0T 7:0T 11:1T 11:0T 12:0T 12:0T 12:1T 12:0T 13:0T 13:1T 13:1T 13:1T 13:1T 13:0T 13:0T
+  5720.00ns INFO     test                               MON ch0 t=5720 1:0 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:0 1:1 1:0 1:1 1:0 1:0 1:0 1:0 1:0 1:1 1:0 1:0 1:0 1:0 1:0 1:1 1:0 1:0 1:0 1:1 1:0 1:0 1:1 1:1 1:1 1:1 1:0 1:0
+ 11300.00ns INFO     test                               MON ch1 t=11300 13:0T 13:0T 13:1T 13:0T 13:1T 13:0T 13:1T 13:1T 13:0T 14:1T 14:1T 14:0T 14:1T 14:0T 14:1T 14:1T 14:0T 14:1T 14:1T 14:0T 14:1T 14:0T 14:0T 14:1T 15:1T 16:1TE4 20:0T 20:0T 20:0T 20:0T 20:0T 20:0T 21:1T 22:1T 22:1T 22:1T 22:1T 22:1T 22:1T 22:1T
+ 11320.00ns INFO     test                               MON ch0 t=11320 1:0 1:0 1:1 1:0 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:0 1:1 1:1 1:0 1:1 1:1 1:0 1:1 1:0 1:0 1:1 1:1 1:1 1:0 1:0 1:0 1:0 1:0 1:0 1:1 1:1 1:1 1:1 1:1 1:1 1:1 1:1
+ 16920.00ns INFO     test                               MON ch0 t=16920 1:1 1:1 1:1 4:0T 5:0T 5:0T 5:1T 5:0T 5:0T 5:0T 5:0T 5:0T 5:1T 5:0T 5:0T 5:0T 6:0T 7:0T 11:1T 11:0T 12:0T 12:0T 12:1T 12:0T 13:0T 13:0T 13:1T 13:1T 13:0T 13:1T 13:0T 13:0T 13:0T 13:0T 13:0T 13:1T 13:1T 13:0T 13:0T 13:1T
+ 16940.00ns INFO     test                               MON ch1 t=16940 19:1T 19:1T 19:1T 4:0T 5:0T 5:0 5:1 5:0 5:0 5:0 5:0 5:0 5:1 5:0 5:0 5:0 6:0 7:0 11:1 11:0 12:0 12:0 12:1 12:0 13:0 13:0 13:1 13:1 13:0 13:1 13:0 13:0 13:0 13:0 13:0 13:1 13:1 13:0 13:0 13:1
+ 22540.00ns INFO     test                               MON ch1 t=22540 13:0 14:1 14:1 14:1 14:0 14:0 14:0 14:1 14:1 14:1 14:1 14:0 14:0 14:0 14:1 14:1 15:1 16:0 17:1 18:1 18:1 18:1 18:1 18:1 18:1 18:1 19:1 19:1 19:1 4:0T 5:1T 5:0T 5:1T 5:0T 5:0T 5:0T 5:0T 5:0T 5:1T 5:0T
+ 22560.00ns INFO     test                               MON ch0 t=22560 13:0T 14:1T 14:1T 14:1T 14:0T 14:0T 14:0T 14:1T 14:1T 14:1T 14:1T 14:0T 14:0T 14:0T 14:1T 14:1T 15:1T 16:0T 17:1T 18:1T 18:1T 18:1T 18:1T 18:1T 18:1T 18:1T 19:1T 19:1T 19:1T 2:0 5:1 5:0 5:1 5:0 5:0 5:0 5:0 5:0 5:1 5:0
+ 28140.00ns INFO     test                               MON ch1 t=28140 5:0T 5:0T 6:0T 7:0T 11:1T 11:0T 12:0T 12:0T 12:1T 12:0T 13:0T 13:1T 13:1T 13:1T 13:1T 13:0T 13:0T 13:0T 13:0T 13:1T 13:0T 13:1T 13:0T 13:1T 13:1T 13:0T 14:1T 14:1T 14:0T 14:1T 14:0T 14:1T 14:1T 14:0T 14:1T 14:1T 14:0T 14:1T 14:0T 14:0T
+ 28160.00ns INFO     test                               MON ch0 t=28160 5:0 5:0 6:0 7:0 11:1 11:0 12:0 12:0 12:1 12:0 13:0 13:1 13:1 13:1 13:1 13:0 13:0 13:0 13:0 13:1 13:0 13:1 13:0 13:1 13:1 13:0 14:1 14:1 14:0 14:1 14:0 14:1 14:1 14:0 14:1 14:1 14:0 14:1 14:0 14:0
+ 29726.00ns WARNING  cocotb.regression                  test_dut.arbitration_and_retransmission failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/tp02dbg/test_dut.py", line 460, in arbitration_and_retransmission
+                                                            assert await read(dut, 0x110) == 0
+                                                        AssertionError: assert 7 == 0
+ 29726.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_dut.arbitration_and_retransmission   FAIL       29726.00           0.09     330507.55  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                         29726.00           0.09     328282.26  **
+                                                        *************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

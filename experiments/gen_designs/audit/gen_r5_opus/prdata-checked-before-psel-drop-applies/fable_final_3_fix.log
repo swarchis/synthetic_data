@@ -1,0 +1,56 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_i2s -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_i2s TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.t01_reset_values (1/12)
+   865.00ns INFO     cocotb.regression                  test_dut.t01_reset_values passed
+   865.00ns INFO     cocotb.regression                  running test_dut.t02_registers (2/12)
+  8050.00ns INFO     cocotb.regression                  test_dut.t02_registers passed
+  8050.00ns INFO     cocotb.regression                  running test_dut.t03_txfifo_irq (3/12)
+ 11455.00ns INFO     cocotb.regression                  test_dut.t03_txfifo_irq passed
+ 11455.00ns INFO     cocotb.regression                  running test_dut.t04_clock_loss_timing (4/12)
+ 13320.00ns INFO     cocotb.regression                  test_dut.t04_clock_loss_timing passed
+ 13320.00ns INFO     cocotb.regression                  running test_dut.t05_cdc_latency (5/12)
+ 14855.00ns INFO     cocotb.regression                  test_dut.t05_cdc_latency passed
+ 14855.00ns INFO     cocotb.regression                  running test_dut.t06_lossrst (6/12)
+ 28270.01ns INFO     cocotb.regression                  test_dut.t06_lossrst passed
+ 28270.01ns INFO     cocotb.regression                  running test_dut.t10_i2s_default_then_tdm (7/12)
+127595.01ns INFO     cocotb.regression                  test_dut.t10_i2s_default_then_tdm passed
+127595.01ns INFO     cocotb.regression                  running test_dut.t11_i2s24_then_tdm_d0_lsb (8/12)
+275250.01ns INFO     cocotb.regression                  test_dut.t11_i2s24_then_tdm_d0_lsb passed
+275250.01ns INFO     cocotb.regression                  running test_dut.t12_tdm_level_cut_then_w1 (9/12)
+420215.01ns INFO     cocotb.regression                  test_dut.t12_tdm_level_cut_then_w1 passed
+420215.01ns INFO     cocotb.regression                  running test_dut.t13_tdm_w32_then_single_slot (10/12)
+522640.01ns INFO     cocotb.regression                  test_dut.t13_tdm_w32_then_single_slot passed
+522640.01ns INFO     cocotb.regression                  running test_dut.t14_i2s32_right_then_tdm_cut (11/12)
+621505.01ns INFO     cocotb.regression                  test_dut.t14_i2s32_right_then_tdm_cut passed
+621505.01ns INFO     cocotb.regression                  running test_dut.t15_tdm_misc (12/12)
+725610.01ns INFO     cocotb.regression                  test_dut.t15_tdm_misc passed
+725610.01ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                        ** TEST                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************
+                                                        ** test_dut.t01_reset_values               PASS         865.00           0.00     432545.20  **
+                                                        ** test_dut.t02_registers                  PASS        7185.00           0.01     594251.86  **
+                                                        ** test_dut.t03_txfifo_irq                 PASS        3405.00           0.01     322216.87  **
+                                                        ** test_dut.t04_clock_loss_timing          PASS        1865.00           0.00     476870.26  **
+                                                        ** test_dut.t05_cdc_latency                PASS        1535.00           0.00     507340.24  **
+                                                        ** test_dut.t06_lossrst                    PASS       13415.00           0.03     487812.27  **
+                                                        ** test_dut.t10_i2s_default_then_tdm       PASS       99325.00           0.21     462499.92  **
+                                                        ** test_dut.t11_i2s24_then_tdm_d0_lsb      PASS      147655.00           0.28     529561.32  **
+                                                        ** test_dut.t12_tdm_level_cut_then_w1      PASS      144965.00           0.25     576050.01  **
+                                                        ** test_dut.t13_tdm_w32_then_single_slot   PASS      102425.00           0.17     594582.44  **
+                                                        ** test_dut.t14_i2s32_right_then_tdm_cut   PASS       98865.00           0.17     597588.55  **
+                                                        ** test_dut.t15_tdm_misc                   PASS      104105.00           0.17     625481.75  **
+                                                        ***********************************************************************************************
+                                                        ** TESTS=12 PASS=12 FAIL=0 SKIP=0                    725610.01           1.31     553704.58  **
+                                                        ***********************************************************************************************

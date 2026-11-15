@@ -1,0 +1,16 @@
+375,376c375,377
+<                 if index >= 1:
+<                     bitnum = index - 1
+---
+>                 # AUDIT FIX: data bit 15 (last bit of slot 1) is due at index 16 = index 0 of the next frame (spec 292).
+>                 src_frame, bitnum = (frame_num, index - 1) if index >= 1 else (frame_num - 1, 15)
+>                 if src_frame >= 0:
+381c382
+<                         serial_in = (rx[2 * frame_num + slot] >> shift) & 1
+---
+>                         serial_in = (rx[2 * src_frame + slot] >> shift) & 1
+395a397,400
+>         # AUDIT FIX: the late edge (index 16 of the last frame) carries data bit 15 of the last frame (spec 292).
+>         j = 15 % 8
+>         lastbit = (rx[5] >> (j if lsb else effective - 1 - j)) & 1 if j < effective else 0
+>         await bit_step(dut, 0, lastbit)

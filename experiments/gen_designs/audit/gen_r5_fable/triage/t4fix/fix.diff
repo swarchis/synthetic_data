@@ -1,0 +1,4 @@
+147a148,150
+>     # AUDIT FIX: FIFOCTL was written 0xFFFFFFFF -> RXTHR=15, so RXHIGH (RXLVL 0 >= 15) is false (spec 112, 386).
+>     # Set RXTHR=0 (TXTHR stays 15, no flush bits) so both level conditions really hold, as the comment intends.
+>     await write(dut, 0x20, 0x00F)

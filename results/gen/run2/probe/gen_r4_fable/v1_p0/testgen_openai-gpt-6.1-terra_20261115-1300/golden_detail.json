@@ -1,0 +1,62 @@
+{
+ "gen_r4_fable#3": {
+  "grade_reason": "fails on the correct design: modes_counters_and_interrupts; AssertionError: assert 2 == 14",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "modes_counters_and_interrupts",
+    "message": "AssertionError: assert 2 == 14",
+    "line": 220,
+    "context": [
+     "  214 |         assert (await read(dut, 0x18) & 0x3FF) == flags",
+     "  215 | ",
+     "  216 |     # Mode bits other than RM are writable only when RM was already set.",
+     "  217 |     await write(dut, 0x00, 0xF)",
+     "  218 |     assert await read(dut, 0x00) == 0xF",
+     "  219 |     await write(dut, 0x00, 0x2)",
+     "  220 >     assert await read(dut, 0x00) == 0xE"
+    ]
+   }
+  ]
+ },
+ "gen_r4_fable#7": {
+  "grade_reason": "fails on the correct design: register_map_and_access",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "register_map_and_access",
+    "message": "AssertionError: assert 0 == 162254319",
+    "line": 167,
+    "context": [
+     "  161 |             await write(dut, base + offset, 0x5a96c3e1)",
+     "  162 |             assert await peek(dut, base + offset) == (0x5a96c3e1 & mask)",
+     "  163 | ",
+     "  164 |     # Address bits above bit 11 and below bit 2 are ignored.",
+     "  165 |     await write(dut, 0xa5a50123, 0x89abcdef)",
+     "  166 |     assert await peek(dut, 0x120) == 0x09abcdef",
+     "  167 >     assert await peek(dut, 0xfff01221) == 0x09abcdef"
+    ]
+   }
+  ]
+ },
+ "gen_r4_fable#6": {
+  "grade_reason": "fails on the correct design: loopback_fifo_filter_and_overrun; AssertionError: Unexpected error, overrun, or arbitration loss",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "loopback_fifo_filter_and_overrun",
+    "message": "AssertionError: Unexpected error, overrun, or arbitration loss | assert (10 & 28) == 0",
+    "line": 88,
+    "context": [
+     "   82 | ",
+     "   83 | async def send_and_wait(dut, base, ident, dlc, d0, d1):",
+     "   84 |     await write(dut, base + 0x18, 0x3FF)",
+     "   85 |     await set_buffer(dut, base, ident, dlc, d0, d1)",
+     "   86 |     await write(dut, base + 0x04, 1)",
+     "   87 |     flags = await wait_bits(dut, base + 0x18, 2, 2)",
+     "   88 >     assert flags & 0x1C == 0, \"Unexpected error, overrun, or arbitration loss\""
+    ]
+   }
+  ]
+ }
+}

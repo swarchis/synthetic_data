@@ -1,0 +1,106 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/of1/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/20)
+  1475.00ns WARNING  cocotb.regression                  test_dut.test_reset_values failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/of1/test_dut.py", line 336, in test_reset_values
+                                                            await ReadOnly()
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/_gpi_triggers.py", line 189, in __await__
+                                                            raise RuntimeError(
+                                                        RuntimeError: Attempted illegal transition: awaiting ReadOnly in ReadOnly phase
+  1475.00ns INFO     cocotb.regression                  running test_dut.test_async_reset (2/20)
+  3780.00ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+  3780.00ns INFO     cocotb.regression                  running test_dut.test_apb_protocol (3/20)
+  3945.00ns INFO     cocotb.regression                  test_dut.test_apb_protocol passed
+  3945.00ns INFO     cocotb.regression                  running test_dut.test_register_rw (4/20)
+  6820.00ns INFO     cocotb.regression                  test_dut.test_register_rw passed
+  6820.00ns INFO     cocotb.regression                  running test_dut.test_mode_bits (5/20)
+  7495.00ns INFO     cocotb.regression                  test_dut.test_mode_bits passed
+  7495.00ns INFO     cocotb.regression                  running test_dut.test_errcnt_status_irq (6/20)
+  9350.00ns WARNING  cocotb.regression                  test_dut.test_errcnt_status_irq failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/of1/test_dut.py", line 551, in test_errcnt_status_irq
+                                                            await ReadOnly()
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/_gpi_triggers.py", line 189, in __await__
+                                                            raise RuntimeError(
+                                                        RuntimeError: Attempted illegal transition: awaiting ReadOnly in ReadOnly phase
+  9350.00ns INFO     cocotb.regression                  running test_dut.test_integration_timing (7/20)
+ 54145.01ns INFO     cocotb.regression                  test_dut.test_integration_timing passed
+ 54145.01ns INFO     cocotb.regression                  running test_dut.test_tx_abort_rules (8/20)
+ 56320.01ns INFO     cocotb.regression                  test_dut.test_tx_abort_rules passed
+ 56320.01ns INFO     cocotb.regression                  running test_dut.test_loopback_frames (9/20)
+ 68425.01ns WARNING  cocotb.regression                  test_dut.test_loopback_frames failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/of1/test_dut.py", line 737, in test_loopback_frames
+                                                            await ReadOnly()
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/_gpi_triggers.py", line 189, in __await__
+                                                            raise RuntimeError(
+                                                        RuntimeError: Attempted illegal transition: awaiting ReadOnly in ReadOnly phase
+ 68425.01ns INFO     cocotb.regression                  running test_dut.test_filter_loopback (10/20)
+161680.01ns INFO     cocotb.regression                  test_dut.test_filter_loopback passed
+161680.01ns INFO     cocotb.regression                  running test_dut.test_fifo_overrun (11/20)
+168405.01ns WARNING  cocotb.regression                  test_dut.test_fifo_overrun failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/of1/test_dut.py", line 824, in test_fifo_overrun
+                                                            assert st_rxcnt(v) == min(k, 4), f"frame {k} rxcnt {st_rxcnt(v)}"
+                                                        AssertionError: frame 2 rxcnt 1
+                                                        assert 1 == 2
+                                                         +  where 1 = st_rxcnt(4609)
+                                                         +  and   2 = min(2, 4)
+168405.01ns INFO     cocotb.regression                  running test_dut.test_tx_decode_normal (12/20)
+248440.01ns INFO     cocotb.regression                  test_dut.test_tx_decode_normal passed
+248440.01ns INFO     cocotb.regression                  running test_dut.test_ext_rx_frames (13/20)
+369125.01ns INFO     cocotb.regression                  test_dut.test_ext_rx_frames passed
+369125.01ns INFO     cocotb.regression                  running test_dut.test_ext_rx_errors (14/20)
+421220.01ns INFO     cocotb.regression                  test_dut.test_ext_rx_errors passed
+421220.01ns INFO     cocotb.regression                  running test_dut.test_overload (15/20)
+492555.01ns INFO     cocotb.regression                  test_dut.test_overload passed
+492555.01ns INFO     cocotb.regression                  running test_dut.test_rec_ack (16/20)
+557430.02ns INFO     cocotb.regression                  test_dut.test_rec_ack passed
+557430.02ns INFO     cocotb.regression                  running test_dut.test_listen_only (17/20)
+597295.02ns INFO     cocotb.regression                  test_dut.test_listen_only passed
+597295.02ns INFO     cocotb.regression                  running test_dut.test_ack_error_passive (18/20)
+708860.02ns INFO     cocotb.regression                  test_dut.test_ack_error_passive passed
+708860.02ns INFO     cocotb.regression                  running test_dut.test_bus_off_recovery (19/20)
+843785.02ns INFO     cocotb.regression                  test_dut.test_bus_off_recovery passed
+843785.02ns INFO     cocotb.regression                  running test_dut.test_arbitration (20/20)
+993090.02ns INFO     cocotb.regression                  test_dut.test_arbitration passed
+993090.02ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** test_dut.test_reset_values         FAIL        1475.00           0.01     191040.52  **
+                                                        ** test_dut.test_async_reset          PASS        2305.00           0.01     242831.83  **
+                                                        ** test_dut.test_apb_protocol         PASS         165.00           0.00     209269.23  **
+                                                        ** test_dut.test_register_rw          PASS        2875.00           0.01     236270.62  **
+                                                        ** test_dut.test_mode_bits            PASS         675.00           0.00     307598.78  **
+                                                        ** test_dut.test_errcnt_status_irq    FAIL        1855.00           0.00     373574.60  **
+                                                        ** test_dut.test_integration_timing   PASS       44795.00           0.11     401056.32  **
+                                                        ** test_dut.test_tx_abort_rules       PASS        2175.00           0.01     221672.05  **
+                                                        ** test_dut.test_loopback_frames      FAIL       12105.00           0.04     338610.47  **
+                                                        ** test_dut.test_filter_loopback      PASS       93255.00           0.26     362619.41  **
+                                                        ** test_dut.test_fifo_overrun         FAIL        6725.00           0.02     370525.97  **
+                                                        ** test_dut.test_tx_decode_normal     PASS       80035.00           0.36     220746.88  **
+                                                        ** test_dut.test_ext_rx_frames        PASS      120685.00           0.28     426175.94  **
+                                                        ** test_dut.test_ext_rx_errors        PASS       52095.00           0.14     372303.05  **
+                                                        ** test_dut.test_overload             PASS       71335.00           0.19     366290.59  **
+                                                        ** test_dut.test_rec_ack              PASS       64875.00           0.20     322846.79  **
+                                                        ** test_dut.test_listen_only          PASS       39865.00           0.10     391161.54  **
+                                                        ** test_dut.test_ack_error_passive    PASS      111565.00           0.29     386297.65  **
+                                                        ** test_dut.test_bus_off_recovery     PASS      134925.00           0.35     383142.44  **
+                                                        ** test_dut.test_arbitration          PASS      149305.00           0.42     356956.79  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=20 PASS=16 FAIL=4 SKIP=0               993090.02           2.83     351429.48  **
+                                                        ******************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 4

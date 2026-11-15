@@ -1,0 +1,70 @@
+{
+ "gen_r5_opus#1": {
+  "grade_reason": "fails on the correct design: register_access",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "register_access",
+    "message": "AssertionError: assert 0 == 65280",
+    "line": 570,
+    "context": [
+     "  564 |     await apb_write(dut, SLOTEN, 0xFFFFA55A)",
+     "  565 |     assert await apb_read(dut, SLOTEN) == 0xA55A",
+     "  566 |     assert (await apb_read(dut, STATUS)) & 0x1FFF == 0x1000",
+     "  567 |     await apb_write(dut, SLOTEN, 0x1234)",
+     "  568 |     assert await apb_read(dut, SLOTEN) == 0xA55A",
+     "  569 |     await apb_write(dut, CTRL, 0xFFFF00FC)",
+     "  570 >     assert await apb_read(dut, CTRL) == 0xFF00"
+    ]
+   }
+  ]
+ },
+ "gen_r5_opus#5": {
+  "grade_reason": "fails on the correct design: test_fs_miss_once, test_lossrst_hold, test_loss_no_lossrst",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_fs_miss_once",
+    "message": "AssertionError: RIS 0x4f exp 0xf | assert 79 == 15",
+    "line": 300,
+    "context": [
+     "  294 |     lv = await apb_read(dut, LEVEL)",
+     "  295 |     n = len(rx_list)",
+     "  296 |     assert lv == (txlvl | (n << 8)), \"LEVEL \" + hex(lv) + \" exp tx \" + str(txlvl) + \" rx \" + str(n)",
+     "  297 |     ris = await apb_read(dut, RIS)",
+     "  298 |     er = (int(txlvl <= wm[0]) | (int(n >= wm[1]) << 1) | (res['txur'] << 2)",
+     "  299 |           | (res['rxor'] << 3) | (fsacq << 7))",
+     "  300 >     assert ris == er, \"RIS \" + hex(ris) + \" exp \" + hex(er)"
+    ]
+   },
+   {
+    "test": "test_lossrst_hold",
+    "message": "AssertionError: CLKLOSS t-tc=0 | assert ((384 >> 8) & 1) == 0",
+    "line": 958,
+    "context": [
+     "  952 |     await M.play(fs, sd, 0, stop)",
+     "  953 |     tc = M.tfall",
+     "  954 |     rec = await watch(dut, [STATUS, RIS], 22)",
+     "  955 |     for t, v, sig in rec:",
+     "  956 |         cl = 1 if t >= tc + 120 else 0",
+     "  957 |         assert (v[0] >> 13) & 1 == cl, \"CLKLOST t-tc=\" + str(t - tc)",
+     "  958 >         assert (v[1] >> 8) & 1 == cl, \"CLKLOSS t-tc=\" + str(t - tc)"
+    ]
+   },
+   {
+    "test": "test_loss_no_lossrst",
+    "message": "AssertionError: assert ((384 >> 8) & 1) == 0",
+    "line": 1001,
+    "context": [
+     "  995 |     await M.play(fs, sd, 0, stop)",
+     "  996 |     tc = M.tfall",
+     "  997 |     rec = await watch(dut, [STATUS, RIS], 40)",
+     "  998 |     for t, v, sig in rec:",
+     "  999 |         cl = 1 if t >= tc + 120 else 0",
+     " 1000 |         assert (v[0] >> 13) & 1 == cl, \"CLKLOST t-tc=\" + str(t - tc)",
+     " 1001 >         assert (v[1] >> 8) & 1 == cl"
+    ]
+   }
+  ]
+ }
+}

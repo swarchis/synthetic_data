@@ -1,0 +1,172 @@
+{
+ "gen_r4_opus#1": {
+  "grade_reason": "fails on the correct design: test_reset_values, test_errcnt_status_irq, test_loopback_frames, test_fifo_overrun",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_reset_values",
+    "message": "RuntimeError: Attempted illegal transition: awaiting ReadOnly in ReadOnly phase",
+    "line": 336,
+    "context": [
+     "  330 |         assert v == 0, f\"unmapped {hex(a)} read {hex(v)}\"",
+     "  331 |     for a, e in ((0xABCD0200, VERSION_VAL), (0x00000203, VERSION_VAL),",
+     "  332 |                  (0x12340202, VERSION_VAL), (0x0000010F, 0x2281),",
+     "  333 |                  (0xFFFF0001, 1), (0x0001010C, 0x2281), (0xFFFF0204, 0)):",
+     "  334 |         v = await peek(dut, a)",
+     "  335 |         assert v == e, f\"alias {hex(a)} read {hex(v)} exp {hex(e)}\"",
+     "  336 >     await ReadOnly()"
+    ]
+   },
+   {
+    "test": "test_errcnt_status_irq",
+    "message": "RuntimeError: Attempted illegal transition: awaiting ReadOnly in ReadOnly phase",
+    "line": 551,
+    "context": [
+     "  545 |     await apb_write(dut, A(0, IRQST), 0)",
+     "  546 |     assert await peek(dut, A(0, IRQST)) == 0x40",
+     "  547 |     await apb_write(dut, A(0, IRQST), 0x40)",
+     "  548 |     v = await peek_now(dut, A(0, IRQST))",
+     "  549 |     assert v == 0",
+     "  550 |     assert await peek(dut, IRQSUM) == 2",
+     "  551 >     await ReadOnly()"
+    ]
+   },
+   {
+    "test": "test_loopback_frames",
+    "message": "RuntimeError: Attempted illegal transition: awaiting ReadOnly in ReadOnly phase",
+    "line": 737,
+    "context": [
+     "  731 |                          msg=\"loopback TXI\")",
+     "  732 |         v = await peek(dut, A(0, STATUS))",
+     "  733 |         assert v == 0x1608, f\"STATUS after TXI {hex(v)}\"",
+     "  734 |         rx = await read_rx(dut, 0)",
+     "  735 |         assert rx == expected_rx(word, dlc, data_bytes(d0, d1)), f\"rx {rx}\"",
+     "  736 |         assert await peek(dut, A(0, IRQST)) == 0x3",
+     "  737 >         await ReadOnly()"
+    ]
+   },
+   {
+    "test": "test_fifo_overrun",
+    "message": "AssertionError: frame 2 rxcnt 1 | assert 1 == 2 | +  where 1 = st_rxcnt(4609) | +  and   2 = min(2, 4)",
+    "line": 824,
+    "context": [
+     "  818 |         if k == 5:",
+     "  819 |             await apb_write(dut, A(0, IRQST), 0x3FF)",
+     "  820 |         await load_tx(dut, 0, word, 1, k, 0)",
+     "  821 |         await apb_write(dut, A(0, CMD), 1)",
+     "  822 |         await wait_until(dut, A(0, IRQST), lambda v: v & 2, 4000)",
+     "  823 |         v = await peek(dut, A(0, STATUS))",
+     "  824 >         assert st_rxcnt(v) == min(k, 4), f\"frame {k} rxcnt {st_rxcnt(v)}\""
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#0": {
+  "grade_reason": "fails on the correct design: test_normal_tx_rx_fifo",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_normal_tx_rx_fifo",
+    "message": "AssertionError: no SOF seen | assert None is not None",
+    "line": 289,
+    "context": [
+     "  283 |     mon = G[\"mon\"]",
+     "  284 |     await wait_reg(dut, A(ch, IRQST), lambda v: (v & 2) != 0, 8000)",
+     "  285 |     bits = stuff(frame_raw(txid, dlc, d0, d1))",
+     "  286 |     n = len(bits)",
+     "  287 |     txl = mon.tx0 if ch == 0 else mon.tx1",
+     "  288 |     S = next((c for c in range(W + 1, len(txl)) if txl[c] == 0), None)",
+     "  289 >     assert S is not None, \"no SOF seen\""
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#2": {
+  "grade_reason": "fails on the correct design: test_register_access",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_register_access",
+    "message": "AssertionError: ch1 off 0x28: got 0xa5a5f010 exp 0xa5a5f00f | assert 2779115536 == 2779115535",
+    "line": 69,
+    "context": [
+     "   63 | async def rd(dut, ch, off):",
+     "   64 |     return await apb_read(dut, A(ch, off))",
+     "   65 | ",
+     "   66 | ",
+     "   67 | async def expect(dut, ch, off, val, msg=\"\"):",
+     "   68 |     v = await rd(dut, ch, off)",
+     "   69 >     assert v == val, \"ch%d off %s: got %s exp %s %s\" % (ch, hex(off), hex(v), hex(val), msg)"
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#3": {
+  "grade_reason": "fails on the correct design: test_busoff_recovery, test_external_frames",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_busoff_recovery",
+    "message": "AssertionError: until_fe: target 23 already passed, now 23 | assert 23 > 23",
+    "line": 167,
+    "context": [
+     "  161 |     trel = get_sim_time(\"ns\") - env.t0",
+     "  162 |     c = int(round(trel * 1000)) // (CLK_NS * 1000)",
+     "  163 |     frac = trel - c * CLK_NS",
+     "  164 |     if n == c and frac < CLK_NS / 2 - 0.01:",
+     "  165 |         await FallingEdge(env.dut.PCLK)",
+     "  166 |     else:",
+     "  167 >         assert n > c, \"until_fe: target \" + str(n) + \" already passed, now \" + str(c)"
+    ]
+   },
+   {
+    "test": "test_external_frames",
+    "message": "TypeError: unsupported operand type(s) for >>: 'tuple' and 'int'",
+    "line": 97,
+    "context": [
+     "   91 |             prev = s",
+     "   92 |             cnt = 1",
+     "   93 |     return out, sidx",
+     "   94 | ",
+     "   95 | ",
+     "   96 | def id_word(txid):",
+     "   97 >     ide = (txid >> 30) & 1"
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#7": {
+  "grade_reason": "fails on the correct design: test_register_access, test_ack_error_and_passive",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_register_access",
+    "message": "AssertionError: assert ((0 >> 8) & 15) == 1",
+    "line": 373,
+    "context": [
+     "  367 |     assert await rd(dut, ra(0, R_ERRCNT)) == 0xAB0123",
+     "  368 |     await wr(dut, 0, R_ERRCNT, 0)",
+     "  369 |     # MODE rules",
+     "  370 |     await wr(dut, 0, R_MODE, 0xFFFFFFFF)",
+     "  371 |     assert await pk(dut, ra(0, R_MODE)) == 7",
+     "  372 |     st = await pk(dut, ra(0, R_STATUS))",
+     "  373 >     assert (st >> 8) & 0xF == 1"
+    ]
+   },
+   {
+    "test": "test_ack_error_and_passive",
+    "message": "AssertionError: assert 16 == 8",
+    "line": 958,
+    "context": [
+     "  952 |     check_seq(rec0, s, seq, \"attempt1\")",
+     "  953 |     fz = s + BL * (n + 2)",
+     "  954 |     assert all(v == 0 for v in rec0[fz: fz + 6 * BL]), \"active error flag\"",
+     "  955 |     assert all(v == 1 for v in rec0[fz + 6 * BL: s2]), \"delimiter/intermission\"",
+     "  956 |     check_seq(rec0, s2, seq, \"attempt2\")",
+     "  957 |     assert await pk(dut, ra(0, R_ECC)) == 0xC",
+     "  958 >     assert await pk(dut, ra(0, R_ERRCNT)) == 8"
+    ]
+   }
+  ]
+ }
+}

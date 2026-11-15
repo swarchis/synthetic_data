@@ -1,0 +1,90 @@
+{
+ "gen_r4_opus#1": {
+  "grade_reason": "fails on the correct design: apb_write_qualification_and_modes",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "apb_write_qualification_and_modes",
+    "message": "AssertionError: address 00000000: got 00000000, expected 00000002 | assert 0 == 2",
+    "line": 49,
+    "context": [
+     "   43 |     await Timer(1, unit=\"ns\")",
+     "   44 |     return int(dut.PRDATA.value)",
+     "   45 | ",
+     "   46 | ",
+     "   47 | async def check_read(dut, addr, expected):",
+     "   48 |     actual = await read(dut, addr)",
+     "   49 >     assert actual == expected, ("
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#3": {
+  "grade_reason": "fails on the correct design: error_thresholds_and_interrupts; AssertionError: assert 3 == 2",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "error_thresholds_and_interrupts",
+    "message": "AssertionError: assert 3 == 2",
+    "line": 283,
+    "context": [
+     "  277 |         previous = flags",
+     "  278 | ",
+     "  279 |     # Interrupt enables are per channel and mask only the output, not IRQST.",
+     "  280 |     await write(dut, 0x124, 0x40)",
+     "  281 |     await write(dut, 0x110, 96)",
+     "  282 |     assert await read(dut, 0x120) == 0x40",
+     "  283 >     assert await read(dut, 0x204) == 2"
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#4": {
+  "grade_reason": "fails on the correct design: registers_and_apb, integration_and_abort, loopback_fifo_filter_and_interrupts; AssertionError: assert (257 & 1) == 0",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_apb",
+    "message": "AssertionError: address 0x0: got 0x0, expected 0x6 | assert 0 == 6",
+    "line": 47,
+    "context": [
+     "   41 |     await Timer(1, unit=\"ns\")",
+     "   42 |     return int(dut.PRDATA.value)",
+     "   43 | ",
+     "   44 | ",
+     "   45 | async def check_read(dut, addr, expected):",
+     "   46 |     actual = await read(dut, addr)",
+     "   47 >     assert actual == expected, ("
+    ]
+   },
+   {
+    "test": "integration_and_abort",
+    "message": "AssertionError: assert (257 & 1) == 0",
+    "line": 290,
+    "context": [
+     "  284 |     # Listen-only ignores transmit requests.",
+     "  285 |     await write(dut, 0x00, 1)",
+     "  286 |     await write(dut, 0x00, 3)",
+     "  287 |     await write(dut, 0x00, 0)",
+     "  288 |     await write(dut, 0x04, 1)",
+     "  289 |     status = await read(dut, 0x08)",
+     "  290 >     assert status & 1 == 0"
+    ]
+   },
+   {
+    "test": "loopback_fifo_filter_and_interrupts",
+    "message": "AssertionError: transmit request did not complete | assert False",
+    "line": 57,
+    "context": [
+     "   51 | ",
+     "   52 | async def wait_request_clear(dut, base, limit=2500):",
+     "   53 |     for _ in range(limit):",
+     "   54 |         status = await read(dut, base + 0x08)",
+     "   55 |         if not (status & 1):",
+     "   56 |             return",
+     "   57 >     assert False, \"transmit request did not complete\""
+    ]
+   }
+  ]
+ }
+}

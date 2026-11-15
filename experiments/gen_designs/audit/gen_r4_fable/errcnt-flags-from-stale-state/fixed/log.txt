@@ -1,0 +1,77 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/19)
+   516.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+   516.00ns INFO     cocotb.regression                  running test_dut.test_register_access (2/19)
+  2114.00ns INFO     cocotb.regression                  test_dut.test_register_access passed
+  2114.00ns INFO     cocotb.regression                  running test_dut.test_async_reset (3/19)
+  3470.00ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+  3470.00ns INFO     cocotb.regression                  running test_dut.test_interrupt_timing (4/19)
+  4355.00ns INFO     cocotb.regression                  test_dut.test_interrupt_timing passed
+  4355.00ns INFO     cocotb.regression                  running test_dut.test_rx_input_sync (5/19)
+  4572.00ns INFO     cocotb.regression                  test_dut.test_rx_input_sync passed
+  4572.00ns INFO     cocotb.regression                  running test_dut.test_integration_timing (6/19)
+ 12599.00ns INFO     cocotb.regression                  test_dut.test_integration_timing passed
+ 12599.00ns INFO     cocotb.regression                  running test_dut.test_tx_start_timing_and_abort (7/19)
+ 23535.01ns INFO     cocotb.regression                  test_dut.test_tx_start_timing_and_abort passed
+ 23535.01ns INFO     cocotb.regression                  running test_dut.test_tx_rx_frames (8/19)
+151990.01ns INFO     cocotb.regression                  test_dut.test_tx_rx_frames passed
+151990.01ns INFO     cocotb.regression                  running test_dut.test_arbitration (9/19)
+260936.01ns INFO     cocotb.regression                  test_dut.test_arbitration passed
+260936.01ns INFO     cocotb.regression                  running test_dut.test_loopback (10/19)
+289802.01ns INFO     cocotb.regression                  test_dut.test_loopback passed
+289802.01ns INFO     cocotb.regression                  running test_dut.test_external_rx_filter_fifo (11/19)
+338648.01ns INFO     cocotb.regression                  test_dut.test_external_rx_filter_fifo passed
+338648.01ns INFO     cocotb.regression                  running test_dut.test_rx_errors (12/19)
+419853.01ns INFO     cocotb.regression                  test_dut.test_rx_errors passed
+419853.01ns INFO     cocotb.regression                  running test_dut.test_passive_receiver (13/19)
+438199.01ns INFO     cocotb.regression                  test_dut.test_passive_receiver passed
+438199.01ns INFO     cocotb.regression                  running test_dut.test_ack_error_to_passive (14/19)
+545795.01ns INFO     cocotb.regression                  test_dut.test_ack_error_to_passive passed
+545795.01ns INFO     cocotb.regression                  running test_dut.test_bus_off_and_recovery (15/19)
+678661.01ns INFO     cocotb.regression                  test_dut.test_bus_off_and_recovery passed
+678661.01ns INFO     cocotb.regression                  running test_dut.test_recovery_timing (16/19)
+808518.02ns INFO     cocotb.regression                  test_dut.test_recovery_timing passed
+808518.02ns INFO     cocotb.regression                  running test_dut.test_listen_only (17/19)
+850104.02ns INFO     cocotb.regression                  test_dut.test_listen_only passed
+850104.02ns INFO     cocotb.regression                  running test_dut.test_overload (18/19)
+907070.02ns INFO     cocotb.regression                  test_dut.test_overload passed
+907070.02ns INFO     cocotb.regression                  running test_dut.test_reset_mode_entry_mid_frame (19/19)
+917036.02ns INFO     cocotb.regression                  test_dut.test_reset_mode_entry_mid_frame passed
+917036.02ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_dut.test_reset_values                 PASS         516.00           0.00     341542.71  **
+                                                        ** test_dut.test_register_access              PASS        1598.00           0.00     463121.29  **
+                                                        ** test_dut.test_async_reset                  PASS        1356.00           0.00     453246.43  **
+                                                        ** test_dut.test_interrupt_timing             PASS         885.00           0.00     408218.24  **
+                                                        ** test_dut.test_rx_input_sync                PASS         217.00           0.00     435196.79  **
+                                                        ** test_dut.test_integration_timing           PASS        8027.00           0.01     668067.66  **
+                                                        ** test_dut.test_tx_start_timing_and_abort    PASS       10936.00           0.02     504500.76  **
+                                                        ** test_dut.test_tx_rx_frames                 PASS      128455.00           0.29     439051.26  **
+                                                        ** test_dut.test_arbitration                  PASS      108946.00           0.25     437622.31  **
+                                                        ** test_dut.test_loopback                     PASS       28866.00           0.06     472132.11  **
+                                                        ** test_dut.test_external_rx_filter_fifo      PASS       48846.00           0.09     514642.21  **
+                                                        ** test_dut.test_rx_errors                    PASS       81205.00           0.16     493965.47  **
+                                                        ** test_dut.test_passive_receiver             PASS       18346.00           0.03     550709.06  **
+                                                        ** test_dut.test_ack_error_to_passive         PASS      107596.00           0.22     482836.91  **
+                                                        ** test_dut.test_bus_off_and_recovery         PASS      132866.00           0.28     479506.30  **
+                                                        ** test_dut.test_recovery_timing              PASS      129857.00           0.19     683436.16  **
+                                                        ** test_dut.test_listen_only                  PASS       41586.00           0.08     532534.26  **
+                                                        ** test_dut.test_overload                     PASS       56966.00           0.11     534690.36  **
+                                                        ** test_dut.test_reset_mode_entry_mid_frame   PASS        9966.00           0.02     494855.61  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=19 PASS=19 FAIL=0 SKIP=0                       917036.02           1.84     499211.97  **
+                                                        **************************************************************************************************

@@ -1,0 +1,11 @@
+--- tf1/test_dut.py
++++ tf1fix/test_dut.py
+@@ -184,7 +184,7 @@
+     await check_read(dut, 0x00, 5)
+     await write(dut, 0x00, 3)
+     await check_read(dut, 0x00, 3)
+-    await write(dut, 0x00, 0)
++    await write(dut, 0x00, 2)  # AUDIT: spec 364, RESET=1 before the edge so LISTEN loads from PWDATA[1]; test intends listen-only
+     await check_read(dut, 0x00, 2)
+     await write(dut, 0x04, 1)
+     await check_read(dut, 0x08, 0x100)

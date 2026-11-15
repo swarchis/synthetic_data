@@ -1,0 +1,118 @@
+{
+ "gen_r4_fable#0": {
+  "grade_reason": "fails on the correct design: t11_busoff_recovery_full, t14_fifo_overload",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "t11_busoff_recovery_full",
+    "message": "AssertionError: assert 0 == 128",
+    "line": 972,
+    "context": [
+     "  966 |     # channel is usable again: a request is now accepted",
+     "  967 |     await apb_write(dut, b + CMD, 1)",
+     "  968 |     await fall(dut, 2)",
+     "  969 |     st = await rd(dut, b + STATUS)",
+     "  970 |     assert st & 4, \"TXREQ not accepted after recovery\"",
+     "  971 |     await apb_write(dut, b + MODE, 1)",
+     "  972 >     assert await rd(dut, b + STATUS) == 0x80"
+    ]
+   },
+   {
+    "test": "t14_fifo_overload",
+    "message": "AssertionError: assert 82115 == 83139",
+    "line": 1150,
+    "context": [
+     " 1144 |     assert abs(width(lows0[5]) - 540) < 0.5",
+     " 1145 |     assert abs((lows0[5][0] - lows0[4][0]) - 1350) < 0.5, \"second overload flag at %r\" % (",
+     " 1146 |         lows0[5][0] - lows0[4][0])",
+     " 1147 |     assert len(lows1) == 6",
+     " 1148 |     for lw in lows1[4:]:",
+     " 1149 |         assert 480 <= width(lw) <= 600",
+     " 1150 >     assert await rd(dut, STATUS) == 0x144C3"
+    ]
+   }
+  ]
+ },
+ "gen_r4_fable#3": {
+  "grade_reason": "fails on the correct design: test_loopback_trace_ch1, test_bus_off_and_recovery",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_loopback_trace_ch1",
+    "message": "AssertionError: cycle 529: reg 0x200 = 0x0 exp 0x2 | assert 0 == 2",
+    "line": 645,
+    "context": [
+     "  639 |             assert irq == 0, f\"cycle {i}: IRQ\"",
+     "  640 |         else:",
+     "  641 |             assert irq == (1 if i >= irq_from else 0), f\"cycle {i}: IRQ {irq}\"",
+     "  642 |         if i in extra:",
+     "  643 |             for addr, val in extra[i]:",
+     "  644 |                 v = await rd(dut, base + addr)",
+     "  645 >                 assert v == val, f\"cycle {i}: reg {hex(addr)} = {hex(v)} exp {hex(val)}\""
+    ]
+   },
+   {
+    "test": "test_bus_off_and_recovery",
+    "message": "AssertionError: assert 256 == (256 | (1 << 24))",
+    "line": 1523,
+    "context": [
+     " 1517 |     dut.can_rx_i.value = 0",
+     " 1518 |     await fall(dut, 9)",
+     " 1519 |     dut.can_rx_i.value = 1",
+     " 1520 |     await fall(dut, n + 107 - now())",
+     " 1521 |     assert await rd(dut, b + ERRCNT) == 256",
+     " 1522 |     await FallingEdge(dut.PCLK)",
+     " 1523 >     assert await rd(dut, b + ERRCNT) == 256 | (1 << 24)"
+    ]
+   }
+  ]
+ },
+ "gen_r4_fable#4": {
+  "grade_reason": "fails on the correct design: test_tx_noack_error_passive, test_rx_fifo_ch0, test_rx_fifo_ch1",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_tx_noack_error_passive",
+    "message": "AssertionError: assert 0 == 128",
+    "line": 800,
+    "context": [
+     "  794 |     assert v == 8, f\"TEC after ACK error: {hex(v)}\"",
+     "  795 |     v = await rd(dut, ERRCAP)",
+     "  796 |     assert v == 0xC, hex(v)",
+     "  797 |     v = await rd(dut, INTF)",
+     "  798 |     assert v == 0x4, hex(v)",
+     "  799 |     v = await rd(dut, 0x100 + STATUS)",
+     "  800 >     assert v == 0x80"
+    ]
+   },
+   {
+    "test": "test_rx_fifo_ch0",
+    "message": "AssertionError: 0x4083 | assert 16515 == 16579",
+    "line": 1020,
+    "context": [
+     " 1014 |     assert v == 0",
+     " 1015 |     v = await rd(dut, b + ERRCAP)",
+     " 1016 |     assert v == 0",
+     " 1017 |     # reset mode keeps the FIFO",
+     " 1018 |     await wr(dut, b + MODE, 1)",
+     " 1019 |     v = await rd(dut, b + STATUS)",
+     " 1020 >     assert v == 0x40C3, hex(v)"
+    ]
+   },
+   {
+    "test": "test_rx_fifo_ch1",
+    "message": "AssertionError: 0x4083 | assert 16515 == 16579",
+    "line": 1020,
+    "context": [
+     " 1014 |     assert v == 0",
+     " 1015 |     v = await rd(dut, b + ERRCAP)",
+     " 1016 |     assert v == 0",
+     " 1017 |     # reset mode keeps the FIFO",
+     " 1018 |     await wr(dut, b + MODE, 1)",
+     " 1019 |     v = await rd(dut, b + STATUS)",
+     " 1020 >     assert v == 0x40C3, hex(v)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.recovery_vs_integration (1/1)
+  1707.00ns INFO     cocotb.gen_can                     tec=256 delay=30 (dominant edge at W+33 mod 9 = 6): first change at n+108  row=(108, 1, 0, 1)
+  3597.00ns INFO     cocotb.gen_can                     tec=256 delay=50 (dominant edge at W+53 mod 9 = 8): first change at n+108  row=(108, 1, 0, 1)
+  5297.00ns INFO     cocotb.gen_can                     tec=256 delay=31 (dominant edge at W+34 mod 9 = 7): first change at n+108  row=(108, 1, 0, 1)
+  7007.00ns INFO     cocotb.gen_can                     tec=256 delay=32 (dominant edge at W+35 mod 9 = 8): first change at n+108  row=(108, 1, 0, 1)
+  8727.00ns INFO     cocotb.gen_can                     tec=256 delay=33 (dominant edge at W+36 mod 9 = 0): first change at n+108  row=(108, 1, 0, 1)
+ 10457.00ns INFO     cocotb.gen_can                     tec=256 delay=34 (dominant edge at W+37 mod 9 = 1): first change at n+108  row=(108, 1, 0, 1)
+ 12197.00ns INFO     cocotb.gen_can                     tec=256 delay=35 (dominant edge at W+38 mod 9 = 2): first change at n+108  row=(108, 1, 0, 1)
+ 13947.00ns INFO     cocotb.gen_can                     tec=256 delay=36 (dominant edge at W+39 mod 9 = 3): first change at n+108  row=(108, 1, 0, 1)
+ 15707.00ns INFO     cocotb.gen_can                     tec=256 delay=37 (dominant edge at W+40 mod 9 = 4): first change at n+108  row=(108, 1, 0, 1)
+ 17477.00ns INFO     cocotb.gen_can                     tec=256 delay=38 (dominant edge at W+41 mod 9 = 5): first change at n+108  row=(108, 1, 0, 1)
+ 19167.00ns INFO     cocotb.gen_can                     tec=0 delay=30 (dominant edge at W+33 mod 9 = 6): first change at n+108  row=(108, 0, 1, 1)
+ 21057.00ns INFO     cocotb.gen_can                     tec=0 delay=50 (dominant edge at W+53 mod 9 = 8): first change at n+108  row=(108, 0, 1, 1)
+ 22757.00ns INFO     cocotb.gen_can                     tec=0 delay=31 (dominant edge at W+34 mod 9 = 7): first change at n+108  row=(108, 0, 1, 1)
+ 24467.00ns INFO     cocotb.gen_can                     tec=0 delay=32 (dominant edge at W+35 mod 9 = 8): first change at n+108  row=(108, 0, 1, 1)
+ 26187.00ns INFO     cocotb.gen_can                     tec=0 delay=33 (dominant edge at W+36 mod 9 = 0): first change at n+108  row=(108, 0, 1, 1)
+ 27917.00ns INFO     cocotb.gen_can                     tec=0 delay=34 (dominant edge at W+37 mod 9 = 1): first change at n+108  row=(108, 0, 1, 1)
+ 29657.00ns INFO     cocotb.gen_can                     tec=0 delay=35 (dominant edge at W+38 mod 9 = 2): first change at n+108  row=(108, 0, 1, 1)
+ 31407.00ns INFO     cocotb.gen_can                     tec=0 delay=36 (dominant edge at W+39 mod 9 = 3): first change at n+108  row=(108, 0, 1, 1)
+ 33167.00ns INFO     cocotb.gen_can                     tec=0 delay=37 (dominant edge at W+40 mod 9 = 4): first change at n+108  row=(108, 0, 1, 1)
+ 34937.00ns INFO     cocotb.gen_can                     tec=0 delay=38 (dominant edge at W+41 mod 9 = 5): first change at n+108  row=(108, 0, 1, 1)
+ 34937.00ns INFO     cocotb.gen_can                     RESULT {(256, 30): 108, (256, 50): 108, (256, 31): 108, (256, 32): 108, (256, 33): 108, (256, 34): 108, (256, 35): 108, (256, 36): 108, (256, 37): 108, (256, 38): 108, (0, 30): 108, (0, 50): 108, (0, 31): 108, (0, 32): 108, (0, 33): 108, (0, 34): 108, (0, 35): 108, (0, 36): 108, (0, 37): 108, (0, 38): 108}
+ 34937.00ns INFO     cocotb.regression                  test_dut.recovery_vs_integration passed
+ 34937.00ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** test_dut.recovery_vs_integration   PASS       34937.00           0.11     330053.09  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                  34937.00           0.11     329075.11  **
+                                                        ******************************************************************************************

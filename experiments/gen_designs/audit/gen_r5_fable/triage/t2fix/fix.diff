@@ -1,0 +1,6 @@
+269a270,274
+>     # AUDIT FIX: CDEN=0 just before the write edge P (rule 1), so with TIMEOUT 3 LOST sets at the 4th PCLK edge after P
+>     # (spec 358-362), as this test itself checks at lines 251-258. peek samples after P+1; wait until after P+4.
+>     assert (await peek(dut, 0x34)) & 0x400 == 0
+>     await FallingEdge(dut.PCLK)
+>     await FallingEdge(dut.PCLK)

@@ -1,0 +1,11 @@
+--- tp16/test_dut.py
++++ tp16fix/test_dut.py
+@@ -59,7 +59,7 @@
+ 
+ 
+ async def wait_tx_done(dut, base):
+-    for unused in range(1200):
++    for unused in range(6000):
+         status = await read(dut, base + 0x08)
+         if not (status & 1):
+             return

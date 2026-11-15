@@ -1,0 +1,20 @@
+--- tp00/test_dut.py
++++ tp00fix/test_dut.py
+@@ -219,7 +219,7 @@
+     await write(dut, 0x00, 7)
+     await check_read(dut, 0x00, 7)
+     await write(dut, 0x00, 4)
+-    await check_read(dut, 0x00, 6)
++    await check_read(dut, 0x00, 4)  # AUDIT: spec 364
+     btr = await read(dut, 0x0C)
+     err = await read(dut, 0x10)
+     await write(dut, 0x0C, 0)
+@@ -227,7 +227,7 @@
+     await check_read(dut, 0x0C, btr)
+     await check_read(dut, 0x10, err)
+     await write(dut, 0x00, 1)
+-    await check_read(dut, 0x00, 7)
++    await check_read(dut, 0x00, 5)  # AUDIT: spec 364 (RESET=0 before: only RESET loads)
+     await write(dut, 0x00, 1)
+     await check_read(dut, 0x00, 1)
+ 

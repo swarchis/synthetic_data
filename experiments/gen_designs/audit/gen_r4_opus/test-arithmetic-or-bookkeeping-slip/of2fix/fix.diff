@@ -1,0 +1,11 @@
+--- of2/test_dut.py
++++ of2fix/test_dut.py
+@@ -334,7 +334,7 @@
+     await apb_write(dut, 0x0A8, 0x33333333)
+     await apb_write(dut, 0x324, 0x3FF)
+     await expect(dut, 0, O_ACODE, 0xA5A5F00F)
+-    await expect(dut, 1, O_ACODE, 0xA5A5F00E + 1)
++    await expect(dut, 1, O_ACODE, 0xA5A5F00F + 1)  # AUDIT: ch1 ACODE was written 0xA5A5F00F + 1 above; no later write decodes to it
+     await expect(dut, 0, O_IRQEN, 0)
+     await expect(dut, 1, O_IRQEN, 0)
+     await apb_write(dut, 0xFFFF002B, 0x0BADF00D)

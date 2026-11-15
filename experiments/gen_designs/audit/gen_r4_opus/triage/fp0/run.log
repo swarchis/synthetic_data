@@ -1,0 +1,323 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/fp0/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/59)
+  3425.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+  3425.00ns INFO     cocotb.regression                  running test_dut.test_register_access (2/59)
+ 12280.00ns INFO     cocotb.regression                  test_dut.test_register_access passed
+ 12280.00ns INFO     cocotb.regression                  running test_dut.test_apb_protocol (3/59)
+ 12505.00ns INFO     cocotb.regression                  test_dut.test_apb_protocol passed
+ 12505.00ns INFO     cocotb.regression                  running test_dut.test_errcnt_status_irq (4/59)
+ 19970.00ns INFO     cocotb.regression                  test_dut.test_errcnt_status_irq passed
+ 19970.00ns INFO     cocotb.regression                  running test_dut.test_async_reset (5/59)
+ 23375.00ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+ 23375.00ns INFO     cocotb.regression                  running test_dut.test_integration_timing_default (6/59)
+ 28135.01ns INFO     cocotb.regression                  test_dut.test_integration_timing_default passed
+ 28135.01ns INFO     cocotb.regression                  running test_dut.test_integration_timing_ps2_zero (7/59)
+ 32125.01ns INFO     cocotb.regression                  test_dut.test_integration_timing_ps2_zero passed
+ 32125.01ns INFO     cocotb.regression                  running test_dut.test_integration_timing_wide (8/59)
+ 36895.01ns INFO     cocotb.regression                  test_dut.test_integration_timing_wide passed
+ 36895.01ns INFO     cocotb.regression                  running test_dut.test_integration_dominant_restart (9/59)
+                                                            A long dominant level during integration restarts the count of 11 recessive bits.
+ 41280.01ns INFO     cocotb.regression                  test_dut.test_integration_dominant_restart passed
+ 41280.01ns INFO     cocotb.regression                  running test_dut.test_lb_timeline_default (10/59)
+ 56010.01ns WARNING  cocotb.regression                  test_dut.test_lb_timeline_default failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 736, in test_lb_timeline_default
+                                                            await lb_timeline(dut, 0, 0x2281, 4, 0, (std(0x123, 0, 0x2ABCD), 3, 0x11C3A55A, 0xFFFFFFFF))
+                                                          File "/a/triage/fp0/test_dut.py", line 716, in lb_timeline
+                                                            assert v == exp(c), f"STATUS at cycle {c}: got {v} expected {exp(c)}"
+                                                        AssertionError: STATUS at cycle 1434: got 1291 expected 5387
+                                                        assert 1291 == 5387
+                                                         +  where 5387 = <function lb_timeline.<locals>.exp at 0xffff851e1760>(1434)
+ 56010.01ns INFO     cocotb.regression                  running test_dut.test_lb_timeline_ext_passive (11/59)
+ 92110.01ns WARNING  cocotb.regression                  test_dut.test_lb_timeline_ext_passive failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 741, in test_lb_timeline_ext_passive
+                                                            await lb_timeline(dut, 1, 0x10442, 4, 200, (ext(0x5A7, 0x1E0F3), 12, 0x00FF7E81, 0xF00F1234))
+                                                          File "/a/triage/fp0/test_dut.py", line 716, in lb_timeline
+                                                            assert v == exp(c), f"STATUS at cycle {c}: got {v} expected {exp(c)}"
+                                                        AssertionError: STATUS at cycle 3570: got 1339 expected 5435
+                                                        assert 1339 == 5435
+                                                         +  where 5435 = <function lb_timeline.<locals>.exp at 0xffff851e1c60>(3570)
+ 92110.01ns INFO     cocotb.regression                  running test_dut.test_lb_timeline_fast_ep_boundary (12/59)
+ 99500.01ns WARNING  cocotb.regression                  test_dut.test_lb_timeline_fast_ep_boundary failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 746, in test_lb_timeline_fast_ep_boundary
+                                                            await lb_timeline(dut, 0, FAST, 4, 128, (ext(0x0F0, 0x3FFFF, 1), 5, 0xFFFFFFFF, 0xFFFFFFFF))
+                                                          File "/a/triage/fp0/test_dut.py", line 716, in lb_timeline
+                                                            assert v == exp(c), f"STATUS at cycle {c}: got {v} expected {exp(c)}"
+                                                        AssertionError: STATUS at cycle 699: got 1339 expected 5435
+                                                        assert 1339 == 5435
+                                                         +  where 5435 = <function lb_timeline.<locals>.exp at 0xffff851e2160>(699)
+ 99500.01ns INFO     cocotb.regression                  running test_dut.test_lb_timeline_listen_bit_set (13/59)
+114070.01ns WARNING  cocotb.regression                  test_dut.test_lb_timeline_listen_bit_set failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 752, in test_lb_timeline_listen_bit_set
+                                                            await lb_timeline(dut, 1, btr, 6, 96, (std(0x7C1, 1), 0, 0x12345678, 0))
+                                                          File "/a/triage/fp0/test_dut.py", line 716, in lb_timeline
+                                                            assert v == exp(c), f"STATUS at cycle {c}: got {v} expected {exp(c)}"
+                                                        AssertionError: STATUS at cycle 1417: got 1307 expected 5403
+                                                        assert 1307 == 5403
+                                                         +  where 5403 = <function lb_timeline.<locals>.exp at 0xffff851e28e0>(1417)
+114070.01ns INFO     cocotb.regression                  running test_dut.test_tx_wave_ack_aligned (14/59)
+132265.01ns INFO     cocotb.regression                  test_dut.test_tx_wave_ack_aligned passed
+132265.01ns INFO     cocotb.regression                  running test_dut.test_tx_wave_ack_resync_limited (15/59)
+161630.01ns INFO     cocotb.regression                  test_dut.test_tx_wave_ack_resync_limited passed
+161630.01ns INFO     cocotb.regression                  running test_dut.test_tx_wave_ack_resync_within_sjw (16/59)
+173735.02ns INFO     cocotb.regression                  test_dut.test_tx_wave_ack_resync_within_sjw passed
+173735.02ns INFO     cocotb.regression                  running test_dut.test_tx_wave_ack_resync_sjw3_limited (17/59)
+190180.02ns INFO     cocotb.regression                  test_dut.test_tx_wave_ack_resync_sjw3_limited passed
+190180.02ns INFO     cocotb.regression                  running test_dut.test_tx_wave_ack_resync_e1 (18/59)
+214505.02ns INFO     cocotb.regression                  test_dut.test_tx_wave_ack_resync_e1 passed
+214505.02ns INFO     cocotb.regression                  running test_dut.test_lb_fifo (19/59)
+293740.02ns INFO     cocotb.regression                  test_dut.test_lb_fifo passed
+293740.02ns INFO     cocotb.regression                  running test_dut.test_lb_filter (20/59)
+435255.02ns WARNING  cocotb.regression                  test_dut.test_lb_filter failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 925, in test_lb_filter
+                                                            assert irq == 2, f"case {i}: IRQST {irq}"
+                                                        AssertionError: case 20: IRQST 3
+                                                        assert 3 == 2
+435255.02ns INFO     cocotb.regression                  running test_dut.test_lb_exact_edges (21/59)
+492620.02ns INFO     cocotb.regression                  test_dut.test_lb_exact_edges passed
+492620.02ns INFO     cocotb.regression                  running test_dut.test_lb_abort_and_cmds (22/59)
+513245.02ns INFO     cocotb.regression                  test_dut.test_lb_abort_and_cmds passed
+513245.02ns INFO     cocotb.regression                  running test_dut.test_lb_ignores_bus (23/59)
+525710.02ns INFO     cocotb.regression                  test_dut.test_lb_ignores_bus passed
+525710.02ns INFO     cocotb.regression                  running test_dut.test_rx_frame_std (24/59)
+542995.02ns WARNING  cocotb.regression                  test_dut.test_rx_frame_std failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1176, in test_rx_frame_std
+                                                            await rx_frame(dut, (std(0x6A3), 3, 0x00C0FFEE, 0), 5)
+                                                          File "/a/triage/fp0/test_dut.py", line 1163, in rx_frame
+                                                            assert await apb_read(dut, CH[0] + IRQST) == irq0
+                                                        AssertionError: assert 0 == 1
+542995.02ns INFO     cocotb.regression                  running test_dut.test_rx_frame_ext_passive_receiver (25/59)
+571260.02ns WARNING  cocotb.regression                  test_dut.test_rx_frame_ext_passive_receiver failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1181, in test_rx_frame_ext_passive_receiver
+                                                            await rx_frame(dut, (ext(0x155, 0x2AAAA), 8, 0x10203040, 0x8090A0B0), 200)
+                                                          File "/a/triage/fp0/test_dut.py", line 1163, in rx_frame
+                                                            assert await apb_read(dut, CH[0] + IRQST) == irq0
+                                                        AssertionError: assert 128 == 129
+571260.02ns INFO     cocotb.regression                  running test_dut.test_rx_frame_remote (26/59)
+583325.03ns WARNING  cocotb.regression                  test_dut.test_rx_frame_remote failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1186, in test_rx_frame_remote
+                                                            await rx_frame(dut, (std(0x7F0, 1), 13, 0, 0), 0)
+                                                          File "/a/triage/fp0/test_dut.py", line 1163, in rx_frame
+                                                            assert await apb_read(dut, CH[0] + IRQST) == irq0
+                                                        AssertionError: assert 0 == 1
+583325.03ns INFO     cocotb.regression                  running test_dut.test_rx_frame_rec1 (27/59)
+599890.03ns WARNING  cocotb.regression                  test_dut.test_rx_frame_rec1 failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1191, in test_rx_frame_rec1
+                                                            await rx_frame(dut, (ext(0x000, 0x00000, 1), 0, 0, 0), 1)
+                                                          File "/a/triage/fp0/test_dut.py", line 1163, in rx_frame
+                                                            assert await apb_read(dut, CH[0] + IRQST) == irq0
+                                                        AssertionError: assert 0 == 1
+599890.03ns INFO     cocotb.regression                  running test_dut.test_rx_stuff_error (28/59)
+607995.03ns INFO     cocotb.regression                  test_dut.test_rx_stuff_error passed
+607995.03ns INFO     cocotb.regression                  running test_dut.test_rx_stuff_error_dominant_after_flag (29/59)
+617290.03ns INFO     cocotb.regression                  test_dut.test_rx_stuff_error_dominant_after_flag passed
+617290.03ns INFO     cocotb.regression                  running test_dut.test_rx_stuff_error_8_dominant_after_flag (30/59)
+627875.03ns INFO     cocotb.regression                  test_dut.test_rx_stuff_error_8_dominant_after_flag passed
+627875.03ns INFO     cocotb.regression                  running test_dut.test_rx_stuff_error_listen (31/59)
+635980.03ns INFO     cocotb.regression                  test_dut.test_rx_stuff_error_listen passed
+635980.03ns INFO     cocotb.regression                  running test_dut.test_rx_stuff_error_passive (32/59)
+644085.03ns INFO     cocotb.regression                  test_dut.test_rx_stuff_error_passive passed
+644085.03ns INFO     cocotb.regression                  running test_dut.test_rx_crc_error (33/59)
+662770.03ns INFO     cocotb.regression                  test_dut.test_rx_crc_error passed
+662770.03ns INFO     cocotb.regression                  running test_dut.test_rx_form_crc_delim (34/59)
+681455.03ns INFO     cocotb.regression                  test_dut.test_rx_form_crc_delim passed
+681455.03ns INFO     cocotb.regression                  running test_dut.test_rx_form_eof3 (35/59)
+700320.03ns INFO     cocotb.regression                  test_dut.test_rx_form_eof3 passed
+700320.03ns INFO     cocotb.regression                  running test_dut.test_rx_overload_eof7 (36/59)
+719005.04ns WARNING  cocotb.regression                  test_dut.test_rx_overload_eof7 failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1311, in test_rx_overload_eof7
+                                                            await rx_err(dut, "ovl_eof7")
+                                                          File "/a/triage/fp0/test_dut.py", line 1259, in rx_err
+                                                            assert await apb_read(dut, b + IRQST) == irq, kind
+                                                        AssertionError: ovl_eof7
+                                                        assert 512 == 513
+719005.04ns INFO     cocotb.regression                  running test_dut.test_rx_overload_int1 (37/59)
+737870.04ns WARNING  cocotb.regression                  test_dut.test_rx_overload_int1 failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1316, in test_rx_overload_int1
+                                                            await rx_err(dut, "ovl_int1")
+                                                          File "/a/triage/fp0/test_dut.py", line 1259, in rx_err
+                                                            assert await apb_read(dut, b + IRQST) == irq, kind
+                                                        AssertionError: ovl_int1
+                                                        assert 512 == 513
+737870.04ns INFO     cocotb.regression                  running test_dut.test_rx_overload_int2 (38/59)
+756915.04ns WARNING  cocotb.regression                  test_dut.test_rx_overload_int2 failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1321, in test_rx_overload_int2
+                                                            await rx_err(dut, "ovl_int2")
+                                                          File "/a/triage/fp0/test_dut.py", line 1259, in rx_err
+                                                            assert await apb_read(dut, b + IRQST) == irq, kind
+                                                        AssertionError: ovl_int2
+                                                        assert 512 == 513
+756915.04ns INFO     cocotb.regression                  running test_dut.test_rx_sof_in_int3 (39/59)
+788920.04ns WARNING  cocotb.regression                  test_dut.test_rx_sof_in_int3 failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1326, in test_rx_sof_in_int3
+                                                            await rx_err(dut, "sof_int3")
+                                                          File "/a/triage/fp0/test_dut.py", line 1259, in rx_err
+                                                            assert await apb_read(dut, b + IRQST) == irq, kind
+                                                        AssertionError: sof_int3
+                                                        assert 0 == 1
+788920.04ns INFO     cocotb.regression                  running test_dut.test_rx_resync_slow_sender (40/59)
+837355.04ns WARNING  cocotb.regression                  test_dut.test_rx_resync_slow_sender failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1352, in test_rx_resync_slow_sender
+                                                            await rx_drift(dut, 57)
+                                                          File "/a/triage/fp0/test_dut.py", line 1342, in rx_drift
+                                                            assert await apb_read(dut, b + IRQST) == 1
+                                                        AssertionError: assert 0 == 1
+837355.04ns INFO     cocotb.regression                  running test_dut.test_rx_resync_fast_sender (41/59)
+884390.04ns WARNING  cocotb.regression                  test_dut.test_rx_resync_fast_sender failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1357, in test_rx_resync_fast_sender
+                                                            await rx_drift(dut, 55)
+                                                          File "/a/triage/fp0/test_dut.py", line 1342, in rx_drift
+                                                            assert await apb_read(dut, b + IRQST) == 1
+                                                        AssertionError: assert 0 == 1
+884390.04ns INFO     cocotb.regression                  running test_dut.test_two_channel_transfer (42/59)
+908575.04ns WARNING  cocotb.regression                  test_dut.test_two_channel_transfer failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1383, in test_two_channel_transfer
+                                                            assert await apb_read(dut, CH[1] + IRQST) == 1
+                                                        AssertionError: assert 0 == 1
+908575.04ns INFO     cocotb.regression                  running test_dut.test_arbitration_standard (43/59)
+934470.04ns WARNING  cocotb.regression                  test_dut.test_arbitration_standard failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1453, in test_arbitration_standard
+                                                            await arb_round(dut, (std(0x555), 2, 0x1234, 0), (std(0x545), 1, 0x77, 0), 0, 6, alcs)
+                                                          File "/a/triage/fp0/test_dut.py", line 1434, in arb_round
+                                                            assert irq == (0x13 if ch == loser else 0x3), f"ch{ch} IRQST {irq} (alc {alc})"
+                                                        AssertionError: ch0 IRQST 18 (alc 6)
+                                                        assert 18 == 19
+934470.04ns INFO     cocotb.regression                  running test_dut.test_arbitration_extended (44/59)
+960365.04ns WARNING  cocotb.regression                  test_dut.test_arbitration_extended failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1463, in test_arbitration_extended
+                                                            await arb_round(dut, (ext(0x2A5, 0x15555), 1, 0x42, 0), (std(0x2A5, 1), 4, 0, 0), 0, 12, alcs)
+                                                          File "/a/triage/fp0/test_dut.py", line 1434, in arb_round
+                                                            assert irq == (0x13 if ch == loser else 0x3), f"ch{ch} IRQST {irq} (alc {alc})"
+                                                        AssertionError: ch0 IRQST 18 (alc 12)
+                                                        assert 18 == 19
+960365.04ns INFO     cocotb.regression                  running test_dut.test_tx_ack_error (45/59)
+980850.04ns INFO     cocotb.regression                  test_dut.test_tx_ack_error passed
+980850.04ns INFO     cocotb.regression                  running test_dut.test_tx_bit_error (46/59)
+1001335.05ns INFO     cocotb.regression                  test_dut.test_tx_bit_error passed
+1001335.05ns INFO     cocotb.regression                  running test_dut.test_tx_stuff_error (47/59)
+1023620.05ns INFO     cocotb.regression                  test_dut.test_tx_stuff_error passed
+1023620.05ns INFO     cocotb.regression                  running test_dut.test_tx_stuff_error_arbitration (48/59)
+1044105.05ns INFO     cocotb.regression                  test_dut.test_tx_stuff_error_arbitration passed
+1044105.05ns INFO     cocotb.regression                  running test_dut.test_tx_form_crc_delim (49/59)
+1064590.05ns INFO     cocotb.regression                  test_dut.test_tx_form_crc_delim passed
+1064590.05ns INFO     cocotb.regression                  running test_dut.test_tx_form_ack_delim (50/59)
+1085075.05ns INFO     cocotb.regression                  test_dut.test_tx_form_ack_delim passed
+1085075.05ns INFO     cocotb.regression                  running test_dut.test_tx_form_eof7 (51/59)
+1105560.05ns INFO     cocotb.regression                  test_dut.test_tx_form_eof7 passed
+1105560.05ns INFO     cocotb.regression                  running test_dut.test_tx_arbitration_lost_to_pin (52/59)
+1126045.05ns INFO     cocotb.regression                  test_dut.test_tx_arbitration_lost_to_pin passed
+1126045.05ns INFO     cocotb.regression                  running test_dut.test_tx_passive_ack_error (53/59)
+1146530.05ns INFO     cocotb.regression                  test_dut.test_tx_passive_ack_error passed
+1146530.05ns INFO     cocotb.regression                  running test_dut.test_tx_passive_ack_error_dominant_in_flag (54/59)
+1167015.05ns INFO     cocotb.regression                  test_dut.test_tx_passive_ack_error_dominant_in_flag passed
+1167015.05ns INFO     cocotb.regression                  running test_dut.test_ack_error_to_error_passive (55/59)
+1304670.05ns INFO     cocotb.regression                  test_dut.test_ack_error_to_error_passive passed
+1304670.05ns INFO     cocotb.regression                  running test_dut.test_bus_off_and_recovery (56/59)
+1324220.05ns WARNING  cocotb.regression                  test_dut.test_bus_off_and_recovery failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp0/test_dut.py", line 1662, in test_bus_off_and_recovery
+                                                            assert (r2 & 0xFF) == (r1 & 0xFF), f"RUN changed {r1} {r2}"
+                                                        AssertionError: RUN changed 6 4097
+                                                        assert (4097 & 255) == (6 & 255)
+1324220.05ns INFO     cocotb.regression                  running test_dut.test_leave_reset_bus_off (57/59)
+1331905.06ns INFO     cocotb.regression                  test_dut.test_leave_reset_bus_off passed
+1331905.06ns INFO     cocotb.regression                  running test_dut.test_abort_during_integration (58/59)
+1335750.06ns INFO     cocotb.regression                  test_dut.test_abort_during_integration passed
+1335750.06ns INFO     cocotb.regression                  running test_dut.test_enter_reset_mid_frame (59/59)
+1341815.06ns INFO     cocotb.regression                  test_dut.test_enter_reset_mid_frame passed
+1341815.06ns INFO     cocotb.regression                  *************************************************************************************************************
+                                                        ** TEST                                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************************
+                                                        ** test_dut.test_reset_values                            PASS        3425.00           0.01     459166.55  **
+                                                        ** test_dut.test_register_access                         PASS        8855.00           0.02     432679.39  **
+                                                        ** test_dut.test_apb_protocol                            PASS         225.00           0.00     184792.33  **
+                                                        ** test_dut.test_errcnt_status_irq                       PASS        7465.00           0.02     441183.01  **
+                                                        ** test_dut.test_async_reset                             PASS        3405.00           0.01     405089.88  **
+                                                        ** test_dut.test_integration_timing_default              PASS        4760.00           0.02     308536.63  **
+                                                        ** test_dut.test_integration_timing_ps2_zero             PASS        3990.00           0.01     278202.27  **
+                                                        ** test_dut.test_integration_timing_wide                 PASS        4770.00           0.02     308563.11  **
+                                                        ** test_dut.test_integration_dominant_restart            PASS        4385.00           0.01     346351.68  **
+                                                        ** test_dut.test_lb_timeline_default                     FAIL       14730.00           0.03     538079.73  **
+                                                        ** test_dut.test_lb_timeline_ext_passive                 FAIL       36100.00           0.06     611025.11  **
+                                                        ** test_dut.test_lb_timeline_fast_ep_boundary            FAIL        7390.00           0.01     499535.28  **
+                                                        ** test_dut.test_lb_timeline_listen_bit_set              FAIL       14570.00           0.02     596245.33  **
+                                                        ** test_dut.test_tx_wave_ack_aligned                     PASS       18195.00           0.05     377319.03  **
+                                                        ** test_dut.test_tx_wave_ack_resync_limited              PASS       29365.00           0.07     426297.93  **
+                                                        ** test_dut.test_tx_wave_ack_resync_within_sjw           PASS       12105.00           0.03     403323.55  **
+                                                        ** test_dut.test_tx_wave_ack_resync_sjw3_limited         PASS       16445.00           0.04     419981.81  **
+                                                        ** test_dut.test_tx_wave_ack_resync_e1                   PASS       24325.00           0.05     472241.84  **
+                                                        ** test_dut.test_lb_fifo                                 PASS       79235.00           0.21     383936.31  **
+                                                        ** test_dut.test_lb_filter                               FAIL      141515.00           0.39     366612.28  **
+                                                        ** test_dut.test_lb_exact_edges                          PASS       57365.00           0.11     517738.75  **
+                                                        ** test_dut.test_lb_abort_and_cmds                       PASS       20625.00           0.06     329139.63  **
+                                                        ** test_dut.test_lb_ignores_bus                          PASS       12465.00           0.04     277559.75  **
+                                                        ** test_dut.test_rx_frame_std                            FAIL       17285.00           0.05     316180.10  **
+                                                        ** test_dut.test_rx_frame_ext_passive_receiver           FAIL       28265.00           0.09     330452.58  **
+                                                        ** test_dut.test_rx_frame_remote                         FAIL       12065.00           0.04     274807.51  **
+                                                        ** test_dut.test_rx_frame_rec1                           FAIL       16565.00           0.05     309586.87  **
+                                                        ** test_dut.test_rx_stuff_error                          PASS        8105.00           0.02     374722.59  **
+                                                        ** test_dut.test_rx_stuff_error_dominant_after_flag      PASS        9295.00           0.03     266181.43  **
+                                                        ** test_dut.test_rx_stuff_error_8_dominant_after_flag    PASS       10585.00           0.05     225285.07  **
+                                                        ** test_dut.test_rx_stuff_error_listen                   PASS        8105.00           0.02     420986.10  **
+                                                        ** test_dut.test_rx_stuff_error_passive                  PASS        8105.00           0.02     349325.83  **
+                                                        ** test_dut.test_rx_crc_error                            PASS       18685.00           0.06     330350.33  **
+                                                        ** test_dut.test_rx_form_crc_delim                       PASS       18685.00           0.06     331725.40  **
+                                                        ** test_dut.test_rx_form_eof3                            PASS       18865.00           0.07     254576.80  **
+                                                        ** test_dut.test_rx_overload_eof7                        FAIL       18685.00           0.05     374081.87  **
+                                                        ** test_dut.test_rx_overload_int1                        FAIL       18865.00           0.05     362292.92  **
+                                                        ** test_dut.test_rx_overload_int2                        FAIL       19045.00           0.05     370818.38  **
+                                                        ** test_dut.test_rx_sof_in_int3                          FAIL       32005.00           0.09     352330.52  **
+                                                        ** test_dut.test_rx_resync_slow_sender                   FAIL       48435.00           0.09     555070.09  **
+                                                        ** test_dut.test_rx_resync_fast_sender                   FAIL       47035.00           0.08     570501.83  **
+                                                        ** test_dut.test_two_channel_transfer                    FAIL       24185.00           0.06     398788.60  **
+                                                        ** test_dut.test_arbitration_standard                    FAIL       25895.00           0.06     445057.76  **
+                                                        ** test_dut.test_arbitration_extended                    FAIL       25895.00           0.06     415196.62  **
+                                                        ** test_dut.test_tx_ack_error                            PASS       20485.00           0.05     402211.49  **
+                                                        ** test_dut.test_tx_bit_error                            PASS       20485.00           0.05     403909.62  **
+                                                        ** test_dut.test_tx_stuff_error                          PASS       22285.00           0.05     408976.63  **
+                                                        ** test_dut.test_tx_stuff_error_arbitration              PASS       20485.00           0.06     330776.46  **
+                                                        ** test_dut.test_tx_form_crc_delim                       PASS       20485.00           0.05     387504.08  **
+                                                        ** test_dut.test_tx_form_ack_delim                       PASS       20485.00           0.05     380425.91  **
+                                                        ** test_dut.test_tx_form_eof7                            PASS       20485.00           0.05     448558.63  **
+                                                        ** test_dut.test_tx_arbitration_lost_to_pin              PASS       20485.00           0.06     369437.48  **
+                                                        ** test_dut.test_tx_passive_ack_error                    PASS       20485.00           0.06     317745.30  **
+                                                        ** test_dut.test_tx_passive_ack_error_dominant_in_flag   PASS       20485.00           0.06     336472.62  **
+                                                        ** test_dut.test_ack_error_to_error_passive              PASS      137655.00           0.30     459032.46  **
+                                                        ** test_dut.test_bus_off_and_recovery                    FAIL       19550.00           0.04     435991.00  **
+                                                        ** test_dut.test_leave_reset_bus_off                     PASS        7685.00           0.02     442755.54  **
+                                                        ** test_dut.test_abort_during_integration                PASS        3845.00           0.01     282141.45  **
+                                                        ** test_dut.test_enter_reset_mid_frame                   PASS        6065.00           0.02     339691.85  **
+                                                        *************************************************************************************************************
+                                                        ** TESTS=59 PASS=40 FAIL=19 SKIP=0                                1341815.06           3.46     388143.82  **
+                                                        *************************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 19

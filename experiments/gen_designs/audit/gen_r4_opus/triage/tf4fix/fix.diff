@@ -1,0 +1,41 @@
+--- tf4/test_dut.py
++++ tf4fix/test_dut.py
+@@ -61,7 +61,7 @@
+     await write(dut, base + 0x0C, FAST_BTR)
+     await write(dut, base + 0x2C, 0xFFFFFFFF)
+     await write(dut, base + 0x00, 7 if listen else 5)
+-    await write(dut, base + 0x00, 0)
++    await write(dut, base + 0x00, 6 if listen else 4)  # AUDIT: spec 364, a write with RESET=1 before loads LISTEN/LOOPBACK
+ 
+ 
+ async def transmit(dut, base, ident, dlc, data0, data1):
+@@ -169,9 +169,9 @@
+     await write(dut, 0x00, 7)
+     await check_read(dut, 0x00, 7)
+     await write(dut, 0x00, 0)
+-    await check_read(dut, 0x00, 6)
++    await check_read(dut, 0x00, 0)  # AUDIT: spec 364
+     await write(dut, 0x00, 0)
+-    await check_read(dut, 0x00, 6)
++    await check_read(dut, 0x00, 0)  # AUDIT: spec 364
+     old_btr = await read(dut, 0x0C)
+     old_err = await read(dut, 0x10)
+     await write(dut, 0x0C, 0)
+@@ -179,7 +179,7 @@
+     await check_read(dut, 0x0C, old_btr)
+     await check_read(dut, 0x10, old_err)
+     await write(dut, 0x00, 1)
+-    await check_read(dut, 0x00, 7)
++    await check_read(dut, 0x00, 1)  # AUDIT: spec 364
+     await write(dut, 0x00, 1)
+     await check_read(dut, 0x00, 1)
+ 
+@@ -284,7 +284,7 @@
+     # Listen-only ignores transmit requests.
+     await write(dut, 0x00, 1)
+     await write(dut, 0x00, 3)
+-    await write(dut, 0x00, 0)
++    await write(dut, 0x00, 2)  # AUDIT: spec 364
+     await write(dut, 0x04, 1)
+     status = await read(dut, 0x08)
+     assert status & 1 == 0

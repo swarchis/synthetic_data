@@ -1,0 +1,32 @@
+grading 7 answers (0 already graded), 6 at a time
+  [1/7] gen_r4_opus#5        graded       score 0.97 partial 0.97  caught 39/40
+  [2/7] gen_r4_opus#4        no_answer    score 0.00 partial 0.00  no python code block
+  [3/7] gen_r4_opus#3        no_answer    score 0.00 partial 0.00  no python code block
+  [4/7] gen_r4_opus#2        no_answer    score 0.00 partial 0.00  no python code block
+  [5/7] gen_r4_opus#7        graded       score 0.97 partial 0.97  caught 39/40
+  [6/7] gen_r4_opus#1        no_answer    score 0.00 partial 0.00  no python code block
+  [7/7] gen_r4_opus#6        rejected     score 0.00 partial 0.00  not allowed: syntax error: unexpected indent (<unknown>, line 1)
+
+model      claude-code:claude-fable-5-2 (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      27.9% mean over 7 suites (strict: 0 unless the suite passes golden)
+partial    27.9% mean (tests that fail golden dropped, the rest still count)
+outcomes   no_answer 4, graded 2, rejected 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r4_opus       27.9%   27.9%   0.97/0.97 NA NA NA 0.97/0.97 NA RJ 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       14/14
+  compare_flip     8/8
+  const_change     8/8
+  delete_stmt      10/10
+  drop_not         4/6
+  invert_if        8/8
+  logic_flip       8/8
+  multi2           4/4
+  multi3           4/4
+  multi4           6/6
+  signal_swap      4/4
+

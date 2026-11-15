@@ -1,0 +1,86 @@
+The files you wrote earlier are in this folder. Engineers wrote test suites from your spec, and some of their checks
+failed on your RTL. Each failure below shows what the check expected and what your RTL did:
+
+Failure 1 (suite 0, test `registers_and_decode`):
+  the failing check is test file line 47 (marked >), with the lines before it:
+       41 |     assert int(dut.PREADY.value) == 1
+       42 |     return int(dut.PRDATA.value)
+       43 | 
+       44 | 
+       45 | async def expect(dut, addr, expected):
+       46 |     actual = await read(dut, addr)
+       47 >     assert actual == expected, (
+  what happened: AssertionError: address 0x0: got 0x0, expected 0x6 | assert 0 == 6
+
+Failure 2 (suite 0, test `counter_thresholds_and_interrupts`):
+  the failing check is test file line 47 (marked >), with the lines before it:
+       41 |     assert int(dut.PREADY.value) == 1
+       42 |     return int(dut.PRDATA.value)
+       43 | 
+       44 | 
+       45 | async def expect(dut, addr, expected):
+       46 |     actual = await read(dut, addr)
+       47 >     assert actual == expected, (
+  what happened: AssertionError: address 0x120: got 0x0, expected 0xc0 | assert 0 == 192
+
+Failure 3 (suite 1, test `modes_commands_and_abort`):
+  the failing check is test file line 217 (marked >), with the lines before it:
+      211 |     await write(dut, 0x04, 1)
+      212 |     assert (await read(dut, 0x08)) & 1 == 0
+      213 | 
+      214 |     await write(dut, 0x00, 3)
+      215 |     assert await read(dut, 0x00) == 3
+      216 |     await write(dut, 0x00, 0)
+      217 >     assert await read(dut, 0x00) == 2
+  what happened: AssertionError: assert 0 == 2
+
+Failure 4 (suite 1, test `loopback_fifo_filter_and_overrun`):
+  the failing check is test file line 313 (marked >), with the lines before it:
+      307 |     await write(dut, 0x0C, BTR_FAST)
+      308 |     await write(dut, 0x28, 0xA55A1234)
+      309 |     await write(dut, 0x2C, 0xFFFFFFFF)
+      310 |     await write(dut, 0x24, 0x3FF)
+      311 |     await write(dut, 0x00, 5)
+      312 |     await write(dut, 0x00, 0)
+      313 >     assert await read(dut, 0x00) == 4
+  what happened: AssertionError: assert 0 == 4
+
+Failure 5 (suite 2, test `error_status_and_interrupts`):
+  the failing check is test file line 51 (marked >), with the lines before it:
+       45 |     assert int(dut.PREADY.value) == 1
+       46 |     return int(dut.PRDATA.value)
+       47 | 
+       48 | 
+       49 | async def check(dut, addr, expected):
+       50 |     got = await read(dut, addr)
+       51 >     assert got == expected, (
+  what happened: AssertionError: address 00000204: got 00000003 expected 00000002 | assert 3 == 2
+
+Failure 6 (suite 3, test `integration_and_recovery_timing`):
+  the failing check is test file line 273 (marked >), with the lines before it:
+      267 |             if edge < sample_first:
+      268 |                 expected = 0
+      269 |             else:
+      270 |                 expected = (edge - sample_first) // bit_clocks + 1
+      271 |                 if expected == 11:
+      272 |                     expected = 0
+      273 >             assert int(dut.PRDATA.value) == expected, "Incorrect integration run timing"
+  what happened: AssertionError: Incorrect integration run timing | assert 1 == 2 | +  where 1 = int(LogicArray('00000000000000000000000000000001', Range(31, 'downto', 0))) | +    where LogicArray('00000000000000000000000000000001', Range(31, 'downto', 0)) = PackedObject(gen_can.PRDATA).value
+
+Failure 7 (suite 5, test `counter_status_interrupts_and_modes`):
+  the failing check is test file line 48 (marked >), with the lines before it:
+       42 |     assert int(dut.PREADY.value) == 1
+       43 |     return int(dut.PRDATA.value)
+       44 | 
+       45 | 
+       46 | async def expect(dut, addr, value):
+       47 |     actual = await read(dut, addr)
+       48 >     assert actual == value, "address %x: got %x expected %x" % (addr, actual, value)
+  what happened: AssertionError: address 204: got 3 expected 2 | assert 3 == 2
+
+For each one, decide from your spec text alone who is right:
+- If your spec is wrong, ambiguous, or silent on that behavior, fix the spec. Change the RTL only if the RTL does
+  something a real product never would.
+- If your spec clearly and unambiguously states the behavior your RTL has, change nothing for that item.
+Rerun `./check.sh` until it passes. End with the same final message as before, plus one line per failure saying
+which case it was.

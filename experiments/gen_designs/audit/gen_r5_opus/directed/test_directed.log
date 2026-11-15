@@ -1,0 +1,42 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_i2s -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_i2s TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.prdata_gating_vs_sample_time (1/4)
+                                                            Spec 37: PRDATA = 0 while PSEL = 0. Sampling in the same step as the PSEL=0 write sees the old value.
+    46.00ns INFO     cocotb.gen_i2s                     PRDATA same step as PSEL<=0: 0x49325331; 1 ns later: 0x0; PSEL=0
+    46.00ns INFO     cocotb.regression                  test_dut.prdata_gating_vs_sample_time passed
+    46.00ns INFO     cocotb.regression                  running test_dut.clkloss_after_reset_idle_bclk (2/4)
+                                                            Spec 45 (CLKTO reset 0x20), 287, 312: bclk idle since reset -> RIS.CLKLOSS sets at the 33rd PCLK edge.
+   647.00ns INFO     cocotb.gen_i2s                     RIS.CLKLOSS first readable after PCLK rising edge #33 after PRESETn rose
+   647.00ns INFO     cocotb.regression                  test_dut.clkloss_after_reset_idle_bclk passed
+   647.00ns INFO     cocotb.regression                  running test_dut.clkloss_on_ctrl_write_after_idle (3/4)
+                                                            Spec 287: CTRL=0 early, long idle, then CLKTO=8 written -> CLKLOSS sets at once though bclk never ran.
+  1192.00ns INFO     cocotb.gen_i2s                     RIS right after CTRL=0x0803 with bclk idle: 0x101
+  1572.00ns INFO     cocotb.gen_i2s                     after bclk runs: STATUS=0x0 RIS=0x101
+  1572.00ns INFO     cocotb.regression                  test_dut.clkloss_on_ctrl_write_after_idle passed
+  1572.00ns INFO     cocotb.regression                  running test_dut.live_req_bits (4/4)
+                                                            Spec 304-305, 315: TXREQ = TXLVL <= TXWM; RXWM > 8 -> RXREQ = 0.
+  1857.00ns INFO     cocotb.gen_i2s                     WMARK=0xF0F: RIS=0x1 MIS=0x1 | WMARK=0x900 TXLVL=1: LEVEL=0x1 RIS=0x0
+  1917.00ns INFO     cocotb.gen_i2s                     CTRL after writing 0xFFFF00FC: 0x0
+  1917.00ns INFO     cocotb.regression                  test_dut.live_req_bits passed
+  1917.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_dut.prdata_gating_vs_sample_time       PASS          46.00           0.00     111740.80  **
+                                                        ** test_dut.clkloss_after_reset_idle_bclk      PASS         601.00           0.00     648036.43  **
+                                                        ** test_dut.clkloss_on_ctrl_write_after_idle   PASS         925.00           0.00     737125.21  **
+                                                        ** test_dut.live_req_bits                      PASS         345.00           0.00     527892.62  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                            1917.00           0.00     525056.41  **
+                                                        ***************************************************************************************************

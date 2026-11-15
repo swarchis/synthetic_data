@@ -1,0 +1,29 @@
+grading 4 answers (0 already graded), 6 at a time
+  [1/4] gen_r4_opus#2        fails_golden score 0.00 partial 0.97  fails on the correct design: test_irq_errcnt_status, test_bus_integration
+  [2/4] gen_r4_opus#1        graded       score 0.97 partial 0.97  caught 39/40
+  [3/4] gen_r4_opus#0        fails_golden score 0.00 partial 0.88  fails on the correct design: test_lb_timeline_default, test_lb_timeline_ext_passive, test_lb_timelin
+  [4/4] gen_r4_opus#3        graded       score 0.97 partial 0.97  caught 39/40
+
+model      claude-code:claude-fable-5-2 (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      48.8% mean over 4 suites (strict: 0 unless the suite passes golden)
+partial    95.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 2, graded 2
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r4_opus       48.8%   95.0%   FG/0.97 0.97/0.97 FG/0.88 0.97/0.97 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       14/14
+  compare_flip     8/8
+  const_change     8/8
+  delete_stmt      10/10
+  drop_not         4/6
+  invert_if        8/8
+  logic_flip       8/8
+  multi2           4/4
+  multi3           4/4
+  multi4           6/6
+  signal_swap      4/4
+

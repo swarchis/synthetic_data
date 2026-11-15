@@ -1,0 +1,40 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/tp14fix2/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_apb (1/5)
+  3446.00ns INFO     cocotb.regression                  test_dut.registers_and_apb passed
+  3446.00ns INFO     cocotb.regression                  running test_dut.error_thresholds_and_modes (2/5)
+  4702.00ns WARNING  cocotb.regression                  test_dut.error_thresholds_and_modes failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/tp14fix2/test_dut.py", line 215, in error_thresholds_and_modes
+                                                            assert await read(dut, 0x00) == 6
+                                                        AssertionError: assert 0 == 6
+  4702.00ns INFO     cocotb.regression                  running test_dut.integration_timing_and_abort (3/5)
+  9468.00ns INFO     cocotb.regression                  test_dut.integration_timing_and_abort passed
+  9468.00ns INFO     cocotb.regression                  running test_dut.loopback_fifo_filter_and_interrupts (4/5)
+113134.00ns INFO     cocotb.regression                  test_dut.loopback_fifo_filter_and_interrupts passed
+113134.00ns INFO     cocotb.regression                  running test_dut.missing_ack_and_retry_abort (5/5)
+121030.00ns INFO     cocotb.regression                  test_dut.missing_ack_and_retry_abort passed
+121030.00ns INFO     cocotb.regression                  ******************************************************************************************************
+                                                        ** TEST                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************
+                                                        ** test_dut.registers_and_apb                     PASS        3446.00           0.01     420175.55  **
+                                                        ** test_dut.error_thresholds_and_modes            FAIL        1256.00           0.00     334272.28  **
+                                                        ** test_dut.integration_timing_and_abort          PASS        4766.00           0.01     406962.00  **
+                                                        ** test_dut.loopback_fifo_filter_and_interrupts   PASS      103666.00           0.26     402758.13  **
+                                                        ** test_dut.missing_ack_and_retry_abort           PASS        7896.00           0.02     417276.41  **
+                                                        ******************************************************************************************************
+                                                        ** TESTS=5 PASS=4 FAIL=1 SKIP=0                             121030.00           0.31     396077.04  **
+                                                        ******************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

@@ -1,0 +1,22 @@
+{
+ "gen_r5_opus#0": {
+  "grade_reason": "fails on the correct design: registers_and_fifo; AssertionError: assert 1 == 3",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_fifo",
+    "message": "AssertionError: assert 1 == 3",
+    "line": 138,
+    "context": [
+     "  132 |     await apb_write(dut, 0x0C, 0xABCDEF65)",
+     "  133 |     assert await apb_read(dut, 0x0C) == 0x65",
+     "  134 |     await apb_write(dut, 0x14, 0xA57239C6)",
+     "  135 |     assert await apb_read(dut, 0x14) == 0xA57239C6",
+     "  136 |     await apb_write(dut, 0x30, 0xFFFFFFFF)",
+     "  137 |     assert await apb_read(dut, 0x30) == 0x3FF",
+     "  138 >     assert await apb_read(dut, 0x34) == 3"
+    ]
+   }
+  ]
+ }
+}

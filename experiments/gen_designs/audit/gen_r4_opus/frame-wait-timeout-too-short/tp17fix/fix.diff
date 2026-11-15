@@ -1,0 +1,11 @@
+--- tp17/test_dut.py
++++ tp17fix/test_dut.py
+@@ -58,7 +58,7 @@
+ 
+ 
+ async def wait_tx_done(dut, base):
+-    for _ in range(1200):
++    for _ in range(6000):
+         if (await read(dut, base + 0x20)) & 2:
+             return
+     assert False, "transmission did not complete"

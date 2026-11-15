@@ -1,0 +1,32 @@
+--- of7/test_dut.py
++++ of7fix/test_dut.py
+@@ -370,15 +370,15 @@
+     await wr(dut, 0, R_MODE, 0xFFFFFFFF)
+     assert await pk(dut, ra(0, R_MODE)) == 7
+     st = await pk(dut, ra(0, R_STATUS))
+-    assert (st >> 8) & 0xF == 1
++    assert (st >> 8) & 0xF == 0  # AUDIT: MODE.RESET=1 (reads 7) means reset mode, STATE 0 (spec 86, 376)
+     await wr(dut, 0, R_BTR, 0)
+-    assert await rd(dut, ra(0, R_BTR)) == 0x0001F2C5 & 0x37FFF
++    assert await rd(dut, ra(0, R_BTR)) == 0  # AUDIT: still in reset mode, BTR writable (spec 48)
+     await wr(dut, 0, R_ERRCNT, 0x00050007)
+-    assert await rd(dut, ra(0, R_ERRCNT)) == 0
++    assert await rd(dut, ra(0, R_ERRCNT)) == 0x50007  # AUDIT: reset mode, ERRCNT writable (spec 340)
+     await wr(dut, 0, R_MODE, 0)
+-    assert await rd(dut, ra(0, R_MODE)) == 6
++    assert await rd(dut, ra(0, R_MODE)) == 0  # AUDIT: spec 364, RESET=1 before so LISTEN/LOOPBACK load 0
+     await wr(dut, 0, R_MODE, 1)
+-    assert await rd(dut, ra(0, R_MODE)) == 7
++    assert await rd(dut, ra(0, R_MODE)) == 1  # AUDIT: spec 364
+     assert (await pk(dut, ra(0, R_STATUS))) == 0
+     await wr(dut, 0, R_MODE, 0)
+     assert await rd(dut, ra(0, R_MODE)) == 0
+@@ -955,7 +955,7 @@
+     assert all(v == 1 for v in rec0[fz + 6 * BL: s2]), "delimiter/intermission"
+     check_seq(rec0, s2, seq, "attempt2")
+     assert await pk(dut, ra(0, R_ECC)) == 0xC
+-    assert await pk(dut, ra(0, R_ERRCNT)) == 8
++    assert await pk(dut, ra(0, R_ERRCNT)) == 16  # AUDIT: the window ends after attempt 2's ACK slot sample point, so two ACK errors (+8 each, spec 321) have happened
+     assert await pk(dut, ra(0, R_IRQST)) == I_BEI
+     assert await rd(dut, ra(0, R_ALC)) == 0
+     await wait_until(dut, ra(0, R_ERRCNT), lambda v: v >= 128, 30000, "TEC 128", step=16)

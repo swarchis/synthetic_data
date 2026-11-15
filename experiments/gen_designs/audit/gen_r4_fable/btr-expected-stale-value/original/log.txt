@@ -1,0 +1,46 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.register_map_and_access (1/6)
+  2146.00ns WARNING  cocotb.regression                  test_dut.register_map_and_access failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 168, in register_map_and_access
+                                                            await check_read(dut, 0x0c, masks[0x0c] & 0xffffffff)
+                                                          File "/w/test_dut.py", line 53, in check_read
+                                                            assert actual == expected, (
+                                                        AssertionError: address 0xc: got 0x001462cb, expected 0x003777ff
+                                                        assert 1336011 == 3635199
+  2146.00ns INFO     cocotb.regression                  running test_dut.input_synchronizer_and_async_reset (2/6)
+  3482.00ns INFO     cocotb.regression                  test_dut.input_synchronizer_and_async_reset passed
+  3482.00ns INFO     cocotb.regression                  running test_dut.error_threshold_interrupts (3/6)
+  3888.00ns INFO     cocotb.regression                  test_dut.error_threshold_interrupts passed
+  3888.00ns INFO     cocotb.regression                  running test_dut.requests_abort_and_buffer_lock (4/6)
+  5524.00ns INFO     cocotb.regression                  test_dut.requests_abort_and_buffer_lock passed
+  5524.00ns INFO     cocotb.regression                  running test_dut.loopback_fifo_filter_and_frames (5/6)
+ 60290.00ns INFO     cocotb.regression                  test_dut.loopback_fifo_filter_and_frames passed
+ 60290.00ns INFO     cocotb.regression                  running test_dut.shared_bus_two_channels (6/6)
+ 91556.01ns INFO     cocotb.regression                  test_dut.shared_bus_two_channels passed
+ 91556.01ns INFO     cocotb.regression                  *****************************************************************************************************
+                                                        ** TEST                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************
+                                                        ** test_dut.register_map_and_access              FAIL        2146.00           0.01     344404.68  **
+                                                        ** test_dut.input_synchronizer_and_async_reset   PASS        1336.00           0.00     400414.56  **
+                                                        ** test_dut.error_threshold_interrupts           PASS         406.00           0.00     345863.06  **
+                                                        ** test_dut.requests_abort_and_buffer_lock       PASS        1636.00           0.00     496039.42  **
+                                                        ** test_dut.loopback_fifo_filter_and_frames      PASS       54766.00           0.13     423435.50  **
+                                                        ** test_dut.shared_bus_two_channels              PASS       31266.00           0.07     423377.20  **
+                                                        *****************************************************************************************************
+                                                        ** TESTS=6 PASS=5 FAIL=1 SKIP=0                             91556.01           0.22     417546.70  **
+                                                        *****************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

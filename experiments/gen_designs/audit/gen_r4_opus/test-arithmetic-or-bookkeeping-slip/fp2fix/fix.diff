@@ -1,0 +1,19 @@
+--- fp2/test_dut.py
++++ fp2fix/test_dut.py
+@@ -451,7 +451,7 @@
+     await wr(dut, CH[1] + IRQST, 0x100)
+     assert await rd(dut, IRQSUM) == 0
+     assert int(dut.IRQ.value) == 0
+-    assert await rd(dut, CH[1] + IRQST) == 0x040
++    assert await rd(dut, CH[1] + IRQST) == 0x000  # AUDIT: ch1 EWI was cleared by the W1C write of 0x040 above, BOI by 0x100
+ 
+ 
+ @cocotb.test()
+@@ -486,6 +486,7 @@
+     await wr(dut, CH[0] + MODE, 1)
+     assert await rd(dut, CH[0] + STATUS) == 0
+     assert await rd(dut, CH[0] + RECOV) == 0
++    await wr(dut, CH[1] + MODE, 1)  # AUDIT: ch1 is still in normal mode on the shared bus; it takes the dominant pulse as SOF, finds a stuff error and sends a 6-bit active error flag (spec 187, 287, 309), restarting ch0 integration
+     await wr(dut, CH[0] + MODE, 0)
+     await bits_wait(5, bc)
+     await FallingEdge(dut.PCLK)

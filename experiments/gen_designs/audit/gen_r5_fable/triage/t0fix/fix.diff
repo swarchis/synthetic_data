@@ -1,0 +1,16 @@
+373,374c373,375
+<                 if index >= 1:
+<                     n = index - 1
+---
+>                 # AUDIT FIX: data bit 15 (last bit of slot 1) is due at index 16 = index 0 of the next frame (spec 292).
+>                 src_frame, n = (frame_no, index - 1) if index >= 1 else (frame_no - 1, 15)
+>                 if src_frame >= 0:
+379c380
+<                         incoming = (rxwords[2 * frame_no + slot] >> pos) & 1
+---
+>                         incoming = (rxwords[2 * src_frame + slot] >> pos) & 1
+389a391,394
+>         # AUDIT FIX: the late edge (index 16 of the last frame) carries data bit 15 of the last frame (spec 292).
+>         j = 15 % 8
+>         lastbit = (rxwords[5] >> (j if lsb else effective - 1 - j)) & 1 if j < effective else 0
+>         await bit_cycle(dut, 0, lastbit)

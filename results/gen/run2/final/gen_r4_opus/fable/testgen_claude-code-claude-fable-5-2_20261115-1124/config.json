@@ -1,0 +1,16 @@
+{
+  "model": "claude-code:claude-fable-5-2",
+  "effort": "medium",
+  "mode": "suite",
+  "prompt_version": "ts3",
+  "started": "2026-11-15T11:24:41",
+  "tasks": "/work/tasks_gen/gen_r4_opus",
+  "seeds": "gen_r4_opus",
+  "per_seed": 5,
+  "samples": 8,
+  "max_output": null,
+  "price_in": 0.0,
+  "price_out": 0.0,
+  "budget": 0.0,
+  "via": "claude -p on the subscription: /Users/swarchisk./.local/bin/claude -p --model claude-fable-5-2 --effort medium --restricted --tools '' --system-prompt '<run_testgen.SYSTEM>' --settings '{\"autoMemoryEnabled\": false}' --permission-mode dontAsk --strict-mcp-config --disable-slash-commands --no-session-persistence --output-format json"
+}

@@ -1,0 +1,23 @@
+--- tp13/test_dut.py
++++ tp13fix/test_dut.py
+@@ -154,16 +154,16 @@
+     await write(dut, 0x00, 7)
+     await check_read(dut, 0x00, 7)
+     await write(dut, 0x00, 0)
+-    await check_read(dut, 0x00, 6)
+-    await write(dut, 0x00, 0)
+-    await check_read(dut, 0x00, 6)
++    await check_read(dut, 0x00, 0)  # AUDIT: spec 364
++    await write(dut, 0x00, 0)
++    await check_read(dut, 0x00, 0)  # AUDIT: spec 364
+     old_btr = await read(dut, 0x0C)
+     await write(dut, 0x0C, 0)
+     await check_read(dut, 0x0C, old_btr)
+     await write(dut, 0x10, 0xFF01FF)
+     await check_read(dut, 0x10, 0)
+     await write(dut, 0x00, 1)
+-    await check_read(dut, 0x00, 7)
++    await check_read(dut, 0x00, 1)  # AUDIT: spec 364
+     await write(dut, 0x00, 1)
+     await check_read(dut, 0x00, 1)
+ 

@@ -1,0 +1,22 @@
+grading 8 answers (0 already graded), 6 at a time
+  [1/8] gen_r4_opus#1        fails_golden score 0.00 partial 0.93  fails on the correct design: test_reset_values, test_errcnt_status_irq, test_loopback_frames, test_f
+  [2/8] gen_r4_opus#0        fails_golden score 0.00 partial 0.97  fails on the correct design: test_normal_tx_rx_fifo
+  [3/8] gen_r4_opus#2        fails_golden score 0.00 partial 0.80  fails on the correct design: test_register_access
+  [4/8] gen_r4_opus#3        fails_golden score 0.00 partial 0.88  fails on the correct design: test_busoff_recovery, test_external_frames
+  [5/8] gen_r4_opus#5        rejected     score 0.00 partial 0.00  not allowed: syntax error: invalid syntax (<unknown>, line 1)
+  [6/8] gen_r4_opus#6        fails_golden score 0.00 partial 0.00  fails on the correct design: test file did not run (import or syntax error, or no tests); NameError:
+  [7/8] gen_r4_opus#7        fails_golden score 0.00 partial 0.93  fails on the correct design: test_register_access, test_ack_error_and_passive
+  [8/8] gen_r4_opus#4        fails_golden score 0.00 partial 0.00  fails on the correct design: test file did not run (import or syntax error, or no tests); NameError:
+
+model      claude-code:claude-opus-5-5 (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      0.0% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    56.2% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 7, rejected 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r4_opus        0.0%   56.2%   FG/0.93 FG/0.97 FG/0.80 FG/0.88 RJ FG/0.00 FG/0.93 FG/0.00 40
+
+bugs caught by label (over suites that passed golden)
+

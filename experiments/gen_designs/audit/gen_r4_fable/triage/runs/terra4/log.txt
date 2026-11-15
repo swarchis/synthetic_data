@@ -1,0 +1,40 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_decode (1/5)
+  5750.00ns INFO     cocotb.regression                  test_dut.registers_and_decode passed
+  5750.00ns INFO     cocotb.regression                  running test_dut.interrupts_requests_and_reset (2/5)
+  8110.00ns WARNING  cocotb.regression                  test_dut.interrupts_requests_and_reset failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 246, in interrupts_requests_and_reset
+                                                            assert (await read(dut, 0x108) & 0x700) == 0
+                                                        AssertionError: assert (384 & 1792) == 0
+  8110.00ns INFO     cocotb.regression                  running test_dut.timing_input_and_recovery (3/5)
+154500.00ns INFO     cocotb.regression                  test_dut.timing_input_and_recovery passed
+154500.00ns INFO     cocotb.regression                  running test_dut.loopback_fifo_filter_and_overrun (4/5)
+268060.00ns INFO     cocotb.regression                  test_dut.loopback_fifo_filter_and_overrun passed
+268060.00ns INFO     cocotb.regression                  running test_dut.shared_bus_frames (5/5)
+312020.00ns INFO     cocotb.regression                  test_dut.shared_bus_frames passed
+312020.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_dut.registers_and_decode               PASS        5750.00           0.02     288723.47  **
+                                                        ** test_dut.interrupts_requests_and_reset      FAIL        2360.00           0.00     542071.78  **
+                                                        ** test_dut.timing_input_and_recovery          PASS      146390.00           0.30     495912.63  **
+                                                        ** test_dut.loopback_fifo_filter_and_overrun   PASS      113560.00           0.37     305112.33  **
+                                                        ** test_dut.shared_bus_frames                  PASS       43960.00           0.14     306942.60  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=5 PASS=4 FAIL=1 SKIP=0                          312020.00           0.84     372272.72  **
+                                                        ***************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

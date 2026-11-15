@@ -1780,10 +1780,1186 @@
    },
    "last_gate": "RESULT: PASS (196 caught bugs, 110 bug tasks, 515s)",
    "spec_error_groups": []
+  },
+  "gen_r4_opus": {
+   "round": 4,
+   "maker": "opus",
+   "top": "gen_can",
+   "stage": "done",
+   "gen_calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "model": "claude-opus-5-5",
+     "start": "2026-11-15T02:46:55",
+     "minutes": 96.23,
+     "ok": true,
+     "timed_out": false,
+     "input_tokens": 8170190,
+     "output_tokens": 376515,
+     "thinking_tokens": 321018,
+     "num_turns": 61,
+     "denials": 6,
+     "error": "",
+     "kind": "initial",
+     "snapshot": "experiments/gen_designs/snapshots/gen_r4_opus/001_gen_initial"
+    },
+    {
+     "name": "002_gen_disputes",
+     "tag": "gen_disputes",
+     "model": "claude-opus-5-5",
+     "start": "2026-11-15T04:58:02",
+     "minutes": 27.03,
+     "ok": true,
+     "timed_out": false,
+     "input_tokens": 755021,
+     "output_tokens": 99746,
+     "thinking_tokens": 94428,
+     "num_turns": 15,
+     "denials": 2,
+     "error": "",
+     "kind": "disputes",
+     "snapshot": "experiments/gen_designs/snapshots/gen_r4_opus/002_gen_disputes"
+    }
+   ],
+   "versions": [
+    {
+     "v": 1,
+     "lines": 1463,
+     "made": 200,
+     "no_compile": 0,
+     "hang": 0,
+     "survived": 21,
+     "caught": 179,
+     "bugfix": 80,
+     "multibug": 30,
+     "pool": 110,
+     "total_tasks": 134,
+     "installed": "2026-11-15 04:52:13",
+     "probes": [
+      {
+       "dir": "results/gen/run2/probe/gen_r4_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261115-1252",
+       "n": 8,
+       "strict": 0.284375,
+       "partial": 0.740625,
+       "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.725,
+        0.0,
+        0.75,
+        0.8
+       ],
+       "partials": [
+        0.575,
+        0.775,
+        0.75,
+        0.75,
+        0.725,
+        0.8,
+        0.75,
+        0.8
+       ],
+       "statuses": {
+        "fails_golden": 5,
+        "graded": 3
+       },
+       "golden_fail": [
+        "gen_r4_opus#0",
+        "gen_r4_opus#1",
+        "gen_r4_opus#2",
+        "gen_r4_opus#3",
+        "gen_r4_opus#5"
+       ],
+       "golden_detail": true
+      }
+     ],
+     "from_call": "001_gen_initial"
+    },
+    {
+     "v": 2,
+     "lines": 1463,
+     "made": 200,
+     "no_compile": 0,
+     "hang": 0,
+     "survived": 21,
+     "caught": 179,
+     "bugfix": 80,
+     "multibug": 30,
+     "pool": 110,
+     "total_tasks": 134,
+     "installed": "2026-11-15 05:44:18",
+     "probes": [
+      {
+       "dir": "results/gen/run2/probe/gen_r4_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1344",
+       "n": 8,
+       "strict": 0.3875,
+       "partial": 0.753125,
+       "scores": [
+        0.0,
+        0.0,
+        0.775,
+        0.0,
+        0.0,
+        0.8,
+        0.725,
+        0.8
+       ],
+       "partials": [
+        0.75,
+        0.65,
+        0.775,
+        0.775,
+        0.75,
+        0.8,
+        0.725,
+        0.8
+       ],
+       "statuses": {
+        "fails_golden": 4,
+        "graded": 4
+       },
+       "golden_fail": [
+        "gen_r4_opus#3",
+        "gen_r4_opus#0",
+        "gen_r4_opus#2",
+        "gen_r4_opus#4"
+       ],
+       "golden_detail": true
+      },
+      {
+       "dir": "results/gen/run2/probe/gen_r4_opus/v2_p1/testgen_openai-gpt-6.1-terra_20261115-1351",
+       "n": 8,
+       "strict": 0.19375,
+       "partial": 0.646875,
+       "scores": [
+        0.775,
+        0.0,
+        0.0,
+        0.0,
+        0.775,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "partials": [
+        0.775,
+        0.625,
+        0.225,
+        0.725,
+        0.775,
+        0.775,
+        0.55,
+        0.725
+       ],
+       "statuses": {
+        "graded": 2,
+        "fails_golden": 6
+       },
+       "golden_fail": [
+        "gen_r4_opus#1",
+        "gen_r4_opus#4",
+        "gen_r4_opus#3",
+        "gen_r4_opus#5",
+        "gen_r4_opus#7",
+        "gen_r4_opus#6"
+       ],
+       "golden_detail": true
+      }
+     ],
+     "from_call": "002_gen_disputes",
+     "cprobe": {
+      "model": "fable",
+      "dir": "results/gen/run2/cprobe/gen_r4_opus/v2/testgen_claude-code-claude-fable-5-2_20261115-0556",
+      "n": 4,
+      "strict": 0.4875,
+      "partial": 0.95,
+      "scores": [
+       0.0,
+       0.975,
+       0.0,
+       0.975
+      ],
+      "partials": [
+       0.975,
+       0.975,
+       0.875,
+       0.975
+      ],
+      "statuses": {
+       "fails_golden": 2,
+       "graded": 2
+      },
+      "golden_fail": [
+       "gen_r4_opus#2",
+       "gen_r4_opus#0"
+      ]
+     }
+    }
+   ],
+   "gate_retries_phase": 0,
+   "gate_retries_total": 0,
+   "disputes_used": 1,
+   "too_easy_used": 0,
+   "final": {
+    "terra": {
+     "dir": "results/gen/run2/final/gen_r4_opus/terra/testgen_openai-gpt-6.1-terra_20261115-1924",
+     "done": true,
+     "golden_detail": true,
+     "n": 8,
+     "strict": 0.4625,
+     "partial": 0.671875,
+     "scores": [
+      0.8,
+      0.0,
+      0.75,
+      0.0,
+      0.0,
+      0.625,
+      0.75,
+      0.775
+     ],
+     "partials": [
+      0.8,
+      0.75,
+      0.75,
+      0.8,
+      0.125,
+      0.625,
+      0.75,
+      0.775
+     ],
+     "statuses": {
+      "graded": 5,
+      "fails_golden": 3
+     },
+     "golden_fail": [
+      "gen_r4_opus#1",
+      "gen_r4_opus#3",
+      "gen_r4_opus#4"
+     ]
+    },
+    "opus": {
+     "dir": "results/gen/run2/final/gen_r4_opus/opus/testgen_claude-code-claude-opus-5-5_20261115-1124",
+     "done": true,
+     "golden_detail": true,
+     "n": 8,
+     "strict": 0.0,
+     "partial": 0.5625,
+     "scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "partials": [
+      0.925,
+      0.975,
+      0.8,
+      0.875,
+      0.0,
+      0.0,
+      0.925,
+      0.0
+     ],
+     "statuses": {
+      "fails_golden": 7,
+      "rejected": 1
+     },
+     "golden_fail": [
+      "gen_r4_opus#1",
+      "gen_r4_opus#0",
+      "gen_r4_opus#2",
+      "gen_r4_opus#3",
+      "gen_r4_opus#7"
+     ]
+    },
+    "fable": {
+     "dir": "results/gen/run2/final/gen_r4_opus/fable/testgen_claude-code-claude-fable-5-2_20261115-1124",
+     "done": true,
+     "golden_detail": false,
+     "n": 7,
+     "strict": 0.2785714285714286,
+     "partial": 0.2785714285714286,
+     "scores": [
+      0.975,
+      0.0,
+      0.0,
+      0.0,
+      0.975,
+      0.0,
+      0.0
+     ],
+     "partials": [
+      0.975,
+      0.0,
+      0.0,
+      0.0,
+      0.975,
+      0.0,
+      0.0
+     ],
+     "statuses": {
+      "graded": 2,
+      "no_answer": 4,
+      "rejected": 1
+     },
+     "golden_fail": []
+    }
+   },
+   "notes": [
+    "2026-11-15 reopened round 4 after the Terra cap cut its re-probes; cap 8 -> 14"
+   ],
+   "crashes": 0,
+   "next_prompt": {
+    "kind": "disputes",
+    "file": "experiments/gen_designs/calls/gen_r4_opus/next_prompt_02_disputes.txt"
+   },
+   "step_failures": {
+    "gate": 0,
+    "install": 0,
+    "probe": 0,
+    "cprobe": 0,
+    "final": 0
+   },
+   "last_gate": "RESULT: PASS (179 caught bugs, 110 bug tasks, 478s)",
+   "selected": true,
+   "tier": "hard",
+   "spec_error_groups": []
+  },
+  "gen_r4_fable": {
+   "round": 4,
+   "maker": "fable",
+   "top": "gen_can",
+   "stage": "not_selected",
+   "gen_calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "model": "claude-fable-5-2",
+     "start": "2026-11-15T02:46:55",
+     "minutes": 120.01,
+     "ok": false,
+     "timed_out": true,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "thinking_tokens": 0,
+     "num_turns": null,
+     "denials": 0,
+     "error": "timed out; ",
+     "kind": "initial",
+     "snapshot": "experiments/gen_designs/snapshots/gen_r4_fable/001_gen_initial"
+    },
+    {
+     "name": "002_gen_disputes",
+     "tag": "gen_disputes",
+     "model": "claude-fable-5-2",
+     "start": "2026-11-15T05:05:01",
+     "minutes": 13.54,
+     "ok": true,
+     "timed_out": false,
+     "input_tokens": 648401,
+     "output_tokens": 45181,
+     "thinking_tokens": 41727,
+     "num_turns": 13,
+     "denials": 3,
+     "error": "",
+     "kind": "disputes",
+     "snapshot": "experiments/gen_designs/snapshots/gen_r4_fable/002_gen_disputes"
+    }
+   ],
+   "versions": [
+    {
+     "v": 1,
+     "lines": 1386,
+     "made": 162,
+     "no_compile": 0,
+     "hang": 0,
+     "survived": 22,
+     "caught": 140,
+     "bugfix": 90,
+     "multibug": 30,
+     "pool": 120,
+     "total_tasks": 144,
+     "installed": "2026-11-15 05:00:28",
+     "probes": [
+      {
+       "dir": "results/gen/run2/probe/gen_r4_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261115-1300",
+       "n": 8,
+       "strict": 0.440625,
+       "partial": 0.70625,
+       "scores": [
+        0.0,
+        0.675,
+        0.7,
+        0.7,
+        0.7,
+        0.0,
+        0.0,
+        0.75
+       ],
+       "partials": [
+        0.675,
+        0.675,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.75,
+        0.75
+       ],
+       "statuses": {
+        "fails_golden": 3,
+        "graded": 5
+       },
+       "golden_fail": [
+        "gen_r4_fable#3",
+        "gen_r4_fable#7",
+        "gen_r4_fable#6"
+       ],
+       "golden_detail": true
+      }
+     ],
+     "from_call": "001_gen_initial"
+    },
+    {
+     "v": 2,
+     "lines": 1386,
+     "made": 162,
+     "no_compile": 0,
+     "hang": 0,
+     "survived": 22,
+     "caught": 140,
+     "bugfix": 90,
+     "multibug": 30,
+     "pool": 120,
+     "total_tasks": 144,
+     "installed": "2026-11-15 05:37:39",
+     "probes": [
+      {
+       "dir": "results/gen/run2/probe/gen_r4_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1337",
+       "n": 8,
+       "strict": 0.5375,
+       "partial": 0.703125,
+       "scores": [
+        0.7,
+        0.725,
+        0.0,
+        0.725,
+        0.0,
+        0.725,
+        0.7,
+        0.725
+       ],
+       "partials": [
+        0.7,
+        0.725,
+        0.65,
+        0.725,
+        0.675,
+        0.725,
+        0.7,
+        0.725
+       ],
+       "statuses": {
+        "graded": 6,
+        "fails_golden": 2
+       },
+       "golden_fail": [
+        "gen_r4_fable#2",
+        "gen_r4_fable#4"
+       ],
+       "golden_detail": true
+      },
+      {
+       "dir": "results/gen/run2/probe/gen_r4_fable/v2_p1/testgen_openai-gpt-6.1-terra_20261115-1853",
+       "n": 8,
+       "strict": 0.709375,
+       "partial": 0.709375,
+       "scores": [
+        0.7,
+        0.725,
+        0.7,
+        0.725,
+        0.7,
+        0.725,
+        0.7,
+        0.7
+       ],
+       "partials": [
+        0.7,
+        0.725,
+        0.7,
+        0.725,
+        0.7,
+        0.725,
+        0.7,
+        0.7
+       ],
+       "statuses": {
+        "graded": 8
+       },
+       "golden_fail": [],
+       "golden_detail": false
+      }
+     ],
+     "from_call": "002_gen_disputes",
+     "cprobe": {
+      "model": "opus",
+      "dir": "results/gen/run2/cprobe/gen_r4_fable/v2/testgen_claude-code-claude-opus-5-5_20261115-1058",
+      "n": 4,
+      "strict": 0.24375,
+      "partial": 0.44999999999999996,
+      "scores": [
+       0.975,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "partials": [
+       0.975,
+       0.0,
+       0.0,
+       0.825
+      ],
+      "statuses": {
+       "graded": 1,
+       "rejected": 1,
+       "no_answer": 1,
+       "fails_golden": 1
+      },
+      "golden_fail": [
+       "gen_r4_fable#1"
+      ]
+     }
+    }
+   ],
+   "gate_retries_phase": 0,
+   "gate_retries_total": 0,
+   "disputes_used": 1,
+   "too_easy_used": 0,
+   "final": {
+    "opus": {
+     "dir": "results/gen/run2/final/gen_r4_fable/opus/testgen_claude-code-claude-opus-5-5_20261115-0654",
+     "done": true,
+     "golden_detail": true,
+     "n": 8,
+     "strict": 0.325,
+     "partial": 0.678125,
+     "scores": [
+      0.825,
+      0.925,
+      0.0,
+      0.0,
+      0.0,
+      0.85,
+      0.0,
+      0.0
+     ],
+     "partials": [
+      0.825,
+      0.925,
+      0.975,
+      0.9,
+      0.0,
+      0.85,
+      0.95,
+      0.0
+     ],
+     "statuses": {
+      "graded": 3,
+      "fails_golden": 3,
+      "rejected": 2
+     },
+     "golden_fail": [
+      "gen_r4_fable#1",
+      "gen_r4_fable#3",
+      "gen_r4_fable#5"
+     ]
+    },
+    "fable": {
+     "dir": "results/gen/run2/final/gen_r4_fable/fable/testgen_claude-code-claude-fable-5-2_20261115-0654",
+     "done": true,
+     "golden_detail": true,
+     "n": 8,
+     "strict": 0.24062499999999998,
+     "partial": 0.60625,
+     "scores": [
+      0.0,
+      0.95,
+      0.0,
+      0.0,
+      0.975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "partials": [
+      0.95,
+      0.95,
+      1.0,
+      0.0,
+      0.975,
+      0.975,
+      0.0,
+      0.0
+     ],
+     "statuses": {
+      "fails_golden": 3,
+      "graded": 2,
+      "no_answer": 2,
+      "rejected": 1
+     },
+     "golden_fail": [
+      "gen_r4_fable#0",
+      "gen_r4_fable#3",
+      "gen_r4_fable#4"
+     ]
+    }
+   },
+   "notes": [
+    "2026-11-15 05:54:50 probe skipped: no Terra budget left",
+    "2026-11-15 reopened round 4 after the Terra cap cut its re-probes; cap 8 -> 14"
+   ],
+   "crashes": 0,
+   "next_prompt": {
+    "kind": "disputes",
+    "file": "experiments/gen_designs/calls/gen_r4_fable/next_prompt_02_disputes.txt"
+   },
+   "step_failures": {
+    "gate": 0,
+    "install": 0,
+    "probe": 0,
+    "final": 0,
+    "cprobe": 0
+   },
+   "last_gate": "RESULT: PASS (140 caught bugs, 120 bug tasks, 476s)",
+   "spec_error_groups": [],
+   "selected": false,
+   "tier": null
+  },
+  "gen_r5_opus": {
+   "round": 5,
+   "maker": "opus",
+   "top": "gen_i2s",
+   "stage": "done",
+   "gen_calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "model": "claude-opus-5-5",
+     "start": "2026-11-15T02:46:55",
+     "minutes": 62.31,
+     "ok": true,
+     "timed_out": false,
+     "input_tokens": 8493939,
+     "output_tokens": 261926,
+     "thinking_tokens": 210563,
+     "num_turns": 75,
+     "denials": 10,
+     "error": "",
+     "kind": "initial",
+     "snapshot": "experiments/gen_designs/snapshots/gen_r5_opus/001_gen_initial"
+    },
+    {
+     "name": "002_gen_disputes",
+     "tag": "gen_disputes",
+     "model": "claude-opus-5-5",
+     "start": "2026-11-15T04:11:39",
+     "minutes": 10.86,
+     "ok": true,
+     "timed_out": false,
+     "input_tokens": 242739,
+     "output_tokens": 7039,
+     "thinking_tokens": 3787,
+     "num_turns": 12,
+     "denials": 0,
+     "error": "",
+     "kind": "disputes",
+     "snapshot": "experiments/gen_designs/snapshots/gen_r5_opus/002_gen_disputes"
+    }
+   ],
+   "versions": [
+    {
+     "v": 1,
+     "lines": 1051,
+     "made": 189,
+     "no_compile": 1,
+     "hang": 0,
+     "survived": 11,
+     "caught": 177,
+     "bugfix": 80,
+     "multibug": 30,
+     "pool": 110,
+     "total_tasks": 133,
+     "installed": "2026-11-15 04:07:29",
+     "probes": [
+      {
+       "dir": "results/gen/run2/probe/gen_r5_opus/v1_p0/testgen_openai-gpt-6.1-terra_20261115-1207",
+       "n": 8,
+       "strict": 0.590625,
+       "partial": 0.671875,
+       "scores": [
+        0.75,
+        0.0,
+        0.8,
+        0.8,
+        0.0,
+        0.775,
+        0.775,
+        0.825
+       ],
+       "partials": [
+        0.75,
+        0.65,
+        0.8,
+        0.8,
+        0.0,
+        0.775,
+        0.775,
+        0.825
+       ],
+       "statuses": {
+        "graded": 6,
+        "fails_golden": 2
+       },
+       "golden_fail": [
+        "gen_r5_opus#0"
+       ],
+       "golden_detail": true
+      }
+     ],
+     "from_call": "001_gen_initial"
+    },
+    {
+     "v": 2,
+     "lines": 1051,
+     "made": 189,
+     "no_compile": 1,
+     "hang": 0,
+     "survived": 11,
+     "caught": 177,
+     "bugfix": 80,
+     "multibug": 30,
+     "pool": 110,
+     "total_tasks": 133,
+     "installed": "2026-11-15 04:47:45",
+     "probes": [
+      {
+       "dir": "results/gen/run2/probe/gen_r5_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1247",
+       "n": 8,
+       "strict": 0.65625,
+       "partial": 0.7375,
+       "scores": [
+        0.8,
+        0.7,
+        0.75,
+        0.0,
+        0.65,
+        0.775,
+        0.85,
+        0.725
+       ],
+       "partials": [
+        0.8,
+        0.7,
+        0.75,
+        0.65,
+        0.65,
+        0.775,
+        0.85,
+        0.725
+       ],
+       "statuses": {
+        "graded": 7,
+        "fails_golden": 1
+       },
+       "golden_fail": [
+        "gen_r5_opus#0"
+       ],
+       "golden_detail": true
+      }
+     ],
+     "from_call": "002_gen_disputes"
+    }
+   ],
+   "gate_retries_phase": 0,
+   "gate_retries_total": 0,
+   "disputes_used": 1,
+   "too_easy_used": 0,
+   "final": {
+    "terra": {
+     "dir": "results/gen/run2/final/gen_r5_opus/terra/testgen_openai-gpt-6.1-terra_20261115-1340",
+     "done": true,
+     "golden_detail": true,
+     "n": 8,
+     "strict": 0.578125,
+     "partial": 0.740625,
+     "scores": [
+      0.75,
+      0.0,
+      0.8,
+      0.8,
+      0.725,
+      0.0,
+      0.75,
+      0.8
+     ],
+     "partials": [
+      0.75,
+      0.6,
+      0.8,
+      0.8,
+      0.725,
+      0.7,
+      0.75,
+      0.8
+     ],
+     "statuses": {
+      "graded": 6,
+      "fails_golden": 2
+     },
+     "golden_fail": [
+      "gen_r5_opus#3",
+      "gen_r5_opus#4"
+     ]
+    },
+    "opus": {
+     "dir": "results/gen/run2/final/gen_r5_opus/opus/testgen_claude-code-claude-opus-5-5_20261115-0540",
+     "done": true,
+     "golden_detail": true,
+     "n": 8,
+     "strict": 0.2375,
+     "partial": 0.484375,
+     "scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.975,
+      0.925,
+      0.0,
+      0.0
+     ],
+     "partials": [
+      1.0,
+      0.975,
+      0.0,
+      0.0,
+      0.975,
+      0.925,
+      0.0,
+      0.0
+     ],
+     "statuses": {
+      "fails_golden": 4,
+      "rejected": 2,
+      "graded": 2
+     },
+     "golden_fail": [
+      "gen_r5_opus#1",
+      "gen_r5_opus#5"
+     ]
+    },
+    "fable": {
+     "dir": "results/gen/run2/final/gen_r5_opus/fable/testgen_claude-code-claude-fable-5-2_20261115-0540",
+     "done": true,
+     "golden_detail": true,
+     "n": 8,
+     "strict": 0.625,
+     "partial": 1.0,
+     "scores": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "partials": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "statuses": {
+      "fails_golden": 3,
+      "graded": 5
+     },
+     "golden_fail": [
+      "gen_r5_opus#3",
+      "gen_r5_opus#7",
+      "gen_r5_opus#6"
+     ]
+    }
+   },
+   "notes": [],
+   "crashes": 0,
+   "next_prompt": {
+    "kind": "disputes",
+    "file": "experiments/gen_designs/calls/gen_r5_opus/next_prompt_02_disputes.txt"
+   },
+   "step_failures": {
+    "gate": 0,
+    "install": 0,
+    "probe": 0,
+    "final": 0
+   },
+   "last_gate": "RESULT: PASS (177 caught bugs, 110 bug tasks, 514s)",
+   "selected": true,
+   "tier": "medium",
+   "spec_error_groups": [
+    {
+     "behavior": "Clock-loss detection / Interrupts: RIS.CLKLOSS (bit 8) is set when STATUS.CLKLOST becomes 1, and the implementation sets it at a different time than the tests expect, including in the RIS value read soon after reset.",
+     "items": [
+      {
+       "solver": "terra",
+       "suite": "gen_r5_opus#3",
+       "test": "registers_and_fifo",
+       "message": "AssertionError: 44 | assert 257 == 1",
+       "id": "terra.3.0"
+      },
+      {
+       "solver": "terra",
+       "suite": "gen_r5_opus#4",
+       "test": "registers_fifo_and_interrupts",
+       "message": "AssertionError: 0x2c | assert 257 == 1",
+       "id": "terra.4.0"
+      },
+      {
+       "solver": "opus",
+       "suite": "gen_r5_opus#5",
+       "test": "test_lossrst_hold",
+       "message": "AssertionError: CLKLOSS t-tc=0 | assert ((384 >> 8) & 1) == 0",
+       "id": "opus.5.1"
+      },
+      {
+       "solver": "opus",
+       "suite": "gen_r5_opus#5",
+       "test": "test_loss_no_lossrst",
+       "message": "AssertionError: assert ((384 >> 8) & 1) == 0",
+       "id": "opus.5.2"
+      }
+     ]
+    }
+   ]
+  },
+  "gen_r5_fable": {
+   "round": 5,
+   "maker": "fable",
+   "top": "gen_i2s",
+   "stage": "not_selected",
+   "gen_calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "model": "claude-fable-5-2",
+     "start": "2026-11-15T02:46:55",
+     "minutes": 95.45,
+     "ok": true,
+     "timed_out": false,
+     "input_tokens": 7893106,
+     "output_tokens": 379896,
+     "thinking_tokens": 298365,
+     "num_turns": 104,
+     "denials": 9,
+     "error": "",
+     "kind": "initial",
+     "snapshot": "experiments/gen_designs/snapshots/gen_r5_fable/001_gen_initial"
+    },
+    {
+     "name": "002_gen_disputes",
+     "tag": "gen_disputes",
+     "model": "claude-fable-5-2",
+     "start": "2026-11-15T04:54:29",
+     "minutes": 23.17,
+     "ok": true,
+     "timed_out": false,
+     "input_tokens": 503110,
+     "output_tokens": 111032,
+     "thinking_tokens": 107265,
+     "num_turns": 12,
+     "denials": 3,
+     "error": "",
+     "kind": "disputes",
+     "snapshot": "experiments/gen_designs/snapshots/gen_r5_fable/002_gen_disputes"
+    }
+   ],
+   "versions": [
+    {
+     "v": 1,
+     "lines": 1522,
+     "made": 192,
+     "no_compile": 0,
+     "hang": 1,
+     "survived": 14,
+     "caught": 177,
+     "bugfix": 80,
+     "multibug": 30,
+     "pool": 110,
+     "total_tasks": 135,
+     "installed": "2026-11-15 04:38:20",
+     "probes": [
+      {
+       "dir": "results/gen/run2/probe/gen_r5_fable/v1_p0/testgen_openai-gpt-6.1-terra_20261115-1238",
+       "n": 8,
+       "strict": 0.478125,
+       "partial": 0.690625,
+       "scores": [
+        0.9,
+        0.975,
+        0.0,
+        0.0,
+        0.975,
+        0.975,
+        0.0,
+        0.0
+       ],
+       "partials": [
+        0.9,
+        0.975,
+        0.925,
+        0.0,
+        0.975,
+        0.975,
+        0.0,
+        0.775
+       ],
+       "statuses": {
+        "graded": 4,
+        "fails_golden": 4
+       },
+       "golden_fail": [
+        "gen_r5_fable#3",
+        "gen_r5_fable#2"
+       ],
+       "golden_detail": true
+      }
+     ],
+     "from_call": "001_gen_initial"
+    },
+    {
+     "v": 2,
+     "lines": 1522,
+     "made": 192,
+     "no_compile": 0,
+     "hang": 1,
+     "survived": 14,
+     "caught": 177,
+     "bugfix": 80,
+     "multibug": 30,
+     "pool": 110,
+     "total_tasks": 135,
+     "installed": "2026-11-15 05:30:17",
+     "probes": [
+      {
+       "dir": "results/gen/run2/probe/gen_r5_fable/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1330",
+       "n": 8,
+       "strict": 0.475,
+       "partial": 0.88125,
+       "scores": [
+        0.0,
+        0.0,
+        0.9,
+        0.975,
+        0.0,
+        0.0,
+        0.975,
+        0.95
+       ],
+       "partials": [
+        0.925,
+        0.7,
+        0.9,
+        0.975,
+        0.725,
+        0.9,
+        0.975,
+        0.95
+       ],
+       "statuses": {
+        "fails_golden": 4,
+        "graded": 4
+       },
+       "golden_fail": [
+        "gen_r5_fable#2",
+        "gen_r5_fable#0",
+        "gen_r5_fable#5",
+        "gen_r5_fable#4"
+       ],
+       "golden_detail": true
+      },
+      {
+       "dir": "results/gen/run2/probe/gen_r5_fable/v2_p1/testgen_openai-gpt-6.1-terra_20261115-1335",
+       "n": 8,
+       "strict": 0.83125,
+       "partial": 0.83125,
+       "scores": [
+        0.975,
+        0.9,
+        0.975,
+        0.925,
+        0.975,
+        0.975,
+        0.0,
+        0.925
+       ],
+       "partials": [
+        0.975,
+        0.9,
+        0.975,
+        0.925,
+        0.975,
+        0.975,
+        0.0,
+        0.925
+       ],
+       "statuses": {
+        "graded": 7,
+        "fails_golden": 1
+       },
+       "golden_fail": [],
+       "golden_detail": false
+      }
+     ],
+     "from_call": "002_gen_disputes"
+    }
+   ],
+   "gate_retries_phase": 0,
+   "gate_retries_total": 0,
+   "disputes_used": 1,
+   "too_easy_used": 0,
+   "final": {},
+   "notes": [],
+   "crashes": 0,
+   "next_prompt": {
+    "kind": "disputes",
+    "file": "experiments/gen_designs/calls/gen_r5_fable/next_prompt_02_disputes.txt"
+   },
+   "step_failures": {
+    "gate": 0,
+    "install": 0,
+    "probe": 0
+   },
+   "last_gate": "RESULT: PASS (177 caught bugs, 110 bug tasks, 385s)",
+   "selected": false,
+   "tier": null
   }
  },
  "started": "2026-11-10 00:26:21",
- "runner_pid": 717,
+ "runner_pid": 43471,
  "running_pgids": {},
  "call_counter": {
   "gen_r1_opus": 20,
@@ -1791,12 +2967,91 @@
   "gen_r2_fable": 20,
   "gen_r2_opus": 19,
   "gen_r3_fable": 24,
-  "gen_r3_opus": 18
+  "gen_r3_opus": 18,
+  "gen_r4_opus": 30,
+  "gen_r4_fable": 23,
+  "gen_r5_opus": 19,
+  "gen_r5_fable": 2
  },
  "terra_inflight": {},
- "terra_unrecorded": 0.0,
  "audit": {
   "summary": "Every check that failed on a golden design (115 checks across all 6 designs) was audited after the run (AUDIT.md): all are mistakes in the solvers' tests (testbench timing races, Python bugs, state the test lost track of, same-edge timing slips), and none is a spec error, spec ambiguity or RTL bug. So a low strict score here means the solver wrote suites that are wrong about the design, not that the design is broken.",
   "spec_errors": "Audit result (AUDIT.md): none of the entries below is a spec error. Every check listed was traced to a test-side mistake, shown in simulation on the golden RTL, and upheld by an adversarial review."
- }
+ },
+ "runs": {
+  "run2": {
+   "started": "2026-11-15 02:46:54",
+   "previous_night_counters": {
+    "terra_unrecorded": 0.0
+   }
+  }
+ },
+ "terra_unrecorded": 0.0,
+ "products": {
+  "5": {
+   "winner": "gen_r5_opus",
+   "scores": {
+    "gen_r5_opus": 0.65625,
+    "gen_r5_fable": 0.653125
+   },
+   "tier": "medium",
+   "audit": true,
+   "candidates": {
+    "gen_r5_opus": {
+     "terra": 0.65625,
+     "terra_partial": 0.7375,
+     "terra_n": 8,
+     "claude": null,
+     "unresolved": true,
+     "v": 2
+    },
+    "gen_r5_fable": {
+     "terra": 0.653125,
+     "terra_partial": 0.85625,
+     "terra_n": 16,
+     "claude": null,
+     "unresolved": true,
+     "v": 2
+    }
+   },
+   "decided": "2026-11-15 05:39:43",
+   "prompt_version": "ts3"
+  },
+  "4": {
+   "winner": "gen_r4_opus",
+   "scores": {
+    "gen_r4_opus": 0.4875,
+    "gen_r4_fable": 0.6234375
+   },
+   "tier": "hard",
+   "audit": true,
+   "candidates": {
+    "gen_r4_opus": {
+     "terra": 0.290625,
+     "terra_partial": 0.7000000000000001,
+     "terra_n": 16,
+     "claude": 0.4875,
+     "unresolved": true,
+     "v": 2
+    },
+    "gen_r4_fable": {
+     "terra": 0.6234375,
+     "terra_partial": 0.7062499999999999,
+     "terra_n": 16,
+     "claude": 0.24375,
+     "unresolved": true,
+     "v": 2
+    }
+   },
+   "decided": "2026-11-15 11:24:35",
+   "prompt_version": "ts3"
+  }
+ },
+ "notes": [
+  "2026-11-15 05:54:50 gen_r4_fable: Terra cap reached, 8 suites not asked",
+  "2026-11-15 05:55:57 gen_r4_opus: Terra cap reached, 6 suites not asked",
+  "2026-11-15 06:54:22 gen_r4_fable: Terra cap reached, 8 suites not asked",
+  "2026-11-15 round 4 reopened (old decision: winner gen_r4_fable, kept in state.before_r4_reopen.json)"
+ ],
+ "limit_waits": 3
 }

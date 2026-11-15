@@ -1,0 +1,56 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/of0fix/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/12)
+  2175.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+  2175.00ns INFO     cocotb.regression                  running test_dut.test_async_reset (2/12)
+  2570.00ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+  2570.00ns INFO     cocotb.regression                  running test_dut.test_registers (3/12)
+ 10885.00ns INFO     cocotb.regression                  test_dut.test_registers passed
+ 10885.00ns INFO     cocotb.regression                  running test_dut.test_integration_timing (4/12)
+ 16360.00ns INFO     cocotb.regression                  test_dut.test_integration_timing passed
+ 16360.00ns INFO     cocotb.regression                  running test_dut.test_txreq_abort_rules (5/12)
+ 17495.00ns INFO     cocotb.regression                  test_dut.test_txreq_abort_rules passed
+ 17495.00ns INFO     cocotb.regression                  running test_dut.test_normal_tx_rx_fifo (6/12)
+120330.01ns INFO     cocotb.regression                  test_dut.test_normal_tx_rx_fifo passed
+120330.01ns INFO     cocotb.regression                  running test_dut.test_loopback (7/12)
+171155.01ns INFO     cocotb.regression                  test_dut.test_loopback passed
+171155.01ns INFO     cocotb.regression                  running test_dut.test_acceptance_filter (8/12)
+288440.01ns INFO     cocotb.regression                  test_dut.test_acceptance_filter passed
+288440.01ns INFO     cocotb.regression                  running test_dut.test_arbitration (9/12)
+438515.01ns INFO     cocotb.regression                  test_dut.test_arbitration passed
+438515.01ns INFO     cocotb.regression                  running test_dut.test_ack_error_and_passive (10/12)
+521390.01ns INFO     cocotb.regression                  test_dut.test_ack_error_and_passive passed
+521390.01ns INFO     cocotb.regression                  running test_dut.test_tb_frames_errors_listen (11/12)
+688095.01ns INFO     cocotb.regression                  test_dut.test_tb_frames_errors_listen passed
+688095.01ns INFO     cocotb.regression                  running test_dut.test_bus_off_and_recovery (12/12)
+849700.01ns INFO     cocotb.regression                  test_dut.test_bus_off_and_recovery passed
+849700.01ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                        ** TEST                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************
+                                                        ** test_dut.test_reset_values              PASS        2175.00           0.01     318969.54  **
+                                                        ** test_dut.test_async_reset               PASS         395.00           0.00     343877.16  **
+                                                        ** test_dut.test_registers                 PASS        8315.00           0.02     362070.09  **
+                                                        ** test_dut.test_integration_timing        PASS        5475.00           0.01     501312.43  **
+                                                        ** test_dut.test_txreq_abort_rules         PASS        1135.00           0.00     364517.16  **
+                                                        ** test_dut.test_normal_tx_rx_fifo         PASS      102835.00           0.24     420104.36  **
+                                                        ** test_dut.test_loopback                  PASS       50825.00           0.12     439378.67  **
+                                                        ** test_dut.test_acceptance_filter         PASS      117285.00           0.28     424447.77  **
+                                                        ** test_dut.test_arbitration               PASS      150075.00           0.35     428087.17  **
+                                                        ** test_dut.test_ack_error_and_passive     PASS       82875.00           0.18     451604.42  **
+                                                        ** test_dut.test_tb_frames_errors_listen   PASS      166705.00           0.37     445753.02  **
+                                                        ** test_dut.test_bus_off_and_recovery      PASS      161605.00           0.38     430317.30  **
+                                                        ***********************************************************************************************
+                                                        ** TESTS=12 PASS=12 FAIL=0 SKIP=0                    849700.01           1.97     430761.83  **
+                                                        ***********************************************************************************************

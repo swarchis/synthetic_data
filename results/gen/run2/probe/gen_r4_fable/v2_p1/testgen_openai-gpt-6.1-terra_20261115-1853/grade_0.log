@@ -1,0 +1,34 @@
+grading 8 answers (0 already graded), 6 at a time
+  [1/8] gen_r4_fable#1       graded       score 0.70 partial 0.70  caught 28/40
+  [2/8] gen_r4_fable#3       graded       score 0.72 partial 0.72  caught 29/40
+  [3/8] gen_r4_fable#0       graded       score 0.70 partial 0.70  caught 28/40
+  [4/8] gen_r4_fable#2       graded       score 0.72 partial 0.72  caught 29/40
+  [5/8] gen_r4_fable#5       graded       score 0.70 partial 0.70  caught 28/40
+  [6/8] gen_r4_fable#6       graded       score 0.72 partial 0.72  caught 29/40
+  [7/8] gen_r4_fable#4       graded       score 0.70 partial 0.70  caught 28/40
+  [8/8] gen_r4_fable#7       graded       score 0.70 partial 0.70  caught 28/40
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      70.9% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    70.9% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 8
+cost       $0.7621 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r4_fable      70.9%   70.9%   0.70/0.70 0.72/0.72 0.70/0.70 0.72/0.72 0.70/0.70 0.72/0.72 0.70/0.70 0.70/0.70 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       18/32
+  compare_flip     8/16
+  const_change     16/32
+  delete_stmt      8/24
+  drop_not         8/24
+  invert_if        8/16
+  logic_flip       16/16
+  multi2           24/24
+  multi3           48/48
+  multi4           32/32
+  signal_swap      33/48
+  state_swap       8/8
+

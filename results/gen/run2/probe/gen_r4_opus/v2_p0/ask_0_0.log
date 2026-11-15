@@ -1,0 +1,17 @@
+openai:gpt-6.1-terra (effort medium, mode suite): 8 answers ([('gen_r4_opus', 8)])
+  likely cost   ~$0.83  (guess: 8,000 output tokens per task incl. reasoning)
+  worst case     $2.29  (every answer uses all 24000 output tokens)
+  budget         $1.51, already spent $0.0000
+  -> the run will stop early if spending gets close to the budget
+8 to ask, 0 already answered, 4 at a time -> /work/results/gen/run2/probe/gen_r4_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1344
+  [1/8] gen_r4_opus#3 gen_r4_opus      answered  $0.1001 spent
+  [2/8] gen_r4_opus#0 gen_r4_opus      answered  $0.1999 spent
+  [3/8] gen_r4_opus#1 gen_r4_opus      answered  $0.3039 spent
+  [4/8] gen_r4_opus#2 gen_r4_opus      answered  $0.4168 spent
+  [5/8] gen_r4_opus#4 gen_r4_opus      answered  $0.5142 spent
+  [6/8] gen_r4_opus#5 gen_r4_opus      answered  $0.6170 spent
+  [7/8] gen_r4_opus#6 gen_r4_opus      answered  $0.7208 spent
+  [8/8] gen_r4_opus#7 gen_r4_opus      answered  $0.8323 spent
+
+answers in /work/results/gen/run2/probe/gen_r4_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1344/answers.jsonl, $0.8323 spent. Now grade them (no network):
+docker run --rm --network none -v "$(pwd)/scripts":/work/scripts:ro -v "$(pwd)/tasks":/work/tasks:ro -v "$(pwd)/results":/work/results rtl-env python3 scripts/run_testgen.py grade results/gen/run2/probe/gen_r4_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1344

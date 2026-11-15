@@ -1,0 +1,45 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/tp15dbg/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=loopback_fifo_filter_and_overrun COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.loopback_fifo_filter_and_overrun (1/1)
+  1545.00ns INFO     test                               DBG index 0
+  7325.00ns INFO     test                               DBG index 1
+ 18725.00ns INFO     test                               DBG index 2
+ 24365.00ns INFO     test                               DBG index 3
+ 39406.00ns INFO     test                               DBG 000 = 00000004
+ 39416.00ns INFO     test                               DBG 008 = 0000350b
+ 39426.00ns INFO     test                               DBG 00c = 00001041
+ 39436.00ns INFO     test                               DBG 010 = 00000000
+ 39446.00ns INFO     test                               DBG 014 = 00000000
+ 39456.00ns INFO     test                               DBG 018 = 00000000
+ 39466.00ns INFO     test                               DBG 020 = 00000003
+ 39476.00ns INFO     test                               DBG 02c = ffffffff
+ 39486.00ns INFO     test                               DBG 030 = 40915555
+ 39496.00ns INFO     test                               DBG 034 = 0000000f
+ 39496.00ns WARNING  cocotb.regression                  test_dut.loopback_fifo_filter_and_overrun failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/tp15dbg/test_dut.py", line 376, in loopback_fifo_filter_and_overrun
+                                                            await wait_tx_done(dut, 0)
+                                                          File "/a/triage/tp15dbg/test_dut.py", line 71, in wait_tx_done
+                                                            assert False, "transmit request did not complete"
+                                                        AssertionError: transmit request did not complete
+                                                        assert False
+ 39496.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_dut.loopback_fifo_filter_and_overrun   FAIL       39496.00           0.08     481612.77  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                           39496.00           0.08     478188.03  **
+                                                        ***************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

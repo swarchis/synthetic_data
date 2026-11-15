@@ -1,0 +1,61 @@
+--- tp14/test_dut.py
++++ tp14fix3/test_dut.py
+@@ -45,7 +45,7 @@
+     return int(dut.PRDATA.value)
+ 
+ 
+-async def wait_irq_bits(dut, base, bits, limit=1800):
++async def wait_irq_bits(dut, base, bits, limit=6000):
+     for _ in range(limit):
+         value = await read(dut, base + 0x20)
+         if value & bits == bits:
+@@ -195,6 +195,7 @@
+         previous = expected
+ 
+     await write(dut, 0x110, 96)
++    await RisingEdge(dut.PCLK)
+     assert (await read(dut, 0x120)) & 0x40
+     assert await read(dut, 0x204) == 2
+     assert int(dut.IRQ.value) == 1
+@@ -211,7 +212,7 @@
+     await write(dut, 0x00, 7)
+     assert await read(dut, 0x00) == 7
+     await write(dut, 0x00, 0)
+-    assert await read(dut, 0x00) == 6
++    assert await read(dut, 0x00) == 0  # AUDIT: RESET=1 before edge, so LISTEN/LOOPBACK load 0 (spec 364)
+     old_btr = await read(dut, 0x0C)
+     old_cnt = await read(dut, 0x10)
+     await write(dut, 0x0C, 0)
+@@ -219,7 +220,7 @@
+     assert await read(dut, 0x0C) == old_btr
+     assert await read(dut, 0x10) == old_cnt
+     await write(dut, 0x00, 1)
+-    assert await read(dut, 0x00) == 7
++    assert await read(dut, 0x00) == 1  # AUDIT: spec 364
+     await write(dut, 0x00, 1)
+     assert await read(dut, 0x00) == 1
+ 
+@@ -279,6 +280,7 @@
+     assert await read(dut, 0x38) == 0x11223344
+     assert await read(dut, 0x3C) == 0x55667788
+     await write(dut, 0x04, 2)
++    await RisingEdge(dut.PCLK)
+     assert (await read(dut, 0x08)) & 7 == 0
+     assert (await read(dut, 0x20)) & 4
+     await write(dut, 0x20, 4)
+@@ -299,6 +301,7 @@
+     await write(dut, 0x2C, 0xFFFFFFFF)
+     await write(dut, 0x24, 0x00B)
+     await write(dut, 0x00, 5)
++    await write(dut, 0x00, 4)
+ 
+     frames = [
+         (0x123 << 18, 0, 0x12345678, 0xABCDEF01),
+@@ -376,6 +379,7 @@
+     assert await read(dut, 0x204) == 1
+     assert int(dut.IRQ.value) == 1
+     await write(dut, 0x04, 2)
++    await RisingEdge(dut.PCLK)
+     assert (await read(dut, 0x08)) & 7 == 0
+     assert (await read(dut, 0x20)) & 4
+     await write(dut, 0x20, 0x3FF)

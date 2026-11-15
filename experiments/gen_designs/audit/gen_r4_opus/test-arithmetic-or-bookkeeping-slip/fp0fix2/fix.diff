@@ -1,0 +1,68 @@
+--- fp0/test_dut.py
++++ fp0fix2/test_dut.py
+@@ -656,6 +656,7 @@
+     await apb_write(dut, b + MODE, mode | 1)
+     await apb_write(dut, b + BTR, btr)
+     await apb_write(dut, b + ERRCNT, tec_init)
++    await apb_write(dut, b + AMASK, 0xFFFFFFFF)  # AUDIT: AMASK resets to 0 (all bits care) and ACODE to 0, so the default filter rejects this frame (spec 56, 257)
+     await cfg_tx(dut, ch, frame)
+     await apb_write(dut, b + IRQEN, 0x1)
+     await ClockCycles(dut.PCLK, 3)
+@@ -909,7 +910,7 @@
+         (re_ ^ (1 << 17), 1 << 17, fe, True),
+         (0x5A5A5A5A, 0xFFFFFFFF, fe, True),
+         (0, 0x7FFFFFFF, fs, True),
+-        (0, 0xFFFFFFFF ^ (1 << 20), fs, False),
++        (0, 0xFFFFFFFF ^ (1 << 20), fs, True),  # AUDIT: bit 20 of the received word 0x0D680000 (0x35A << 18) is 0, matching ACODE bit 20 = 0 (spec 257)
+     ]
+     for i, (ac, am, f, acc) in enumerate(cases):
+         await apb_write(dut, b + ACODE, ac)
+@@ -1125,6 +1126,8 @@
+     await init(dut)
+     P = per()
+     await apb_write(dut, CH[0] + ERRCNT, rec0 << 16)
++    await apb_write(dut, CH[0] + AMASK, 0xFFFFFFFF)  # AUDIT: AMASK resets to 0 (all bits care) and ACODE to 0, so the default filter rejects this frame (spec 56, 257)
++    await apb_write(dut, CH[1] + AMASK, 0xFFFFFFFF)
+     await apb_write(dut, CH[1] + MODE, 3)
+     await apb_write(dut, CH[1] + ERRCNT, 5 << 16)
+     await ClockCycles(dut.PCLK, 3)
+@@ -1202,6 +1205,7 @@
+     mode = 2 if kind == "listen_stuff" else 0
+     rec0 = 130 if kind == "passive_stuff" else 0
+     await apb_write(dut, b + ERRCNT, rec0 << 16)
++    await apb_write(dut, b + AMASK, 0xFFFFFFFF)  # AUDIT: AMASK resets to 0 (all bits care) and ACODE to 0, so the default filter rejects this frame (spec 56, 257)
+     await apb_write(dut, b + MODE, mode | 1)
+     await ClockCycles(dut.PCLK, 3)
+     await apb_write(dut, b + IRQST, 0x3FF)
+@@ -1332,6 +1336,7 @@
+     btr = 3 | (2 << 6) | (1 << 9) | (7 << 12) | (3 << 16)
+     frame = (std(0x0F8, 0, 0), 2, 0x1F00, 0)
+     await apb_write(dut, b + BTR, btr)
++    await apb_write(dut, b + AMASK, 0xFFFFFFFF)  # AUDIT: AMASK resets to 0 (all bits care) and ACODE to 0, so the default filter rejects this frame (spec 56, 257)
+     await apb_write(dut, b + MODE, 0)
+     await ClockCycles(dut.PCLK, 720)
+     assert await apb_read(dut, b + STATUS) == 0x200
+@@ -1360,6 +1365,8 @@
+ # ----------------------------------------------------------------------------- two channels
+ async def setup_two(dut):
+     await init(dut)
++    await apb_write(dut, CH[0] + AMASK, 0xFFFFFFFF)  # AUDIT: AMASK resets to 0 (all bits care) and ACODE to 0, so the default filter rejects this frame (spec 56, 257)
++    await apb_write(dut, CH[1] + AMASK, 0xFFFFFFFF)
+     await apb_write(dut, CH[0] + MODE, 0)
+     await apb_write(dut, CH[1] + MODE, 0)
+     await ClockCycles(dut.PCLK, 260)
+@@ -1657,12 +1664,12 @@
+     dut.PADDR.value = b + RECOV
+     tref = await edge_ref(dut)
+     r1 = await probe(dut, tref, 2)
+-    r2 = await probe(dut, tref, 2 + 77 * 20)
++    r2 = await probe(dut, tref, 2 + 99 * 20)  # AUDIT: FAST=0x2280 is 9 PCLK per bit (Q=1, 1+3+2+3), so one RUNS step (11 bits) is 99 cycles, not 77 (spec 110-117, 335)
+     assert (r1 & 0xF) <= 10 and (r1 & 0xF0) == 0
+     assert (r2 & 0xFF) == (r1 & 0xFF), f"RUN changed {r1} {r2}"
+     assert (r2 >> 8) == (r1 >> 8) + 20, f"RUNS {r1} {r2}"
+     assert all(e[1] == 1 and e[2] == 1 for e in log)
+-    p = 1560
++    p = 2000  # AUDIT: moved after the corrected probe above (was 1560 = just after 2 + 77*20)
+     cocotb.start_soon(pulses(dut, tref, [(p, p + 9)]))
+     ra = await probe(dut, tref, p - 1)
+     rb = await probe(dut, tref, p + 55)

@@ -1,0 +1,10 @@
+--- tp04/test_dut.py
++++ tp04fix/test_dut.py
+@@ -191,6 +191,7 @@
+         old = (ew, ep, bo)
+ 
+     # Channel requests are independently masked and combined.
++    await write(dut, 0x20, 0x3FF)  # AUDIT: ch0 still holds EWI/EPI/BOI from the last loop case (the loop asserted IRQSUM == 1)
+     await write(dut, 0x110, 96)
+     await ClockCycles(dut.PCLK, 3)
+     await check_read(dut, 0x120, 0x40)

@@ -1,0 +1,80 @@
+ 12375.00ns INFO     cocotb.regression                  test_dut.test_sloten_pend passed
+ 12375.00ns INFO     cocotb.regression                  running test_dut.test_clkloss_default (6/26)
+ 12840.00ns INFO     cocotb.regression                  test_dut.test_clkloss_default passed
+ 12840.00ns INFO     cocotb.regression                  running test_dut.test_clkloss_bclk_high_at_reset (7/26)
+ 13295.01ns INFO     cocotb.regression                  test_dut.test_clkloss_bclk_high_at_reset passed
+ 13295.01ns INFO     cocotb.regression                  running test_dut.test_clkloss_timing (8/26)
+ 15750.01ns INFO     cocotb.regression                  test_dut.test_clkloss_timing passed
+ 15750.01ns INFO     cocotb.regression                  running test_dut.test_lossrst (9/26)
+ 24165.01ns INFO     cocotb.regression                  test_dut.test_lossrst passed
+ 24165.01ns INFO     cocotb.regression                  running test_dut.test_lossrst_disabled_keeps_running (10/26)
+                                                            Clock loss with LOSSRST = 0: engine freezes, outputs and STATUS keep values.
+ 36810.01ns INFO     cocotb.regression                  test_dut.test_lossrst_disabled_keeps_running passed
+ 36810.01ns INFO     cocotb.regression                  running test_dut.test_srst (11/26)
+ 93445.01ns INFO     cocotb.regression                  test_dut.test_srst passed
+ 93445.01ns INFO     cocotb.regression                  running test_dut.test_srst_immediately_reenable (12/26)
+                                                            SRST followed at once by re-enable and data: checks hold release timing via the model.
+130500.01ns INFO     cocotb.regression                  test_dut.test_srst_immediately_reenable passed
+130500.01ns INFO     cocotb.regression                  running test_dut.test_preset_midrun (13/26)
+189915.01ns INFO     cocotb.regression                  test_dut.test_preset_midrun passed
+189915.01ns INFO     cocotb.regression                  running test_dut.test_w1c_set_wins (14/26)
+198060.01ns INFO     cocotb.regression                  test_dut.test_w1c_set_wins passed
+198060.01ns INFO     cocotb.regression                  running test_dut.test_probe_all (15/26)
+254045.01ns INFO     cocotb.regression                  test_dut.test_probe_all passed
+254045.01ns INFO     cocotb.regression                  running test_dut.test_i2s_default (16/26)
+431030.02ns INFO     cocotb.regression                  test_dut.test_i2s_default passed
+431030.02ns INFO     cocotb.regression                  running test_dut.test_i2s_no_service (17/26)
+                                                            Underrun and overrun recovery with no / little FIFO service.
+545025.02ns INFO     cocotb.regression                  test_dut.test_i2s_no_service passed
+545025.02ns INFO     cocotb.regression                  running test_dut.test_i2s_variants (18/26)
+806290.02ns INFO     cocotb.regression                  test_dut.test_i2s_variants passed
+806290.02ns INFO     cocotb.regression                  running test_dut.test_tdm_a (19/26)
+1062495.02ns INFO     cocotb.regression                  test_dut.test_tdm_a passed
+1062495.02ns INFO     cocotb.regression                  running test_dut.test_tdm_b (20/26)
+1306750.02ns INFO     cocotb.regression                  test_dut.test_tdm_b passed
+1306750.02ns INFO     cocotb.regression                  running test_dut.test_tdm_c (21/26)
+1542065.02ns INFO     cocotb.regression                  test_dut.test_tdm_c passed
+1542065.02ns INFO     cocotb.regression                  running test_dut.test_long_frames (22/26)
+1859920.02ns INFO     cocotb.regression                  test_dut.test_long_frames passed
+1859920.02ns INFO     cocotb.regression                  running test_dut.test_clean_streams (23/26)
+                                                            No frame-sync errors: steady data flow in several formats.
+2023935.02ns INFO     cocotb.regression                  test_dut.test_clean_streams passed
+2023935.02ns INFO     cocotb.regression                  running test_dut.test_random_1 (24/26)
+2222850.02ns INFO     cocotb.regression                  test_dut.test_random_1 passed
+2222850.02ns INFO     cocotb.regression                  running test_dut.test_random_2 (25/26)
+2397715.02ns INFO     cocotb.regression                  test_dut.test_random_2 passed
+2397715.02ns INFO     cocotb.regression                  running test_dut.test_random_3 (26/26)
+2597910.02ns INFO     cocotb.regression                  test_dut.test_random_3 passed
+2597910.02ns INFO     cocotb.regression                  ******************************************************************************************************
+                                                        ** TEST                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************
+                                                        ** test_dut.test_reset_values                     FAIL          75.00           0.00     140012.36  **
+                                                        ** test_dut.test_reg_rw                           FAIL        3195.00           0.01     521356.02  **
+                                                        ** test_dut.test_cfg_lock                         PASS         885.00           0.00     551330.08  **
+                                                        ** test_dut.test_fifo_pclk_side                   PASS        5655.00           0.01     555448.71  **
+                                                        ** test_dut.test_sloten_pend                      PASS        2565.00           0.00     561018.59  **
+                                                        ** test_dut.test_clkloss_default                  PASS         465.00           0.00     589945.80  **
+                                                        ** test_dut.test_clkloss_bclk_high_at_reset       PASS         455.00           0.00     547890.44  **
+                                                        ** test_dut.test_clkloss_timing                   PASS        2455.00           0.00     709195.89  **
+                                                        ** test_dut.test_lossrst                          PASS        8415.00           0.01     616348.06  **
+                                                        ** test_dut.test_lossrst_disabled_keeps_running   PASS       12645.00           0.02     606087.22  **
+                                                        ** test_dut.test_srst                             PASS       56635.00           0.10     594647.54  **
+                                                        ** test_dut.test_srst_immediately_reenable        PASS       37055.00           0.06     577936.12  **
+                                                        ** test_dut.test_preset_midrun                    PASS       59415.00           0.10     573683.83  **
+                                                        ** test_dut.test_w1c_set_wins                     PASS        8145.00           0.01     588937.09  **
+                                                        ** test_dut.test_probe_all                        PASS       55985.00           0.12     482036.29  **
+                                                        ** test_dut.test_i2s_default                      PASS      176985.00           0.35     510999.76  **
+                                                        ** test_dut.test_i2s_no_service                   PASS      113995.00           0.20     575143.99  **
+                                                        ** test_dut.test_i2s_variants                     PASS      261265.00           0.46     569488.50  **
+                                                        ** test_dut.test_tdm_a                            PASS      256205.00           0.43     602156.16  **
+                                                        ** test_dut.test_tdm_b                            PASS      244255.00           0.40     614035.29  **
+                                                        ** test_dut.test_tdm_c                            PASS      235315.00           0.40     594125.46  **
+                                                        ** test_dut.test_long_frames                      PASS      317855.00           0.50     633019.67  **
+                                                        ** test_dut.test_clean_streams                    PASS      164015.00           0.27     615655.74  **
+                                                        ** test_dut.test_random_1                         PASS      198915.00           0.32     615640.15  **
+                                                        ** test_dut.test_random_2                         PASS      174865.00           0.28     618561.35  **
+                                                        ** test_dut.test_random_3                         PASS      200195.00           0.32     620136.51  **
+                                                        ******************************************************************************************************
+                                                        ** TESTS=26 PASS=24 FAIL=2 SKIP=0                          2597910.02           4.38     593094.98  **
+                                                        ******************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2

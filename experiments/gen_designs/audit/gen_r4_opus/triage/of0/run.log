@@ -1,0 +1,64 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/of0/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/12)
+  2175.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+  2175.00ns INFO     cocotb.regression                  running test_dut.test_async_reset (2/12)
+  2570.00ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+  2570.00ns INFO     cocotb.regression                  running test_dut.test_registers (3/12)
+ 10885.00ns INFO     cocotb.regression                  test_dut.test_registers passed
+ 10885.00ns INFO     cocotb.regression                  running test_dut.test_integration_timing (4/12)
+ 16360.00ns INFO     cocotb.regression                  test_dut.test_integration_timing passed
+ 16360.00ns INFO     cocotb.regression                  running test_dut.test_txreq_abort_rules (5/12)
+ 17495.00ns INFO     cocotb.regression                  test_dut.test_txreq_abort_rules passed
+ 17495.00ns INFO     cocotb.regression                  running test_dut.test_normal_tx_rx_fifo (6/12)
+110010.01ns WARNING  cocotb.regression                  test_dut.test_normal_tx_rx_fifo failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/of0/test_dut.py", line 638, in test_normal_tx_rx_fifo
+                                                            await finish_tx(dut, 0, W, *fr, ack_ch=1)
+                                                          File "/a/triage/of0/test_dut.py", line 289, in finish_tx
+                                                            assert S is not None, "no SOF seen"
+                                                        AssertionError: no SOF seen
+                                                        assert None is not None
+110010.01ns INFO     cocotb.regression                  running test_dut.test_loopback (7/12)
+160835.01ns INFO     cocotb.regression                  test_dut.test_loopback passed
+160835.01ns INFO     cocotb.regression                  running test_dut.test_acceptance_filter (8/12)
+278120.01ns INFO     cocotb.regression                  test_dut.test_acceptance_filter passed
+278120.01ns INFO     cocotb.regression                  running test_dut.test_arbitration (9/12)
+428195.01ns INFO     cocotb.regression                  test_dut.test_arbitration passed
+428195.01ns INFO     cocotb.regression                  running test_dut.test_ack_error_and_passive (10/12)
+511070.01ns INFO     cocotb.regression                  test_dut.test_ack_error_and_passive passed
+511070.01ns INFO     cocotb.regression                  running test_dut.test_tb_frames_errors_listen (11/12)
+677775.01ns INFO     cocotb.regression                  test_dut.test_tb_frames_errors_listen passed
+677775.01ns INFO     cocotb.regression                  running test_dut.test_bus_off_and_recovery (12/12)
+839380.01ns INFO     cocotb.regression                  test_dut.test_bus_off_and_recovery passed
+839380.01ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                        ** TEST                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************
+                                                        ** test_dut.test_reset_values              PASS        2175.00           0.01     251546.87  **
+                                                        ** test_dut.test_async_reset               PASS         395.00           0.00     271960.65  **
+                                                        ** test_dut.test_registers                 PASS        8315.00           0.03     272378.48  **
+                                                        ** test_dut.test_integration_timing        PASS        5475.00           0.02     302757.31  **
+                                                        ** test_dut.test_txreq_abort_rules         PASS        1135.00           0.00     358223.16  **
+                                                        ** test_dut.test_normal_tx_rx_fifo         FAIL       92515.00           0.24     378007.29  **
+                                                        ** test_dut.test_loopback                  PASS       50825.00           0.13     381893.89  **
+                                                        ** test_dut.test_acceptance_filter         PASS      117285.00           0.41     284313.14  **
+                                                        ** test_dut.test_arbitration               PASS      150075.00           0.45     333268.04  **
+                                                        ** test_dut.test_ack_error_and_passive     PASS       82875.00           0.25     329434.45  **
+                                                        ** test_dut.test_tb_frames_errors_listen   PASS      166705.00           0.48     344142.66  **
+                                                        ** test_dut.test_bus_off_and_recovery      PASS      161605.00           0.45     359149.06  **
+                                                        ***********************************************************************************************
+                                                        ** TESTS=12 PASS=11 FAIL=1 SKIP=0                    839380.01           2.50     335146.84  **
+                                                        ***********************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

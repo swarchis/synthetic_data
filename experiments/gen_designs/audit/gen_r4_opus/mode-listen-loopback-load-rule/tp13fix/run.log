@@ -1,0 +1,38 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/tp13fix/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_apb (1/6)
+  2186.00ns INFO     cocotb.regression                  test_dut.registers_and_apb passed
+  2186.00ns INFO     cocotb.regression                  running test_dut.error_status_interrupts (2/6)
+  2652.00ns INFO     cocotb.regression                  test_dut.error_status_interrupts passed
+  2652.00ns INFO     cocotb.regression                  running test_dut.integration_timing_and_recovery (3/6)
+ 75068.00ns INFO     cocotb.regression                  test_dut.integration_timing_and_recovery passed
+ 75068.00ns INFO     cocotb.regression                  running test_dut.commands_and_buffer_lock (4/6)
+ 75394.00ns INFO     cocotb.regression                  test_dut.commands_and_buffer_lock passed
+ 75394.00ns INFO     cocotb.regression                  running test_dut.loopback_fifo_filter_and_overrun (5/6)
+182360.00ns INFO     cocotb.regression                  test_dut.loopback_fifo_filter_and_overrun passed
+182360.00ns INFO     cocotb.regression                  running test_dut.normal_two_channel_transfer (6/6)
+226076.01ns INFO     cocotb.regression                  test_dut.normal_two_channel_transfer passed
+226076.01ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_dut.registers_and_apb                  PASS        2186.00           0.01     356011.56  **
+                                                        ** test_dut.error_status_interrupts            PASS         466.00           0.00     332609.59  **
+                                                        ** test_dut.integration_timing_and_recovery    PASS       72416.00           0.12     597775.76  **
+                                                        ** test_dut.commands_and_buffer_lock           PASS         326.00           0.00     102678.52  **
+                                                        ** test_dut.loopback_fifo_filter_and_overrun   PASS      106966.00           0.18     589834.80  **
+                                                        ** test_dut.normal_two_channel_transfer        PASS       43716.00           0.09     492134.96  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=6 PASS=6 FAIL=0 SKIP=0                          226076.01           0.41     553650.83  **
+                                                        ***************************************************************************************************

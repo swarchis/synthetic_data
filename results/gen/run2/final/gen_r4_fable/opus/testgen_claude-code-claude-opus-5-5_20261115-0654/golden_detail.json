@@ -1,0 +1,90 @@
+{
+ "gen_r4_fable#1": {
+  "grade_reason": "fails on the correct design: test_interrupt_timing",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_interrupt_timing",
+    "message": "AssertionError: assert 32 == 224",
+    "line": 530,
+    "context": [
+     "  524 |     assert await peek(dut, A(1, INTF)) == 0x60",
+     "  525 |     assert await peek(dut, GINT) == 2",
+     "  526 |     await goto(dut, e + 2)",
+     "  527 |     assert int(dut.IRQ.value) == 1",
+     "  528 |     e = await wr(dut, A(0, ERRCNT), 0)",
+     "  529 |     await goto(dut, e + 2)",
+     "  530 >     assert await peek(dut, A(0, INTF)) == 0xE0"
+    ]
+   }
+  ]
+ },
+ "gen_r4_fable#3": {
+  "grade_reason": "fails on the correct design: test_rxin_lbm_async_reset, test_rx_external_errors, test_rx_listen_only",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_rxin_lbm_async_reset",
+    "message": "AssertionError: assert 0 == 1 | +  where 0 = sig(LogicObject(gen_can.IRQ)) | +    where LogicObject(gen_can.IRQ) = HierarchyObject(gen_can with definition gen_can).IRQ",
+    "line": 519,
+    "context": [
+     "  513 |     assert all(x == 1 for x in m.p0[1:]) and all(x == 1 for x in m.p1[1:])",
+     "  514 |     # async reset",
+     "  515 |     await wr(dut, 0, ACODE, 0x1234567)",
+     "  516 |     await wr(dut, 0, INTE, 0x20)",
+     "  517 |     await wr(dut, 0, ERRCNT, 100)",
+     "  518 |     await ClockCycles(dut.PCLK, 3)",
+     "  519 >     assert sig(dut.IRQ) == 1"
+    ]
+   },
+   {
+    "test": "test_rx_external_errors",
+    "message": "AssertionError: stuff ch0 pins | assert [1, 1, 1, 1, 1, 1, ...] == [0, 0, 0, 0, 0, 0, ...] | +  where [1, 1, 1, 1, 1, 1, ...] = pin_bits(0, 6836, 32)",
+    "line": 1070,
+    "context": [
+     " 1064 |     variants = [([0] * 6 + [1] * 30, 1), ([0] * 13 + [1] * 30, 10), ([0] * 20 + [1] * 30, 27)]",
+     " 1065 |     for vi, (bits, rec) in enumerate(variants):",
+     " 1066 |         e0 = await drive(dut, bits)",
+     " 1067 |         if vi == 0:",
+     " 1068 |             exp = [0] * 12 + [1] * 20",
+     " 1069 |             for ch in (0, 1):",
+     " 1070 >                 assert pin_bits(ch, e0, 32) == exp, f\"stuff ch{ch} pins\""
+    ]
+   },
+   {
+    "test": "test_rx_listen_only",
+    "message": "AssertionError: lom stuff ch0 INTF 0x5 exp 0x4 | assert 5 == 4",
+    "line": 275,
+    "context": [
+     "  269 |     assert got == exp, f\"{tag} ch{ch} rx got {[hex(x) for x in got]} exp {[hex(x) for x in exp]}\"",
+     "  270 | ",
+     "  271 | ",
+     "  272 | async def chk(dut, ch, intf=None, rec=None, tec=None, rxlvl=None, errcap=None, tag=\"\"):",
+     "  273 |     if intf is not None:",
+     "  274 |         v = await rd(dut, ch, INTF)",
+     "  275 >         assert v == intf, f\"{tag} ch{ch} INTF {v:#x} exp {intf:#x}\""
+    ]
+   }
+  ]
+ },
+ "gen_r4_fable#5": {
+  "grade_reason": "fails on the correct design: test_tx_frames",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_tx_frames",
+    "message": "AssertionError: RXI at bp+80 | assert 1221 <= (1141 + 74)",
+    "line": 666,
+    "context": [
+     "  660 |             tx_e = k",
+     "  661 |         if rx_e is not None and tx_e is not None:",
+     "  662 |             break",
+     "  663 |         await FallingEdge(dut.PCLK)",
+     "  664 |     assert rx_e is not None and tx_e is not None",
+     "  665 |     bp = sofe + 9 * (n + 1)",
+     "  666 >     assert bp + 70 <= rx_e <= bp + 74, f\"RXI at bp+{rx_e - bp}\""
+    ]
+   }
+  ]
+ }
+}

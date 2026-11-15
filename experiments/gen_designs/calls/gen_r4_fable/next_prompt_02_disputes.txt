@@ -1,0 +1,42 @@
+The files you wrote earlier are in this folder. Engineers wrote test suites from your spec, and some of their checks
+failed on your RTL. Each failure below shows what the check expected and what your RTL did:
+
+Failure 1 (suite 3, test `modes_counters_and_interrupts`):
+  the failing check is test file line 220 (marked >), with the lines before it:
+      214 |         assert (await read(dut, 0x18) & 0x3FF) == flags
+      215 | 
+      216 |     # Mode bits other than RM are writable only when RM was already set.
+      217 |     await write(dut, 0x00, 0xF)
+      218 |     assert await read(dut, 0x00) == 0xF
+      219 |     await write(dut, 0x00, 0x2)
+      220 >     assert await read(dut, 0x00) == 0xE
+  what happened: AssertionError: assert 2 == 14
+
+Failure 2 (suite 6, test `loopback_fifo_filter_and_overrun`):
+  the failing check is test file line 88 (marked >), with the lines before it:
+       82 | 
+       83 | async def send_and_wait(dut, base, ident, dlc, d0, d1):
+       84 |     await write(dut, base + 0x18, 0x3FF)
+       85 |     await set_buffer(dut, base, ident, dlc, d0, d1)
+       86 |     await write(dut, base + 0x04, 1)
+       87 |     flags = await wait_bits(dut, base + 0x18, 2, 2)
+       88 >     assert flags & 0x1C == 0, "Unexpected error, overrun, or arbitration loss"
+  what happened: AssertionError: Unexpected error, overrun, or arbitration loss | assert (10 & 28) == 0
+
+Failure 3 (suite 7, test `register_map_and_access`):
+  the failing check is test file line 167 (marked >), with the lines before it:
+      161 |             await write(dut, base + offset, 0x5a96c3e1)
+      162 |             assert await peek(dut, base + offset) == (0x5a96c3e1 & mask)
+      163 | 
+      164 |     # Address bits above bit 11 and below bit 2 are ignored.
+      165 |     await write(dut, 0xa5a50123, 0x89abcdef)
+      166 |     assert await peek(dut, 0x120) == 0x09abcdef
+      167 >     assert await peek(dut, 0xfff01221) == 0x09abcdef
+  what happened: AssertionError: assert 0 == 162254319
+
+For each one, decide from your spec text alone who is right:
+- If your spec is wrong, ambiguous, or silent on that behavior, fix the spec. Change the RTL only if the RTL does
+  something a real product never would.
+- If your spec clearly and unambiguously states the behavior your RTL has, change nothing for that item.
+Rerun `./check.sh` until it passes. End with the same final message as before, plus one line per failure saying
+which case it was.

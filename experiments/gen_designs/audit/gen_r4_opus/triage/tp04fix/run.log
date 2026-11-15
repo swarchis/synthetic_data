@@ -1,0 +1,41 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/tp04fix/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.register_map_and_decode (1/7)
+  3806.00ns INFO     cocotb.regression                  test_dut.register_map_and_decode passed
+  3806.00ns INFO     cocotb.regression                  running test_dut.counters_interrupts_and_masks (2/7)
+  6002.00ns INFO     cocotb.regression                  test_dut.counters_interrupts_and_masks passed
+  6002.00ns INFO     cocotb.regression                  running test_dut.request_abort_and_mode_rules (3/7)
+  6828.00ns INFO     cocotb.regression                  test_dut.request_abort_and_mode_rules passed
+  6828.00ns INFO     cocotb.regression                  running test_dut.integration_sample_timing (4/7)
+  8433.00ns INFO     cocotb.regression                  test_dut.integration_sample_timing passed
+  8433.00ns INFO     cocotb.regression                  running test_dut.loopback_fifo_filter_and_frames (5/7)
+165639.00ns INFO     cocotb.regression                  test_dut.loopback_fifo_filter_and_frames passed
+165639.00ns INFO     cocotb.regression                  running test_dut.shared_bus_transmission (6/7)
+187805.01ns INFO     cocotb.regression                  test_dut.shared_bus_transmission passed
+187805.01ns INFO     cocotb.regression                  running test_dut.bus_off_recovery (7/7)
+391031.01ns INFO     cocotb.regression                  test_dut.bus_off_recovery passed
+391031.01ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_dut.register_map_and_decode           PASS        3806.00           0.01     312434.58  **
+                                                        ** test_dut.counters_interrupts_and_masks     PASS        2196.00           0.01     409478.72  **
+                                                        ** test_dut.request_abort_and_mode_rules      PASS         826.00           0.00     422569.51  **
+                                                        ** test_dut.integration_sample_timing         PASS        1605.00           0.00     449905.35  **
+                                                        ** test_dut.loopback_fifo_filter_and_frames   PASS      157206.00           0.25     618307.82  **
+                                                        ** test_dut.shared_bus_transmission           PASS       22166.00           0.04     544430.77  **
+                                                        ** test_dut.bus_off_recovery                  PASS      203226.00           0.32     639888.92  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                         391031.01           0.64     613616.91  **
+                                                        **************************************************************************************************

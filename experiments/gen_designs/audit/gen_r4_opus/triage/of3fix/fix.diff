@@ -1,0 +1,20 @@
+--- of3/test_dut.py
++++ of3fix/test_dut.py
+@@ -163,6 +163,8 @@
+     frac = trel - c * CLK_NS
+     if n == c and frac < CLK_NS / 2 - 0.01:
+         await FallingEdge(env.dut.PCLK)
++    elif n == c and abs(frac - CLK_NS / 2) < 0.01:
++        await Timer(1, unit="ps")  # AUDIT: already at the falling edge of cycle n (helper could not handle a repeat target); leave ReadOnly, same cycle
+     else:
+         assert n > c, "until_fe: target " + str(n) + " already passed, now " + str(c)
+         await ClockCycles(env.dut.PCLK, n - c)
+@@ -1083,7 +1085,7 @@
+     I = (0x222 << 18, 1, 0x5A, 0)
+     H = (0x111 << 18, 1, 0x5A, 0)
+     await wr(env, b + AMASK, 0)
+-    await wr(env, b + ACODE, id_word(I))
++    await wr(env, b + ACODE, id_word(I[0]))  # AUDIT: I is a frame tuple; id_word takes the TXID word
+     st, _ = do_stuff(frame_bits(*H))
+     bits = st + TAIL + IDLE
+     s = await drive_bits(env, bits)

@@ -1,0 +1,10 @@
+--- tf3/test_dut.py
++++ tf3fix/test_dut.py
+@@ -277,6 +277,7 @@
+         previous = flags
+ 
+     # Interrupt enables are per channel and mask only the output, not IRQST.
++    await write(dut, 0x20, 0x3ff)  # AUDIT: ch0 still holds EWI/BOI from the last loop case (the loop itself asserted IRQSUM == 1)
+     await write(dut, 0x124, 0x40)
+     await write(dut, 0x110, 96)
+     assert await read(dut, 0x120) == 0x40

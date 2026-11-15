@@ -1,0 +1,31 @@
+grading 6 answers (2 already graded), 6 at a time
+  [1/6] gen_r4_opus#4        fails_golden score 0.00 partial 0.23  fails on the correct design: error_thresholds_and_modes, integration_timing_and_abort, loopback_fifo
+  [2/6] gen_r4_opus#3        fails_golden score 0.00 partial 0.72  fails on the correct design: registers_and_apb
+  [3/6] gen_r4_opus#2        graded       score 0.78 partial 0.78  caught 31/40
+  [4/6] gen_r4_opus#5        fails_golden score 0.00 partial 0.78  fails on the correct design: loopback_fifo_filter_and_overrun; AssertionError: transmit request did 
+  [5/6] gen_r4_opus#7        fails_golden score 0.00 partial 0.55  fails on the correct design: loopback_fifo_filter_and_overrun, second_channel_loopback_and_isolation
+  [6/6] gen_r4_opus#6        fails_golden score 0.00 partial 0.72  fails on the correct design: loopback_fifo_filter_and_overrun; AssertionError: transmit request did 
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      19.4% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    64.7% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 6, graded 2
+cost       $0.7810 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r4_opus       19.4%   64.7%   0.78/0.78 FG/0.62 FG/0.23 FG/0.72 0.78/0.78 FG/0.78 FG/0.55 FG/0.72 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       8/14
+  compare_flip     8/8
+  const_change     6/8
+  delete_stmt      6/10
+  drop_not         4/6
+  invert_if        6/8
+  logic_flip       6/8
+  multi2           4/4
+  multi3           4/4
+  multi4           6/6
+  signal_swap      4/4
+

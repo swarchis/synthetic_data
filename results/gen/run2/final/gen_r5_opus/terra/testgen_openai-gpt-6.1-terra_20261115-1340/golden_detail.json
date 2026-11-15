@@ -1,0 +1,42 @@
+{
+ "gen_r5_opus#3": {
+  "grade_reason": "fails on the correct design: registers_and_fifo; AssertionError: 44",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_fifo",
+    "message": "AssertionError: 44 | assert 257 == 1",
+    "line": 126,
+    "context": [
+     "  120 |         RIS: 1,",
+     "  121 |         IE: 0,",
+     "  122 |         MIS: 0,",
+     "  123 |         ID: 0x49325331,",
+     "  124 |     }",
+     "  125 |     for addr in expected:",
+     "  126 >         assert await read(dut, addr) == expected[addr], addr"
+    ]
+   }
+  ]
+ },
+ "gen_r5_opus#4": {
+  "grade_reason": "fails on the correct design: registers_fifo_and_interrupts; AssertionError: 0x2c",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_fifo_and_interrupts",
+    "message": "AssertionError: 0x2c | assert 257 == 1",
+    "line": 101,
+    "context": [
+     "   95 |         0x2C: 1,",
+     "   96 |         0x30: 0,",
+     "   97 |         0x34: 0,",
+     "   98 |         0x38: 0x49325331,",
+     "   99 |     }",
+     "  100 |     for addr, expected in defaults.items():",
+     "  101 >         assert await read(dut, addr) == expected, hex(addr)"
+    ]
+   }
+  ]
+ }
+}

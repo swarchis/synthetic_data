@@ -1,0 +1,82 @@
+{
+ "gen_r4_opus#3": {
+  "grade_reason": "fails on the correct design: loopback_fifo_and_filter; AssertionError: interrupt did not arrive",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "loopback_fifo_and_filter",
+    "message": "AssertionError: interrupt did not arrive | assert False",
+    "line": 72,
+    "context": [
+     "   66 |             if base == 0:",
+     "   67 |                 assert int(dut.can0_tx_o.value) == 1",
+     "   68 |             else:",
+     "   69 |                 assert int(dut.can1_tx_o.value) == 1",
+     "   70 |         if value & (1 << bit):",
+     "   71 |             return value",
+     "   72 >     assert False, \"interrupt did not arrive\""
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#0": {
+  "grade_reason": "fails on the correct design: registers_and_interrupts; AssertionError: address 00000000: got 00000004 expected 00000006",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_interrupts",
+    "message": "AssertionError: address 00000000: got 00000004 expected 00000006 | assert 4 == 6",
+    "line": 55,
+    "context": [
+     "   49 |     assert int(dut.PREADY.value) == 1",
+     "   50 |     return int(dut.PRDATA.value)",
+     "   51 | ",
+     "   52 | ",
+     "   53 | async def check_read(dut, addr, expected):",
+     "   54 |     value = await read(dut, addr)",
+     "   55 >     assert value == expected, ("
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#2": {
+  "grade_reason": "fails on the correct design: arbitration_and_retransmission; AssertionError: assert 7 == 0",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "arbitration_and_retransmission",
+    "message": "AssertionError: assert 7 == 0",
+    "line": 459,
+    "context": [
+     "  453 | ",
+     "  454 |     await wait_bits(dut, 0x120, 0x10, 0x10)",
+     "  455 |     assert await read(dut, 0x118) == 0",
+     "  456 |     await wait_bits(dut, 0x20, 2, 2)",
+     "  457 |     await wait_bits(dut, 0x120, 2, 2)",
+     "  458 |     assert await read(dut, 0x10) == 0",
+     "  459 >     assert await read(dut, 0x110) == 0"
+    ]
+   }
+  ]
+ },
+ "gen_r4_opus#4": {
+  "grade_reason": "fails on the correct design: counters_interrupts_and_masks",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "counters_interrupts_and_masks",
+    "message": "AssertionError: address 0x204: got 0x1, expected 0x0 | assert 1 == 0",
+    "line": 51,
+    "context": [
+     "   45 |     await Timer(1, unit=\"ns\")",
+     "   46 |     return int(dut.PRDATA.value)",
+     "   47 | ",
+     "   48 | ",
+     "   49 | async def check_read(dut, addr, expected):",
+     "   50 |     value = await read(dut, addr)",
+     "   51 >     assert value == expected, ("
+    ]
+   }
+  ]
+ }
+}

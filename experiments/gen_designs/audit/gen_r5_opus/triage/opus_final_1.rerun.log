@@ -1,0 +1,80 @@
+                                                            assert await apb_read(dut, CTRL) == 0xFF00
+                                                        AssertionError: assert 0 == 65280
+  1150.00ns INFO     cocotb.regression                  running test_dut.tx_fifo_and_irq (3/25)
+  2815.00ns INFO     cocotb.regression                  test_dut.tx_fifo_and_irq passed
+  2815.00ns INFO     cocotb.regression                  running test_dut.clock_loss_detector (4/25)
+  5040.00ns INFO     cocotb.regression                  test_dut.clock_loss_detector passed
+  5040.00ns INFO     cocotb.regression                  running test_dut.i2s_basic (5/25)
+ 31515.00ns INFO     cocotb.regression                  test_dut.i2s_basic passed
+ 31515.00ns INFO     cocotb.regression                  running test_dut.i2s_ignored_fields_asym (6/25)
+ 65160.00ns INFO     cocotb.regression                  test_dut.i2s_ignored_fields_asym passed
+ 65160.00ns INFO     cocotb.regression                  running test_dut.i2s_ws_variation (7/25)
+ 94315.01ns INFO     cocotb.regression                  test_dut.i2s_ws_variation passed
+ 94315.01ns INFO     cocotb.regression                  running test_dut.i2s_short_frame (8/25)
+117460.01ns INFO     cocotb.regression                  test_dut.i2s_short_frame passed
+117460.01ns INFO     cocotb.regression                  running test_dut.tdm_basic (9/25)
+162595.01ns INFO     cocotb.regression                  test_dut.tdm_basic passed
+162595.01ns INFO     cocotb.regression                  running test_dut.tdm_level_d0_lsb (10/25)
+207460.01ns INFO     cocotb.regression                  test_dut.tdm_level_d0_lsb passed
+207460.01ns INFO     cocotb.regression                  running test_dut.tdm_idle_bits (11/25)
+243515.01ns INFO     cocotb.regression                  test_dut.tdm_idle_bits passed
+243515.01ns INFO     cocotb.regression                  running test_dut.tdm_cut_slot (12/25)
+279330.01ns INFO     cocotb.regression                  test_dut.tdm_cut_slot passed
+279330.01ns INFO     cocotb.regression                  running test_dut.tdm_one_bit_slots (13/25)
+302795.01ns INFO     cocotb.regression                  test_dut.tdm_one_bit_slots passed
+302795.01ns INFO     cocotb.regression                  running test_dut.tdm_single_slot_32 (14/25)
+332590.01ns INFO     cocotb.regression                  test_dut.tdm_single_slot_32 passed
+332590.01ns INFO     cocotb.regression                  running test_dut.tdm_slot_beyond_frame (15/25)
+367185.01ns INFO     cocotb.regression                  test_dut.tdm_slot_beyond_frame passed
+367185.01ns INFO     cocotb.regression                  running test_dut.tdm_long_frame (16/25)
+451960.02ns INFO     cocotb.regression                  test_dut.tdm_long_frame passed
+451960.02ns INFO     cocotb.regression                  running test_dut.err_tdm_d1 (17/25)
+510795.02ns INFO     cocotb.regression                  test_dut.err_tdm_d1 passed
+510795.02ns INFO     cocotb.regression                  running test_dut.err_tdm_d0 (18/25)
+535570.02ns INFO     cocotb.regression                  test_dut.err_tdm_d0 passed
+535570.02ns INFO     cocotb.regression                  running test_dut.err_i2s (19/25)
+593555.02ns INFO     cocotb.regression                  test_dut.err_i2s passed
+593555.02ns INFO     cocotb.regression                  running test_dut.slot_mask_update (20/25)
+622110.02ns INFO     cocotb.regression                  test_dut.slot_mask_update passed
+622110.02ns INFO     cocotb.regression                  running test_dut.disable_and_format_change (21/25)
+666585.02ns INFO     cocotb.regression                  test_dut.disable_and_format_change passed
+666585.02ns INFO     cocotb.regression                  running test_dut.fifo_flush (22/25)
+692540.02ns INFO     cocotb.regression                  test_dut.fifo_flush passed
+692540.02ns INFO     cocotb.regression                  running test_dut.soft_reset (23/25)
+731375.02ns INFO     cocotb.regression                  test_dut.soft_reset passed
+731375.02ns INFO     cocotb.regression                  running test_dut.lossrst_hold (24/25)
+769510.02ns INFO     cocotb.regression                  test_dut.lossrst_hold passed
+769510.02ns INFO     cocotb.regression                  running test_dut.async_reset (25/25)
+792085.02ns INFO     cocotb.regression                  test_dut.async_reset passed
+792085.02ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_dut.reset_values                PASS         685.00           0.00     398063.03  **
+                                                        ** test_dut.register_access             FAIL         465.00           0.00     482887.10  **
+                                                        ** test_dut.tx_fifo_and_irq             PASS        1665.00           0.00     488825.28  **
+                                                        ** test_dut.clock_loss_detector         PASS        2225.00           0.01     283985.14  **
+                                                        ** test_dut.i2s_basic                   PASS       26475.00           0.07     363547.32  **
+                                                        ** test_dut.i2s_ignored_fields_asym     PASS       33645.00           0.08     427133.01  **
+                                                        ** test_dut.i2s_ws_variation            PASS       29155.00           0.07     423090.39  **
+                                                        ** test_dut.i2s_short_frame             PASS       23145.00           0.05     449654.67  **
+                                                        ** test_dut.tdm_basic                   PASS       45135.00           0.08     587436.21  **
+                                                        ** test_dut.tdm_level_d0_lsb            PASS       44865.00           0.10     454074.68  **
+                                                        ** test_dut.tdm_idle_bits               PASS       36055.00           0.10     357127.67  **
+                                                        ** test_dut.tdm_cut_slot                PASS       35815.00           0.07     527882.15  **
+                                                        ** test_dut.tdm_one_bit_slots           PASS       23465.00           0.06     404884.26  **
+                                                        ** test_dut.tdm_single_slot_32          PASS       29795.00           0.08     382440.71  **
+                                                        ** test_dut.tdm_slot_beyond_frame       PASS       34595.00           0.06     603573.55  **
+                                                        ** test_dut.tdm_long_frame              PASS       84775.00           0.17     499998.77  **
+                                                        ** test_dut.err_tdm_d1                  PASS       58835.00           0.11     519800.83  **
+                                                        ** test_dut.err_tdm_d0                  PASS       24775.00           0.04     560070.53  **
+                                                        ** test_dut.err_i2s                     PASS       57985.00           0.09     611161.86  **
+                                                        ** test_dut.slot_mask_update            PASS       28555.00           0.07     427674.67  **
+                                                        ** test_dut.disable_and_format_change   PASS       44475.00           0.12     365998.05  **
+                                                        ** test_dut.fifo_flush                  PASS       25955.00           0.04     588483.14  **
+                                                        ** test_dut.soft_reset                  PASS       38835.00           0.06     683816.61  **
+                                                        ** test_dut.lossrst_hold                PASS       38135.00           0.05     758073.24  **
+                                                        ** test_dut.async_reset                 PASS       22575.00           0.03     747930.35  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=25 PASS=24 FAIL=1 SKIP=0                 792085.02           1.62     488687.61  **
+                                                        ********************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

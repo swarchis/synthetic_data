@@ -1,0 +1,10 @@
+--- of0/test_dut.py
++++ of0fix/test_dut.py
+@@ -633,6 +633,7 @@
+     assert await rd(dut, A(0, STATUS)) == 0x200  # transmitter does not store its own frame
+     fr = frames[5]
+     await wr(dut, A(1, IRQST), 0x3FF)
++    await wr(dut, A(0, IRQST), 0x3FF)  # AUDIT: ch0 TXI from frame 4 is still set (the loop asserted it), so finish_tx would return at once
+     await load_tx(dut, 0, *fr)
+     W = await wr(dut, A(0, CMD), 1)
+     await finish_tx(dut, 0, W, *fr, ack_ch=1)

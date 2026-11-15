@@ -1,0 +1,80 @@
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_i2s -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_i2s TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/18)
+    95.00ns WARNING  cocotb.regression                  test_dut.test_reset_values failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 779, in test_reset_values
+                                                            assert int(dut.PRDATA.value) == 0
+                                                        AssertionError: assert 1 == 0
+                                                         +  where 1 = int(LogicArray('00000000000000000000000000000001', Range(31, 'downto', 0)))
+                                                         +    where LogicArray('00000000000000000000000000000001', Range(31, 'downto', 0)) = PackedObject(gen_i2s.PRDATA).value
+                                                         +      where PackedObject(gen_i2s.PRDATA) = HierarchyObject(gen_i2s with definition gen_i2s (at /w/design.v)).PRDATA
+    95.00ns INFO     cocotb.regression                  running test_dut.test_regs (2/18)
+ 28850.00ns INFO     cocotb.regression                  test_dut.test_regs passed
+ 28850.00ns INFO     cocotb.regression                  running test_dut.test_clkloss (3/18)
+ 32575.00ns INFO     cocotb.regression                  test_dut.test_clkloss passed
+ 32575.00ns INFO     cocotb.regression                  running test_dut.test_latency (4/18)
+ 44400.00ns INFO     cocotb.regression                  test_dut.test_latency passed
+ 44400.00ns INFO     cocotb.regression                  running test_dut.test_i2s (5/18)
+258875.00ns INFO     cocotb.regression                  test_dut.test_i2s passed
+258875.00ns INFO     cocotb.regression                  running test_dut.test_tdm_a (6/18)
+423290.01ns INFO     cocotb.regression                  test_dut.test_tdm_a passed
+423290.01ns INFO     cocotb.regression                  running test_dut.test_tdm_b (7/18)
+575655.01ns INFO     cocotb.regression                  test_dut.test_tdm_b passed
+575655.01ns INFO     cocotb.regression                  running test_dut.test_tdm_long (8/18)
+743860.01ns INFO     cocotb.regression                  test_dut.test_tdm_long passed
+743860.01ns INFO     cocotb.regression                  running test_dut.test_fs_errors (9/18)
+1127195.01ns INFO     cocotb.regression                  test_dut.test_fs_errors passed
+1127195.01ns INFO     cocotb.regression                  running test_dut.test_fifo (10/18)
+1198960.01ns INFO     cocotb.regression                  test_dut.test_fifo passed
+1198960.01ns INFO     cocotb.regression                  running test_dut.test_underrun_overrun (11/18)
+1506165.01ns INFO     cocotb.regression                  test_dut.test_underrun_overrun passed
+1506165.01ns INFO     cocotb.regression                  running test_dut.test_slot_mask (12/18)
+1793960.01ns INFO     cocotb.regression                  test_dut.test_slot_mask passed
+1793960.01ns INFO     cocotb.regression                  running test_dut.test_flush_running (13/18)
+2067305.01ns INFO     cocotb.regression                  test_dut.test_flush_running passed
+2067305.01ns INFO     cocotb.regression                  running test_dut.test_clock_loss_engine (14/18)
+2100040.01ns INFO     cocotb.regression                  test_dut.test_clock_loss_engine passed
+2100040.01ns INFO     cocotb.regression                  running test_dut.test_soft_reset (15/18)
+2171645.01ns INFO     cocotb.regression                  test_dut.test_soft_reset passed
+2171645.01ns INFO     cocotb.regression                  running test_dut.test_hard_reset_midrun (16/18)
+2230330.02ns INFO     cocotb.regression                  test_dut.test_hard_reset_midrun passed
+2230330.02ns INFO     cocotb.regression                  running test_dut.test_random_formats (17/18)
+2593995.02ns INFO     cocotb.regression                  test_dut.test_random_formats passed
+2593995.02ns INFO     cocotb.regression                  running test_dut.test_stress (18/18)
+3024670.02ns INFO     cocotb.regression                  test_dut.test_stress passed
+3024670.02ns INFO     cocotb.regression                  *****************************************************************************************
+                                                        ** TEST                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************
+                                                        ** test_dut.test_reset_values        FAIL          95.00           0.00     147011.49  **
+                                                        ** test_dut.test_regs                PASS       28755.00           0.05     532124.31  **
+                                                        ** test_dut.test_clkloss             PASS        3725.00           0.01     618835.01  **
+                                                        ** test_dut.test_latency             PASS       11825.00           0.02     567138.34  **
+                                                        ** test_dut.test_i2s                 PASS      214475.00           0.36     593447.79  **
+                                                        ** test_dut.test_tdm_a               PASS      164415.00           0.33     498997.44  **
+                                                        ** test_dut.test_tdm_b               PASS      152365.00           0.29     531878.05  **
+                                                        ** test_dut.test_tdm_long            PASS      168205.00           0.28     594498.40  **
+                                                        ** test_dut.test_fs_errors           PASS      383335.00           0.62     621763.34  **
+                                                        ** test_dut.test_fifo                PASS       71765.00           0.11     644325.49  **
+                                                        ** test_dut.test_underrun_overrun    PASS      307205.00           0.50     612932.88  **
+                                                        ** test_dut.test_slot_mask           PASS      287795.00           0.46     624527.68  **
+                                                        ** test_dut.test_flush_running       PASS      273345.00           0.44     620215.52  **
+                                                        ** test_dut.test_clock_loss_engine   PASS       32735.00           0.05     646981.51  **
+                                                        ** test_dut.test_soft_reset          PASS       71605.00           0.11     628827.44  **
+                                                        ** test_dut.test_hard_reset_midrun   PASS       58685.00           0.09     635452.88  **
+                                                        ** test_dut.test_random_formats      PASS      363665.00           0.59     619570.66  **
+                                                        ** test_dut.test_stress              PASS      430675.00           0.63     680000.72  **
+                                                        *****************************************************************************************
+                                                        ** TESTS=18 PASS=17 FAIL=1 SKIP=0             3024670.02           4.95     610619.87  **
+                                                        *****************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

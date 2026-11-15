@@ -1,0 +1,173 @@
+{
+ "tp03": {
+  "run": "results/gen/run2/probe/gen_r4_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1344",
+  "task_id": "gen_r4_opus#3",
+  "golden_failed": [
+   "loopback_fifo_and_filter"
+  ]
+ },
+ "tp00": {
+  "run": "results/gen/run2/probe/gen_r4_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1344",
+  "task_id": "gen_r4_opus#0",
+  "golden_failed": [
+   "registers_and_interrupts"
+  ]
+ },
+ "tp02": {
+  "run": "results/gen/run2/probe/gen_r4_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1344",
+  "task_id": "gen_r4_opus#2",
+  "golden_failed": [
+   "arbitration_and_retransmission"
+  ]
+ },
+ "tp04": {
+  "run": "results/gen/run2/probe/gen_r4_opus/v2_p0/testgen_openai-gpt-6.1-terra_20261115-1344",
+  "task_id": "gen_r4_opus#4",
+  "golden_failed": [
+   "counters_interrupts_and_masks"
+  ]
+ },
+ "tp11": {
+  "run": "results/gen/run2/probe/gen_r4_opus/v2_p1/testgen_openai-gpt-6.1-terra_20261115-1351",
+  "task_id": "gen_r4_opus#1",
+  "golden_failed": [
+   "registers_and_decode",
+   "external_frames_and_crc_error_in_listen_mode"
+  ]
+ },
+ "tp14": {
+  "run": "results/gen/run2/probe/gen_r4_opus/v2_p1/testgen_openai-gpt-6.1-terra_20261115-1351",
+  "task_id": "gen_r4_opus#4",
+  "golden_failed": [
+   "error_thresholds_and_modes",
+   "integration_timing_and_abort",
+   "loopback_fifo_filter_and_interrupts",
+   "missing_ack_and_retry_abort"
+  ]
+ },
+ "tp13": {
+  "run": "results/gen/run2/probe/gen_r4_opus/v2_p1/testgen_openai-gpt-6.1-terra_20261115-1351",
+  "task_id": "gen_r4_opus#3",
+  "golden_failed": [
+   "registers_and_apb"
+  ]
+ },
+ "tp15": {
+  "run": "results/gen/run2/probe/gen_r4_opus/v2_p1/testgen_openai-gpt-6.1-terra_20261115-1351",
+  "task_id": "gen_r4_opus#5",
+  "golden_failed": [
+   "loopback_fifo_filter_and_overrun"
+  ]
+ },
+ "tp17": {
+  "run": "results/gen/run2/probe/gen_r4_opus/v2_p1/testgen_openai-gpt-6.1-terra_20261115-1351",
+  "task_id": "gen_r4_opus#7",
+  "golden_failed": [
+   "loopback_fifo_filter_and_overrun",
+   "second_channel_loopback_and_isolation"
+  ]
+ },
+ "tp16": {
+  "run": "results/gen/run2/probe/gen_r4_opus/v2_p1/testgen_openai-gpt-6.1-terra_20261115-1351",
+  "task_id": "gen_r4_opus#6",
+  "golden_failed": [
+   "loopback_fifo_filter_and_overrun"
+  ]
+ },
+ "fp2": {
+  "run": "results/gen/run2/cprobe/gen_r4_opus/v2/testgen_claude-code-claude-fable-5-2_20261115-0556",
+  "task_id": "gen_r4_opus#2",
+  "golden_failed": [
+   "test_irq_errcnt_status",
+   "test_bus_integration"
+  ]
+ },
+ "fp0": {
+  "run": "results/gen/run2/cprobe/gen_r4_opus/v2/testgen_claude-code-claude-fable-5-2_20261115-0556",
+  "task_id": "gen_r4_opus#0",
+  "golden_failed": [
+   "test_lb_timeline_default",
+   "test_lb_timeline_ext_passive",
+   "test_lb_timeline_fast_ep_boundary",
+   "test_lb_timeline_listen_bit_set",
+   "test_lb_filter",
+   "test_rx_frame_std",
+   "test_rx_frame_ext_passive_receiver",
+   "test_rx_frame_remote",
+   "test_rx_frame_rec1",
+   "test_rx_overload_eof7",
+   "test_rx_overload_int1",
+   "test_rx_overload_int2",
+   "test_rx_sof_in_int3",
+   "test_rx_resync_slow_sender",
+   "test_rx_resync_fast_sender",
+   "test_two_channel_transfer",
+   "test_arbitration_standard",
+   "test_arbitration_extended",
+   "test_bus_off_and_recovery"
+  ]
+ },
+ "tf1": {
+  "run": "results/gen/run2/final/gen_r4_opus/terra/testgen_openai-gpt-6.1-terra_20261115-1924",
+  "task_id": "gen_r4_opus#1",
+  "golden_failed": [
+   "apb_write_qualification_and_modes"
+  ]
+ },
+ "tf3": {
+  "run": "results/gen/run2/final/gen_r4_opus/terra/testgen_openai-gpt-6.1-terra_20261115-1924",
+  "task_id": "gen_r4_opus#3",
+  "golden_failed": [
+   "error_thresholds_and_interrupts"
+  ]
+ },
+ "tf4": {
+  "run": "results/gen/run2/final/gen_r4_opus/terra/testgen_openai-gpt-6.1-terra_20261115-1924",
+  "task_id": "gen_r4_opus#4",
+  "golden_failed": [
+   "registers_and_apb",
+   "integration_and_abort",
+   "loopback_fifo_filter_and_interrupts"
+  ]
+ },
+ "of1": {
+  "run": "results/gen/run2/final/gen_r4_opus/opus/testgen_claude-code-claude-opus-5-5_20261115-1124",
+  "task_id": "gen_r4_opus#1",
+  "golden_failed": [
+   "test_reset_values",
+   "test_errcnt_status_irq",
+   "test_loopback_frames",
+   "test_fifo_overrun"
+  ]
+ },
+ "of0": {
+  "run": "results/gen/run2/final/gen_r4_opus/opus/testgen_claude-code-claude-opus-5-5_20261115-1124",
+  "task_id": "gen_r4_opus#0",
+  "golden_failed": [
+   "test_normal_tx_rx_fifo"
+  ]
+ },
+ "of2": {
+  "run": "results/gen/run2/final/gen_r4_opus/opus/testgen_claude-code-claude-opus-5-5_20261115-1124",
+  "task_id": "gen_r4_opus#2",
+  "golden_failed": [
+   "test_register_access"
+  ]
+ },
+ "of3": {
+  "run": "results/gen/run2/final/gen_r4_opus/opus/testgen_claude-code-claude-opus-5-5_20261115-1124",
+  "task_id": "gen_r4_opus#3",
+  "golden_failed": [
+   "test_busoff_recovery",
+   "test_external_frames"
+  ]
+ },
+ "of7": {
+  "run": "results/gen/run2/final/gen_r4_opus/opus/testgen_claude-code-claude-opus-5-5_20261115-1124",
+  "task_id": "gen_r4_opus#7",
+  "golden_failed": [
+   "test_register_access",
+   "test_ack_error_and_passive"
+  ]
+ }
+}

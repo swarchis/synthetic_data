@@ -1,0 +1,60 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/tp17/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.reset_and_register_map (1/7)
+  2616.00ns INFO     cocotb.regression                  test_dut.reset_and_register_map passed
+  2616.00ns INFO     cocotb.regression                  running test_dut.modes_counter_thresholds_and_interrupts (2/7)
+  4271.00ns INFO     cocotb.regression                  test_dut.modes_counter_thresholds_and_interrupts passed
+  4271.00ns INFO     cocotb.regression                  running test_dut.integration_timing (3/7)
+  5907.00ns INFO     cocotb.regression                  test_dut.integration_timing passed
+  5907.00ns INFO     cocotb.regression                  running test_dut.request_abort_and_buffer_lock (4/7)
+  6693.00ns INFO     cocotb.regression                  test_dut.request_abort_and_buffer_lock passed
+  6693.00ns INFO     cocotb.regression                  running test_dut.loopback_fifo_filter_and_overrun (5/7)
+ 36979.00ns WARNING  cocotb.regression                  test_dut.loopback_fifo_filter_and_overrun failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/tp17/test_dut.py", line 334, in loopback_fifo_filter_and_overrun
+                                                            await send_frame(dut, base, *frame)
+                                                          File "/a/triage/tp17/test_dut.py", line 74, in send_frame
+                                                            await wait_tx_done(dut, base)
+                                                          File "/a/triage/tp17/test_dut.py", line 64, in wait_tx_done
+                                                            assert False, "transmission did not complete"
+                                                        AssertionError: transmission did not complete
+                                                        assert False
+ 36979.00ns INFO     cocotb.regression                  running test_dut.second_channel_loopback_and_isolation (6/7)
+ 49335.00ns WARNING  cocotb.regression                  test_dut.second_channel_loopback_and_isolation failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/tp17/test_dut.py", line 390, in second_channel_loopback_and_isolation
+                                                            await send_frame(dut, base, *frame)
+                                                          File "/a/triage/tp17/test_dut.py", line 74, in send_frame
+                                                            await wait_tx_done(dut, base)
+                                                          File "/a/triage/tp17/test_dut.py", line 64, in wait_tx_done
+                                                            assert False, "transmission did not complete"
+                                                        AssertionError: transmission did not complete
+                                                        assert False
+ 49335.00ns INFO     cocotb.regression                  running test_dut.asynchronous_reset (7/7)
+ 49561.01ns INFO     cocotb.regression                  test_dut.asynchronous_reset passed
+ 49561.01ns INFO     cocotb.regression                  **********************************************************************************************************
+                                                        ** TEST                                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************************
+                                                        ** test_dut.reset_and_register_map                    PASS        2616.00           0.01     335436.61  **
+                                                        ** test_dut.modes_counter_thresholds_and_interrupts   PASS        1655.00           0.00     333820.79  **
+                                                        ** test_dut.integration_timing                        PASS        1636.00           0.00     518158.67  **
+                                                        ** test_dut.request_abort_and_buffer_lock             PASS         786.00           0.00     463295.61  **
+                                                        ** test_dut.loopback_fifo_filter_and_overrun          FAIL       30286.00           0.09     351566.97  **
+                                                        ** test_dut.second_channel_loopback_and_isolation     FAIL       12356.00           0.03     399022.57  **
+                                                        ** test_dut.asynchronous_reset                        PASS         226.00           0.00     374585.84  **
+                                                        **********************************************************************************************************
+                                                        ** TESTS=7 PASS=5 FAIL=2 SKIP=0                                  49561.01           0.14     352115.40  **
+                                                        **********************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2

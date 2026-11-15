@@ -1,0 +1,22 @@
+{
+ "gen_r5_opus#0": {
+  "grade_reason": "fails on the correct design: registers_fifo_interrupts; AssertionError: ('reset', 44)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_fifo_interrupts",
+    "message": "AssertionError: ('reset', 44) | assert 257 == 1",
+    "line": 120,
+    "context": [
+     "  114 |         0x30: 0,",
+     "  115 |         0x34: 0,",
+     "  116 |         0x38: 0x49325331,",
+     "  117 |         0x3C: 0,",
+     "  118 |     }",
+     "  119 |     for addr, expected in defaults.items():",
+     "  120 >         assert await read(dut, addr) == expected, (\"reset\", addr)"
+    ]
+   }
+  ]
+ }
+}

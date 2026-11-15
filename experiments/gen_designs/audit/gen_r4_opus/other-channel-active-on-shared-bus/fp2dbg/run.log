@@ -1,0 +1,62 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_can -g2012 -f sim_build/cmds.f  /a/triage/fp2dbg/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_bus_integration COCOTB_TOPLEVEL=gen_can TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_bus_integration (1/1)
+  5020.00ns INFO     test                               MON ch0 t=5020 1:1
+  5200.00ns INFO     test                               MON ch0 t=5200 1:1
+  5380.00ns INFO     test                               MON ch0 t=5380 1:1
+  5560.00ns INFO     test                               MON ch0 t=5560 1:1
+  5740.00ns INFO     test                               MON ch0 t=5740 1:1
+  5940.00ns INFO     test                               MON ch0 t=5940 1:0
+  6120.00ns INFO     test                               MON ch0 t=6120 1:0
+  6165.00ns INFO     test                               AUDIT tR=6165 bc=18
+  6300.00ns INFO     test                               MON ch0 t=6300 1:1
+  6300.00ns INFO     test                               MONB ch1 t=6300 5:1
+  6480.00ns INFO     test                               MON ch0 t=6480 1:1
+  6480.00ns INFO     test                               MONB ch1 t=6480 5:1
+  6660.00ns INFO     test                               MON ch0 t=6660 1:1
+  6660.00ns INFO     test                               MONB ch1 t=6660 5:1
+  6840.00ns INFO     test                               MON ch0 t=6840 1:1
+  6840.00ns INFO     test                               MONB ch1 t=6840 5:1
+  7020.00ns INFO     test                               MON ch0 t=7020 1:1
+  7020.00ns INFO     test                               MONB ch1 t=7020 5:1
+  7200.00ns INFO     test                               MON ch0 t=7200 1:1
+  7200.00ns INFO     test                               MONB ch1 t=7200 5:1E2
+  7380.00ns INFO     test                               MONB ch1 t=7380 20:0
+  7400.00ns INFO     test                               MON ch0 t=7400 1:0
+  7560.00ns INFO     test                               MONB ch1 t=7560 20:0
+  7580.00ns INFO     test                               MON ch0 t=7580 1:0
+  7740.00ns INFO     test                               MONB ch1 t=7740 20:0
+  7760.00ns INFO     test                               MON ch0 t=7760 1:0
+  7920.00ns INFO     test                               MONB ch1 t=7920 20:0
+  7940.00ns INFO     test                               MON ch0 t=7940 1:0
+  8100.00ns INFO     test                               MONB ch1 t=8100 20:0
+  8120.00ns INFO     test                               MON ch0 t=8120 1:0
+  8280.00ns INFO     test                               MONB ch1 t=8280 20:0
+  8300.00ns INFO     test                               MON ch0 t=8300 1:0
+  8460.00ns INFO     test                               MONB ch1 t=8460 21:1
+  8480.00ns INFO     test                               MON ch0 t=8480 1:1
+  8525.00ns WARNING  cocotb.regression                  test_dut.test_bus_integration failed
+                                                        Traceback (most recent call last):
+                                                          File "/a/triage/fp2dbg/test_dut.py", line 502, in test_bus_integration
+                                                            assert await rd(dut, CH[0] + STATUS) == 0x200
+                                                        AssertionError: assert 256 == 512
+  8525.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test_dut.test_bus_integration   FAIL        8525.00           0.02     523137.21  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                8525.00           0.02     496802.11  **
+                                                        ***************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

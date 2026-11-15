@@ -1,0 +1,42 @@
+{
+ "gen_r5_fable#3": {
+  "grade_reason": "fails on the correct design: registers_and_stopped_clock",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_stopped_clock",
+    "message": "AssertionError: assert ((50529281 >> 16) & 255) == 165",
+    "line": 154,
+    "context": [
+     "  148 |     assert await peek(dut, 0x08) == 0x071F1FFF",
+     "  149 |     await idle_bclks(dut, 9)",
+     "  150 |     status = await peek(dut, 0x28)",
+     "  151 |     assert status & 1",
+     "  152 |     assert not status & (1 << 7)",
+     "  153 |     assert not status & (1 << 8)",
+     "  154 >     assert (status >> 16) & 0xFF == 0xA5"
+    ]
+   }
+  ]
+ },
+ "gen_r5_fable#2": {
+  "grade_reason": "fails on the correct design: tdm_serial_words; AssertionError: assert ((800 >> 8) & 15) == 4",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "tdm_serial_words",
+    "message": "AssertionError: assert ((800 >> 8) & 15) == 4 | +  where 4 = len([(0, 7), (2, 1), (0, 14), (2, 8)])",
+    "line": 351,
+    "context": [
+     "  345 |                 assert (oe, out) == (expected_oe, expected_bit), (",
+     "  346 |                     case_number, frame, index, oe, out, expected_oe, expected_bit",
+     "  347 |                 )",
+     "  348 | ",
+     "  349 |         stat = await peek(dut, 0x24)",
+     "  350 |         assert (stat & 0xF) == 0",
+     "  351 >         assert ((stat >> 8) & 0xF) == len(rx_words)"
+    ]
+   }
+  ]
+ }
+}
