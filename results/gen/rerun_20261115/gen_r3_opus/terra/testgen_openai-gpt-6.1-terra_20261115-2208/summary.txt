@@ -1,0 +1,21 @@
+model      openai:gpt-6.1-terra (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      76.9% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    86.2% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 7, fails_golden 1
+cost       $0.7781 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r3_opus       76.9%   86.2%   0.75/0.75 0.85/0.85 FG/0.75 0.97/0.97 0.95/0.95 0.80/0.80 0.97/0.97 0.85/0.85 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       18/21
+  compare_flip     14/14
+  const_change     17/21
+  delete_stmt      47/56
+  drop_not         14/14
+  invert_if        24/28
+  logic_flip       38/42
+  multi2           14/14
+  multi3           20/21
+  signal_swap      40/49

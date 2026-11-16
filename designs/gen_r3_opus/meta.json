@@ -1,9 +1,9 @@
 {
   "name": "gen_r3_opus",
-  "description": "General-purpose 32-bit timer with APB3 interface: 16-bit preloaded prescaler, up/down/center-aligned counting, repetition counter, auto-reload and compare preload, software event generation, one-pulse mode, slave mode controller (reset/gated/trigger), four capture/compare channels with synchronizer, digital filter, edge select, capture prescaler, overcapture, compare/PWM outputs, W1C flags and registered interrupt",
-  "source": "original design (generated for this benchmark)",
+  "description": "gen_timer: 32-bit general-purpose timer with 16-bit buffered prescaler, edge-aligned up/down and three center-aligned counting modes, 8-bit preloaded repetition counter, auto-reload and compare preload applied at the update event, software update and trigger events, one-pulse mode, slave mode controller (reset, gated, trigger and external clock modes on a selectable, polarity-controlled filtered trigger pin; three quadrature encoder modes with transition-error detection), four capture/compare channels (output compare, toggle, force, PWM 1/2 with output reference clear latched until the next update; input capture with 2-flop synchronizer, sampled digital filter, edge select, paired-pin source, 1/2/4/8 capture prescaler and counter reset on capture), output enables and output modes preloaded and applied at a commutation event (software or trigger), two complementary output pairs with dead time counted in filter sample edges, break input on a selectable filtered pin plus software break clearing the main output enable with off-state idle levels, automatic re-enable at the next update event and a break latch that blocks re-enable until the break flag is cleared, write-1-to-clear status flags with overcapture, commutation and break flags, interrupt enables and a registered IRQ, APB3 slave",
+  "source": "original design written for this benchmark",
   "license": "Apache-2.0",
-  "created": "2026-11-10",
+  "created": "2026-11-12",
   "kind": "multi_module",
   "top": "gen_timer",
   "build": {
@@ -16,6 +16,6 @@
     "multi_per_k": 10,
     "multi_cross_module": true,
     "holes_per_kind": 4,
-    "timeout": 150
+    "timeout": 25
   }
 }
