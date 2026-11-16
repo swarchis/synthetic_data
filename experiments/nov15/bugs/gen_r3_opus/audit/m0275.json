@@ -1,0 +1,10 @@
+{
+ "idx": 275,
+ "verdict": "keep",
+ "spec_quote": [
+  "All registers reset to 0 except ARR (0xFFFFFFFF).",
+  "While PRESETn = 0: every register field has the reset value in the register map (so MOE = 0);",
+  "the repetition counter REP, OCREF0 to OCREF3, the overcapture counts, the active output modes"
+ ],
+ "effect": "OCNT0 has no reset, so OCNT reads X instead of 0 after reset."
+}

@@ -1,0 +1,9 @@
+{
+ "idx": 31,
+ "verdict": "keep",
+ "spec_quote": [
+  "A **reinitialization** happens in each cycle that contains a UG write, in each cycle with a trigger event while SMS = 100 (reset mode), in each cycle with a trigger event while SMS = 110 and RETRIG = 1, and in each cycle whose edge has a capture on a channel with CRST = 1 (see \"Input capture\").",
+  "| 000 | Disabled | every cycle | none |"
+ ],
+ "effect": "Every trigger event (e.g. a TG write with SMS = 000) reinitializes the counter."
+}

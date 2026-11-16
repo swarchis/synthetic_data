@@ -1,0 +1,7 @@
+{
+ "idx": 242,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "frame-end raise of cs_n placed before the frame-start lowering",
+ "reason": "equivalent / unobservable: ev_end needs the hold state and ev_start the idle state; mutually exclusive"
+}

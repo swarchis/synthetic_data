@@ -1,0 +1,9 @@
+{
+ "idx": 291,
+ "verdict": "keep",
+ "spec_quote": [
+  "On an update event, using values before the edge:",
+  "each channel's active compare value takes its CCRn register's value;"
+ ],
+ "effect": "A CCRn write on an update-event edge is copied into the active compare value at once (blocking assign) instead of the old CCRn."
+}

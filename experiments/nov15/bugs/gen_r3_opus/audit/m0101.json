@@ -1,0 +1,7 @@
+{
+ "idx": 101,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Priority swap at line 532: else if (reinit) moved below the following branch.",
+ "reason": "equivalent: the swapped branch conditions are never true together (wrap and reinit are exclusive (a step requires no reinitialization))"
+}

@@ -1,0 +1,10 @@
+{
+ "idx": 321,
+ "verdict": "keep",
+ "spec_quote": [
+  "For CTRL, CLKDIV, CSTIME, ADDR, LEN, WMARK, AUXOP, POLLCFG, POLLIVL, POLLTMO, IE and XCTRL the read mask is also exactly the set of bits that a write transfer stores",
+  "| 0x54 | XCTRL | 12 | RW | 0x00000000 | 0x00000F7F |",
+  "| 11:8 | PMAX |"
+ ],
+ "effect": "XCTRL.PMAX bit 3 (PWDATA[11]) is never stored, so a written PMAX >= 8 reads back without bit 11."
+}

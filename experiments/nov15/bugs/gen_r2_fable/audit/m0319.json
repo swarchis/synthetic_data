@@ -1,0 +1,9 @@
+{
+ "idx": 319,
+ "verdict": "keep",
+ "spec_quote": [
+  "For CTRL, CLKDIV, CSTIME, ADDR, LEN, WMARK, AUXOP, POLLCFG, POLLIVL, POLLTMO, IE and XCTRL the read mask is also exactly the set of bits that a write transfer stores",
+  "| 0x38 | POLLTMO | 24 | RW | 0x00001000 | 0x00FFFFFF |"
+ ],
+ "effect": "POLLTMO bit 23 is never stored, so a written timeout >= 0x800000 reads back (and is used) without bit 23."
+}

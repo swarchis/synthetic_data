@@ -1,0 +1,7 @@
+{
+ "idx": 4,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Priority swap at line 90: if (sync2 == filt) begin moved below the following branch.",
+ "reason": "equivalent: the swapped branch conditions are never true together (with S=F both orders clear the count and leave F unchanged)"
+}

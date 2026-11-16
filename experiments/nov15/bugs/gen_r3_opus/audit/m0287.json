@@ -1,0 +1,8 @@
+{
+ "idx": 287,
+ "verdict": "keep",
+ "spec_quote": [
+  "It takes CCRn's value (before the edge) on every edge where OCPE = 0 in CCMRn, and on every update event. This happens in both channel modes."
+ ],
+ "effect": "A blocking OCPE write suppresses the active compare value load on the edge of the CCMRn write that sets OCPE, which still has OCPE = 0 before the edge."
+}

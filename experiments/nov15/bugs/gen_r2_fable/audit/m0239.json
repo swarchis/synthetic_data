@@ -1,0 +1,7 @@
+{
+ "idx": 239,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "deselect load at frame end/abort placed after the tick decrement",
+ "reason": "equivalent / unobservable: the deselect counter is always 0 during a frame (frames start only at 0 and nothing loads it in a frame), so the decrement branch is never taken on those edges"
+}

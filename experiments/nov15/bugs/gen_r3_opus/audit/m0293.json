@@ -1,0 +1,7 @@
+{
+ "idx": 293,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Assignment to ocnt made blocking (ocnt = {3'd0, of_set};).",
+ "reason": "equivalent: no later statement in the same always block reads the variable (or the read cannot differ), and no other clocked process observes the new value within the same time step"
+}

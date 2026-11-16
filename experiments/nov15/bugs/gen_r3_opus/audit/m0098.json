@@ -1,0 +1,8 @@
+{
+ "idx": 98,
+ "verdict": "keep",
+ "spec_quote": [
+  "If the same edge is an update event, the immediate load wins: the active prescaler value becomes PWDATA[15:0], not the PSC register's previous value."
+ ],
+ "effect": "An update event wins over a simultaneous immediate prescaler load, so the active prescaler value takes the old PSC register instead of PWDATA."
+}

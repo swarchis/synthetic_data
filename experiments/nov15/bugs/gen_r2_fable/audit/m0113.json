@@ -1,0 +1,7 @@
+{
+ "idx": 113,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "first sample-delay stage lacks reset",
+ "reason": "equivalent / unobservable: the frame sample delay resets to 0 (tap = undelayed event) and the line is flushed with zeros long before the first frame can set a nonzero delay"
+}

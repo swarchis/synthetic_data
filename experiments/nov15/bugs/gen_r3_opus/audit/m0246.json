@@ -1,0 +1,7 @@
+{
+ "idx": 246,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Priority swap at line 927: if (ccs) begin moved below the following branch.",
+ "reason": "equivalent: the swapped branch conditions are never true together (both branches set OCREF to 0)"
+}

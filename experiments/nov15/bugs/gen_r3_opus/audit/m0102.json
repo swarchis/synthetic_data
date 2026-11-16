@@ -1,0 +1,8 @@
+{
+ "idx": 102,
+ "verdict": "keep",
+ "spec_quote": [
+  "CEN on each edge, in this priority: if CTRL is written, CEN takes PWDATA[0]; otherwise, if SMS = 110 and the cycle has a trigger event, CEN becomes 1 (whatever RETRIG is);"
+ ],
+ "effect": "In trigger mode a trigger event wins over a simultaneous CTRL write (CEN set to 1 and the other CTRL fields not written)."
+}

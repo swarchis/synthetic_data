@@ -1,0 +1,8 @@
+{
+ "idx": 103,
+ "verdict": "keep",
+ "spec_quote": [
+  "CEN on each edge, in this priority: if CTRL is written, CEN takes PWDATA[0]; otherwise, if SMS = 110 and the cycle has a trigger event, CEN becomes 1 (whatever RETRIG is); otherwise, if OPM = 1 and the edge is a last wrap, CEN becomes 0; otherwise CEN holds."
+ ],
+ "effect": "The one-pulse stop wins over a trigger-mode start on the same edge, so CEN becomes 0 instead of 1."
+}

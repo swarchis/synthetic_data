@@ -1,0 +1,16 @@
+{
+  "model": "claude-code:claude-opus-5-5",
+  "effort": "medium",
+  "mode": "suite",
+  "prompt_version": "ts2",
+  "started": "2026-11-16T00:35:13",
+  "tasks": "/work/experiments/nov15/tasks/gen_r2_fable",
+  "seeds": "gen_r2_fable",
+  "per_seed": 5,
+  "samples": 8,
+  "max_output": null,
+  "price_in": 0.0,
+  "price_out": 0.0,
+  "budget": 0.0,
+  "via": "claude -p (stream-json, all turns joined, CLAUDE_CODE_MAX_OUTPUT_TOKENS=128000)"
+}

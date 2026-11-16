@@ -1,0 +1,40 @@
+claude-opus-5-5 on gen_r2_fable: 8 suites to ask (0 done) -> results/nov15/gen_r2_fable/opus/testgen_claude-code-claude-opus-5-5_20261116-0035
+  gen_r2_fable#1 answered 14.4 min 100081 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#2 answered 15.4 min 106620 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#0 answered 17.6 min 121345 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#3 answered 15.3 min 107021 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#4 answered 16.8 min 116972 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#5 answered 17.3 min 119941 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#6 answered 15.2 min 104772 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#7 answered 15.9 min 110346 out tokens, turns 1, cut_off False, parses True
+done. Grade with: python3 experiments/nov15/run_nov15.py grade results/nov15/gen_r2_fable/opus/testgen_claude-code-claude-opus-5-5_20261116-0035
+claude-fable-5-2 on gen_r2_fable: 8 suites to ask (0 done) -> results/nov15/gen_r2_fable/fable/testgen_claude-code-claude-fable-5-2_20261116-0123
+  gen_r2_fable#2 answered 11.2 min 73691 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#0 answered 13.0 min 85713 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#1 answered 15.3 min 98742 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#4 answered 13.6 min 88146 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#5 answered 15.3 min 96456 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#3 answered 14.0 min 89622 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#6 answered 11.3 min 74770 out tokens, turns 1, cut_off False, parses True
+  gen_r2_fable#7 answered 14.3 min 92513 out tokens, turns 1, cut_off False, parses True
+done. Grade with: python3 experiments/nov15/run_nov15.py grade results/nov15/gen_r2_fable/fable/testgen_claude-code-claude-fable-5-2_20261116-0123
+claude-opus-5-5 on gen_r3_opus: 8 suites to ask (0 done) -> results/nov15/gen_r3_opus/opus/testgen_claude-code-claude-opus-5-5_20261116-0208
+  gen_r3_opus#0 answered 5.8 min 41246 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#2 answered 6.3 min 46032 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#4 answered 7.0 min 52096 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#3 answered 7.6 min 54366 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#1 answered 19.5 min 137399 out tokens, turns 2, cut_off True, parses True
+  gen_r3_opus#6 answered 6.2 min 44946 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#5 answered 7.7 min 57819 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#7 answered 5.2 min 38419 out tokens, turns 1, cut_off False, parses True
+done. Grade with: python3 experiments/nov15/run_nov15.py grade results/nov15/gen_r3_opus/opus/testgen_claude-code-claude-opus-5-5_20261116-0208
+claude-fable-5-2 on gen_r3_opus: 8 suites to ask (0 done) -> results/nov15/gen_r3_opus/fable/testgen_claude-code-claude-fable-5-2_20261116-0233
+  gen_r3_opus#2 answered 7.6 min 49891 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#0 answered 8.4 min 54139 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#1 answered 10.8 min 72856 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#4 answered 8.3 min 54978 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#3 answered 10.1 min 67708 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#5 answered 8.7 min 56629 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#7 answered 9.8 min 63691 out tokens, turns 1, cut_off False, parses True
+  gen_r3_opus#6 answered 15.3 min 101279 out tokens, turns 1, cut_off False, parses True
+done. Grade with: python3 experiments/nov15/run_nov15.py grade results/nov15/gen_r3_opus/fable/testgen_claude-code-claude-fable-5-2_20261116-0233

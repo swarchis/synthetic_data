@@ -1,0 +1,8 @@
+{
+ "idx": 145,
+ "verdict": "keep",
+ "spec_quote": [
+  "if the cycle contains a write to REP, REP takes PWDATA[7:0];"
+ ],
+ "effect": "A REP write drops PWDATA[7] (REP takes only bits 6:0)."
+}

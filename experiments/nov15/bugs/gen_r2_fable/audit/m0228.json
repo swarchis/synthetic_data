@@ -1,0 +1,7 @@
+{
+ "idx": 228,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "engine state: abort placed after frame start",
+ "reason": "equivalent / unobservable: ev_start is gated by act = tick && !abort_op; abort still wins over every other transition"
+}

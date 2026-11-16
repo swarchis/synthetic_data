@@ -1,0 +1,7 @@
+{
+ "idx": 135,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "poll interval counter decrements also outside STAGE 4/5",
+ "reason": "equivalent / unobservable: the counter is not readable and is reloaded (POLLIVL or 0) on every entry into STAGE 4 or 5; its value outside those stages never reaches the ports"
+}

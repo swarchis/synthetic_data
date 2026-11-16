@@ -1,0 +1,9 @@
+{
+ "idx": 315,
+ "verdict": "keep",
+ "spec_quote": [
+  "the dead-time counts DT0 and DT1",
+  "Its **complementary level** is 1 while Q*k* = 0 and DT*k* = 0, and 0 otherwise."
+ ],
+ "effect": "The dead-time count is not reset, so the complementary level (and pin 2k+1 in complementary mode) is unknown until the lead OCREF first changes."
+}

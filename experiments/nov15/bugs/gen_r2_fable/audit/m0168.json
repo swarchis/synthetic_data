@@ -1,0 +1,8 @@
+{
+ "idx": 168,
+ "verdict": "keep",
+ "spec_quote": [
+  "or XCTRL.PMAX is not 0 and POLLSTAT.COUNT >= PMAX. STAGE becomes 0 and RIS.TMO is set (RIS.DONE is not)."
+ ],
+ "effect": "Status byte limit compares COUNT >= PMAX-1, so a ready wait with PMAX=2 times out after one status byte instead of two."
+}

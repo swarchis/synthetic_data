@@ -1,0 +1,8 @@
+{
+ "idx": 288,
+ "verdict": "keep",
+ "spec_quote": [
+  "On every edge where CCPC = 0 before the edge, and on the edge of every COM event, the active output mode takes the OCM field of CCMRn and the active output enable takes CC*n*E, both as they are before the edge."
+ ],
+ "effect": "A blocking OCM write is seen by the active-output-mode load on the same edge, so a COM event coinciding with a CCMRn write loads the new OCM instead of the old one."
+}

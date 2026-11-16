@@ -1,0 +1,510 @@
+[
+ {
+  "idx": 345,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 321,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 168,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 121,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 344,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 169,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 151,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 359,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 291,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 346,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 350,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 360,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 348,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 349,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 347,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "easy"
+ },
+ {
+  "idx": 325,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 128,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 297,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 294,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 296,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 293,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 289,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 130,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 129,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 290,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 152,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 292,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 122,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 295,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 319,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "medium"
+ },
+ {
+  "idx": 132,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 154,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: a busy-state acceptance needs ev_done, which needs a non-soft-abort frame end; abort_w needs a tick with no frame end (act = tick && !abort_op) and soft_end excludes fdone, so cmd_accept never coincides with abort_w or soft_end",
+  "tier": "hard"
+ },
+ {
+  "idx": 327,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 363,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: only the asynchronous reset branch changes; no other process reads awrapf during reset",
+  "tier": "hard"
+ },
+ {
+  "idx": 131,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 156,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: wait_ready needs STAGE = 5 and wren_end needs STAGE = 1; mutually exclusive",
+  "tier": "hard"
+ },
+ {
+  "idx": 155,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: wait_ready needs STAGE = 5, a chained acceptance needs ev_done (STAGE 3 or 4) and an idle acceptance needs STAGE = 0; never coincide",
+  "tier": "hard"
+ },
+ {
+  "idx": 272,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: on the frame-start edge every reader of cnt is gated by a non-idle engine state, which is still idle; no visible change",
+  "tier": "hard"
+ },
+ {
+  "idx": 238,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: ev_end and ev_abort_cs both need a tick edge, which needs EN = 1; never coincide with EN = 0",
+  "tier": "hard"
+ },
+ {
+  "idx": 266,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: stlim is read only in the stalled state, which is always entered through the stall-begin edge that loads it",
+  "tier": "hard"
+ },
+ {
+  "idx": 171,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 135,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: the counter is not readable and is reloaded (POLLIVL or 0) on every entry into STAGE 4 or 5; its value outside those stages never reaches the ports",
+  "tier": "hard"
+ },
+ {
+  "idx": 4,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: only the reset branch changes; no process reads meta during reset",
+  "tier": "hard"
+ },
+ {
+  "idx": 165,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: wait_start inside STAGE 4/5 happens only on a chained acceptance at a polling frame end, when the interval counter is already 0 (a frame only starts at 0 and nothing reloads it during the frame)",
+  "tier": "hard"
+ },
+ {
+  "idx": 2,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 1,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 195,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: with the stall-limit flag 1 a stalled tick at counter 0 gives up instead; the wrap happens only with the flag 0, where the counter is never used",
+  "tier": "hard"
+ },
+ {
+  "idx": 119,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 242,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: ev_end needs the hold state and ev_start the idle state; mutually exclusive",
+  "tier": "hard"
+ },
+ {
+  "idx": 113,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: the frame sample delay resets to 0 (tap = undelayed event) and the line is flushed with zeros long before the first frame can set a nonzero delay",
+  "tier": "hard"
+ },
+ {
+  "idx": 0,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 194,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 10,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: only the reset branch changes",
+  "tier": "hard"
+ },
+ {
+  "idx": 236,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: ev_hold is exclusive with ev_setup_dec (needs setup counter 0) and ev_hold_dec (needs hold state)",
+  "tier": "hard"
+ },
+ {
+  "idx": 114,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: the frame sample delay resets to 0 and the delay line is flushed with zeros before any frame can select a delayed tap",
+  "tier": "hard"
+ },
+ {
+  "idx": 107,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 192,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: the values are used only in the stalled state, and the stall-begin edge (not stalled before) still loads them from STALLMAX exactly as in the golden",
+  "tier": "hard"
+ },
+ {
+  "idx": 95,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: on a flush edge do_push is 0, so the storage block never uses the updated position",
+  "tier": "hard"
+ },
+ {
+  "idx": 239,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: the deselect counter is always 0 during a frame (frames start only at 0 and nothing loads it in a frame), so the decrement branch is never taken on those edges",
+  "tier": "hard"
+ },
+ {
+  "idx": 115,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: the frame sample delay resets to 0 and the line is flushed with zeros before any frame can select tap 3",
+  "tier": "hard"
+ },
+ {
+  "idx": 111,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 5,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 229,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: ev_start needs the idle state, the others need setup/slot/stall states; mutually exclusive",
+  "tier": "hard"
+ },
+ {
+  "idx": 262,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: unit is used only inside bit slots; the first unit after setup is always the opcode regardless of unit, and phase/last-midpoint logic is gated by the state",
+  "tier": "hard"
+ },
+ {
+  "idx": 110,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 117,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: only the reset branch changes",
+  "tier": "hard"
+ },
+ {
+  "idx": 227,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: both branches set the state to idle",
+  "tier": "hard"
+ },
+ {
+  "idx": 265,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: stcnt is read only in the stalled state, which is entered through the stall-begin edge that loads it",
+  "tier": "hard"
+ },
+ {
+  "idx": 170,
+  "verdict": "kept",
+  "golden": "pass",
+  "mutant": "fail",
+  "golden_failed": [],
+  "tier": "hard"
+ },
+ {
+  "idx": 177,
+  "verdict": "dropped_by_audit",
+  "reason": "equivalent / unobservable: only the reset branch changes",
+  "tier": "hard"
+ }
+]

@@ -1,0 +1,11 @@
+{
+ "idx": 3,
+ "verdict": "keep",
+ "spec_quote": [
+  "While PRESETn = 0 every register holds its reset value; it takes it as soon as PRESETn falls, without waiting for a clock.",
+  "both MISO synchronizer flip-flops 1",
+  "STATUS.MISO shows the second flip-flop."
+ ],
+ "effect": "The second MISO synchronizer flip-flop has no reset, so STATUS.MISO reads unknown instead of 1 while PRESETn = 0.",
+ "reason": ""
+}

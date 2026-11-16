@@ -1,0 +1,7 @@
+{
+ "idx": 265,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "stall counter lacks reset",
+ "reason": "equivalent / unobservable: stcnt is read only in the stalled state, which is entered through the stall-begin edge that loads it"
+}

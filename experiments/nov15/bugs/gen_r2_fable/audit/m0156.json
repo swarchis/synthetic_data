@@ -1,0 +1,7 @@
+{
+ "idx": 156,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "wait_ready and wren_end swapped in STAGE priority",
+ "reason": "equivalent / unobservable: wait_ready needs STAGE = 5 and wren_end needs STAGE = 1; mutually exclusive"
+}

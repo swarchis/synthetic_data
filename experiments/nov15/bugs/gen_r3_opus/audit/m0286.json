@@ -1,0 +1,9 @@
+{
+ "idx": 286,
+ "verdict": "keep",
+ "spec_quote": [
+  "**Output reference.** Each channel has an output reference OCREF*n* (reset 0). On every edge, using values before the edge: if CCS = 1, OCREF*n* becomes 0;",
+  "if OCREF of the lead channel (OCREF*2k*) differs from Q*k*, then Q*k* takes OCREF*2k* and DT*k* takes DTG;"
+ ],
+ "effect": "CCS is assigned with a blocking assignment, so a CCMR write setting CCS = 1 zeroes OCREF on the write edge itself (one edge early), shifting the dead-time unit."
+}

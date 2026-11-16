@@ -1,0 +1,7 @@
+{
+ "idx": 264,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "address byte counter lacks reset",
+ "reason": "equivalent / unobservable: abcnt is read only while the unit is an address byte, and the first address unit loads it from ABYTES"
+}

@@ -1,0 +1,10 @@
+{
+ "idx": 292,
+ "verdict": "keep",
+ "spec_quote": [
+  "XSTAT.AWRAPF (sticky, reset 0) is set on every edge where a transmit or receive byte starts, CTRL.AINC = 1 and the counted part of ADDR is all ones",
+  "A write transfer to XSTAT with PWDATA[0] = 1 clears it",
+  "(the ERRSTAT flags, the RIS event bits and XSTAT.AWRAPF) are set by an event and cleared only by software (a write-1-to-clear write, or a clear-on-read read where this spec says so) or by reset."
+ ],
+ "effect": "The clear term of AWRAPF is dropped, so a write transfer to XSTAT with PWDATA[0] = 1 does not clear it."
+}

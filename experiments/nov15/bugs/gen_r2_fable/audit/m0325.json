@@ -1,0 +1,9 @@
+{
+ "idx": 325,
+ "verdict": "keep",
+ "spec_quote": [
+  "A write transfer to ERRSTAT clears every flag whose PWDATA bit is 1 and leaves the others unchanged.",
+  "| 5 | STALLTO | A stall is given up (see \"Frames\"). |"
+ ],
+ "effect": "The ERRSTAT W1C clear mask drops PWDATA[5], so writing 1 to bit 5 does not clear STALLTO."
+}

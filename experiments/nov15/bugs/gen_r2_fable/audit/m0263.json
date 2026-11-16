@@ -1,0 +1,7 @@
+{
+ "idx": 263,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "engine bit counter lacks reset",
+ "reason": "equivalent / unobservable: bcnt is read only in slot states and is loaded at the start of every unit"
+}

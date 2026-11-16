@@ -1,0 +1,9 @@
+{
+ "idx": 16,
+ "verdict": "keep",
+ "spec_quote": [
+  "Two flip-flops (reset 0) in series: the first takes `cap_i[p]` on every edge, the second takes the first on every edge.",
+  "the synchronizer flip-flops, the filtered levels, the filter counts"
+ ],
+ "effect": "The first synchronizer flop is not reset, so its unknown value reaches the filtered level and, with the break enabled right after reset, BIF becomes unknown."
+}

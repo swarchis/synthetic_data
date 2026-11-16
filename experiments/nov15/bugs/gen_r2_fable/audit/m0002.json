@@ -1,0 +1,10 @@
+{
+ "idx": 2,
+ "verdict": "keep",
+ "spec_quote": [
+  "both MISO synchronizer flip-flops 1",
+  "`miso_i` passes through two flip-flops (both reset to 1). On every edge the first takes `miso_i` and the second takes the first; they run all the time, whatever EN is. STATUS.MISO shows the second flip-flop."
+ ],
+ "effect": "The first MISO synchronizer flip-flop has no reset, so the second flop takes an unknown value (not 1) on the first edge after reset.",
+ "reason": ""
+}

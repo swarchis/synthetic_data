@@ -1,0 +1,8 @@
+{
+ "idx": 94,
+ "verdict": "keep",
+ "spec_quote": [
+  "This wins over every other change of CNT on that edge, including a reinitialization (whose other effects still happen)."
+ ],
+ "effect": "A reinitialization wins over a CNT write on the same edge (CNT becomes 0 instead of the written value)."
+}

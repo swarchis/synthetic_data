@@ -1,0 +1,12 @@
+{
+ "idx": 129,
+ "verdict": "keep",
+ "spec_quote": [
+  "2. A write transfer to CTRL with PWDATA[8] = 1 while BUSY = 1: it becomes 1.",
+  "3. A tick edge on which XCTRL.SOFTABT = 0, or cs_n_o = 1, or a frame ends: it becomes 0.",
+  "4. Otherwise it holds.",
+  "With SOFTABT = 1, a pending abort is therefore not carried out while cs_n_o = 0: the frame continues by the rules of \"Frames\" (including stalls, give-up and hold) until it ends.",
+  "Instead STAGE becomes 0 and RIS.ABT is set."
+ ],
+ "effect": "The abort-pending flag is cleared on every tick edge even with SOFTABT = 1 inside a frame, so a soft abort is lost and the operation completes normally."
+}

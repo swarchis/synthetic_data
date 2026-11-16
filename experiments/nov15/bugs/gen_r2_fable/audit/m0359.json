@@ -1,0 +1,10 @@
+{
+ "idx": 359,
+ "verdict": "keep",
+ "spec_quote": [
+  "While PRESETn = 0 every register holds its reset value",
+  "| 0x58 | XSTAT | 16 | R / W1C | 0x00000000 | 0x0000FF01 |",
+  "XSTAT.AWRAPF (sticky, reset 0)"
+ ],
+ "effect": "XSTAT.AWRAPF has no reset value (X after reset)."
+}

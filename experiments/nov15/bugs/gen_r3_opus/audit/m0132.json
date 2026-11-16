@@ -1,0 +1,8 @@
+{
+ "idx": 132,
+ "verdict": "keep",
+ "spec_quote": [
+  "**Writes:** in an access cycle with PWRITE = 1, the register selected by PADDR[11:2] takes the low bits of PWDATA (as wide as the register) on the edge that ends the cycle."
+ ],
+ "effect": "XCR.RCLR is loaded from ARR[5] instead of PWDATA[5], so writing RCLR=0 reads back 1 while ARR[5]=1."
+}

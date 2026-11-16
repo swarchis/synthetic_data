@@ -1,0 +1,9 @@
+{
+ "idx": 345,
+ "verdict": "keep",
+ "spec_quote": [
+  "While PRESETn = 0 every register holds its reset value",
+  "| 0x54 | XCTRL | 12 | RW | 0x00000000 | 0x00000F7F | Extended control. Every field resets to 0, which leaves the controller as described without it. |"
+ ],
+ "effect": "XCTRL.SOFTABT has no reset value (X after reset), so XCTRL does not read 0x00000000 after reset."
+}

@@ -1,0 +1,9 @@
+{
+ "idx": 140,
+ "verdict": "keep",
+ "spec_quote": [
+  "CNT becomes the ARR register's value (before the edge) if edge-aligned counting is in effect and DIR = 1, and 0 otherwise",
+  "Unless a rule says otherwise, the value a register takes on an edge is computed from the values that registers and inputs have in the cycle that ends at that edge, called the values **before the edge**."
+ ],
+ "effect": "A reinitialization uses the next DIR value (e.g. one being written on the same edge) instead of DIR before the edge."
+}

@@ -1,0 +1,11 @@
+{
+ "idx": 291,
+ "verdict": "keep",
+ "spec_quote": [
+  "While PRESETn = 0 every register holds its reset value",
+  "| 0x58 | XSTAT | 16 | R / W1C | 0x00000000 | 0x0000FF01 |",
+  "(the ERRSTAT flags, the RIS event bits and XSTAT.AWRAPF) are set by an event and cleared only by software",
+  "is set on every edge where a transmit or receive byte starts, CTRL.AINC = 1 and the counted part of ADDR is all ones"
+ ],
+ "effect": "AWRAPF holding term dropped: the flag becomes 1 on every edge without an XSTAT clear, so it reads 1 while idle with no wrap event."
+}

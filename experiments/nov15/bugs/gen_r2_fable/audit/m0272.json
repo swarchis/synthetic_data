@@ -1,0 +1,7 @@
+{
+ "idx": 272,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "blocking assignment when loading the setup counter at frame start",
+ "reason": "equivalent / unobservable: on the frame-start edge every reader of cnt is gated by a non-idle engine state, which is still idle; no visible change"
+}

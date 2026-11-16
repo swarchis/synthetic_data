@@ -1,0 +1,7 @@
+{
+ "idx": 192,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "stall counter / flag load on every edge outside the stalled state (not only at stall begin)",
+ "reason": "equivalent / unobservable: the values are used only in the stalled state, and the stall-begin edge (not stalled before) still loads them from STALLMAX exactly as in the golden"
+}

@@ -1,0 +1,7 @@
+{
+ "idx": 266,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "stall-limit flag lacks reset",
+ "reason": "equivalent / unobservable: stlim is read only in the stalled state, which is always entered through the stall-begin edge that loads it"
+}

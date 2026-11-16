@@ -1,0 +1,7 @@
+{
+ "idx": 346,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "CCER write uses PWDATA[14:0]; bit 15 was masked to 0 anyway.",
+ "reason": "equivalent: bit 15 is reserved and masked by 16'h7777"
+}
