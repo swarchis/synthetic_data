@@ -1,0 +1,16 @@
+{
+  "model": "claude-code:claude-opus-5-5",
+  "effort": "medium",
+  "mode": "suite",
+  "prompt_version": "ts2",
+  "started": "2026-11-14T16:28:02",
+  "tasks": "/work/tasks_gen/gen_r3_opus",
+  "seeds": "gen_r3_opus",
+  "per_seed": 5,
+  "samples": 8,
+  "max_output": null,
+  "price_in": 0.0,
+  "price_out": 0.0,
+  "budget": 0.0,
+  "via": "claude -p on the subscription: /Users/mac/.local/bin/claude -p --model claude-opus-5-5 --effort medium --restricted --tools '' --system-prompt '<run_testgen.SYSTEM>' --settings '{\"autoMemoryEnabled\": false}' --permission-mode dontAsk --strict-mcp-config --disable-slash-commands --no-session-persistence --output-format json"
+}
