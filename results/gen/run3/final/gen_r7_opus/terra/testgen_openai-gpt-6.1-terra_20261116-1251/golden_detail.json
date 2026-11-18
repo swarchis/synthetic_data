@@ -1,0 +1,116 @@
+{
+ "gen_r7_opus#3": {
+  "grade_reason": "fails on the correct design: reset_presence_and_short; AssertionError: assert (1, 1, 0) == (1, 0, 0)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_presence_and_short",
+    "message": "AssertionError: assert (1, 1, 0) == (1, 0, 0) | +  where (1, 1, 0) = pins(HierarchyObject(gen_onewire with definition gen_onewire))",
+    "line": 366,
+    "context": [
+     "  360 |                 if mode == 1 and short + 1 <= tick <= presence + 4:",
+     "  361 |                     wire = 0",
+     "  362 |                 status = await cycle(dut, wire=wire)",
+     "  363 |                 if tick < lead:",
+     "  364 |                     assert pins(dut) == (0, 0, 0)",
+     "  365 |                 elif tick < release:",
+     "  366 >                     assert pins(dut) == (1, 0, 0)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#2": {
+  "grade_reason": "fails on the correct design: reset_timing_and_detection; AssertionError: assert (68 & 1)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_timing_and_detection",
+    "message": "AssertionError: assert (68 & 1)",
+    "line": 331,
+    "context": [
+     "  325 |             elif apu and g + h <= tick < g + h + 2:",
+     "  326 |                 expected = (1, 1, 0)",
+     "  327 |             else:",
+     "  328 |                 expected = (0, 0, 0)",
+     "  329 |             assert drive(dut) == expected, (od, mode, tick)",
+     "  330 |             if tick < end_tick:",
+     "  331 >                 assert status & 1"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#1": {
+  "grade_reason": "fails on the correct design: registers_and_interrupts",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_interrupts",
+    "message": "AssertionError: assert (2048 & 128)",
+    "line": 115,
+    "context": [
+     "  109 | ",
+     "  110 |     for value in range(16):",
+     "  111 |         await cfg(dut, value)",
+     "  112 |         assert await peek(dut, 0x04) == value",
+     "  113 |         await wr(dut, 0x04, value)",
+     "  114 |         assert await peek(dut, 0x04) == value",
+     "  115 >         assert await peek(dut, 0x14) & 0x80"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#7": {
+  "grade_reason": "fails on the correct design: reset_timing_presence_and_short",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_timing_presence_and_short",
+    "message": "AssertionError: assert (68 & 1) == 1",
+    "line": 284,
+    "context": [
+     "  278 |                 drive = (1, 0, 0)",
+     "  279 |             elif apu and g + h <= tick < g + h + 2:",
+     "  280 |                 drive = (1, 1, 0)",
+     "  281 |             else:",
+     "  282 |                 drive = (0, 0, 0)",
+     "  283 |             assert result[1:4] == drive, (od, mode, tick)",
+     "  284 >             assert (status & 1) == (0 if tick == last else 1)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#6": {
+  "grade_reason": "fails on the correct design: registers_and_interrupts, reset_timing_and_results",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_interrupts",
+    "message": "AssertionError: assert (2560 & 128)",
+    "line": 133,
+    "context": [
+     "  127 | ",
+     "  128 |     for value in range(16):",
+     "  129 |         await config(dut, value)",
+     "  130 |         assert await read_reg(dut, CFG) == value",
+     "  131 |         await write_reg(dut, CFG, value)",
+     "  132 |         assert await read_reg(dut, CFG) == value",
+     "  133 >         assert (await read_reg(dut, INTF)) & 0x80"
+    ]
+   },
+   {
+    "test": "reset_timing_and_results",
+    "message": "AssertionError: assert (0, 0, 0) == (1, 0, 0) | +  where (0, 0, 0) = drive(HierarchyObject(gen_onewire with definition gen_onewire))",
+    "line": 291,
+    "context": [
+     "  285 |             elif tick < g + h:",
+     "  286 |                 expected = (1, 0, 0)",
+     "  287 |             elif apu and tick < g + h + 2:",
+     "  288 |                 expected = (1, 1, 0)",
+     "  289 |             else:",
+     "  290 |                 expected = (0, 0, 0)",
+     "  291 >             assert drive(dut) == expected"
+    ]
+   }
+  ]
+ }
+}

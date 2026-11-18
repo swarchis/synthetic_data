@@ -1,0 +1,42 @@
+{
+ "gen_r6_fable#3": {
+  "grade_reason": "fails on the correct design: alarm_masks_and_interrupt; AssertionError: assert 1 == 0",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "alarm_masks_and_interrupt",
+    "message": "AssertionError: assert 1 == 0 | +  where 1 = int(Logic('1')) | +    where Logic('1') = LogicObject(gen_rtc.alarm_o).value | +      where LogicObject(gen_rtc.alarm_o) = HierarchyObject(gen_rtc with definition gen_rtc).alarm_o",
+    "line": 478,
+    "context": [
+     "  472 |     for unused in range(50):",
+     "  473 |         # With AP=0 and TICKDIV=0, every edge is an apre event.",
+     "  474 |         # The comparator samples the value before the next edge.",
+     "  475 |         before_ss = (await peek(dut, 0x3C)) & 0xFFFF",
+     "  476 |         unused_before, unused_after = await edge(dut, 0x04)",
+     "  477 |         expected = (before_ss & 3) == 2",
+     "  478 >         assert int(dut.alarm_o.value) == int(expected)"
+    ]
+   }
+  ]
+ },
+ "gen_r6_fable#4": {
+  "grade_reason": "fails on the correct design: rtc_regression; AttributeError: 'Model' object has no attribute 'h'",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "rtc_regression",
+    "message": "AttributeError: 'Model' object has no attribute 'h'",
+    "line": 382,
+    "context": [
+     "  376 |             if spre_event:",
+     "  377 |                 if old_hinc and not old_hdec:",
+     "  378 |                     self.time, self.date = hour_up(self.time, self.date)",
+     "  379 |                 elif old_hdec and not old_hinc:",
+     "  380 |                     self.time = hour_down(self.time)",
+     "  381 |                 self.hinc = 0",
+     "  382 >                 self.h.hdec = 0"
+    ]
+   }
+  ]
+ }
+}

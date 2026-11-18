@@ -1,0 +1,76 @@
+{
+ "gen_r7_fable#3": {
+  "grade_reason": "fails on the correct design: resets_presence_and_short; AssertionError: assert False == (488 < 960)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "resets_presence_and_short",
+    "message": "AssertionError: assert False == (488 < 960) | +  where False = bool((64 & 1))",
+    "line": 359,
+    "context": [
+     "  353 |                 r = await b.tick(wire=wire)",
+     "  354 |                 s, oe, out = r[0], r[1], r[2]",
+     "  355 |                 if start <= t < release:",
+     "  356 |                     assert (oe, out) == (1, 0)",
+     "  357 |                 else:",
+     "  358 |                     assert (oe, out) == (0, 1)",
+     "  359 >                 assert bool(s & 1) == (t < last)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_fable#6": {
+  "grade_reason": "fails on the correct design: reset_waveforms; AssertionError: assert not (80 & (1 << 6))",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_waveforms",
+    "message": "AssertionError: assert not (80 & (1 << 6))",
+    "line": 361,
+    "context": [
+     "  355 |         for t in range(1, end + 1):",
+     "  356 |             # Presence starts after the short check and ends after its sample.",
+     "  357 |             ow = 0 if short + 5 <= t <= presence + 2 else 1",
+     "  358 |             r = await step(dut, ow=ow)",
+     "  359 |             assert r[1:3] == ((1, 0) if on <= t < release else (0, 1))",
+     "  360 |             if t == short:",
+     "  361 >                 assert not (r[0] & (1 << 6))"
+    ]
+   }
+  ]
+ },
+ "gen_r7_fable#7": {
+  "grade_reason": "fails on the correct design: reset_timing_and_detection, rejection_abort_timeout_and_stall; AssertionError: assert (64 & 1) == (488 < 960)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_timing_and_detection",
+    "message": "AssertionError: assert (64 & 1) == (488 < 960)",
+    "line": 354,
+    "context": [
+     "  348 |                     wire = 0",
+     "  349 |                 if mode == \"presence\" and release + 5 <= cycle <= presence + 2:",
+     "  350 |                     wire = 0",
+     "  351 |                 r = await step(dut, 0x04, wire=wire)",
+     "  352 |                 expected_low = (10 <= cycle < release) if od else (cycle < release)",
+     "  353 |                 assert (r[1], r[2]) == ((1, 0) if expected_low else (0, 1))",
+     "  354 >                 assert (r[0] & 1) == (cycle < end)"
+    ]
+   },
+   {
+    "test": "rejection_abort_timeout_and_stall",
+    "message": "AssertionError: assert (3 & 3) == 0",
+    "line": 391,
+    "context": [
+     "  385 |     r = await wr(dut, 0x00, 0x102, wire=0)",
+     "  386 |     # Read status on the following edge, before the timeout.",
+     "  387 |     r = await step(dut, 0x04, wire=0)",
+     "  388 |     assert (r[0] & 3) == 3",
+     "  389 |     for _ in range(2):",
+     "  390 |         r = await step(dut, 0x04, wire=0)",
+     "  391 >     assert (r[0] & 3) == 0"
+    ]
+   }
+  ]
+ }
+}

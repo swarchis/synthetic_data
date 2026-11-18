@@ -1,0 +1,66 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.short_check_fast_tick (1/1)
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  479  oe=1 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  480  oe=1 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  481  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  482  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  483  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  484  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  485  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  486  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  487  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  488  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+  9770.00ns INFO     cocotb.gen_onewire                 od=0 div=0x0000 edge  961  oe=0 o=0 STATUS=0x00040 BUSY=0 SHORT=0 PRES=0 LINE=1
+  9770.00ns INFO     cocotb.gen_onewire                 RESULT od=0 div=0x0000 end edge 961 SHORT=0
+ 12840.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0000 edge  289  oe=1 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+ 12840.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0000 edge  290  oe=1 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+ 12840.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0000 edge  291  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+ 12840.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0000 edge  292  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+ 12840.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0000 edge  293  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+ 12840.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0000 edge  294  oe=0 o=0 STATUS=0x00044 BUSY=0 SHORT=1 PRES=0 LINE=1
+ 12840.00ns INFO     cocotb.gen_onewire                 RESULT od=1 div=0x0000 end edge 294 SHORT=1
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  580  oe=1 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  581  oe=1 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  582  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  583  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  584  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  585  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  586  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  587  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  588  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  589  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+ 22670.00ns INFO     cocotb.gen_onewire                 od=1 div=0x0100 edge  970  oe=0 o=0 STATUS=0x00040 BUSY=0 SHORT=0 PRES=0 LINE=1
+ 22670.00ns INFO     cocotb.gen_onewire                 RESULT od=1 div=0x0100 end edge 970 SHORT=0
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 7273  oe=1 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 7274  oe=1 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 7275  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 7276  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 7277  oe=0 o=0 STATUS=0x00001 BUSY=1 SHORT=0 PRES=0 LINE=0
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 7278  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 7279  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 7280  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 7281  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 7282  oe=0 o=0 STATUS=0x00041 BUSY=1 SHORT=0 PRES=0 LINE=1
+144050.00ns INFO     cocotb.gen_onewire                 od=1 div=0x1863 edge 12125  oe=0 o=0 STATUS=0x00040 BUSY=0 SHORT=0 PRES=0 LINE=1
+144050.00ns INFO     cocotb.gen_onewire                 RESULT od=1 div=0x1863 end edge 12125 SHORT=0
+144050.00ns INFO     cocotb.regression                  test_dut.short_check_fast_tick passed
+144050.00ns INFO     cocotb.regression                  ****************************************************************************************
+                                                        ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************
+                                                        ** test_dut.short_check_fast_tick   PASS      144050.00           0.25     574439.82  **
+                                                        ****************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               144050.00           0.25     574033.41  **
+                                                        ****************************************************************************************

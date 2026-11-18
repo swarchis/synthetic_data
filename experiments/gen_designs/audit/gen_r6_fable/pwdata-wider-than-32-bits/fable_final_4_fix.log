@@ -1,0 +1,71 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_rtc -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_rtc TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.t01_reset_free_run (1/17)
+ 19885.00ns INFO     cocotb.regression                  test_dut.t01_reset_free_run passed
+ 19885.00ns INFO     cocotb.regression                  running test_dut.t02_keylock (2/17)
+ 24710.00ns INFO     cocotb.regression                  test_dut.t02_keylock passed
+ 24710.00ns INFO     cocotb.regression                  running test_dut.t03_init_timebase (3/17)
+ 65305.00ns INFO     cocotb.regression                  test_dut.t03_init_timebase passed
+ 65305.00ns INFO     cocotb.regression                  running test_dut.t04_calendar (4/17)
+131610.00ns INFO     cocotb.regression                  test_dut.t04_calendar passed
+131610.00ns INFO     cocotb.regression                  running test_dut.t05_cal_wsel0 (5/17)
+236005.00ns INFO     cocotb.regression                  test_dut.t05_cal_wsel0 passed
+236005.00ns INFO     cocotb.regression                  running test_dut.t06_cal_windows (6/17)
+350860.01ns INFO     cocotb.regression                  test_dut.t06_cal_windows passed
+350860.01ns INFO     cocotb.regression                  running test_dut.t07_trim_pending (7/17)
+353945.01ns INFO     cocotb.regression                  test_dut.t07_trim_pending passed
+353945.01ns INFO     cocotb.regression                  running test_dut.t08_alarm_fields (8/17)
+409030.01ns INFO     cocotb.regression                  test_dut.t08_alarm_fields passed
+409030.01ns INFO     cocotb.regression                  running test_dut.t09_alarm_subsec (9/17)
+426385.01ns INFO     cocotb.regression                  test_dut.t09_alarm_subsec passed
+426385.01ns INFO     cocotb.regression                  running test_dut.t10_wakeup (10/17)
+461530.01ns INFO     cocotb.regression                  test_dut.t10_wakeup passed
+461530.01ns INFO     cocotb.regression                  running test_dut.t11_shift (11/17)
+486785.01ns INFO     cocotb.regression                  test_dut.t11_shift passed
+486785.01ns INFO     cocotb.regression                  running test_dut.t12_hour_commands (12/17)
+513910.01ns INFO     cocotb.regression                  test_dut.t12_hour_commands passed
+513910.01ns INFO     cocotb.regression                  running test_dut.t13_shadow_locks (13/17)
+546875.01ns INFO     cocotb.regression                  test_dut.t13_shadow_locks passed
+546875.01ns INFO     cocotb.regression                  running test_dut.t20_random_fast_a (14/17)
+606890.01ns INFO     cocotb.regression                  test_dut.t20_random_fast_a passed
+606890.01ns INFO     cocotb.regression                  running test_dut.t21_random_mixed_a (15/17)
+666905.01ns INFO     cocotb.regression                  test_dut.t21_random_mixed_a passed
+666905.01ns INFO     cocotb.regression                  running test_dut.t22_random_fast_b (16/17)
+726930.02ns INFO     cocotb.regression                  test_dut.t22_random_fast_b passed
+726930.02ns INFO     cocotb.regression                  running test_dut.t23_random_mixed_b (17/17)
+786945.02ns INFO     cocotb.regression                  test_dut.t23_random_mixed_b passed
+786945.02ns INFO     cocotb.regression                  ****************************************************************************************
+                                                        ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************
+                                                        ** test_dut.t01_reset_free_run      PASS       19885.00           0.10     198472.16  **
+                                                        ** test_dut.t02_keylock             PASS        4825.00           0.02     200684.55  **
+                                                        ** test_dut.t03_init_timebase       PASS       40595.00           0.20     200562.28  **
+                                                        ** test_dut.t04_calendar            PASS       66305.00           0.35     188329.47  **
+                                                        ** test_dut.t05_cal_wsel0           PASS      104395.00           0.55     190606.13  **
+                                                        ** test_dut.t06_cal_windows         PASS      114855.00           0.59     193156.16  **
+                                                        ** test_dut.t07_trim_pending        PASS        3085.00           0.02     191592.59  **
+                                                        ** test_dut.t08_alarm_fields        PASS       55085.00           0.29     189561.04  **
+                                                        ** test_dut.t09_alarm_subsec        PASS       17355.00           0.11     154316.11  **
+                                                        ** test_dut.t10_wakeup              PASS       35145.00           0.19     186347.01  **
+                                                        ** test_dut.t11_shift               PASS       25255.00           0.13     196446.51  **
+                                                        ** test_dut.t12_hour_commands       PASS       27125.00           0.14     188365.38  **
+                                                        ** test_dut.t13_shadow_locks        PASS       32965.00           0.17     192130.74  **
+                                                        ** test_dut.t20_random_fast_a       PASS       60015.00           0.31     191072.71  **
+                                                        ** test_dut.t21_random_mixed_a      PASS       60015.00           0.31     192301.68  **
+                                                        ** test_dut.t22_random_fast_b       PASS       60025.00           0.32     188519.77  **
+                                                        ** test_dut.t23_random_mixed_b      PASS       60015.00           0.32     189409.92  **
+                                                        ****************************************************************************************
+                                                        ** TESTS=17 PASS=17 FAIL=0 SKIP=0             786945.02           4.14     190205.88  **
+                                                        ****************************************************************************************

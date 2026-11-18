@@ -1,0 +1,43 @@
+check.sh: gen_r6_opus (top module gen_rtc); stops at the first failing step
+[1] files and rules
+  ok: 1361 lines, 7 modules, ports ok, 194 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  4 warning(s) by type:
+    UNUSEDSIGNAL        4  e.g. L416: Bits of signal are not used: 't'[7:6]
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_rtc, 3311 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 8 runs x 20000 cycles in 22s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  194 single bugs simulated in 305s: 181 caught, 12 survived, 0 hang (counted as not caught), 1 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 20 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      19 /    0 /  10
+    compare_flip    25 /    0 /  10
+    const_change    25 /    3 /  10
+    delete_stmt     25 /    7 /  10
+    drop_not        25 /    1 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    1 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    delete_stmt   (7) L55 L282 L292 L956 L980 L1204 L1313
+    const_change  (3) L359 L529 L1360
+    drop_not      (1) L231
+    signal_swap   (1) L1360
+  lines with the most surviving bugs:
+    L1360   2 survived   wire unused_bits = &{1'b0, PADDR[31:16], PADDR[1:0], PWDATA[15]};
+    L359    1 survived   function [7:0] bcd_up;
+    L529    1 survived   wire [3:0] w_nu = w_mon[3:0];
+    L55     1 survived   state <= ST_LOCKED;
+    L282    1 survived   calpf    <= 1'b0;
+    L292    1 survived   cpcnt    <= 2'd0;
+    L956    1 survived   wkie_r   <= 1'b0;
+    L980    1 survived   isc   <= 1'b0;
+    L1204   1 survived   al_smsk <= 1'b0;
+    L1313   1 survived   rdata = 32'd0;
+  removed blocks that changed nothing: case_item (1) L1351
+RESULT: PASS (181 caught bugs, 110 bug tasks, 345s)

@@ -1,0 +1,32 @@
+grading 8 answers (0 already graded), 6 at a time
+  [1/8] gen_r7_fable#1       fails_golden score 0.00 partial 0.75  fails on the correct design: slots_bytes_crc_and_strong_pullup, reset_triplet_active_pullup_and_forc
+  [2/8] gen_r7_fable#2       graded       score 0.93 partial 0.93  caught 37/40
+  [3/8] gen_r7_fable#3       graded       score 0.90 partial 0.90  caught 36/40
+  [4/8] gen_r7_fable#4       fails_golden score 0.00 partial 0.78  fails on the correct design: reset_timeout_abort_and_pullups; AssertionError: assert (80 & 1) == 1
+  [5/8] gen_r7_fable#5       fails_golden score 0.00 partial 0.72  fails on the correct design: registers_and_interrupts, reset_timing_and_presence; AssertionError: as
+  [6/8] gen_r7_fable#6       fails_golden score 0.00 partial 0.85  fails on the correct design: byte_slots_crc_and_receive_fifo; AssertionError: assert 0 == 150
+  [7/8] gen_r7_fable#0       fails_golden score 0.00 partial 0.82  fails on the correct design: standard_slot_and_reset_timing; AssertionError: assert (80 & 1) == (293
+  [8/8] gen_r7_fable#7       fails_golden score 0.00 partial 0.90  fails on the correct design: fifo_stall_thresholds_and_strong_pullup; AssertionError: assert (0, 1) 
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      22.8% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    83.1% mean (tests that fail golden dropped, the rest still count)
+outcomes   fails_golden 6, graded 2
+cost       $0.6920 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r7_fable      22.8%   83.1%   FG/0.75 0.93/0.93 0.90/0.90 FG/0.78 FG/0.72 FG/0.85 FG/0.82 FG/0.90 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       11/12
+  compare_flip     5/8
+  const_change     2/4
+  delete_stmt      7/8
+  drop_not         10/10
+  invert_if        8/8
+  logic_flip       6/6
+  multi2           10/10
+  multi4           10/10
+  signal_swap      4/4
+

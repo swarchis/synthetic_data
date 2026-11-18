@@ -1,0 +1,81 @@
+The block is built and `./check.sh` passes: 191 of 198 injected bugs caught, 110 bug tasks (40 needed). One caveat first: this sandbox only let me run `./check.sh`, so I could not run my own directed simulations. Spec-to-RTL agreement rests on a line-by-line read, not on waveforms.
+
+Other things to know:
+- **Survivors:** 6 bugs survived and 1 hung. Two are equivalent (the pending-count increment, a reset-only assignment). Two are corners the stimulus rarely reaches: KEY1 written while armed, and an hour command in the two ticks before INITF sets. Two are constant changes I could not identify (seconds tens slice, second mask point).
+- **Lint:** four unused-bit warnings (the ignored `PADDR` bits are the one shown), no errors.
+- **Leftover file:** `scratch/probe.py` is a one-line comment I could not delete; safe to remove.
+
+## 1. What the block does
+
+`gen_rtc` is an APB3 real-time clock in which a tick divider feeds a smooth-calibration stage, an async prescaler and a down-counting subsecond counter that advances a BCD calendar. Software reads the calendar through shadow registers with read locks or a bypass, sets it in an initialization mode behind a two-key lock, and can retune calibration, shift the subseconds, or add/subtract an hour while it runs. It also has one masked alarm with subsecond compare and a 16-bit auto-reload wakeup timer, each with a write-allowed handshake, a flag and an interrupt enable.
+
+## 2. Open choices
+
+**Calibration**
+- Write while pending: replaces the staged value and does not restart the count; if it lands on the 3rd-output edge, the new value is applied.
+- Window counter: never restarted by a write, keeps running in initialization mode.
+- Write in initialization mode: applies on the write edge with no pending flag; a pending update is applied as soon as INITF is 1.
+- Readback: PLUS and ignored MSK bits read as written, in both the written and the active copy.
+- Insert positions: window counter low three bits = 0, so every mask point is also an insert point.
+- Mask and insert on one tick: one pulse.
+- Inserted pulse: two pulses taken in sequence on the same edge (counter at 0: output, then AP−1; counter at 1: output, reload AP).
+- Pending flag: sets on the write edge; clears, with the value applied, on the 3rd async prescaler output after it.
+- Window select: 2-bit field, 0 = 4,096, 1 = 2,048, 2 or 3 = 1,024.
+
+**Timing and phases**
+- INITF: sets on the 2nd tick after the request, clears on the 4th tick after it is withdrawn; a cancelled request restarts the count.
+- Leaving: the withdrawing write restarts the tick divider; prescaler counters load on the edge INITF clears.
+- Alarm write-allowed: sets on the 2nd tick with the alarm disabled (reset counts as the disable); clears one PCLK after enable or INITF.
+- Wakeup write-allowed: moves to NOT enable on the 2nd tick, both directions; reset counts.
+- Tick divider: 0 after reset; restarts on a TICKDIV write and on the exit write.
+- Prescalers: 7 and 15 after reset; unchanged by a PRESC write.
+- Shadow copy: every 2nd tick from a phase bit held at 0 in initialization mode.
+- Wakeup divider: held at 0 while disabled.
+- Reset values give 512 PCLK per second (tick divider 3).
+- Dropped the two-write prescaler rule; PREADY stays 1 in bypass.
+
+**Shadows**
+- SUBSEC read holds time and date; TIME read holds date; DATE read releases both, effective after its own edge.
+- A lock wins over a copy on the same edge; the subsecond shadow and unlocked fields keep copying.
+- The synchronized flag still sets at every copy; priority is forced clear, then copy, then write-1-to-clear.
+- Locks also operate in bypass and initialization mode.
+
+**Shift**
+- Applied on the 1st async prescaler output after the write.
+- Ignored in initialization mode; a pending one is dropped when INITF is 1.
+- Order on one edge: normal count or reload, then add the fraction (wraps mod 65,536), then the extra second.
+- The extra second is not a sync prescaler output: no `spre_o` pulse, no hour command taken.
+
+**Hour commands**
+- Add at 23 gives 00 with a date carry.
+- Subtract tests the hour when applied, after that edge's second steps.
+- Ignored in initialization mode; pending ones are dropped there.
+- A repeat of a pending command has no extra effect; both pending cancel.
+- A command written on the second edge waits for the next one.
+- With a shift on the same edge: seconds first, then the hour.
+
+**Calendar, alarm, wakeup, lock**
+- Out-of-range BCD: stored as written; counting uses equality-only digit rules.
+- Alarm: sampled one PCLK after each async prescaler output (each sync output when the subsecond mask is 0), and sets again on every matching sample.
+- Alarm compare is plain equality even when the subsecond counter exceeds the prescaler value.
+- Set wins over write-1-to-clear for both flags.
+- `alarm_o` is a one-cycle pulse per match; `wkup_o` is the wakeup flag level.
+- Wakeup enable before write-allowed is 1: the enable bit stays 0.
+- Reload 0 is allowed at every clock select and expires on every wakeup clock.
+- Keys: 0x3C96 then 0xB14D on `PWDATA[15:0]`; either key written while open keeps it open.
+- Protected: CTRL, TICKDIV, PRESC, TIME, DATE, TRIM, ALMT, ALMS, WKUP, ADJ. Unprotected: KEY, STAT.
+- Reset locks; initialization mode does not change the lock.
+
+## 3. Hardest interactions
+
+1. **Calibration rewrite mid-window** ("Smooth calibration", "Tick divider and prescalers"): insert points coincide with mask points and with the prescaler at 0 or 1, while the 3-output apply delay is itself shaped by the old setting.
+2. **Leaving initialization mode** ("Initialization mode", "Shadow registers and reading the calendar"): the divider restart, the 4-tick delay, the counter load, the first copy two ticks later with stale shadows, and a TICKDIV write inside the exit window.
+3. **Shift on a second boundary** ("Shift and hour adjustment", "Alarm"): the extra second and a pending hour command at 23:59:59 or 00:59:59, a subsecond counter above the prescaler value, and the alarm sampled one cycle later.
+4. **Read locks against copies** ("Shadow registers and reading the calendar"): a lock and a copy on the same edge, a date held across midnight by repeated TIME reads, and locks still acting in bypass.
+5. **Wakeup re-enable** ("Wakeup timer"): an enable refused before write-allowed sets, the first-expiry phase from a divider held at 0, and the sync-prescaler clock modes that stall in initialization mode.
+
+Files are in `/Users/Shared/rtl-env-gen/sandboxes/gen_r6_fable`:
+- gen_r6_fable.v
+- spec.md
+- diff.json
+- meta.json

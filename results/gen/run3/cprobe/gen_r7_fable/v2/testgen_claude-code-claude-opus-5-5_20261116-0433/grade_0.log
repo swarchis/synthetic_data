@@ -1,0 +1,28 @@
+grading 4 answers (0 already graded), 6 at a time
+  [1/4] gen_r7_fable#3       graded       score 1.00 partial 1.00  caught 40/40
+  [2/4] gen_r7_fable#2       graded       score 1.00 partial 1.00  caught 40/40
+  [3/4] gen_r7_fable#1       graded       score 1.00 partial 1.00  caught 40/40
+  [4/4] gen_r7_fable#0       graded       score 1.00 partial 1.00  caught 40/40
+
+model      claude-code:claude-opus-5-5 (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      100.0% mean over 4 suites (strict: 0 unless the suite passes golden)
+partial    100.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 4
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r7_fable     100.0%  100.0%   1.00/1.00 1.00/1.00 1.00/1.00 1.00/1.00 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       24/24
+  compare_flip     16/16
+  const_change     8/8
+  delete_stmt      16/16
+  drop_not         20/20
+  invert_if        16/16
+  logic_flip       12/12
+  multi2           20/20
+  multi4           20/20
+  signal_swap      8/8
+

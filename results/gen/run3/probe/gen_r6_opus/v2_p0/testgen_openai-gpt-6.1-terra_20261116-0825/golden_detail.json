@@ -1,0 +1,22 @@
+{
+ "gen_r6_opus#5": {
+  "grade_reason": "fails on the correct design: alarm_shift_and_shadow_locks; AssertionError: assert (10747935 & 65535) == 154",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "alarm_shift_and_shadow_locks",
+    "message": "AssertionError: assert (10747935 & 65535) == 154",
+    "line": 501,
+    "context": [
+     "  495 |     await b.wait_flag(1, 1)",
+     "  496 |     await b.write(0x0C, (31 << 16) | (7 << 8) | 63)",
+     "  497 |     await b.write(0x10, tm(12, 34, 56))",
+     "  498 |     await b.write(0, 2)",
+     "  499 |     await b.write(0x20, (123 << 16) | 1)",
+     "  500 |     await b.wait_flag(4, 0, 300)",
+     "  501 >     assert (await b.peek(0x3C) & 0xFFFF) == 154"
+    ]
+   }
+  ]
+ }
+}

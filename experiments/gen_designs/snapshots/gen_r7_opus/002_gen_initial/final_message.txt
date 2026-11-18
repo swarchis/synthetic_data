@@ -1,0 +1,45 @@
+All four files are written and `./check.sh` passes. The checker caught 189 of 200 injected bugs and kept 110 bug tasks, against the 40 required. Compile, lint and synthesis are clean, and the design matches itself under `diff.json` with no X or Z on any output.
+
+**Not tested:** Icarus and Verilator aren't on my shell path, so `check.sh` was my only simulator. I couldn't run directed tests of individual spec rules. I checked spec against RTL by reading both line by line, twice. The checker only proves the RTL is deterministic, not that it matches the spec. Before the block is used, I'd recommend a small directed cocotb smoke test (a reset, a write byte with strong pullup, a triplet, a block transfer).
+
+**Surviving bugs:** 9 of the 11 change nothing the pins or registers can show: reset values hidden by 2-state simulation, an unused FIFO port, a lint-only wire, and an address slice that truncates back to itself. The other 2 are narrow: TMO values of 128 or more, and DONE setting on an RX overrun when it is already set. I rebalanced `diff.json` twice to cover the RX-full stall and overrun paths, which earlier runs missed.
+
+## 1. What the block does
+`gen_onewire` is an APB3 1-Wire master that runs bus reset (with presence and short detect), single-bit, write-byte, read-byte, search-triplet and FIFO-based block-transfer commands at standard or overdrive speed. Each speed has its own tick divisor, and the block reports results through status bits and write-1-to-clear flags. Every decision is made on the bus level after a 2-flop synchronizer and a programmable glitch filter, counted against a prescaler that runs freely from the moment a command is accepted. Every slot is gated by a recovery wait with a stuck-low timeout. It also has active and strong pullup, a configuration register that only accepts complement-checked writes, a Dallas CRC-8, and abort.
+
+## 2. Open choices
+- **Filter:** the filtered level flips after the synchronized level has differed from it on FILT+1 consecutive edges (count ≥ FILT). FILT ranges 0–15 and resets to 3. A change on `ow_i` reaches the filtered level FILT+3 edges later.
+- **Recovery wait:** the bus is checked when the slot is due and on every later tick edge. The slot starts on a tick edge, never in between, and the prescaler is never restarted per slot.
+- **Timeout:** the command times out at check k when k ≥ TMO, with k counted in ticks from the due edge. TMO=0 times out at once if the line is low; TMO resets to 64.
+- **Last slot:** no wait afterwards; BUSY clears on the last slot's end edge.
+- **Lead-in:** a command's first action is on the first tick edge after it is accepted.
+- **Prescaler:** compare is ≥. A divisor write applies from the next cycle, even mid-slot, so lowering it below the running count ends the tick early.
+- **Writes while busy:**
+  - CMD and CFG are rejected and set REJ. A CMD write landing on the end edge of the running command is also rejected.
+  - DIV and LINE (filter length, TMO) apply at once. CRC writes apply and win over a same-edge update.
+  - BCNT is ignored without a flag. TXDATA, INTF, INTE and CTRL act as usual.
+  - Speed can therefore only change between commands.
+- **Strong pullup:**
+  - It applies to BIT and WRITE, turning on at the last slot's release.
+  - An armed bit stays armed through READ, TRIPLET and BLOCK, is cleared by an accepted RESET, and stays armed after a timeout.
+  - It ends on the next accepted command, a CFG write with SPU=0, abort, or reset.
+  - Drive is `ow_oe=1, ow_o=1, spu_o=1`.
+- **Active pullup:** `ow_oe=1, ow_o=1, spu_o=0` for 2 ticks after each release by the master itself, and never after another device's edge.
+- **Presence:** PRES=1 means a device is present. A short ends the reset early, at the short-check tick (488 standard / 293 overdrive).
+- **Single-bit command:** changes SBR only, never DIR or TSB.
+- **Block transfer:** a configuration bit (STALL) chooses the policy. STALL=1 waits and retries on every tick edge. STALL=0 ends with TXUR (TX empty) or RXOR (RX full); on RXOR the byte is discarded and BCNT is unchanged. A block with BCNT=0 is rejected.
+- **CRC:** covers WRITE (bits written) and READ and BLOCK (bits sampled), updated at each sample tick. Software clears or seeds it by writing the CRC register.
+- **Abort:** the bus is released on the abort write's access edge, and nothing the command would have done on that edge happens. The TX FIFO is emptied and the RX FIFO kept; the strong pullup ends and its arm bit clears; results are kept. ABRT sets only if a command was running, and DONE does not set.
+
+## 3. Hardest interactions
+1. **Filter delay vs. sample ticks** ("Input synchronizer and filter", "Slot timing", "Bus reset"). At overdrive with divisor 0, every reset reports a short. An overdrive read slot at divisor 0 reads 0 for FILT 1–3 but 1 otherwise. A written 0 can read back as 1 under a large filter.
+2. **Recovery-wait stretch on the tick grid** ("Recovery wait and timeout", "Timebase and divisors"). At small divisors, write-0 slots stretch by an amount quantized to ticks of the free-running prescaler. Byte length, strong-pullup rise, the DONE flag and IRQ all shift with it.
+3. **Timeout with ≥ compare and mid-wait writes** ("Recovery wait and timeout", "Strong pullup and active pullup"). A TMO or divisor write mid-wait changes when the timeout hits. The command then ends with TOUT+DONE, and the strong pullup never rises and stays armed.
+4. **Block-transfer byte boundary** ("Block transfer and FIFOs"). The store, the next take and the slot-due check all happen on one edge, with FIFO levels judged before that edge. A same-edge flush, retries only on tick edges, and FSTALL staying at 1 across a store-then-take all interact.
+5. **Flag and IRQ pipeline, and same-edge priority** ("Interrupts", "Abort", "Command start and end"). BUSY falls one edge before DONE sets, and IRQ follows one edge after that. Setting a flag wins over a same-edge write-1-to-clear. Abort cancels that edge's actions but not flags already in flight.
+
+Files are in `/Users/Shared/rtl-env-gen/sandboxes/gen_r7_opus`:
+- gen_r7_opus.v
+- spec.md
+- diff.json
+- meta.json

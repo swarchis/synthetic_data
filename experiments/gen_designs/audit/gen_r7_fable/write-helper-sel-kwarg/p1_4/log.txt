@@ -1,0 +1,35 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_interrupts_and_fifos (1/5)
+  1750.00ns INFO     cocotb.regression                  test_dut.registers_interrupts_and_fifos passed
+  1750.00ns INFO     cocotb.regression                  running test_dut.input_filter_and_forced_low (2/5)
+  9140.00ns INFO     cocotb.regression                  test_dut.input_filter_and_forced_low passed
+  9140.00ns INFO     cocotb.regression                  running test_dut.slots_crc_rx_and_block (3/5)
+ 36210.00ns INFO     cocotb.regression                  test_dut.slots_crc_rx_and_block passed
+ 36210.00ns INFO     cocotb.regression                  running test_dut.timeout_abort_stall_and_strong_pullup (4/5)
+ 36980.00ns INFO     cocotb.regression                  test_dut.timeout_abort_stall_and_strong_pullup passed
+ 36980.00ns INFO     cocotb.regression                  running test_dut.reset_timing_and_presence (5/5)
+ 62590.00ns INFO     cocotb.regression                  test_dut.reset_timing_and_presence passed
+ 62590.00ns INFO     cocotb.regression                  ********************************************************************************************************
+                                                        ** TEST                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************
+                                                        ** test_dut.registers_interrupts_and_fifos          PASS        1750.00           0.00     379523.84  **
+                                                        ** test_dut.input_filter_and_forced_low             PASS        7390.00           0.02     426469.18  **
+                                                        ** test_dut.slots_crc_rx_and_block                  PASS       27070.00           0.06     430235.70  **
+                                                        ** test_dut.timeout_abort_stall_and_strong_pullup   PASS         770.00           0.00     399792.32  **
+                                                        ** test_dut.reset_timing_and_presence               PASS       25610.00           0.06     408925.52  **
+                                                        ********************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                62590.00           0.15     417152.55  **
+                                                        ********************************************************************************************************

@@ -1,0 +1,72 @@
+All four files are written and `./check.sh` passes: **181 caught bugs** (40 needed), 110 bug tasks, self-check clean over 8 runs × 20,000 cycles. Lint has no errors and 4 warnings, all unused high bits of temporaries in the BCD functions.
+
+Of the 12 surviving bugs, 7 delete reset assignments that `init_writes` overwrite. The rest are mutants that change nothing (function-width constants, the default read value, the lint-only wire). One that touches real logic survives: a constant change in the month-units validity check (L529).
+
+**Caveat:** this sandbox blocks running Icarus or Python directly, so I couldn't run directed tests of my own. Agreement between RTL and spec rests on a line-by-line review of both (which found and fixed one spec error, about PRDATA during reset) and on the checker's self-check. Also, `gen_diff.py` is a leftover helper in the folder that I couldn't delete (`rm` is blocked). Nothing uses it; please remove it.
+
+## 1. What the block does
+`gen_rtc` is a single-clock RTC. A tick divider feeds smooth calibration (a 4,096/2,048/1,024-tick window with mask and insert points), then an async prescaler and a down-counting subsecond counter, which advances a BCD 24-hour calendar with weekday and leap years. Software reaches it through APB3: shadow registers with read locks and bypass, initialization mode with a 4-tick restart delay, two-key write protection, shift and hour commands. It also has one alarm with per-field and subsecond masks and a 17-bit auto-reload wakeup timer, with `apre_o`/`spre_o`/`alarm_o` pulses, `wkup_o` and `IRQ`.
+
+## 2. Open choices
+- **Calibration:**
+  - A write while CALPF = 1 (outside init mode) is ignored.
+  - The window counter is never restarted by writes and runs on every tick, including in init mode.
+  - A write in init mode applies on the write edge, clears CALPF and drops any pending setting.
+  - CALP reads back as written whatever ADIV is. CALM bits the window select ignores are stored and read as 0. Window codes 2 and 3 both mean 1,024.
+  - Insert points are window counter values with the low 3 bits 0, so every mask point is also an insert point.
+  - Mask and insert on the same tick give 1 pulse; insert alone gives 2, counted on one edge. Near the reload, the async count ends at 1 (from ADIV) or 0 (from ADIV − 1).
+- **Flag timing:**
+  - INITF sets on the 2nd tick edge after INIT is set.
+  - ALWF clears on the edge where ALE or INITF becomes 1, and sets on the 2nd tick edge after both are 0.
+  - WKWF clears on the first tick edge with WKE = 1, and sets on the 2nd tick edge after a disable.
+  - CALPF applies the new setting and clears on the 3rd apre edge after the write; that tick still uses the old setting.
+- **Phases:**
+  - Tick divider: reset 0; a DIVIDE write sets it to 0; leaving init mode doesn't touch it.
+  - Async count: reset 0; held in init mode; 0 on leaving init mode.
+  - Subsecond counter: reset 0x1F; SDIV on leaving init mode.
+  - Shadow copy phase: toggles on every tick from reset.
+  - Wakeup divider: 0 on enable, counts ticks only while enabled.
+  - Restart delay: 4 ticks, counting down in every mode.
+- **Locks:**
+  - A SUBSEC read locks time and date; a TIME read locks date; a DATE read releases both.
+  - The subsecond shadow and unlocked fields keep copying; SYNCF sets only on a copy with no field locked.
+  - A lock wins over a copy on the same edge, and a releasing read still blocks that edge's copy.
+  - Reads in bypass mode don't change the locks.
+  - No copies while INITF, SHPF or BYPASS is 1.
+- **Shift:**
+  - Due on the 2nd tick edge after the write; if that tick isn't a counting tick (init mode or restart delay), it is discarded.
+  - Writes in init mode are refused.
+  - Order on one edge: subsecond count step, then +FRAC (16-bit wrap); the prescaler's second, then the ADDSEC second, then the hour command.
+- **Hour commands:**
+  - ADD1H at hour 23 wraps to 00 and advances the date.
+  - SUB1H tests the hour when it applies, after that edge's second step.
+  - Both are ignored in init mode, but the rest of the MODE write still applies.
+  - A new command replaces a pending one; both bits set changes nothing.
+  - Entering init mode discards a pending command.
+  - A pending shift and a pending hour command are independent.
+- **Out-of-range BCD:** a TIME or DATE write with any invalid field is refused whole. The day is checked only against 01–31, so 30 Feb is accepted and rolls to 01 Mar.
+- **Alarm:**
+  - Compared once per check edge (an apre edge or an applied shift), in the following cycle; ALF sets one edge later.
+  - A subsecond count above SDIV is compared bitwise as it is.
+  - Set wins over write-1-to-clear (same for the wakeup flag).
+  - `alarm_o` is a one-cycle pulse per match; `wkup_o` is the WKF level.
+- **Wakeup:** an enable written while WKWF = 0 leaves WKE at 0. A reload of 0 at tick/2 is allowed and sets the flag every 2nd tick.
+- **Write protection:**
+  - Keys 0x96 then 0x2B, compared on PWDATA[7:0].
+  - Protected registers: MODE, DIVIDE, TIME, DATE, TRIM, NUDGE, ALMT, ALMD, ALMS, WKCFG. FLAGS and GUARD are not protected.
+  - Reset locks; init mode doesn't change the lock.
+  - Once unlocked, writing either key keeps it unlocked. I chose this so random traffic doesn't leave the block locked half the time.
+- **Other:** one DIVIDE write sets both prescalers (the two-write rule is dropped). PREADY is always 1. Reset values TDIV = 1, ADIV = 7, SDIV = 31 give 512 PCLK cycles per second.
+
+## 3. Hardest interactions
+1. **Calibration rewrite mid-window** (Smooth calibration). The pending setting waits 3 apre edges that the old setting is still shaping. The window counter isn't restarted, and a shorter window wraps the counter on the next tick if it is already past the new end.
+2. **Double pulses** (Tick divider and prescalers; Smooth calibration). With PLUS = 1, every mask point coincides with an insert point. Unmasked insert ticks add 2 pulses, which move `apre_o` depending on the async count, and nothing is inserted while ADIV < 3.
+3. **Shadow reads** (Shadow registers and reading the calendar). The interplay of read locks with a copy on the same edge, partial copies, SYNCF only on full copies, bypass reads leaving locks alone, and copies suppressed by SHPF.
+4. **Leaving init mode** (Initialization mode). Counting resumes after the 4-tick restart delay, the async count and subsecond counter reload, and SYNCF stays 0 until the next copy tick. A DIVIDE write resets the tick divider, which changes the delay's length, and ALWF re-arms 2 ticks after exit.
+5. **Shift and hour on one edge** (Shift and hour adjustment; Alarm). A shift due during the restart delay is silently discarded. ADDSEC plus a prescaler second plus a pending hour command can land on the same edge. A shifted subsecond count above SDIV lengthens the second and feeds subsecond-alarm compares with values normal counting never produces.
+
+Files are in `/Users/Shared/rtl-env-gen/sandboxes/gen_r6_opus`:
+- `gen_r6_opus.v`
+- `spec.md`
+- `diff.json`
+- `meta.json`

@@ -1,0 +1,22 @@
+{
+ "gen_r6_fable#2": {
+  "grade_reason": "fails on the correct design: rtc_reference_test; AssertionError: pre edge cycle 25 addr a500003c got 0201000f expected 0101000f",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "rtc_reference_test",
+    "message": "AssertionError: pre edge cycle 25 addr a500003c got 0201000f expected 0101000f | assert 33619983 == 16842767",
+    "line": 397,
+    "context": [
+     "  391 |         dut.PADDR.value = addr",
+     "  392 |         dut.PWDATA.value = data",
+     "  393 |         await Timer(1, unit=\"ns\")",
+     "  394 |         assert int(dut.PREADY.value) == 1",
+     "  395 |         expected = self.model.read(addr)",
+     "  396 |         actual = int(dut.PRDATA.value)",
+     "  397 >         assert actual == expected, ("
+    ]
+   }
+  ]
+ }
+}

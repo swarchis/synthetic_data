@@ -1,0 +1,48 @@
+Nothing changed: all eight failures are cases where the spec already states what the RTL does, so the spec and RTL are untouched. `./check.sh` passes (189 of 199 injected bugs caught, 110 bug tasks).
+
+Two limits on that verdict:
+- **No simulator:** I could not run one here, so each verdict comes from tracing the RTL against the spec by hand.
+- **Failures 2, 7 and 8:** the excerpts do not show the stimulus, so I could not confirm which rule each test missed. Those three are my least certain calls.
+
+## Final message (for the records)
+
+I did not have the earlier message's text, so this is rewritten from the spec and RTL rather than copied.
+
+**1. What the block does**
+
+`gen_onewire` is an APB 1-Wire bus master that runs bus reset, single-bit, write-byte, read-byte, triplet and block-transfer commands at standard or overdrive speed, each with its own tick divisor. Every decision about the wire is taken from a level that has passed a 2-flop synchronizer and a run-length filter, and each slot is gated by a recovery wait with a stuck-low timeout. It also has 4-entry TX and RX FIFOs, a Dallas CRC-8, strong and active pullup, a complement-checked configuration register, abort, and 13 write-1-to-clear interrupt flags.
+
+**2. Open choices**
+
+- **Filter:** the filtered level takes the synchronized level once it has differed for FILT + 1 consecutive edges. FILT is 0 to 15, reset 0. A change first present before edge t reaches the filtered level at edge t + 2 + FILT.
+- **Recovery wait:** the slot starts at once on the first edge where the filtered level is high, not at a tick boundary. The prescaler restarts at every slot start, wait start and RESET acceptance.
+- **Timeout:** the wait times out when wait tick j ends with j >= TMO, counted from the edge the slot was requested. TMO is 8 bits, reset 255.
+- **Last slot:** no wait; BUSY clears at the slot end edge whatever the wire level.
+- **Prescaler:** equality compare. A divisor write applies from the next edge's compare and does not change the count.
+- **Speed and writes while running:** CFG writes are rejected while busy (CFGREJ), so speed changes only between commands. Bus commands are rejected (CMDREJ), ABORT is accepted, and every other register write applies at its write edge.
+- **Strong pullup:** armed before RBYTE, RESET, TRIPLET or BLOCK, it stays armed. While on, `spu_o` = 1, `ow_oe` = 0, `ow_o` = 1.
+- **Active pullup:** `ow_oe` = 1, `ow_o` = 1 for one tick per slot, starting at the first tick end after release where the filtered level is high. None during a RESET.
+- **Presence and short:** PRES = 1 means a device answered. A short ends the reset early, at the short sample edge.
+- **Direction result:** unchanged by a single-bit command.
+- **Block transfer:** TX FIFO empty at a byte boundary stalls with no timeout (TXSTL flag). RX FIFO full discards the byte, sets RXOVF, and the transfer continues.
+- **CRC:** covers the sample of every slot of WBYTE, RBYTE and BLOCK. Only a write to the CRC register clears it.
+- **Abort:** the wire is released at the ABORT write edge. FIFOs, RSR, CRC, BLEN and result bits are kept. SPUON, CFG.SPU, BUSY, RCV and STALL clear. ABORTED sets one edge later if a command was running.
+
+**3. Five hardest interactions**
+
+1. The master sees its own reset pulldown through the synchronizer and filter at the short check, so an overdrive reset at a small DIVOD reports a short and ends early ("Input synchronizer and filter", "Bus reset with presence and short detect").
+2. Slot samples come from the filtered level, so at small divisors or longer FILT the master's own low pulse reaches the sample edge and reads 0 into RSR, SBR and the CRC ("Slot timing", "CRC").
+3. A wire still low at a slot end, or a filter delay longer than the write-0 recovery time, delays the next slot and everything after it; past TMO the command ends with TIMEOUT and no DONE ("Recovery wait and timeout").
+4. A divisor written below the running prescaler count stalls the tick until the 8-bit counter wraps, because the compare is equality ("Timebase and divisors").
+5. Block byte boundaries: stall and resume one edge after the push, RX overflow, and a BLEN write landing on the byte end edge ("Block transfer and FIFOs").
+
+## Per-failure verdicts
+
+1. **Spec clear, no change.** Overdrive reset at DIVOD = 0: the short sample is 3 edges after release, and the filtered level changes at release + 3 + FILT, so it is still 0 when judged. The reset reports a short and ends at the edge ending tick 292 (STATUS 0x50).
+2. **Spec clear, no change.** The spec fixes every cycle the pulldown is on, and the RTL matches it. The likeliest cause is a recovery wait the test did not model.
+3. **Spec clear, no change.** Same self-seen short as failure 1.
+4. **Spec clear, no change.** Same self-seen short as failure 1.
+5. **Spec clear, no change.** IEN takes PWDATA[12:0], so 0x123456A6 stores 0x16A6; the test masked 0xA6 instead of the written value.
+6. **Spec clear, no change.** Same self-seen short as failure 1.
+7. **Spec clear, no change.** PRDATA is combinational and the pop happens at the read edge, so the access cycle shows the popped byte and the next cycle shows the following byte, or 0. The result fits a test sampling after the read edge.
+8. **Spec clear, no change.** The next slot starts at the slot end edge only if the filtered level is high there; otherwise a recovery wait begins. The RTL follows that rule.

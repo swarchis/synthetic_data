@@ -1,0 +1,49 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_interrupts (1/8)
+   670.00ns WARNING  cocotb.regression                  test_dut.registers_and_interrupts failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 151, in registers_and_interrupts
+                                                            assert await peek(dut, IFLAG) == 0
+                                                        AssertionError: assert 1024 == 0
+   670.00ns INFO     cocotb.regression                  running test_dut.fifo_and_thresholds (2/8)
+   930.00ns INFO     cocotb.regression                  test_dut.fifo_and_thresholds passed
+   930.00ns INFO     cocotb.regression                  running test_dut.input_filter (3/8)
+  4080.00ns INFO     cocotb.regression                  test_dut.input_filter passed
+  4080.00ns INFO     cocotb.regression                  running test_dut.bit_timing_active_pullup_and_spu (4/8)
+  5400.00ns INFO     cocotb.regression                  test_dut.bit_timing_active_pullup_and_spu passed
+  5400.00ns INFO     cocotb.regression                  running test_dut.bytes_crc_and_rx_fifo (5/8)
+ 23120.00ns INFO     cocotb.regression                  test_dut.bytes_crc_and_rx_fifo passed
+ 23120.00ns INFO     cocotb.regression                  running test_dut.block_stall_and_transfer (6/8)
+ 29240.01ns INFO     cocotb.regression                  test_dut.block_stall_and_transfer passed
+ 29240.01ns INFO     cocotb.regression                  running test_dut.recovery_timeout_and_abort (7/8)
+ 29650.01ns INFO     cocotb.regression                  test_dut.recovery_timeout_and_abort passed
+ 29650.01ns INFO     cocotb.regression                  running test_dut.overdrive_reset_presence_and_short (8/8)
+ 45370.01ns INFO     cocotb.regression                  test_dut.overdrive_reset_presence_and_short passed
+ 45370.01ns INFO     cocotb.regression                  *****************************************************************************************************
+                                                        ** TEST                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************
+                                                        ** test_dut.registers_and_interrupts             FAIL         670.00           0.00     292592.39  **
+                                                        ** test_dut.fifo_and_thresholds                  PASS         260.00           0.00     236059.55  **
+                                                        ** test_dut.input_filter                         PASS        3150.00           0.01     258357.31  **
+                                                        ** test_dut.bit_timing_active_pullup_and_spu     PASS        1320.00           0.00     346528.64  **
+                                                        ** test_dut.bytes_crc_and_rx_fifo                PASS       17720.00           0.07     256607.98  **
+                                                        ** test_dut.block_stall_and_transfer             PASS        6120.00           0.02     322204.89  **
+                                                        ** test_dut.recovery_timeout_and_abort           PASS         410.00           0.00     327399.68  **
+                                                        ** test_dut.overdrive_reset_presence_and_short   PASS       15720.00           0.05     295707.35  **
+                                                        *****************************************************************************************************
+                                                        ** TESTS=8 PASS=7 FAIL=1 SKIP=0                             45370.01           0.17     273924.81  **
+                                                        *****************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

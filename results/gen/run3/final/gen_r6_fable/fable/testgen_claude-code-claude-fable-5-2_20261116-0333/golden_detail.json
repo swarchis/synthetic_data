@@ -1,0 +1,22 @@
+{
+ "gen_r6_fable#4": {
+  "grade_reason": "fails on the correct design: t08_alarm_fields",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "t08_alarm_fields",
+    "message": "ValueError: Int value (7141885123) out of range for assignment of 32-bit signal ('PWDATA')",
+    "line": 519,
+    "context": [
+     "  513 |             addr = SCAN[self.scan % len(SCAN)]",
+     "  514 |             self.scan += 1",
+     "  515 |         dut.PSEL.value = psel",
+     "  516 |         dut.PENABLE.value = pen",
+     "  517 |         dut.PWRITE.value = pwrite",
+     "  518 |         dut.PADDR.value = addr",
+     "  519 >         dut.PWDATA.value = data"
+    ]
+   }
+  ]
+ }
+}

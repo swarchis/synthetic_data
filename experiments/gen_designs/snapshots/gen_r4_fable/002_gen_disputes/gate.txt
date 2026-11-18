@@ -1,0 +1,48 @@
+check.sh: gen_r4_fable (top module gen_can); stops at the first failing step
+[1] files and rules
+  ok: 1386 lines, 6 modules, ports ok, 162 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  4 warning(s) by type:
+    UNUSEDSIGNAL        4  e.g. L1304: Bits of signal are not used: 'PADDR'[31:12,1:0]
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_can, 11166 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 5 runs x 30000 cycles in 31s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  162 single bugs simulated in 427s: 140 caught, 22 survived, 0 hang (counted as not caught), 0 did not compile
+  hidden-bug pool: 90 single + 30 multi = 120 bug tasks (need 40); also 18 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      18 /    1 /  10
+    compare_flip    18 /    2 /  10
+    const_change    18 /    6 /  10
+    delete_stmt     18 /    6 /  10
+    drop_not        18 /    0 /  10
+    invert_if       18 /    1 /  10
+    logic_flip      18 /    1 /  10
+    signal_swap     18 /    2 /  10
+    state_swap      18 /    3 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    const_change  (6) L34 L566 L608 L649 L1072 L1211
+    delete_stmt   (6) L34 L211 L607 L624 L645 L804
+    state_swap    (3) L500 L540 L717
+    compare_flip  (2) L432 L564
+    signal_swap   (2) L34 L637
+    arith_flip    (1) L416
+    invert_if     (1) L690
+    logic_flip    (1) L433
+  lines with the most surviving bugs:
+    L34     3 survived   meta_q <= 1'b1;
+    L416    1 survived   wire [2:0]  same_n   = (rx == last_bit) ? (same_cnt + 3'd1) : 3'd1;
+    L432    1 survived   wire in_arb_r = (pos <= 7'd13) | (rx_ide & (pos <= 7'd32));
+    L564    1 survived   wire recovered    = sp & (state == ST_INTEG) & busoff & rx &
+    L566    1 survived   wire go_busoff    = tec_inc8 & (tec >= 9'd248);
+    L608    1 survived   last_bit    <= 1'b1;
+    L649    1 survived   ack_pend    <= 1'b0;
+    L1072   1 survived   if (wr_amask) amask <= wdata[30:0];
+    L1211   1 survived   .ec_tec      (wdata[8:0]),
+    L211    1 survived   cnt       <= 5'd6;
+  removed blocks that changed nothing: case_item (1) L519
+RESULT: PASS (140 caught bugs, 120 bug tasks, 476s)

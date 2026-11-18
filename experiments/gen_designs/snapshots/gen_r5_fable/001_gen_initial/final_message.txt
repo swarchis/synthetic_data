@@ -1,0 +1,44 @@
+`gen_r5_fable.v`, `spec.md`, `diff.json` and `meta.json` are in the folder, and the final `./check.sh` run passes: 177 of 192 injected single bugs caught, 110 bug tasks (40 needed).
+
+Things to know before the record:
+
+- **How spec and RTL were compared.** I could only run `./check.sh` here, not a simulator directly. The slot and bit timing, serial bit order and padding, receive word assembly and hold rules were confirmed by temporary self-checking logic over the full random stimulus (84,000 cycles, no failures); that logic is removed again. The crossing delays, mask handshake, flush, soft reset and clock-loss rules were checked by reading the RTL against the spec, not by simulation.
+- **Survivors.** 14 mutants survive, plus one hang. Most are reset values that are never observed (FIFO memory, shift accumulator).
+- **Lint.** One Verilator warning remains: unused `PADDR` bits [31:12] and [1:0].
+- **Stimulus fields.** `examples/diff_format.md` does not document `frame_sync` or `clocked_random`. I found the accepted fields from driver tracebacks: `clock`, `frame_bits`, `offset`, `active`, `pulse`, `p_early`, `p_late`, `p_drop`, `p_glitch`.
+- **Stray file.** `scratch/probe.py` is a leftover of mine that I could not delete (`rm` is denied here); please remove it.
+- **Slot count.** TDM accepts 1 to 8 slots, a superset of the 2 to 8 asked for.
+- **I2S options.** In I2S format the polarity, delay and bit-order fields are ignored, so the appendix rules always hold.
+
+## 1. What the block does
+
+`gen_i2s` is an APB3 serial audio slave that transmits and receives I2S (two slots bounded by word-select edges) or TDM (1 to 8 counted slots) frames. Frame length, slot width, data width, data delay, frame-sync polarity and bit order are programmable, and each slot has transmit and receive enables that change only at frame boundaries. Words pass through two 8-entry dual-clock FIFOs, and the block reports underrun (mute word, slot-aligned resume), overrun, early, late and missing frame syncs and a stopped bit clock, with flushes, a soft reset and 11 interrupt sources.
+
+## 2. Domain crossings
+
+"bclk edge" means a rising edge at which the bit-clock domain is out of reset.
+
+| Crossing | Mechanism | Latency |
+|---|---|---|
+| `CTRL.EN` → ACT | 2 flops | ACT changes at the 2nd bclk edge after the write; the 3rd is the first to act on it |
+| TX push → transmitter | Gray pointer, 2 flops | usable by a slot load at the 3rd bclk edge after the push |
+| RX pop or flush → receiver | Gray pointer, 2 flops | freed space seen at the 3rd bclk edge |
+| TXMASK / RXMASK write | toggle handshake | captured at the 3rd bclk edge; in use at the next frame boundary strictly after that; BUSY clears at the 2nd PCLK edge after capture |
+| TX flush request | toggle handshake | executed at the 3rd bclk edge; TXFLP and TXLVL update at the 2nd PCLK edge after |
+| FMT, FRAME, MUTE | read directly | value at each bclk edge; FMT and FRAME are write-locked unless EN = 0 and ACT = 0 |
+| TX pop → TXLVL | Gray pointer, 2 flops | 2nd PCLK edge after the load edge |
+| RX commit → RXLVL / RXDATA | Gray pointer, 2 flops | 2nd PCLK edge after the commit edge |
+| Events (TXUNDER, RXOVER, FSEARLY, FSLATE, FSMISS, SOF) | toggle, 2 flops, change detect | RIS bit sets at the 3rd PCLK edge |
+| STATUS fields from the bit-clock domain | 2 flops per bit | readable from the 2nd PCLK edge |
+| `bclk_i` → clock-loss detector | 3 PCLK samples | activity is sample[t-2] ≠ sample[t-3]; lost when the counter equals TIMEOUT |
+| Reset of the bit-clock domain (`PRESETn` or soft reset) | asynchronous assert, 2-flop release | asserted at once with no clock; the 3rd bclk edge after release is the first that operates |
+
+A soft reset takes effect on the PCLK side one PCLK edge after its trigger. The minimum bit-clock half-period is 2 PCLK periods; behaviour below that is unspecified.
+
+## 3. Five hardest interactions
+
+1. **Data delay 0 transmit prediction against frame-sync errors** ("Transmit path", "Frame-sync tracking"). Slot 0 is loaded one edge before the expected start, so a late sync consumes a FIFO word that is never sent. A frame that starts early or after re-lock does not transmit at all, while receive still works in it.
+2. **Underrun hold combined with flush and mask activation** ("Transmit path" word selection, "Slot masks", "FIFOs and flush"). Only the held slot may take the next word. A flush leaves the hold alone but makes a load on its execution edge underrun. A newly activated transmit mask clears the hold before the slot-0 load on that same edge.
+3. **Mask handshake against the frame boundary** ("Slot masks", "Clock domains and crossings"). Capture is at the third bclk edge and activation only at a boundary strictly later, and the boundary differs by delay setting. Writes while BUSY are dropped, and the slot-0 load uses the pending mask at the boundary edge.
+4. **Early sync or glitch against the position counter** ("Frame-sync tracking", "Receive path", "Transmit path"). Every accepted start edge restarts the frame, so a glitch gives an early event, then the real sync is early again. Each restart reloads slot 0 with delay 1, and the bit due at an early edge is dropped with delay 1 but is bit 0 of the new frame with delay 0.
+5. **Bit-clock stop, clock-loss detection and soft reset** ("Bit clock stop and clock-loss detection", "Soft reset", "Reset"). The outputs freeze, possibly driving, and late or missing sync can never fire because they are counted in bclk edges. Handshakes stay busy and the format registers stay locked. With AUTORST the detector starts a soft reset that clears the outputs at once but holds the domain in reset until two bclk edges arrive, and bit-clock events not yet in RIS are dropped.

@@ -1,0 +1,132 @@
+{
+ "gen_r7_opus#3": {
+  "grade_reason": "fails on the correct design: test_registers",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_registers",
+    "message": "AssertionError: cyc 112: expect failed: CFG rejected keeps 0xf | cyc 114: expect failed: REJ after bad CFG | assert not ['cyc 112: expect failed: CFG rejected keeps 0xf', 'cyc 114: expect failed: REJ after bad CFG'] | +  where ['cyc 112: expect failed: CFG rejected keeps 0xf', 'cyc 114: expect failed: REJ after bad CFG'] = <test_dut.Env object at 0xffffa4125250>.errs",
+    "line": 683,
+    "context": [
+     "  677 |         await self.write(A_CMD, (op & 0xF) | ((data & 0xFF) << 8))",
+     "  678 |         await self.until(lambda: self.m.busy == 0, maxc, \"command end\")",
+     "  679 |         await self.idle(3)",
+     "  680 | ",
+     "  681 |     async def finish(self):",
+     "  682 |         await self.idle(6)",
+     "  683 >         assert not self.errs, \"\\n\".join(self.errs[:12])"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#2": {
+  "grade_reason": "fails on the correct design: test_sample_point_exact, test_recovery_timeout",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_sample_point_exact",
+    "message": "AssertionError: std sample with pulse offset 4 | assert 1 == 0 | +  where 1 = sbit(15258, 3) | +    where sbit = <test_dut.TB object at 0xffff7e123dd0>.sbit",
+    "line": 892,
+    "context": [
+     "  886 |     for off, exp in ((3, 1), (4, 0), (5, 1), (4, 0)):",
+     "  887 |         A = await tb.cmd(OP_BIT, 1)",
+     "  888 |         X = A + 1 + 15",
+     "  889 |         tb.ow_fn = lambda c, X=X, off=off: 0 if c == X - off else 1",
+     "  890 |         await tb.wait_past(A + 80)",
+     "  891 |         assert tb.sbit(X - 1, B_SBR) == sbr",
+     "  892 >         assert tb.sbit(X, B_SBR) == exp, f\"std sample with pulse offset {off}\""
+    ]
+   },
+   {
+    "test": "test_recovery_timeout",
+    "message": "AssertionError: read recovery: cycle 15779 (lo+104) drive (oe,o,spu)=(0, 0, 0) expected P=(1, 0, 0) | assert (0, 0, 0) == (1, 0, 0)",
+    "line": 313,
+    "context": [
+     "  307 |             for (x, d) in ev:",
+     "  308 |                 if x <= e:",
+     "  309 |                     cur = d",
+     "  310 |                 else:",
+     "  311 |                     break",
+     "  312 |             got = self.drv(e)",
+     "  313 >             assert got == DRV[cur], ("
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#7": {
+  "grade_reason": "fails on the correct design: test_register_rw, test_fifo_flags, test_reset_cmd, test_strong_pullup, test_timeout_and_recovery",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_register_rw",
+    "message": "KeyError: 114",
+    "line": 272,
+    "context": [
+     "  266 |         return (self.st(e) >> 8) & 7",
+     "  267 | ",
+     "  268 |     def rxlvl(self, e):",
+     "  269 |         return (self.st(e) >> 12) & 7",
+     "  270 | ",
+     "  271 |     def irq(self, e):",
+     "  272 >         return self.trace[e][1]"
+    ]
+   },
+   {
+    "test": "test_fifo_flags",
+    "message": "KeyError: 15",
+    "line": 258,
+    "context": [
+     "  252 |             st = self.trace[self.edge][2]",
+     "  253 |             if st is not None and st >= 0 and (st & 1) == 0:",
+     "  254 |                 return self.edge",
+     "  255 |         assert False, \"timeout waiting for the command to end\"",
+     "  256 | ",
+     "  257 |     def st(self, e):",
+     "  258 >         v = self.trace[e][2]"
+    ]
+   },
+   {
+    "test": "test_reset_cmd",
+    "message": "KeyError: 2525",
+    "line": 258,
+    "context": [
+     "  252 |             st = self.trace[self.edge][2]",
+     "  253 |             if st is not None and st >= 0 and (st & 1) == 0:",
+     "  254 |                 return self.edge",
+     "  255 |         assert False, \"timeout waiting for the command to end\"",
+     "  256 | ",
+     "  257 |     def st(self, e):",
+     "  258 >         v = self.trace[e][2]"
+    ]
+   },
+   {
+    "test": "test_strong_pullup",
+    "message": "AssertionError: no valid STATUS sample at edge 116 | assert (None is not None)",
+    "line": 259,
+    "context": [
+     "  253 |             if st is not None and st >= 0 and (st & 1) == 0:",
+     "  254 |                 return self.edge",
+     "  255 |         assert False, \"timeout waiting for the command to end\"",
+     "  256 | ",
+     "  257 |     def st(self, e):",
+     "  258 |         v = self.trace[e][2]",
+     "  259 >         assert v is not None and v >= 0, f\"no valid STATUS sample at edge {e}\""
+    ]
+   },
+   {
+    "test": "test_timeout_and_recovery",
+    "message": "AssertionError: no valid STATUS sample at edge 56 | assert (None is not None)",
+    "line": 259,
+    "context": [
+     "  253 |             if st is not None and st >= 0 and (st & 1) == 0:",
+     "  254 |                 return self.edge",
+     "  255 |         assert False, \"timeout waiting for the command to end\"",
+     "  256 | ",
+     "  257 |     def st(self, e):",
+     "  258 |         v = self.trace[e][2]",
+     "  259 >         assert v is not None and v >= 0, f\"no valid STATUS sample at edge {e}\""
+    ]
+   }
+  ]
+ }
+}

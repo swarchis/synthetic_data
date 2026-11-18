@@ -1,0 +1,50 @@
+{
+ "gen_r6_fable#7": {
+  "grade_reason": "fails on the correct design: test_reset_and_protection, test_default_run_and_async_reset, test_wakeup",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "test_reset_and_protection",
+    "message": "AssertionError: PRDATA mismatch (scan) cycle 0 addr 0x3c: got 0x107000f exp 0x7000f | assert 17235983 == 458767",
+    "line": 575,
+    "context": [
+     "  569 |         self.cur_addr = 0",
+     "  570 |         return self",
+     "  571 | ",
+     "  572 |     def chk_prdata(self, addr, tag):",
+     "  573 |         got = int(self.dut.PRDATA.value)",
+     "  574 |         exp = self.m.read(addr)",
+     "  575 >         assert got == exp, (\"PRDATA mismatch (\" + tag + \") cycle \" + str(self.ncyc) + \" addr \""
+    ]
+   },
+   {
+    "test": "test_default_run_and_async_reset",
+    "message": "AssertionError: PRDATA mismatch (scan) cycle 0 addr 0x3c: got 0x107000f exp 0x7000f | assert 17235983 == 458767",
+    "line": 575,
+    "context": [
+     "  569 |         self.cur_addr = 0",
+     "  570 |         return self",
+     "  571 | ",
+     "  572 |     def chk_prdata(self, addr, tag):",
+     "  573 |         got = int(self.dut.PRDATA.value)",
+     "  574 |         exp = self.m.read(addr)",
+     "  575 >         assert got == exp, (\"PRDATA mismatch (\" + tag + \") cycle \" + str(self.ncyc) + \" addr \""
+    ]
+   },
+   {
+    "test": "test_wakeup",
+    "message": "AssertionError: timeout waiting for WKWF=1 | assert 40 < 40",
+    "line": 651,
+    "context": [
+     "  645 |         await self.write(A_KEY, K1)",
+     "  646 |         await self.write(A_KEY, K2)",
+     "  647 | ",
+     "  648 |     async def wait_until(self, pred, maxc, what):",
+     "  649 |         n = 0",
+     "  650 |         while not pred(self.m):",
+     "  651 >             assert n < maxc, \"timeout waiting for \" + what"
+    ]
+   }
+  ]
+ }
+}

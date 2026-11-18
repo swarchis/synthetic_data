@@ -1,0 +1,21 @@
+{
+  "name": "gen_r7_fable",
+  "description": "gen_onewire: 1-Wire bus master with APB interface. Standard and overdrive speed with separate tick divisors, bus reset with presence and short detect, single-bit / write-byte / read-byte / triplet / block-transfer commands, 4-entry TX and RX FIFOs, 2-flop synchronizer and programmable run-length glitch filter on the bus input, recovery wait with stuck-low timeout, strong and active pullup, complement-protected configuration register, Dallas CRC-8, abort, 13 interrupt flags",
+  "source": "Original design written from scratch for this environment (no third-party RTL)",
+  "license": "Original work, no third-party code",
+  "created": "2026-11-16",
+  "kind": "multi_module",
+  "top": "gen_onewire",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

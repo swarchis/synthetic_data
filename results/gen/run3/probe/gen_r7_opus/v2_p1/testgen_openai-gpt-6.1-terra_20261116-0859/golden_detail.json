@@ -1,0 +1,116 @@
+{
+ "gen_r7_opus#1": {
+  "grade_reason": "fails on the correct design: reset_presence_short_and_pullup",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_presence_short_and_pullup",
+    "message": "AssertionError: assert True == ('none' == 'short') | +  where True = bool((68 & 4))",
+    "line": 366,
+    "context": [
+     "  360 |                 elif tick < g + h + 2:",
+     "  361 |                     expected = (1, 1)",
+     "  362 |                 else:",
+     "  363 |                     expected = (0, 0)",
+     "  364 |                 assert (oe, out) == expected, (od, mode, tick, oe, out, expected)",
+     "  365 |                 if tick == short_tick:",
+     "  366 >                     assert bool(status & 4) == (mode == \"short\")"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#3": {
+  "grade_reason": "fails on the correct design: registers_and_interrupts",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_interrupts",
+    "message": "AssertionError: assert (2048 & 128)",
+    "line": 121,
+    "context": [
+     "  115 | ",
+     "  116 |     for value in range(16):",
+     "  117 |         await b.cfg(value)",
+     "  118 |         assert await b.peek(0x04) == value",
+     "  119 |         await b.write(0x04, value)",
+     "  120 |         assert await b.peek(0x04) == value",
+     "  121 >         assert (await b.peek(0x14)) & 0x80"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#2": {
+  "grade_reason": "fails on the correct design: registers_and_interrupts",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_interrupts",
+    "message": "AssertionError: assert 2560 == 2048",
+    "line": 110,
+    "context": [
+     "  104 |         0x00: 0, 0x04: 0, 0x08: 0x1863, 0x0C: 0x4003,",
+     "  105 |         0x10: 0x40, 0x18: 0, 0x1C: 0, 0x20: 0,",
+     "  106 |         0x24: 0, 0x28: 0, 0x2C: 0, 0x30: 0,",
+     "  107 |     }",
+     "  108 |     for addr in expected:",
+     "  109 |         assert await b.read(addr) == expected[addr]",
+     "  110 >     assert await b.read(0x14) == 0x800"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#6": {
+  "grade_reason": "fails on the correct design: write_slot_timing_crc_and_pullups, reset_timing_presence_and_short; AssertionError: assert (68 & 1)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "write_slot_timing_crc_and_pullups",
+    "message": "AssertionError: assert 64 == 128",
+    "line": 268,
+    "context": [
+     "  262 |                     if tick == sample:",
+     "  263 |                         expected = crc_bit(crc, (data >> slot) & 1)",
+     "  264 |                 else:",
+     "  265 |                     expected = rdata",
+     "  266 |                     if tick == sample:",
+     "  267 |                         expected = (rdata >> 1) | (((data >> slot) & 1) << 7)",
+     "  268 >                 assert value == expected"
+    ]
+   },
+   {
+    "test": "reset_timing_presence_and_short",
+    "message": "AssertionError: assert (68 & 1)",
+    "line": 389,
+    "context": [
+     "  383 |                 drive = (0, 0, 0)",
+     "  384 |             assert (int(dut.ow_oe.value), int(dut.ow_o.value),",
+     "  385 |                     int(dut.spu_o.value)) == drive",
+     "  386 | ",
+     "  387 |             if status is not None:",
+     "  388 |                 if tick < last:",
+     "  389 >                     assert status & 1"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#5": {
+  "grade_reason": "fails on the correct design: reset_presence_and_short; AssertionError: assert False == (293 < 484)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_presence_and_short",
+    "message": "AssertionError: assert False == (293 < 484) | +  where False = bool((68 & 1))",
+    "line": 440,
+    "context": [
+     "  434 |                 expected = (1, 0, 0)",
+     "  435 |             elif g + h <= tick < g + h + 2:",
+     "  436 |                 expected = (1, 1, 0)",
+     "  437 |             else:",
+     "  438 |                 expected = (0, 0, 0)",
+     "  439 |             assert drive(dut) == expected, (od, tick, drive(dut), expected)",
+     "  440 >             assert bool(status & 1) == (tick < end)"
+    ]
+   }
+  ]
+ }
+}

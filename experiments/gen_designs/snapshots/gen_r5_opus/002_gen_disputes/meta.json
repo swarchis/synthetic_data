@@ -1,0 +1,21 @@
+{
+  "name": "gen_r5_opus",
+  "description": "Clock-slave serial audio port (I2S and TDM) with APB3 interface: external bit clock and frame sync, programmable frame/slot/data width, data delay, frame-sync polarity and shape, MSB/LSB first, per-slot TX/RX masks with a frame-boundary handshake, 8-entry dual-clock TX and RX FIFOs, slot-aligned underrun/overrun recovery, early/late/missing frame-sync detection with flywheel and re-qualification, PCLK-timed bit-clock-loss detector, soft reset and FIFO flush through reset bridges, FIFO watermarks and interrupts",
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "created": "2026-11-15",
+  "kind": "multi_module",
+  "top": "gen_i2s",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

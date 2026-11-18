@@ -1,0 +1,196 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/23)
+   595.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+   595.00ns INFO     cocotb.regression                  running test_dut.test_async_reset (2/23)
+  1940.00ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+  1940.00ns INFO     cocotb.regression                  running test_dut.test_register_rw (3/23)
+  3765.00ns INFO     cocotb.regression                  test_dut.test_register_rw passed
+  3765.00ns INFO     cocotb.regression                  running test_dut.test_cfg_writes (4/23)
+  5640.00ns INFO     cocotb.regression                  test_dut.test_cfg_writes passed
+  5640.00ns INFO     cocotb.regression                  running test_dut.test_cmd_accept_reject (5/23)
+ 13885.00ns INFO     cocotb.regression                  test_dut.test_cmd_accept_reject passed
+ 13885.00ns INFO     cocotb.regression                  running test_dut.test_bit_slots (6/23)
+ 38920.00ns INFO     cocotb.regression                  test_dut.test_bit_slots passed
+ 38920.00ns INFO     cocotb.regression                  running test_dut.test_write_cmd (7/23)
+ 73465.01ns INFO     cocotb.regression                  test_dut.test_write_cmd passed
+ 73465.01ns INFO     cocotb.regression                  running test_dut.test_read_cmd (8/23)
+ 85370.01ns INFO     cocotb.regression                  test_dut.test_read_cmd passed
+ 85370.01ns INFO     cocotb.regression                  running test_dut.test_triplet (9/23)
+108705.01ns INFO     cocotb.regression                  test_dut.test_triplet passed
+108705.01ns INFO     cocotb.regression                  running test_dut.test_bus_reset (10/23)
+149650.01ns INFO     cocotb.regression                  test_dut.test_bus_reset passed
+149650.01ns INFO     cocotb.regression                  running test_dut.test_sample_point_exact (11/23)
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+-2 ow_i=1 PADDR=0x0 STATUS=0x0 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+-1 ow_i=1 PADDR=0x0 STATUS=0x0 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+0 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+1 ow_i=1 PADDR=0x10 STATUS=0x41 oe=1 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+2 ow_i=1 PADDR=0x10 STATUS=0x41 oe=1 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+3 ow_i=1 PADDR=0x10 STATUS=0x41 oe=1 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+4 ow_i=1 PADDR=0x10 STATUS=0x1 oe=1 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+5 ow_i=1 PADDR=0x10 STATUS=0x1 oe=1 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+6 ow_i=1 PADDR=0x10 STATUS=0x1 oe=1 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+7 ow_i=1 PADDR=0x10 STATUS=0x1 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+8 ow_i=1 PADDR=0x10 STATUS=0x1 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+9 ow_i=1 PADDR=0x10 STATUS=0x1 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+10 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+11 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+12 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+13 ow_i=0 PADDR=0x10 STATUS=0x41 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+14 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+15 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+16 ow_i=1 PADDR=0x10 STATUS=0x9 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+17 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+18 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 cycle A+19 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+150685.01ns INFO     cocotb.gen_onewire                 DBG off=3 A=14987 now=150685
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+-2 ow_i=1 PADDR=0x0 STATUS=0x102 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+-1 ow_i=1 PADDR=0x0 STATUS=0x102 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+0 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+1 ow_i=1 PADDR=0x10 STATUS=0x49 oe=1 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+2 ow_i=1 PADDR=0x10 STATUS=0x49 oe=1 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+3 ow_i=1 PADDR=0x10 STATUS=0x49 oe=1 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+4 ow_i=1 PADDR=0x10 STATUS=0x9 oe=1 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+5 ow_i=1 PADDR=0x10 STATUS=0x9 oe=1 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+6 ow_i=1 PADDR=0x10 STATUS=0x9 oe=1 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+7 ow_i=1 PADDR=0x10 STATUS=0x9 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+8 ow_i=1 PADDR=0x10 STATUS=0x9 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+9 ow_i=1 PADDR=0x10 STATUS=0x9 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+10 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+11 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+12 ow_i=0 PADDR=0x10 STATUS=0x49 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+13 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+14 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+15 ow_i=1 PADDR=0x10 STATUS=0x9 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+16 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+17 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+18 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+19 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+151525.01ns INFO     cocotb.gen_onewire                 DBG off=4 A=15071 now=151525
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+-2 ow_i=1 PADDR=0x0 STATUS=0x102 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+-1 ow_i=1 PADDR=0x0 STATUS=0x102 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+0 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+1 ow_i=1 PADDR=0x10 STATUS=0x41 oe=1 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+2 ow_i=1 PADDR=0x10 STATUS=0x41 oe=1 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+3 ow_i=1 PADDR=0x10 STATUS=0x41 oe=1 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+4 ow_i=1 PADDR=0x10 STATUS=0x1 oe=1 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+5 ow_i=1 PADDR=0x10 STATUS=0x1 oe=1 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+6 ow_i=1 PADDR=0x10 STATUS=0x1 oe=1 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+7 ow_i=1 PADDR=0x10 STATUS=0x1 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+8 ow_i=1 PADDR=0x10 STATUS=0x1 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+9 ow_i=1 PADDR=0x10 STATUS=0x1 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+10 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+11 ow_i=0 PADDR=0x10 STATUS=0x41 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+12 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+13 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+14 ow_i=1 PADDR=0x10 STATUS=0x1 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+15 ow_i=1 PADDR=0x10 STATUS=0x41 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+16 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+17 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+18 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 cycle A+19 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+152365.01ns INFO     cocotb.gen_onewire                 DBG off=5 A=15155 now=152365
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+-2 ow_i=1 PADDR=0x0 STATUS=0x102 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+-1 ow_i=1 PADDR=0x0 STATUS=0x102 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+0 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+1 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+2 ow_i=1 PADDR=0x10 STATUS=0x49 oe=1 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+3 ow_i=1 PADDR=0x10 STATUS=0x49 oe=1 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+4 ow_i=1 PADDR=0x10 STATUS=0x49 oe=1 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+5 ow_i=1 PADDR=0x10 STATUS=0x9 oe=1 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+6 ow_i=1 PADDR=0x10 STATUS=0x9 oe=1 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+7 ow_i=1 PADDR=0x10 STATUS=0x9 oe=1 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+8 ow_i=1 PADDR=0x10 STATUS=0x9 oe=1 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+9 ow_i=1 PADDR=0x10 STATUS=0x9 oe=1 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+10 ow_i=1 PADDR=0x10 STATUS=0x9 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+11 ow_i=1 PADDR=0x10 STATUS=0x9 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+12 ow_i=0 PADDR=0x10 STATUS=0x9 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+13 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+14 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+15 ow_i=1 PADDR=0x10 STATUS=0x9 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+16 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+17 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+18 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 cycle A+19 ow_i=1 PADDR=0x10 STATUS=0x49 oe=0 o=0
+153235.01ns INFO     cocotb.gen_onewire                 DBG off=4 A=15242 now=153235
+153235.01ns WARNING  cocotb.regression                  test_dut.test_sample_point_exact failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 896, in test_sample_point_exact
+                                                            assert tb.sbit(X, B_SBR) == exp, f"std sample with pulse offset {off}"
+                                                        AssertionError: std sample with pulse offset 4
+                                                        assert 1 == 0
+                                                         +  where 1 = sbit(15258, 3)
+                                                         +    where sbit = <test_dut.TB object at 0xffffad6e3b00>.sbit
+153235.01ns INFO     cocotb.regression                  running test_dut.test_recovery_timeout (12/23)
+162750.01ns WARNING  cocotb.regression                  test_dut.test_recovery_timeout failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 992, in test_recovery_timeout
+                                                            tb.check_drive(ev0 + ev1, A, E + 3, tag="read recovery")
+                                                          File "/w/test_dut.py", line 313, in check_drive
+                                                            assert got == DRV[cur], (
+                                                        AssertionError: read recovery: cycle 15779 (lo+104) drive (oe,o,spu)=(0, 0, 0) expected P=(1, 0, 0)
+                                                        assert (0, 0, 0) == (1, 0, 0)
+162750.01ns INFO     cocotb.regression                  running test_dut.test_block_basic (13/23)
+180595.01ns INFO     cocotb.regression                  test_dut.test_block_basic passed
+180595.01ns INFO     cocotb.regression                  running test_dut.test_block_txur (14/23)
+186840.01ns INFO     cocotb.regression                  test_dut.test_block_txur passed
+186840.01ns INFO     cocotb.regression                  running test_dut.test_block_stall_tx (15/23)
+209915.01ns INFO     cocotb.regression                  test_dut.test_block_stall_tx passed
+209915.01ns INFO     cocotb.regression                  running test_dut.test_block_rx_full (16/23)
+244910.02ns INFO     cocotb.regression                  test_dut.test_block_rx_full passed
+244910.02ns INFO     cocotb.regression                  running test_dut.test_strong_pullup (17/23)
+262035.02ns INFO     cocotb.regression                  test_dut.test_strong_pullup passed
+262035.02ns INFO     cocotb.regression                  running test_dut.test_abort (18/23)
+276040.02ns INFO     cocotb.regression                  test_dut.test_abort passed
+276040.02ns INFO     cocotb.regression                  running test_dut.test_overdrive (19/23)
+297575.02ns INFO     cocotb.regression                  test_dut.test_overdrive passed
+297575.02ns INFO     cocotb.regression                  running test_dut.test_div_change (20/23)
+302450.02ns INFO     cocotb.regression                  test_dut.test_div_change passed
+302450.02ns INFO     cocotb.regression                  running test_dut.test_default_divisor (21/23)
+373665.02ns INFO     cocotb.regression                  test_dut.test_default_divisor passed
+373665.02ns INFO     cocotb.regression                  running test_dut.test_filter (22/23)
+396400.02ns INFO     cocotb.regression                  test_dut.test_filter passed
+396400.02ns INFO     cocotb.regression                  running test_dut.test_irq_flags (23/23)
+397415.02ns INFO     cocotb.regression                  test_dut.test_irq_flags passed
+397415.02ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** test_dut.test_reset_values         PASS         595.00           0.00     275840.71  **
+                                                        ** test_dut.test_async_reset          PASS        1345.00           0.00     361005.21  **
+                                                        ** test_dut.test_register_rw          PASS        1825.00           0.01     335126.24  **
+                                                        ** test_dut.test_cfg_writes           PASS        1875.00           0.01     339507.30  **
+                                                        ** test_dut.test_cmd_accept_reject    PASS        8245.00           0.02     376892.75  **
+                                                        ** test_dut.test_bit_slots            PASS       25035.00           0.07     381917.10  **
+                                                        ** test_dut.test_write_cmd            PASS       34545.00           0.09     374376.00  **
+                                                        ** test_dut.test_read_cmd             PASS       11905.00           0.03     377865.53  **
+                                                        ** test_dut.test_triplet              PASS       23335.00           0.06     375522.00  **
+                                                        ** test_dut.test_bus_reset            PASS       40945.00           0.11     379647.66  **
+                                                        ** test_dut.test_sample_point_exact   FAIL        3585.00           0.01     319907.20  **
+                                                        ** test_dut.test_recovery_timeout     FAIL        9515.00           0.03     368939.66  **
+                                                        ** test_dut.test_block_basic          PASS       17845.00           0.05     365172.69  **
+                                                        ** test_dut.test_block_txur           PASS        6245.00           0.02     370087.78  **
+                                                        ** test_dut.test_block_stall_tx       PASS       23075.00           0.06     370154.01  **
+                                                        ** test_dut.test_block_rx_full        PASS       34995.00           0.09     378929.76  **
+                                                        ** test_dut.test_strong_pullup        PASS       17125.00           0.05     374955.86  **
+                                                        ** test_dut.test_abort                PASS       14005.00           0.04     377583.59  **
+                                                        ** test_dut.test_overdrive            PASS       21535.00           0.06     369972.42  **
+                                                        ** test_dut.test_div_change           PASS        4875.00           0.01     380210.85  **
+                                                        ** test_dut.test_default_divisor      PASS       71215.00           0.17     411495.46  **
+                                                        ** test_dut.test_filter               PASS       22735.00           0.06     401173.43  **
+                                                        ** test_dut.test_irq_flags            PASS        1015.00           0.00     332868.74  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=23 PASS=21 FAIL=2 SKIP=0               397415.02           1.05     379961.58  **
+                                                        ******************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2

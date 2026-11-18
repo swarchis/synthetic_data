@@ -1,0 +1,33 @@
+grading 8 answers (0 already graded), 6 at a time
+  [1/8] gen_r6_fable#1       graded       score 1.00 partial 1.00  caught 40/40
+  [2/8] gen_r6_fable#3       graded       score 0.97 partial 0.97  caught 39/40
+  [3/8] gen_r6_fable#4       fails_golden score 0.00 partial 1.00  fails on the correct design: t08_alarm_fields
+  [4/8] gen_r6_fable#2       graded       score 1.00 partial 1.00  caught 40/40
+  [5/8] gen_r6_fable#7       graded       score 1.00 partial 1.00  caught 40/40
+  [6/8] gen_r6_fable#5       graded       score 1.00 partial 1.00  caught 40/40
+  [7/8] gen_r6_fable#6       graded       score 1.00 partial 1.00  caught 40/40
+  [8/8] gen_r6_fable#0       graded       score 0.97 partial 0.97  caught 39/40
+
+model      claude-code:claude-fable-5-2 (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      86.9% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    99.4% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 7, fails_golden 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r6_fable      86.9%   99.4%   1.00/1.00 0.97/0.97 FG/1.00 1.00/1.00 1.00/1.00 1.00/1.00 1.00/1.00 0.97/0.97 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       42/42
+  compare_flip     7/7
+  const_change     12/14
+  delete_stmt      21/21
+  drop_not         28/28
+  invert_if        42/42
+  logic_flip       28/28
+  multi2           28/28
+  multi3           35/35
+  multi4           14/14
+  signal_swap      21/21
+

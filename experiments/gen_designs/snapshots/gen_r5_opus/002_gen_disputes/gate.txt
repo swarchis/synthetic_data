@@ -1,0 +1,42 @@
+check.sh: gen_r5_opus (top module gen_i2s); stops at the first failing step
+[1] files and rules
+  ok: 1051 lines, 5 modules, ports ok, 189 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  1 warning(s) by type:
+    UNUSEDSIGNAL        1  e.g. L632: Bits of signal are not used: 'PADDR'[31:12,1:0]
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_i2s, 6219 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 6 runs x 40000 cycles in 30s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  189 single bugs simulated in 476s: 177 caught, 11 survived, 0 hang (counted as not caught), 1 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 20 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      14 /    0 /  10
+    compare_flip    25 /    2 /  10
+    const_change    25 /    4 /  10
+    delete_stmt     25 /    4 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    1 /  10
+    signal_swap     25 /    0 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    const_change  (4) L334 L521 L559 L570
+    delete_stmt   (4) L564 L571 L823 L849
+    compare_flip  (2) L334 L337
+    logic_flip    (1) L361
+  lines with the most surviving bugs:
+    L334    2 survived   wire [7:0] lm1   = (f_flen < 8'd7) ? 8'd7 : f_flen;
+    L337    1 survived   wire [4:0] dm1   = (tdm && (f_dataw > f_slotw)) ? f_slotw : f_dataw;
+    L521    1 survived   txw     <= 32'd0;
+    L559    1 survived   f_tdm   <= 1'b0;
+    L570    1 survived   f_mute  <= 32'd0;
+    L564    1 survived   f_sext  <= 1'b0;
+    L571    1 survived   m_tx    <= 8'h03;
+    L823    1 survived   cs3  <= 1'b0;
+    L849    1 survived   rq_core <= 1'b0;
+    L361    1 survived   wire       lv_err  = e_early | e_late | (e_miss & fly);
+RESULT: PASS (177 caught bugs, 110 bug tasks, 514s)

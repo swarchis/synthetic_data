@@ -1,0 +1,43 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_fifo_and_interrupts (1/6)
+  1480.00ns INFO     cocotb.regression                  test_dut.registers_fifo_and_interrupts passed
+  1480.00ns INFO     cocotb.regression                  running test_dut.filter_model (2/6)
+ 14520.00ns INFO     cocotb.regression                  test_dut.filter_model passed
+ 14520.00ns INFO     cocotb.regression                  running test_dut.write_slot_timing_crc_and_pullups (3/6)
+ 32020.00ns INFO     cocotb.regression                  test_dut.write_slot_timing_crc_and_pullups passed
+ 32020.00ns INFO     cocotb.regression                  running test_dut.recovery_timeout_abort_and_busy_writes (4/6)
+ 32640.00ns INFO     cocotb.regression                  test_dut.recovery_timeout_abort_and_busy_writes passed
+ 32640.00ns INFO     cocotb.regression                  running test_dut.reset_timing_presence_and_short (5/6)
+ 60280.00ns WARNING  cocotb.regression                  test_dut.reset_timing_presence_and_short failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 389, in reset_timing_presence_and_short
+                                                            assert status & 1
+                                                        AssertionError: assert (68 & 1)
+ 60280.00ns INFO     cocotb.regression                  running test_dut.block_fifo_crc_and_stalls (6/6)
+ 94720.01ns INFO     cocotb.regression                  test_dut.block_fifo_crc_and_stalls passed
+ 94720.01ns INFO     cocotb.regression                  *********************************************************************************************************
+                                                        ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************
+                                                        ** test_dut.registers_fifo_and_interrupts            PASS        1480.00           0.00     324555.50  **
+                                                        ** test_dut.filter_model                             PASS       13040.00           0.03     378711.97  **
+                                                        ** test_dut.write_slot_timing_crc_and_pullups        PASS       17500.00           0.06     296905.39  **
+                                                        ** test_dut.recovery_timeout_abort_and_busy_writes   PASS         620.00           0.00     326237.15  **
+                                                        ** test_dut.reset_timing_presence_and_short          FAIL       27640.00           0.08     336137.35  **
+                                                        ** test_dut.block_fifo_crc_and_stalls                PASS       34440.00           0.10     351742.78  **
+                                                        *********************************************************************************************************
+                                                        ** TESTS=6 PASS=5 FAIL=1 SKIP=0                                 94720.01           0.28     336789.22  **
+                                                        *********************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

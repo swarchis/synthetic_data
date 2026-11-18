@@ -1,0 +1,40 @@
+check.sh: gen_r7_fable (top module gen_onewire); stops at the first failing step
+[1] files and rules
+  ok: 1552 lines, 7 modules, ports ok, 199 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  2 warning(s) by type:
+    UNUSEDSIGNAL        2  e.g. L1258: Bits of signal are not used: 'PADDR'[31:8,1:0]
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_onewire, 1538 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 6 runs x 48000 cycles in 21s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  199 single bugs simulated in 379s: 189 caught, 10 survived, 0 hang (counted as not caught), 0 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 19 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      24 /    0 /  10
+    compare_flip    25 /    0 /  10
+    const_change    25 /    7 /  10
+    delete_stmt     25 /    2 /  10
+    drop_not        25 /    1 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    0 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    const_change  (7) L59 L136 L670 L697 L781 L789 L1171
+    delete_stmt   (2) L59 L396
+    drop_not      (1) L909
+  lines with the most surviving bugs:
+    L59     2 survived   sync1 <= 1'b1;
+    L136    1 survived   mem1 <= 8'h00;
+    L670    1 survived   nx_go    = 1'b0;
+    L697    1 survived   nx_stall = 1'b1;
+    L781    1 survived   tsr <= 7'h7F;
+    L789    1 survived   tsr <= tx_head[7:1];
+    L1171   1 survived   wire [12:0] flag_clr = wr_iflag ? pwdata[12:0] : 13'd0;
+    L396    1 survived   tcnt     <= 10'd0;
+    L909    1 survived   ev_txstall <= acc_stall | (~abort & slot_end & nx_stall);
+RESULT: PASS (189 caught bugs, 110 bug tasks, 408s)

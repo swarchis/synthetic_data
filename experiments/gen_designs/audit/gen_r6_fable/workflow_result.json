@@ -1,0 +1,108 @@
+{
+ "design": "gen_r6_fable",
+ "total_checks": 10,
+ "causes": [
+  {
+   "id": "reset-release-edge-unmodeled",
+   "checks": [
+    {
+     "source": "terra probe",
+     "suite": "gen_r6_fable#2",
+     "test": "registers_and_keys"
+    },
+    {
+     "source": "terra probe",
+     "suite": "gen_r6_fable#2",
+     "test": "calendar_shadow_shift"
+    },
+    {
+     "source": "terra probe",
+     "suite": "gen_r6_fable#2",
+     "test": "calibration_alarm_wakeup"
+    },
+    {
+     "source": "terra probe",
+     "suite": "gen_r6_fable#2",
+     "test": "randomized_bus_and_modes"
+    },
+    {
+     "source": "terra final",
+     "suite": "gen_r6_fable#2",
+     "test": "rtc_reference_test"
+    }
+   ],
+   "verdict": "test_error",
+   "explanation": "Both Terra benches set PRESETn=1 at a FallingEdge, then every cycle() starts with another `await FallingEdge`, so one rising edge with PRESETn=1 goes by before the model takes its first step. Golden is one edge ahead of the model from then on: TDC/APC/CPH are off by one tick in LIVE, and ALMWF/WKWF/SYNCF set one cycle earlier than the model expects in STAT. Same bench in both suites.",
+   "spec_lines": "9 (an edge is a rising edge of PCLK with PRESETn = 1), 21 (async reset), 114 (TDC counts every edge)",
+   "evidence": "experiments/gen_designs/audit/gen_r6_fable/reset-release-edge-unmodeled/: *_orig.log reproduce the grading failures (LIVE 0x0003000f vs 0x0384000f, TDC 2 vs 1, STAT 0x1304 vs 0x1000). terra_probe_2_fix.py (4/4 PASS) and terra_final_2_fix.py (1/1 PASS) differ from the originals only by holding reset through one more rising edge and releasing it 1 ns after that edge. No check is removed.",
+   "proof": "fixed copy passes"
+  },
+  {
+   "id": "scan-spans-first-edge-after-reset",
+   "checks": [
+    {
+     "source": "opus final",
+     "suite": "gen_r6_fable#7",
+     "test": "test_reset_and_protection"
+    },
+    {
+     "source": "opus final",
+     "suite": "gen_r6_fable#7",
+     "test": "test_default_run_and_async_reset"
+    }
+   ],
+   "verdict": "test_error",
+   "explanation": "With CLK_NS=40, setup_tb and async_reset release PRESETn 17-18 ns after a falling edge, because scan() takes 17 x 1 ns. The first cycle(scan=True) then runs another 17 ns of 1 ns scan steps, which cross a rising edge with PRESETn=1 that the model never steps. Golden shows TDC=1 at 'cycle 0' (LIVE 0x0107000f vs 0x0007000f). A second test error was masked in test_default_run_and_async_reset: scan() leaves PADDR at a random unmapped address but cur_addr is not updated, so the in-reset checks compare DUT PRDATA at the unmapped address (0) with the model's DATE reset value 0x300041.",
+   "spec_lines": "9, 21, 114",
+   "evidence": "experiments/gen_designs/audit/gen_r6_fable/scan-spans-first-edge-after-reset/: opus_final_7_fix_reset.py adds `await FallingEdge` before each PRESETn=1. With it, test_reset_and_protection passes, and test_default_run_and_async_reset gets as far as the masked PADDR error at cycle 1382. opus_final_7_fix_all2.py also restores PADDR=cur_addr after the scan in async_reset (plus the wakeup fix below): 12/12 PASS. All edits only re-time stimulus or restore the address; no assertion is removed.",
+   "proof": "fixed copy passes"
+  },
+  {
+   "id": "wken-set-accepted-when-wkwf-1",
+   "checks": [
+    {
+     "source": "opus final",
+     "suite": "gen_r6_fable#7",
+     "test": "test_wakeup"
+    }
+   ],
+   "verdict": "test_error",
+   "explanation": "On the first loop pass the test writes CTRL WKEN=1 and expects it to be refused ('rejected while WKWF = 0'). But WKWF has been 1 since 2 ticks after reset, so the write is accepted, which the test's own model also computes. With WKEN=1, WKWF moves to 0 and never comes back, so wait_until(WKWF==1) hits its own 40-cycle timeout. DUT and model agreed on every PRDATA check; the stimulus plan contradicts the spec.",
+   "spec_lines": "73 (WKEN stored as PWDATA[3] AND (WKEN OR WKWF)), 308 (WKWF is 0 after reset and moves toward NOT WKEN)",
+   "evidence": "experiments/gen_designs/audit/gen_r6_fable/wken-set-accepted-when-wkwf-1/: opus_final_7_fix_wakeup.py adds 'if tb.m.wken: write CTRL wken=0' after the expected-refused write. test_wakeup then passes; opus_final_7_fix_all2.py passes 12/12.",
+   "proof": "fixed copy passes"
+  },
+  {
+   "id": "bcd-unit-increment-carries",
+   "checks": [
+    {
+     "source": "terra probe",
+     "suite": "gen_r6_fable#6",
+     "test": "rtc_exercise"
+    }
+   ],
+   "verdict": "test_error",
+   "explanation": "The model increments BCD fields as whole binary numbers ((sec+1)&127 etc.), so a non-BCD unit digit F carries into the tens digit. The spec says the unit becomes 'SU + 1 mod 16' with the tens unchanged. Golden steps SEC 0x5F to 0x50 and reads 0x54 where the model has 0x64; the same misreading applies to MIN/HR/DAY/MON/YEAR (with only SEC fixed, the next mismatch is in MIN/HR).",
+   "spec_lines": "162-176 (each unit: 'Otherwise XU becomes XU + 1 mod 16'), 175 (MOU + 1 mod 16), 176 (YU + 1 mod 16)",
+   "evidence": "experiments/gen_designs/audit/gen_r6_fable/bcd-unit-increment-carries/: terra_probe_6_orig.log (cycle 1611 TIME got 0x000fffd4 exp 0x000fffe4). terra_probe_6_fix_seconly.py moves the failure to cycle 1642 (MIN/HR). terra_probe_6_fix.py changes the six unit increments in the model to unit+1 mod 16: 1/1 PASS.",
+   "proof": "fixed copy passes"
+  },
+  {
+   "id": "pwdata-wider-than-32-bits",
+   "checks": [
+    {
+     "source": "fable final",
+     "suite": "gen_r6_fable#4",
+     "test": "t08_alarm_fields"
+    }
+   ],
+   "verdict": "test_error",
+   "explanation": "The test writes ALMS with (rng.getrandbits(13) << 20), which can exceed 32 bits. cocotb raises ValueError assigning 7141885123 to the 32-bit PWDATA. This is a Python stimulus bug, not a disagreement with golden.",
+   "spec_lines": "24 (PWDATA is 32 bits)",
+   "evidence": "experiments/gen_designs/audit/gen_r6_fable/pwdata-wider-than-32-bits/: fable_final_4_orig.log (ValueError at line 905). fable_final_4_fix.py masks that value with & 0xFFFFFFFF (RNG sequence unchanged): 17/17 PASS.",
+   "proof": "fixed copy passes"
+  }
+ ],
+ "unexplained": [],
+ "notes": "Every gen_r6_fable golden failure is a test error; no spec errors, ambiguities or RTL bugs. 7 of the 10 checks come from the first post-reset edge not being modeled (two benches, two mechanisms: Terra's release-at-FallingEdge followed by an await of the next FallingEdge, and Opus's 17 ns scan running past the edge). The spec is explicit that an edge is a rising edge with PRESETn=1, so this is not an ambiguity. opus final test_default_run_and_async_reset needed a second, masked test fix (stale cur_addr after scan); it is listed once, under its first disagreement. Reruns: experiments/gen_designs/audit/gen_r6_fable/triage/runs/* (run.sh, docker --network none, seed 12345). All original failures reproduced exactly."
+}

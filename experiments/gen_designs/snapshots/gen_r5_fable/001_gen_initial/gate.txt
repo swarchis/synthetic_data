@@ -1,0 +1,40 @@
+check.sh: gen_r5_fable (top module gen_i2s); stops at the first failing step
+[1] files and rules
+  ok: 1522 lines, 12 modules, ports ok, 192 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  1 warning(s) by type:
+    UNUSEDSIGNAL        1  e.g. L860: Bits of signal are not used: 'PADDR'[31:12,1:0]
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_i2s, 3987 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 6 runs x 14000 cycles in 7s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  192 single bugs simulated in 276s: 177 caught, 14 survived, 1 hang (counted as not caught), 0 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 17 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      17 /    0 /  10
+    compare_flip    25 /    0 /  10
+    const_change    25 /    8 /  10
+    delete_stmt     25 /    6 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    0 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    const_change  (8) L204 L316 L322 L389 L581 L807 L1396 L1490
+    delete_stmt   (6) L200 L317 L387 L572 L713 L808
+  lines with the most surviving bugs:
+    L204    1 survived   mem[4]  <= 32'd0;
+    L316    1 survived   mem[1]  <= 35'd0;
+    L322    1 survived   mem[7]  <= 35'd0;
+    L389    1 survived   lost_q <= 1'b0;
+    L581    1 survived   txf_q <= 1'b0;
+    L807    1 survived   acc_q  <= 32'd0;
+    L1396   1 survived   gen_i2s_sync #(.WIDTH(1), .RSTVAL(1'b0)) u_brdy_sync (
+    L1490   1 survived   wire [2:0]  rd_rxslot   = rx_empty ? 3'd0 : rx_rdata[34:32];
+    L200    1 survived   mem[0]  <= 32'd0;
+    L317    1 survived   mem[2]  <= 35'd0;
+RESULT: PASS (177 caught bugs, 110 bug tasks, 296s)

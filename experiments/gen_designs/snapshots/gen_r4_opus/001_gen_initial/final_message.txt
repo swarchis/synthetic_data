@@ -1,0 +1,40 @@
+All four files are in the folder and the last `./check.sh` passed: compile, lint (only 4 unused-signal warnings, no errors), synthesis and the self-check all succeed, and 179 of 200 injected bugs were caught, giving a pool of 110 bug tasks (40 needed).
+
+One limit to know: this session would only run `./check.sh`. I couldn't run iverilog or python directly, so I never ran a testbench of my own. The checker compares the design with copies of itself, so it can't show that the RTL follows the CAN rules. I checked that by reading the RTL line by line against the spec and walking through bit-level timing by hand (two-channel arbitration, ACK round trip, resynchronization). A short directed testbench would be worth running before release: one lone ACK-error transmitter, one dominant EOF bit 7, one arbitration loss.
+
+Of the 21 bugs that survived, most are reset values nothing can observe, or default assignments where removing them changes nothing. The rest sit in paths the random stimulus rarely reaches: arbitration lost at the extended RTR bit, the passive ACK-error exception, the arbitration stuff-error exemption, and bit errors inside a channel's own flags. The last of these can't happen with legal bit timing, because no node can turn the bus recessive.
+
+**1. What the block does**
+`gen_can` holds two identical CAN 2.0B channels and a model of one wired-AND bus (the two pins AND `can_rx_i`), which each channel sees through a shared 2-flop synchronizer, so the loop delay is 3 PCLK. Each channel sends and receives standard and extended data and remote frames, with one transmit buffer plus abort, a 4-entry receive FIFO with overrun, one code/mask filter, and programmable bit timing with hard and re-synchronization. It does full fault confinement (error counters, warning, passive, bus-off and recovery), and has arbitration-lost and error-code capture, 10 interrupt sources each, and reset, normal, listen-only and loopback modes, all over APB3.
+
+**2. Open choices**
+- **REC after a good reception above 127:** set to 120.
+- **Dominant bit during bus-off recovery:** restarts only the current 11-bit run; completed runs are kept and both are readable in RECOV.
+- **Rule 2 bit:** the first bit of the wait for recessive. That is the 7th bit after an active flag, or the bit after a passive flag ends.
+- **REC range:** saturates at 255.
+- **TEC while bus off:** 9 bits, holds the value it reached (256 to 263), readable; set to 0 on recovery.
+- **Error warning:** TEC ≥ 96 or REC ≥ 96.
+- **Listen-only:** never drives dominant, all its error flags are passive, transmit requests are ignored, counters are frozen (except recovery and writes), and it still stores frames.
+- **Loopback:** the pin stays recessive, the channel sees only its own transmit bit through 2 flops, acknowledges its own frame, and stores it at EOF bit 6.
+- **Counter writes:** only in reset mode.
+- **Entering reset mode:** takes effect at the write edge and abandons any frame. It clears the request, abort, busy and transmitter flags and discards recovery progress, but keeps the FIFO and counters. On leaving, the channel restarts recovery from zero if TEC ≥ 256, otherwise waits for 11 recessive bits.
+- **Transmit request:** looked at only at sample points where the channel enters bus idle, or sees a start of frame in idle or at the 3rd intermission bit (it joins arbitration there).
+- **Abort:** takes effect at the first edge where TXBUSY is 0.
+- **Other choices:**
+  - The channel never sends overload frames for internal reasons.
+  - It hard-syncs during integration and bus-off.
+  - It inserts a stuff bit after the last CRC bit when needed.
+  - TEC/REC change at the sample point that detects the error.
+
+**3. Five interactions I expect to be hardest**
+1. **Where the sample point falls relative to the pins.** The prescaler runs freely from the write that leaves reset mode, a quantum's value is the bus level 2 cycles earlier, and "the quantum that just ended becomes SYNC_SEG" leaves receivers about 2 quanta behind the transmitter. An edge with phase error above SJW is only partly absorbed. (Bus model; Bit timing and synchronization)
+2. **A lone transmitter with no acknowledgement.** TEC rises by 8 per attempt, and the error that makes it passive still gets an active flag. After that the passive ACK exception adds 8 only if a dominant bit appears during the flag, and each retry gains the 8-bit suspend. (Fault confinement rule 3a; Overload frames and interframe space)
+3. **CRC error versus other errors.** A CRC error is flagged at the ACK delimiter, while stuff and form errors are flagged at the next bit. REC is already decremented at the ACK slot before a later EOF form error adds to it again. (Error detection and signalling; Fault confinement rules 1 and 6)
+4. **Dominant EOF bit 7.** A receiver has already stored the frame at EOF bit 6 and starts an overload frame; the transmitter takes a form error and retransmits. (Frame reception; Error types; Overload conditions)
+5. **Arbitration loss and joining.** Losing at bit k gives the ALC position and no error, the loser acknowledges and stores the winner's frame, and its request stays pending. A pending channel joins on a foreign start of frame without sending its own, but an error-passive previous transmitter does not. (Arbitration; Deciding to transmit)
+
+Files are in /Users/Shared/rtl-env-gen/sandboxes/gen_r4_opus:
+- gen_r4_opus.v
+- spec.md
+- diff.json
+- meta.json

@@ -1,0 +1,92 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_registers (1/20)
+  1135.00ns ERROR    cocotb.gen_onewire                 cyc 112: expect failed: CFG rejected keeps 0xf
+  1155.00ns ERROR    cocotb.gen_onewire                 cyc 114: expect failed: REJ after bad CFG
+  2515.00ns WARNING  cocotb.regression                  test_dut.test_registers failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 819, in test_registers
+                                                            await env.finish()
+                                                          File "/w/test_dut.py", line 683, in finish
+                                                            assert not self.errs, "\n".join(self.errs[:12])
+                                                        AssertionError: cyc 112: expect failed: CFG rejected keeps 0xf
+                                                          cyc 114: expect failed: REJ after bad CFG
+                                                        assert not ['cyc 112: expect failed: CFG rejected keeps 0xf', 'cyc 114: expect failed: REJ after bad CFG']
+                                                         +  where ['cyc 112: expect failed: CFG rejected keeps 0xf', 'cyc 114: expect failed: REJ after bad CFG'] = <test_dut.Env object at 0xffff8935b2c0>.errs
+  2515.00ns INFO     cocotb.regression                  running test_dut.test_bit_std (2/20)
+ 26230.00ns INFO     cocotb.regression                  test_dut.test_bit_std passed
+ 26230.00ns INFO     cocotb.regression                  running test_dut.test_sample_sweep (3/20)
+ 88645.00ns INFO     cocotb.regression                  test_dut.test_sample_sweep passed
+ 88645.00ns INFO     cocotb.regression                  running test_dut.test_write_read_crc (4/20)
+201760.00ns INFO     cocotb.regression                  test_dut.test_write_read_crc passed
+201760.00ns INFO     cocotb.regression                  running test_dut.test_triplet (5/20)
+241995.00ns INFO     cocotb.regression                  test_dut.test_triplet passed
+241995.00ns INFO     cocotb.regression                  running test_dut.test_reset_std (6/20)
+310230.01ns INFO     cocotb.regression                  test_dut.test_reset_std passed
+310230.01ns INFO     cocotb.regression                  running test_dut.test_reset_od (7/20)
+346005.01ns INFO     cocotb.regression                  test_dut.test_reset_od passed
+346005.01ns INFO     cocotb.regression                  running test_dut.test_reset_sweep (8/20)
+532300.01ns INFO     cocotb.regression                  test_dut.test_reset_sweep passed
+532300.01ns INFO     cocotb.regression                  running test_dut.test_od_slots (9/20)
+560045.01ns INFO     cocotb.regression                  test_dut.test_od_slots passed
+560045.01ns INFO     cocotb.regression                  running test_dut.test_default_div (10/20)
+780850.01ns INFO     cocotb.regression                  test_dut.test_default_div passed
+780850.01ns INFO     cocotb.regression                  running test_dut.test_block_basic (11/20)
+820695.01ns INFO     cocotb.regression                  test_dut.test_block_basic passed
+820695.01ns INFO     cocotb.regression                  running test_dut.test_block_errors (12/20)
+861090.01ns INFO     cocotb.regression                  test_dut.test_block_errors passed
+861090.01ns INFO     cocotb.regression                  running test_dut.test_block_stall (13/20)
+907565.01ns INFO     cocotb.regression                  test_dut.test_block_stall passed
+907565.01ns INFO     cocotb.regression                  running test_dut.test_spu (14/20)
+1000850.01ns INFO     cocotb.regression                  test_dut.test_spu passed
+1000850.01ns INFO     cocotb.regression                  running test_dut.test_abort (15/20)
+1115445.01ns INFO     cocotb.regression                  test_dut.test_abort passed
+1115445.01ns INFO     cocotb.regression                  running test_dut.test_timeout (16/20)
+1136430.01ns INFO     cocotb.regression                  test_dut.test_timeout passed
+1136430.01ns INFO     cocotb.regression                  running test_dut.test_filter (17/20)
+1159945.02ns INFO     cocotb.regression                  test_dut.test_filter passed
+1159945.02ns INFO     cocotb.regression                  running test_dut.test_div_line_midcmd (18/20)
+1252460.02ns INFO     cocotb.regression                  test_dut.test_div_line_midcmd passed
+1252460.02ns INFO     cocotb.regression                  running test_dut.test_async_reset (19/20)
+1254695.02ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+1254695.02ns INFO     cocotb.regression                  running test_dut.test_random (20/20)
+1571550.02ns INFO     cocotb.regression                  test_dut.test_random passed
+1571550.02ns INFO     cocotb.regression                  ****************************************************************************************
+                                                        ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************
+                                                        ** test_dut.test_registers          FAIL        2515.00           0.01     244550.68  **
+                                                        ** test_dut.test_bit_std            PASS       23715.00           0.09     268375.24  **
+                                                        ** test_dut.test_sample_sweep       PASS       62415.00           0.23     267258.77  **
+                                                        ** test_dut.test_write_read_crc     PASS      113115.00           0.42     269739.85  **
+                                                        ** test_dut.test_triplet            PASS       40235.00           0.17     231802.93  **
+                                                        ** test_dut.test_reset_std          PASS       68235.00           0.39     174665.07  **
+                                                        ** test_dut.test_reset_od           PASS       35775.00           0.16     226054.45  **
+                                                        ** test_dut.test_reset_sweep        PASS      186295.00           0.84     221062.00  **
+                                                        ** test_dut.test_od_slots           PASS       27745.00           0.11     253709.45  **
+                                                        ** test_dut.test_default_div        PASS      220805.00           0.98     225180.31  **
+                                                        ** test_dut.test_block_basic        PASS       39845.00           0.16     246838.57  **
+                                                        ** test_dut.test_block_errors       PASS       40395.00           0.17     242986.21  **
+                                                        ** test_dut.test_block_stall        PASS       46475.00           0.18     260572.53  **
+                                                        ** test_dut.test_spu                PASS       93285.00           0.36     259597.23  **
+                                                        ** test_dut.test_abort              PASS      114595.00           0.49     234481.38  **
+                                                        ** test_dut.test_timeout            PASS       20985.00           0.08     255827.67  **
+                                                        ** test_dut.test_filter             PASS       23515.00           0.08     304490.97  **
+                                                        ** test_dut.test_div_line_midcmd    PASS       92515.00           0.37     248516.92  **
+                                                        ** test_dut.test_async_reset        PASS        2235.00           0.01     244461.55  **
+                                                        ** test_dut.test_random             PASS      316855.00           1.29     245666.83  **
+                                                        ****************************************************************************************
+                                                        ** TESTS=20 PASS=19 FAIL=1 SKIP=0            1571550.02           6.60     238260.60  **
+                                                        ****************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

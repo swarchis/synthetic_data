@@ -1,0 +1,28 @@
+The test was wrong, so I changed nothing. `./check.sh` passes: 177 bugs caught, 110 bug tasks.
+
+**1. What the block does**
+`gen_i2s` is a clock-slave serial audio port in I2S or TDM format with an APB3 interface. An external master drives the bit clock and frame sync, and the port moves data through 8-entry dual-clock TX and RX FIFOs. Formats are programmable: frame length, 1–8 slots, slot and data width, data delay, frame-sync polarity and shape, bit order, and per-slot masks. It checks the frame sync before transferring and treats early, late and missing frame syncs with a flywheel and re-qualification. Underrun and overrun recovery restart at the slot where the error began. A PCLK-timed detector catches a stopped bit clock. Soft reset and FIFO flushes reach the bit-clock domain through reset bridges, and there are FIFO watermarks and 10 interrupt sources.
+
+**2. Domain crossings**
+- **PCLK to bit clock:**
+  - CTRL.EN goes through a two-register synchronizer and is used from the 3rd `bclk_i` rising edge after the write edge P.
+  - The SLOTEN update request is seen from the 3rd `bclk_i` rising edge after P. It is applied at the first edge from then on where the port is not in RUN before the edge, or which is a frame-end edge.
+  - A TX FIFO word written at P can be loaded from the 3rd `bclk_i` rising edge after P.
+  - An RX FIFO pop at P frees space for a stored word from the 3rd `bclk_i` rising edge after P.
+  - FMT, FRAME and MUTE are copied at the `bclk_i` edge where the port leaves OFF.
+  - SRST, TXFLUSH, RXFLUSH, the LOSSRST hold and PRESETn reset the bit-clock side at once. It is released at the 2nd `bclk_i` rising edge after the request falls and runs from the 3rd.
+- **Bit clock to PCLK:**
+  - STATUS[11:0] is readable from the 2nd PCLK rising edge after the `bclk_i` edge that changes it.
+  - TXLVL and RXLVL update from the 2nd PCLK rising edge after a word is taken or stored.
+  - TXUR, RXOR, FSEARLY, FSLATE, FSMISS and FSACQ set in RIS at the 3rd PCLK rising edge after the event.
+  - The slot-mask acknowledge clears PEND from the 2nd PCLK rising edge after the update is applied.
+- **Clock-loss detector (PCLK only):** a `bclk_i` change is seen at the 3rd PCLK rising edge after it. With no further changes, CLKLOST goes to 1 at the (CLKTO + 4)-th PCLK rising edge after the last change.
+
+**3. Five hardest interactions**
+1. **Enable timing:** the 3-edge EN synchronizer combined with HUNT, LOCK and RUN qualification and when XFER sets, so a late enable moves output start by a whole frame. ("Frame-sync checking and recovery", "Transferred frames (XFER)")
+2. **Slot-mask timing:** a mask write lands either before or after the frame-end edge that applies it, and applying the masks clears URACT and ORACT. That changes FIFO use and when the next underrun happens. ("Slot masks", "Recovery state")
+3. **Frame-sync errors:** early, late and missing frame syncs against the internal frame count, the flywheel after one missing sync, and words already taken from the TX FIFO that are lost. ("Frame-sync checking and recovery", "Transmit path")
+4. **Flush or soft reset mid-frame:** the bridge release delay, the FIFO synchronizer restarting from 0, which slot underruns next, and which in-flight events are dropped. ("FIFOs and flush", "Soft reset")
+5. **Bit clock stopping:** the bit-clock state freezes while PCLK-side latencies keep running. CLKLOST timing, the LOSSRST hold and the restart from OFF interact, including CLKLOSS setting after reset when no bit clock is running. ("Clock-loss detection", "Clocking and domain crossings")
+
+Failure 1 (`registers_fifo_interrupts`, RIS at 0x2C = 0x101): **the spec was already clear, so nothing changed.** CTRL resets with CLKTO = 32, and the clock-loss rule counts reset as a seen transition. With no `bclk_i` transitions, CLKLOST goes to 1 at the 33rd PCLK rising edge after reset, and that sets sticky RIS.CLKLOSS (bit 8). The spec defines the 0x1 reset value as the value read right after reset. The test read RIS after more than 32 PCLK edges without a bit clock, and the RTL follows the spec exactly.

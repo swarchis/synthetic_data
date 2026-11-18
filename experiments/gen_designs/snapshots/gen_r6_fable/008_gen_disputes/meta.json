@@ -1,0 +1,21 @@
+{
+  "name": "gen_r6_fable",
+  "description": "Real-time clock with smooth digital calibration and APB3 interface: tick divider, async and sync prescalers with a down-counting subsecond counter, BCD calendar with weekday and leap years, 4,096-tick calibration window with mask and insert points and a pending update, shadow registers with read locks and bypass, initialization mode, two-key write protection, one alarm with field masks and subsecond compare, 16-bit auto-reload wakeup timer, subsecond shift, add/subtract-one-hour commands",
+  "source": "Original design written for this benchmark (no third-party RTL)",
+  "license": "CC0-1.0",
+  "created": "2026-11-16",
+  "kind": "multi_module",
+  "top": "gen_rtc",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

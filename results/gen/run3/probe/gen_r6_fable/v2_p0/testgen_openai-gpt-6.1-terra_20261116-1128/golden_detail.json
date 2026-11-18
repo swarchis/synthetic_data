@@ -1,0 +1,84 @@
+{
+ "gen_r6_fable#2": {
+  "grade_reason": "fails on the correct design: registers_and_keys, calendar_shadow_shift, calibration_alarm_wakeup, randomized_bus_and_modes; AssertionError: post-edge read cycle 7 addr 00000004 got 00001304 expected 00001000",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_keys",
+    "message": "AssertionError: pre-edge read cycle 15 addr 0000003c got 0003000f expected 0384000f | assert 196623 == 58982415",
+    "line": 421,
+    "context": [
+     "  415 |         d.PWRITE.value = write",
+     "  416 |         d.PADDR.value = addr",
+     "  417 |         d.PWDATA.value = data",
+     "  418 |         await Timer(1, unit=\"ns\")",
+     "  419 |         expected = self.model.read(addr)",
+     "  420 |         actual = int(d.PRDATA.value)",
+     "  421 >         assert actual == expected, ("
+    ]
+   },
+   {
+    "test": "calendar_shadow_shift",
+    "message": "AssertionError: post-edge read cycle 7 addr 00000004 got 00001304 expected 00001000 | assert 4868 == 4096",
+    "line": 434,
+    "context": [
+     "  428 |         self.model.step(sel, enable, write, addr, data)",
+     "  429 |         await ReadOnly()",
+     "  430 |         self.cycles += 1",
+     "  431 |         s = self.model.s",
+     "  432 |         actual = int(d.PRDATA.value)",
+     "  433 |         expected = self.model.read(addr)",
+     "  434 >         assert actual == expected, ("
+    ]
+   },
+   {
+    "test": "calibration_alarm_wakeup",
+    "message": "AssertionError: post-edge read cycle 7 addr 00000004 got 00001304 expected 00001000 | assert 4868 == 4096",
+    "line": 434,
+    "context": [
+     "  428 |         self.model.step(sel, enable, write, addr, data)",
+     "  429 |         await ReadOnly()",
+     "  430 |         self.cycles += 1",
+     "  431 |         s = self.model.s",
+     "  432 |         actual = int(d.PRDATA.value)",
+     "  433 |         expected = self.model.read(addr)",
+     "  434 >         assert actual == expected, ("
+    ]
+   },
+   {
+    "test": "randomized_bus_and_modes",
+    "message": "AssertionError: post-edge read cycle 7 addr 00000004 got 00001304 expected 00001000 | assert 4868 == 4096",
+    "line": 434,
+    "context": [
+     "  428 |         self.model.step(sel, enable, write, addr, data)",
+     "  429 |         await ReadOnly()",
+     "  430 |         self.cycles += 1",
+     "  431 |         s = self.model.s",
+     "  432 |         actual = int(d.PRDATA.value)",
+     "  433 |         expected = self.model.read(addr)",
+     "  434 >         assert actual == expected, ("
+    ]
+   }
+  ]
+ },
+ "gen_r6_fable#6": {
+  "grade_reason": "fails on the correct design: rtc_exercise; AssertionError: cycle 1611 read 00000014: got 000fffd4, expected 000fffe4",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "rtc_exercise",
+    "message": "AssertionError: cycle 1611 read 00000014: got 000fffd4, expected 000fffe4 | assert 1048532 == 1048548",
+    "line": 424,
+    "context": [
+     "  418 |         dut.PSEL.value = sel",
+     "  419 |         dut.PENABLE.value = enable",
+     "  420 |         dut.PWRITE.value = write",
+     "  421 |         await Timer(1, unit=\"ns\")",
+     "  422 |         expected = self.model.read(addr)",
+     "  423 |         actual = int(dut.PRDATA.value)",
+     "  424 >         assert actual == expected, ("
+    ]
+   }
+  ]
+ }
+}

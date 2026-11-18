@@ -1,0 +1,21 @@
+{
+  "name": "gen_r5_fable",
+  "description": "Serial audio port in slave mode with APB3 interface: I2S and TDM formats (1 to 8 slots), programmable frame length, slot width, data width, data delay, frame-sync polarity and bit order, per-slot transmit and receive masks applied at frame boundaries, 8-entry dual-clock TX and RX FIFOs, slot-aligned transmit underrun with mute value, receive overrun, early / late / missing frame-sync detection, PCLK-timed bit-clock-loss detection, soft reset, FIFO flush, level thresholds and 11 interrupt sources",
+  "source": "generated from scratch for this benchmark (seed gen_r5_fable); not derived from any existing core",
+  "license": "generated; no third-party code",
+  "created": "2026-11-15",
+  "kind": "multi_module",
+  "top": "gen_i2s",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

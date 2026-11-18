@@ -1,0 +1,96 @@
+{
+ "gen_r7_opus#1": {
+  "grade_reason": "fails on the correct design: reset_waveforms; AssertionError: assert (68 & 1) == (293 < 484)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_waveforms",
+    "message": "AssertionError: assert (68 & 1) == (293 < 484)",
+    "line": 355,
+    "context": [
+     "  349 |             elif release <= tick < release + 2:",
+     "  350 |                 expected = (1, 1, 0)",
+     "  351 |             else:",
+     "  352 |                 expected = (0, 0, 0)",
+     "  353 |             assert drive(dut) == expected, (od, mode, tick)",
+     "  354 |             status = int(dut.PRDATA.value)",
+     "  355 >             assert (status & 1) == (tick < end)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#0": {
+  "grade_reason": "fails on the correct design: timeout_abort_and_interrupt; AssertionError: assert 197 == 147",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "timeout_abort_and_interrupt",
+    "message": "AssertionError: assert 197 == 147",
+    "line": 346,
+    "context": [
+     "  340 |     assert await read(dut, BCNT) == 7",
+     "  341 |     assert await read(dut, CMD) == 3",
+     "  342 |     await write(dut, CTRL, 1)",
+     "  343 |     status = await read(dut, STATUS)",
+     "  344 |     assert not (status & 1)",
+     "  345 |     assert ((status >> 8) & 7) == 0",
+     "  346 >     assert await read(dut, CRC) == 0x93"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#4": {
+  "grade_reason": "fails on the correct design: reset_waveforms; AssertionError: assert (68 & 1) == 1",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_waveforms",
+    "message": "AssertionError: assert (68 & 1) == 1",
+    "line": 437,
+    "context": [
+     "  431 |                 expected = (1, 0, 0)",
+     "  432 |             elif apu and release <= tick < release + 2:",
+     "  433 |                 expected = (1, 1, 0)",
+     "  434 |             else:",
+     "  435 |                 expected = (0, 0, 0)",
+     "  436 |             assert pins(dut) == expected, (od, mode, tick, pins(dut), expected)",
+     "  437 >             assert (status & 1) == (0 if tick == end else 1)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#7": {
+  "grade_reason": "fails on the correct design: registers_and_interrupts, reset_timing_and_detection; AssertionError: assert False == (293 != 484)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_interrupts",
+    "message": "AssertionError: assert (2560 & 128)",
+    "line": 134,
+    "context": [
+     "  128 | ",
+     "  129 |     for value in range(16):",
+     "  130 |         await cfg_write(dut, value)",
+     "  131 |         assert await read(dut, CFG) == value",
+     "  132 |         await write(dut, CFG, value)",
+     "  133 |         assert await read(dut, CFG) == value",
+     "  134 >         assert (await read(dut, INTF)) & 0x80"
+    ]
+   },
+   {
+    "test": "reset_timing_and_detection",
+    "message": "AssertionError: assert False == (293 != 484) | +  where False = bool((68 & 1))",
+    "line": 424,
+    "context": [
+     "  418 |                 expected = (1, 0, 0)",
+     "  419 |             elif release <= tick < release + 2:",
+     "  420 |                 expected = (1, 1, 0)",
+     "  421 |             else:",
+     "  422 |                 expected = (0, 0, 0)",
+     "  423 |             assert drive(dut) == expected, (speed, mode, tick, drive(dut))",
+     "  424 >             assert bool(status & 1) == (tick != end)"
+    ]
+   }
+  ]
+ }
+}

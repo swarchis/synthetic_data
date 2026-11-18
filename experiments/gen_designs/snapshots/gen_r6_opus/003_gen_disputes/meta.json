@@ -1,0 +1,21 @@
+{
+  "name": "gen_r6_opus",
+  "description": "Single-clock real-time clock with smooth digital calibration (12-bit window, 9-bit mask count, plus insertion, window select), async/sync prescalers with a down-counting subsecond counter, BCD 24-hour time and date with leap years, shadow registers with read locks and bypass, initialization mode, two-key write protection, one alarm with per-field and subsecond masks, 16-bit auto-reload wakeup timer, shift and hour adjustment, APB3 slave",
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "created": "2026-11-15",
+  "kind": "multi_module",
+  "top": "gen_rtc",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 240
+  }
+}

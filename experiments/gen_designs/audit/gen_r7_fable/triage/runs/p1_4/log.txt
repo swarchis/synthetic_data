@@ -1,0 +1,41 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_interrupts_and_fifos (1/5)
+   800.00ns WARNING  cocotb.regression                  test_dut.registers_interrupts_and_fifos failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 160, in registers_interrupts_and_fifos
+                                                            await b.write(DIVSTD, 0x55, sel=0, enable=1)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        TypeError: Bench.write() got an unexpected keyword argument 'sel'
+   800.00ns INFO     cocotb.regression                  running test_dut.input_filter_and_forced_low (2/5)
+  8190.00ns INFO     cocotb.regression                  test_dut.input_filter_and_forced_low passed
+  8190.00ns INFO     cocotb.regression                  running test_dut.slots_crc_rx_and_block (3/5)
+ 35260.00ns INFO     cocotb.regression                  test_dut.slots_crc_rx_and_block passed
+ 35260.00ns INFO     cocotb.regression                  running test_dut.timeout_abort_stall_and_strong_pullup (4/5)
+ 36030.00ns INFO     cocotb.regression                  test_dut.timeout_abort_stall_and_strong_pullup passed
+ 36030.00ns INFO     cocotb.regression                  running test_dut.reset_timing_and_presence (5/5)
+ 61640.00ns INFO     cocotb.regression                  test_dut.reset_timing_and_presence passed
+ 61640.00ns INFO     cocotb.regression                  ********************************************************************************************************
+                                                        ** TEST                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************
+                                                        ** test_dut.registers_interrupts_and_fifos          FAIL         800.00           0.01     130305.55  **
+                                                        ** test_dut.input_filter_and_forced_low             PASS        7390.00           0.04     166720.72  **
+                                                        ** test_dut.slots_crc_rx_and_block                  PASS       27070.00           0.11     240097.56  **
+                                                        ** test_dut.timeout_abort_stall_and_strong_pullup   PASS         770.00           0.01     141509.44  **
+                                                        ** test_dut.reset_timing_and_presence               PASS       25610.00           0.11     237978.07  **
+                                                        ********************************************************************************************************
+                                                        ** TESTS=5 PASS=4 FAIL=1 SKIP=0                                61640.00           0.28     221083.40  **
+                                                        ********************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

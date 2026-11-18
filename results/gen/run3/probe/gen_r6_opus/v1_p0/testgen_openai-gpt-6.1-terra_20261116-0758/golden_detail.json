@@ -1,0 +1,42 @@
+{
+ "gen_r6_opus#2": {
+  "grade_reason": "fails on the correct design: shift_and_hour_commands; AssertionError: assert 5649426 == 5714962",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "shift_and_hour_commands",
+    "message": "AssertionError: assert 5649426 == 5714962 | +  where 5714962 = time_word(12, 34, 57)",
+    "line": 482,
+    "context": [
+     "  476 |     assert (await read(dut, FLAGS)) & 4",
+     "  477 |     for _ in range(30):",
+     "  478 |         if not ((await read(dut, FLAGS)) & 4):",
+     "  479 |             break",
+     "  480 |     else:",
+     "  481 |         assert False, \"shift did not complete\"",
+     "  482 >     assert await read(dut, TIME) == time_word(12, 34, 57)"
+    ]
+   }
+  ]
+ },
+ "gen_r6_opus#7": {
+  "grade_reason": "fails on the correct design: bus_protection_and_registers; AssertionError: assert 0 == 125796159",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "bus_protection_and_registers",
+    "message": "AssertionError: assert 0 == 125796159",
+    "line": 247,
+    "context": [
+     "  241 |     assert value == 0",
+     "  242 | ",
+     "  243 |     await wr(dut, GUARD, 0)",
+     "  244 |     assert ((await rd(dut, FLAGS)) >> 10) & 3 == 0",
+     "  245 |     await wr(dut, ALMT, 0)",
+     "  246 |     await wr(dut, MODE, 0)",
+     "  247 >     assert await rd(dut, ALMT) == 0x077F7F3F"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+I changed nothing. All seven failed checks expect behaviour that contradicts a rule the spec states clearly, and the RTL follows each rule. I reran `./check.sh` on the unchanged files and it passes: 179 of 200 injected bugs caught, 110 bug tasks (40 needed).
+
+A caveat on failures 2, 5, 6 and 7: I couldn't see the test code, so I worked out the likely sequence from the reported values and the RTL. I tried to confirm with a small simulation in `/tmp`, but that was blocked, so those four rest on reading the code.
+
+The likely common cause is the MODE rule. Five of the six suites seem to assume that writing 0 to leave reset mode keeps LISTEN and LOOPBACK set. The spec says a MODE write loads those bits whenever RESET = 1 before the edge, so writing 0 clears them. A channel the engineer thought was in loopback is then really in normal mode and drives the shared bus.
+
+**Final message**
+
+1. **What the block does.** `gen_can` holds two identical classical CAN 2.0B controllers behind one APB3 slave. They share a modeled wired-AND bus with `can_rx_i`, seen through a two-flop synchronizer, which gives a 3-PCLK loop delay. Each channel has:
+   - standard and extended data and remote frames, one transmit buffer with abort, a 4-entry receive FIFO with overrun, and one code/mask filter
+   - programmable bit timing with hard synchronization and resynchronization
+   - full error detection and signalling, TEC/REC fault confinement, error warning, error passive, bus off and bus-off recovery
+   - arbitration-lost and error-code capture, and reset, normal, listen-only and loopback modes
+
+   All internal state (counters, protocol STATE, recovery progress, ALC, ECC) is readable over APB, and ten interrupt sources per channel feed `IRQ`.
+
+2. **Open choices**
+   - **REC after a successful reception when REC > 127:** set to 120.
+   - **Dominant bit during bus-off recovery:** restarts only the current 11-bit run (RUN = 0, RUNS kept).
+   - **Bit checked for rule 2:** the first bit of the wait for a recessive bit. After an active flag that is bit 7, counting the flag's first bit as 1; after a passive flag it is the bit after the one where the flag ended. Rule 2 does not apply after overload flags.
+   - **REC:** saturates at 255.
+   - **TEC while bus off:** keeps the value reached (256 to 263), readable in ERRCNT. Recovery sets TEC and REC to 0.
+   - **Error warning:** TEC ≥ 96 or REC ≥ 96.
+   - **Listen-only:**
+     - never drives dominant (no SOF, ACK, active flag or overload flag bits)
+     - every error flag is passive and TXREQ is ignored
+     - TEC and REC never change
+     - frames are still checked and stored, and bus-off recovery still completes
+   - **Loopback:** the pin stays recessive and the channel's bus view is its own transmit bit delayed 2 cycles. It acknowledges and stores its own frames, and the counters work as normal.
+   - **Counter writes:** only at edges where MODE.RESET = 1 before the edge.
+   - **Entering reset mode:**
+     - mid-frame, the frame is abandoned at once and the transmit pin goes recessive
+     - TXREQ, ABORTP, TXBUSY and TXROLE are cleared, and bus-off recovery progress is discarded
+     - the counters, FIFO and IRQST keep their values
+     - leaving reset with BO = 1 restarts recovery from zero
+   - **TXREQ** takes effect at the next sample point that enters bus idle or sees a frame start. **ABORT** is carried out at the first edge where TXBUSY = 0.
+   - **Other choices:**
+     - the controller never requests an overload frame for an internal reason
+     - PHASE_SEG2 = 2 when the PS2 field is 0
+     - SJW is applied as programmed, even when it is larger than a phase segment
+
+3. **Five hardest interactions**
+   1. A lone transmitter with no ACK: +8 per attempt, an active flag on the error that makes it error passive, then rule 3(a) freezing TEC while suspend transmission lengthens the retry spacing. ("Fault confinement", "Overload frames and interframe space")
+   2. A CRC error flag starts after the ACK delimiter; stuff, form and bit error flags start at the next bit. ("Error detection and signalling")
+   3. A dominant 7th EOF bit: receivers store the frame and send an overload frame, while the transmitter takes a form error and retransmits. ("Frame reception and filtering", "Overload frames and interframe space")
+   4. A resynchronization with |e| > SJW is only partly absorbed, so later sample points and the channel's own `tx` transitions shift. Hard synchronization also applies during bus integration. ("Bit timing and synchronization")
+   5. Bus integration and bus-off recovery length in cycles, given the 3-cycle loop delay, dominant bits restarting the 11-bit run, and leaving reset mode with BO = 1. ("Bus model", "Fault confinement", "Modes")
+
+**Failures**
+- **Failure 1** (suite 0, MODE expected 6): spec is clear. LISTEN and LOOPBACK load only at an edge where RESET = 1 before the edge, and the RTL does this exactly. No change.
+- **Failure 2** (suite 0, channel 1 IRQST expected 0xC0): spec is clear. EWI and EPI set only when EW or EP actually changes, and ERRCNT can only be written in reset mode. In the RTL neither status bit changed, probably because channel 1 was already error passive after running in normal mode instead of loopback (the MODE rule). No change.
+- **Failure 3** (suite 1, write 3 then 0): spec is clear. The write of 0 happens with RESET = 1 before the edge, so LISTEN loads 0. No change.
+- **Failure 4** (suite 1, write 5 then 0): spec is clear. Same rule, so LOOPBACK loads 0. No change.
+- **Failure 5** (suite 2, IRQSUM expected 2): spec is clear. IRQSUM[0] is channel 0's IRQST AND IRQEN, and channel 0 follows every frame on the shared bus. A channel 0 bit was set by a stated rule, probably because channel 1 was in normal mode, not loopback. No change.
+- **Failure 6** (suite 3, integration RUN expected 2): spec is clear. The first count matched and the second came later in the RTL. Only two stated rules can cause that: PHASE_SEG2 = 2 when PS2 = 0, or a hard synchronization during integration restarting the bit. No change.
+- **Failure 7** (suite 5, IRQSUM expected 2): spec is clear, same as failure 5. No change.

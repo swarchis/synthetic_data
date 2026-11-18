@@ -1,0 +1,53 @@
+The files you wrote earlier are in this folder. Engineers wrote test suites from your spec, and some of their checks
+failed on your RTL. Each failure below shows what the check expected and what your RTL did:
+
+Failure 1 (suite 0, test `reset_presence_and_short`):
+  the failing check is test file line 328 (marked >), with the lines before it:
+      322 |                 expected = (1, 0, 0)
+      323 |             elif tick < g + h + 2:
+      324 |                 expected = (1, 1, 0)
+      325 |             else:
+      326 |                 expected = (0, 0, 0)
+      327 |             assert b.drive() == expected, (od, tick, b.drive(), expected)
+      328 >             assert bool(status & 1) == (tick < end)
+  what happened: AssertionError: assert False == (293 < 484) | +  where False = bool((68 & 1))
+
+Failure 2 (suite 1, test `reset_presence_and_short`):
+  the failing check is test file line 381 (marked >), with the lines before it:
+      375 |             elif apu and tick < g + h + 2:
+      376 |                 expected = (1, 1, 0)
+      377 |             else:
+      378 |                 expected = (0, 0, 0)
+      379 |             assert b.drive() == expected, (od, tick)
+      380 |             status = await b.status()
+      381 >             assert bool(status & 1) == (tick < final)
+  what happened: AssertionError: assert False == (293 < 484) | +  where False = bool((68 & 1))
+
+Failure 3 (suite 3, test `reset_presence_and_short`):
+  the failing check is test file line 351 (marked >), with the lines before it:
+      345 |                     expected = (1, 0, 0)
+      346 |                 elif tick < g + h + 2:
+      347 |                     expected = (1, 1, 0)
+      348 |                 else:
+      349 |                     expected = (0, 0, 0)
+      350 |                 assert b.drive() == expected
+      351 >                 assert bool(status & 1) == (tick != last)
+  what happened: AssertionError: assert False == (293 != 484) | +  where False = bool((68 & 1))
+
+Failure 4 (suite 6, test `reset_presence_and_short`):
+  the failing check is test file line 382 (marked >), with the lines before it:
+      376 |                 expected = (1, 0, 0)
+      377 |             elif apu and release <= i < release + 2:
+      378 |                 expected = (1, 1, 0)
+      379 |             else:
+      380 |                 expected = (0, 0, 0)
+      381 |             assert drive(dut) == expected
+      382 >             assert bool(s & 1) == (i < end)
+  what happened: AssertionError: assert False == (294 < 485) | +  where False = bool((68 & 1))
+
+For each one, decide from your spec text alone who is right:
+- If your spec is wrong, ambiguous, or silent on that behavior, fix the spec. Change the RTL only if the RTL does
+  something a real product never would.
+- If your spec clearly and unambiguously states the behavior your RTL has, change nothing for that item.
+Rerun `./check.sh` until it passes. End with the same final message as before, plus one line per failure saying
+which case it was.

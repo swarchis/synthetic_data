@@ -1,0 +1,82 @@
+{
+ "gen_r7_opus#0": {
+  "grade_reason": "fails on the correct design: reset_presence_and_short; AssertionError: assert False == (293 < 484)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_presence_and_short",
+    "message": "AssertionError: assert False == (293 < 484) | +  where False = bool((68 & 1))",
+    "line": 328,
+    "context": [
+     "  322 |                 expected = (1, 0, 0)",
+     "  323 |             elif tick < g + h + 2:",
+     "  324 |                 expected = (1, 1, 0)",
+     "  325 |             else:",
+     "  326 |                 expected = (0, 0, 0)",
+     "  327 |             assert b.drive() == expected, (od, tick, b.drive(), expected)",
+     "  328 >             assert bool(status & 1) == (tick < end)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#3": {
+  "grade_reason": "fails on the correct design: reset_presence_and_short; AssertionError: assert False == (293 != 484)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_presence_and_short",
+    "message": "AssertionError: assert False == (293 != 484) | +  where False = bool((68 & 1))",
+    "line": 351,
+    "context": [
+     "  345 |                     expected = (1, 0, 0)",
+     "  346 |                 elif tick < g + h + 2:",
+     "  347 |                     expected = (1, 1, 0)",
+     "  348 |                 else:",
+     "  349 |                     expected = (0, 0, 0)",
+     "  350 |                 assert b.drive() == expected",
+     "  351 >                 assert bool(status & 1) == (tick != last)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#1": {
+  "grade_reason": "fails on the correct design: reset_presence_and_short; AssertionError: assert False == (293 < 484)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_presence_and_short",
+    "message": "AssertionError: assert False == (293 < 484) | +  where False = bool((68 & 1))",
+    "line": 381,
+    "context": [
+     "  375 |             elif apu and tick < g + h + 2:",
+     "  376 |                 expected = (1, 1, 0)",
+     "  377 |             else:",
+     "  378 |                 expected = (0, 0, 0)",
+     "  379 |             assert b.drive() == expected, (od, tick)",
+     "  380 |             status = await b.status()",
+     "  381 >             assert bool(status & 1) == (tick < final)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_opus#6": {
+  "grade_reason": "fails on the correct design: reset_presence_and_short; AssertionError: assert False == (294 < 485)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_presence_and_short",
+    "message": "AssertionError: assert False == (294 < 485) | +  where False = bool((68 & 1))",
+    "line": 382,
+    "context": [
+     "  376 |                 expected = (1, 0, 0)",
+     "  377 |             elif apu and release <= i < release + 2:",
+     "  378 |                 expected = (1, 1, 0)",
+     "  379 |             else:",
+     "  380 |                 expected = (0, 0, 0)",
+     "  381 |             assert drive(dut) == expected",
+     "  382 >             assert bool(s & 1) == (i < end)"
+    ]
+   }
+  ]
+ }
+}

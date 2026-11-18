@@ -1,0 +1,21 @@
+{
+  "name": "gen_r4_fable",
+  "description": "Dual-channel classical CAN 2.0B controller with APB3 interface: standard and extended data and remote frames, one transmit buffer with abort and a 4-entry receive FIFO per channel, acceptance filter, programmable bit timing with hard synchronization and resynchronization, full error signalling and fault confinement with bus-off recovery, overload frames, listen-only and loopback modes, both channels and one external pin on a modeled wired-AND bus",
+  "source": "Written from scratch for this benchmark (no third-party code)",
+  "license": "Apache-2.0",
+  "created": "2026-11-15",
+  "kind": "multi_module",
+  "top": "gen_can",
+  "build": {
+    "presample_per_op": 18,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 240
+  }
+}

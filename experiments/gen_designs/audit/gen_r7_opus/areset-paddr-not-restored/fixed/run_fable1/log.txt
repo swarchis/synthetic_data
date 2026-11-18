@@ -1,0 +1,68 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.t01_registers (1/16)
+  6595.00ns INFO     cocotb.regression                  test_dut.t01_registers passed
+  6595.00ns INFO     cocotb.regression                  running test_dut.t02_reset_std (2/16)
+ 62250.00ns INFO     cocotb.regression                  test_dut.t02_reset_std passed
+ 62250.00ns INFO     cocotb.regression                  running test_dut.t03_reset_od (3/16)
+114145.00ns INFO     cocotb.regression                  test_dut.t03_reset_od passed
+114145.00ns INFO     cocotb.regression                  running test_dut.t04_bit (4/16)
+150640.00ns INFO     cocotb.regression                  test_dut.t04_bit passed
+150640.00ns INFO     cocotb.regression                  running test_dut.t05_write (5/16)
+188955.00ns INFO     cocotb.regression                  test_dut.t05_write passed
+188955.00ns INFO     cocotb.regression                  running test_dut.t06_read (6/16)
+207550.01ns INFO     cocotb.regression                  test_dut.t06_read passed
+207550.01ns INFO     cocotb.regression                  running test_dut.t07_triplet (7/16)
+233535.01ns INFO     cocotb.regression                  test_dut.t07_triplet passed
+233535.01ns INFO     cocotb.regression                  running test_dut.t08_wait_timeout (8/16)
+277370.01ns INFO     cocotb.regression                  test_dut.t08_wait_timeout passed
+277370.01ns INFO     cocotb.regression                  running test_dut.t09_block (9/16)
+474415.01ns INFO     cocotb.regression                  test_dut.t09_block passed
+474415.01ns INFO     cocotb.regression                  running test_dut.t10_abort (10/16)
+516290.01ns INFO     cocotb.regression                  test_dut.t10_abort passed
+516290.01ns INFO     cocotb.regression                  running test_dut.t11_collisions (11/16)
+557725.01ns INFO     cocotb.regression                  test_dut.t11_collisions passed
+557725.01ns INFO     cocotb.regression                  running test_dut.t12_divisors (12/16)
+590480.01ns INFO     cocotb.regression                  test_dut.t12_divisors passed
+590480.01ns INFO     cocotb.regression                  running test_dut.t13_strong_pullup (13/16)
+610285.01ns INFO     cocotb.regression                  test_dut.t13_strong_pullup passed
+610285.01ns INFO     cocotb.regression                  running test_dut.t14_async_reset (14/16)
+626260.01ns INFO     cocotb.regression                  test_dut.t14_async_reset passed
+626260.01ns INFO     cocotb.regression                  running test_dut.t15_filter (15/16)
+652255.01ns INFO     cocotb.regression                  test_dut.t15_filter passed
+652255.01ns INFO     cocotb.regression                  running test_dut.t16_random (16/16)
+836610.02ns INFO     cocotb.regression                  test_dut.t16_random passed
+836610.02ns INFO     cocotb.regression                  ****************************************************************************************
+                                                        ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************
+                                                        ** test_dut.t01_registers           PASS        6595.00           0.03     207937.03  **
+                                                        ** test_dut.t02_reset_std           PASS       55655.00           0.29     194721.22  **
+                                                        ** test_dut.t03_reset_od            PASS       51895.00           0.26     199400.72  **
+                                                        ** test_dut.t04_bit                 PASS       36495.00           0.18     198768.33  **
+                                                        ** test_dut.t05_write               PASS       38315.00           0.20     195388.54  **
+                                                        ** test_dut.t06_read                PASS       18595.00           0.10     195231.04  **
+                                                        ** test_dut.t07_triplet             PASS       25985.00           0.13     192708.45  **
+                                                        ** test_dut.t08_wait_timeout        PASS       43835.00           0.22     197914.71  **
+                                                        ** test_dut.t09_block               PASS      197045.00           1.02     193601.99  **
+                                                        ** test_dut.t10_abort               PASS       41875.00           0.23     185323.86  **
+                                                        ** test_dut.t11_collisions          PASS       41435.00           0.22     189778.77  **
+                                                        ** test_dut.t12_divisors            PASS       32755.00           0.16     200754.17  **
+                                                        ** test_dut.t13_strong_pullup       PASS       19805.00           0.10     191362.29  **
+                                                        ** test_dut.t14_async_reset         PASS       15975.00           0.08     190351.93  **
+                                                        ** test_dut.t15_filter              PASS       25995.00           0.13     204953.87  **
+                                                        ** test_dut.t16_random              PASS      184355.00           0.94     195662.44  **
+                                                        ****************************************************************************************
+                                                        ** TESTS=16 PASS=16 FAIL=0 SKIP=0             836610.02           4.29     194856.71  **
+                                                        ****************************************************************************************

@@ -1,0 +1,87 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.t01_registers (1/16)
+  6595.00ns INFO     cocotb.regression                  test_dut.t01_registers passed
+  6595.00ns INFO     cocotb.regression                  running test_dut.t02_reset_std (2/16)
+ 62250.00ns INFO     cocotb.regression                  test_dut.t02_reset_std passed
+ 62250.00ns INFO     cocotb.regression                  running test_dut.t03_reset_od (3/16)
+114145.00ns INFO     cocotb.regression                  test_dut.t03_reset_od passed
+114145.00ns INFO     cocotb.regression                  running test_dut.t04_bit (4/16)
+150640.00ns INFO     cocotb.regression                  test_dut.t04_bit passed
+150640.00ns INFO     cocotb.regression                  running test_dut.t05_write (5/16)
+188955.00ns INFO     cocotb.regression                  test_dut.t05_write passed
+188955.00ns INFO     cocotb.regression                  running test_dut.t06_read (6/16)
+207550.01ns INFO     cocotb.regression                  test_dut.t06_read passed
+207550.01ns INFO     cocotb.regression                  running test_dut.t07_triplet (7/16)
+233535.01ns INFO     cocotb.regression                  test_dut.t07_triplet passed
+233535.01ns INFO     cocotb.regression                  running test_dut.t08_wait_timeout (8/16)
+277370.01ns INFO     cocotb.regression                  test_dut.t08_wait_timeout passed
+277370.01ns INFO     cocotb.regression                  running test_dut.t09_block (9/16)
+474415.01ns INFO     cocotb.regression                  test_dut.t09_block passed
+474415.01ns INFO     cocotb.regression                  running test_dut.t10_abort (10/16)
+516290.01ns INFO     cocotb.regression                  test_dut.t10_abort passed
+516290.01ns INFO     cocotb.regression                  running test_dut.t11_collisions (11/16)
+557725.01ns INFO     cocotb.regression                  test_dut.t11_collisions passed
+557725.01ns INFO     cocotb.regression                  running test_dut.t12_divisors (12/16)
+590480.01ns INFO     cocotb.regression                  test_dut.t12_divisors passed
+590480.01ns INFO     cocotb.regression                  running test_dut.t13_strong_pullup (13/16)
+609721.01ns WARNING  cocotb.regression                  test_dut.t13_strong_pullup failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1474, in t13_strong_pullup
+                                                            await tb.areset(1)
+                                                          File "/w/test_dut.py", line 590, in areset
+                                                            self.chk_rd(A_STATUS)
+                                                          File "/w/test_dut.py", line 550, in chk_rd
+                                                            assert got == exp, "cycle %d PRDATA[0x%x] got 0x%x exp 0x%x" % (self.n, addr, got, exp)
+                                                        AssertionError: cycle 1921 PRDATA[0x10] got 0x1863 exp 0x40
+                                                        assert 6243 == 64
+609721.01ns INFO     cocotb.regression                  running test_dut.t14_async_reset (14/16)
+610032.01ns WARNING  cocotb.regression                  test_dut.t14_async_reset failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1489, in t14_async_reset
+                                                            await tb.areset(0)
+                                                          File "/w/test_dut.py", line 590, in areset
+                                                            self.chk_rd(A_STATUS)
+                                                          File "/w/test_dut.py", line 550, in chk_rd
+                                                            assert got == exp, "cycle %d PRDATA[0x%x] got 0x%x exp 0x%x" % (self.n, addr, got, exp)
+                                                        AssertionError: cycle 27 PRDATA[0x10] got 0x1863 exp 0x40
+                                                        assert 6243 == 64
+610032.01ns INFO     cocotb.regression                  running test_dut.t15_filter (15/16)
+636037.01ns INFO     cocotb.regression                  test_dut.t15_filter passed
+636037.01ns INFO     cocotb.regression                  running test_dut.t16_random (16/16)
+820392.02ns INFO     cocotb.regression                  test_dut.t16_random passed
+820392.02ns INFO     cocotb.regression                  ****************************************************************************************
+                                                        ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************
+                                                        ** test_dut.t01_registers           PASS        6595.00           0.04     181796.46  **
+                                                        ** test_dut.t02_reset_std           PASS       55655.00           0.32     172512.08  **
+                                                        ** test_dut.t03_reset_od            PASS       51895.00           0.30     175871.39  **
+                                                        ** test_dut.t04_bit                 PASS       36495.00           0.21     174785.77  **
+                                                        ** test_dut.t05_write               PASS       38315.00           0.28     134972.65  **
+                                                        ** test_dut.t06_read                PASS       18595.00           0.19      98856.12  **
+                                                        ** test_dut.t07_triplet             PASS       25985.00           0.18     143316.69  **
+                                                        ** test_dut.t08_wait_timeout        PASS       43835.00           0.34     129711.42  **
+                                                        ** test_dut.t09_block               PASS      197045.00           1.41     140086.61  **
+                                                        ** test_dut.t10_abort               PASS       41875.00           0.27     154877.87  **
+                                                        ** test_dut.t11_collisions          PASS       41435.00           0.26     162204.75  **
+                                                        ** test_dut.t12_divisors            PASS       32755.00           0.19     176903.53  **
+                                                        ** test_dut.t13_strong_pullup       FAIL       19241.00           0.11     167416.34  **
+                                                        ** test_dut.t14_async_reset         FAIL         311.00           0.00     157222.85  **
+                                                        ** test_dut.t15_filter              PASS       26005.00           0.15     173392.68  **
+                                                        ** test_dut.t16_random              PASS      184355.00           1.15     160323.69  **
+                                                        ****************************************************************************************
+                                                        ** TESTS=16 PASS=14 FAIL=2 SKIP=0             820392.02           5.39     152119.48  **
+                                                        ****************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2

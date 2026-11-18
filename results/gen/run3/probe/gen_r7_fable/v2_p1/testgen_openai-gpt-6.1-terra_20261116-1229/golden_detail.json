@@ -1,0 +1,62 @@
+{
+ "gen_r7_fable#2": {
+  "grade_reason": "fails on the correct design: reset_timing_and_detection; AssertionError: assert (80 & 1)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_timing_and_detection",
+    "message": "AssertionError: assert (80 & 1)",
+    "line": 343,
+    "context": [
+     "  337 |             if mode == \"short\" and tick == 293:",
+     "  338 |                 assert (result[0] & 1) == 0",
+     "  339 |                 assert result[0] & (1 << 6)",
+     "  340 |                 assert not (result[0] & (1 << 5))",
+     "  341 |                 break",
+     "  342 |             if tick < 484:",
+     "  343 >                 assert result[0] & 1"
+    ]
+   }
+  ]
+ },
+ "gen_r7_fable#1": {
+  "grade_reason": "fails on the correct design: registers_and_interrupts",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_interrupts",
+    "message": "AssertionError: assert 1024 == 0",
+    "line": 151,
+    "context": [
+     "  145 |     await wr(dut, CFG, 0x11)",
+     "  146 |     assert int(dut.IRQ.value) == 0",
+     "  147 |     assert await peek(dut, IFLAG) & (1 << 6)",
+     "  148 |     assert int(dut.IRQ.value) == 1",
+     "  149 |     await wr(dut, IFLAG, 1 << 6)",
+     "  150 |     assert int(dut.IRQ.value) == 1",
+     "  151 >     assert await peek(dut, IFLAG) == 0"
+    ]
+   }
+  ]
+ },
+ "gen_r7_fable#4": {
+  "grade_reason": "fails on the correct design: registers_interrupts_and_fifos; TypeError: Bench.write() got an unexpected keyword argument 'sel'",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_interrupts_and_fifos",
+    "message": "TypeError: Bench.write() got an unexpected keyword argument 'sel'",
+    "line": 160,
+    "context": [
+     "  154 |     for addr, mask in ((IEN, 0x1FFF), (DIVSTD, 0xFF), (DIVOD, 0xFF),",
+     "  155 |                        (FILT, 15), (TMO, 255), (BLEN, 31)):",
+     "  156 |         for value in (0xFFFFFFFF, 0x123456A5, 0):",
+     "  157 |             await b.write(addr, value)",
+     "  158 |             assert await b.peek(addr) == (value & mask), addr",
+     "  159 | ",
+     "  160 >     await b.write(DIVSTD, 0x55, sel=0, enable=1)"
+    ]
+   }
+  ]
+ }
+}

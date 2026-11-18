@@ -1,0 +1,33 @@
+grading 8 answers (0 already graded), 6 at a time
+  [1/8] gen_r6_fable#0       graded       score 0.93 partial 0.93  caught 37/40
+  [2/8] gen_r6_fable#2       fails_golden score 0.00 partial 0.00  fails on the correct design: rtc_reference_test; AssertionError: pre edge cycle 25 addr a500003c got
+  [3/8] gen_r6_fable#4       graded       score 0.90 partial 0.90  caught 36/40
+  [4/8] gen_r6_fable#5       rejected     score 0.00 partial 0.00  not allowed: syntax error: invalid syntax. Perhaps you forgot a comma? (<unknown>, line 539)
+  [5/8] gen_r6_fable#6       graded       score 0.93 partial 0.93  caught 37/40
+  [6/8] gen_r6_fable#3       graded       score 0.90 partial 0.90  caught 36/40
+  [7/8] gen_r6_fable#7       graded       score 0.90 partial 0.90  caught 36/40
+  [8/8] gen_r6_fable#1       graded       score 0.90 partial 0.90  caught 36/40
+
+model      openai:gpt-6.1-terra (effort medium, prompt ts3)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      68.1% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    68.1% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 6, fails_golden 1, rejected 1
+cost       $0.7946 (prices in/out per 1M: $2.0 / $10.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r6_fable      68.1%   68.1%   0.93/0.93 FG/0.00 0.90/0.90 RJ 0.93/0.93 0.90/0.90 0.90/0.90 0.90/0.90 40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       32/36
+  compare_flip     6/6
+  const_change     0/12
+  delete_stmt      18/18
+  drop_not         24/24
+  invert_if        36/36
+  logic_flip       24/24
+  multi2           24/24
+  multi3           30/30
+  multi4           12/12
+  signal_swap      12/18
+

@@ -1,0 +1,150 @@
+{
+ "gen_r7_fable#1": {
+  "grade_reason": "fails on the correct design: slots_bytes_crc_and_strong_pullup, reset_triplet_active_pullup_and_forced_low; AssertionError: assert (80 & 1)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "slots_bytes_crc_and_strong_pullup",
+    "message": "AssertionError: assert 0 == 1 | +  where 0 = int(Logic('0')) | +    where Logic('0') = LogicObject(gen_onewire.ow_oe).value | +      where LogicObject(gen_onewire.ow_oe) = HierarchyObject(gen_onewire with definition gen_onewire).ow_oe",
+    "line": 82,
+    "context": [
+     "   76 | ",
+     "   77 | def crc_step(crc, bit):",
+     "   78 |     return (crc >> 1) ^ (0x8C if ((crc ^ bit) & 1) else 0)",
+     "   79 | ",
+     "   80 | ",
+     "   81 | def pins(dut, oe, out):",
+     "   82 >     assert int(dut.ow_oe.value) == oe"
+    ]
+   },
+   {
+    "test": "reset_triplet_active_pullup_and_forced_low",
+    "message": "AssertionError: assert (80 & 1)",
+    "line": 334,
+    "context": [
+     "  328 |                 pins(dut, 0, 1)",
+     "  329 |             elif k < 290:",
+     "  330 |                 pins(dut, 1, 0)",
+     "  331 |             else:",
+     "  332 |                 pins(dut, 0, 1)",
+     "  333 |             if k < end:",
+     "  334 >                 assert status & 1"
+    ]
+   }
+  ]
+ },
+ "gen_r7_fable#4": {
+  "grade_reason": "fails on the correct design: reset_timeout_abort_and_pullups; AssertionError: assert (80 & 1) == 1",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "reset_timeout_abort_and_pullups",
+    "message": "AssertionError: assert (80 & 1) == 1 | +  where 1 = int(293 < 484)",
+    "line": 300,
+    "context": [
+     "  294 |     for k in range(1, 485):",
+     "  295 |         line = 0 if 310 <= k < 340 else 1",
+     "  296 |         status = await edge(dut, 0x04, line=line)",
+     "  297 |         low = 10 <= k < 290",
+     "  298 |         assert int(dut.ow_oe.value) == int(low)",
+     "  299 |         assert int(dut.ow_o.value) == (0 if low else 1)",
+     "  300 >         assert (status & 1) == int(k < 484)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_fable#5": {
+  "grade_reason": "fails on the correct design: registers_and_interrupts, reset_timing_and_presence; AssertionError: assert False == (293 < 484)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "registers_and_interrupts",
+    "message": "AssertionError: assert 5798 == (166 & 8191)",
+    "line": 89,
+    "context": [
+     "   83 | ",
+     "   84 |     for addr, mask in [(0x10, 0x1FFF), (0x14, 255), (0x18, 255),",
+     "   85 |                        (0x1C, 15), (0x20, 255), (0x24, 31)]:",
+     "   86 |         await write(dut, addr, 0xA5A5FFFF)",
+     "   87 |         assert await peek(dut, addr) == mask",
+     "   88 |         await write(dut, addr, 0x123456A6)",
+     "   89 >         assert await peek(dut, addr) == (0xA6 & mask)"
+    ]
+   },
+   {
+    "test": "reset_timing_and_presence",
+    "message": "AssertionError: assert False == (293 < 484) | +  where False = bool((80 & 1))",
+    "line": 381,
+    "context": [
+     "  375 |     for tick in range(1, 485):",
+     "  376 |         _, out = await cycle(dut, addr=0x04)",
+     "  377 |         expected_low = 10 <= tick < 290",
+     "  378 |         assert (out[\"oe\"], out[\"o\"]) == (",
+     "  379 |             (1, 0) if expected_low else (0, 1)",
+     "  380 |         )",
+     "  381 >         assert bool(out[\"data\"] & 1) == (tick < 484)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_fable#6": {
+  "grade_reason": "fails on the correct design: byte_slots_crc_and_receive_fifo; AssertionError: assert 0 == 150",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "byte_slots_crc_and_receive_fifo",
+    "message": "AssertionError: assert 0 == 150",
+    "line": 299,
+    "context": [
+     "  293 |         await b.step()",
+     "  294 |     assert ((await b.rd(STATUS) >> 16) & 7) == 4",
+     "  295 |     assert (await b.rd(IFLAG)) & (1 << 8)",
+     "  296 |     for value in values[:4]:",
+     "  297 |         assert await b.rd(RXDATA) == value",
+     "  298 |         assert await b.rd(RXDATA) == value",
+     "  299 >         assert await b.pop() == value"
+    ]
+   }
+  ]
+ },
+ "gen_r7_fable#0": {
+  "grade_reason": "fails on the correct design: standard_slot_and_reset_timing; AssertionError: assert (80 & 1) == (293 < 484)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "standard_slot_and_reset_timing",
+    "message": "AssertionError: assert (80 & 1) == (293 < 484)",
+    "line": 345,
+    "context": [
+     "  339 |     assert out[3:5] == (0, 1)",
+     "  340 |     for tick in range(1, 485):",
+     "  341 |         wire = 0 if 305 <= tick <= 340 else 1",
+     "  342 |         out = await b.step(0x04, wire=wire)",
+     "  343 |         expected = (1, 0) if 10 <= tick < 290 else (0, 1)",
+     "  344 |         assert out[3:5] == expected",
+     "  345 >         assert (out[0] & 1) == (tick < 484)"
+    ]
+   }
+  ]
+ },
+ "gen_r7_fable#7": {
+  "grade_reason": "fails on the correct design: fifo_stall_thresholds_and_strong_pullup; AssertionError: assert (0, 1) == (1, 0)",
+  "status": "ran",
+  "failures": [
+   {
+    "test": "fifo_stall_thresholds_and_strong_pullup",
+    "message": "AssertionError: assert (0, 1) == (1, 0)",
+    "line": 249,
+    "context": [
+     "  243 |             value, oe, out, spu, irq = await step(dut, addr=addr, wire=wire)",
+     "  244 |             if tick < low:",
+     "  245 |                 assert (oe, out) == (1, 0)",
+     "  246 |             elif tick < length:",
+     "  247 |                 assert (oe, out) == (0, 1)",
+     "  248 |             elif bit_index < 7:",
+     "  249 >                 assert (oe, out) == (1, 0)"
+    ]
+   }
+  ]
+ }
+}

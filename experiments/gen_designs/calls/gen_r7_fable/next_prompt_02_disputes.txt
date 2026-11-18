@@ -1,0 +1,97 @@
+The files you wrote earlier are in this folder. Engineers wrote test suites from your spec, and some of their checks
+failed on your RTL. Each failure below shows what the check expected and what your RTL did:
+
+Failure 1 (suite 0, test `standard_slot_and_reset_timing`):
+  the failing check is test file line 345 (marked >), with the lines before it:
+      339 |     assert out[3:5] == (0, 1)
+      340 |     for tick in range(1, 485):
+      341 |         wire = 0 if 305 <= tick <= 340 else 1
+      342 |         out = await b.step(0x04, wire=wire)
+      343 |         expected = (1, 0) if 10 <= tick < 290 else (0, 1)
+      344 |         assert out[3:5] == expected
+      345 >         assert (out[0] & 1) == (tick < 484)
+  what happened: AssertionError: assert (80 & 1) == (293 < 484)
+
+Failure 2 (suite 1, test `slots_bytes_crc_and_strong_pullup`):
+  the failing check is test file line 82 (marked >), with the lines before it:
+       76 | 
+       77 | def crc_step(crc, bit):
+       78 |     return (crc >> 1) ^ (0x8C if ((crc ^ bit) & 1) else 0)
+       79 | 
+       80 | 
+       81 | def pins(dut, oe, out):
+       82 >     assert int(dut.ow_oe.value) == oe
+  what happened: AssertionError: assert 0 == 1 | +  where 0 = int(Logic('0')) | +    where Logic('0') = LogicObject(gen_onewire.ow_oe).value | +      where LogicObject(gen_onewire.ow_oe) = HierarchyObject(gen_onewire with definition gen_onewire).ow_oe
+
+Failure 3 (suite 1, test `reset_triplet_active_pullup_and_forced_low`):
+  the failing check is test file line 334 (marked >), with the lines before it:
+      328 |                 pins(dut, 0, 1)
+      329 |             elif k < 290:
+      330 |                 pins(dut, 1, 0)
+      331 |             else:
+      332 |                 pins(dut, 0, 1)
+      333 |             if k < end:
+      334 >                 assert status & 1
+  what happened: AssertionError: assert (80 & 1)
+
+Failure 4 (suite 4, test `reset_timeout_abort_and_pullups`):
+  the failing check is test file line 300 (marked >), with the lines before it:
+      294 |     for k in range(1, 485):
+      295 |         line = 0 if 310 <= k < 340 else 1
+      296 |         status = await edge(dut, 0x04, line=line)
+      297 |         low = 10 <= k < 290
+      298 |         assert int(dut.ow_oe.value) == int(low)
+      299 |         assert int(dut.ow_o.value) == (0 if low else 1)
+      300 >         assert (status & 1) == int(k < 484)
+  what happened: AssertionError: assert (80 & 1) == 1 | +  where 1 = int(293 < 484)
+
+Failure 5 (suite 5, test `registers_and_interrupts`):
+  the failing check is test file line 89 (marked >), with the lines before it:
+       83 | 
+       84 |     for addr, mask in [(0x10, 0x1FFF), (0x14, 255), (0x18, 255),
+       85 |                        (0x1C, 15), (0x20, 255), (0x24, 31)]:
+       86 |         await write(dut, addr, 0xA5A5FFFF)
+       87 |         assert await peek(dut, addr) == mask
+       88 |         await write(dut, addr, 0x123456A6)
+       89 >         assert await peek(dut, addr) == (0xA6 & mask)
+  what happened: AssertionError: assert 5798 == (166 & 8191)
+
+Failure 6 (suite 5, test `reset_timing_and_presence`):
+  the failing check is test file line 381 (marked >), with the lines before it:
+      375 |     for tick in range(1, 485):
+      376 |         _, out = await cycle(dut, addr=0x04)
+      377 |         expected_low = 10 <= tick < 290
+      378 |         assert (out["oe"], out["o"]) == (
+      379 |             (1, 0) if expected_low else (0, 1)
+      380 |         )
+      381 >         assert bool(out["data"] & 1) == (tick < 484)
+  what happened: AssertionError: assert False == (293 < 484) | +  where False = bool((80 & 1))
+
+Failure 7 (suite 6, test `byte_slots_crc_and_receive_fifo`):
+  the failing check is test file line 299 (marked >), with the lines before it:
+      293 |         await b.step()
+      294 |     assert ((await b.rd(STATUS) >> 16) & 7) == 4
+      295 |     assert (await b.rd(IFLAG)) & (1 << 8)
+      296 |     for value in values[:4]:
+      297 |         assert await b.rd(RXDATA) == value
+      298 |         assert await b.rd(RXDATA) == value
+      299 >         assert await b.pop() == value
+  what happened: AssertionError: assert 0 == 150
+
+Failure 8 (suite 7, test `fifo_stall_thresholds_and_strong_pullup`):
+  the failing check is test file line 249 (marked >), with the lines before it:
+      243 |             value, oe, out, spu, irq = await step(dut, addr=addr, wire=wire)
+      244 |             if tick < low:
+      245 |                 assert (oe, out) == (1, 0)
+      246 |             elif tick < length:
+      247 |                 assert (oe, out) == (0, 1)
+      248 |             elif bit_index < 7:
+      249 >                 assert (oe, out) == (1, 0)
+  what happened: AssertionError: assert (0, 1) == (1, 0)
+
+For each one, decide from your spec text alone who is right:
+- If your spec is wrong, ambiguous, or silent on that behavior, fix the spec. Change the RTL only if the RTL does
+  something a real product never would.
+- If your spec clearly and unambiguously states the behavior your RTL has, change nothing for that item.
+Rerun `./check.sh` until it passes. End with the same final message as before, plus one line per failure saying
+which case it was.

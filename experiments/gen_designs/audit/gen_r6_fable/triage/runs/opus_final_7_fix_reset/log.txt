@@ -1,0 +1,73 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_rtc -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_rtc TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_and_protection (1/12)
+ 13180.00ns INFO     cocotb.regression                  test_dut.test_reset_and_protection passed
+ 13180.00ns INFO     cocotb.regression                  running test_dut.test_default_run_and_async_reset (2/12)
+ 68700.00ns WARNING  cocotb.regression                  test_dut.test_default_run_and_async_reset failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 913, in test_default_run_and_async_reset
+                                                            await tb.async_reset(1)
+                                                          File "/w/test_dut.py", line 701, in async_reset
+                                                            self.chk_prdata(self.cur_addr, "in-reset")
+                                                          File "/w/test_dut.py", line 575, in chk_prdata
+                                                            assert got == exp, ("PRDATA mismatch (" + tag + ") cycle " + str(self.ncyc) + " addr "
+                                                        AssertionError: PRDATA mismatch (in-reset) cycle 1382 addr 0x18: got 0x0 exp 0x300041
+                                                        assert 0 == 3145793
+ 68700.00ns INFO     cocotb.regression                  running test_dut.test_calendar (3/12)
+138120.00ns INFO     cocotb.regression                  test_dut.test_calendar passed
+138120.00ns INFO     cocotb.regression                  running test_dut.test_hour_commands (4/12)
+181700.00ns INFO     cocotb.regression                  test_dut.test_hour_commands passed
+181700.00ns INFO     cocotb.regression                  running test_dut.test_shift (5/12)
+221440.00ns INFO     cocotb.regression                  test_dut.test_shift passed
+221440.00ns INFO     cocotb.regression                  running test_dut.test_calibration (6/12)
+614660.01ns INFO     cocotb.regression                  test_dut.test_calibration passed
+614660.01ns INFO     cocotb.regression                  running test_dut.test_alarm (7/12)
+672080.01ns INFO     cocotb.regression                  test_dut.test_alarm passed
+672080.01ns INFO     cocotb.regression                  running test_dut.test_wakeup (8/12)
+674900.01ns WARNING  cocotb.regression                  test_dut.test_wakeup failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 1068, in test_wakeup
+                                                            await tb.wait_until(lambda m: m.wkwf == 1, 40, "WKWF=1")
+                                                          File "/w/test_dut.py", line 651, in wait_until
+                                                            assert n < maxc, "timeout waiting for " + what
+                                                        AssertionError: timeout waiting for WKWF=1
+                                                        assert 40 < 40
+674900.01ns INFO     cocotb.regression                  running test_dut.test_shadow (9/12)
+699960.01ns INFO     cocotb.regression                  test_dut.test_shadow passed
+699960.01ns INFO     cocotb.regression                  running test_dut.test_fuzz_a (10/12)
+901100.01ns INFO     cocotb.regression                  test_dut.test_fuzz_a passed
+901100.01ns INFO     cocotb.regression                  running test_dut.test_fuzz_b (11/12)
+1102600.01ns INFO     cocotb.regression                  test_dut.test_fuzz_b passed
+1102600.01ns INFO     cocotb.regression                  running test_dut.test_fuzz_c (12/12)
+1304100.01ns INFO     cocotb.regression                  test_dut.test_fuzz_c passed
+1304100.01ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_dut.test_reset_and_protection          PASS       13180.00           0.02     737234.39  **
+                                                        ** test_dut.test_default_run_and_async_reset   FAIL       55520.00           0.06     974896.67  **
+                                                        ** test_dut.test_calendar                      PASS       69420.00           0.08     830682.11  **
+                                                        ** test_dut.test_hour_commands                 PASS       43580.00           0.06     777465.17  **
+                                                        ** test_dut.test_shift                         PASS       39740.00           0.05     827546.00  **
+                                                        ** test_dut.test_calibration                   PASS      393220.00           0.34    1170956.28  **
+                                                        ** test_dut.test_alarm                         PASS       57420.00           0.07     814942.02  **
+                                                        ** test_dut.test_wakeup                        FAIL        2820.00           0.00     992142.72  **
+                                                        ** test_dut.test_shadow                        PASS       25060.00           0.04     591526.02  **
+                                                        ** test_dut.test_fuzz_a                        PASS      201140.00           0.21     966516.41  **
+                                                        ** test_dut.test_fuzz_b                        PASS      201500.00           0.21     960102.16  **
+                                                        ** test_dut.test_fuzz_c                        PASS      201500.00           0.21     974861.43  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=12 PASS=10 FAIL=2 SKIP=0                       1304100.01           1.34     972538.20  **
+                                                        ***************************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2

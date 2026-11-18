@@ -1,0 +1,67 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_rtc -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_rtc TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_keys (1/4)
+   166.00ns WARNING  cocotb.regression                  test_dut.registers_and_keys failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 483, in registers_and_keys
+                                                            await b.cycle(addr)
+                                                          File "/w/test_dut.py", line 421, in cycle
+                                                            assert actual == expected, (
+                                                        AssertionError: pre-edge read cycle 15 addr 0000003c got 0003000f expected 0384000f
+                                                        assert 196623 == 58982415
+   166.00ns INFO     cocotb.regression                  running test_dut.calendar_shadow_shift (2/4)
+   246.00ns WARNING  cocotb.regression                  test_dut.calendar_shadow_shift failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 531, in calendar_shadow_shift
+                                                            await b.enter()
+                                                          File "/w/test_dut.py", line 466, in enter
+                                                            await self.cycle(4)
+                                                          File "/w/test_dut.py", line 434, in cycle
+                                                            assert actual == expected, (
+                                                        AssertionError: post-edge read cycle 7 addr 00000004 got 00001304 expected 00001000
+                                                        assert 4868 == 4096
+   246.00ns INFO     cocotb.regression                  running test_dut.calibration_alarm_wakeup (3/4)
+   326.00ns WARNING  cocotb.regression                  test_dut.calibration_alarm_wakeup failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 562, in calibration_alarm_wakeup
+                                                            await b.enter()
+                                                          File "/w/test_dut.py", line 466, in enter
+                                                            await self.cycle(4)
+                                                          File "/w/test_dut.py", line 434, in cycle
+                                                            assert actual == expected, (
+                                                        AssertionError: post-edge read cycle 7 addr 00000004 got 00001304 expected 00001000
+                                                        assert 4868 == 4096
+   326.00ns INFO     cocotb.regression                  running test_dut.randomized_bus_and_modes (4/4)
+   406.00ns WARNING  cocotb.regression                  test_dut.randomized_bus_and_modes failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 607, in randomized_bus_and_modes
+                                                            await b.enter()
+                                                          File "/w/test_dut.py", line 466, in enter
+                                                            await self.cycle(4)
+                                                          File "/w/test_dut.py", line 434, in cycle
+                                                            assert actual == expected, (
+                                                        AssertionError: post-edge read cycle 7 addr 00000004 got 00001304 expected 00001000
+                                                        assert 4868 == 4096
+   406.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_dut.registers_and_keys         FAIL         166.00           0.00     151540.46  **
+                                                        ** test_dut.calendar_shadow_shift      FAIL          80.00           0.00     171966.09  **
+                                                        ** test_dut.calibration_alarm_wakeup   FAIL          80.00           0.00     165260.92  **
+                                                        ** test_dut.randomized_bus_and_modes   FAIL          80.00           0.00     136567.25  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                     406.00           0.00      93225.97  **
+                                                        *******************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 4

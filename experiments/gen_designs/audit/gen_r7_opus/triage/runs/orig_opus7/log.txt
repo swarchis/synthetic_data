@@ -1,0 +1,142 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.test_reset_values (1/23)
+   845.00ns INFO     cocotb.regression                  test_dut.test_reset_values passed
+   845.00ns INFO     cocotb.regression                  running test_dut.test_register_rw (2/23)
+  1990.00ns WARNING  cocotb.regression                  test_dut.test_register_rw failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 416, in test_register_rw
+                                                            assert env.irq(W) == 0 and env.irq(W + 1) == 1
+                                                                                       ^^^^^^^^^^^^^^
+                                                          File "/w/test_dut.py", line 272, in irq
+                                                            return self.trace[e][1]
+                                                                   ~~~~~~~~~~^^^
+                                                        KeyError: 114
+  1990.00ns INFO     cocotb.regression                  running test_dut.test_fifo_flags (3/23)
+  2145.00ns WARNING  cocotb.regression                  test_dut.test_fifo_flags failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 453, in test_fifo_flags
+                                                            assert env.txlvl(env.last + 1) == i + 1
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/w/test_dut.py", line 266, in txlvl
+                                                            return (self.st(e) >> 8) & 7
+                                                                    ^^^^^^^^^^
+                                                          File "/w/test_dut.py", line 258, in st
+                                                            v = self.trace[e][2]
+                                                                ~~~~~~~~~~^^^
+                                                        KeyError: 15
+  2145.00ns INFO     cocotb.regression                  running test_dut.test_filter_line (4/23)
+  6800.00ns INFO     cocotb.regression                  test_dut.test_filter_line passed
+  6800.00ns INFO     cocotb.regression                  running test_dut.test_bit_standard (5/23)
+ 10345.00ns INFO     cocotb.regression                  test_dut.test_bit_standard passed
+ 10345.00ns INFO     cocotb.regression                  running test_dut.test_default_divisor (6/23)
+ 81540.01ns INFO     cocotb.regression                  test_dut.test_default_divisor passed
+ 81540.01ns INFO     cocotb.regression                  running test_dut.test_write_read_crc (7/23)
+127245.01ns INFO     cocotb.regression                  test_dut.test_write_read_crc passed
+127245.01ns INFO     cocotb.regression                  running test_dut.test_crc_write_wins (8/23)
+138770.01ns INFO     cocotb.regression                  test_dut.test_crc_write_wins passed
+138770.01ns INFO     cocotb.regression                  running test_dut.test_overdrive (9/23)
+163335.01ns INFO     cocotb.regression                  test_dut.test_overdrive passed
+163335.01ns INFO     cocotb.regression                  running test_dut.test_reset_cmd (10/23)
+188590.01ns WARNING  cocotb.regression                  test_dut.test_reset_cmd failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 710, in test_reset_cmd
+                                                            assert env.sb(X + 1, S_SHORT) == 0
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/w/test_dut.py", line 263, in sb
+                                                            return (self.st(e) >> b) & 1
+                                                                    ^^^^^^^^^^
+                                                          File "/w/test_dut.py", line 258, in st
+                                                            v = self.trace[e][2]
+                                                                ~~~~~~~~~~^^^
+                                                        KeyError: 2525
+188590.01ns INFO     cocotb.regression                  running test_dut.test_triplet (11/23)
+212945.01ns INFO     cocotb.regression                  test_dut.test_triplet passed
+212945.01ns INFO     cocotb.regression                  running test_dut.test_apu (12/23)
+238690.01ns INFO     cocotb.regression                  test_dut.test_apu passed
+238690.01ns INFO     cocotb.regression                  running test_dut.test_strong_pullup (13/23)
+239865.01ns WARNING  cocotb.regression                  test_dut.test_strong_pullup failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 787, in test_strong_pullup
+                                                            assert env.sb(env.edge, S_SPUON) == 0
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/w/test_dut.py", line 263, in sb
+                                                            return (self.st(e) >> b) & 1
+                                                                    ^^^^^^^^^^
+                                                          File "/w/test_dut.py", line 259, in st
+                                                            assert v is not None and v >= 0, f"no valid STATUS sample at edge {e}"
+                                                        AssertionError: no valid STATUS sample at edge 116
+                                                        assert (None is not None)
+239865.01ns INFO     cocotb.regression                  running test_dut.test_timeout_and_recovery (14/23)
+240440.01ns WARNING  cocotb.regression                  test_dut.test_timeout_and_recovery failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 856, in test_timeout_and_recovery
+                                                            assert env.sb(env.edge, S_SBR) == 0
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/w/test_dut.py", line 263, in sb
+                                                            return (self.st(e) >> b) & 1
+                                                                    ^^^^^^^^^^
+                                                          File "/w/test_dut.py", line 259, in st
+                                                            assert v is not None and v >= 0, f"no valid STATUS sample at edge {e}"
+                                                        AssertionError: no valid STATUS sample at edge 56
+                                                        assert (None is not None)
+240440.01ns INFO     cocotb.regression                  running test_dut.test_div_change (15/23)
+248235.01ns INFO     cocotb.regression                  test_dut.test_div_change passed
+248235.01ns INFO     cocotb.regression                  running test_dut.test_reject (16/23)
+258320.02ns INFO     cocotb.regression                  test_dut.test_reject passed
+258320.02ns INFO     cocotb.regression                  running test_dut.test_abort (17/23)
+268905.02ns INFO     cocotb.regression                  test_dut.test_abort passed
+268905.02ns INFO     cocotb.regression                  running test_dut.test_block (18/23)
+286400.02ns INFO     cocotb.regression                  test_dut.test_block passed
+286400.02ns INFO     cocotb.regression                  running test_dut.test_block_txur (19/23)
+292555.02ns INFO     cocotb.regression                  test_dut.test_block_txur passed
+292555.02ns INFO     cocotb.regression                  running test_dut.test_block_rxor (20/23)
+321240.02ns INFO     cocotb.regression                  test_dut.test_block_rxor passed
+321240.02ns INFO     cocotb.regression                  running test_dut.test_block_stall (21/23)
+368345.02ns INFO     cocotb.regression                  test_dut.test_block_stall passed
+368345.02ns INFO     cocotb.regression                  running test_dut.test_rx_side_effects (22/23)
+391900.02ns INFO     cocotb.regression                  test_dut.test_rx_side_effects passed
+391900.02ns INFO     cocotb.regression                  running test_dut.test_async_reset (23/23)
+393975.02ns INFO     cocotb.regression                  test_dut.test_async_reset passed
+393975.02ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_dut.test_reset_values           PASS         845.00           0.00     304614.28  **
+                                                        ** test_dut.test_register_rw            FAIL        1145.00           0.00     330952.69  **
+                                                        ** test_dut.test_fifo_flags             FAIL         155.00           0.00     266323.02  **
+                                                        ** test_dut.test_filter_line            PASS        4655.00           0.01     389924.49  **
+                                                        ** test_dut.test_bit_standard           PASS        3545.00           0.01     349113.46  **
+                                                        ** test_dut.test_default_divisor        PASS       71195.00           0.18     394336.73  **
+                                                        ** test_dut.test_write_read_crc         PASS       45705.00           0.13     358731.78  **
+                                                        ** test_dut.test_crc_write_wins         PASS       11525.00           0.03     357801.19  **
+                                                        ** test_dut.test_overdrive              PASS       24565.00           0.07     358551.20  **
+                                                        ** test_dut.test_reset_cmd              FAIL       25255.00           0.07     358115.20  **
+                                                        ** test_dut.test_triplet                PASS       24355.00           0.07     357601.04  **
+                                                        ** test_dut.test_apu                    PASS       25745.00           0.07     355452.97  **
+                                                        ** test_dut.test_strong_pullup          FAIL        1175.00           0.00     336982.01  **
+                                                        ** test_dut.test_timeout_and_recovery   FAIL         575.00           0.00     339166.41  **
+                                                        ** test_dut.test_div_change             PASS        7795.00           0.02     366100.67  **
+                                                        ** test_dut.test_reject                 PASS       10085.00           0.03     369446.06  **
+                                                        ** test_dut.test_abort                  PASS       10585.00           0.03     350114.11  **
+                                                        ** test_dut.test_block                  PASS       17495.00           0.05     326494.43  **
+                                                        ** test_dut.test_block_txur             PASS        6155.00           0.03     242180.21  **
+                                                        ** test_dut.test_block_rxor             PASS       28685.00           0.16     177012.18  **
+                                                        ** test_dut.test_block_stall            PASS       47105.00           0.21     224776.52  **
+                                                        ** test_dut.test_rx_side_effects        PASS       23555.00           0.09     268334.56  **
+                                                        ** test_dut.test_async_reset            PASS        2075.00           0.01     317829.09  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=23 PASS=18 FAIL=5 SKIP=0                 393975.02           1.29     306254.55  **
+                                                        ********************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 5

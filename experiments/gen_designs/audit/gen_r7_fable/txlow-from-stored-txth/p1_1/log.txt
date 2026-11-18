@@ -1,0 +1,44 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_interrupts (1/8)
+   780.00ns INFO     cocotb.regression                  test_dut.registers_and_interrupts passed
+   780.00ns INFO     cocotb.regression                  running test_dut.fifo_and_thresholds (2/8)
+  1040.00ns INFO     cocotb.regression                  test_dut.fifo_and_thresholds passed
+  1040.00ns INFO     cocotb.regression                  running test_dut.input_filter (3/8)
+  4190.00ns INFO     cocotb.regression                  test_dut.input_filter passed
+  4190.00ns INFO     cocotb.regression                  running test_dut.bit_timing_active_pullup_and_spu (4/8)
+  5510.00ns INFO     cocotb.regression                  test_dut.bit_timing_active_pullup_and_spu passed
+  5510.00ns INFO     cocotb.regression                  running test_dut.bytes_crc_and_rx_fifo (5/8)
+ 23230.00ns INFO     cocotb.regression                  test_dut.bytes_crc_and_rx_fifo passed
+ 23230.00ns INFO     cocotb.regression                  running test_dut.block_stall_and_transfer (6/8)
+ 29350.01ns INFO     cocotb.regression                  test_dut.block_stall_and_transfer passed
+ 29350.01ns INFO     cocotb.regression                  running test_dut.recovery_timeout_and_abort (7/8)
+ 29760.01ns INFO     cocotb.regression                  test_dut.recovery_timeout_and_abort passed
+ 29760.01ns INFO     cocotb.regression                  running test_dut.overdrive_reset_presence_and_short (8/8)
+ 45480.01ns INFO     cocotb.regression                  test_dut.overdrive_reset_presence_and_short passed
+ 45480.01ns INFO     cocotb.regression                  *****************************************************************************************************
+                                                        ** TEST                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************
+                                                        ** test_dut.registers_and_interrupts             PASS         780.00           0.00     333267.96  **
+                                                        ** test_dut.fifo_and_thresholds                  PASS         260.00           0.00     353841.63  **
+                                                        ** test_dut.input_filter                         PASS        3150.00           0.01     417619.57  **
+                                                        ** test_dut.bit_timing_active_pullup_and_spu     PASS        1320.00           0.00     386563.07  **
+                                                        ** test_dut.bytes_crc_and_rx_fifo                PASS       17720.00           0.05     384763.27  **
+                                                        ** test_dut.block_stall_and_transfer             PASS        6120.00           0.02     389522.56  **
+                                                        ** test_dut.recovery_timeout_and_abort           PASS         410.00           0.00     378855.08  **
+                                                        ** test_dut.overdrive_reset_presence_and_short   PASS       15720.00           0.04     397829.90  **
+                                                        *****************************************************************************************************
+                                                        ** TESTS=8 PASS=8 FAIL=0 SKIP=0                             45480.01           0.12     388333.27  **
+                                                        *****************************************************************************************************

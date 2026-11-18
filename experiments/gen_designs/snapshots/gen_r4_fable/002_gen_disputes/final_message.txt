@@ -1,0 +1,39 @@
+No changes were needed: on the spec text, the RTL is right in all three failures, so `spec.md` and `gen_r4_fable.v` are untouched. `./check.sh` passes on the unchanged files (140 caught bugs, 120 bug tasks).
+
+The record below is restated from the unchanged spec rather than copied from my earlier message, which I no longer have.
+
+**1. What the block does**
+
+`gen_can` is two identical classical CAN 2.0B controllers behind one APB3 slave, joined with `can_rx_i` on a modeled wired-AND bus that each channel reads through a two-register input path. Each channel sends and receives standard and extended data and remote frames, with one transmit buffer with abort, a 4-entry receive FIFO with overrun, one code/mask filter and programmable bit timing with hard synchronization and resynchronization. It implements full error signalling, overload frames, fault confinement with bus-off recovery, arbitration-lost capture, ten interrupt flags, and reset, normal, listen-only and loopback modes.
+
+**2. Open choices**
+
+- **REC after a successful reception above 127:** set to 119.
+- **Dominant bit during bus-off recovery:** restarts only the current 11-bit run; the count of completed runs is kept.
+- **Bit that rule 2 looks at:** the first bit sampled after the channel's own error flag (the 7th bit from the flag's first bit for an active flag); not applied after an overload flag.
+- **REC range:** 8 bits, saturating at 255.
+- **TEC while bus off:** 9 bits, keeps the value it reached (256 to 263) and reads back as that; both counters are 0 after recovery.
+- **Error warning:** TEC >= 96 or REC >= 96.
+- **Listen-only:** never drives dominant (no transmission, no ACK, passive error flags, recessive unchecked overload flags). Neither counter changes, but bus-off recovery still runs.
+- **Loopback:** the pin is held recessive and the input is the channel's own transmit level through the same two-register path. The channel acknowledges its own frames and stores them at the 7th EOF bit.
+- **Counter writes:** only when RM was 1 before the write edge; any 9-bit TEC value is accepted.
+- **Entering reset mode mid-frame:** the frame is abandoned at that edge, the pin is recessive from the next cycle, and the request and abort are cleared with no TXI or ABTI. Counters, FIFO and flags are kept.
+- **Entering reset mode mid-recovery:** recovery progress returns to 0 and TEC and REC are kept.
+- **Transmit request:** TXPEND sets at the write edge and is acted on only at a start decision or a start of frame. A request written at that sample point waits for the next one.
+- **Abort:** takes effect at once when no attempt is in progress. During an attempt it waits and cancels only if the attempt fails.
+- **Overload frames:** reactive ones are unlimited; requested ones are at most 2 per frame.
+- **Timing:** a pin change at edge B is first used at B+3, and the information processing time is 0.
+
+**3. Five hardest interactions**
+
+1. A lone transmitter with no ACK: +8 per attempt, an active flag on the error that crosses 128, then the passive ACK exception and the suspend period change the retry spacing ("Fault confinement", "Error detection and signalling", "Overload frames and interframe space").
+2. The input path delay combined with edge detection at quantum ticks, ignored edges while driving dominant, and phase errors larger than SJW ("The bus and the input path", "Bit timing and synchronization").
+3. A dominant 7th EOF bit (valid for the receiver, error for the transmitter) and a dominant 3rd intermission bit (a pending request joins without sending SOF) ("Frame reception and filtering", "Error detection and signalling", "Frame states").
+4. A request or abort landing on the same edge as a start decision, an arbitration loss, an attempt ending or bus off ("Transmit request and abort", "Arbitration").
+5. Bus off entered in the middle of a bit, recovery length with dominant interruptions, the EWI/EPI/BOI flags setting one edge after the status changes, and reset mode during recovery ("Bus off and recovery", "Interrupts", "Modes").
+
+**Failures**
+
+- **Failure 1:** spec clear, nothing changed. The MODE section says LOM, LBM and OVLEN take PWDATA[3:1] when RM was 1 before the write edge and "the same write may clear RM". MODE was 0xF, so writing 0x2 gives 0x2, not 0xE.
+- **Failure 2:** spec clear, nothing changed. Flags 10 are TXI plus OVRI, which the spec gives for a loopback frame that passes the filter while RXLVL = 4: both set at the sample point of the 7th EOF bit. The excerpt shows only the helper, so I cannot see how the test filled the FIFO. I confirmed the RTL's store, release and filter logic against the spec by reading only, because I could not run my own simulation here.
+- **Failure 3:** spec clear, nothing changed. Only PADDR[11:2] is decoded, and 0xfff01221 has low bits 0x221, which is unmapped global address 0x220 and reads 0. An alias of 0x120 needs low bits 0x12x.

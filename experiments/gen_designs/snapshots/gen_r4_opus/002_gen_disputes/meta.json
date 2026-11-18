@@ -1,0 +1,21 @@
+{
+  "name": "gen_r4_opus",
+  "description": "Dual-channel classical CAN 2.0B controller with APB3 interface: per channel standard/extended data and remote frames, one transmit buffer with abort, 4-entry receive FIFO with overrun, code/mask acceptance filter, programmable bit timing with hard and re-synchronization, TEC/REC fault confinement with error-warning, error-passive and bus-off, arbitration-lost capture, reset/normal/listen-only/loopback modes; both channels and an external pin share one modeled wired-AND bus",
+  "source": "original design",
+  "license": "Apache-2.0",
+  "created": "2026-11-15",
+  "kind": "multi_module",
+  "top": "gen_can",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 300
+  }
+}

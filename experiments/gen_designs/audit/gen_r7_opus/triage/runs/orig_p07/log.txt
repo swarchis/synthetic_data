@@ -1,0 +1,54 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_onewire -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_onewire TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_interrupts (1/8)
+  2610.00ns WARNING  cocotb.regression                  test_dut.registers_and_interrupts failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 134, in registers_and_interrupts
+                                                            assert (await read(dut, INTF)) & 0x80
+                                                        AssertionError: assert (2560 & 128)
+  2610.00ns INFO     cocotb.regression                  running test_dut.input_filter (2/8)
+ 14615.00ns INFO     cocotb.regression                  test_dut.input_filter passed
+ 14615.00ns INFO     cocotb.regression                  running test_dut.bit_and_byte_timing (3/8)
+ 33845.00ns INFO     cocotb.regression                  test_dut.bit_and_byte_timing passed
+ 33845.00ns INFO     cocotb.regression                  running test_dut.strong_pullup (4/8)
+ 38265.00ns INFO     cocotb.regression                  test_dut.strong_pullup passed
+ 38265.00ns INFO     cocotb.regression                  running test_dut.triplet_results (5/8)
+ 51285.00ns INFO     cocotb.regression                  test_dut.triplet_results passed
+ 51285.00ns INFO     cocotb.regression                  running test_dut.reset_timing_and_detection (6/8)
+ 77035.01ns WARNING  cocotb.regression                  test_dut.reset_timing_and_detection failed
+                                                        Traceback (most recent call last):
+                                                          File "/w/test_dut.py", line 424, in reset_timing_and_detection
+                                                            assert bool(status & 1) == (tick != end)
+                                                        AssertionError: assert False == (293 != 484)
+                                                         +  where False = bool((68 & 1))
+ 77035.01ns INFO     cocotb.regression                  running test_dut.recovery_and_abort (7/8)
+ 77725.01ns INFO     cocotb.regression                  test_dut.recovery_and_abort passed
+ 77725.01ns INFO     cocotb.regression                  running test_dut.block_fifos_and_stalls (8/8)
+112365.01ns INFO     cocotb.regression                  test_dut.block_fifos_and_stalls passed
+112365.01ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_dut.registers_and_interrupts     FAIL        2610.00           0.01     423286.12  **
+                                                        ** test_dut.input_filter                 PASS       12005.00           0.03     478560.93  **
+                                                        ** test_dut.bit_and_byte_timing          PASS       19230.00           0.06     344379.10  **
+                                                        ** test_dut.strong_pullup                PASS        4420.00           0.01     353262.06  **
+                                                        ** test_dut.triplet_results              PASS       13020.00           0.04     352521.51  **
+                                                        ** test_dut.reset_timing_and_detection   FAIL       25750.00           0.07     354471.21  **
+                                                        ** test_dut.recovery_and_abort           PASS         690.00           0.00     447930.66  **
+                                                        ** test_dut.block_fifos_and_stalls       PASS       34640.00           0.08     424416.18  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=8 PASS=6 FAIL=2 SKIP=0                    112365.01           0.29     382042.41  **
+                                                        *********************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 2

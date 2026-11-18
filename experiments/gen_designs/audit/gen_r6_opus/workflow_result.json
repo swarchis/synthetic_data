@@ -1,0 +1,23 @@
+{
+ "design": "gen_r6_opus",
+ "total_checks": 1,
+ "causes": [
+  {
+   "id": "shift-due-during-restart-delay",
+   "checks": [
+    {
+     "source": "terra probe",
+     "suite": "gen_r6_opus#5",
+     "test": "alarm_shift_and_shadow_locks"
+    }
+   ],
+   "verdict": "test_error",
+   "explanation": "The test leaves init mode (RDLY becomes 4) and immediately writes NUDGE (FRAC=123, ADDSEC=1), expecting SS=31+123=154 and TIME 12:34:57. The shift falls due on the 2nd tick, while RDLY is still 3 to 2, so that tick is not a counting tick and the spec says the shift is discarded. Golden clears SHPF with SS=31 and TIME unchanged. The test ignored the restart delay.",
+   "spec_lines": "275 (leaving init sets RDLY=4), 277 (a tick cycle with RDLY != 0 is not a counting tick), 397 (if the due tick is not a counting tick the shift is discarded)",
+   "evidence": "experiments/gen_designs/audit/gen_r6_opus/shift-due-during-restart-delay/: directed_shift_rdly.py on golden logs RDLY=4 after leaving init and RDLY=3 at the first tick, then SHPF clears with SS=31 and TIME=563412 (PASS, asserting the shift was discarded). terra_probe_5_fix.py adds only a wait until TBASE.RDLY=0 before the NUDGE write: 4/4 PASS with the 154 / 12:34:57 checks kept.",
+   "proof": "fixed copy passes + directed sim"
+  }
+ ],
+ "unexplained": [],
+ "notes": "The original failure reproduced exactly (LIVE low 16 bits = 0x1F = 31). The spec is explicit on this point; no ambiguity."
+}

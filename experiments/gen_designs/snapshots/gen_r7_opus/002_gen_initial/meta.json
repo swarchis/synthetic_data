@@ -1,0 +1,21 @@
+{
+  "name": "gen_r7_opus",
+  "description": "1-Wire bus master with APB3 interface: standard and overdrive speed with separate tick divisors, bus reset with presence and short detect, bit / byte / triplet commands, block transfer through 4-entry TX and RX FIFOs, 2-flop synchronizer and programmable glitch filter, recovery wait with stuck-low timeout, strong and active pullup, complement-checked configuration register, Dallas CRC-8, abort, write-1-to-clear interrupt flags",
+  "source": "original design (written from scratch for this benchmark)",
+  "license": "Apache-2.0",
+  "created": "2026-11-15",
+  "kind": "multi_module",
+  "top": "gen_onewire",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 300
+  }
+}

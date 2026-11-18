@@ -1,0 +1,39 @@
+check.sh: gen_r7_opus (top module gen_onewire); stops at the first failing step
+[1] files and rules
+  ok: 1253 lines, 6 modules, ports ok, 200 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_onewire, 1769 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 8 runs x 28000 cycles in 49s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  200 single bugs simulated in 505s: 189 caught, 11 survived, 0 hang (counted as not caught), 0 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 18 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      25 /    0 /  10
+    compare_flip    25 /    0 /  10
+    const_change    25 /    4 /  10
+    delete_stmt     25 /    4 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    0 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    3 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    const_change  (4) L52 L835 L936 L1114
+    delete_stmt   (4) L52 L150 L679 L700
+    signal_swap   (3) L612 L698 L1136
+  lines with the most surviving bugs:
+    L52     2 survived   sync1 <= 1'b1;
+    L835    1 survived   wire [3:0] widx   = paddr[5:2];
+    L936    1 survived   tmo_r  <= pwdata[15:8];
+    L1114   1 survived   wire _unused_ok = &{1'b0, PADDR[31:16], PADDR[1:0], PWDATA[31:16],
+    L150    1 survived   mem1 <= 8'd0;
+    L679    1 survived   op       <= 3'd0;
+    L700    1 survived   ev_tmo   <= 1'b0;
+    L612    1 survived   evd_n   = 1'b1;
+    L698    1 survived   ev_pdet  <= 1'b0;
+    L1136   1 survived   .full  (tx_full),
+RESULT: PASS (189 caught bugs, 110 bug tasks, 572s)

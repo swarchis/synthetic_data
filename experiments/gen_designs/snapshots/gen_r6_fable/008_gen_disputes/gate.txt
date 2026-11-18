@@ -1,0 +1,39 @@
+check.sh: gen_r6_fable (top module gen_rtc); stops at the first failing step
+[1] files and rules
+  ok: 1703 lines, 15 modules, ports ok, 198 single-bug candidates to simulate
+[2] Icarus compile
+  ok: compiles with -g2005 and -g2012
+[3] Verilator lint
+  4 warning(s) by type:
+    UNUSEDSIGNAL        4  e.g. L1233: Bits of signal are not used: 'PADDR'[31:12,1:0]
+  ok: no lint errors
+[4] Yosys synthesis
+  ok: synthesized gen_rtc, 2754 cells
+[5] self-check under diff.json (design against itself; compared outputs must never be X or Z)
+  ok: 10 runs x 20000 cycles in 36s
+[6] bug build (inject bugs, keep the ones the checker catches)
+  198 single bugs simulated in 481s: 191 caught, 6 survived, 1 hang (counted as not caught), 0 did not compile
+  hidden-bug pool: 80 single + 30 multi = 110 bug tasks (need 40); also 18 completion tasks
+  by bug type (simulated / survived / kept as tasks, max 10 per type):
+    arith_flip      23 /    1 /  10
+    compare_flip    25 /    0 /  10
+    const_change    25 /    2 /  10
+    delete_stmt     25 /    1 /  10
+    drop_not        25 /    0 /  10
+    invert_if       25 /    1 /  10
+    logic_flip      25 /    0 /  10
+    signal_swap     25 /    1 /  10
+  surviving single bugs by type and line (a bug there changed nothing the checker saw):
+    const_change  (2) L47 L545
+    arith_flip    (1) L583
+    delete_stmt   (1) L1187
+    invert_if     (1) L380
+    signal_swap   (1) L1442
+  lines with the most surviving bugs:
+    L583    1 survived   pend_cnt <= pend_cnt + 2'd1;
+    L47     1 survived   assign tens      = d_i[6:4];
+    L545    1 survived   assign mask_pt[1] = (cal_cnt_o[10:0] == 11'h400);
+    L1187   1 survived   wkdiv_o <= 4'd0;
+    L380    1 survived   else if (is_first)
+    L1442   1 survived   assign hdec_set = ctrl_wr & PWDATA[9] & (~initf);
+RESULT: PASS (191 caught bugs, 110 bug tasks, 527s)

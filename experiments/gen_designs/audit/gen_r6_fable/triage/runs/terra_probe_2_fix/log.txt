@@ -1,0 +1,32 @@
+rm -f results.xml
+mkdir -p sim_build
+/usr/bin/iverilog -o sim_build/sim.vvp -s gen_rtc -g2012 -f sim_build/cmds.f  /w/design.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gen_rtc TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=12345      \
+	 /usr/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/aarch64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.3 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 12345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dut.registers_and_keys (1/4)
+  1100.00ns INFO     cocotb.regression                  test_dut.registers_and_keys passed
+  1100.00ns INFO     cocotb.regression                  running test_dut.calendar_shadow_shift (2/4)
+ 12920.00ns INFO     cocotb.regression                  test_dut.calendar_shadow_shift passed
+ 12920.00ns INFO     cocotb.regression                  running test_dut.calibration_alarm_wakeup (3/4)
+107020.00ns INFO     cocotb.regression                  test_dut.calibration_alarm_wakeup passed
+107020.00ns INFO     cocotb.regression                  running test_dut.randomized_bus_and_modes (4/4)
+167220.00ns INFO     cocotb.regression                  test_dut.randomized_bus_and_modes passed
+167220.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_dut.registers_and_keys         PASS        1100.00           0.00     242170.73  **
+                                                        ** test_dut.calendar_shadow_shift      PASS       11820.00           0.05     255400.06  **
+                                                        ** test_dut.calibration_alarm_wakeup   PASS       94100.00           0.41     232025.57  **
+                                                        ** test_dut.randomized_bus_and_modes   PASS       60200.00           0.29     210581.12  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                  167220.00           0.74     225066.84  **
+                                                        *******************************************************************************************
