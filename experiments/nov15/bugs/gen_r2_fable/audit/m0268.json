@@ -1,0 +1,7 @@
+{
+ "idx": 268,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "transmit shift register lacks reset",
+ "reason": "equivalent / unobservable: txsh is loaded at every unit start before it is shifted out"
+}

@@ -1,0 +1,9 @@
+{
+ "idx": 166,
+ "verdict": "keep",
+ "spec_quote": [
+  "All registers reset to 0 except ARR (0xFFFFFFFF).",
+  "While PRESETn = 0: every register field has the reset value in the register map (so MOE = 0);"
+ ],
+ "effect": "RETRIG (XCR bit 0) has no reset, so XCR reads X instead of 0x00 after reset."
+}

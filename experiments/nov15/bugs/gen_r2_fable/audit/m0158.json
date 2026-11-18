@@ -1,0 +1,7 @@
+{
+ "idx": 158,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "write-enable-check stage transition moved below poll_start",
+ "reason": "equivalent / unobservable: wchk_end needs STAGE = 2, poll_start needs STAGE = 3; mutually exclusive"
+}

@@ -1,0 +1,7 @@
+{
+ "idx": 155,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "wait_ready placed before cmd_accept in STAGE priority",
+ "reason": "equivalent / unobservable: wait_ready needs STAGE = 5, a chained acceptance needs ev_done (STAGE 3 or 4) and an idle acceptance needs STAGE = 0; never coincide"
+}

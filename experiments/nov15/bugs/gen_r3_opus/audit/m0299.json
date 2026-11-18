@@ -1,0 +1,7 @@
+{
+ "idx": 299,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Assignment to ocref made blocking (3'd4:    ocref = 1'b0;).",
+ "reason": "equivalent: no later statement in the same always block reads the variable (or the read cannot differ), and no other clocked process observes the new value within the same time step (probed: the dead-time unit, the only other clocked reader, still sees the old OCREF in Icarus; pin timing identical on golden and mutant)"
+}

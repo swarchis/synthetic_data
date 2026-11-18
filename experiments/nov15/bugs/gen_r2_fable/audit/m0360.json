@@ -1,0 +1,10 @@
+{
+ "idx": 360,
+ "verdict": "keep",
+ "spec_quote": [
+  "While PRESETn = 0 every register holds its reset value",
+  "| 0x58 | XSTAT | 16 | R / W1C | 0x00000000 | 0x0000FF01 |",
+  "XSTAT.DROPCNT (8 bits, reset 0)"
+ ],
+ "effect": "XSTAT.DROPCNT has no reset value (X after reset and stays X)."
+}

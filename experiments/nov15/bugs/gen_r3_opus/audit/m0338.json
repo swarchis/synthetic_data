@@ -1,0 +1,9 @@
+{
+ "idx": 338,
+ "verdict": "keep",
+ "spec_quote": [
+  "Writing 1 to a flag clears it; writing 0 has no effect.",
+  "| CC*n*OF | an overcapture on channel n (a capture while CC*n*IF is 1 before the edge) | SR write with PWDATA[n + 9] = 1 |"
+ ],
+ "effect": "An SR write cannot clear CC3OF (SR bit 12) because the clear vector only takes PWDATA[11:0]."
+}

@@ -1,0 +1,9 @@
+{
+ "idx": 17,
+ "verdict": "keep",
+ "spec_quote": [
+  "the synchronizer flip-flops, the filtered levels, the filter counts, the edge-detector registers, the sample counter D, the trigger edge register TRD, the clear latch CLRL and the event counters are 0",
+  "On each edge: CLRL becomes 1 if TRL = 1 before the edge; otherwise CLRL becomes 0 if the edge is an update event; otherwise it holds."
+ ],
+ "effect": "The second synchronizer flop is not reset, so a pin high before a reset makes F0 (and TRL) pulse after the reset, setting CLRL."
+}

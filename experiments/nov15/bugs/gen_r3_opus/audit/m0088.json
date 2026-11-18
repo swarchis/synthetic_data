@@ -1,0 +1,8 @@
+{
+ "idx": 88,
+ "verdict": "keep",
+ "spec_quote": [
+  "On each edge, the prescaler counter becomes 0 if the cycle has a reinitialization or an immediate prescaler load (below)."
+ ],
+ "effect": "A reinitialization (UG) no longer resets the prescaler counter, shifting the tick phase."
+}

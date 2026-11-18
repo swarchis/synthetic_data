@@ -1,0 +1,7 @@
+{
+ "idx": 154,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "cmd_accept gets priority over abort_w/soft_end in the STAGE register",
+ "reason": "equivalent / unobservable: a busy-state acceptance needs ev_done, which needs a non-soft-abort frame end; abort_w needs a tick with no frame end (act = tick && !abort_op) and soft_end excludes fdone, so cmd_accept never coincides with abort_w or soft_end"
+}

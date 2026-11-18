@@ -1,0 +1,8 @@
+{
+ "idx": 329,
+ "verdict": "keep",
+ "spec_quote": [
+  "**Transition error:** if the cycle has both a pin-0 edge and a pin-1 edge, it has no count pulse, and TERR becomes 1 on its edge."
+ ],
+ "effect": "TERR is never set (set term dropped)."
+}

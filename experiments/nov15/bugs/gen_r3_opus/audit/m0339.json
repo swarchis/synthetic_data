@@ -1,0 +1,9 @@
+{
+ "idx": 339,
+ "verdict": "keep",
+ "spec_quote": [
+  "Writing 1 to a flag clears it; writing 0 has no effect.",
+  "| CC*n*IF | a capture on channel n; a compare match on channel n allowed by CMS (see \"Output compare and PWM\"); an EGR write with CC*n*G = 1 while CCS = 0 | SR write with PWDATA[n + 1] = 1; a read transfer of CCRn while CCS = 1 |"
+ ],
+ "effect": "CC3IF (SR bit 4) cannot be cleared because clr_ccif only takes sr_clr[3:1]."
+}

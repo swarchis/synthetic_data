@@ -1,0 +1,9 @@
+{
+ "idx": 121,
+ "verdict": "keep",
+ "spec_quote": [
+  "On a tick edge where the abort-pending flag is 1, BUSY = 1, and either XCTRL.SOFTABT = 0 or cs_n_o = 1.",
+  "STAGE becomes 0 and RIS.ABT is set (RIS.DONE and RIS.TMO are not);"
+ ],
+ "effect": "An immediate abort no longer clears STAGE, so the operation stays busy and keeps requesting frames after the abort."
+}

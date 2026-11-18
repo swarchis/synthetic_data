@@ -1,0 +1,9 @@
+{
+ "idx": 100,
+ "verdict": "keep",
+ "spec_quote": [
+  "if the cycle contains a write to REP, REP takes PWDATA[7:0];",
+  "(a REP write in the same cycle wins, see \"Repetition counter\")"
+ ],
+ "effect": "A reinitialization wins over a REP write on the same edge, so REP becomes RCR instead of the written value."
+}

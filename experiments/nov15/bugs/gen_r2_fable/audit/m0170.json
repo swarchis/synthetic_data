@@ -1,0 +1,9 @@
+{
+ "idx": 170,
+ "verdict": "keep",
+ "spec_quote": [
+  "using POLLSTAT.SR as it is before that edge: if bit 1 of POLLSTAT.SR is 1, STAGE becomes 3; otherwise the operation ends without a command frame: STAGE becomes 0 and ERRSTAT.WELERR is set (RIS.DONE is not set)."
+ ],
+ "effect": "The write-enable check tests bit 1 of the live receive shifter (status bit 0 after completion) instead of POLLSTAT.SR[1], so WEL = 1, WIP = 0 fails the check.",
+ "reason": ""
+}

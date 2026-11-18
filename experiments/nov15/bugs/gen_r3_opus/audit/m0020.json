@@ -1,0 +1,7 @@
+{
+ "idx": 20,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "filter count has no reset value (X after power-up, previous value after a re-reset).",
+ "reason": "equivalent: the register is overwritten on the first edge after reset from reset-valued inputs, and every consumer of it is gated off (reset-valued mode bits) until then"
+}

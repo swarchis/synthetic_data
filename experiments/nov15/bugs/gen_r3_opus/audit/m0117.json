@@ -1,0 +1,8 @@
+{
+ "idx": 117,
+ "verdict": "keep",
+ "spec_quote": [
+  "if the cycle contains a write to REP, REP takes PWDATA[7:0];"
+ ],
+ "effect": "A REP write loads ARR[7:0] instead of PWDATA[7:0]."
+}

@@ -1,0 +1,8 @@
+{
+ "idx": 295,
+ "verdict": "keep",
+ "spec_quote": [
+  "If the same edge is a write transfer to ADDR, ADDR takes PWDATA instead."
+ ],
+ "effect": "The auto-increment has priority over a write transfer to ADDR on an edge where a data byte starts, so that write is lost."
+}

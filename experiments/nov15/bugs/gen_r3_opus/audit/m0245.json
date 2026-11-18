@@ -1,0 +1,8 @@
+{
+ "idx": 245,
+ "verdict": "keep",
+ "spec_quote": [
+  "if the edge has a clear of CC*n*OF (an SR write with PWDATA[n + 9] = 1, or an SR read while RCLR = 1, see \"Status flags\"), OCNT*n* becomes 1 if the edge also has an overcapture on channel n, and 0 otherwise;"
+ ],
+ "effect": "When a CCnOF clear and an overcapture happen on the same edge, OCNTn increments instead of becoming 1."
+}

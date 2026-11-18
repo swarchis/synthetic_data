@@ -1,0 +1,7 @@
+{
+ "idx": 246,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "SCK midpoint rule moved below the rest-level rule",
+ "reason": "equivalent / unobservable: ev_mid needs the first half of a slot, where none of the moved-above conditions (stall begin, hold begin, not in a slot) hold"
+}

@@ -1,0 +1,9 @@
+{
+ "idx": 327,
+ "verdict": "keep",
+ "spec_quote": [
+  "DROPCNT becomes B + N, or 255 if B + N is greater than 255; it stays at 255 until it is restarted or reset."
+ ],
+ "effect": "DROPCNT stores only the low 7 bits of the sum, so it wraps from 127 to 0 instead of counting up to 255.",
+ "reason": ""
+}

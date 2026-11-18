@@ -1,0 +1,9 @@
+{
+ "idx": 131,
+ "verdict": "keep",
+ "spec_quote": [
+  "3. A tick edge on which XCTRL.SOFTABT = 0, or `cs_n_o` = 1, or a frame ends: it becomes 0."
+ ],
+ "effect": "With SOFTABT = 1 the abort-pending flag is not cleared on tick edges with cs_n_o = 1, so after an immediate abort between frames STATUS.ABORTP stays 1.",
+ "reason": ""
+}

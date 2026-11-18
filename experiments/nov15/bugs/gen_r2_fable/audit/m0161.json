@@ -1,0 +1,7 @@
+{
+ "idx": 161,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "abort request set placed before the EN = 0 clear",
+ "reason": "needs illegal stimulus / unobservable: BUSY = 1 with EN = 0 holds only on the single edge right after EN is cleared (STAGE becomes 0 there); with legal APB that edge cannot also be the access edge of a CTRL write with ABORT = 1, since access edges are at least two edges apart"
+}

@@ -1,0 +1,7 @@
+{
+ "idx": 229,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "frame-start state transition moved below slot/midpoint transitions",
+ "reason": "equivalent / unobservable: ev_start needs the idle state, the others need setup/slot/stall states; mutually exclusive"
+}

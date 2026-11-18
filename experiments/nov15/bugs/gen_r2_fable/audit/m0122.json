@@ -1,0 +1,9 @@
+{
+ "idx": 122,
+ "verdict": "keep",
+ "spec_quote": [
+  "With SOFTABT = 1, a pending abort is therefore not carried out while cs_n_o = 0: the frame continues by the rules of \"Frames\" (including stalls, give-up and hold) until it ends.",
+  "Instead STAGE becomes 0 and RIS.ABT is set."
+ ],
+ "effect": "A soft abort at a frame end does not set STAGE to 0, so the operation stays in the command stage and runs another command frame (which then completes with RIS.DONE)."
+}

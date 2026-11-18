@@ -1,0 +1,9 @@
+{
+ "idx": 1,
+ "verdict": "keep",
+ "spec_quote": [
+  "`miso_i` passes through two flip-flops (both reset to 1). On every edge the first takes `miso_i` and the second takes the first; they run all the time, whatever EN is. STATUS.MISO shows the second flip-flop."
+ ],
+ "effect": "STATUS.MISO and the samples use the first synchronizer flip-flop, so MISO is seen one edge early.",
+ "reason": ""
+}

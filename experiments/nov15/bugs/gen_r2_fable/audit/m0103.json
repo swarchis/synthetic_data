@@ -1,0 +1,7 @@
+{
+ "idx": 103,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "TX holding register byte lacks reset",
+ "reason": "equivalent / unobservable: the byte is sent only when the holding register is full (start and resume tests), and it is always loaded when it becomes full; the stale reset value never reaches mosi_o or a register"
+}

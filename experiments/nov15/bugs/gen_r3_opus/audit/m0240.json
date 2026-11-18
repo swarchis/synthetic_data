@@ -1,0 +1,8 @@
+{
+ "idx": 240,
+ "verdict": "keep",
+ "spec_quote": [
+  "otherwise, if the edge has an overcapture on channel n, OCNT*n* increments by 1, except that it stays 15 once it is 15"
+ ],
+ "effect": "OCNTn no longer saturates at 15 and wraps to 0 on the 16th overcapture."
+}

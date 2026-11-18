@@ -1,0 +1,8 @@
+{
+ "idx": 135,
+ "verdict": "keep",
+ "spec_quote": [
+  "The **reload value** of an edge-aligned underflow with SAT = 0 is the ARR register if ARPE = 0, or if ARPE = 1 and the underflow is an update event."
+ ],
+ "effect": "An edge-aligned underflow that is an update event reloads the old active auto-reload value instead of the ARR register."
+}

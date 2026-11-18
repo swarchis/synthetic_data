@@ -1,0 +1,7 @@
+{
+ "idx": 243,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Priority swap at line 896: if (capture) moved below the following branch.",
+ "reason": "equivalent: the swapped branch conditions are never true together (a capture requires CCS=1 while the write branch requires CCS=0)"
+}

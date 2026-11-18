@@ -1,0 +1,7 @@
+{
+ "idx": 96,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Priority swap at line 447: if (center & reinit) moved below the following branch.",
+ "reason": "equivalent: the swapped branch conditions are never true together (ovf requires a step, which excludes a reinitialization)"
+}

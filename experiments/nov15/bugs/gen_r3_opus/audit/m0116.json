@@ -1,0 +1,8 @@
+{
+ "idx": 116,
+ "verdict": "keep",
+ "spec_quote": [
+  "the active prescaler value also takes PWDATA[15:0] and the prescaler counter becomes 0"
+ ],
+ "effect": "An immediate prescaler load copies ARR[15:0] into the active prescaler value instead of PWDATA[15:0]."
+}

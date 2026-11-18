@@ -1,0 +1,9 @@
+{
+ "idx": 110,
+ "verdict": "keep",
+ "spec_quote": [
+  "If the midpoint is edge m and the frame sample delay of the slot's frame is D, the sample is taken on edge m + D (for D = 0, on the midpoint edge itself). The value sampled is the value of the second flip-flop before the sample edge."
+ ],
+ "effect": "RXDLY = 2 selects the third delay stage, so it samples one edge late.",
+ "reason": ""
+}

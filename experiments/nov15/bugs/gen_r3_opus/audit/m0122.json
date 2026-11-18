@@ -1,0 +1,8 @@
+{
+ "idx": 122,
+ "verdict": "keep",
+ "spec_quote": [
+  "A CTRL write that is not locked writes CMS from PWDATA[6:5]."
+ ],
+ "effect": "CTRL writes load CMS from ARR[6:5] instead of PWDATA[6:5]."
+}

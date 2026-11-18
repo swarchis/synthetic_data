@@ -1,0 +1,7 @@
+{
+ "idx": 97,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Priority swap at line 449: else if (center & ovf) moved below the following branch.",
+ "reason": "equivalent: the swapped branch conditions are never true together (ovf and unf are exclusive (opposite step directions))"
+}

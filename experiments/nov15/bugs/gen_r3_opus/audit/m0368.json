@@ -1,0 +1,8 @@
+{
+ "idx": 368,
+ "verdict": "keep",
+ "spec_quote": [
+  "using the flags and IER as they are before the edge."
+ ],
+ "effect": "TERR is assigned with a blocking assignment, so IRQ sees the new TERR on the same edge and rises one cycle early."
+}

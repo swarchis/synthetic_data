@@ -1,0 +1,10 @@
+{
+ "idx": 194,
+ "verdict": "keep",
+ "spec_quote": [
+  "3. Otherwise the frame stays stalled, and the stall counter decrements by 1 if it is not 0.",
+  "On every following tick edge with PHASE = 7 the **resume test** is made instead of the start test:"
+ ],
+ "effect": "The stall counter decrements on every PCLK edge instead of on stalled tick edges, so a stall with a limit is given up too early when DIV > 0.",
+ "reason": ""
+}

@@ -1,0 +1,7 @@
+{
+ "idx": 195,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "stall counter decrements on stalled tick edges also when 0 (wraps to 255)",
+ "reason": "equivalent / unobservable: with the stall-limit flag 1 a stalled tick at counter 0 gives up instead; the wrap happens only with the flag 0, where the counter is never used"
+}

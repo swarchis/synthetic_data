@@ -1,0 +1,8 @@
+{
+ "idx": 133,
+ "verdict": "keep",
+ "spec_quote": [
+  "**Writes:** in an access cycle with PWRITE = 1, the register selected by PADDR[11:2] takes the low bits of PWDATA (as wide as the register) on the edge that ends the cycle."
+ ],
+ "effect": "XCR.CFGLK is loaded from ARR[6] instead of PWDATA[6], so XCR writes of CFGLK=0 read back 1 while ARR[6]=1."
+}

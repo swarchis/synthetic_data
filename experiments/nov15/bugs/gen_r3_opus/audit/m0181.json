@@ -1,0 +1,7 @@
+{
+ "idx": 181,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Assignment to rep made blocking (rep = wdata[7:0];).",
+ "reason": "equivalent: no later statement in the same always block reads the variable (or the read cannot differ), and no other clocked process observes the new value within the same time step (probed: REP write on a last-wrap edge with OPM=1 gives identical UIF/CEN/REP on golden and mutant)"
+}

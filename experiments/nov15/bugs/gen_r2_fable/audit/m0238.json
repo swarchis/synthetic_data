@@ -1,0 +1,7 @@
+{
+ "idx": 238,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "frame-end/abort deselect load placed before the EN = 0 clear",
+ "reason": "equivalent / unobservable: ev_end and ev_abort_cs both need a tick edge, which needs EN = 1; never coincide with EN = 0"
+}

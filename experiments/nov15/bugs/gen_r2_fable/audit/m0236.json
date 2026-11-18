@@ -1,0 +1,7 @@
+{
+ "idx": 236,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "hold-counter load placed after setup/hold decrement in priority",
+ "reason": "equivalent / unobservable: ev_hold is exclusive with ev_setup_dec (needs setup counter 0) and ev_hold_dec (needs hold state)"
+}

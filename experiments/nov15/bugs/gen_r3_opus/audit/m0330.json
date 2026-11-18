@@ -1,0 +1,9 @@
+{
+ "idx": 330,
+ "verdict": "keep",
+ "spec_quote": [
+  "**Transition error:** if the cycle has both a pin-0 edge and a pin-1 edge, it has no count pulse, and TERR becomes 1 on its edge.",
+  "Each flag stays 1 until it is cleared."
+ ],
+ "effect": "TERR is set only for one cycle (no hold term), so it does not stay 1 until cleared."
+}

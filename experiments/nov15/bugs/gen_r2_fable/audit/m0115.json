@@ -1,0 +1,7 @@
+{
+ "idx": 115,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "third sample-delay stage lacks reset",
+ "reason": "equivalent / unobservable: the frame sample delay resets to 0 and the line is flushed with zeros before any frame can select tap 3"
+}

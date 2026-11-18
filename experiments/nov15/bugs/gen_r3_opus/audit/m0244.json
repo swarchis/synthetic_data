@@ -1,0 +1,7 @@
+{
+ "idx": 244,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Priority swap at line 910: if (~cap_on) moved below the following branch.",
+ "reason": "equivalent: the swapped branch conditions are never true together (pin_evt implies cap_on, so the branches never both apply)"
+}

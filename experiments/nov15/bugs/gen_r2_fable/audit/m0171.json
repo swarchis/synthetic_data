@@ -1,0 +1,9 @@
+{
+ "idx": 171,
+ "verdict": "keep",
+ "spec_quote": [
+  "On the frame end of a status-read frame with STAGE = 4 or 5 (unless a soft abort takes that frame end, see \"Abort\"), using POLLSTAT.SR, POLLSTAT.COUNT, POLLCFG, XCTRL.PMAX, the timeout counter and the timeout-armed flag as they are before that edge, the first matching rule applies:"
+ ],
+ "effect": "The ready test compares the live receive shifter ({last 7 samples, current MISO}) instead of POLLSTAT.SR, so a ready status byte can be judged not ready.",
+ "reason": ""
+}

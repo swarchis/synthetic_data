@@ -1,0 +1,7 @@
+{
+ "idx": 361,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Reset-branch assignment (ier   <= 9'd0;) made blocking.",
+ "reason": "equivalent: blocking assignment inside the asynchronous-reset branch; every register is being reset in the same step and nothing reads the value differently"
+}

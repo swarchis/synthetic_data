@@ -1,0 +1,8 @@
+{
+ "idx": 82,
+ "verdict": "keep",
+ "spec_quote": [
+  "In edge-aligned counting outside the encoder modes, only CTRL writes change DIR."
+ ],
+ "effect": "DIR follows PWDATA[4] on every edge where PWDATA[6:5] = 00, even without a CTRL write."
+}

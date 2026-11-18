@@ -1,0 +1,28 @@
+grading 8 answers (0 already graded), 6 at a time
+  [1/8] gen_r3_opus#2        graded       score 0.74 partial 0.74  caught 26/35
+  [2/8] gen_r3_opus#0        graded       score 0.74 partial 0.74  caught 26/35
+  [3/8] gen_r3_opus#1        graded       score 0.77 partial 0.77  caught 27/35
+  [4/8] gen_r3_opus#4        graded       score 0.77 partial 0.77  caught 27/35
+  [5/8] gen_r3_opus#3        graded       score 0.74 partial 0.74  caught 26/35
+  [6/8] gen_r3_opus#5        graded       score 0.71 partial 0.71  caught 25/35
+  [7/8] gen_r3_opus#7        graded       score 0.80 partial 0.80  caught 28/35
+  [8/8] gen_r3_opus#6        fails_golden score 0.00 partial 0.49  fails on the correct design: test_reg_rw, test_ctrl_fields, test_slave_reset, test_capture_source, t
+
+model      claude-code:claude-fable-5-2 (effort medium, prompt ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      66.1% mean over 8 suites (strict: 0 unless the suite passes golden)
+partial    72.1% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 7, fails_golden 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r3_opus       66.1%   72.1%   0.74/0.74 0.74/0.74 0.77/0.77 0.77/0.77 0.74/0.74 0.71/0.71 0.80/0.80 FG/0.49 35
+
+bugs caught by label (over suites that passed golden)
+  blocking_assign  17/35
+  drop_term        49/49
+  priority_swap    23/42
+  reset_missing    32/49
+  stage_swap       42/42
+  width_trunc      22/28
+

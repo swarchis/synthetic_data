@@ -1,0 +1,7 @@
+{
+ "idx": 262,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "engine unit register lacks reset",
+ "reason": "equivalent / unobservable: unit is used only inside bit slots; the first unit after setup is always the opcode regardless of unit, and phase/last-midpoint logic is gated by the state"
+}

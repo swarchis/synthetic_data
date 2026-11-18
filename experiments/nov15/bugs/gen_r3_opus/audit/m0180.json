@@ -1,0 +1,7 @@
+{
+ "idx": 180,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "Assignment to psc_cnt made blocking (psc_cnt = 16'd0;).",
+ "reason": "equivalent: no later statement in the same always block reads the variable (or the read cannot differ), and no other clocked process observes the new value within the same time step"
+}

@@ -1,0 +1,9 @@
+{
+ "idx": 296,
+ "verdict": "keep",
+ "spec_quote": [
+  "XSTAT.AWRAPF (sticky, reset 0) is set on every edge where a transmit or receive byte starts, CTRL.AINC = 1 and the counted part of ADDR is all ones",
+  "A write transfer to XSTAT with PWDATA[0] = 1 clears it"
+ ],
+ "effect": "The wrap test compares the counted part with amask-1, so AWRAPF is set one byte early (at 0xFE) and not when the counted part is all ones."
+}

@@ -1,0 +1,7 @@
+{
+ "idx": 165,
+ "verdict": "drop",
+ "spec_quote": [],
+ "effect": "wait_start reload of the poll interval counter moved below the decrement",
+ "reason": "equivalent / unobservable: wait_start inside STAGE 4/5 happens only on a chained acceptance at a polling frame end, when the interval counter is already 0 (a frame only starts at 0 and nothing reloads it during the frame)"
+}
