@@ -100,6 +100,14 @@ fine, copying a register map is not.
   synchronizer and then a filter with a programmable length, both clocked by PCLK. Every decision (presence, short,
   read samples, the recovery wait, the timeout, the readable bus level) uses the filtered value. The spec states the
   exact filter rule and the delay in PCLK cycles from a change on `ow_i` to the filtered value changing.
+- No sample may judge the master's own pulldown. At small divisors and long filters, the master's own release can
+  reach the filtered level later than a sample point (for example the overdrive short check, SI = 3 ticks, at
+  divisor 0). A real master never reports a short, an absent device or a read 0 because of its own pulldown, so for
+  every speed, divisor and filter setting, each sample (short check, presence sample, read sample, triplet reads) must
+  be taken no earlier than the edge on which the master's own release reaches the filtered level. Choose one rule
+  (for example: the sample waits until that edge, and the later phases shift with it; or the sample point is the
+  later of the nominal tick and that edge), make the RTL follow it, and state it in the spec with its exact edge.
+  Do not spell out its consequences; they are part of what makes the block hard.
 - The tick: tick = (DIV + 1) PCLK, with DIV_STD used at standard speed and DIV_OD at overdrive. All slot timing is
   counted in ticks. The spec states which compare ends the prescaler count (equality or >=) and what a divisor
   write does while the count is running.
@@ -198,6 +206,8 @@ Primitives (the master's drive, then the next phase starts when the stated ticks
 Short detect (DS2482)
 - A low bus at the short check point sets the short result. When the short result is 1, the presence result is 0.
   Both results are updated on every reset and only on a reset.
+- The short check looks for another device holding the bus low, never for the master's own pulldown (see the RTL
+  requirement "No sample may judge the master's own pulldown"): with no device on the bus, no setting may report a short.
 
 Triplet (DS2482 1-Wire Triplet)
 - Two read slots, then one write slot. Call the reads id and cmp. (0,0): write the direction input bit. (0,1): write
