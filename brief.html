@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chip-Verification Agent Environments</title>
+<title>Four Verification Designs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -15,12 +15,12 @@
   --ink: #e6ecf0;
   --muted: #9aa9b4;
   --rule: #2a3843;
-  --accent: #5cc4ae;      /* GPT-6.1 Terra */
+  --accent: #5cc4ae;
   --accent-soft: #173a35;
-  --oneshot: #6d7e8a;     /* GPT-6 Luna */
-  --pass: #5cc489;
+  --terra: #5cc4ae;
+  --opus: #93a8ff;
+  --fable: #e8b768;
   --fail: #e3866f;
-  --warn: #e0b45e;
   --grid: rgba(230, 236, 240, 0.04);
   --track: rgba(230, 236, 240, 0.07);
   --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
@@ -42,71 +42,63 @@ body {
   font-size: 16.5px;
   line-height: 1.6;
 }
-.page { max-width: 920px; margin: 0 auto; padding: 0 20px 72px; display: grid; gap: 72px; }
-.prose { max-width: 68ch; }
+.page { max-width: 960px; margin: 0 auto; padding: 0 20px 72px; display: grid; gap: 80px; }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
-h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; font-weight: 800; font-stretch: 85%; }
-h2 { font-size: 1.6rem; line-height: 1.2; font-weight: 700; font-stretch: 90%; }
-h3 { font-size: 1.08rem; font-weight: 700; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 3.4rem); line-height: 1.05; font-weight: 800; font-stretch: 85%; }
+h2 { font-size: 1.65rem; line-height: 1.2; font-weight: 700; font-stretch: 90%; }
+h3 { font-size: 1.45rem; font-weight: 800; font-stretch: 85%; line-height: 1.15; }
 p { margin: 0; }
-section { display: grid; gap: 20px; }
-a { color: var(--accent); }
+section { display: grid; gap: 22px; }
 .muted { color: var(--muted); }
 .mono { font-family: var(--font-mono); }
-.t { color: var(--accent); font-weight: 600; }
-.l { color: #a9b8c3; font-weight: 600; }
 
-/* ---------- Sticky chapter nav ---------- */
-nav.toc {
-  position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule);
-}
-nav.toc .inner { max-width: 920px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 6px 4px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+/* nav */
+nav.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+nav.toc .inner { max-width: 960px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 4px; align-items: center; overflow-x: auto; scrollbar-width: none; }
 nav.toc .inner::-webkit-scrollbar { display: none; }
-nav.toc .brand { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); margin-right: 10px; white-space: nowrap; }
+nav.toc .brand { font-family: var(--font-mono); font-size: 0.78rem; margin-right: 10px; white-space: nowrap; }
 nav.toc a { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); text-decoration: none; padding: 5px 9px; border-radius: 4px; white-space: nowrap; }
 nav.toc a:hover { color: var(--ink); background: var(--track); }
 nav.toc a b { color: var(--accent); font-weight: 500; margin-right: 4px; }
 
-/* ---------- Section heads ---------- */
+/* section heads */
 .sec-head { display: grid; gap: 8px; }
 .eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); display: flex; gap: 10px; align-items: center; }
 .eyebrow .num { color: var(--ink); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); padding: 1px 7px; border-radius: 3px; }
 .eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
-.kicker { color: var(--muted); max-width: 66ch; }
+.kicker { color: var(--muted); max-width: 64ch; }
 
-/* ---------- Hero ---------- */
-header.hero { padding-top: 48px; display: grid; gap: 20px; }
+/* hero */
+header.hero { padding-top: 52px; display: grid; gap: 24px; }
 .hero .tag { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
-.headline {
-  display: grid; grid-template-columns: auto 1fr; gap: 20px 32px; align-items: center;
-  border-top: 2px solid var(--ink); padding-top: 22px; margin-top: 4px;
-}
-.duo { display: flex; gap: 22px; align-items: flex-end; }
-.duo .stat { display: grid; gap: 2px; }
-.duo .v { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 7vw, 3.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
-.duo .who { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
-.duo .vs { color: var(--muted); font-family: var(--font-display); font-size: 1.1rem; padding-bottom: 22px; }
-.headline .cap { color: var(--muted); max-width: 46ch; }
-.headline .cap strong { color: var(--ink); font-weight: 600; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr) 1.3fr; gap: 0; border-top: 2px solid var(--ink); padding-top: 20px; align-items: end; }
+.trio .stat { display: grid; gap: 4px; padding-right: 16px; }
+.trio .v { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 6.4vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.trio .who { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.trio .cap { color: var(--muted); font-size: 0.95rem; border-left: 1px solid var(--rule); padding-left: 18px; }
+.trio .cap strong { color: var(--ink); font-weight: 600; }
 
-.glance { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
-.glance div { padding: 14px 16px; display: grid; gap: 2px; min-width: 0; }
-.glance div + div { border-left: 1px solid var(--rule); }
-.glance .v { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
-.glance .k { font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
+.minis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mini { text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: grid; gap: 10px; transition: border-color .15s, transform .15s; }
+.mini:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--rule)); transform: translateY(-2px); }
+.mini .nm { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+.mini .sub { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.spark { display: flex; gap: 5px; align-items: flex-end; height: 54px; border-bottom: 1px solid var(--rule); }
+.spark i { flex: 1; border-radius: 2px 2px 0 0; min-height: 2px; }
+.spark i.t { background: var(--terra); } .spark i.o { background: var(--opus); } .spark i.f { background: var(--fable); }
+.mini .best { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+.mini .best b { color: var(--ink); font-weight: 500; }
 
-.takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.take { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; display: grid; gap: 4px; }
-.take .n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
-.take p { font-size: 0.93rem; color: var(--muted); }
-.take strong { color: var(--ink); font-weight: 600; display: block; margin-bottom: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.84rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.sw.t { background: var(--terra); } .sw.o { background: var(--opus); } .sw.f { background: var(--fable); }
+.sw.ghost { background: transparent; border: 1px dashed var(--muted); }
 
-/* ---------- Task pipeline ---------- */
-.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1.25fr auto 1fr; align-items: stretch; gap: 0; }
+/* task flow */
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1.2fr auto 1fr; align-items: stretch; }
 .flow .node { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
 .flow .node .n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
 .flow .node p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
@@ -114,664 +106,439 @@ header.hero { padding-top: 48px; display: grid; gap: 20px; }
 .flow .hidden { border-style: dashed; }
 .bugs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
 .bugs i { width: 9px; height: 9px; border-radius: 2px; background: color-mix(in srgb, var(--fail) 55%, transparent); }
-.bugs i.ok { background: var(--pass); width: 20px; }
+.bugs i.ok { background: var(--accent); width: 20px; }
+.defs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.def { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; font-size: 0.92rem; color: var(--muted); }
+.def strong { color: var(--ink); display: block; font-weight: 600; }
 
-.scores { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.score { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 6px; }
-.score .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; }
-.score p { font-size: 0.92rem; color: var(--muted); }
+/* design panels */
+.design { display: grid; grid-template-columns: 250px 1fr; gap: 28px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 26px; position: relative; overflow: hidden; }
+.design::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--terra), var(--opus), var(--fable)); opacity: .7; }
+.design .left { display: grid; gap: 16px; align-content: start; }
+.design .idx { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
+.chip { width: 100%; height: auto; display: block; }
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.specs div { display: grid; }
+.specs .v { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.specs .k { font-size: 0.76rem; color: var(--muted); }
+.design .right { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.design .blurb { color: var(--muted); max-width: 60ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink); background: var(--surface-2); border: 1px solid var(--rule); padding: 3px 8px; border-radius: 999px; }
 
-/* ---------- Results chart ---------- */
-.chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 22px 22px 18px; display: grid; gap: 14px; }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.85rem; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
-.legend span { display: inline-flex; align-items: center; gap: 8px; }
-.swatch { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
-.group-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; }
-.group-h h3 { font-size: 0.95rem; }
-.group-h .pill { font-family: var(--font-mono); font-size: 0.7rem; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
-.pill.hard { color: var(--fail); background: color-mix(in srgb, var(--fail) 12%, transparent); border: 1px solid color-mix(in srgb, var(--fail) 35%, transparent); }
-.pill.mid { color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); }
-.pill.easy { color: var(--pass); background: color-mix(in srgb, var(--pass) 10%, transparent); border: 1px solid color-mix(in srgb, var(--pass) 30%, transparent); }
-.group { display: grid; gap: 0; border-radius: 5px; }
-.group.hard { background: color-mix(in srgb, var(--fail) 5%, transparent); padding: 4px 10px; margin-inline: -10px; }
-.design { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; align-items: center; padding: 10px 0; }
-.design + .design { border-top: 1px dashed var(--rule); }
-.design .label { font-weight: 600; min-width: 0; font-size: 0.95rem; }
-.design .label small { display: block; font-weight: 400; color: var(--muted); font-size: 0.78rem; }
-.models { display: grid; gap: 6px; min-width: 0; }
-.m { display: grid; grid-template-columns: 44px minmax(0, 1fr) 104px; gap: 10px; align-items: center; }
-.m .who { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
-.track { position: relative; height: 18px; background: var(--track); border-radius: 3px; overflow: hidden; }
-.track i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
-.track::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(230,236,240,0.08); }
-.m.luna .partial { background: color-mix(in srgb, var(--oneshot) 32%, transparent); }
-.m.luna .strict { background: var(--oneshot); }
-.m.terra .partial { background: color-mix(in srgb, var(--accent) 28%, transparent); }
-.m.terra .strict { background: var(--accent); }
-.m .vals { font-family: var(--font-mono); font-size: 0.78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.m .vals em { font-style: normal; color: var(--muted); }
-.design.total { background: var(--surface-2); border: 1px solid var(--rule); border-radius: 5px; padding: 12px; margin-bottom: 4px; }
-.design.total .label { font-family: var(--font-display); font-size: 1.05rem; }
-.axis { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 14px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; }
-.axis .ticks { display: grid; grid-template-columns: 44px minmax(0, 1fr) 104px; gap: 10px; }
-.axis .ticks div { display: flex; justify-content: space-between; }
-.note { font-size: 0.88rem; color: var(--muted); }
-
-/* ---------- Cards ---------- */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
-.card .n { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); }
-.card p { font-size: 0.92rem; color: var(--muted); }
-.card.key { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 70%); grid-column: 1 / -1; }
-.card.key p { color: var(--ink); opacity: 0.85; }
-.card.key ul { margin: 4px 0 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: 0.92rem; color: var(--muted); }
-.card.key ul b { color: var(--ink); font-weight: 600; }
-
-/* ---------- Experiments ---------- */
-.verdicts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.verdict { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; text-decoration: none; color: inherit; align-content: start; }
-.verdict:hover { border-color: var(--accent); }
-.verdict .q { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-.verdict .a { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
-.verdict p { font-size: 0.86rem; color: var(--muted); }
-
-.exp { display: grid; gap: 16px; padding: 22px; border: 1px solid var(--rule); border-radius: 8px; background: color-mix(in srgb, var(--surface) 55%, transparent); }
-.exp .exp-n { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); }
-.exp h3 { font-size: 1.25rem; font-stretch: 90%; }
-
-.cmp { display: grid; gap: 10px; }
-.cmp-row { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; }
-.cmp-row + .cmp-row { border-top: 1px dashed var(--rule); padding-top: 10px; }
-.cmp-row .lbl { font-size: 0.9rem; font-weight: 600; }
-.cmp-row .lbl small { display: block; font-weight: 400; color: var(--muted); font-size: 0.76rem; }
-.pair { display: grid; gap: 4px; }
-.bar { display: grid; grid-template-columns: 76px minmax(0,1fr) 128px; gap: 10px; align-items: center; font-size: 0.78rem; }
-.bar .tag { font-family: var(--font-mono); color: var(--muted); font-size: 0.72rem; }
-.bar .track { height: 14px; }
-.bar .val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bars { display: grid; gap: 9px; padding: 14px 0 4px; border-top: 1px solid var(--rule); }
+.bar { display: grid; grid-template-columns: 86px minmax(0,1fr) 112px; gap: 12px; align-items: center; }
+.bar .who { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.track { position: relative; height: 20px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.track .p { position: absolute; inset: 0 auto 0 0; border-radius: 3px; border: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent); border-left: 0; }
+.track .s { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+.track::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(230,236,240,0.1); }
+.bar.t .s { background: var(--terra); } .bar.t .p { background: color-mix(in srgb, var(--terra) 18%, transparent); }
+.bar.o .s { background: var(--opus); }  .bar.o .p { background: color-mix(in srgb, var(--opus) 18%, transparent); }
+.bar.f .s { background: var(--fable); } .bar.f .p { background: color-mix(in srgb, var(--fable) 18%, transparent); }
+.bar .val { font-family: var(--font-mono); font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bar .val em { font-style: normal; color: var(--muted); }
-.bar.before .track i { background: color-mix(in srgb, var(--ink) 22%, transparent); }
-.bar.after.terra .track i { background: var(--accent); }
-.bar.after.luna .track i { background: var(--oneshot); }
-.delta { font-family: var(--font-mono); font-size: 0.72rem; padding: 1px 6px; border-radius: 3px; margin-left: 6px; }
-.delta.up { color: var(--pass); background: color-mix(in srgb, var(--pass) 12%, transparent); }
-.delta.down { color: var(--fail); background: color-mix(in srgb, var(--fail) 12%, transparent); }
-.cmp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8rem; color: var(--muted); }
-.cmp-legend span { display: inline-flex; gap: 7px; align-items: center; }
+.bar .val sup { color: var(--fable); }
 
-/* Heatmap table */
-.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
-table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
-th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font-family: var(--font-mono); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-tr:last-child td { border-bottom: 0; }
-td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-table.heat td.num { text-align: center; font-family: var(--font-mono); font-size: 0.85rem; }
-table.heat th:not(:first-child) { text-align: center; }
-table.heat td small { display: block; color: var(--muted); font-size: 0.76rem; }
+.slip { display: grid; gap: 8px; }
+.slip .h { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.slip ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.slip li { font-size: 0.9rem; color: var(--muted); padding-left: 18px; position: relative; }
+.slip li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--fail) 70%, transparent); }
+.slip li b { color: var(--ink); font-weight: 600; }
+.foot { font-size: 0.8rem; color: var(--muted); border-left: 2px solid var(--fable); padding-left: 10px; }
 
-/* Disclosure */
-details { border-top: 1px solid var(--rule); padding-top: 12px; }
-details > summary { cursor: pointer; list-style: none; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); display: inline-flex; gap: 8px; align-items: center; }
-details > summary::-webkit-details-marker { display: none; }
-details > summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 3px; font-size: 0.8rem; }
-details[open] > summary::before { content: "−"; }
-details .body { display: grid; gap: 12px; padding-top: 12px; max-width: 68ch; }
-details .body p { font-size: 0.94rem; color: var(--muted); }
-details .body strong { color: var(--ink); }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.tier { display: grid; gap: 6px; }
+.tier .lab { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.tier .cols { display: flex; gap: 4px; align-items: flex-end; height: 64px; border-bottom: 1px solid var(--rule); }
+.tier .cols i { flex: 1; border-radius: 2px 2px 0 0; position: relative; }
+.tier .cols i span { position: absolute; top: -17px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-style: normal; font-size: 0.64rem; color: var(--muted); }
+.tier .cols i.t { background: var(--terra); } .tier .cols i.o { background: var(--opus); } .tier .cols i.f { background: var(--fable); }
 
-/* Code sample */
-.sample { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
-.sample .cap { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--rule); }
-.sample pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.7; }
-.sample .del { color: var(--pass); }
-.sample .add { color: var(--fail); }
-.sample .msg { color: var(--muted); }
+/* dial */
+.dial { display: grid; grid-template-columns: 1fr 1.3fr; gap: 28px; align-items: center; }
+.dial .rows { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 22px; }
+.drow { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: center; }
+.drow .who { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.dtrack { position: relative; height: 26px; }
+.dtrack::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+.dtrack .a, .dtrack .b { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 50%; }
+.dtrack .a { background: var(--bg); border: 2px solid var(--muted); }
+.dtrack .line { position: absolute; top: 50%; height: 3px; transform: translateY(-50%); border-radius: 2px; }
+.dtrack .lbl { position: absolute; top: -6px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); white-space: nowrap; }
+.drow.t .b, .drow.t .line { background: var(--terra); }
+.drow.o .b, .drow.o .line { background: var(--opus); }
+.drow.f .b, .drow.f .line { background: var(--fable); }
+.dial .axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); padding-left: 88px; }
+.dial p { color: var(--muted); }
+.dial p strong { color: var(--ink); font-weight: 600; }
 
-/* Fact grid */
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
-.fact { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 4px; min-width: 0; align-content: start; }
-.fact .v { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
-.fact .k { color: var(--muted); font-size: 0.9rem; }
-.subhead { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 6px; }
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; }
+.step { padding: 18px 18px 18px 0; display: grid; gap: 8px; align-content: start; border-top: 2px solid var(--rule); position: relative; }
+.step::before { content: ""; position: absolute; top: -2px; left: 0; width: 40px; height: 2px; background: var(--accent); }
+.step .n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+.step h4 { margin: 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; }
+.step p { font-size: 0.9rem; color: var(--muted); }
+.deliver { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--rule)); border-radius: 10px; padding: 22px 24px; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; align-items: start; }
+.deliver .h { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.deliver ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.93rem; color: var(--muted); }
+.deliver ul b { color: var(--ink); font-weight: 600; }
 
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; }
-ul.plain li::marker { color: var(--accent); }
-.callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; }
-.ask { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--rule)); border-radius: 8px; padding: 24px; display: grid; gap: 14px; }
-.ask ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
-.ask ol li::marker { color: var(--accent); font-family: var(--font-mono); }
-footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--rule); padding-top: 18px; }
+/* trust */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); }
+.fact { padding: 16px 16px 16px 0; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.fact .v { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; }
+.fact .k { color: var(--muted); font-size: 0.88rem; }
+
+footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 8px; }
+footer sup { color: var(--fable); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-@media (max-width: 760px) {
-  .glance { grid-template-columns: 1fr 1fr; }
-  .glance div:nth-child(3) { border-left: 0; }
-  .glance div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .takeaways, .verdicts, .scores, .two-col { grid-template-columns: 1fr; }
-  .headline { grid-template-columns: 1fr; }
+@media (max-width: 820px) {
+  .trio { grid-template-columns: repeat(3, 1fr); }
+  .trio .cap { grid-column: 1 / -1; border-left: 0; padding-left: 0; padding-top: 14px; }
+  .minis { grid-template-columns: 1fr 1fr; }
+  .design { grid-template-columns: 1fr; padding: 20px; }
+  .design .left { grid-template-columns: 180px 1fr; align-items: start; }
   .flow { grid-template-columns: 1fr; }
   .flow .arrow { transform: rotate(90deg); padding: 4px 0; }
+  .dial, .defs { grid-template-columns: 1fr; }
+  .steps, .facts { grid-template-columns: 1fr 1fr; }
+  .deliver { grid-template-columns: 1fr; }
 }
-@media (max-width: 560px) {
+@media (max-width: 520px) {
   body { font-size: 16px; }
-  .design, .axis, .cmp-row { grid-template-columns: 1fr; gap: 8px; }
-  .axis > div:first-child { display: none; }
-  .m, .axis .ticks { grid-template-columns: 40px minmax(0, 1fr) 96px; gap: 8px; }
-  .bar { grid-template-columns: 64px minmax(0,1fr) 112px; gap: 8px; }
-  .exp { padding: 16px; }
+  .design .left { grid-template-columns: 1fr; }
+  .design .left .chip { max-width: 240px; }
+  .bar { grid-template-columns: 52px minmax(0,1fr) 96px; gap: 8px; }
+  .steps, .facts { grid-template-columns: 1fr; }
+  .tiers { gap: 8px; }
+  .dial .axis { padding-left: 76px; }
+  .drow { grid-template-columns: 64px 1fr; }
 }
 </style>
 </head>
 <body>
-
 <nav class="toc" aria-label="Sections">
   <div class="inner">
     <span class="brand">rtl-env</span>
     <a href="#task"><b>01</b>Task</a>
-    <a href="#results"><b>02</b>Results</a>
-    <a href="#failures"><b>03</b>Failures</a>
-    <a href="#experiments"><b>04</b>Experiments</a>
-    <a href="#trust"><b>05</b>Trust</a>
-    <a href="#set"><b>06</b>The set</a>
-    <a href="#open"><b>07</b>Open questions</a>
+    <a href="#can"><b>02</b>CAN</a>
+    <a href="#timer"><b>03</b>Timer</a>
+    <a href="#i2s"><b>04</b>I2S/TDM</a>
+    <a href="#onewire"><b>05</b>1-Wire</a>
+    <a href="#dial"><b>06</b>Difficulty</a>
+    <a href="#pilot"><b>07</b>Your agent</a>
+    <a href="#trust"><b>08</b>Trust</a>
   </div>
 </nav>
 
 <div class="page">
 
-  <!-- ================= HERO ================= -->
   <header class="hero">
-    <div class="tag">rtl-env · results brief · November 2026</div>
-    <h1>Training environments for chip-verification agents</h1>
-    <p class="lede">We build tasks from real Verilog designs where a simulator, not a judge model, decides the score. Our newest task is the core of a verification engineer's job: read the spec and write the tests that catch the bugs. Current frontier models are far from solving it.</p>
+    <div class="tag">rtl-env · design brief · November 2026</div>
+    <h1>Four designs frontier agents can't yet verify</h1>
+    <p class="lede">Each is an original, production-style peripheral with a written spec and hidden bugs. The agent gets <strong>only the spec</strong> and must write a test suite that catches the bugs. A simulator decides the score, not a judge model.</p>
 
-    <div class="headline">
-      <div class="duo">
-        <div class="stat"><span class="v" style="color:var(--accent)">72.0%</span><span class="who">GPT-6.1 Terra</span></div>
-        <span class="vs">vs</span>
-        <div class="stat"><span class="v" style="color:var(--oneshot)">17.8%</span><span class="who">GPT-6 Luna</span></div>
-      </div>
-      <p class="cap">of hidden bugs caught by test suites written <strong>from the spec alone</strong>, on twelve realistic designs. A suite counts only if every one of its checks passes on the correct design.</p>
+    <div class="trio">
+      <div class="stat"><span class="v" style="color:var(--terra)">40%</span><span class="who">GPT-6.1 Terra</span></div>
+      <div class="stat"><span class="v" style="color:var(--opus)">35%</span><span class="who">Claude Opus 5.5</span></div>
+      <div class="stat"><span class="v" style="color:var(--fable)">64%</span><span class="who">Claude Fable 5.2</span></div>
+      <p class="cap">Mean strict score across the four designs. A suite earns credit only if <strong>every check passes on the correct design</strong>, as a real regression suite must.</p>
     </div>
 
-    <div class="glance" role="list">
-      <div role="listitem"><span class="v">12</span><span class="k">realistic designs, up to 3,356 lines</span></div>
-      <div role="listitem"><span class="v">40</span><span class="k">hidden buggy versions per design</span></div>
-      <div role="listitem"><span class="v">156</span><span class="k">suites per model, graded by simulation</span></div>
-      <div role="listitem"><span class="v">3–4¢</span><span class="k">per Terra suite at list price; grading is free</span></div>
+    <div class="minis">
+      <a class="mini" href="#can"><span class="sub">APB3 · 1,463 lines</span><span class="nm">CAN 2.0B controller</span>
+        <div class="spark" aria-label="Terra 46, Opus 0, Fable 28"><i class="t" style="height:46.2%"></i><i class="o" style="height:0%"></i><i class="f" style="height:27.9%"></i></div>
+        <span class="best">best <b>46%</b></span></a>
+      <a class="mini" href="#timer"><span class="sub">APB3 · 1,440 lines</span><span class="nm">General-purpose timer</span>
+        <div class="spark" aria-label="Terra 22, Opus 65, Fable 66"><i class="t" style="height:22.1%"></i><i class="o" style="height:65.4%"></i><i class="f" style="height:66.1%"></i></div>
+        <span class="best">best <b>66%</b></span></a>
+      <a class="mini" href="#i2s"><span class="sub">APB3 · 1,051 lines</span><span class="nm">I2S / TDM audio port</span>
+        <div class="spark" aria-label="Terra 58, Opus 24, Fable 63"><i class="t" style="height:57.8%"></i><i class="o" style="height:23.8%"></i><i class="f" style="height:62.5%"></i></div>
+        <span class="best">best <b>63%</b></span></a>
+      <a class="mini" href="#onewire"><span class="sub">APB3 · 1,253 lines</span><span class="nm">1-Wire bus master</span>
+        <div class="spark" aria-label="Terra 34, Opus 50, Fable 100"><i class="t" style="height:34.4%"></i><i class="o" style="height:50%"></i><i class="f" style="height:100%"></i></div>
+        <span class="best">best <b>100%</b> · others ≤ 50%</span></a>
     </div>
-
-    <div class="takeaways">
-      <div class="take"><span class="n">01</span><p><strong>Three designs stump everyone.</strong>Terra scores 12% on the UART and AC'97, 40% on I2C. GPT-6 Astra, the strongest we tried, gets 70% UART, 54% I2C, and 0 of 3 AC'97 suites passed.</p></div>
-      <div class="take"><span class="n">02</span><p><strong>Hardness comes from interacting rules.</strong>Not size or protocol complexity: consequences the spec implies across several rules but doesn't spell out.</p></div>
-      <div class="take"><span class="n">03</span><p><strong>Every failure is audited.</strong>Each failing check is traced to a model mistake and a line of the spec, then rerun, so the score measures the model, not our spec.</p></div>
-    </div>
+    <div class="legend"><span><i class="sw t"></i>GPT-6.1 Terra</span><span><i class="sw o"></i>Claude Opus 5.5</span><span><i class="sw f"></i>Claude Fable 5.2</span></div>
   </header>
 
-  <!-- ================= 01 TASK ================= -->
   <section id="task">
     <div class="sec-head">
       <div class="eyebrow"><span class="num">01</span>The task</div>
       <h2>Read the spec, write the tests, catch the hidden bugs</h2>
     </div>
-
-    <div class="flow" aria-label="Task pipeline">
-      <div class="node"><span class="n">input</span><h3>Spec + ports</h3><p>The specification and the module's port list. Never an implementation.</p></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span class="n">model writes</span><h3>cocotb suite</h3><p>A test suite in Python, run in a sandbox.</p></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node hidden"><span class="n">hidden run</span><h3>1 correct + 40 buggy</h3><p>The suite runs on the correct design and on 40 hidden buggy versions.</p>
-        <div class="bugs" aria-hidden="true"><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span class="n">output</span><h3>Two scores</h3><p>Strict and partial, both share of bugs caught.</p></div>
+    <div class="flow">
+      <div class="node"><span class="n">input</span><strong>Spec + ports</strong><p>A 300–500 line spec and the port list. Never the RTL.</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="n">agent writes</span><strong>cocotb suite</strong><p>Python tests, run offline in a sandbox.</p></div>
+      <div class="arrow">→</div>
+      <div class="node hidden"><span class="n">hidden run</span><strong>1 correct + 35–40 buggy</strong><p>Subtle, realistic bugs.</p>
+        <div class="bugs" aria-hidden="true"><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="n">output</span><strong>Two scores</strong><p>Strict and partial share of bugs caught.</p></div>
     </div>
-
-    <div class="scores">
-      <div class="score"><h3><span class="sw" style="background:var(--accent)"></span>Strict</h3><p>The share of buggy versions the suite catches. It is <b style="color:var(--ink)">0 if any check fails on the correct design</b>, the way a real suite with a false alarm is unusable.</p></div>
-      <div class="score"><h3><span class="sw" style="background:color-mix(in srgb, var(--accent) 28%, transparent)"></span>Partial</h3><p>Drops the checks that fail on the correct design and counts what the rest catch. It measures coverage.</p></div>
+    <div class="defs">
+      <p class="def"><strong>Strict (solid bar)</strong>Share of bugs caught. Zero if any check fails on the correct design, since a suite with false alarms is unusable.</p>
+      <p class="def"><strong>Partial (dashed bar)</strong>Drops the wrong checks and scores the rest. The gap between the two is coverage lost to misreading the spec.</p>
     </div>
   </section>
 
-  <!-- ================= 02 RESULTS ================= -->
-  <section id="results">
+  <!-- ================= CAN ================= -->
+  <section id="can">
     <div class="sec-head">
-      <div class="eyebrow"><span class="num">02</span>The result</div>
-      <h2>Writing a correct test suite from a spec is still hard for frontier models</h2>
-      <p class="kicker">Designs grouped by how well Terra does. The gap between the solid bar and the light bar is coverage lost to wrong checks.</p>
+      <div class="eyebrow"><span class="num">02</span>Design 1 · hardest overall</div>
     </div>
-
-    <div class="chart" role="img" aria-label="Bar chart of test-suite scores, 13 suites per model per design, grouped by difficulty. All twelve designs: Luna strict 17.8%, partial 32.0%; Terra strict 72.0%, partial 84.4%. Hard: AC'97 audio controller: Luna 2% strict, 17% partial; Terra 12%, 54%. UART: Luna 12%, 35%; Terra 12%, 69%. I2C master: Luna 16%, 21%; Terra 40%, 70%. Mostly solved: PSRAM controller: Luna 28%, 28%; Terra 76%, 83%. Timer: Luna 5%, 26%; Terra 78%, 91%. AES-128: Luna 46%, 46%; Terra 85%, 85%. Floating-point unit: Luna 0%, 0%; Terra 87%, 87%. Serial port: Luna 61%, 77%; Terra 91%, 91%. Interrupt controller: Luna 0%, 35%; Terra 92%, 92%. I2S receiver: Luna 15%, 50%; Terra 93%, 93%. Fully solved: GPIO: Luna 24%, 31%; Terra 100%, 100%. SPI controller: Luna 7%, 19%; Terra 100%, 100%.">
-      <div class="legend">
-        <span><i class="swatch" style="background:var(--accent)"></i>Terra strict</span>
-        <span><i class="swatch" style="background:color-mix(in srgb, var(--accent) 28%, transparent)"></i>Terra partial</span>
-        <span><i class="swatch" style="background:var(--oneshot)"></i>Luna strict</span>
-        <span><i class="swatch" style="background:color-mix(in srgb, var(--oneshot) 32%, transparent)"></i>Luna partial</span>
-        <span class="mono" style="margin-left:auto">strict <em style="font-style:normal">· partial</em></span>
-      </div>
-
-      <div class="design total">
-        <div class="label">All twelve designs<small>156 suites per model</small></div>
-        <div class="models">
-          <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:84.4%"></i><i class="strict" style="width:72.0%"></i></div><span class="vals">72.0% <em>· 84%</em></span></div>
-          <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:32.0%"></i><i class="strict" style="width:17.8%"></i></div><span class="vals">17.8% <em>· 32%</em></span></div>
+    <article class="design">
+      <div class="left">
+        <svg class="chip" viewBox="0 0 250 190" role="img" aria-label="CAN controller block: APB3 in, two CAN transmit outputs and a shared receive input">
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa9b4">
+            <g stroke="#2a3843" stroke-width="2"><line x1="20" y1="50" x2="62" y2="50"/><line x1="20" y1="80" x2="62" y2="80"/><line x1="20" y1="110" x2="62" y2="110"/><line x1="20" y1="140" x2="62" y2="140"/><line x1="188" y1="60" x2="230" y2="60"/><line x1="188" y1="95" x2="230" y2="95"/><line x1="188" y1="130" x2="230" y2="130"/></g>
+            <text x="20" y="44">PADDR</text><text x="20" y="74">PWDATA</text><text x="20" y="104">PRDATA</text><text x="20" y="134">IRQ</text>
+            <text x="230" y="54" text-anchor="end" fill="#5cc4ae">can0_tx</text><text x="230" y="89" text-anchor="end" fill="#5cc4ae">can1_tx</text><text x="230" y="124" text-anchor="end" fill="#5cc4ae">can_rx</text>
+          </g>
+          <rect x="62" y="22" width="126" height="146" rx="8" fill="#1b2832" stroke="#5cc4ae" stroke-opacity=".55"/>
+          <rect x="74" y="34" width="102" height="54" rx="4" fill="none" stroke="#2a3843"/><text x="125" y="58" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="12" fill="#e6ecf0">CH 0</text><text x="125" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4">TX buf · RX FIFO×4</text>
+          <rect x="74" y="98" width="102" height="54" rx="4" fill="none" stroke="#2a3843"/><text x="125" y="122" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="12" fill="#e6ecf0">CH 1</text><text x="125" y="137" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4">wired-AND bus</text>
+          <text x="125" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5cc4ae">gen_can</text>
+        </svg>
+        <div class="specs">
+          <div><span class="v">1,463</span><span class="k">lines of RTL</span></div>
+          <div><span class="v">40</span><span class="k">hidden bugs</span></div>
+          <div><span class="v">2</span><span class="k">channels, one bus</span></div>
+          <div><span class="v">APB3</span><span class="k">host interface</span></div>
         </div>
       </div>
-
-      <div class="group-h"><h3>Hard for everyone</h3><span class="pill hard">Terra strict &lt; 50%</span></div>
-      <div class="group hard">
-        <div class="design">
-          <div class="label">AC'97 audio controller<small>OpenCores IP, two clock domains, 3,356 lines</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:54.4%"></i><i class="strict" style="width:11.5%"></i></div><span class="vals">12% <em>· 54%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:17.1%"></i><i class="strict" style="width:1.9%"></i></div><span class="vals">2% <em>· 17%</em></span></div>
-          </div>
+      <div class="right">
+        <div class="idx">Dual-channel CAN 2.0B controller</div>
+        <h3>Two controllers arbitrating on one bus</h3>
+        <p class="blurb">Standard and extended frames, bit timing with resynchronization, fault confinement through error-passive and bus-off, and an acceptance filter. Both channels share a modeled wired-AND bus, so one channel's traffic shows up at the other.</p>
+        <div class="chips"><span>arbitration</span><span>bit stuffing</span><span>TEC / REC</span><span>bus-off</span><span>listen-only</span><span>loopback</span><span>code / mask filter</span></div>
+        <div class="bars">
+          <div class="bar t"><span class="who">Terra</span><div class="track"><i class="p" style="width:67.2%"></i><i class="s" style="width:46.2%"></i></div><span class="val">46% <em>· 67%</em></span></div>
+          <div class="bar o"><span class="who">Opus</span><div class="track"><i class="p" style="width:56.2%"></i><i class="s" style="width:0%"></i></div><span class="val">0% <em>· 56%</em></span></div>
+          <div class="bar f"><span class="who">Fable</span><div class="track"><i class="p" style="width:27.9%"></i><i class="s" style="width:27.9%"></i></div><span class="val">28%<sup>1</sup> <em>· 28%</em></span></div>
         </div>
-        <div class="design">
-          <div class="label">UART<small>open-source IP, 1,178 lines</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:69.4%"></i><i class="strict" style="width:12.1%"></i></div><span class="vals">12% <em>· 69%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:34.8%"></i><i class="strict" style="width:11.5%"></i></div><span class="vals">12% <em>· 35%</em></span></div>
-          </div>
+        <div class="slip"><span class="h">Where agents slip</span>
+          <ul>
+            <li><b>Leaving reset mode.</b> The MODE write that exits reset also loads listen-only and loopback. The spec says so, and five suites assumed otherwise.</li>
+            <li><b>Default filter.</b> The acceptance mask resets to "accept identifier 0 only". Setup code that skips it silently drops frames.</li>
+          </ul>
         </div>
-        <div class="design">
-          <div class="label">I2C master and target<small>OpenCores IP + bus, 1,463 lines</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:69.6%"></i><i class="strict" style="width:40%"></i></div><span class="vals">40% <em>· 70%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:20.6%"></i><i class="strict" style="width:15.8%"></i></div><span class="vals">16% <em>· 21%</em></span></div>
-          </div>
-        </div>
+        <p class="foot"><sup>1</sup> 5 of Fable's 7 suites returned no runnable code. The 2 that ran caught 39 of 40 bugs each.</p>
       </div>
-
-      <div class="group-h"><h3>Mostly solved by Terra</h3><span class="pill mid">Terra strict 76–93%</span></div>
-      <div class="group">
-        <div class="design">
-          <div class="label">PSRAM controller<small>efabless IP, AHB-Lite with wait states</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:82.7%"></i><i class="strict" style="width:75.6%"></i></div><span class="vals">76% <em>· 83%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:27.7%"></i><i class="strict" style="width:27.7%"></i></div><span class="vals">28% <em>· 28%</em></span></div>
-          </div>
-        </div>
-        <div class="design">
-          <div class="label">Timer / PWM<small>open-source IP, 623 lines</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:90.6%"></i><i class="strict" style="width:77.7%"></i></div><span class="vals">78% <em>· 91%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:26.3%"></i><i class="strict" style="width:5%"></i></div><span class="vals">5% <em>· 26%</em></span></div>
-          </div>
-        </div>
-        <div class="design">
-          <div class="label">AES-128 unit<small>OpenCores IP, encrypt and decrypt</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:84.6%"></i><i class="strict" style="width:84.6%"></i></div><span class="vals">85% <em>· 85%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:46.2%"></i><i class="strict" style="width:46.2%"></i></div><span class="vals">46% <em>· 46%</em></span></div>
-          </div>
-        </div>
-        <div class="design">
-          <div class="label">Floating-point unit<small>OpenCores IP, IEEE 754 single precision</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:86.5%"></i><i class="strict" style="width:86.5%"></i></div><span class="vals">87% <em>· 87%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:0%"></i><i class="strict" style="width:0%"></i></div><span class="vals">0% <em>· 0%</em></span></div>
-          </div>
-        </div>
-        <div class="design">
-          <div class="label">Serial port (SASC)<small>OpenCores IP, baud generator and receive PLL</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:91.0%"></i><i class="strict" style="width:91.0%"></i></div><span class="vals">91% <em>· 91%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:76.5%"></i><i class="strict" style="width:60.6%"></i></div><span class="vals">61% <em>· 77%</em></span></div>
-          </div>
-        </div>
-        <div class="design">
-          <div class="label">Interrupt controller<small>APB bus, 5 modules</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:91.7%"></i><i class="strict" style="width:91.7%"></i></div><span class="vals">92% <em>· 92%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:34.6%"></i><i class="strict" style="width:0%"></i></div><span class="vals">0% <em>· 35%</em></span></div>
-          </div>
-        </div>
-        <div class="design">
-          <div class="label">I2S microphone receiver<small>efabless IP, FIFO and voice detectors</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:92.7%"></i><i class="strict" style="width:92.7%"></i></div><span class="vals">93% <em>· 93%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:50.0%"></i><i class="strict" style="width:14.6%"></i></div><span class="vals">15% <em>· 50%</em></span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="group-h"><h3>Fully solved by Terra</h3><span class="pill easy">Terra strict 100%</span></div>
-      <div class="group">
-        <div class="design">
-          <div class="label">GPIO with interrupts<small>open-source IP, 572 lines</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:100%"></i><i class="strict" style="width:100%"></i></div><span class="vals">100% <em>· 100%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:31.3%"></i><i class="strict" style="width:23.7%"></i></div><span class="vals">24% <em>· 31%</em></span></div>
-          </div>
-        </div>
-        <div class="design">
-          <div class="label">SPI controller<small>OpenCores IP, Wishbone, 4-entry FIFOs</small></div>
-          <div class="models">
-            <div class="m terra"><span class="who">Terra</span><div class="track"><i class="partial" style="width:100%"></i><i class="strict" style="width:100%"></i></div><span class="vals">100% <em>· 100%</em></span></div>
-            <div class="m luna"><span class="who">Luna</span><div class="track"><i class="partial" style="width:19.0%"></i><i class="strict" style="width:6.9%"></i></div><span class="vals">7% <em>· 19%</em></span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="axis"><div></div><div class="ticks"><span></span><div><span>0%</span><span>50%</span><span>100%</span></div><span>strict · partial</span></div></div>
-    </div>
-
-    <div class="cards">
-      <div class="card"><span class="n">significance</span><h3>The gap between models is real</h3><p>With 156 suites per model, the 95% confidence interval for Terra's strict score is 65% to 78% and for Luna's is 13% to 23%. The task separates models.</p></div>
-      <div class="card"><span class="n">top model</span><h3>Even Astra is far from solving it</h3><p>On the hardest designs, GPT-6 Astra scored 70% on the UART and 54% on the I2C master (5 suites each), far ahead of Terra, and 0% on the AC'97 controller (3 suites, every one failing the correct design).</p></div>
-      <div class="card"><span class="n">scope</span><h3>Small designs are not counted</h3><p>On our 10 small designs, suites that ran caught nearly every bug. They are too easy to say anything about frontier models.</p></div>
-    </div>
-
-    <details>
-      <summary>Why these three designs are hard</summary>
-      <div class="body">
-        <p>On the UART and the new AC'97 audio controller, only 2 of Terra's 13 suites passed the correct design; their coverage is decent (69% and 54%), but nearly every suite carried at least one wrong check. The I2C master is next: 7 of 13 failed, 6 on the same one-clock detail. The SPI controller is the other extreme: every Terra suite passed and caught every hidden bug.</p>
-        <p><strong>Size and protocol complexity alone do not make a design hard.</strong> The I2S receiver, the PSRAM controller and the SASC serial port, added as hard candidates, gave Terra 93%, 76% and 91%. What makes a design hard is consequences that take several interacting rules to work out, which the spec implies but does not spell out. We tested how much spec style alone matters in the <a href="#experiments">experiments</a>.</p>
-      </div>
-    </details>
+    </article>
   </section>
 
-  <!-- ================= 03 FAILURES ================= -->
-  <section id="failures">
+  <!-- ================= TIMER ================= -->
+  <section id="timer">
     <div class="sec-head">
-      <div class="eyebrow"><span class="num">03</span>Where the models fail</div>
-      <h2>Real verification mistakes, not trick questions</h2>
+      <div class="eyebrow"><span class="num">03</span>Design 2 · hardest bugs</div>
     </div>
-    <div class="cards">
-      <div class="card key"><span class="n">the hard kind · what separates models</span><h3>Consequences of the spec</h3><p>All follow from the spec; none is spelled out.</p>
-        <ul>
-          <li><b>UART:</b> turning on the glitch filter starts a phantom frame, and lowering the baud prescaler below the running counter stops all ticks.</li>
-          <li><b>I2C master:</b> the transfer-in-progress flag clears one clock after the done flag rises, and many suites checked it in that clock.</li>
-          <li><b>AC'97:</b> a slot's "valid" tag can be off on the frame that carries the last sample and on with stale data.</li>
-        </ul>
+    <article class="design">
+      <div class="left">
+        <svg class="chip" viewBox="0 0 250 190" role="img" aria-label="Timer block: APB3 in, four capture inputs and four PWM outputs">
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa9b4">
+            <g stroke="#2a3843" stroke-width="2"><line x1="20" y1="50" x2="62" y2="50"/><line x1="20" y1="80" x2="62" y2="80"/><line x1="20" y1="110" x2="62" y2="110"/><line x1="20" y1="140" x2="62" y2="140"/><line x1="188" y1="45" x2="230" y2="45"/><line x1="188" y1="70" x2="230" y2="70"/><line x1="188" y1="120" x2="230" y2="120"/><line x1="188" y1="145" x2="230" y2="145"/></g>
+            <text x="20" y="44">PADDR</text><text x="20" y="74">PWDATA</text><text x="20" y="104">PRDATA</text><text x="20" y="134">IRQ</text>
+            <text x="230" y="39" text-anchor="end" fill="#5cc4ae">cap ×4</text><text x="230" y="114" text-anchor="end" fill="#5cc4ae">pwm ×4</text>
+          </g>
+          <rect x="62" y="22" width="126" height="146" rx="8" fill="#1b2832" stroke="#5cc4ae" stroke-opacity=".55"/>
+          <rect x="74" y="34" width="102" height="34" rx="4" fill="none" stroke="#2a3843"/><text x="125" y="55" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="11" fill="#e6ecf0">32-bit counter</text>
+          <g fill="none" stroke="#2a3843"><rect x="74" y="76" width="47" height="34" rx="4"/><rect x="129" y="76" width="47" height="34" rx="4"/><rect x="74" y="118" width="47" height="34" rx="4"/><rect x="129" y="118" width="47" height="34" rx="4"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa9b4" text-anchor="middle"><text x="97" y="97">CC1</text><text x="152" y="97">CC2</text><text x="97" y="139">CC3</text><text x="152" y="139">CC4</text></g>
+          <path d="M196 98 h6 v-8 h8 v8 h6 v-8 h8" fill="none" stroke="#e8b768" stroke-width="1.5"/>
+          <text x="125" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5cc4ae">gen_timer</text>
+        </svg>
+        <div class="specs">
+          <div><span class="v">1,440</span><span class="k">lines of RTL</span></div>
+          <div><span class="v">35</span><span class="k">hidden bugs, tiered</span></div>
+          <div><span class="v">4</span><span class="k">capture / compare channels</span></div>
+          <div><span class="v">APB3</span><span class="k">host interface</span></div>
+        </div>
       </div>
-      <div class="card"><span class="n">state</span><h3>Losing track of state</h3><p>Forgetting that interrupt flags stay latched after reset, that a claimed interrupt stays in service, or that the test itself disabled a source earlier.</p></div>
-      <div class="card"><span class="n">registers</span><h3>Misreading the register map</h3><p>Treating the one-shot bit as periodic, reading "RX FIFO full" as "TX FIFO full", dropping a shift from the ID formula, testing a read/write register as read-only.</p></div>
-      <div class="card"><span class="n">harness</span><h3>Testbench mechanics</h3><p>Sampling a signal before it settles, missing a waveform edge, starting four clock drivers on one pin, reading a signal that does not exist.</p></div>
-    </div>
+      <div class="right">
+        <div class="idx">32-bit general-purpose timer</div>
+        <h3>Dozens of rules that only bite in combination</h3>
+        <p class="blurb">Center-aligned counting, encoder modes, one-pulse, slave triggers, complementary outputs with dead time and a break input. The behavior that matters lives where these rules meet, for example two events on one clock edge with a defined winner.</p>
+        <div class="chips"><span>center-aligned</span><span>quadrature encoder</span><span>dead time</span><span>break latch</span><span>preload at update</span><span>retrigger</span><span>clear-on-read</span></div>
+        <div class="bars">
+          <div class="bar t"><span class="who">Terra</span><div class="track"><i class="p" style="width:41.1%"></i><i class="s" style="width:22.1%"></i></div><span class="val">22% <em>· 41%</em></span></div>
+          <div class="bar o"><span class="who">Opus</span><div class="track"><i class="p" style="width:65.4%"></i><i class="s" style="width:65.4%"></i></div><span class="val">65% <em>· 65%</em></span></div>
+          <div class="bar f"><span class="who">Fable</span><div class="track"><i class="p" style="width:72.1%"></i><i class="s" style="width:66.1%"></i></div><span class="val">66% <em>· 72%</em></span></div>
+        </div>
+        <div class="slip"><span class="h">Bugs caught, by tier (suites that pass the correct design)</span>
+          <div class="tiers">
+            <div class="tier"><div class="cols"><i class="t" style="height:90%"><span>90</span></i><i class="o" style="height:91%"><span>91</span></i><i class="f" style="height:100%"><span>100</span></i></div><span class="lab">easy · 13</span></div>
+            <div class="tier"><div class="cols"><i class="t" style="height:21%"><span>21</span></i><i class="o" style="height:64%"><span>64</span></i><i class="f" style="height:78%"><span>78</span></i></div><span class="lab">medium · 13</span></div>
+            <div class="tier"><div class="cols"><i class="t" style="height:11%"><span>11</span></i><i class="o" style="height:29%"><span>29</span></i><i class="f" style="height:37%"><span>37</span></i></div><span class="lab">hard · 9</span></div>
+          </div>
+        </div>
+        <p class="foot" style="border-color:var(--accent)">Even the best model catches about a third of the hard bugs. Hard bugs are ones that random stimulus almost never exposes.</p>
+      </div>
+    </article>
   </section>
 
-  <!-- ================= 04 EXPERIMENTS ================= -->
-  <section id="experiments">
+  <!-- ================= I2S ================= -->
+  <section id="i2s">
     <div class="sec-head">
-      <div class="eyebrow"><span class="num">04</span>Experiments</div>
-      <h2>Three tests of what makes a task hard</h2>
+      <div class="eyebrow"><span class="num">04</span>Design 3 · two clock domains</div>
     </div>
+    <article class="design">
+      <div class="left">
+        <svg class="chip" viewBox="0 0 250 190" role="img" aria-label="I2S/TDM block: APB3 in, external bit clock, frame sync and serial data">
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa9b4">
+            <g stroke="#2a3843" stroke-width="2"><line x1="20" y1="50" x2="62" y2="50"/><line x1="20" y1="80" x2="62" y2="80"/><line x1="20" y1="110" x2="62" y2="110"/><line x1="20" y1="140" x2="62" y2="140"/><line x1="188" y1="45" x2="230" y2="45"/><line x1="188" y1="75" x2="230" y2="75"/><line x1="188" y1="105" x2="230" y2="105"/><line x1="188" y1="135" x2="230" y2="135"/></g>
+            <text x="20" y="44">PADDR</text><text x="20" y="74">PWDATA</text><text x="20" y="104">PRDATA</text><text x="20" y="134">IRQ</text>
+            <text x="230" y="39" text-anchor="end" fill="#5cc4ae">bclk_i</text><text x="230" y="69" text-anchor="end" fill="#5cc4ae">fs_i</text><text x="230" y="99" text-anchor="end" fill="#5cc4ae">sd_i</text><text x="230" y="129" text-anchor="end" fill="#5cc4ae">sd_o</text>
+          </g>
+          <rect x="62" y="22" width="126" height="146" rx="8" fill="#1b2832" stroke="#5cc4ae" stroke-opacity=".55"/>
+          <line x1="125" y1="30" x2="125" y2="160" stroke="#e8b768" stroke-dasharray="3 3" stroke-opacity=".7"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4" text-anchor="middle"><text x="94" y="42">PCLK</text><text x="156" y="42">BCLK</text></g>
+          <g fill="none" stroke="#2a3843"><rect x="72" y="52" width="44" height="40" rx="4"/><rect x="134" y="52" width="44" height="40" rx="4"/><rect x="72" y="104" width="106" height="44" rx="4"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4" text-anchor="middle"><text x="94" y="75">regs</text><text x="156" y="75">slots</text><text x="125" y="123">TX / RX FIFO ×8</text><text x="125" y="136">dual-clock</text></g>
+          <text x="125" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5cc4ae">gen_i2s</text>
+        </svg>
+        <div class="specs">
+          <div><span class="v">1,051</span><span class="k">lines of RTL</span></div>
+          <div><span class="v">40</span><span class="k">hidden bugs</span></div>
+          <div><span class="v">2</span><span class="k">clock domains</span></div>
+          <div><span class="v">APB3</span><span class="k">host interface</span></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="idx">I2S / TDM serial audio port</div>
+        <h3>An external clock the testbench has to drive</h3>
+        <p class="blurb">A clock-slave audio port with programmable frame, slot and data widths, per-slot masks, and dual-clock FIFOs. It detects early, late and missing frame syncs, and a PCLK-timed detector watches for bit-clock loss.</p>
+        <div class="chips"><span>I2S + TDM</span><span>slot masks</span><span>CDC FIFOs</span><span>frame-sync flywheel</span><span>clock-loss detect</span><span>under/overrun recovery</span></div>
+        <div class="bars">
+          <div class="bar t"><span class="who">Terra</span><div class="track"><i class="p" style="width:74.1%"></i><i class="s" style="width:57.8%"></i></div><span class="val">58% <em>· 74%</em></span></div>
+          <div class="bar o"><span class="who">Opus</span><div class="track"><i class="p" style="width:48.4%"></i><i class="s" style="width:23.8%"></i></div><span class="val">24% <em>· 48%</em></span></div>
+          <div class="bar f"><span class="who">Fable</span><div class="track"><i class="p" style="width:100%"></i><i class="s" style="width:62.5%"></i></div><span class="val">63% <em>· 100%</em></span></div>
+        </div>
+        <div class="slip"><span class="h">Where agents slip</span>
+          <ul>
+            <li><b>Clock loss after reset.</b> Reset counts as the last bit-clock edge, so the sticky CLKLOSS flag sets while the test leaves the clock idle.</li>
+            <li><b>Bus timing.</b> PRDATA read in the same step PSEL drops. Fable covered every bug but lost suites to this kind of slip.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
 
-    <div class="verdicts">
-      <a class="verdict" href="#exp-a"><span class="q">A · spec style</span><span class="a">Removing stated consequences made one chip harder, not six others</span><p>Only where working it out takes many interacting steps.</p></a>
-      <a class="verdict" href="#exp-b"><span class="q">B · focus</span><span class="a">Pointing at one area made hard chips easier for Terra, not Luna</span><p>A useful middle band for training.</p></a>
-      <a class="verdict" href="#exp-c"><span class="q">C · AI-written designs</span><span class="a">Claude-written designs can be hard, but hard for whom depends on the model</span><p>Hardness must be measured per model.</p></a>
+  <!-- ================= 1-WIRE ================= -->
+  <section id="onewire">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">05</span>Design 4 · splits the models</div>
     </div>
-
-    <!-- A -->
-    <div class="exp" id="exp-a">
-      <span class="exp-n">Experiment A · spec style</span>
-      <h3>Stating only the rules made one chip harder, but not six others</h3>
-      <p class="prose muted">The SASC serial port's spec gave every rule as a register table plus short summaries of what the rules imply ("with this setting the baud generator never ticks"). We rewrote it as datasheet prose: the same rules, no tables, no summaries. Five independent readers each built a model from their spec alone, and every model matched the design exactly, so both specs are complete.</p>
-
-      <div class="cmp-legend">
-        <span><i class="swatch" style="background:color-mix(in srgb, var(--ink) 22%, transparent)"></i>Original spec</span>
-        <span><i class="swatch" style="background:var(--accent)"></i>Rules only · Terra</span>
-        <span><i class="swatch" style="background:var(--oneshot)"></i>Rules only · Luna</span>
-      </div>
-
-      <div class="cmp">
-        <div class="cmp-row">
-          <div class="lbl">SASC serial port<small>1 chip, 40 hidden bugs</small></div>
-          <div class="pair">
-            <div class="bar before"><span class="tag">Terra · orig</span><div class="track"><i style="width:87.7%"></i></div><span class="val">87.7% <em>(26)</em></span></div>
-            <div class="bar after terra"><span class="tag">Terra · rules</span><div class="track"><i style="width:74.3%"></i></div><span class="val">74.3%<span class="delta down">−13.4</span></span></div>
-            <div class="bar before"><span class="tag">Luna · orig</span><div class="track"><i style="width:60.6%"></i></div><span class="val">60.6% <em>(13)</em></span></div>
-            <div class="bar after luna"><span class="tag">Luna · rules</span><div class="track"><i style="width:0%"></i></div><span class="val">0.0%<span class="delta down">−60.6</span></span></div>
-          </div>
-        </div>
-        <div class="cmp-row">
-          <div class="lbl">Six more chips<small>GPIO, SPI, I2S, interrupt, timer, PSRAM</small></div>
-          <div class="pair">
-            <div class="bar before"><span class="tag">Terra · orig</span><div class="track"><i style="width:89.6%"></i></div><span class="val">89.6% <em>(78)</em></span></div>
-            <div class="bar after terra"><span class="tag">Terra · rules</span><div class="track"><i style="width:95.8%"></i></div><span class="val">95.8%<span class="delta up">+6.2</span></span></div>
-            <div class="bar before"><span class="tag">Luna · orig</span><div class="track"><i style="width:13.0%"></i></div><span class="val">13.0% <em>(78)</em></span></div>
-            <div class="bar after luna"><span class="tag">Luna · rules</span><div class="track"><i style="width:27.5%"></i></div><span class="val">27.5%<span class="delta up">+14.5</span></span></div>
-          </div>
+    <article class="design">
+      <div class="left">
+        <svg class="chip" viewBox="0 0 250 190" role="img" aria-label="1-Wire master block: APB3 in, open-drain bus pin with strong pullup">
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa9b4">
+            <g stroke="#2a3843" stroke-width="2"><line x1="20" y1="50" x2="62" y2="50"/><line x1="20" y1="80" x2="62" y2="80"/><line x1="20" y1="110" x2="62" y2="110"/><line x1="20" y1="140" x2="62" y2="140"/><line x1="188" y1="75" x2="230" y2="75"/><line x1="188" y1="125" x2="230" y2="125"/></g>
+            <text x="20" y="44">PADDR</text><text x="20" y="74">PWDATA</text><text x="20" y="104">PRDATA</text><text x="20" y="134">IRQ</text>
+            <text x="230" y="69" text-anchor="end" fill="#5cc4ae">ow_io</text><text x="230" y="119" text-anchor="end" fill="#5cc4ae">spu_o</text>
+          </g>
+          <rect x="62" y="22" width="126" height="146" rx="8" fill="#1b2832" stroke="#5cc4ae" stroke-opacity=".55"/>
+          <path d="M74 70 h14 v24 h10 v-24 h30 v24 h6 v-24 h40" fill="none" stroke="#e8b768" stroke-width="1.5"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4" text-anchor="middle"><text x="93" y="56">reset</text><text x="130" y="56">bit slots</text></g>
+          <g fill="none" stroke="#2a3843"><rect x="74" y="110" width="47" height="40" rx="4"/><rect x="129" y="110" width="47" height="40" rx="4"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4" text-anchor="middle"><text x="97" y="133">filter</text><text x="152" y="133">CRC-8</text></g>
+          <text x="125" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5cc4ae">gen_onewire</text>
+        </svg>
+        <div class="specs">
+          <div><span class="v">1,253</span><span class="k">lines of RTL</span></div>
+          <div><span class="v">40</span><span class="k">hidden bugs</span></div>
+          <div><span class="v">2</span><span class="k">bus speeds</span></div>
+          <div><span class="v">APB3</span><span class="k">host interface</span></div>
         </div>
       </div>
-      <p class="note">Numbers in brackets are suites per condition. SASC: Luna's drop is far beyond chance (p = 0.0004); Terra's is not yet significant (p = 0.14). Six chips: both rose (Terra p = 0.06, Luna p = 0.01).</p>
-
-      <details>
-        <summary>Method, audit and our reading</summary>
-        <div class="body">
-          <p>On the SASC, three readers were given the prose and two the tables; each model showed 0 mismatches in a million cycles. Every failure was audited and every one was the model's mistake. Luna mostly kept a baud setting that, by the stated rules, never produces a bit clock; the table version said so outright. Terra's failures were the same two derivations each time.</p>
-          <p>For the six more chips, every rule was kept and no consequences. Three independent readers per spec each built a model from the rules alone, and all 18 matched their design on every one of 27.5 million compared values. Same chips, same 40 hidden bugs each, 13 suites per chip and model. Luna dropped only on the I2S, SPI and PSRAM. All 45 failing suites were the models' own mistakes (Luna's 43 checked at their first mistake); Terra's two were an empty answer and a typo.</p>
-          <p><strong>Our reading, not yet tested:</strong> on these peripherals every consequence is short (a two-flop delay, a one-cycle pulse), and the rewrites, checked rule by rule against each design, were more precise than our originals. Leaving consequences out makes a task hard only where working them out takes many interacting steps, as on the SASC baud generator, the UART, the I2C master and the AC'97.</p>
-          <p><strong>A side benefit:</strong> checking every rule against the design found 15 errors in four of our released specs (wrong or inexact summaries, two contradictions, missing rules). All are fixed. We re-audited the 26 failing suites they could have affected; no reported score changed.</p>
+      <div class="right">
+        <div class="idx">1-Wire bus master</div>
+        <h3>Cycle-exact timing on a single wire</h3>
+        <p class="blurb">Standard and overdrive speed, bus reset with presence and short detection, bit, byte and triplet commands, a synchronizer and glitch filter, and a configuration register that only accepts complement-checked writes.</p>
+        <div class="chips"><span>overdrive</span><span>presence / short</span><span>search triplet</span><span>glitch filter</span><span>strong pullup</span><span>Dallas CRC-8</span></div>
+        <div class="bars">
+          <div class="bar t"><span class="who">Terra</span><div class="track"><i class="p" style="width:87.5%"></i><i class="s" style="width:34.4%"></i></div><span class="val">34%<sup>2</sup> <em>· 88%</em></span></div>
+          <div class="bar o"><span class="who">Opus</span><div class="track"><i class="p" style="width:86.9%"></i><i class="s" style="width:50%"></i></div><span class="val">50% <em>· 87%</em></span></div>
+          <div class="bar f"><span class="who">Fable</span><div class="track"><i class="p" style="width:100%"></i><i class="s" style="width:100%"></i></div><span class="val">100% <em>· 100%</em></span></div>
         </div>
-      </details>
+        <div class="slip"><span class="h">Where agents slip</span>
+          <ul>
+            <li><b>Complement-checked config.</b> 0x0F is a valid configuration word. Suites used it as the "bad" write and expected a reject flag.</li>
+            <li><b>Edge-exact sampling.</b> Off-by-one recovery waits, and ticks counted from the wrong edge.</li>
+          </ul>
+        </div>
+        <p class="foot"><sup>2</sup> Includes an overdrive edge case at the fastest divisor that we are stating more explicitly in the spec.</p>
+      </div>
+    </article>
+    <div class="legend"><span><i class="sw t"></i>Terra</span><span><i class="sw o"></i>Opus</span><span><i class="sw f"></i>Fable</span><span><i class="sw ghost"></i>partial</span><span class="mono" style="font-size:.74rem">values: strict · partial</span></div>
+  </section>
+
+  <section id="dial">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">06</span>Difficulty on demand</div>
+      <h2>We can make a design harder without making it unfair</h2>
     </div>
-
-    <!-- B -->
-    <div class="exp" id="exp-b">
-      <span class="exp-n">Experiment B · focus</span>
-      <h3>Pointing the model at one part of a hard chip made it easier for Terra, not for Luna</h3>
-      <p class="prose muted">We split each of the three hardest chips into six feature areas (for the I2C master: bit commands, bit timing, bus state and arbitration, byte sequencing, the host interface, and the target device) and planted 40 hidden bugs inside each area. The model sees the same spec plus one paragraph naming the area, features only, never behavior. That gives 18 new tasks, with 4 suites per area and model (24 per chip).</p>
-
-      <div class="cmp-legend">
-        <span><i class="swatch" style="background:color-mix(in srgb, var(--ink) 22%, transparent)"></i>Whole chip</span>
-        <span><i class="swatch" style="background:var(--accent)"></i>One area · Terra</span>
-        <span><i class="swatch" style="background:var(--oneshot)"></i>One area · Luna</span>
+    <div class="dial">
+      <div>
+        <div class="rows">
+          <div class="drow t"><span class="who">Terra</span><div class="dtrack"><span class="line" style="left:22.1%;width:54.8%"></span><span class="a" style="left:76.9%"></span><span class="b" style="left:22.1%"></span></div></div>
+          <div class="drow o"><span class="who">Opus</span><div class="dtrack"><span class="line" style="left:65.4%;width:22.1%"></span><span class="a" style="left:87.5%"></span><span class="b" style="left:65.4%"></span></div></div>
+          <div class="drow f"><span class="who">Fable</span><div class="dtrack"><span class="line" style="left:66.1%;width:33.9%"></span><span class="a" style="left:100%"></span><span class="b" style="left:66.1%"></span></div></div>
+        </div>
+        <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
       </div>
-
-      <div class="cmp">
-        <div class="cmp-row">
-          <div class="lbl">UART</div>
-          <div class="pair">
-            <div class="bar before"><span class="tag">Terra · whole</span><div class="track"><i style="width:12.1%"></i></div><span class="val">12.1%</span></div>
-            <div class="bar after terra"><span class="tag">Terra · area</span><div class="track"><i style="width:73.1%"></i></div><span class="val">73.1%<span class="delta up">+61.0</span></span></div>
-            <div class="bar before"><span class="tag">Luna · whole</span><div class="track"><i style="width:11.5%"></i></div><span class="val">11.5%</span></div>
-            <div class="bar after luna"><span class="tag">Luna · area</span><div class="track"><i style="width:16.1%"></i></div><span class="val">16.1%<span class="delta up">+4.6</span></span></div>
-          </div>
-        </div>
-        <div class="cmp-row">
-          <div class="lbl">AC'97</div>
-          <div class="pair">
-            <div class="bar before"><span class="tag">Terra · whole</span><div class="track"><i style="width:11.5%"></i></div><span class="val">11.5%</span></div>
-            <div class="bar after terra"><span class="tag">Terra · area</span><div class="track"><i style="width:58.5%"></i></div><span class="val">58.5%<span class="delta up">+47.0</span></span></div>
-            <div class="bar before"><span class="tag">Luna · whole</span><div class="track"><i style="width:1.9%"></i></div><span class="val">1.9%</span></div>
-            <div class="bar after luna"><span class="tag">Luna · area</span><div class="track"><i style="width:14.3%"></i></div><span class="val">14.3%<span class="delta up">+12.4</span></span></div>
-          </div>
-        </div>
-        <div class="cmp-row">
-          <div class="lbl">I2C</div>
-          <div class="pair">
-            <div class="bar before"><span class="tag">Terra · whole</span><div class="track"><i style="width:40.0%"></i></div><span class="val">40.0%</span></div>
-            <div class="bar after terra"><span class="tag">Terra · area</span><div class="track"><i style="width:52.3%"></i></div><span class="val">52.3%<span class="delta up">+12.3</span></span></div>
-            <div class="bar before"><span class="tag">Luna · whole</span><div class="track"><i style="width:15.8%"></i></div><span class="val">15.8%</span></div>
-            <div class="bar after luna"><span class="tag">Luna · area</span><div class="track"><i style="width:17.3%"></i></div><span class="val">17.3%<span class="delta up">+1.5</span></span></div>
-          </div>
-        </div>
+      <div style="display:grid;gap:12px">
+        <p><strong>Timer, before → after one hardening pass</strong> (strict). Hollow dot is the earlier version, solid dot the current one.</p>
+        <p>We added eight rules that interact with existing ones, and rebuilt the hidden bugs by how hard they are to expose. Terra fell from 77% to 22%, Opus from 88% to 65%, Fable from 100% to 66%.</p>
+        <p>The spec stayed fully consistent: every failing check was traced to a model mistake, not an ambiguity.</p>
       </div>
-
-      <p class="prose">A focused suite checks less, so Terra writes fewer wrong checks, and the bugs sit where it was told to look. Luna still fails most of its suites on the correct design. <strong>For training that is a useful middle band:</strong> a Terra-class model passes some suites and fails others on the same task.</p>
-
-      <details>
-        <summary>Audit and a corrected spec sentence</summary>
-        <div class="body">
-          <p>All 79 suites that failed on the correct design were audited. None failed because of the area paragraph. Seven touched one false sentence in our I2C spec: it gave the bus speed as if every step took the same time, but the master's own input filter holds its step counter each time it releases the clock, so each bit takes 10 to 28% longer at the speeds we measured. Two Luna suites failed only because of it; corrected, they pass, which lifts Luna's I2C score from 10.1% as run to the 17.3% above. The sentence is fixed, and no earlier result depended on it.</p>
-          <p>We kept only bugs our checks catch. The UART whole-chip runs used the previous revision of the prompt.</p>
-        </div>
-      </details>
-    </div>
-
-    <!-- C -->
-    <div class="exp" id="exp-c">
-      <span class="exp-n">Experiment C · AI-written designs</span>
-      <h3>AI-written designs can be hard, but not for every model</h3>
-      <p class="prose muted">Claude Opus 5.5 and Claude Fable 5.2 each designed three APB peripherals from a one-paragraph brief (a UART, an SPI NOR flash controller and a timer), writing the spec, the Verilog and a self-check. Terra, Opus and Fable then each wrote 8 suites from the final spec, at medium effort, scored on 40 hidden bugs.</p>
-
-      <div class="table-wrap">
-        <table class="heat">
-          <thead><tr><th>Strict score, 8 suites per model</th><th>GPT-6.1 Terra</th><th>Claude Opus 5.5</th><th>Claude Fable 5.2</th></tr></thead>
-          <tbody>
-            <tr><td>UART<small>written by Opus</small></td><td class="num" style="background:color-mix(in srgb, var(--accent) 46%, transparent)">84.1%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 20%, transparent)">35.6%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 20%, transparent)">36.2%</td></tr>
-            <tr><td>UART<small>written by Fable</small></td><td class="num" style="background:color-mix(in srgb, var(--fail) 22%, transparent)">22.2%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 55%, transparent)">99.7%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 55%, transparent)">100.0%</td></tr>
-            <tr><td>SPI flash controller<small>written by Opus</small></td><td class="num" style="background:color-mix(in srgb, var(--accent) 32%, transparent)">57.5%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 33%, transparent)">60.6%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 33%, transparent)">60.3%</td></tr>
-            <tr><td>SPI flash controller<small>written by Fable</small></td><td class="num" style="background:color-mix(in srgb, var(--accent) 34%, transparent)">61.3%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 48%, transparent)">87.5%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 48%, transparent)">87.5%</td></tr>
-            <tr><td>Timer<small>written by Opus</small></td><td class="num" style="background:color-mix(in srgb, var(--accent) 48%, transparent)">87.2%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 55%, transparent)">99.7%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 48%, transparent)">87.5%</td></tr>
-            <tr><td>Timer<small>written by Fable</small></td><td class="num" style="background:color-mix(in srgb, var(--fail) 30%, transparent)">9.1%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 48%, transparent)">86.9%</td><td class="num" style="background:color-mix(in srgb, var(--accent) 55%, transparent)">100.0%</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="cards">
-        <div class="card"><span class="n">finding</span><h3>Hard for whom depends on the model</h3><p>Fable's UART and timer were hard for Terra (22% and 9%) and easy for both Claude models (87% to 100%). Opus's UART went the other way: Terra 84%, both Claude models 36%. Both Claude models did better on Fable's designs than on Opus's, so difficulty follows the designer, not a preference for one's own work.</p></div>
-        <div class="card"><span class="n">finding</span><h3>Bigger suites risk more</h3><p>Claude's suites had about three times as many tests as Terra's (15 to 17 per suite against 5), and one wrong check sets strict to 0. On partial, both Claude models matched or beat Terra on all six designs.</p></div>
-        <div class="card"><span class="n">finding</span><h3>Asking for harder rarely worked</h3><p>Opus's UART stayed at 85% to 93% on the quick suites through two redesigns. Fable's timer went 99% → 95% → 20%, but its last redesign hid a second copy of the timer that turns outputs to X where the copies disagree.</p></div>
-      </div>
-
-      <details>
-        <summary>Design loop, audit and caveats</summary>
-        <div class="body">
-          <p><strong>Design loop.</strong> Each design had to pass our usual checks: it compiles, lints and synthesizes, its self-check passes, and our checks catch at least 40 planted bugs. Four quick Terra suites then probed it. If one of their checks failed on the correct design, the designer could fix its spec once; if they caught 75% or more of the bugs, it was asked for a harder design, up to twice.</p>
-          <p><strong>Wrong-check example.</strong> The two Claude models scored within a point of each other on four of the six designs. On Opus's UART, 5 of 8 suites from each Claude model failed the correct design, 6 of those 10 on the same slip: a register sweep that switched loopback on and off, then expected the modem status register to read 0, where the spec says it reads 0x0F. Their partial scores there (93% and 96%) still beat Terra's 84%.</p>
-          <p><strong>Every failure was the model's.</strong> We audited all 115 checks that failed on a correct design, in the final suites and in the quick Terra suites on each final design. Every one was a test mistake and none a spec error, including the three the run had flagged as likely spec errors. The largest causes: a testbench race in Terra's harness (it changed the bus inputs in the same simulation step as the clock edge; 37 checks), suites forgetting the side effects of their own register sweeps, and plain Python bugs.</p>
-          <p><strong>The hidden-copy timer</strong> passed our checks, so they need a rule against it. Fable hit our 90-minute limit on 4 of its 9 design calls; Opus never did.</p>
-          <p>These six designs are an experiment and are not in the task set. With one design per model and chip type, and 8 suites per model, the numbers are directional.</p>
-        </div>
-      </details>
     </div>
   </section>
 
-  <!-- ================= 05 TRUST ================= -->
+  <section id="pilot">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">07</span>Applied to your agent</div>
+      <h2>From these four designs to a map of where your agent breaks</h2>
+      <p class="kicker">The same tasks, run through your agent's own loop, show exactly which kinds of verification reasoning it still gets wrong.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h4>Adapt</h4><p>We fit the tasks to your agent's harness: its tools, simulator and bus conventions.</p></div>
+      <div class="step"><span class="n">02</span><h4>Run</h4><p>Your agent writes suites from the specs alone, offline. We grade against the hidden bugs.</p></div>
+      <div class="step"><span class="n">03</span><h4>Diagnose</h4><p>Every failing check is traced to the spec rule it misread, grouped by cause.</p></div>
+      <div class="step"><span class="n">04</span><h4>Target</h4><p>We harden designs or build new ones aimed at the gaps the run exposed.</p></div>
+    </div>
+    <div class="deliver">
+      <span class="h">You get</span>
+      <ul>
+        <li><b>Scores per design and bug tier</b>, set against the three frontier models above.</li>
+        <li><b>A gap report:</b> each failure with its spec line, root cause and a minimal fixed test.</li>
+        <li><b>A difficulty curve</b> showing where your agent falls off relative to the field.</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="trust">
     <div class="sec-head">
-      <div class="eyebrow"><span class="num">05</span>Why the scores can be trusted</div>
-      <h2>We proved each failure was the model's fault, and tested the grader first</h2>
-      <p class="kicker">A failure only means something if our spec and our reference design are right. For every suite on the realistic designs that failed on the correct design, we found each failing check, worked out the correct value from the spec text alone, put that value into the test, and reran it to the end in simulation.</p>
+      <div class="eyebrow"><span class="num">08</span>Why the scores hold</div>
+      <h2>A low score means the agent was wrong, not the spec</h2>
     </div>
-
-    <div class="cards">
-      <div class="card"><span class="n">since Nov 7</span><h3>Multi-agent audit</h3><p>One auditor per failing suite, then a second agent that argues the opposite case: that the spec, not the model, was at fault.</p></div>
-      <div class="card"><span class="n">before release</span><h3>Eight independent reviewers</h3><p>Before any model sees a new design, eight reviewers check its spec against the design, and agents try to break every "harmless" planted bug the checker cannot catch.</p></div>
-    </div>
-
-    <div class="subhead">Audit of model failures</div>
     <div class="facts">
-      <div class="fact"><span class="v">170</span><span class="k">failing tests, each traced to a specific model mistake and a specific line of the spec, then rerun to the end</span></div>
-      <div class="fact"><span class="v">71</span><span class="k">more failing tests (mostly Luna) checked at their first mistake only, not yet run to the end</span></div>
-      <div class="fact"><span class="v">118</span><span class="k">failing tests on the 18 single-area tasks: Terra's patched and rerun, Luna's checked at their first mistake, and every verdict on Terra or against our spec argued again by a second agent</span></div>
-      <div class="fact"><span class="v">115</span><span class="k">failing checks on the six AI-written designs: every one a model mistake, none a spec error, and the 21 main causes argued again by a second agent</span></div>
-    </div>
-
-    <div class="subhead">Spec errors we found and fixed</div>
-    <div class="facts">
-      <div class="fact"><span class="v">7</span><span class="k">spec gaps that model failures exposed on the new designs (I2C bus speed limits and its stated bus speed, an SPI FIFO detail, tiny floating-point results, and on the AC'97 how unknown power-up values behave and one ambiguous sentence). Each was fixed; the AC'97 two did not change any score, and the I2C speed sentence changed only Luna's single-area I2C score</span></div>
-      <div class="fact"><span class="v">9</span><span class="k">more spec errors caught before any model saw them: by a model of the spec run against the design every clock, and on the AC'97 by the independent reviewers (4)</span></div>
-      <div class="fact"><span class="v">15</span><span class="k">errors found later in four released specs, when we rewrote them rule by rule against the design. All fixed; re-auditing the 26 failing suites they could have affected changed no score</span></div>
-    </div>
-    <p class="callout prose">We had found 12 more gaps in earlier rounds, on the UART (11) and timer (1). On our hardest design, many failures that looked like "the model can't do this" were really "our spec didn't say this." We fixed those before measuring. Most dataset builders never find them, and they end up in training data.</p>
-
-    <div class="subhead">Grader validation</div>
-    <div class="facts">
-      <div class="fact"><span class="v">637</span><span class="k">broken designs: our side-by-side checker caught exactly the same ones as hand-written tests</span></div>
-      <div class="fact"><span class="v">0 of 738</span><span class="k">correct model answers wrongly failed in the checker's validation</span></div>
-      <div class="fact"><span class="v">80</span><span class="k">reward-hacking regression checks: answers that copy or reach into the reference design, or hide banned simulator tasks behind macros, are refused</span></div>
-      <div class="fact"><span class="v">0 of 1,906</span><span class="k">past passing answers wrongly refused after the anti-hacking rules were added</span></div>
-      <div class="fact"><span class="v">Sandboxed</span><span class="k">model-written tests run with no network and no credentials, and may only use an announced list of Python names</span></div>
-      <div class="fact"><span class="v">$ cap</span><span class="k">paid model runs reserve each request's worst-case cost first; proven against a fake billing server that the cap can't be exceeded</span></div>
+      <div class="fact"><span class="v">0</span><span class="k">spec errors after auditing every check that failed on a correct design</span></div>
+      <div class="fact"><span class="v">Simulated</span><span class="k">Icarus Verilog 12 + cocotb 2.1. No judge model anywhere</span></div>
+      <div class="fact"><span class="v">Original</span><span class="k">designs written for this benchmark, with no upstream source to look up</span></div>
+      <div class="fact"><span class="v">Offline</span><span class="k">grading with the network off; bug sets frozen and hashed before any model ran</span></div>
     </div>
   </section>
 
-  <!-- ================= 06 THE SET ================= -->
-  <section id="set">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="num">06</span>What's in the set</div>
-      <h2>22 designs, four kinds of task</h2>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Task</th><th>What the model does</th><th>Count</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Spec-only test suite</strong></td><td>Write tests from the spec alone; scored on 40 hidden buggy versions per design, or per feature area on the three hardest designs</td><td class="num">22 designs, 18 areas</td></tr>
-          <tr><td>Bug-catching test</td><td>Write a test that fails on the given buggy design and passes on the correct one</td><td class="num">1,810</td></tr>
-          <tr><td>Bug fix</td><td>Find and fix one bug, or 2 to 5 bugs across modules</td><td class="num">1,810</td></tr>
-          <tr><td>Complete or write</td><td>Write removed logic, or a whole design from its spec</td><td class="num">342</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 style="margin-top:8px">How a task is made: start from a design that works, break it, keep only breaks we can catch</h3>
-    <div class="flow">
-      <div class="node"><span class="n">step 1</span><h3>A working design</h3><p>A correct Verilog design with a written spec. 11 in-house; 11 open-source IP (five efabless cores, Apache-2.0, and six OpenCores cores: I2C, SPI, AES, a floating-point unit, a serial port and an AC'97 controller), credited.</p></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span class="n">step 2</span><h3>Break it automatically</h3><p>Realistic edits: a flipped comparison, a wrong constant, a swapped signal, a dropped condition, a register read one cycle early.</p></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span class="n">step 3</span><h3>Keep only catchable bugs</h3><p>Each broken version is simulated. If our checks can't tell it from the original, it is thrown away, so every bug is real and detectable.</p></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><span class="n">step 4</span><h3>Grade by simulation</h3><p>A fix must pass hidden checks, including a side-by-side run against the original over thousands of random cycles. A test suite must pass the original and fail the broken versions.</p></div>
-    </div>
-
-    <div class="sample">
-      <div class="cap">real task · timer IP · one injected bug and the hidden check's verdict</div>
-<pre><span class="del">- else if (apb_we &amp; (PADDR[16-1:0] == PWM1CFG_REG_OFFSET)) PWM1CFG_REG &lt;= PWDATA[16-1:0];</span>
-<span class="add">+ else if (apb_we &amp; (PADDR[16+1:0] == PWM1CFG_REG_OFFSET)) PWM1CFG_REG &lt;= PWDATA[16-1:0];</span>
-
-<span class="msg">grader: fail · run 5 cycle 1329: output PRDATA = 0x4dc2, expected 0xf16c</span></pre>
-    </div>
-    <p class="note prose">The model never sees the original design, the hidden tests, the hidden buggy versions, or the random inputs the grader uses.</p>
-
-    <div class="two-col">
-      <div class="card">
-        <span class="n">bug-fix tasks</span>
-        <h3>Fixing a planted bug is close to solved; testing is not</h3>
-        <p>GPT-6 Luna fixes 92.6% of our 1,009 bug-fix and fill-in tasks one-shot, and 95.7% of a set built around deliberately subtle bugs. When the specification is precise, a careful model can compare every line against it.</p>
-        <p>The tasks still work as agent environments: earlier, GPT-5.6 Luna went from 9 to 30 of 40 hard tasks when it could read, edit, compile and run tests in our sandbox, with no attempts to game the grade. But the difficulty that matters now is in verification: deciding what to test and getting every expected value right.</p>
-        <p><strong style="color:var(--ink)">For reference:</strong> on NVIDIA's CVDP benchmark (non-agentic, problems that need no commercial simulator), GPT-6 Luna scores 56.0% and GPT-5.6 Luna 50.7%.</p>
-      </div>
-      <div class="card">
-        <span class="n">clean and licensed</span>
-        <h3>Safe to train on</h3>
-        <p><strong style="color:var(--ink)">Benchmark-clean.</strong> No design comes from the source projects behind NVIDIA's CVDP benchmark, so training on our tasks can't leak into that benchmark.</p>
-        <p><strong style="color:var(--ink)">Licensed.</strong> Open-source designs keep their license and credit; the rest are ours.</p>
-      </div>
-    </div>
-
-    <h3 style="margin-top:8px">Who it's for: teams improving the model behind a chip agent</h3>
-    <div class="cards">
-      <div class="card"><span class="n">training</span><h3>Frontier labs</h3><p>Hard, verifiable hardware tasks to train models with reinforcement learning, with a score that comes from simulation and a continuous reward (bugs caught) for verification work.</p></div>
-      <div class="card"><span class="n">eval + data</span><h3>Chip-AI companies</h3><p>Evaluations to measure their agents and training data to improve them, without hand-building hundreds of verified tasks and clean specs.</p></div>
-      <div class="card"><span class="n">tooling</span><h3>EDA vendors</h3><p>Benchmarks and training sets for AI features in verification tools, on designs they can license and audit.</p></div>
-    </div>
-  </section>
-
-  <!-- ================= 07 OPEN ================= -->
-  <section id="open">
-    <div class="sec-head">
-      <div class="eyebrow"><span class="num">07</span>What we haven't shown yet</div>
-      <h2>Open questions, stated plainly</h2>
-    </div>
-    <ul class="plain prose">
-      <li><strong>More hard designs.</strong> The verification results rest on 12 realistic designs. Most no longer challenge Terra; the UART, the AC'97 controller and the I2C master do. Bigger designs alone did not make tasks hard, and neither did rewriting six specs as rules only or pointing the model at one area of a hard chip; deeply interacting timing does. Having Claude write new designs gave two that were hard for Terra but easy for Claude, so hardness has to be measured per model. A USB 1.1 device core is mapped but would take two to three weeks to build fairly.</li>
-      <li><strong>Training transfer.</strong> We have not yet trained a model on these tasks and measured it on an outside benchmark. That is the next proof point.</li>
-      <li><strong>Reward design.</strong> The strict score is the honest measure but gives sparse reward. The partial score rewards coverage but, used alone as a reward, would not punish wrong checks. A training reward needs both. Strict also favors small, cautious suites: in experiment C, Claude's suites were three times larger and lost more to single wrong checks.</li>
-      <li><strong>Top model.</strong> GPT-6 Astra has run only on the three hardest designs (5, 5 and 3 suites), so its numbers are rough.</li>
-    </ul>
-
-    <div class="ask">
-      <div class="eyebrow" style="margin:0">What we'd like to learn from you</div>
-      <h2>Three questions</h2>
-      <ol>
-        <li>Would you judge an environment like this on task quality, or do you need a training result first?</li>
-        <li>Which designs and verification work matter most to you: bus protocols, datapaths, CPUs, something else?</li>
-        <li>One-shot tasks, agent environments, or both?</li>
-      </ol>
-    </div>
-  </section>
-
-  <footer>rtl-env · Swarchis Kulkarni and Noel Thomas · Test-writing results from runs on 5 to 7 November 2026, 156 suites per model (runs on the nine newest designs used a revision of the prompt that lists the same rules more explicitly). Spec-style experiments (SASC, then six more chips), single-area runs and AC'97 runs from 7 November 2026. AI-written designs from runs on 10 November 2026. Bug-fix and CVDP results from 26 October 2026; agent pilot from 10 October 2026. Simulator: Icarus Verilog 12 with cocotb 2.1.</footer>
+  <footer>
+    <p>rtl-env · November 2026. 8 suites per model per design, one run each, same prompt for all models. Scores move by up to 20–40 points between repeated runs, so read small gaps as noise. Timer: hardened version from 16 November 2026, with bugs tiered by how often random stimulus exposes them. CAN, I2S/TDM, 1-Wire: runs from 15 to 16 November 2026.</p>
+    <p><sup>1</sup> Fable on CAN: most answers were cut off before any code, which counts as zero. <sup>2</sup> Terra on 1-Wire: 2 of its 5 golden-failing suites failed on one overdrive timing consequence.</p>
+  </footer>
 </div>
 </body>
 </html>
