@@ -1,0 +1,11 @@
+# vendored tarball (sha256 recorded in image/Dockerfile) and bulky flow outputs; summaries stay tracked
+image/vendor/*.tgz
+runs/**/g.json
+runs/**/*.log
+runs/**/r_*.json
+runs/**/rtl/
+runs/**/broken_try/
+runs/**/agent/
+runs/**/broken/
+runs/**/broken_alt/
+runs/**/broken_alt_try/

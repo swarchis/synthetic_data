@@ -1,0 +1,17 @@
+design               golden med [min,max]       broken med [min,max]    gap  spread   gap%   spr%   b/g    inj det   pass
+gen_r4_opus      58.97 [ 57.63, 60.16]   39.76 [ 37.14, 41.16]  16.47    4.02   27.9    6.8  0.67  20/20 True  True
+gen_r2_opus      71.61 [ 68.40, 76.05]   44.82 [ 42.19, 46.91]  21.49    7.65   30.0   10.7  0.63  19/20 True  True
+gen_r3_opus      47.44 [ 42.87, 49.37]   33.59 [ 31.43, 35.26]   7.62    6.50   16.1   13.7  0.71  20/20 True  True
+gen_r3_opus_b    47.44 [ 42.87, 49.37]   30.15 [ 28.94, 31.25]  11.63    6.50   24.5   13.7  0.64  20/20 True  True
+
+gen_r4_opus: changed lines ['74', '77-78', '82-83', '92-101', '117', '120-121', '126', '129-130', '135', '155-156', '159', '176', '180', '182-183', '186']; seed r_1.json: start PRDATA_SB_DFFSR_Q_18_D_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O (rtl/gen_can.v:374.5-388.8), end PRDATA_SB_DFFSR_Q_30_D_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_1 (rtl/gen_can.v:1122.5-1192.8)
+  endpoint-in-changed 1/20, net-in-changed 20/20, name 0/20, APB-start 0/20, median share of path delay between the first and last changed-line net 0.11
+
+gen_r2_opus: changed lines ['224-225', '298-299', '301-306', '439', '442', '444-446', '451', '453', '455']; seed r_1.json: start PRDATA_SB_DFFSR_Q_11_D_SB_LUT4_O_I3_SB_LUT4_O_1_I0_SB_DFFER_ (rtl/gen_spiflash.v:363.5-377.8), end IRQ_SB_DFF_Q_D_SB_DFFR_Q_D_SB_LUT4_O_I1_SB_LUT4_I1_I0_SB_LUT (rtl/gen_spiflash.v:430.5-437.8)
+  endpoint-in-changed 0/20, net-in-changed 19/20, name 0/20, APB-start 1/20, median share of path delay between the first and last changed-line net 0.82
+
+gen_r3_opus: changed lines ['346-348', '355-361', '371-373', '399', '401', '404', '406', '492', '498']; seed r_1.json: start in_PWRITE_SB_DFF_Q_DFFLC (grader/io_wrap.v:24.5-24.48), end PRDATA_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_2_I0_SB_LUT4_I3_O (rtl/gen_timer.v:812.5-885.8)
+  endpoint-in-changed 0/20, net-in-changed 20/20, name 0/20, APB-start 13/20, median share of path delay between the first and last changed-line net 0.43
+
+gen_r3_opus_b: changed lines ['346-350', '356-365', '401', '403', '406', '408', '494']; seed r_1.json: start in_PWRITE_SB_DFF_Q_DFFLC (grader/io_wrap.v:24.5-24.48), end PRDATA_SB_DFFSR_Q_17_D_SB_LUT4_O_I0_SB_LUT4_I3_O_SB_LUT4_O_I (rtl/gen_timer.v:616.5-663.8)
+  endpoint-in-changed 11/20, net-in-changed 20/20, name 0/20, APB-start 12/20, median share of path delay between the first and last changed-line net 0.51

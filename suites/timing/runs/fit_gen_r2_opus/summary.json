@@ -1,0 +1,79 @@
+{
+ "design": "gen_r2_opus",
+ "rtl": [
+  "gen_spiflash.v"
+ ],
+ "mhz_constraint": 100.0,
+ "luts": 973,
+ "carries": 122,
+ "ffs": 617,
+ "rams": 0,
+ "lc_used": 1305,
+ "lc_available": 7680,
+ "clock_check": {
+  "pass": true,
+  "flops": 617,
+  "rams": 0,
+  "problems": [],
+  "problem_count": 0
+ },
+ "seconds": {
+  "io_wrap": 0.42,
+  "synth": 0.98,
+  "clock_check": 0.02,
+  "pnr_each": [
+   1.25,
+   1.26,
+   1.32
+  ],
+  "pnr_wall": 1.3,
+  "pnr_jobs": 3
+ },
+ "fmax": {
+  "median": 71.44388580322266,
+  "min": 70.6663818359375,
+  "max": 72.05648803710938,
+  "spread_pct": 1.95
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "tag": "1",
+   "seconds": 1.26,
+   "fmax": 72.05648803710938,
+   "constraint": 100,
+   "clock": "PCLK$SB_IO_IN_$glb_clk",
+   "lc": 1305,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_23_D_SB_LUT4_O_I3_SB_LUT4_O_2_I1_SB_DFFER_D_Q_SB_LUT4_O_I3_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_LUT4_I3_I1_SB_DFFER_Q_D_SB_LUT4_O_LC",
+   "critical_steps": null,
+   "critical_cells_n": 11
+  },
+  {
+   "seed": 2,
+   "tag": "2",
+   "seconds": 1.32,
+   "fmax": 70.6663818359375,
+   "constraint": 100,
+   "clock": "PCLK$SB_IO_IN_$glb_clk",
+   "lc": 1305,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_23_D_SB_LUT4_O_I3_SB_LUT4_O_2_I1_SB_DFFER_D_Q_SB_LUT4_O_I3_SB_CARRY_CI_CO_SB_LUT4_I3_O_SB_LUT4_I2_O_SB_DFFER_D_Q_SB_DFFER_Q_1_D_SB_LUT4_O_LC",
+   "critical_steps": null,
+   "critical_cells_n": 11
+  },
+  {
+   "seed": 3,
+   "tag": "3",
+   "seconds": 1.25,
+   "fmax": 71.44388580322266,
+   "constraint": 100,
+   "clock": "PCLK$SB_IO_IN_$glb_clk",
+   "lc": 1305,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "IRQ_SB_DFF_Q_D_SB_DFFR_Q_D_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I2_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_DFFER_Q_E_SB_LUT4_O_I3_SB_LUT4_I3_O_SB_DFFER_E_1_D_SB_LUT4_O_LC",
+   "critical_steps": null,
+   "critical_cells_n": 12
+  }
+ ]
+}

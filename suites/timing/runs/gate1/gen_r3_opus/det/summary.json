@@ -1,0 +1,121 @@
+{
+ "design": "gen_r3_opus",
+ "rtl": [
+  "gen_timer.v"
+ ],
+ "mhz_constraint": 100.0,
+ "luts": 1457,
+ "carries": 344,
+ "ffs": 722,
+ "rams": 0,
+ "lc_used": 2074,
+ "lc_available": 7680,
+ "clock_check": {
+  "pass": true,
+  "flops": 722,
+  "rams": 0,
+  "problems": [],
+  "problem_count": 0
+ },
+ "seconds": {
+  "io_wrap": 0.48,
+  "synth": 1.38,
+  "clock_check": 0.02,
+  "pnr_each": [
+   4.4,
+   4.4,
+   4.5,
+   4.63,
+   4.63,
+   4.7
+  ],
+  "pnr_wall": 4.7,
+  "pnr_jobs": 6
+ },
+ "fmax": {
+  "median": 46.08518028259277,
+  "min": 43.48960876464844,
+  "max": 48.68075180053711,
+  "spread_pct": 11.26
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "tag": "1_0",
+   "seconds": 4.5,
+   "fmax": 43.48960876464844,
+   "constraint": 100,
+   "clock": "PCLK$SB_IO_IN_$glb_clk",
+   "lc": 2074,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_15_D_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_DFFER_Q_1_DFFLC",
+   "critical_steps": null,
+   "critical_cells_n": 15
+  },
+  {
+   "seed": 1,
+   "tag": "1_1",
+   "seconds": 4.4,
+   "fmax": 43.48960876464844,
+   "constraint": 100,
+   "clock": "PCLK$SB_IO_IN_$glb_clk",
+   "lc": 2074,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_15_D_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_DFFER_Q_1_DFFLC",
+   "critical_steps": null,
+   "critical_cells_n": 15
+  },
+  {
+   "seed": 1,
+   "tag": "1_2",
+   "seconds": 4.4,
+   "fmax": 43.48960876464844,
+   "constraint": 100,
+   "clock": "PCLK$SB_IO_IN_$glb_clk",
+   "lc": 2074,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_15_D_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_DFFER_Q_1_DFFLC",
+   "critical_steps": null,
+   "critical_cells_n": 15
+  },
+  {
+   "seed": 7,
+   "tag": "7_0",
+   "seconds": 4.63,
+   "fmax": 48.68075180053711,
+   "constraint": 100,
+   "clock": "PCLK$SB_IO_IN_$glb_clk",
+   "lc": 2074,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_12_D_SB_LUT4_O_I3_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_O_I1_SB_DFFER_D_Q_SB_DFFER_Q_2_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_LUT4_I3_O_SB_DFFER_D_Q_SB_DFFER_Q_D_SB_LUT4_I0_I1_SB_DFFER_Q_1_DFFLC",
+   "critical_steps": null,
+   "critical_cells_n": 15
+  },
+  {
+   "seed": 7,
+   "tag": "7_1",
+   "seconds": 4.7,
+   "fmax": 48.68075180053711,
+   "constraint": 100,
+   "clock": "PCLK$SB_IO_IN_$glb_clk",
+   "lc": 2074,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_12_D_SB_LUT4_O_I3_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_O_I1_SB_DFFER_D_Q_SB_DFFER_Q_2_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_LUT4_I3_O_SB_DFFER_D_Q_SB_DFFER_Q_D_SB_LUT4_I0_I1_SB_DFFER_Q_1_DFFLC",
+   "critical_steps": null,
+   "critical_cells_n": 15
+  },
+  {
+   "seed": 7,
+   "tag": "7_2",
+   "seconds": 4.63,
+   "fmax": 48.68075180053711,
+   "constraint": 100,
+   "clock": "PCLK$SB_IO_IN_$glb_clk",
+   "lc": 2074,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_12_D_SB_LUT4_O_I3_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_O_I1_SB_DFFER_D_Q_SB_DFFER_Q_2_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_LUT4_I3_O_SB_DFFER_D_Q_SB_DFFER_Q_D_SB_LUT4_I0_I1_SB_DFFER_Q_1_DFFLC",
+   "critical_steps": null,
+   "critical_cells_n": 15
+  }
+ ]
+}

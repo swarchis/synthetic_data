@@ -1,0 +1,40 @@
+gen_r4_opus: golden 100 seeds [min, median, max] [55.89, 59.0, 62.39]; broken 100 seeds [36.19, 39.65, 42.41]
+   K=3 margin=0.05: golden passes >=95% for T <=  57.75; broken never passes for T >  41.16; window  16.59 MHz
+   K=3 margin=0.10: golden passes >=95% for T <=  57.75; broken never passes for T >  41.16; window  16.59 MHz
+   K=3 margin=0.15: golden passes >=95% for T <=  57.75; broken never passes for T >  41.16; window  16.59 MHz
+   K=5 margin=0.05: golden passes >=95% for T <=  57.89; broken never passes for T >  41.13; window  16.76 MHz
+   K=5 margin=0.10: golden passes >=95% for T <=  57.89; broken never passes for T >  41.13; window  16.76 MHz
+   K=5 margin=0.15: golden passes >=95% for T <=  57.89; broken never passes for T >  41.13; window  16.76 MHz
+   K=7 margin=0.05: golden passes >=95% for T <=  58.19; broken never passes for T >  41.01; window  17.18 MHz
+   K=7 margin=0.10: golden passes >=95% for T <=  58.19; broken never passes for T >  41.01; window  17.18 MHz
+   K=7 margin=0.15: golden passes >=95% for T <=  58.19; broken never passes for T >  41.01; window  17.18 MHz
+gen_r2_opus: golden 100 seeds [min, median, max] [67.85, 71.48, 76.9]; broken 100 seeds [42.17, 44.51, 47.54]
+   K=3 margin=0.05: golden passes >=95% for T <=  69.60; broken never passes for T >  46.91; window  22.69 MHz
+   K=3 margin=0.10: golden passes >=95% for T <=  69.60; broken never passes for T >  46.91; window  22.69 MHz
+   K=3 margin=0.15: golden passes >=95% for T <=  69.60; broken never passes for T >  46.91; window  22.69 MHz
+   K=5 margin=0.05: golden passes >=95% for T <=  69.63; broken never passes for T >  46.86; window  22.77 MHz
+   K=5 margin=0.10: golden passes >=95% for T <=  69.63; broken never passes for T >  46.86; window  22.77 MHz
+   K=5 margin=0.15: golden passes >=95% for T <=  69.63; broken never passes for T >  46.86; window  22.77 MHz
+   K=7 margin=0.05: golden passes >=95% for T <=  70.39; broken never passes for T >  46.77; window  23.62 MHz
+   K=7 margin=0.10: golden passes >=95% for T <=  70.39; broken never passes for T >  46.77; window  23.62 MHz
+   K=7 margin=0.15: golden passes >=95% for T <=  70.39; broken never passes for T >  46.77; window  23.62 MHz
+gen_r3_opus: golden 100 seeds [min, median, max] [40.69, 46.94, 52.86]; broken 100 seeds [30.55, 33.15, 35.83]
+   K=3 margin=0.05: golden passes >=95% for T <=  43.26; broken never passes for T >  35.26; window   8.01 MHz
+   K=3 margin=0.10: golden passes >=95% for T <=  43.63; broken never passes for T >  35.26; window   8.38 MHz
+   K=3 margin=0.15: golden passes >=95% for T <=  43.63; broken never passes for T >  35.26; window   8.38 MHz
+   K=5 margin=0.05: golden passes >=95% for T <=  42.83; broken never passes for T >  35.21; window   7.63 MHz
+   K=5 margin=0.10: golden passes >=95% for T <=  44.52; broken never passes for T >  35.21; window   9.32 MHz
+   K=5 margin=0.15: golden passes >=95% for T <=  44.52; broken never passes for T >  35.21; window   9.32 MHz
+   K=7 margin=0.05: golden passes >=95% for T <=  42.83; broken never passes for T >  35.00; window   7.83 MHz
+   K=7 margin=0.10: golden passes >=95% for T <=  44.83; broken never passes for T >  35.00; window   9.83 MHz
+   K=7 margin=0.15: golden passes >=95% for T <=  44.83; broken never passes for T >  35.00; window   9.83 MHz
+gen_r3_opus_b: golden 100 seeds [min, median, max] [40.69, 46.94, 52.86]; broken 100 seeds [28.45, 29.95, 31.49]
+   K=3 margin=0.05: golden passes >=95% for T <=  43.30; broken never passes for T >  31.46; window  11.84 MHz
+   K=3 margin=0.10: golden passes >=95% for T <=  43.70; broken never passes for T >  31.46; window  12.24 MHz
+   K=3 margin=0.15: golden passes >=95% for T <=  43.70; broken never passes for T >  31.46; window  12.24 MHz
+   K=5 margin=0.05: golden passes >=95% for T <=  43.11; broken never passes for T >  31.28; window  11.83 MHz
+   K=5 margin=0.10: golden passes >=95% for T <=  44.52; broken never passes for T >  31.28; window  13.24 MHz
+   K=5 margin=0.15: golden passes >=95% for T <=  44.52; broken never passes for T >  31.28; window  13.24 MHz
+   K=7 margin=0.05: golden passes >=95% for T <=  42.83; broken never passes for T >  31.25; window  11.59 MHz
+   K=7 margin=0.10: golden passes >=95% for T <=  44.83; broken never passes for T >  31.25; window  13.58 MHz
+   K=7 margin=0.15: golden passes >=95% for T <=  44.83; broken never passes for T >  31.25; window  13.58 MHz
