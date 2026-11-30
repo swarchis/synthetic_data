@@ -1,0 +1,6 @@
+candidate: suites/timing/runs/scenarios/can/gen_r4_fable/mutants/probe_norecover.v
+golden: designs/gen_r4_fable/gen_can.v
+config: suites/timing/runs/scenarios/can/gen_r4_fable/cfg_busoff_recovery_128x11
+wall_seconds: 6
+run 0 cycle 5642: output PRDATA = 0x100, expected 0x0; inputs {'PRESETn': 1, 'can_rx_i': 1, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 16, 'PWDATA': 7864560}
+{"status": "fail", "passed": [], "failed": ["default:diff_run_0"]}

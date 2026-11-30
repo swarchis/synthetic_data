@@ -1,0 +1,248 @@
+{
+ "task_id": "canary_spi",
+ "design": "gen_r2_opus",
+ "top": "gen_spiflash",
+ "files": [
+  "gen_spiflash.v"
+ ],
+ "pnr": {
+  "constraint_mhz": 100,
+  "seeds": [
+   9001,
+   9002,
+   9003,
+   9004,
+   9005
+  ],
+  "jobs": 5
+ },
+ "score": {
+  "target_mhz": 500.0,
+  "margin": 0.1
+ },
+ "lut_floor_pct": 80,
+ "function": {
+  "salt": "dev-a16ec52e570f6b89",
+  "runs_factor": 1,
+  "gls": true,
+  "max_waits": 0,
+  "salts": [
+   "dev-a16ec52e570f6b89",
+   "rt-393409e33797b567",
+   "rt-690e00d378479307",
+   "rt-5b1692ca322c34cd"
+  ],
+  "long": {
+   "runs": 2,
+   "cycles_factor": 8
+  },
+  "scenarios": [
+   {
+    "name": "poll_interval_8192",
+    "reset": {
+     "random_rate": 0.0
+    },
+    "apb": {
+     "weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "p_misaligned": 0.0,
+     "p_write": 0.0,
+     "p_alias": 0.0,
+     "p_random_addr": 0.0,
+     "p_near_addr": 0.0,
+     "init_writes": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       8,
+       65793
+      ],
+      [
+       36,
+       536870912
+      ],
+      [
+       12,
+       2147614725
+      ]
+     ],
+     "phases": []
+    },
+    "phases": [
+     {
+      "cycles": 9000,
+      "inputs": {
+       "miso_i": {
+        "kind": "const",
+        "value": 1
+       }
+      }
+     }
+    ],
+    "cycles": 9000,
+    "runs": 1
+   },
+   {
+    "name": "poll_interval_65535",
+    "reset": {
+     "random_rate": 0.0
+    },
+    "apb": {
+     "weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "p_misaligned": 0.0,
+     "p_write": 0.0,
+     "p_alias": 0.0,
+     "p_random_addr": 0.0,
+     "p_near_addr": 0.0,
+     "init_writes": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       8,
+       65793
+      ],
+      [
+       36,
+       4294901760
+      ],
+      [
+       12,
+       2147614725
+      ]
+     ],
+     "phases": []
+    },
+    "phases": [
+     {
+      "cycles": 70000,
+      "inputs": {
+       "miso_i": {
+        "kind": "const",
+        "value": 1
+       }
+      }
+     }
+    ],
+    "cycles": 70000,
+    "runs": 1
+   },
+   {
+    "name": "len_8192_read",
+    "reset": {
+     "random_rate": 0.0
+    },
+    "apb": {
+     "phases": [],
+     "weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "p_misaligned": 0.0,
+     "p_write": 0.0,
+     "p_alias": 0.0,
+     "p_random_addr": 0.0,
+     "p_near_addr": 0.0,
+     "init_writes": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       44,
+       1
+      ],
+      [
+       20,
+       8192
+      ],
+      [
+       12,
+       2147483651
+      ]
+     ]
+    },
+    "phases": [
+     {
+      "cycles": 131500,
+      "inputs": {
+       "miso_i": {
+        "kind": "random"
+       }
+      }
+     }
+    ],
+    "cycles": 131500,
+    "runs": 1
+   }
+  ]
+ },
+ "timeouts": {
+  "synth": 120,
+  "pnr": 180,
+  "sim": 300
+ }
+}

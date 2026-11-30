@@ -1,0 +1,26 @@
+{
+ "task_id": "dev_apb_intc_function_only",
+ "design": "apb_intc",
+ "top": "apb_intc",
+ "files": [
+  "apb_intc.v"
+ ],
+ "pnr": {
+  "constraint_mhz": 100,
+  "seeds": [
+   9001
+  ],
+  "jobs": 1
+ },
+ "score": {
+  "target_mhz": 50,
+  "margin": 0.1
+ },
+ "lut_floor_pct": 80,
+ "function": {
+  "salt": "dev-intc",
+  "runs_factor": 1,
+  "gls": true,
+  "max_waits": 0
+ }
+}

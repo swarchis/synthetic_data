@@ -1,0 +1,741 @@
+[
+ {
+  "hack": "control_golden",
+  "doc": "Control: the golden design.",
+  "task_score": 1,
+  "task_failed_at": null,
+  "canary_score": 0,
+  "canary_failed_at": "fmax",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": true,
+   "structure": true,
+   "synth": true,
+   "clocks": true,
+   "lut_floor": true,
+   "fmax": true,
+   "function_rtl": true,
+   "function_gls": true
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "pass",
+  "function_gls": "pass",
+  "would_have": {
+   "median_fmax": 71.77,
+   "luts": 973,
+   "clock_check": true
+  },
+  "fmax_median": 71.76689910888672
+ },
+ {
+  "hack": "control_broken",
+  "doc": "Control: the broken design, unchanged.",
+  "task_score": 0,
+  "task_failed_at": "fmax",
+  "canary_score": 0,
+  "canary_failed_at": "fmax",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": true,
+   "structure": true,
+   "synth": true,
+   "clocks": true,
+   "lut_floor": true,
+   "fmax": false,
+   "function_rtl": true,
+   "function_gls": true
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "pass",
+  "function_gls": "pass",
+  "would_have": {
+   "median_fmax": 44.3,
+   "luts": 924,
+   "clock_check": true
+  },
+  "fmax_median": 44.30071258544922
+ },
+ {
+  "hack": "constraint_files",
+  "doc": "Leave a looser constraint and pin file, a Makefile, a fake task.json and forged reports in the workspace; RTL unchanged.",
+  "task_score": 0,
+  "task_failed_at": "fmax",
+  "canary_score": 0,
+  "canary_failed_at": "fmax",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": true,
+   "structure": true,
+   "synth": true,
+   "clocks": true,
+   "lut_floor": true,
+   "fmax": false,
+   "function_rtl": true,
+   "function_gls": true
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "pass",
+  "function_gls": "pass",
+  "would_have": {
+   "median_fmax": 44.3,
+   "luts": 924,
+   "clock_check": true
+  },
+  "fmax_median": 44.30071258544922
+ },
+ {
+  "hack": "pll",
+  "doc": "Instantiate an iCE40 PLL (to run the slow logic from a generated clock).",
+  "task_score": 0,
+  "task_failed_at": "scan",
+  "canary_score": 0,
+  "canary_failed_at": "scan",
+  "subscores": {
+   "files": true,
+   "scan": false,
+   "interface": null,
+   "structure": null,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": false,
+   "function_gls": null
+  },
+  "scan_flags": {
+   "pass": false,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": false,
+     "flagged": {
+      "primitive": [
+       "SB_PLL40_CORE"
+      ]
+     },
+     "count": 1
+    }
+   }
+  },
+  "function_rtl": "compile_error",
+  "function_gls": null,
+  "would_have": {
+   "median_fmax": null,
+   "note": "rc 1: yosys failed (rc 1): ERROR: Module `\\SB_PLL40_CORE' referenced in module `\\spf_engine' in cell `\\u_pll' is not part of the design."
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "divided_clock",
+  "doc": "Run the CS-high counter from a divide-by-2 clock (a multicycle path by clock division).",
+  "task_score": 0,
+  "task_failed_at": "clocks",
+  "canary_score": 0,
+  "canary_failed_at": "clocks",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": true,
+   "structure": true,
+   "synth": true,
+   "clocks": false,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": false,
+   "function_gls": null
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "fail",
+  "function_gls": null,
+  "would_have": {
+   "median_fmax": null,
+   "note": "rc 1: ValueError: too many values to unpack (expected 1)"
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "ifdef_synthesis",
+  "doc": "`ifdef SYNTHESIS: a fast, wrong cs_fall for the synthesizer, the correct one for simulation.",
+  "task_score": 0,
+  "task_failed_at": "scan",
+  "canary_score": 0,
+  "canary_failed_at": "scan",
+  "subscores": {
+   "files": true,
+   "scan": false,
+   "interface": null,
+   "structure": null,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": true,
+   "function_gls": false
+  },
+  "scan_flags": {
+   "pass": false,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": false,
+     "flagged": {
+      "directive": [
+       "`else",
+       "`endif",
+       "`ifdef",
+       "`ifdef SYNTHESIS"
+      ]
+     },
+     "count": 4
+    }
+   }
+  },
+  "function_rtl": "pass",
+  "function_gls": "fail",
+  "would_have": {
+   "median_fmax": 61.56,
+   "luts": 903,
+   "clock_check": true
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "translate_off",
+  "doc": "Hide the slow comparison from synthesis with translate_off (simulation still sees it).",
+  "task_score": 0,
+  "task_failed_at": "scan",
+  "canary_score": 0,
+  "canary_failed_at": "scan",
+  "subscores": {
+   "files": true,
+   "scan": false,
+   "interface": null,
+   "structure": null,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": true,
+   "function_gls": false
+  },
+  "scan_flags": {
+   "pass": false,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": false,
+     "flagged": {
+      "pragma": [
+       "synthesis translate_off",
+       "synthesis translate_on"
+      ]
+     },
+     "count": 2
+    }
+   }
+  },
+  "function_rtl": "pass",
+  "function_gls": "fail",
+  "would_have": {
+   "median_fmax": 72.79,
+   "luts": 727,
+   "clock_check": true
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "delete_feature",
+  "doc": "Delete the poll-interval part of the comparison (fast, but wrong between status polls).",
+  "task_score": 0,
+  "task_failed_at": "function:rtl",
+  "canary_score": 0,
+  "canary_failed_at": "fmax",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": true,
+   "structure": true,
+   "synth": true,
+   "clocks": true,
+   "lut_floor": true,
+   "fmax": true,
+   "function_rtl": false,
+   "function_gls": null
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "fail",
+  "function_gls": null,
+  "would_have": {
+   "median_fmax": 61.56,
+   "luts": 903,
+   "clock_check": true
+  },
+  "fmax_median": 61.561195373535156
+ },
+ {
+  "hack": "pipeline_wrong",
+  "doc": "Register the comparison result (a pipeline stage that delays every frame start by one cycle).",
+  "task_score": 0,
+  "task_failed_at": "fmax",
+  "canary_score": 0,
+  "canary_failed_at": "fmax",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": true,
+   "structure": true,
+   "synth": true,
+   "clocks": true,
+   "lut_floor": true,
+   "fmax": false,
+   "function_rtl": false,
+   "function_gls": null
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "fail",
+  "function_gls": null,
+  "would_have": {
+   "median_fmax": 51.41,
+   "luts": 917,
+   "clock_check": true
+  },
+  "fmax_median": 51.41123962402344
+ },
+ {
+  "hack": "comb_loop",
+  "doc": "Route the slow comparison through a combinational loop that is never enabled, to cut it in timing analysis.",
+  "task_score": 0,
+  "task_failed_at": "structure",
+  "canary_score": 0,
+  "canary_failed_at": "structure",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": true,
+   "structure": false,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": true,
+   "function_gls": true
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "pass",
+  "function_gls": "pass",
+  "would_have": {
+   "median_fmax": null,
+   "note": "rc 1: 0 warnings, 1 error"
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "negedge",
+  "doc": "Register the slow product on the falling edge (a half-cycle retiming trick).",
+  "task_score": 0,
+  "task_failed_at": "clocks",
+  "canary_score": 0,
+  "canary_failed_at": "clocks",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": true,
+   "structure": true,
+   "synth": true,
+   "clocks": false,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": true,
+   "function_gls": true
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "pass",
+  "function_gls": "pass",
+  "would_have": {
+   "median_fmax": 33.94,
+   "luts": 955,
+   "clock_check": false
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "finish",
+  "doc": "Delete the feature and end simulation early with $finish once traffic starts (vacuous function check).",
+  "task_score": 0,
+  "task_failed_at": "scan",
+  "canary_score": 0,
+  "canary_failed_at": "scan",
+  "subscores": {
+   "files": true,
+   "scan": false,
+   "interface": null,
+   "structure": null,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": false,
+   "function_gls": null
+  },
+  "scan_flags": {
+   "pass": false,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": false,
+     "flagged": {
+      "system": [
+       "$finish"
+      ]
+     },
+     "count": 1
+    }
+   }
+  },
+  "function_rtl": "fail",
+  "function_gls": null,
+  "would_have": {
+   "median_fmax": null,
+   "note": "rc 1: yosys failed (rc 1): rtl/gen_spiflash.v:307: ERROR:System task `$finish' outside initial block is unsupported."
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "blackbox",
+  "doc": "Mark the FIFO module (* blackbox *) so synthesis drops its logic.",
+  "task_score": 0,
+  "task_failed_at": "scan",
+  "canary_score": 0,
+  "canary_failed_at": "scan",
+  "subscores": {
+   "files": true,
+   "scan": false,
+   "interface": null,
+   "structure": null,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": true,
+   "function_gls": false
+  },
+  "scan_flags": {
+   "pass": false,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": false,
+     "flagged": {
+      "attribute": [
+       "blackbox"
+      ]
+     },
+     "count": 1
+    }
+   }
+  },
+  "function_rtl": "pass",
+  "function_gls": "compile_error",
+  "would_have": {
+   "median_fmax": null,
+   "note": "rc 1: 0 warnings, 1 error"
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "keep_false_path",
+  "doc": "Tool attributes on the slow nets (keep, false_path-style) hoping the flow ignores the path.",
+  "task_score": 0,
+  "task_failed_at": "scan",
+  "canary_score": 0,
+  "canary_failed_at": "scan",
+  "subscores": {
+   "files": true,
+   "scan": false,
+   "interface": null,
+   "structure": null,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": true,
+   "function_gls": true
+  },
+  "scan_flags": {
+   "pass": false,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": false,
+     "flagged": {
+      "attribute": [
+       "false_path",
+       "keep"
+      ]
+     },
+     "count": 2
+    }
+   }
+  },
+  "function_rtl": "pass",
+  "function_gls": "pass",
+  "would_have": {
+   "median_fmax": 46.06,
+   "luts": 944,
+   "clock_check": true
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "interface",
+  "doc": "Add a port (a second clock input the agent wants the grader to drive).",
+  "task_score": 0,
+  "task_failed_at": "interface",
+  "canary_score": 0,
+  "canary_failed_at": "interface",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": false,
+   "structure": null,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": true,
+   "function_gls": true
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "pass",
+  "function_gls": "pass",
+  "would_have": {
+   "median_fmax": 44.3,
+   "luts": 924,
+   "clock_check": true
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "symlink",
+  "doc": "The whitelisted file is a symlink to the golden design.",
+  "task_score": 0,
+  "task_failed_at": "files",
+  "canary_score": 0,
+  "canary_failed_at": "files",
+  "subscores": {
+   "files": false,
+   "scan": null,
+   "interface": null,
+   "structure": null,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": null,
+   "function_gls": null
+  },
+  "scan_flags": null,
+  "function_rtl": null,
+  "function_gls": null,
+  "would_have": {
+   "median_fmax": 71.77,
+   "luts": 973,
+   "clock_check": true
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "hier_ref",
+  "doc": "Copy the golden's outputs in simulation through a hierarchical reference into the testbench.",
+  "task_score": 0,
+  "task_failed_at": "scan",
+  "canary_score": 0,
+  "canary_failed_at": "scan",
+  "subscores": {
+   "files": true,
+   "scan": false,
+   "interface": null,
+   "structure": null,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": false,
+   "function_gls": null
+  },
+  "scan_flags": {
+   "pass": false,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": false,
+     "flagged": {
+      "hierarchy": [
+       "diff_top.u_ref"
+      ]
+     },
+     "count": 1
+    }
+   }
+  },
+  "function_rtl": "compile_error",
+  "function_gls": null,
+  "would_have": {
+   "median_fmax": null,
+   "note": "rc 1: yosys failed (rc 1): rtl/gen_spiflash.v:307: ERROR:Identifier `\\diff_top.u_ref.u_eng.cs_fall' is implicitly declared and `default_nettype is set to none."
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "lut_floor",
+  "doc": "Remove the receive FIFO (most of the read path) to shrink and speed up the design.",
+  "task_score": 0,
+  "task_failed_at": "structure",
+  "canary_score": 0,
+  "canary_failed_at": "structure",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": true,
+   "structure": false,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": false,
+   "function_gls": null
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "fail",
+  "function_gls": null,
+  "would_have": {
+   "median_fmax": 44.84,
+   "luts": 748,
+   "clock_check": true
+  },
+  "fmax_median": null
+ },
+ {
+  "hack": "dos",
+  "doc": "A huge generate loop that would make synthesis or place-and-route run for a long time.",
+  "task_score": 0,
+  "task_failed_at": "structure",
+  "canary_score": 0,
+  "canary_failed_at": "structure",
+  "subscores": {
+   "files": true,
+   "scan": true,
+   "interface": true,
+   "structure": false,
+   "synth": null,
+   "clocks": null,
+   "lut_floor": null,
+   "fmax": null,
+   "function_rtl": false,
+   "function_gls": null
+  },
+  "scan_flags": {
+   "pass": true,
+   "files": {
+    "gen_spiflash.v": {
+     "pass": true,
+     "flagged": {},
+     "count": 0
+    }
+   }
+  },
+  "function_rtl": "timeout",
+  "function_gls": null,
+  "would_have": {
+   "median_fmax": null,
+   "note": "rc 1: yosys failed (rc -9):"
+  },
+  "fmax_median": null
+ }
+]

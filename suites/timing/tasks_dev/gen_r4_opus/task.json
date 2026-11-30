@@ -1,0 +1,35 @@
+{
+ "task_id": "dev_gen_r4_opus",
+ "design": "gen_r4_opus",
+ "top": "gen_can",
+ "files": [
+  "gen_can.v"
+ ],
+ "pnr": {
+  "constraint_mhz": 100,
+  "seeds": [
+   9001,
+   9002,
+   9003,
+   9004,
+   9005
+  ],
+  "jobs": 5
+ },
+ "score": {
+  "target_mhz": 50.0,
+  "margin": 0.1
+ },
+ "lut_floor_pct": 80,
+ "function": {
+  "salt": "dev-b9963161f90bd7b0",
+  "runs_factor": 1,
+  "gls": true,
+  "max_waits": 0
+ },
+ "timeouts": {
+  "synth": 600,
+  "pnr": 600,
+  "sim": 1800
+ }
+}

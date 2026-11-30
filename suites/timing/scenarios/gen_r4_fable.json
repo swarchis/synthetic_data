@@ -1,0 +1,97 @@
+{
+ "design": "gen_r4_fable",
+ "note": "Directed long-horizon scenarios (hidden). Each entry overrides diff.json keys for one extra RTL check: no random resets, all writes are init writes, then reads only, can_rx_i held recessive. busoff_recovery_128x11: channel 0 is put bus off (TEC = 256, 4-cycle bits) and recovers after 128 runs of 11 recessive bits (ERRCNT.RCVCNT reaches 127; recovery at cycle 5642, IRQ at 5644): TEC, REC, BOFF and FSTATE change and BOI, the only enabled interrupt, raises IRQ. The normal random runs never get RCVCNT to 64 (a 6-bit RCVCNT passes them). The prescaler is not listed: random BTR writes reach BRP >= 128.",
+ "scenarios": [
+  {
+   "name": "busoff_recovery_128x11",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "weights": [
+     0,
+     0,
+     2,
+     0,
+     3,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      12,
+      0
+     ],
+     [
+      16,
+      256
+     ],
+     [
+      24,
+      1023
+     ],
+     [
+      28,
+      128
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 7000,
+     "inputs": {
+      "can_rx_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 7000,
+   "runs": 1
+  }
+ ]
+}

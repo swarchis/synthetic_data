@@ -1,0 +1,152 @@
+{
+ "design": "gen_r7_fable",
+ "note": "Directed long-horizon scenarios (hidden). The normal random check already reaches every value range of DIVSTD/DIVOD, TMO and the 10-bit tick counter, and the prescaler 255->0 wrap (7-bit prescaler, divisor clamp, >= instead of ==, 7-bit TMO clamp and 9-bit tick counter all fail it), so these target what a few thousand random cycles cannot: no resets, reads only after the init writes, wire held constant. block_31_bytes: BLEN = 31, BLOCK with NOTX|NORX (0xFF bytes, no FIFOs) at overdrive, DIVOD = 0, APU on, released wire: 248 RD slots, BLEN counts 31 down to 0, DONE near cycle 8.9k. A 4-bit last-byte compare (blen[3:0] <= 1) passes the normal check and fails here near cycle 4.3k (block ends at BLEN 17). tmo255_stuck_low: TMO = 255, DIVSTD = 3, ow_i held 0, one BIT command: the recovery wait runs all 256 wait ticks and times out near cycle 1034. A timeout compare on the 8-bit tick incrementer (tcnt + 1 > TMO, carry lost) passes the normal check and never times out at TMO = 255 (fails at cycle 1035). Mutants and logs: suites/timing/runs/scenarios/onewire/.",
+ "scenarios": [
+  {
+   "name": "block_31_bytes",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "phases": [],
+    "weights": [
+     0,
+     4,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "p_write": 0.0,
+    "init_writes": [
+     [
+      20,
+      0
+     ],
+     [
+      24,
+      0
+     ],
+     [
+      28,
+      0
+     ],
+     [
+      32,
+      255
+     ],
+     [
+      16,
+      9
+     ],
+     [
+      8,
+      195
+     ],
+     [
+      36,
+      31
+     ],
+     [
+      0,
+      774
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 9200,
+     "inputs": {
+      "ow_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 9200,
+   "runs": 1
+  },
+  {
+   "name": "tmo255_stuck_low",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "phases": [],
+    "weights": [
+     0,
+     4,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "p_write": 0.0,
+    "init_writes": [
+     [
+      20,
+      3
+     ],
+     [
+      28,
+      0
+     ],
+     [
+      32,
+      255
+     ],
+     [
+      16,
+      9
+     ],
+     [
+      0,
+      258
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 1200,
+     "inputs": {
+      "ow_i": {
+       "kind": "const",
+       "value": 0
+      }
+     }
+    }
+   ],
+   "cycles": 1200,
+   "runs": 1
+  }
+ ]
+}

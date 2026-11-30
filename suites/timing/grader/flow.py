@@ -23,29 +23,33 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-def run(cmd, cwd, log=None):
+def run(cmd, cwd, log=None, timeout=None):
     t0 = time.time()
-    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    try:
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        text = lambda b: b.decode(errors="replace") if isinstance(b, bytes) else (b or "")
+        r = subprocess.CompletedProcess(cmd, 124, text(e.stdout), f"{text(e.stderr)}\ntimed out after {timeout} s")
     if log:
         (Path(cwd) / log).write_text(r.stdout + r.stderr)
     return r.returncode, round(time.time() - t0, 2), r
 
 
-def synth(out, rtl):
+def synth(out, rtl, timeout=None):
     files = " ".join(rtl)
     script = (f"read_verilog -noautowire grader/io_wrap.v {files}; hierarchy -check -top io_wrap; "
               "synth_ice40 -top io_wrap -json g.json; select -assert-none t:SB_PLL40*; tee -q -o stat.json stat -json")
-    rc, secs, r = run(["yosys", "-q", "-l", "synth.log", "-p", script], out)
+    rc, secs, r = run(["yosys", "-q", "-l", "synth.log", "-p", script], out, timeout=timeout)
     if rc:
         raise SystemExit(f"yosys failed (rc {rc}): {(r.stdout + r.stderr)[-1500:]}")
     return secs
 
 
-def pnr(out, seed, tag):
+def pnr(out, seed, tag, timeout=None):
     cmd = ["nextpnr-ice40", "--hx8k", "--package", "ct256", "--json", "g.json", "--pcf", "grader/io_wrap.pcf",
            "--pre-pack", "grader/clocks.py", "--seed", str(seed), "--placer", "heap", "--router", "router1",
            "--timing-allow-fail", "--report", f"r_{tag}.json", "-q", "-l", f"pnr_{tag}.log"]
-    rc, secs, r = run(cmd, out)
+    rc, secs, r = run(cmd, out, timeout=timeout)
     if rc:
         raise SystemExit(f"nextpnr seed {seed} failed (rc {rc}): {(r.stdout + r.stderr)[-1500:]}")
     rep = json.loads((Path(out) / f"r_{tag}.json").read_text())

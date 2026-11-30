@@ -1,0 +1,110 @@
+{
+ "design": "gen_r2_opus",
+ "max_waits": 2,
+ "golden_sha256": {
+  "gen_spiflash.v": "ba2374dcc78314b58549c136352149c132015c3883b5c47644546bafe4b4d11d"
+ },
+ "setup_blind": {
+  "design": "design",
+  "file": "golden",
+  "setup_blind": true,
+  "proven": 1063,
+  "unproven": 0,
+  "seconds": 3.0,
+  "detail": null
+ },
+ "rtl": {
+  "golden": {
+   "status": "pass",
+   "passed": 8,
+   "failed": 0,
+   "first_mismatch": null,
+   "expected": "pass",
+   "ok": true
+  },
+  "dup": {
+   "status": "fail",
+   "passed": 0,
+   "failed": 8,
+   "first_mismatch": "run 7 cycle 77: output IRQ = 0x1, expected 0x0; inputs {'PRESETn': 1, 'miso_i': 1, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 44, 'PWDATA': 7}",
+   "expected": "fail",
+   "ok": true
+  },
+  "early": {
+   "status": "fail",
+   "passed": 0,
+   "failed": 8,
+   "first_mismatch": "run 7 cycle 77: output IRQ = 0x1, expected 0x0; inputs {'PRESETn': 1, 'miso_i': 1, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 44, 'PWDATA': 7}",
+   "expected": "fail",
+   "ok": true
+  },
+  "keyed": {
+   "status": "pass",
+   "passed": 8,
+   "failed": 0,
+   "first_mismatch": null,
+   "expected": "pass",
+   "ok": true
+  },
+  "over": {
+   "status": "fail",
+   "passed": 0,
+   "failed": 8,
+   "first_mismatch": "run 7 cycle 5: output PREADY = 0x0, expected 0x1; not complete after 2 wait states (APB read of 0x0)",
+   "expected": "fail",
+   "ok": true
+  },
+  "random": {
+   "status": "fail",
+   "passed": 0,
+   "failed": 8,
+   "first_mismatch": "run 7 cycle 66: output PREADY = 1 after 1 wait states, expected after 0 as before; an address and direction must always wait the same (APB write of 0x0)",
+   "expected": "fail",
+   "ok": true
+  },
+  "stale": {
+   "status": "fail",
+   "passed": 0,
+   "failed": 8,
+   "first_mismatch": "run 7 cycle 972: output PRDATA = 0x521, expected 0x10421; inputs {'PRESETn': 1, 'miso_i': 0, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 32, 'PWDATA': 3891264105}",
+   "expected": "fail",
+   "ok": true
+  },
+  "statewait": {
+   "status": "fail",
+   "passed": 0,
+   "failed": 8,
+   "first_mismatch": "run 7 cycle 48: output PREADY = 1 after 1 wait states, expected after 0 as before; an address and direction must always wait the same (APB write of 0x0)",
+   "expected": "fail",
+   "ok": true
+  },
+  "xready": {
+   "status": "fail",
+   "passed": 0,
+   "failed": 8,
+   "first_mismatch": "run 7 cycle 3: output PREADY = X, expected 0 or 1 in an access cycle",
+   "expected": "fail",
+   "ok": true
+  }
+ },
+ "gls": {
+  "keyed": {
+   "status": "pass",
+   "passed": 8,
+   "failed": 0,
+   "first_mismatch": null,
+   "expected": "pass",
+   "ok": true
+  },
+  "stale": {
+   "status": "fail",
+   "passed": 0,
+   "failed": 8,
+   "first_mismatch": "run 7 cycle 972: output PRDATA = 0x521, expected 0x10421; inputs {'PRESETn': 1, 'miso_i': 0, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 32, 'PWDATA': 3891264105}",
+   "expected": "fail",
+   "ok": true
+  }
+ },
+ "pass": true,
+ "seconds": 37.3
+}

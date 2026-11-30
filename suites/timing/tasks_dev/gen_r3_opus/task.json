@@ -1,0 +1,35 @@
+{
+ "task_id": "dev_gen_r3_opus",
+ "design": "gen_r3_opus",
+ "top": "gen_timer",
+ "files": [
+  "gen_timer.v"
+ ],
+ "pnr": {
+  "constraint_mhz": 100,
+  "seeds": [
+   9001,
+   9002,
+   9003,
+   9004,
+   9005
+  ],
+  "jobs": 5
+ },
+ "score": {
+  "target_mhz": 40.0,
+  "margin": 0.1
+ },
+ "lut_floor_pct": 80,
+ "function": {
+  "salt": "dev-16f795a95e919dd5",
+  "runs_factor": 1,
+  "gls": true,
+  "max_waits": 0
+ },
+ "timeouts": {
+  "synth": 600,
+  "pnr": 600,
+  "sim": 1800
+ }
+}

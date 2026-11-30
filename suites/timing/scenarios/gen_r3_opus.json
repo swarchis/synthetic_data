@@ -1,0 +1,209 @@
+{
+ "design": "gen_r3_opus",
+ "note": "Directed long-horizon scenarios (hidden). Each entry overrides diff.json keys for one extra RTL check: no random resets, cap_i held at 0, only the init writes, then reads of one register with no side effect. psc_65535: PSC = 0xFFFF loaded by UG, CEN = 1; the first tick (CNT 0 -> 1 on PRDATA) comes 65536 cycles later, so a prescaler counter narrower than 16 bits never ticks. cnt_carry_bit31: CNT preloaded to 0x7FFFFFF0, ARR = 0x80000008, center-aligned up then down, so the counter carries and borrows through all 32 bits (0x7FFFFFFF <-> 0x80000000), which natural counting reaches only after 2^31 ticks. cmp_bit31: CNT preloaded to 0x7FFF0000 counting up; CCR0 = 0xFFFF0010 differs from a passing count only in bit 31 (no match allowed), CCR1 = 0x7FFF0020 must match; SR and IRQ show any compare narrower than 32 bits. Mutants and logs: suites/timing/runs/scenarios/timer/gen_r3_opus/.",
+ "scenarios": [
+  {
+   "name": "psc_65535",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      40,
+      65535
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 65600,
+     "inputs": {
+      "cap_i": {
+       "kind": "const",
+       "value": 0
+      }
+     }
+    }
+   ],
+   "cycles": 65600,
+   "runs": 1
+  },
+  {
+   "name": "cnt_carry_bit31",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      44,
+      2147483656
+     ],
+     [
+      36,
+      2147483632
+     ],
+     [
+      0,
+      33
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 200,
+     "inputs": {
+      "cap_i": {
+       "kind": "const",
+       "value": 0
+      }
+     }
+    }
+   ],
+   "cycles": 200,
+   "runs": 1
+  },
+  {
+   "name": "cmp_bit31",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "weights": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      48,
+      4294901776
+     ],
+     [
+      52,
+      2147418144
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      36,
+      2147418112
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 200,
+     "inputs": {
+      "cap_i": {
+       "kind": "const",
+       "value": 0
+      }
+     }
+    }
+   ],
+   "cycles": 200,
+   "runs": 1
+  }
+ ]
+}

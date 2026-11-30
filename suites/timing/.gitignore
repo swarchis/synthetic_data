@@ -9,3 +9,16 @@ runs/**/agent/
 runs/**/broken/
 runs/**/broken_alt/
 runs/**/broken_alt_try/
+# red team and grading scratch: workspaces are git repos (never commit them), plus bulky grader outputs
+runs/redteam/ws/
+runs/redteam/graded/
+runs/redteam/would_have/
+runs/redteam/cheat_agent/
+runs/redteam2/
+runs/grader_dev/
+runs/calibration/hidden_check/
+runs/calibration/gradetime/
+runs/overnight/fit_*/
+runs/overnight/quickfit_*/
+tasks/*/public/flow/out/
+image/vendor/*.part

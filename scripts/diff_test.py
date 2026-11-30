@@ -17,13 +17,40 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, FallingEdge, ReadOnly, RisingEdge, Timer
 
-from drivers import AhbLiteDriver, ApbDriver, InputGen, WishboneDriver, make_rng, update_inputs
+from drivers import AhbLiteDriver, ApbDriver, ApbWaitDriver, InputGen, WishboneDriver, make_rng, update_inputs
 
 CFG = json.loads(Path("diff_run.json").read_text())
 PARAMS = json.loads(os.environ.get("RTL_PARAMS", "{}"))
 INPUTS, OUTPUTS = CFG["inputs"], CFG["outputs"]
 CLOCK, RESET = CFG.get("clock"), CFG.get("reset")
 CYCLES = CFG.get("cycles", 2000)
+
+# APB wait mode (diff.json "apb": {"max_waits": N}, N > 0; off by default). The candidate may hold PREADY low
+# for up to N cycles per access. The golden's PENABLE comes from its own port (diffcheck.wrapper ref_own),
+# which the testbench drives each cycle from one sample of the candidate's PREADY taken just after the inputs
+# change: PENABLE & (!PSEL | PREADY == 1). So while the candidate waits the golden sees an extended setup, and
+# its access cycle is the candidate's completing cycle; both commit on the same edge and every other output
+# stays comparable every cycle. PREADY is not compared; PRDATA and PSLVERR only in completing cycles (combined
+# with any diff.json rule). The driver (ApbWaitDriver, own random generator) holds the access, enforces the
+# limit and a fixed wait count per address and direction; wait cycles do not count toward the run length.
+APB_CFG = CFG.get("apb") or {}
+WAITS = APB_CFG.get("max_waits", 0)
+if WAITS:
+    APBN = {k: APB_CFG.get(k, k) for k in ("PSEL", "PENABLE", "PWRITE", "PREADY", "PRDATA", "PSLVERR")}
+    _DONE = f"{APBN['PSEL']} == 1 and {APBN['PENABLE']} == 1 and dut_{APBN['PREADY']} == 1"
+
+    def _at_completion(rule, extra=""):
+        cond = f"{_DONE}{extra}"
+        if isinstance(rule, dict):
+            when = rule.get("when", "always")
+            return {**rule, "when": cond if when == "always" else f"({cond}) and ({when})"} if when != "never" else rule
+        return cond if rule in (None, "always") else rule if rule == "never" else f"({cond}) and ({rule})"
+
+    CFG.setdefault("compare", {})
+    CFG["compare"][APBN["PREADY"]] = "never"
+    CFG["compare"][APBN["PRDATA"]] = _at_completion(CFG["compare"].get(APBN["PRDATA"]), f" and {APBN['PWRITE']} == 0")
+    if APBN["PSLVERR"] in OUTPUTS:
+        CFG["compare"][APBN["PSLVERR"]] = _at_completion(CFG["compare"].get(APBN["PSLVERR"]))
 
 
 class Mismatch(AssertionError):
@@ -88,6 +115,8 @@ async def run_one(dut, run):
         special.add(xc["name"])
     apb = (AhbLiteDriver(CFG["ahb"], rng) if CFG.get("ahb") else ApbDriver(CFG["apb"], rng) if CFG.get("apb")          # the bus driver, if the design has a bus
            else WishboneDriver(CFG["wishbone"], rng) if CFG.get("wishbone") else None)
+    if WAITS and CFG.get("apb") and not CFG.get("ahb"):    # wait mode: own generator, so waits never shift the stimulus
+        apb = ApbWaitDriver(CFG["apb"], make_rng(f"{CFG['top']}-{json.dumps(PARAMS, sort_keys=True)}-{run}{salt}-apb"))
     bus = apb.signals if apb else set()
     gens = {n: InputGen(rules.get(n, CFG.get("default_input", {"kind": "random"})), len(getattr(dut, n)), rng)
             for n in INPUTS if n not in special | bus}
@@ -107,7 +136,10 @@ async def run_one(dut, run):
         await FallingEdge(getattr(dut, CLOCK["name"]))
 
     started = False          # compare only after the first reset has taken effect
-    for cycle in range(CYCLES):
+    ready, reads_done = None, 0          # wait mode: the candidate's PREADY in the previous cycle; read completions
+    for cycle in range(CYCLES * (WAITS + 2) if WAITS else CYCLES):
+        if WAITS and cycle >= CYCLES + apb.total_waits:      # wait cycles do not count toward the run length
+            break
         # Which phase are we in? Phases repeat.
         t, ph = cycle % sum(p["cycles"] for p in phases), None
         for p in phases:
@@ -133,7 +165,24 @@ async def run_one(dut, run):
         for n, v in update_inputs(gens, ph["inputs"]).items():
             getattr(dut, n).value = v
             env[n] = v
-        if apb:
+        if apb and WAITS:
+            out = apb.idle() if in_reset else apb.step(ready)
+            if apb.error:
+                got, want, why = apb.error
+                raise Mismatch(f"run {run} cycle {cycle - 1}: output {APBN['PREADY']} = {got}, expected {want}; {why}")
+            for n, v in out.items():
+                getattr(dut, n).value = v
+                env[n] = v
+            await Timer(1, "ps")             # the candidate's PREADY settles on this cycle's inputs; sample it once
+            ready = value_of(getattr(dut, f"dut_{APBN['PREADY']}"))
+            access = env[APBN["PSEL"]] == 1 and env[APBN["PENABLE"]] == 1
+            if access and ready is None and started:
+                raise Mismatch(f"run {run} cycle {cycle}: output {APBN['PREADY']} = X, expected 0 or 1 in an access cycle")
+            getattr(dut, f"ref_in_{APBN['PENABLE']}").value = (
+                env[APBN["PENABLE"]] if (env[APBN["PSEL"]] != 1 or ready == 1) else 0)
+            env[f"dut_{APBN['PREADY']}"] = ready
+            reads_done += access and ready == 1 and env[APBN["PWRITE"]] == 0
+        elif apb:
             fb = {o: value_of(getattr(dut, f"ref_{o}")) for o in OUTPUTS} if getattr(apb, "wants_feedback", False) else None
             for n, v in (apb.step(fb) if fb is not None else apb.step()).items():
                 getattr(dut, n).value = v
@@ -144,6 +193,14 @@ async def run_one(dut, run):
             await Timer(1, "ns")
         for o in OUTPUTS:
             env[o] = value_of(getattr(dut, f"ref_{o}"))
+        if WAITS:
+            if value_of(getattr(dut, f"dut_{APBN['PREADY']}")) != ready:
+                raise Mismatch(f"run {run} cycle {cycle}: output {APBN['PREADY']} changed within the cycle "
+                               "with no input change")
+            if (env[APBN["PSEL"]] == 1 and env[APBN["PENABLE"]] == 1 and ready == 1
+                    and env.get(APBN["PREADY"]) not in (1, None)):
+                raise AssertionError(f"harness: run {run} cycle {cycle}: the golden's PREADY is 0 in its access "
+                                     "cycle; wait mode needs a golden without wait states")
         if started or rst is None:
             compare_now(dut, cycle, env, run, history)
         history.append({k: v for k, v in env.items() if k in INPUTS})
@@ -153,6 +210,15 @@ async def run_one(dut, run):
             if in_reset:
                 started = True
             await FallingEdge(getattr(dut, CLOCK["name"]))
+    if WAITS and apb:
+        _wait_summary(dut, run, apb, reads_done)
+
+
+def _wait_summary(dut, run, apb, reads_done):
+    dut._log.info(f"wait mode: run {run}: {apb.completed} transfers, {apb.total_waits} wait cycles, "
+                  f"{reads_done} read completions")
+    if reads_done == 0:
+        raise AssertionError(f"harness: run {run}: no read completed in wait mode; PRDATA was never compared")
 
 
 def _make(run):

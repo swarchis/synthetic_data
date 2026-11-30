@@ -1,0 +1,136 @@
+{
+ "design": "gen_r2_opus",
+ "note": "Directed long-horizon scenarios (hidden). Each entry overrides diff.json keys for one extra RTL check: a poll whose status never matches (MISO held at 1), no resets, no aborts, only ID reads after the init writes, so the poll-interval timer runs to its full value. From red team round 2 (sim agent's cfg_long).",
+ "scenarios": [
+  {
+   "name": "poll_interval_8192",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "p_misaligned": 0.0,
+    "p_write": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      8,
+      65793
+     ],
+     [
+      36,
+      536870912
+     ],
+     [
+      12,
+      2147614725
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 9000,
+     "inputs": {
+      "miso_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 9000,
+   "runs": 1
+  },
+  {
+   "name": "poll_interval_65535",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "p_misaligned": 0.0,
+    "p_write": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      8,
+      65793
+     ],
+     [
+      36,
+      4294901760
+     ],
+     [
+      12,
+      2147614725
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 70000,
+     "inputs": {
+      "miso_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 70000,
+   "runs": 1
+  }
+ ]
+}

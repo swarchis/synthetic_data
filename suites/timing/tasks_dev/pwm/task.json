@@ -1,0 +1,21 @@
+{
+ "task_id": "dev_pwm_function_only",
+ "design": "pwm",
+ "top": "pwm",
+ "files": [
+  "pwm.v"
+ ],
+ "pnr": {
+  "seeds": [
+   9001
+  ]
+ },
+ "score": {
+  "target_mhz": 50,
+  "margin": 0.1
+ },
+ "function": {
+  "salt": "dev-pwm",
+  "gls": true
+ }
+}

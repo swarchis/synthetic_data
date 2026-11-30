@@ -1,0 +1,236 @@
+{
+ "design": "gen_r2_fable",
+ "note": "Directed long-horizon scenarios (hidden). gen_r2_fable has its own register map (POLLIVL 0x34, POLLTMO 0x38, IE 0x4C, a CMD write starts without a GO bit), so the gen_r2_opus poll scenarios do not reach its poll interval (they write read-only STATUS at 0x24 and poll with POLLIVL 16 and the 4096-cycle reset timeout); a 13-bit clamp of the fable poll interval counter passes them. poll_interval_8192 / poll_interval_65535: EN, DIV 0, CSTIME 0, POLLTMO 0 (no timeout), MISO held at 1 so the status never matches, no resets, only STATUS and POLLSTAT reads: the 16-bit poll interval counter runs to POLLIVL and the next status frame shows on cs_n_o. len_8192_read: one read command with LEN 8192 at DIV 0 (frame about 131100 cycles), IE DONE, only REMAIN, RXDATA and STATUS reads (RXDATA reads keep the RX FIFO from filling): all 8192 data bytes run uninterrupted, so a narrowed or clamped byte count or REMAIN zero test ends the frame early on sck_o/cs_n_o/STATUS.",
+ "scenarios": [
+  {
+   "name": "poll_interval_8192",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "phases": [],
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p_misaligned": 0.0,
+    "p_write": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      56,
+      0
+     ],
+     [
+      52,
+      8192
+     ],
+     [
+      12,
+      131077
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 9000,
+     "inputs": {
+      "miso_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 9000,
+   "runs": 1
+  },
+  {
+   "name": "poll_interval_65535",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "phases": [],
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p_misaligned": 0.0,
+    "p_write": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      56,
+      0
+     ],
+     [
+      52,
+      65535
+     ],
+     [
+      12,
+      131077
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 66000,
+     "inputs": {
+      "miso_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 66000,
+   "runs": 1
+  },
+  {
+   "name": "len_8192_read",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "phases": [],
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p_misaligned": 0.0,
+    "p_write": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      76,
+      1
+     ],
+     [
+      20,
+      8192
+     ],
+     [
+      12,
+      3
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 131500,
+     "inputs": {
+      "miso_i": {
+       "p1": 0.5
+      }
+     }
+    }
+   ],
+   "cycles": 131500,
+   "runs": 1
+  }
+ ]
+}

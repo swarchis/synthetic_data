@@ -1,0 +1,180 @@
+{
+ "design": "gen_r6_fable",
+ "note": "Directed long-horizon scenarios (hidden). Each is one run with no resets and no writes after the init writes; the random traffic is reads of STAT, TRIMS, LIVE or WKCNT only (no read side effects). subsec_sp_7fff: TICKDIV 0, PRESC AP 0, SP 0x7FFF, so SS is loaded with 0x7FFF when INITF clears and counts 32,768 apre events (one per cycle) to the first spre event: spre_o first 1 at cycle 32,797, then the reload to 0x7FFF shows on LIVE reads. wakeup_17bit_expiry: TICKDIV 0, PRESC 0 (spre_o 1 every cycle), WKUP WKSEL 7, RL 0xFFFF, CTRL WKEN and WKIE, so WKC starts at 0x1FFFF and expires after 131,072 wakeup clock events: wkup_o and IRQ first 1 at cycle 131,104, then the reload to 0x1FFFF shows on WKCNT reads. A golden copy that clamps the reload after a full count to 13 bits (SS reload SP[12:0]; WKC reload on expiry load[12:0]) passes the normal diff.json and fails these at cycles 32,800 and 131,108. Narrowing either decrementer to 13 bits is already caught by the normal diff.json.",
+ "scenarios": [
+  {
+   "name": "subsec_sp_7fff",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "weights": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0
+    ],
+    "init_writes": [
+     [
+      8,
+      15510
+     ],
+     [
+      8,
+      45389
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      16,
+      8388352
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "cycles": 34000,
+   "runs": 1
+  },
+  {
+   "name": "wakeup_17bit_expiry",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "weights": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     1,
+     0
+    ],
+    "init_writes": [
+     [
+      8,
+      15510
+     ],
+     [
+      8,
+      45389
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      16,
+      0
+     ],
+     [
+      48,
+      524287
+     ],
+     [
+      0,
+      40
+     ]
+    ]
+   },
+   "cycles": 131500,
+   "runs": 1
+  }
+ ]
+}

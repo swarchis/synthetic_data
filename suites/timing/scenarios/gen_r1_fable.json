@@ -1,0 +1,62 @@
+{
+ "design": "gen_r1_fable",
+ "note": "Directed long-horizon scenario (hidden). baud_div_32769: one character waits in the TX FIFO (DIV is 0, no ticks), then a DIV write of 0x8001 loads the 16-bit baud counter; the first tick edge, and so the start bit on txd_o and TXLVL/TXACT in FSR, comes 32769 cycles later, and the next bit 16 x 32769 cycles after that. No resets, no writes after init, FSR reads only, rxd_i held at 1. Random runs write divisors with bit 15 set but reset or rewrite DIV before such a count ends: a baud counter narrowed to 15 bits passes designs/gen_r1_fable/diff.json (default seed and salts s1, s2) and fails here at cycle 8; clamping only the reload path to 15 bits also passes it (default seed) and fails here at cycle 32792. No timeout scenario: narrowing the 10-bit timeout counter to 9 bits already fails the normal check.",
+ "scenarios": [
+  {
+   "name": "baud_div_32769",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "p_misaligned": 0.0,
+    "p_write": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "phases": [],
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "init_writes": [
+     [
+      12,
+      3
+     ],
+     [
+      0,
+      85
+     ],
+     [
+      32,
+      32769
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 33000,
+     "inputs": {
+      "rxd_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 33000,
+   "runs": 1
+  }
+ ]
+}

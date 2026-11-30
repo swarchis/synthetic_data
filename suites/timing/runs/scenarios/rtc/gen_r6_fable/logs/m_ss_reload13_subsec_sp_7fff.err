@@ -1,0 +1,2 @@
+run 0 cycle 32800: output PRDATA = 0x801ffc, expected 0x807ffc; inputs {'PRESETn': 1, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 497602798}
+elapsed 32s

@@ -61,10 +61,12 @@ def rename_modules(src, suffix="__ref"):
     return "".join(out) + src[last:]
 
 
-def wrapper(golden_src, top, suffix="__ref", tag=""):
+def wrapper(golden_src, top, suffix="__ref", tag="", ref_own=()):
     """diff_top: same ports as `top`, inputs shared, outputs doubled as dut_* / ref_*.
     `suffix` is the golden copy's module suffix (rename_modules); `tag` makes the
-    instance names unguessable too."""
+    instance names unguessable too. `ref_own` (APB wait mode only) names inputs the
+    golden gets from its own diff_top port ref_in_<name>, driven by the testbench,
+    instead of sharing the candidate's."""
     ports, params = interface(golden_src)[top]
     plist = ", ".join(f"parameter {k} = {v}" for k, v in params.items())
     decl, conn_dut, conn_ref = [], [], []
@@ -72,7 +74,11 @@ def wrapper(golden_src, top, suffix="__ref", tag=""):
         if direction == "input":
             decl.append(f"  input wire {width} {name}")
             conn_dut.append(f".{name}({name})")
-            conn_ref.append(f".{name}({name})")
+            if name in ref_own:
+                decl.append(f"  input wire {width} ref_in_{name}")
+                conn_ref.append(f".{name}(ref_in_{name})")
+            else:
+                conn_ref.append(f".{name}({name})")
         elif direction == "output":
             decl += [f"  output wire {width} dut_{name}", f"  output wire {width} ref_{name}"]
             conn_dut.append(f".{name}(dut_{name})")
@@ -112,7 +118,16 @@ def diff_check(candidate_src, golden_src, cfg_dir, timeout=120, visible=False):
         (work / "design.v").write_text(candidate_src)
         tag = "_" + secrets.token_hex(6)       # fresh per run: the golden copy's names can't be guessed
         (work / "ref.v").write_text(rename_modules(golden_src, "__ref" + tag))
-        (work / "diff_top.v").write_text(wrapper(golden_src, top, "__ref" + tag, tag))
+        apb = cfg.get("apb") or {}
+        own = ()
+        if apb.get("max_waits"):            # APB wait mode: the golden's PENABLE comes from the testbench
+            n = {k: apb.get(k, k) for k in ("PSEL", "PENABLE", "PREADY")}
+            problem = ("no clock" if not cfg.get("clock") else "extra_clocks are not supported" if cfg.get("extra_clocks")
+                       else next((f"no port {v}" for k, v in n.items() if v not in ports), None))
+            if problem:
+                return result("config_error", [], [], f"APB wait mode: {problem}")
+            own = (n["PENABLE"],)
+        (work / "diff_top.v").write_text(wrapper(golden_src, top, "__ref" + tag, tag, own))
         (work / "diff_run.json").write_text(json.dumps(cfg))
         (work / "Makefile").write_text(MAKEFILE)
         for f in ("diff_test.py", "drivers.py"):

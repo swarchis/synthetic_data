@@ -1,0 +1,6 @@
+candidate: suites/timing/runs/scenarios/can/gen_r4_opus/mutants/probe_irq0.v
+golden: designs/gen_r4_opus/gen_can.v
+config: suites/timing/runs/scenarios/can/gen_r4_opus/cfg_prescaler_brp63
+wall_seconds: 10
+run 0 cycle 20373: output IRQ = 0x0, expected 0x1; inputs {'PRESETn': 1, 'can_rx_i': 1, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 320, 'PWDATA': 4294967295}
+{"status": "fail", "passed": [], "failed": ["default:diff_run_0"]}

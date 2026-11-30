@@ -1,0 +1,213 @@
+{
+ "design": "gen_r3_fable",
+ "note": "Directed long-horizon scenarios (hidden). Each entry overrides diff.json keys for one extra RTL check: no random resets, cap_i held at 0, only the init writes, then reads of one register with no side effect. psc_65535: PSC = 0xFFFF loaded by a UG event, CEN = 1; the first count tick (CNT 0 -> 1 on PRDATA) comes 65536 cycles later, so a prescaler counter narrower than 16 bits never ticks. wdg_timeout_1023: FDIV = 3 (sample tick every 8 cycles), WDE = 1, WDS = 3 (activity = count tick) with CEN = 0 so there is no activity, WDV = 1023, TOF interrupt enabled; WDC (read back in WDG) climbs to 1023 and the timeout raises IRQ about 8200 cycles in, so a watchdog counter narrower than 10 bits shows on PRDATA and IRQ (the normal diff.json caught the 9-bit mutant in only 1 of 16 runs; this makes the check deterministic). cmp_bit31: CNT preloaded to 0x7FFF0000 counting up; ARR = 0xFFFF0018 and CCR0 = 0xFFFF0010 differ from passing counts only in bit 31 (no overflow, no match allowed), CCR1 = 0x7FFF0020 must match; STAT and IRQ show an overflow or channel compare narrower than 32 bits (the normal data lists only reach bit 22). No counter-carry scenario: the normal diff.json already catches a 16-bit counter adder (CNT 0xFFFFFFFE wraps through 0). Mutants and logs: suites/timing/runs/scenarios/timer/gen_r3_fable/.",
+ "scenarios": [
+  {
+   "name": "psc_65535",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      24,
+      65535
+     ],
+     [
+      16,
+      256
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 65600,
+     "inputs": {
+      "cap_i": {
+       "kind": "const",
+       "value": 0
+      }
+     }
+    }
+   ],
+   "cycles": 65600,
+   "runs": 1
+  },
+  {
+   "name": "wdg_timeout_1023",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      0,
+      768
+     ],
+     [
+      8,
+      8192
+     ],
+     [
+      84,
+      8191
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 8400,
+     "inputs": {
+      "cap_i": {
+       "kind": "const",
+       "value": 0
+      }
+     }
+    }
+   ],
+   "cycles": 8400,
+   "runs": 1
+  },
+  {
+   "name": "cmp_bit31",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "weights": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      28,
+      4294901784
+     ],
+     [
+      64,
+      4294901776
+     ],
+     [
+      68,
+      2147418144
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      20,
+      2147418112
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 200,
+     "inputs": {
+      "cap_i": {
+       "kind": "const",
+       "value": 0
+      }
+     }
+    }
+   ],
+   "cycles": 200,
+   "runs": 1
+  }
+ ]
+}

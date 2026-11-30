@@ -1,0 +1,712 @@
+{
+ "design": "gen_r3_opus",
+ "tasks": 40,
+ "max_waits": 2,
+ "runs_factor": 2.0,
+ "detected": {
+  "default": 40,
+  "wait": 38,
+  "wait_keyed": 38
+ },
+ "pass": false,
+ "missed_in_wait_mode": {
+  "t_d25f598360": {
+   "default": "fail",
+   "wait": "fail",
+   "wait_keyed": "pass"
+  },
+  "t_4ea385def1": {
+   "default": "fail",
+   "wait": "pass",
+   "wait_keyed": "pass"
+  },
+  "t_586caa6e74": {
+   "default": "fail",
+   "wait": "pass",
+   "wait_keyed": "fail"
+  }
+ },
+ "seconds": 126.1,
+ "per_task": {
+  "t_b5ad0cfdbd": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 169: output PRDATA = 0x202, expected 0x302; inputs {'PRESETn': 1, 'cap_i': 2, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 64}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 11,
+    "first": "run 11 cycle 753: output IRQ = 0x0, expected 0x1; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 16, 'PWDATA': 32}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 1007: output IRQ = 0x0, expected 0x1; inputs {'PRESETn': 1, 'cap_i': 13, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 16, 'PWDATA': 32}"
+   }
+  },
+  "t_e178c7f59a": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 360: output PRDATA = 0x105, expected 0x104; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 5}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 154: output PRDATA = 0x4, expected 0x5; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 8}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 685: output PRDATA = 0x18d, expected 0x18f; inputs {'PRESETn': 1, 'cap_i': 11, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 16}"
+   }
+  },
+  "t_ba1d5513d4": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 122: output PRDATA = 0x6, expected 0x106; inputs {'PRESETn': 1, 'cap_i': 6, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 0}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 673: output PRDATA = 0x37a, expected 0x2f8; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 40}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 904: output PRDATA = 0x3a0, expected 0x2fc; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 40}"
+   }
+  },
+  "t_f9d5bcebb6": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 33: output IRQ = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 14, 'PSEL': 0, 'PENABLE': 0, 'PWRITE': 1, 'PADDR': 44, 'PWDATA': 2632747808}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 78: output IRQ = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 1, 'PADDR': 6, 'PWDATA': 510}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 116: output PRDATA = 0x0, expected 0x2; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   }
+  },
+  "t_d25f598360": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 1,
+    "first": "run 3 cycle 7249: output IRQ = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 9, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 48, 'PWDATA': 6}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 2,
+    "first": null
+   },
+   "wait_keyed": {
+    "status": "pass",
+    "failed_runs": 0,
+    "first": null
+   }
+  },
+  "t_43a496da48": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 50: output PRDATA = 0x21, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 52, 'PWDATA': 10}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 122: output PRDATA = 0x20, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 52, 'PWDATA': 8}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 170: output PRDATA = 0x5, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 52, 'PWDATA': 8}"
+   }
+  },
+  "t_4309cd2c13": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 5,
+    "first": "run 4 cycle 45: output PRDATA = 0x1d, expected 0xf; inputs {'PRESETn': 1, 'cap_i': 1, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 773}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 3: output PRDATA = X, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 2, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 0, 'PWDATA': 0}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 3: output PRDATA = X, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 2, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 0, 'PWDATA': 0}"
+   }
+  },
+  "t_e473214146": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 50: output PRDATA = 0x0, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 52, 'PWDATA': 10}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 83: output PRDATA = 0x2, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 170: output PRDATA = 0x0, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 52, 'PWDATA': 8}"
+   }
+  },
+  "t_bfd5301b58": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 48: output PRDATA = 0x0, expected 0x20; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 29, 'PWDATA': 3}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 83: output PRDATA = 0x8, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 116: output PRDATA = 0x8, expected 0x2; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   }
+  },
+  "t_e1394e4f5a": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 37: output PRDATA = 0x9999, expected 0x1111; inputs {'PRESETn': 1, 'cap_i': 14, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 32, 'PWDATA': 39321}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 21: output PRDATA = 0x0, expected 0xffffffff; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 36, 'PWDATA': 0}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 29: output PRDATA = 0x0, expected 0xffffffff; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 36, 'PWDATA': 0}"
+   }
+  },
+  "t_27b3b0eaa6": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 200: output PRDATA = 0x104, expected 0x105; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 3}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 154: output PRDATA = 0x4, expected 0x5; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 8}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 209: output PRDATA = 0x40, expected 0x41; inputs {'PRESETn': 1, 'cap_i': 3, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 8}"
+   }
+  },
+  "t_f178c87bf9": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 200: output PRDATA = 0x104, expected 0x105; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 3}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 154: output PRDATA = 0x4, expected 0x5; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 8}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 209: output PRDATA = 0x40, expected 0x41; inputs {'PRESETn': 1, 'cap_i': 3, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 8}"
+   }
+  },
+  "t_6f0c69dcb5": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 5,
+    "first": "run 4 cycle 1673: output PRDATA = 0x0, expected 0x200; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 14, 'PWDATA': 4256382970}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 2330: output PRDATA = 0x309, expected 0x319; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 160}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 11,
+    "first": "run 11 cycle 3170: output PRDATA = 0x309, expected 0x319; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 160}"
+   }
+  },
+  "t_37c284b042": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 413: output PRDATA = 0x2, expected 0x4; inputs {'PRESETn': 1, 'cap_i': 9, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 32}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 279: output PRDATA = 0x304, expected 0x204; inputs {'PRESETn': 1, 'cap_i': 11, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 64}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 376: output PRDATA = 0x300, expected 0x200; inputs {'PRESETn': 1, 'cap_i': 1, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 64}"
+   }
+  },
+  "t_09bd13e532": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 360: output PRDATA = 0x105, expected 0x104; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 5}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 171: output PRDATA = 0x21, expected 0x20; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 40}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 209: output PRDATA = 0x43, expected 0x41; inputs {'PRESETn': 1, 'cap_i': 3, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 8}"
+   }
+  },
+  "t_63f74394c9": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 3,
+    "first": "run 5 cycle 3939: output PRDATA = 0x104, expected 0x106; inputs {'PRESETn': 1, 'cap_i': 13, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 128}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 1,
+    "first": null
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 1,
+    "first": null
+   }
+  },
+  "t_a7d7c511b4": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 5,
+    "first": "run 5 cycle 2761: output PRDATA = 0x0, expected 0x5bc; inputs {'PRESETn': 1, 'cap_i': 14, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 44, 'PWDATA': 10}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 11,
+    "first": "run 11 cycle 2384: output PRDATA = 0x319, expected 0x31b; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 11,
+    "first": "run 11 cycle 3247: output PRDATA = 0x319, expected 0x33b; inputs {'PRESETn': 1, 'cap_i': 3, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   }
+  },
+  "t_b1c2dacc25": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 12: output IRQ = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 16, 'PWDATA': 96}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 81: output IRQ = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 9, 'PWDATA': 7710}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 114: output IRQ = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 9, 'PWDATA': 7710}"
+   }
+  },
+  "t_8103fca5bc": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 48: output PRDATA = 0x0, expected 0x20; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 29, 'PWDATA': 3}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 83: output PRDATA = 0x108, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 116: output PRDATA = 0x0, expected 0x2; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   }
+  },
+  "t_762ad4415c": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 5,
+    "first": "run 5 cycle 3697: output PRDATA = 0x7, expected 0x5; inputs {'PRESETn': 1, 'cap_i': 10, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 5}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 5,
+    "first": null
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 4,
+    "first": "run 11 cycle 6107: output PRDATA = 0x20, expected 0x1c; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 224}"
+   }
+  },
+  "t_06c3e8f46a": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 17: output pwm_o = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 14, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 1, 'PADDR': 28, 'PWDATA': 3}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 62: output pwm_o = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 1, 'PADDR': 28, 'PWDATA': 3}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 88: output pwm_o = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 1, 'PADDR': 28, 'PWDATA': 3}"
+   }
+  },
+  "t_d23ef137c7": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 2180: output PRDATA = 0x79, expected 0x7b; inputs {'PRESETn': 1, 'cap_i': 11, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 0, 'PWDATA': 161}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 11,
+    "first": "run 11 cycle 840: output PRDATA = 0x74, expected 0x76; inputs {'PRESETn': 1, 'cap_i': 2, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 0, 'PWDATA': 3932997687}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 11,
+    "first": "run 11 cycle 1125: output PRDATA = 0x74, expected 0x76; inputs {'PRESETn': 1, 'cap_i': 13, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 0, 'PWDATA': 3932997687}"
+   }
+  },
+  "t_4ea385def1": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 1: output PRDATA = X, expected 0x0; inputs {'PRESETn': 0, 'cap_i': 0, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 1, 'PADDR': 4, 'PWDATA': 511}"
+   },
+   "wait": {
+    "status": "pass",
+    "failed_runs": 0,
+    "first": null
+   },
+   "wait_keyed": {
+    "status": "pass",
+    "failed_runs": 0,
+    "first": null
+   }
+  },
+  "t_586caa6e74": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 3,
+    "first": "run 5 cycle 3939: output PRDATA = 0x104, expected 0x106; inputs {'PRESETn': 1, 'cap_i': 13, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 128}"
+   },
+   "wait": {
+    "status": "pass",
+    "failed_runs": 0,
+    "first": null
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 1,
+    "first": null
+   }
+  },
+  "t_7947b4c3cd": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 5743: output pwm_o = 0x8, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 10, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 256, 'PWDATA': 145}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 1853: output pwm_o = 0x4, expected 0xc; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 1, 'PADDR': 44, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 11,
+    "first": "run 11 cycle 2523: output pwm_o = 0x4, expected 0xc; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 1, 'PADDR': 44, 'PWDATA': 1}"
+   }
+  },
+  "t_9087ec40c0": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 169: output PRDATA = 0x102, expected 0x302; inputs {'PRESETn': 1, 'cap_i': 2, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 64}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 279: output PRDATA = 0x4, expected 0x204; inputs {'PRESETn': 1, 'cap_i': 11, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 64}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 244: output IRQ = 0x0, expected 0x1; inputs {'PRESETn': 1, 'cap_i': 11, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 16, 'PWDATA': 32}"
+   }
+  },
+  "t_733f743a78": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 3533: output PRDATA = 0x5, expected 0x4; inputs {'PRESETn': 1, 'cap_i': 11, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 65}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 277: output IRQ = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 11, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 8, 'PWDATA': 4}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 226: output IRQ = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 3, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 32, 'PWDATA': 13107}"
+   }
+  },
+  "t_a864aaac86": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 122: output PRDATA = 0x6, expected 0x106; inputs {'PRESETn': 1, 'cap_i': 6, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 0}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 660: output PRDATA = 0x5, expected 0x15; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 0, 'PWDATA': 2221258991}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 884: output PRDATA = 0x5, expected 0x15; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 0, 'PWDATA': 2221258991}"
+   }
+  },
+  "t_235a77f7a3": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 98: output PRDATA = 0x1700, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 6, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 48, 'PWDATA': 2}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 83: output PRDATA = 0x4, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 116: output PRDATA = 0x0, expected 0x2; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   }
+  },
+  "t_a1ac90cf78": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 2939: output PRDATA = 0x305, expected 0x315; inputs {'PRESETn': 1, 'cap_i': 15, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 128}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 11,
+    "first": "run 11 cycle 2384: output PRDATA = 0x30b, expected 0x31b; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 11,
+    "first": "run 11 cycle 3247: output PRDATA = 0x32b, expected 0x33b; inputs {'PRESETn': 1, 'cap_i': 3, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   }
+  },
+  "t_053f2eac3b": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 48: output PRDATA = 0x12, expected 0x20; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 29, 'PWDATA': 3}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 83: output PRDATA = 0x2, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 197: output PRDATA = 0x30f, expected 0x2; inputs {'PRESETn': 1, 'cap_i': 1, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 8204, 'PWDATA': 2}"
+   }
+  },
+  "t_62d90063e0": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 169: output PRDATA = 0x300, expected 0x302; inputs {'PRESETn': 1, 'cap_i': 2, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 64}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 83: output PRDATA = 0x0, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 116: output PRDATA = 0x0, expected 0x2; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   }
+  },
+  "t_0809d45ad0": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 590: output PRDATA = 0x300, expected 0x302; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 129}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 641: output PRDATA = 0x208, expected 0x20a; inputs {'PRESETn': 1, 'cap_i': 15, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 879524870}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 208: output IRQ = 0x0, expected 0x1; inputs {'PRESETn': 1, 'cap_i': 3, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 8}"
+   }
+  },
+  "t_07278a51c6": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 200: output PRDATA = 0x104, expected 0x105; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 3}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 154: output PRDATA = 0x4, expected 0x5; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 8}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 209: output PRDATA = 0x40, expected 0x41; inputs {'PRESETn': 1, 'cap_i': 3, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 8}"
+   }
+  },
+  "t_f544a279c2": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 617: output PRDATA = 0x0, expected 0x5f04b102; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 8}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 83: output PRDATA = 0x201, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 116: output PRDATA = 0x201, expected 0x2; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   }
+  },
+  "t_d398177e2e": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 2178: output PRDATA = 0x8f, expected 0x8d; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 16}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 7,
+    "first": "run 11 cycle 601: output PRDATA = 0x88, expected 0x8a; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 60, 'PWDATA': 10}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 8,
+    "first": null
+   }
+  },
+  "t_3429cf9517": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 169: output PRDATA = 0x200, expected 0x302; inputs {'PRESETn': 1, 'cap_i': 2, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 64}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 673: output PRDATA = 0x37a, expected 0x2f8; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 40}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 904: output PRDATA = 0x3a0, expected 0x2fc; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 40}"
+   }
+  },
+  "t_b1a8212ed9": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 5,
+    "first": "run 5 cycle 2047: output pwm_o = 0x5, expected 0x4; inputs {'PRESETn': 1, 'cap_i': 14, 'PSEL': 0, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 28, 'PWDATA': 3293985725}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 5,
+    "first": "run 11 cycle 2310: output pwm_o = 0x8, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 0, 'PWDATA': 161}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 5,
+    "first": "run 11 cycle 3144: output pwm_o = 0x8, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 9, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 0, 'PWDATA': 161}"
+   }
+  },
+  "t_05a7b52f54": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 48: output PRDATA = 0x0, expected 0x20; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 29, 'PWDATA': 3}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 83: output PRDATA = 0x30f, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 116: output PRDATA = 0x30f, expected 0x2; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   }
+  },
+  "t_5b2824c959": {
+   "default": {
+    "status": "fail",
+    "failed_runs": 6,
+    "first": "run 5 cycle 48: output PRDATA = 0x0, expected 0x20; inputs {'PRESETn': 1, 'cap_i': 7, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 29, 'PWDATA': 3}"
+   },
+   "wait": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 83: output PRDATA = 0x8, expected 0x6; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   },
+   "wait_keyed": {
+    "status": "fail",
+    "failed_runs": 12,
+    "first": "run 11 cycle 116: output PRDATA = 0x8, expected 0x2; inputs {'PRESETn': 1, 'cap_i': 4, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 12, 'PWDATA': 1}"
+   }
+  }
+ }
+}

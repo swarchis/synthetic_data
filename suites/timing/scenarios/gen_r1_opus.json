@@ -1,0 +1,89 @@
+{
+ "design": "gen_r1_opus",
+ "note": "Directed long-horizon scenario (hidden). rx_timeout_2880: the 12-bit receive timeout timer runs to its largest limit, RTO 15 x 192 ticks (8 data bits, parity, 2 stop bits) = 2880, at divisor 1; then TOUT sets (USR bit 5, character timeout interrupt, IRQ) at cycle ~3072. One character goes through internal loopback; no resets, no writes after init, USR reads only. Random runs do not reach this: a timer narrowed to 11 bits passes designs/gen_r1_opus/diff.json (default seed and salts s1, s2), so does one narrowed to 10 bits (default seed), and both fail here at cycle 3072. No baud scenario: narrowing the baud counter to 15 or 13 bits already fails the normal check.",
+ "scenarios": [
+  {
+   "name": "rx_timeout_2880",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "p_misaligned": 0.0,
+    "p_write": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "phases": [],
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "init_writes": [
+     [
+      12,
+      128
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      12,
+      31
+     ],
+     [
+      8,
+      193
+     ],
+     [
+      44,
+      15
+     ],
+     [
+      16,
+      16
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      0,
+      165
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 3300,
+     "inputs": {
+      "rxd_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 3300,
+   "runs": 1
+  }
+ ]
+}

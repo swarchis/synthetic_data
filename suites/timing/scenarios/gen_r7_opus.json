@@ -1,0 +1,150 @@
+{
+ "design": "gen_r7_opus",
+ "note": "Directed long-horizon scenarios (hidden). The normal random check already reaches every value range of DIV, TMO and the 10-bit tick counter (7-bit prescaler, 7-bit TMO and 9-bit tick-counter clamps all fail it), so these target what a few thousand random cycles cannot: no resets, no CMD/CFG/CTRL writes, wire held constant. block_255_bytes: one BLOCK of BCNT = 255 at overdrive, DIV = 0, CFG.STALL = 1, TX FIFO pre-filled and fed by random TXDATA writes, RX FIFO drained by RXDATA reads; BCNT counts 255 down to 0, DONE near cycle 78k. A 7-bit end-of-block compare (bcnt[6:0] == 1) passes the normal check and fails here near cycle 39k (block ends at BCNT 129). div255_read_slot: DIV_STD = DIV_OD = 255 (256-cycle tick), APU on, one BIT read slot on a released wire; DONE near cycle 18.2k. A prescaler compare on the shared 8-bit incrementer (pcnt + 1 > div, carry lost) passes the normal check and never ticks at DIV = 255 (fails at cycle 265). Mutants and logs: suites/timing/runs/scenarios/onewire/.",
+ "scenarios": [
+  {
+   "name": "block_255_bytes",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "phases": [],
+    "weights": [
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     4,
+     4,
+     1,
+     0,
+     0,
+     0
+    ],
+    "p_write": 0.5,
+    "init_writes": [
+     [
+      8,
+      0
+     ],
+     [
+      12,
+      65280
+     ],
+     [
+      24,
+      57
+     ],
+     [
+      36,
+      255
+     ],
+     [
+      4,
+      105
+     ],
+     [
+      28,
+      165
+     ],
+     [
+      28,
+      90
+     ],
+     [
+      28,
+      255
+     ],
+     [
+      28,
+      0
+     ],
+     [
+      0,
+      6
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 80000,
+     "inputs": {
+      "ow_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 80000,
+   "runs": 1
+  },
+  {
+   "name": "div255_read_slot",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "phases": [],
+    "weights": [
+     1,
+     0,
+     0,
+     0,
+     4,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "p_write": 0.0,
+    "init_writes": [
+     [
+      8,
+      65535
+     ],
+     [
+      24,
+      15
+     ],
+     [
+      4,
+      180
+     ],
+     [
+      0,
+      258
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 18400,
+     "inputs": {
+      "ow_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 18400,
+   "runs": 1
+  }
+ ]
+}

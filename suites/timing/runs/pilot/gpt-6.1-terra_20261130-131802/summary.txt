@@ -1,0 +1,12 @@
+model gpt-6.1-terra (max 20 tool calls, effort medium, timing-agent-v3)
+pass 1/1 = 100% of scored episodes
+by tier: easy 1/1
+by design: gen_r2_opus 1/1
+by injected break (tasks built from the same break are correlated): spi_a/b1 1/1
+failed at: 
+cost $0.37 accounted over all 1 attempts (prices $2.0/$10.0 per 1M, cached input at full price); 0.375 per task
+tokens 177693 in (163937 cached), 1919 out per task; 18.0 steps; 1.4 min per episode
+tools: replace 6, run_flow 4, read_file 4, check_behavior 3, submit 1
+
+task                           tier    score failed at                 median  target   cost steps
+tm_spi_easy_3c75a93f           easy        1 None                       73.13   63.62  0.375 18

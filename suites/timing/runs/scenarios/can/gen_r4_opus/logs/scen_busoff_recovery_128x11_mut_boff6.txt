@@ -1,0 +1,6 @@
+candidate: suites/timing/runs/scenarios/can/gen_r4_opus/mutants/mut_boff6.v
+golden: designs/gen_r4_opus/gen_can.v
+config: suites/timing/runs/scenarios/can/gen_r4_opus/cfg_busoff_recovery_128x11
+wall_seconds: 7
+run 0 cycle 3535: output PRDATA = 0x0, expected 0x100; inputs {'PRESETn': 1, 'can_rx_i': 1, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 0, 'PADDR': 16, 'PWDATA': 135}
+{"status": "fail", "passed": [], "failed": ["default:diff_run_0"]}

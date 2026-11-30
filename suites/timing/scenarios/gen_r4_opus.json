@@ -1,0 +1,123 @@
+{
+ "design": "gen_r4_opus",
+ "note": "Directed long-horizon scenario (hidden). Overrides diff.json keys for one extra RTL check: no random resets, all writes are init writes, then reads only, can_rx_i held recessive. prescaler_brp63: both channels at BRP = 63 (64-cycle quantum, 320-cycle bit); channel 0 integrates (RECOV.RUN counts each sample point) and sends a 1-byte frame that channel 1 receives (RXI raises IRQ at cycle 20373). The normal random runs never apply BRP >= 32 (a 5-bit prescaler passes them). Bus-off recovery is not listed: the normal random runs already reach RECOV.RUNS >= 112 (run 3), so narrowed RUNS counters fail them.",
+ "scenarios": [
+  {
+   "name": "prescaler_brp63",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "weights": [
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      12,
+      4159
+     ],
+     [
+      268,
+      4159
+     ],
+     [
+      48,
+      76283904
+     ],
+     [
+      52,
+      1
+     ],
+     [
+      56,
+      165
+     ],
+     [
+      300,
+      4294967295
+     ],
+     [
+      36,
+      2
+     ],
+     [
+      292,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      256,
+      0
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   },
+   "phases": [
+    {
+     "cycles": 23000,
+     "inputs": {
+      "can_rx_i": {
+       "kind": "const",
+       "value": 1
+      }
+     }
+    }
+   ],
+   "cycles": 23000,
+   "runs": 1
+  }
+ ]
+}

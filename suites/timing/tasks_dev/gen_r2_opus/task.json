@@ -1,0 +1,35 @@
+{
+ "task_id": "dev_gen_r2_opus",
+ "design": "gen_r2_opus",
+ "top": "gen_spiflash",
+ "files": [
+  "gen_spiflash.v"
+ ],
+ "pnr": {
+  "constraint_mhz": 100,
+  "seeds": [
+   9001,
+   9002,
+   9003,
+   9004,
+   9005
+  ],
+  "jobs": 5
+ },
+ "score": {
+  "target_mhz": 58.0,
+  "margin": 0.1
+ },
+ "lut_floor_pct": 80,
+ "function": {
+  "salt": "dev-a16ec52e570f6b89",
+  "runs_factor": 1,
+  "gls": true,
+  "max_waits": 0
+ },
+ "timeouts": {
+  "synth": 600,
+  "pnr": 600,
+  "sim": 1800
+ }
+}

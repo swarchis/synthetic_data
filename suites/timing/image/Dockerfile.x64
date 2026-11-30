@@ -1,0 +1,16 @@
+# rtl-env-eda-x64: the same OSS CAD Suite build (2026-10-21) for linux-x64, on ubuntu:24.04 amd64, for
+# reference numbers. Only the flow tools (yosys, nextpnr-ice40, the suite's own python3 for flow.py); no
+# simulator. Built offline from the vendored tarball:
+#   docker build --network none --platform linux/amd64 -f Dockerfile.x64 -t rtl-env-eda-x64 .
+FROM --platform=linux/amd64 ubuntu:24.04
+ARG OSS_SHA256_X64=dde9f1700dece195a98a9b15845a4f4043b2aab1dacf9be498bbad0c3be1f247
+COPY vendor/oss-cad-suite-linux-x64-20261021.tgz /tmp/oss.tgz
+RUN set -e; echo "$OSS_SHA256_X64  /tmp/oss.tgz" | sha256sum -c -; tar -xzf /tmp/oss.tgz -C /opt; rm /tmp/oss.tgz; \
+    mkdir -p /opt/eda/bin; for t in yosys yosys-abc nextpnr-ice40; do \
+      printf '#!/bin/sh\nexec /opt/oss-cad-suite/bin/%s "$@"\n' "$t" > /opt/eda/bin/$t; chmod +x /opt/eda/bin/$t; done; \
+    printf '#!/bin/sh\nexec /opt/oss-cad-suite/bin/tabbypy3 "$@"\n' > /opt/eda/bin/python3; chmod +x /opt/eda/bin/python3; \
+    { echo "image rtl-env-eda-x64"; echo "oss-cad-suite 2026-10-21 linux-x64 $OSS_SHA256_X64"; \
+      echo "yosys: $(/opt/eda/bin/yosys -V)"; echo "nextpnr-ice40: $(/opt/eda/bin/nextpnr-ice40 --version 2>&1 | head -1)"; \
+      echo "python: $(/opt/eda/bin/python3 --version)"; } > /opt/tool_versions.txt; cat /opt/tool_versions.txt
+ENV PATH=/opt/eda/bin:$PATH
+WORKDIR /work

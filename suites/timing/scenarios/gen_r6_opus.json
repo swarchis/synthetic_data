@@ -1,0 +1,148 @@
+{
+ "design": "gen_r6_opus",
+ "note": "Directed long-horizon scenarios (hidden). Each is one run with no resets and no writes after the init writes; the random traffic is reads of FLAGS, TBASE, LIVE or WKCNT only (no read side effects). subsec_sdiv_7fff: DIVIDE = TDIV 0, ADIV 0, SDIV 0x7FFF, so SS is loaded with 0x7FFF when init mode ends and counts 32,768 apre edges (one per cycle) to the first spre edge: spre_o first 1 at cycle 32,789, then the reload to 0x7FFF shows on LIVE reads. wakeup_17bit_expiry: DIVIDE = 0 (one spre edge per cycle), WKCFG WKSEL 7, WKRL 0xFFFF, MODE WKE and WKIE, so WKCNT starts at 0x1FFFF and expires after 131,072 spre edges: wkup_o and IRQ first 1 at cycle 131,095, then the reload to 0x1FFFF shows on WKCNT reads. A golden copy that clamps the reload after a full count to 13 bits (SS reload SDIV[12:0]; WKCNT reload R[12:0]) passes the normal diff.json and fails these at cycles 32,790 and 131,097. Narrowing either decrementer to 13 bits is already caught by the normal diff.json.",
+ "scenarios": [
+  {
+   "name": "subsec_sdiv_7fff",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "weights": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     4,
+     0
+    ],
+    "init_writes": [
+     [
+      8,
+      150
+     ],
+     [
+      8,
+      43
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      12,
+      2147418112
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "cycles": 34000,
+   "runs": 1
+  },
+  {
+   "name": "wakeup_17bit_expiry",
+   "reset": {
+    "random_rate": 0.0
+   },
+   "apb": {
+    "phases": [],
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "weights": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     1,
+     0
+    ],
+    "init_writes": [
+     [
+      8,
+      150
+     ],
+     [
+      8,
+      43
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      48,
+      4294901872
+     ],
+     [
+      0,
+      768
+     ]
+    ]
+   },
+   "cycles": 131500,
+   "runs": 1
+  }
+ ]
+}

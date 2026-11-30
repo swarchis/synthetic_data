@@ -14,12 +14,14 @@ are taken from the IceStorm chip database in a fixed order, so the file is the s
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "scripts"))
+# The repo's scripts/ (for grade.interface): $RTL_ENV_SCRIPTS inside the grading container, else this repo's.
+SCRIPTS = Path(os.environ.get("RTL_ENV_SCRIPTS") or Path(__file__).resolve().parents[3] / "scripts")
+sys.path.insert(0, str(SCRIPTS))
 from grade import interface  # noqa: E402
 
 PACKAGE = "ct256"

@@ -229,6 +229,66 @@ class ApbDriver:
         return set(self.names.values())
 
 
+class ApbWaitDriver(ApbDriver):
+    """ApbDriver for a candidate that may add wait states (diff.json "apb": {"max_waits": N}, N > 0); used by
+    diff_test.py only in that mode, so ApbDriver's behavior is unchanged everywhere else.
+
+    step(ready) holds the access phase (same PSEL, PENABLE, PADDR, PWRITE, PWDATA) while `ready`, the
+    candidate's PREADY sampled in the previous cycle, is not 1 (X counts as not ready). On each completion it
+    checks that an address and direction (PADDR, PWRITE) waits the same number of cycles as its first
+    completed access since the last reset; a violation, or more than N waits, is left in `error` for the
+    harness to report. idle() is the bus during reset: PSEL = PENABLE = 0, and no transfer starts. After each
+    reset, every listed address is read once ("read_after_reset", default true) before the init writes, so
+    reset values are visible on PRDATA. The caller gives this driver its own random generator, so its
+    transfer sequence does not depend on the candidate's waits."""
+
+    def __init__(self, rule, rng):
+        super().__init__(rule, rng)
+        self.max_waits = rule["max_waits"]
+        self.read_after_reset = rule.get("read_after_reset", True)
+        self.waits, self.out, self.error = 0, None, None
+        self.wait_count = {}             # (PADDR, PWRITE) -> waits of its first completed access since reset
+        self.completed, self.total_waits = 0, 0
+        self.pending_reads = []
+
+    def _new_transfer(self):
+        if self.pending_reads:
+            a = self.pending_reads.pop(0)
+            return {"PWRITE": 0, "PADDR": a & 0xFFFFFFFF, "PWDATA": 0}
+        return super()._new_transfer()
+
+    def step(self, ready=None):
+        if self.phase == "access":
+            if ready != 1:
+                self.waits += 1
+                self.total_waits += 1
+                if self.waits > self.max_waits:     # (value, expected, explanation) for the harness's message
+                    self.error = ("0x0", "0x1", f"not complete after {self.max_waits} wait states (APB "
+                                  f"{'write' if self.cur['PWRITE'] else 'read'} of {hex(self.cur['PADDR'])})")
+                return self.out
+            key = (self.cur["PADDR"], self.cur["PWRITE"])
+            first = self.wait_count.setdefault(key, self.waits)
+            if first != self.waits:
+                self.error = (f"1 after {self.waits} wait states", f"after {first} as before",
+                              f"an address and direction must always wait the same (APB "
+                              f"{'write' if key[1] else 'read'} of {hex(key[0])})")
+            self.completed += 1
+        self.waits = 0
+        self.out = super().step()
+        return self.out
+
+    def idle(self):
+        n = self.names
+        self.phase, self.waits = "idle", 0
+        self.out = {n["PSEL"]: 0, n["PENABLE"]: 0, n["PWRITE"]: 0, n["PADDR"]: 0, n["PWDATA"]: 0}
+        return self.out
+
+    def reset(self):
+        super().reset()
+        self.waits, self.wait_count = 0, {}
+        self.pending_reads = list(self.addrs) if self.read_after_reset else []
+
+
 class WishboneDriver:
     """Classic Wishbone single transfers for a slave with a registered ACK (ACK one clock
     after CYC & STB, and the write taking effect on the edge where ACK is high): each
