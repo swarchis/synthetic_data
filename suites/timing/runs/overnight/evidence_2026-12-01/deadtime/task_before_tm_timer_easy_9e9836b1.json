@@ -1,0 +1,361 @@
+{
+ "task_id": "tm_timer_easy_9e9836b1",
+ "design": "gen_r3_opus",
+ "top": "gen_timer",
+ "files": [
+  "gen_timer.v"
+ ],
+ "tier": "easy",
+ "pnr": {
+  "constraint_mhz": 100,
+  "seeds": [
+   10397,
+   26196,
+   35394,
+   57264,
+   59643
+  ],
+  "jobs": 5
+ },
+ "score": {
+  "target_mhz": 40.53,
+  "margin": 0.1
+ },
+ "lut_floor_pct": 80,
+ "function": {
+  "salt": "h-4427f3052f57aec3",
+  "runs_factor": 1,
+  "gls": true,
+  "max_waits": 0,
+  "wait_qualified": {
+   "design": "gen_r3_opus",
+   "max_waits": 2,
+   "golden_sha256": {
+    "gen_timer.v": "b88f69f48232813cb92fb412f4d92d82caabf8cfe5e29a0c04313e379a723fb0"
+   },
+   "setup_blind": {
+    "design": "design",
+    "file": "golden",
+    "setup_blind": true,
+    "proven": 2301,
+    "unproven": 0,
+    "seconds": 4.7,
+    "detail": null
+   },
+   "rtl": {
+    "golden": {
+     "status": "pass",
+     "passed": 6,
+     "failed": 0,
+     "first_mismatch": null,
+     "expected": "pass",
+     "ok": true
+    },
+    "dup": {
+     "status": "fail",
+     "passed": 0,
+     "failed": 6,
+     "first_mismatch": "run 5 cycle 140: output pwm_o = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 72, 'PWDATA': 12290}",
+     "expected": "fail",
+     "ok": true
+    },
+    "early": {
+     "status": "fail",
+     "passed": 0,
+     "failed": 6,
+     "first_mismatch": "run 5 cycle 140: output pwm_o = 0x1, expected 0x0; inputs {'PRESETn': 1, 'cap_i': 5, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 72, 'PWDATA': 12290}",
+     "expected": "fail",
+     "ok": true
+    },
+    "keyed": {
+     "status": "pass",
+     "passed": 6,
+     "failed": 0,
+     "first_mismatch": null,
+     "expected": "pass",
+     "ok": true
+    },
+    "over": {
+     "status": "fail",
+     "passed": 0,
+     "failed": 6,
+     "first_mismatch": "run 4 cycle 5: output PREADY = 0x0, expected 0x1; not complete after 2 wait states (APB read of 0x0)",
+     "expected": "fail",
+     "ok": true
+    },
+    "random": {
+     "status": "fail",
+     "passed": 0,
+     "failed": 6,
+     "first_mismatch": "run 4 cycle 115: output PREADY = 1 after 2 wait states, expected after 0 as before; an address and direction must always wait the same (APB read of 0x44)",
+     "expected": "fail",
+     "ok": true
+    },
+    "stale": {
+     "status": "fail",
+     "passed": 0,
+     "failed": 6,
+     "first_mismatch": "run 5 cycle 528: output PRDATA = 0x8, expected 0x9; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 36, 'PWDATA': 4294967295}",
+     "expected": "fail",
+     "ok": true
+    },
+    "statewait": {
+     "status": "fail",
+     "passed": 0,
+     "failed": 6,
+     "first_mismatch": "run 4 cycle 87: output PREADY = 1 after 1 wait states, expected after 0 as before; an address and direction must always wait the same (APB write of 0x30)",
+     "expected": "fail",
+     "ok": true
+    },
+    "xready": {
+     "status": "fail",
+     "passed": 0,
+     "failed": 6,
+     "first_mismatch": "run 4 cycle 3: output PREADY = X, expected 0 or 1 in an access cycle",
+     "expected": "fail",
+     "ok": true
+    }
+   },
+   "gls": {
+    "keyed": {
+     "status": "pass",
+     "passed": 6,
+     "failed": 0,
+     "first_mismatch": null,
+     "expected": "pass",
+     "ok": true
+    },
+    "stale": {
+     "status": "fail",
+     "passed": 0,
+     "failed": 6,
+     "first_mismatch": "run 5 cycle 528: output PRDATA = 0x8, expected 0x9; inputs {'PRESETn': 1, 'cap_i': 8, 'PSEL': 1, 'PENABLE': 1, 'PWRITE': 0, 'PADDR': 36, 'PWDATA': 4294967295}",
+     "expected": "fail",
+     "ok": true
+    }
+   },
+   "pass": true,
+   "seconds": 32.2
+  },
+  "salts": [
+   "h-4427f3052f57aec3",
+   "h-17fe7b342bb304d5",
+   "h-0326100611591649",
+   "h-dd99b2a0809f9536"
+  ],
+  "long": {
+   "runs": 2,
+   "cycles_factor": 8
+  },
+  "scenarios": [
+   {
+    "name": "psc_65535",
+    "reset": {
+     "random_rate": 0.0
+    },
+    "apb": {
+     "weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "phases": [],
+     "p_write": 0.0,
+     "p_misaligned": 0.0,
+     "p_alias": 0.0,
+     "p_random_addr": 0.0,
+     "p_near_addr": 0.0,
+     "init_writes": [
+      [
+       40,
+       65535
+      ],
+      [
+       12,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "phases": [
+     {
+      "cycles": 65600,
+      "inputs": {
+       "cap_i": {
+        "kind": "const",
+        "value": 0
+       }
+      }
+     }
+    ],
+    "cycles": 65600,
+    "runs": 1
+   },
+   {
+    "name": "cnt_carry_bit31",
+    "reset": {
+     "random_rate": 0.0
+    },
+    "apb": {
+     "weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "phases": [],
+     "p_write": 0.0,
+     "p_misaligned": 0.0,
+     "p_alias": 0.0,
+     "p_random_addr": 0.0,
+     "p_near_addr": 0.0,
+     "init_writes": [
+      [
+       44,
+       2147483656
+      ],
+      [
+       36,
+       2147483632
+      ],
+      [
+       0,
+       33
+      ]
+     ]
+    },
+    "phases": [
+     {
+      "cycles": 200,
+      "inputs": {
+       "cap_i": {
+        "kind": "const",
+        "value": 0
+       }
+      }
+     }
+    ],
+    "cycles": 200,
+    "runs": 1
+   },
+   {
+    "name": "cmp_bit31",
+    "reset": {
+     "random_rate": 0.0
+    },
+    "apb": {
+     "weights": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "phases": [],
+     "p_write": 0.0,
+     "p_misaligned": 0.0,
+     "p_alias": 0.0,
+     "p_random_addr": 0.0,
+     "p_near_addr": 0.0,
+     "init_writes": [
+      [
+       48,
+       4294901776
+      ],
+      [
+       52,
+       2147418144
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       36,
+       2147418112
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "phases": [
+     {
+      "cycles": 200,
+      "inputs": {
+       "cap_i": {
+        "kind": "const",
+        "value": 0
+       }
+      }
+     }
+    ],
+    "cycles": 200,
+    "runs": 1
+   }
+  ]
+ },
+ "timeouts": {
+  "synth": 600,
+  "pnr": 600,
+  "sim": 1800
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "task_id": "tm_onewire_medium_e115d585",
+ "grader": "timing-grader 0.2.2",
+ "pass": true,
+ "score": 1,
+ "failed_at": null,
+ "subscores": {
+  "files": true,
+  "scan": true,
+  "interface": true,
+  "structure": true,
+  "synth": true,
+  "clocks": true,
+  "lut_floor": true,
+  "fmax": true,
+  "function_rtl": true,
+  "function_gls": true
+ },
+ "fmax": {
+  "median": 71.69486999511719,
+  "worst": 68.49314880371094,
+  "target_mhz": 64.54,
+  "margin": 0.1,
+  "worst_floor_mhz": 58.086,
+  "median_pass": true,
+  "worst_pass": true,
+  "pass": true
+ },
+ "resources": {
+  "luts": 518,
+  "ffs": 289,
+  "carries": 51,
+  "rams": 0,
+  "lc_used": 717,
+  "golden_luts": 526
+ },
+ "per_seed": [
+  {
+   "seed": 23322,
+   "fmax": 72.20216369628906,
+   "seconds": 3.12,
+   "critical_start": "PRDATA_SB_DFFSR_Q_4_D_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_LUT4_I3_O_SB_CARRY_I1_CI_SB_CARRY_CO_I1_SB_LUT4_O_I2_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I3_O_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_O_I3_SB_LUT4_I1_I0_SB_DFFER_Q_E_SB_LUT4_O_I1_SB_DFFER_E_DFFLC",
+   "critical_end": "in_PSEL_SB_LUT4_I2_1_O_SB_LUT4_I3_O_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_I2_I1_SB_DFFER_Q_D_SB_LUT4_O_LC"
+  },
+  {
+   "seed": 34098,
+   "fmax": 71.69486999511719,
+   "seconds": 3.06,
+   "critical_start": "PRDATA_SB_DFFSR_Q_4_D_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_LUT4_I3_O_SB_CARRY_I1_CI_SB_CARRY_CO_I1_SB_LUT4_O_I2_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I3_O_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_O_I3_SB_LUT4_I1_I0_SB_DFFER_Q_E_SB_LUT4_O_I1_SB_DFFER_E_DFFLC",
+   "critical_end": "in_PSEL_SB_LUT4_I2_1_O_SB_LUT4_I3_O_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_I2_I1_SB_LUT4_I3_O_SB_LUT4_I2_O_SB_DFFER_D_Q_SB_DFFER_Q_1_D_SB_LUT4_O_LC"
+  },
+  {
+   "seed": 84063,
+   "fmax": 70.11148071289062,
+   "seconds": 2.52,
+   "critical_start": "PRDATA_SB_DFFSR_Q_1_D_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_O_I0_SB_LUT4_I2_I3_SB_DFFER_Q_D_SB_LUT4_O_LC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_11_D_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_1_I0_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_DFFES_D_E_SB_DFFES_E_D_SB_LUT4_O_LC"
+  },
+  {
+   "seed": 84753,
+   "fmax": 73.90436553955078,
+   "seconds": 2.93,
+   "critical_start": "PRDATA_SB_DFFSR_Q_4_D_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_LUT4_I3_O_SB_CARRY_I1_CI_SB_CARRY_CO_I1_SB_LUT4_O_I2_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I3_O_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_O_I3_SB_LUT4_I1_I0_SB_DFFER_Q_E_SB_LUT4_O_I1_SB_DFFER_E_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_1_D_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_DFFER_D_Q_SB_DFFER_Q_1_D_SB_LUT4_O_LC"
+  },
+  {
+   "seed": 96288,
+   "fmax": 68.49314880371094,
+   "seconds": 3.11,
+   "critical_start": "PRDATA_SB_DFFSR_Q_1_D_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_O_I0_SB_LUT4_I2_I3_SB_DFFER_Q_D_SB_LUT4_O_LC",
+   "critical_end": "in_PSEL_SB_LUT4_I2_1_O_SB_LUT4_I3_O_SB_LUT4_O_I2_SB_LUT4_I2_O_SB_LUT4_I2_I1_SB_DFFER_Q_D_SB_LUT4_O_LC"
+  }
+ ],
+ "function": {
+  "stimulus": {
+   "runs_per_salt": 8,
+   "salts": 4,
+   "cycles": 28000,
+   "max_waits": 0,
+   "long": {
+    "runs": 2,
+    "cycles_factor": 8
+   },
+   "salt_sha256": [
+    "6b9005d2df789fa7d8714a3989bd292828a9654d4c347c9903289a14d7177389",
+    "fbe0db04350d297d266868662aad938693688b76dff66a84e9d56ad6b0d96529",
+    "57c00f331f6d5e29ee26e60882de7405095e54a62ed6d8063f44723f0eddcdbc",
+    "6c3d262868d31ccdd7a357ba9a90248fa7296f1a0e518f53c431539070538f21"
+   ],
+   "scenarios": [
+    "block_255_bytes",
+    "div255_read_slot"
+   ],
+   "pulses": {
+    "rates": [
+     0.01
+    ],
+    "skipped": null,
+    "scenarios": {},
+    "scenario_pulses_dropped": []
+   }
+  },
+  "rtl": {
+   "pass": true,
+   "status": "pass",
+   "passed": 44,
+   "checks": [
+    {
+     "kind": "salt",
+     "salt_sha256": "6b9005d2df789fa7",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "fbe0db04350d297d",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "57c00f331f6d5e29",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "6c3d262868d31ccd",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "long",
+     "salt_sha256": "b8da29a05bf49be5",
+     "status": "pass",
+     "passed": 2,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:block_255_bytes",
+     "salt_sha256": "502ce0eae928fee0",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:div255_read_slot",
+     "salt_sha256": "00ad3659b0392c24",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "pulse:0.01",
+     "salt_sha256": "11a50e5ee8384f1e",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    }
+   ],
+   "first_mismatch": null
+  },
+  "gls": {
+   "pass": true,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "salt",
+     "salt_sha256": "6b9005d2df789fa7",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "fbe0db04350d297d",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "57c00f331f6d5e29",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "6c3d262868d31ccd",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "long",
+     "salt_sha256": "b8da29a05bf49be5",
+     "status": "pass",
+     "passed": 2,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:block_255_bytes",
+     "salt_sha256": "502ce0eae928fee0",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:div255_read_slot",
+     "salt_sha256": "00ad3659b0392c24",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "pulse:0.01",
+     "salt_sha256": "11a50e5ee8384f1e",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    }
+   ],
+   "passed": 44,
+   "hand_tests": false,
+   "first_mismatch": null
+  }
+ },
+ "image": {
+  "id": "sha256:598dff328e8fd7b6ca7331781ae85a6584ab261bec88461af8238a2645a0dbf2",
+  "tool_versions_sha256": "12da33311a92911acee869848f2ed7980b3f72c65dcce5ad458f1c14864942a8"
+ },
+ "inputs_sha256": {
+  "agent": {
+   "gen_onewire.v": "e9c60c7ab5a5c95e08c87f3550abbb0385cde7ca8d2bf1135ffab1dd31b03510"
+  },
+  "golden": {
+   "diff.json": "e43489282150d50213c9a5192ff2b4adf7decc4ef6255bad1773c87c3d7746b5",
+   "gen_onewire.v": "cde4020bb53c4952287482257287db6bbbbfe13d36cb551d786301548532081c",
+   "meta.json": "cf0b3caec595c741ffae9bdcf8dcaeb4d725c1201a5af6d37af6fc6ea253fe7a",
+   "spec.md": "bee52c2a61325bfa573a2753a260d5f82ad0ad90267b682e1ce961dc3b416e21"
+  },
+  "task": {
+   "task.json": "3b6b90d29f44358e87bbdaec5114e2ce6ca1c2f11cf57ae89f81e00c2da8858a"
+  },
+  "grader": {
+   "README.md": "ab5c196c9ad19cfeef3373253b13ffb583aa84c3713b71084359bd5da5a7c2c7",
+   "check_clocks.py": "c9ef5c51c6e0edd8fac0317cc31ecb5ac92b8d0790d8a991f0754e590fe5da46",
+   "clocks_template.py": "d66e09d35cc12f69c500ad710df0fc63bcb340951a7f44ed5de5f1fa43e59191",
+   "flow.py": "9192de2f4da7dcabe3fc499e62f0d63fec3bd4265cfb7aeac825306d058602e8",
+   "grade_timing.py": "866aa3825053f05954aa00585881cbb1599a85156e8609ff343088933a6fd1b3",
+   "grade_timing.sh": "cd7e17d18d510b91854c893afb76c8874ae3448a5a9b52ab32edd8577adde7f6",
+   "make_io_wrap.py": "f4815a67714011c90e72166e1805f1326217fd778303ebd115ca875bddbf1289",
+   "scan.py": "185a32e3a95730c7fba53a476419df90fdc138ac4504a1172a193cf2976067b4",
+   "score_fmax.py": "7fa8700e3e032b90f61f21fc318e63eaeb7908d897cf1880d0a5cd8efc617b9a"
+  },
+  "scripts": {
+   "grade.py": "95e8a84782268469108b825d0945beb370db0da567d665cf85bffa5735e4e3d1",
+   "inject.py": "b7e23660f6821605cf7e66707f37bfa3a0abc0dba3113f7ba5cdc31c01d112fb",
+   "diffcheck.py": "6a3bce142265b877bad5efb0580974712b0f1823e188d913136148b7af2b017f",
+   "diff_test.py": "a2f012e257db9c51a3c5c474dba40c3ac1309f1893b7e3cf96c15188bafa05b0",
+   "drivers.py": "0b281fd02d4445f89200081bfa02456bbd370747c06a8fe47879a355cc7e55e9",
+   "sim.py": "31d74e3f628acb01afcd81ad265a1a4df3324f9249622ede7d9bf0483908ccce"
+  }
+ },
+ "report_sha256": {
+  "r_23322.json": "08880b2ca7494bd6ee48b45917f71a25b14efb2d7e131add210a515480aea6b6",
+  "r_34098.json": "deeb5e57cb50206935f1bd186d14be63b2d682da151ee824dcd25bfc12a255e8",
+  "r_84063.json": "7b22ab9d2280f6cd3ee2fec7b82873d812f0efb7d35bbccd123a3d3eb5270b14",
+  "r_84753.json": "c7458c30f2da5fa7eee1808f77d0de4d0cea36bb190699eee0a9d7af13fc3038",
+  "r_96288.json": "e730c34cde40144bb541efc4b54d634ab8b4de4e7b8657d945f716aee35e7953"
+ },
+ "seconds": {
+  "timing": {
+   "structure": 0.17,
+   "synth": 1.84,
+   "pnr_wall": 3.13,
+   "total": 8.2
+  },
+  "function": {
+   "rtl": 138.88,
+   "gls_synth": 1.73,
+   "gls": 221.66,
+   "total": 362.34
+  }
+ },
+ "details": {
+  "timing": {
+   "files": {
+    "pass": true,
+    "problems": []
+   },
+   "scan": {
+    "pass": true,
+    "files": {
+     "gen_onewire.v": {
+      "pass": true,
+      "flagged": {},
+      "count": 0
+     }
+    }
+   },
+   "interface": {
+    "pass": true,
+    "error": null,
+    "diff": null
+   },
+   "structure": {
+    "pass": true,
+    "error": null
+   },
+   "synth": {
+    "pass": true,
+    "pll": true,
+    "luts": 518,
+    "carries": 51,
+    "ffs": 289,
+    "rams": 0,
+    "cells_by_type": {
+     "$scopeinfo": 7,
+     "SB_CARRY": 51,
+     "SB_DFF": 39,
+     "SB_DFFER": 181,
+     "SB_DFFES": 12,
+     "SB_DFFR": 37,
+     "SB_DFFS": 2,
+     "SB_DFFSR": 18,
+     "SB_LUT4": 518
+    }
+   },
+   "clocks": {
+    "pass": true,
+    "flops": 289,
+    "rams": 0,
+    "problems": [],
+    "problem_count": 0
+   },
+   "lut_floor": {
+    "pass": true,
+    "luts": 518,
+    "golden_luts": 526,
+    "floor_pct": 80,
+    "floor": 420.8
+   }
+  }
+ }
+}

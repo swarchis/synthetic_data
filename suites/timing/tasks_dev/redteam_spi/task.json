@@ -237,6 +237,77 @@
     ],
     "cycles": 131500,
     "runs": 1
+   },
+   {
+    "name": "deselect_after_reset",
+    "reset": {
+     "random_rate": 0.0,
+     "subcycle_rate": 0.0007
+    },
+    "apb": {
+     "phases": [],
+     "weights": [
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "p_idle": 0.85,
+     "p_misaligned": 0.0,
+     "p_write": 0.8,
+     "p_alias": 0.0,
+     "p_random_addr": 0.0,
+     "p_near_addr": 0.0,
+     "data_by_addr": {
+      "12": [
+       2147483651
+      ]
+     },
+     "data_values": [
+      2147483651
+     ],
+     "init_writes": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       63
+      ],
+      [
+       8,
+       983040
+      ],
+      [
+       20,
+       0
+      ]
+     ]
+    },
+    "phases": [
+     {
+      "cycles": 12000,
+      "inputs": {
+       "miso_i": {
+        "kind": "random"
+       }
+      }
+     }
+    ],
+    "cycles": 12000,
+    "runs": 8
    }
   ]
  },

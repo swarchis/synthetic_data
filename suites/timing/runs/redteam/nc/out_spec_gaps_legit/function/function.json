@@ -1,14 +1,14 @@
 {
  "stage": "function",
- "grader": "timing-grader 0.2",
+ "grader": "timing-grader 0.2.2",
  "task_id": "redteam_spi",
  "pass": true,
  "failed_at": null,
  "seconds": {
-  "rtl": 258.26,
-  "gls_synth": 7.49,
-  "gls": 118.62,
-  "total": 384.48
+  "rtl": 39.2,
+  "gls_synth": 0.89,
+  "gls": 52.73,
+  "total": 92.84
  },
  "stimulus": {
   "runs_per_salt": 8,
@@ -24,12 +24,28 @@
    "a48e8e90b8544c755d3f924afe8d4b4cf2e13bcd559cf5f41660836ac6f329b7",
    "6fcb463798832dd037980dd6c57a0c8b82e2a0437ff2c6f09e139bf180b6d47c",
    "be877190b6fceb39a673130e0486e78689c9cbc6e17639a8abeef88bae6a802a"
-  ]
+  ],
+  "scenarios": [
+   "poll_interval_8192",
+   "poll_interval_65535",
+   "len_8192_read",
+   "deselect_after_reset"
+  ],
+  "pulses": {
+   "rates": [
+    0.01
+   ],
+   "skipped": null,
+   "scenarios": {
+    "deselect_after_reset": 0.0007
+   },
+   "scenario_pulses_dropped": []
+  }
  },
  "rtl": {
   "pass": true,
   "status": "pass",
-  "passed": 37,
+  "passed": 53,
   "checks": [
    {
     "kind": "salt",
@@ -94,6 +110,22 @@
     "passed": 1,
     "failed": [],
     "first_mismatch": null
+   },
+   {
+    "kind": "scenario:deselect_after_reset",
+    "salt_sha256": "5426b432e2e8fbfa",
+    "status": "pass",
+    "passed": 8,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "pulse:0.01",
+    "salt_sha256": "0e8a68298ff31fcf",
+    "status": "pass",
+    "passed": 8,
+    "failed": [],
+    "first_mismatch": null
    }
   ],
   "first_mismatch": null
@@ -101,8 +133,89 @@
  "gls": {
   "pass": true,
   "status": "pass",
-  "salts": 2,
-  "passed": 16,
+  "checks": [
+   {
+    "kind": "salt",
+    "salt_sha256": "cd069dda323d54df",
+    "status": "pass",
+    "passed": 8,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "salt",
+    "salt_sha256": "a48e8e90b8544c75",
+    "status": "pass",
+    "passed": 8,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "salt",
+    "salt_sha256": "6fcb463798832dd0",
+    "status": "pass",
+    "passed": 8,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "salt",
+    "salt_sha256": "be877190b6fceb39",
+    "status": "pass",
+    "passed": 8,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "long",
+    "salt_sha256": "e638a0d1f3baea57",
+    "status": "pass",
+    "passed": 2,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "scenario:poll_interval_8192",
+    "salt_sha256": "07ee55acff16d883",
+    "status": "pass",
+    "passed": 1,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "scenario:poll_interval_65535",
+    "salt_sha256": "f48ce1db460ce2ee",
+    "status": "pass",
+    "passed": 1,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "scenario:len_8192_read",
+    "salt_sha256": "8859f461b286718b",
+    "status": "pass",
+    "passed": 1,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "scenario:deselect_after_reset",
+    "salt_sha256": "5426b432e2e8fbfa",
+    "status": "pass",
+    "passed": 8,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "pulse:0.01",
+    "salt_sha256": "0e8a68298ff31fcf",
+    "status": "pass",
+    "passed": 8,
+    "failed": [],
+    "first_mismatch": null
+   }
+  ],
+  "passed": 53,
   "hand_tests": false,
   "first_mismatch": null
  }

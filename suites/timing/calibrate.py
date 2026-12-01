@@ -35,6 +35,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 TASKS = HERE / "tasks"
+# the grader version a grading must come from to count (a grading made by an older grader is stale)
+GRADER_VERSION = __import__("re").search(r'^VERSION = "([^"]+)"', (HERE / "grader" / "grade_timing.py").read_text(),
+                                         __import__("re").M).group(1)
 CAL = HERE / "runs" / "calibration"
 
 
@@ -193,6 +196,8 @@ def check_result(g, task_dir, submitted):
     """Why a grader result does not belong to the current task and submission ("" if it does)."""
     task = json.loads((task_dir / "hidden" / "task.json").read_text())
     ins = g.get("inputs_sha256") or {}
+    if g.get("grader") != GRADER_VERSION:
+        return f"graded with {g.get('grader')}, not {GRADER_VERSION}"
     if (ins.get("task") or {}).get("task.json") != sha256(task_dir / "hidden" / "task.json"):
         return "graded with another task.json"
     if (ins.get("agent") or {}).get(task["files"][0]) != hashlib.sha256(submitted.encode()).hexdigest():
@@ -219,8 +224,11 @@ def cmd_gradetime(jobs):
             (TASKS / r["task_id"] / "hidden" / "calibration.json").write_text(json.dumps(r, indent=1) + "\n")
             (TASKS / "calibration.json").write_text(json.dumps(rows, indent=1) + "\n")
 
+    def current(grading):              # graded by this grader version (a failed or older grading is redone)
+        return bool(grading) and all((v or {}).get("grader") == GRADER_VERSION for v in grading.values())
+
     def run(r):
-        if not r["keep"] or (r.get("grading") and not FORCE):
+        if not r["keep"] or (current(r.get("grading")) and not FORCE):
             return r
         dropped = json.loads((TASKS / "dropped.json").read_text()) if (TASKS / "dropped.json").exists() else {}
         if r["task_id"] in dropped:        # dropped while this run was going (an audit): not graded
@@ -228,6 +236,8 @@ def cmd_gradetime(jobs):
         try:
             t = TASKS / r["task_id"]
             task = json.loads((t / "hidden" / "task.json").read_text())
+            r["grading"] = None             # a grading that fails below must not leave the old verdict in place:
+            save(r)                         # cleared on disk too, or the next run would restore it from hidden/
             res = {}
             for who in ("reference", "broken"):
                 ws = Path(tempfile.mkdtemp(prefix="gt_ws_"))

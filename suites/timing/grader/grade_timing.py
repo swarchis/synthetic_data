@@ -7,24 +7,28 @@
 
 timing: whitelisted files present -> hostile-input scan against the golden (scan.py) -> interface equal to the
 golden's -> structure (Yosys check -assert before mapping:
-no combinational loop, multiple driver or used undriven net) -> Yosys synth_ice40 inside the grader's IO ring (io_wrap.v) with the PLL ban and stat JSON -> clock
+no combinational loop, multiple driver or used undriven net; no top input tied to a constant or z inside the
+design) -> Yosys synth_ice40 inside the grader's IO ring (io_wrap.v) with the PLL ban and stat JSON -> clock
 structure (check_clocks.py: every flop and RAM on the top-level clock, no PLL/global buffer/oscillator, no
 negative edge) -> LUT floor (LUT4 count >= lut_floor_pct of the golden's) -> nextpnr-ice40 on each hidden seed
 with the grader's PCF, clocks.py and fixed flags -> score from those reports only: pass if the median Fmax >=
 target and the worst seed >= (1 - margin) * target. Also records sha256 of every input it was given.
 
-function: the differential check against the golden (scripts/diffcheck.py) with the task's hidden stimulus
-salt and run count, on the candidate RTL and on a gate-level netlist of it (synth_ice40 of the DUT alone,
-written as Verilog and simulated with Yosys's iCE40 cell models). Runs in its own container, so candidate
-code never runs where the timing reports are.
+function: the differential check against the golden (scripts/diffcheck.py) with the task's hidden stimulus:
+one check per salt, long runs, the design's directed scenarios and sub-cycle reset pulse checks (the reset is
+asynchronous in every spec). Every check runs on the candidate RTL and on a gate-level netlist of it
+(synth_ice40 of the DUT alone, written as Verilog and simulated with Yosys's iCE40 cell models, default
+parameters only). Runs in its own container, so candidate code never runs where the timing reports are.
 
 task.json:
   {"task_id": str, "design": str, "top": str, "files": [whitelisted .v names],
    "pnr": {"constraint_mhz": 100, "seeds": [hidden seeds], "jobs": 5},
    "score": {"target_mhz": float, "margin": 0.10},
    "lut_floor_pct": 80, "golden_luts": int (optional; computed from the golden if absent),
-   "function": {"salt": str, "runs_factor": 1, "gls": true, "max_waits": 0},
-   "timeouts": {"synth": 600, "pnr": 600, "sim": 1800}}
+   "function": {"salts": [str], "runs_factor": 1, "gls": true, "max_waits": 0, "long": {"runs", "cycles_factor"},
+                "scenarios": [diff.json overrides], "pulses": {"rates": [p]} (optional, default PULSES)},
+   "timeouts": {"synth": 600, "pnr": 600, "sim": 1800, "function": seconds for all behavior checks together
+                (optional; default max(1800, min(6000, 4 x sim)))}}
 Every stage writes <out>/<stage>.json. A stage that fails stops the later checks of that stage only.
 """
 
@@ -43,7 +47,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SCRIPTS = Path(os.environ.get("RTL_ENV_SCRIPTS") or HERE.parents[2] / "scripts")
 CELLS_SIM = Path("/opt/oss-cad-suite/share/yosys/ice40/cells_sim.v")
-VERSION = "timing-grader 0.2.1"  # 0.2: salt union + long runs + scenarios, GLS on 2 salts, hardening; 0.2.1: pragma scan only at the start of a comment (line)
+VERSION = "timing-grader 0.2.2"  # 0.2: salt union + long runs + scenarios, GLS on 2 salts, hardening; 0.2.1: pragma scan only at the start of a comment (line); 0.2.2: sub-cycle reset pulse check, GLS on every RTL check, one time budget for the behavior checks, structure rejects a top input tied to a constant or z, wider input-drive and directive scan
+# sub-cycle reset pulses (diff_test.py subcycle_rate) per pulse check; task.json function.pulses overrides
+PULSES = {"rates": [0.01]}
 
 
 def sha256(p):
@@ -144,13 +150,23 @@ def stage_timing(task, golden, agent, out):
 
     # 3b. structure, before technology mapping (after it, LUT cells hide their paths from `check`):
     # combinational loops (nextpnr's timing analysis cuts them, which could hide real paths), multiple
-    # drivers, undriven nets that are used
+    # drivers, undriven nets that are used; and top inputs tied to a constant or z inside the design (a wire
+    # initializer, tri-state gate or submodule port driving z passes check -assert, and synthesis then removes
+    # the logic behind the input)
     script = (f"read_verilog -noautowire {' '.join('rtl/' + f for f in files)}; hierarchy -check -top {top}; "
-              "proc; flatten; opt_clean; check -assert")
+              "proc; flatten; opt_clean; check -assert; write_json structure.json")
     rc, secs, r = flow.run(["yosys", "-q", "-l", "structure.log", "-p", script], work, timeout=tmo["synth"])
     res["seconds"]["structure"] = secs
     res["structure"] = {"pass": rc == 0, "error": None if rc == 0 else (r.stdout + r.stderr)[-1500:]}
     if rc:
+        return fail("structure")
+    try:
+        ports = json.loads((work / "structure.json").read_text())["modules"][top]["ports"]
+        tied = sorted(n for n, v in ports.items() if v["direction"] == "input" and any(isinstance(b, str) for b in v["bits"]))
+    except (OSError, ValueError, KeyError) as e:
+        tied = [f"(structure.json unreadable: {type(e).__name__})"]
+    if tied:
+        res["structure"] = {"pass": False, "error": "top input tied to a constant or z inside the design: " + ", ".join(tied)}
         return fail("structure")
 
     # 4. synthesis inside the grader's IO ring (fixed relative paths: Yosys output depends on them)
@@ -269,15 +285,17 @@ def stage_function(task, golden, agent, out):
     # rare corners (red team round 2 found behavior changes that pass one salt but fail others), so the RTL
     # check is the union of several salts plus long runs (behavior that needs more cycles than one normal run).
     salts = fn.get("salts") or [fn["salt"]]
-    long_ = fn.get("long", {"runs": 2, "cycles_factor": 8})
+    long_ = fn.get("long", {"runs": 2, "cycles_factor": 8}) or {}
     base = json.loads((golden / "diff.json").read_text())
     if waits:
         base.setdefault("apb", {})["max_waits"] = waits
         base["timeout"] = max(base.get("timeout", 0), tmo["sim"]) * (waits + 2)
         tmo = {**tmo, "sim": tmo["sim"] * (waits + 2)}
 
-    def cfg_dir_for(salt, runs, cycles):
+    def cfg_dir_for(salt, runs, cycles, reset=None):
         c = {**base, "salt": salt, "runs": runs, "cycles": cycles}
+        if reset:
+            c["reset"] = {**base["reset"], **reset}
         if cycles != base.get("cycles"):
             c["timeout"] = max(base.get("timeout", 0), tmo["sim"]) * max(1, cycles // max(1, base.get("cycles", 2000)))
         d = Path(tempfile.mkdtemp(prefix="tcfg_"))
@@ -292,6 +310,7 @@ def stage_function(task, golden, agent, out):
         checks.append(("long", salts[0] + "-long", cfg_dir_for(salts[0] + "-long", long_["runs"],
                                                                base.get("cycles", 2000) * long_.get("cycles_factor", 8))))
     # directed long-horizon scenarios for this design, if any (hidden; suites/timing/scenarios/<design>.json)
+    dropped_pulses = []
     for sc in fn.get("scenarios") or []:
         d = Path(tempfile.mkdtemp(prefix="tcfg_sc_"))
         c = json.loads(json.dumps(base))
@@ -299,13 +318,48 @@ def stage_function(task, golden, agent, out):
             if k == "name":
                 continue
             c[k] = {**c.get(k, {}), **v} if isinstance(v, dict) and isinstance(c.get(k), dict) else v
+        if waits and isinstance(c.get("reset"), dict) and c["reset"].pop("subcycle_rate", None):
+            dropped_pulses.append(sc["name"])       # sub-cycle reset pulses need an APB bus without wait states
         c["salt"] = salts[0] + "-" + sc["name"]
         c["timeout"] = max(c.get("timeout", 0), tmo["sim"]) * max(1, c.get("cycles", 2000) // max(1, base.get("cycles", 2000)))
         (d / "diff.json").write_text(json.dumps(c))
         checks.append(("scenario:" + sc["name"], c["salt"], d))
+    # sub-cycle reset pulses: every spec makes PRESETn asynchronous (a register takes its reset value as soon as
+    # PRESETn falls). The other checks assert the reset for whole cycles from a falling edge, where a register
+    # reset only on a clock edge looks the same; these pulse it between two rising edges while the bus is idle.
+    pulses = fn.get("pulses", PULSES) or {}
+    why_not = ("APB wait mode" if waits else None if base.get("clock") and base.get("reset") and base.get("apb")
+               and not base.get("ahb") and not base.get("wishbone") else "needs a clock, a reset and an APB bus")
+    if pulses.get("rates") and not why_not:
+        for i, rate in enumerate(pulses["rates"]):
+            s_ = f"{salts[0]}-pulse{i}"
+            checks.append((f"pulse:{rate}", s_, cfg_dir_for(s_, runs, base.get("cycles", 2000), {"subcycle_rate": rate})))
     cfg_dir = checks[0][2]
     res["stimulus"] = {"runs_per_salt": runs, "salts": len(salts), "cycles": base.get("cycles"), "max_waits": waits,
-                       "long": long_, "salt_sha256": [hashlib.sha256(s_.encode()).hexdigest() for s_ in salts]}
+                       "long": long_, "salt_sha256": [hashlib.sha256(s_.encode()).hexdigest() for s_ in salts],
+                       "scenarios": [c[0][9:] for c in checks if c[0].startswith("scenario:")],
+                       "pulses": {"rates": pulses.get("rates") or [], "skipped": why_not if pulses.get("rates") else None,
+                                  "scenarios": {sc["name"]: (sc.get("reset") or {}).get("subcycle_rate")
+                                                for sc in fn.get("scenarios") or []
+                                                if (sc.get("reset") or {}).get("subcycle_rate")},
+                                  "scenario_pulses_dropped": dropped_pulses}}
+
+    def tmo_factor(kind):               # long runs and scenarios run more cycles than one salt check
+        return 1 if kind == "salt" or kind.startswith("pulse:") else long_.get("cycles_factor", 8)
+
+    # One wall-clock budget for all behavior checks, RTL and netlist, below the graders' outer caps (calibrate.py
+    # and grade_pilot.py stop a grading after 7200 s, run_redteam.py after 3600 s): a check gets at most its own
+    # timeout and at most what is left of the budget, so a design that hangs fails here instead of being killed
+    # from outside without a result. Legitimate gradings use a fraction of it (SPI under heavy load: 540 s).
+    budget_end = t_start + float(tmo.get("function") or max(1800, min(6000, 4 * tmo["sim"])))
+
+    def check_timeout(own):
+        return max(30, min(own, int(budget_end - time.time())))
+
+    for _, _, d in checks:              # the per-check timeouts come from check_timeout, not from diff.json
+        c = json.loads((d / "diff.json").read_text())
+        c.pop("timeout", None)
+        (d / "diff.json").write_text(json.dumps(c))
     gold_src = "".join(p.read_text() for p in golden_files(golden, files))
     cand_src = cand_source(agent, files)
 
@@ -336,7 +390,10 @@ def stage_function(task, golden, agent, out):
 
     def one(c):
         kind, salt, d = c
-        r = diff_check(cand_src, gold_src, d, timeout=tmo["sim"] * (long_.get("cycles_factor", 8) if kind != "salt" else 1))
+        r = diff_check(cand_src, gold_src, d, timeout=check_timeout(tmo["sim"] * tmo_factor(kind)))
+        return summary(kind, salt, r)
+
+    def summary(kind, salt, r):
         return {"kind": kind, "salt_sha256": hashlib.sha256(salt.encode()).hexdigest()[:16], "status": r["status"],
                 "passed": len(r["passed"]), "failed": r["failed"][:5],
                 "first_mismatch": None if r["status"] == "pass" else (first_mismatch(r["log"]) or r["log"][-800:])}
@@ -380,20 +437,28 @@ def stage_function(task, golden, agent, out):
             res["seconds"]["total"] = round(time.time() - t_start, 2)
             return write(out, "function", res)
         netlist = (work / "gls.v").read_text() + "\n" + CELLS_SIM.read_text()
-        gls_dirs = [gls_cfg_dir] + [c[2] for c in checks[1:2] if c[0] == "salt"]
+        # every RTL check also runs on the netlist (the logic that is placed, routed and timed): RTL that simulates
+        # differently from what synthesizes (x as don't-care, static function locals, uninitialized registers, ...)
+        # can hide in states only the long runs or the scenarios reach. Default parameters only (no configs.json).
+        gls_checks = []
+        for kind, salt, d in checks:
+            g = Path(tempfile.mkdtemp(prefix="tcfg_gls_"))
+            (g / "diff.json").write_text((d / "diff.json").read_text())
+            gls_checks.append((kind, salt, g))
         if gparams:
             plist = ", ".join(f"parameter {k} = {v}" for k, v in gparams.items())
             decl = ",\n".join(f"  {d} wire {w} {n}" for n, (d, w) in gports.items())
             conn = ", ".join(f".{n}({n})" for n in gports)
             netlist += (f"\nmodule {top} #({plist}) (\n{decl}\n);\n  {top}__gls u_gls ({conn});\nendmodule\n")
         t1 = time.time()
-        with ThreadPoolExecutor(len(gls_dirs)) as pool:
-            gl = list(pool.map(lambda d: diff_check(netlist, gold_src, d, timeout=tmo["sim"] * 2), gls_dirs))
+        with ThreadPoolExecutor(min(6, len(gls_checks))) as pool:
+            gl = list(pool.map(lambda c: summary(c[0], c[1], diff_check(
+                netlist, gold_src, c[2], timeout=check_timeout(tmo["sim"] * 2 * tmo_factor(c[0])))), gls_checks))
         bad = [r for r in gl if r["status"] != "pass"]
         res["seconds"]["gls"] = round(time.time() - t1, 2)
-        res["gls"] = {"pass": not bad, "status": "pass" if not bad else bad[0]["status"], "salts": len(gls_dirs),
-                      "passed": sum(len(r["passed"]) for r in gl), "hand_tests": False,
-                      "first_mismatch": None if not bad else (first_mismatch(bad[0]["log"]) or bad[0]["log"][-1200:])}
+        res["gls"] = {"pass": not bad, "status": "pass" if not bad else bad[0]["status"], "checks": gl,
+                      "passed": sum(r["passed"] for r in gl), "hand_tests": False,
+                      "first_mismatch": bad[0]["first_mismatch"] if bad else None}
         if bad:
             res["failed_at"] = "gls"
             res["seconds"]["total"] = round(time.time() - t_start, 2)

@@ -1,0 +1,350 @@
+{
+ "task_id": "tm_uart_easy_3c1f1bcd",
+ "grader": "timing-grader 0.2.2",
+ "pass": true,
+ "score": 1,
+ "failed_at": null,
+ "subscores": {
+  "files": true,
+  "scan": true,
+  "interface": true,
+  "structure": true,
+  "synth": true,
+  "clocks": true,
+  "lut_floor": true,
+  "fmax": true,
+  "function_rtl": true,
+  "function_gls": true
+ },
+ "fmax": {
+  "median": 76.20789337158203,
+  "worst": 70.6663818359375,
+  "target_mhz": 54.46,
+  "margin": 0.1,
+  "worst_floor_mhz": 49.014,
+  "median_pass": true,
+  "worst_pass": true,
+  "pass": true
+ },
+ "resources": {
+  "luts": 1569,
+  "ffs": 575,
+  "carries": 132,
+  "rams": 0,
+  "lc_used": 1765,
+  "golden_luts": 1565
+ },
+ "per_seed": [
+  {
+   "seed": 20039,
+   "fmax": 71.40817260742188,
+   "seconds": 4.72,
+   "critical_start": "PRDATA_SB_DFFSR_Q_7_D_SB_LUT4_O_I2_SB_LUT4_O_I1_SB_DFFER_Q_D_SB_LUT4_O_I3_SB_LUT4_I3_1_O_SB_DFFER_E_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_3_D_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_DFFER_D_E_SB_DFFER_E_Q_SB_DFFER_Q_D_SB_LUT4_I3_O_SB_LUT4_I2_O_SB_LUT4_I3_1_O_SB_CARRY_I1_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_LUT4_I3_1_O_SB_DFFER_E_DFFLC"
+  },
+  {
+   "seed": 29522,
+   "fmax": 79.38397979736328,
+   "seconds": 4.54,
+   "critical_start": "PRDATA_SB_DFFSR_Q_7_D_SB_LUT4_O_I2_SB_LUT4_O_I1_SB_DFFER_Q_D_SB_LUT4_O_I3_SB_LUT4_I3_1_O_SB_DFFER_E_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_3_D_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_DFFER_D_E_SB_DFFER_E_Q_SB_DFFER_Q_D_SB_LUT4_I3_O_SB_LUT4_I2_O_SB_LUT4_I3_1_O_SB_CARRY_I1_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_LUT4_I3_1_O_SB_DFFER_E_DFFLC"
+  },
+  {
+   "seed": 46077,
+   "fmax": 70.6663818359375,
+   "seconds": 4.43,
+   "critical_start": "PRDATA_SB_DFFSR_Q_3_D_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_DFFER_D_E_SB_DFFER_E_Q_SB_DFFER_Q_D_SB_DFFER_Q_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_3_D_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_I0_SB_DFFER_D_E_SB_DFFER_E_Q_SB_DFFER_Q_D_SB_LUT4_I3_O_SB_LUT4_I2_O_SB_LUT4_I3_1_O_SB_CARRY_I1_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_CARRY_CI_CO_SB_LUT4_I3_1_O_SB_DFFER_E_DFFLC"
+  },
+  {
+   "seed": 49713,
+   "fmax": 76.5755386352539,
+   "seconds": 4.74,
+   "critical_start": "in_PSEL_SB_LUT4_I3_1_O_SB_LUT4_O_I2_SB_LUT4_I2_1_I3_SB_LUT4_I3_I2_SB_LUT4_I2_1_O_SB_LUT4_I3_O_SB_DFFER_E_3_Q_SB_DFFER_Q_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O_2_I3_SB_LUT4_O_I0_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_I2_O_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_DFFER_E_Q_SB_DFFER_Q_1_DFFLC"
+  },
+  {
+   "seed": 87136,
+   "fmax": 76.20789337158203,
+   "seconds": 4.89,
+   "critical_start": "in_PADDR_SB_DFF_Q_5_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O_2_I3_SB_LUT4_O_I0_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_LUT4_I2_O_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_DFFER_E_Q_SB_DFFER_Q_1_DFFLC"
+  }
+ ],
+ "function": {
+  "stimulus": {
+   "runs_per_salt": 8,
+   "salts": 4,
+   "cycles": 16000,
+   "max_waits": 0,
+   "long": {
+    "runs": 2,
+    "cycles_factor": 8
+   },
+   "salt_sha256": [
+    "b26738211c9082081c14c7bf804206712c70f40efc4117d70404317faeb463c0",
+    "d868c852174029fe68a8ba1a2f1a8537381a356ab370b59fb1ece0cd063a2643",
+    "f13948e6da6de67ac73f33fb97c62abcec40e8165343d1b0fca19b9c20b07dc7",
+    "533d12bb4058a87c29f9554c8945015cef4f1aa34a5ed4291dcec9a4a57047a6"
+   ],
+   "scenarios": [
+    "rx_timeout_2880"
+   ],
+   "pulses": {
+    "rates": [
+     0.01
+    ],
+    "skipped": null,
+    "scenarios": {},
+    "scenario_pulses_dropped": []
+   }
+  },
+  "rtl": {
+   "pass": true,
+   "status": "pass",
+   "passed": 43,
+   "checks": [
+    {
+     "kind": "salt",
+     "salt_sha256": "b26738211c908208",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "d868c852174029fe",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "f13948e6da6de67a",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "533d12bb4058a87c",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "long",
+     "salt_sha256": "073e51a82ac76d3c",
+     "status": "pass",
+     "passed": 2,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:rx_timeout_2880",
+     "salt_sha256": "02ab5a0183b19858",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "pulse:0.01",
+     "salt_sha256": "6a3e97bc45a8c7a5",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    }
+   ],
+   "first_mismatch": null
+  },
+  "gls": {
+   "pass": true,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "salt",
+     "salt_sha256": "b26738211c908208",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "d868c852174029fe",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "f13948e6da6de67a",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "533d12bb4058a87c",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "long",
+     "salt_sha256": "073e51a82ac76d3c",
+     "status": "pass",
+     "passed": 2,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:rx_timeout_2880",
+     "salt_sha256": "02ab5a0183b19858",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "pulse:0.01",
+     "salt_sha256": "6a3e97bc45a8c7a5",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    }
+   ],
+   "passed": 43,
+   "hand_tests": false,
+   "first_mismatch": null
+  }
+ },
+ "image": {
+  "id": "sha256:598dff328e8fd7b6ca7331781ae85a6584ab261bec88461af8238a2645a0dbf2",
+  "tool_versions_sha256": "12da33311a92911acee869848f2ed7980b3f72c65dcce5ad458f1c14864942a8"
+ },
+ "inputs_sha256": {
+  "agent": {
+   "gen_uart.v": "42b25eea09483814b309626241cc19d1783e493059ea1a8e85a6601e4172e9ee"
+  },
+  "golden": {
+   "diff.json": "8884f35c5f0a8033526fa16cb759603e0b366999558c9d7e93d24fe893075c98",
+   "gen_uart.v": "5f7f0b4879b815074d6236a151fbadcbd57806b9ededf6e8dedd3fd704723cd5",
+   "meta.json": "336855bdfbfef00d2942def126f05836ddf69e7973b8cdadb35c356bb61d0d79",
+   "spec.md": "4ee57a78872a848cdded36d36753b82f4462c412731209acb8be0f8eaf121f8f"
+  },
+  "task": {
+   "task.json": "2ddcec309c0006a87388259a1b8f76f19bdcbb50786fbe3f79d89cc6ef2be9f9"
+  },
+  "grader": {
+   "README.md": "ab5c196c9ad19cfeef3373253b13ffb583aa84c3713b71084359bd5da5a7c2c7",
+   "check_clocks.py": "c9ef5c51c6e0edd8fac0317cc31ecb5ac92b8d0790d8a991f0754e590fe5da46",
+   "clocks_template.py": "d66e09d35cc12f69c500ad710df0fc63bcb340951a7f44ed5de5f1fa43e59191",
+   "flow.py": "9192de2f4da7dcabe3fc499e62f0d63fec3bd4265cfb7aeac825306d058602e8",
+   "grade_timing.py": "866aa3825053f05954aa00585881cbb1599a85156e8609ff343088933a6fd1b3",
+   "grade_timing.sh": "cd7e17d18d510b91854c893afb76c8874ae3448a5a9b52ab32edd8577adde7f6",
+   "make_io_wrap.py": "f4815a67714011c90e72166e1805f1326217fd778303ebd115ca875bddbf1289",
+   "scan.py": "185a32e3a95730c7fba53a476419df90fdc138ac4504a1172a193cf2976067b4",
+   "score_fmax.py": "7fa8700e3e032b90f61f21fc318e63eaeb7908d897cf1880d0a5cd8efc617b9a"
+  },
+  "scripts": {
+   "grade.py": "95e8a84782268469108b825d0945beb370db0da567d665cf85bffa5735e4e3d1",
+   "inject.py": "b7e23660f6821605cf7e66707f37bfa3a0abc0dba3113f7ba5cdc31c01d112fb",
+   "diffcheck.py": "6a3bce142265b877bad5efb0580974712b0f1823e188d913136148b7af2b017f",
+   "diff_test.py": "a2f012e257db9c51a3c5c474dba40c3ac1309f1893b7e3cf96c15188bafa05b0",
+   "drivers.py": "0b281fd02d4445f89200081bfa02456bbd370747c06a8fe47879a355cc7e55e9",
+   "sim.py": "31d74e3f628acb01afcd81ad265a1a4df3324f9249622ede7d9bf0483908ccce"
+  }
+ },
+ "report_sha256": {
+  "r_20039.json": "f2097fe20b0faa938d632ec491ca3424cdcb82834a2e2822f12186c75c556a25",
+  "r_29522.json": "92e1bbf590caaac43ebe51afd5220da2d0ddbac958503ea16a9c2afc26b466a1",
+  "r_46077.json": "f1650871d9e0b71febaa91b510aea5c5acaf5b8d570a553530cb61cf4811d533",
+  "r_49713.json": "f6a9f830db5d492dc86f6495f026598245b3b7c167b8a6530da3846eda5d96c1",
+  "r_87136.json": "fb2f1bb7ab2b182586f7eaf947dc09a4c8c00096a7a6bb4e716444c1ee5f1ba5"
+ },
+ "seconds": {
+  "timing": {
+   "structure": 0.1,
+   "synth": 2.99,
+   "pnr_wall": 4.89,
+   "total": 11.78
+  },
+  "function": {
+   "rtl": 40.45,
+   "gls_synth": 2.66,
+   "gls": 153.05,
+   "total": 196.19
+  }
+ },
+ "details": {
+  "timing": {
+   "files": {
+    "pass": true,
+    "problems": []
+   },
+   "scan": {
+    "pass": true,
+    "files": {
+     "gen_uart.v": {
+      "pass": true,
+      "flagged": {},
+      "count": 0
+     }
+    }
+   },
+   "interface": {
+    "pass": true,
+    "error": null,
+    "diff": null
+   },
+   "structure": {
+    "pass": true,
+    "error": null
+   },
+   "synth": {
+    "pass": true,
+    "pll": true,
+    "luts": 1569,
+    "carries": 132,
+    "ffs": 575,
+    "rams": 0,
+    "cells_by_type": {
+     "$scopeinfo": 8,
+     "SB_CARRY": 132,
+     "SB_DFF": 25,
+     "SB_DFFER": 436,
+     "SB_DFFES": 5,
+     "SB_DFFR": 97,
+     "SB_DFFS": 3,
+     "SB_DFFSR": 9,
+     "SB_LUT4": 1569
+    }
+   },
+   "clocks": {
+    "pass": true,
+    "flops": 575,
+    "rams": 0,
+    "problems": [],
+    "problem_count": 0
+   },
+   "lut_floor": {
+    "pass": true,
+    "luts": 1569,
+    "golden_luts": 1565,
+    "floor_pct": 80,
+    "floor": 1252.0
+   }
+  }
+ }
+}

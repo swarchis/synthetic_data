@@ -1,0 +1,72 @@
+{
+ "name": "deadtime_after_reset",
+ "reset": {
+  "random_rate": 0.0,
+  "subcycle_rate": 0.002
+ },
+ "apb": {
+  "phases": [],
+  "weights": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "p_idle": 0.8,
+  "p_write": 0.0,
+  "p_misaligned": 0.0,
+  "p_alias": 0.0,
+  "p_random_addr": 0.0,
+  "p_near_addr": 0.0,
+  "init_writes": [
+   [
+    72,
+    8447
+   ],
+   [
+    76,
+    4
+   ],
+   [
+    32,
+    4369
+   ],
+   [
+    44,
+    511
+   ],
+   [
+    48,
+    256
+   ],
+   [
+    16,
+    96
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "cycles": 12000,
+ "runs": 8
+}

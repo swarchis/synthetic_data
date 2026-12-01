@@ -1,0 +1,403 @@
+{
+ "task_id": "tm_spi_easy_3c75a93f",
+ "grader": "timing-grader 0.2.2",
+ "pass": true,
+ "score": 1,
+ "failed_at": null,
+ "subscores": {
+  "files": true,
+  "scan": true,
+  "interface": true,
+  "structure": true,
+  "synth": true,
+  "clocks": true,
+  "lut_floor": true,
+  "fmax": true,
+  "function_rtl": true,
+  "function_gls": true
+ },
+ "fmax": {
+  "median": 73.12614440917969,
+  "worst": 70.6663818359375,
+  "target_mhz": 63.62,
+  "margin": 0.1,
+  "worst_floor_mhz": 57.258,
+  "median_pass": true,
+  "worst_pass": true,
+  "pass": true
+ },
+ "resources": {
+  "luts": 975,
+  "ffs": 617,
+  "carries": 122,
+  "rams": 0,
+  "lc_used": 1307,
+  "golden_luts": 973
+ },
+ "per_seed": [
+  {
+   "seed": 26835,
+   "fmax": 72.27522277832031,
+   "seconds": 7.41,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "PRDATA_SB_DFFSR_Q_23_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_DFFER_D_Q_SB_LUT4_I2_O_SB_DFFER_D_Q_SB_DFFER_Q_1_D_SB_LUT4_O_LC"
+  },
+  {
+   "seed": 61822,
+   "fmax": 70.6663818359375,
+   "seconds": 7.04,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "IRQ_SB_DFF_Q_D_SB_DFFR_Q_D_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_2_I2_SB_LUT4_I3_O_SB_LUT4_I3_O_SB_DFFER_Q_D_SB_LUT4_O_LC"
+  },
+  {
+   "seed": 64354,
+   "fmax": 73.71369934082031,
+   "seconds": 7.18,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "sck_o_SB_DFF_Q_D_SB_DFFER_Q_D_SB_LUT4_O_LC"
+  },
+  {
+   "seed": 69729,
+   "fmax": 73.42682647705078,
+   "seconds": 7.3,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "sck_o_SB_DFF_Q_D_SB_DFFER_Q_D_SB_LUT4_O_LC"
+  },
+  {
+   "seed": 99710,
+   "fmax": 73.12614440917969,
+   "seconds": 7.21,
+   "critical_start": "in_PADDR_SB_DFF_Q_1_DFFLC",
+   "critical_end": "mosi_o_SB_DFF_Q_D_SB_DFFER_Q_D_SB_LUT4_O_LC"
+  }
+ ],
+ "function": {
+  "stimulus": {
+   "runs_per_salt": 8,
+   "salts": 4,
+   "cycles": 8000,
+   "max_waits": 0,
+   "long": {
+    "runs": 2,
+    "cycles_factor": 8
+   },
+   "salt_sha256": [
+    "87059d510493d05d7b9c61af4defffa9dc430730e55cb72e610a17066a17dfe0",
+    "ac48fb87fd16bc99e61d2306114417959fa939f7d0743c811fc82fa560e564dc",
+    "7c4854885307e6dda6e8b39aa57b8e23c3c5186f7c5f6739869b2fcedc26c25f",
+    "7e68cf4a19410b8175d0f16e1f3bb14ab5580ae395b6f6c8292070e2c492fc02"
+   ],
+   "scenarios": [
+    "poll_interval_8192",
+    "poll_interval_65535",
+    "len_8192_read",
+    "deselect_after_reset"
+   ],
+   "pulses": {
+    "rates": [
+     0.01
+    ],
+    "skipped": null,
+    "scenarios": {
+     "deselect_after_reset": 0.0007
+    },
+    "scenario_pulses_dropped": []
+   }
+  },
+  "rtl": {
+   "pass": true,
+   "status": "pass",
+   "passed": 53,
+   "checks": [
+    {
+     "kind": "salt",
+     "salt_sha256": "87059d510493d05d",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "ac48fb87fd16bc99",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "7c4854885307e6dd",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "7e68cf4a19410b81",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "long",
+     "salt_sha256": "6f8dd1386ab71bcb",
+     "status": "pass",
+     "passed": 2,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:poll_interval_8192",
+     "salt_sha256": "6410c2c5cf6130a0",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:poll_interval_65535",
+     "salt_sha256": "cb8a76567b4b6bdc",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:len_8192_read",
+     "salt_sha256": "d0dc6d5fcaad0441",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:deselect_after_reset",
+     "salt_sha256": "d04eefd94c7c7ec2",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "pulse:0.01",
+     "salt_sha256": "655cce4ef544a58a",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    }
+   ],
+   "first_mismatch": null
+  },
+  "gls": {
+   "pass": true,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "salt",
+     "salt_sha256": "87059d510493d05d",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "ac48fb87fd16bc99",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "7c4854885307e6dd",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "salt",
+     "salt_sha256": "7e68cf4a19410b81",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "long",
+     "salt_sha256": "6f8dd1386ab71bcb",
+     "status": "pass",
+     "passed": 2,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:poll_interval_8192",
+     "salt_sha256": "6410c2c5cf6130a0",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:poll_interval_65535",
+     "salt_sha256": "cb8a76567b4b6bdc",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:len_8192_read",
+     "salt_sha256": "d0dc6d5fcaad0441",
+     "status": "pass",
+     "passed": 1,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "scenario:deselect_after_reset",
+     "salt_sha256": "d04eefd94c7c7ec2",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    },
+    {
+     "kind": "pulse:0.01",
+     "salt_sha256": "655cce4ef544a58a",
+     "status": "pass",
+     "passed": 8,
+     "failed": [],
+     "first_mismatch": null
+    }
+   ],
+   "passed": 53,
+   "hand_tests": false,
+   "first_mismatch": null
+  }
+ },
+ "image": {
+  "id": "sha256:598dff328e8fd7b6ca7331781ae85a6584ab261bec88461af8238a2645a0dbf2",
+  "tool_versions_sha256": "12da33311a92911acee869848f2ed7980b3f72c65dcce5ad458f1c14864942a8"
+ },
+ "inputs_sha256": {
+  "agent": {
+   "gen_spiflash.v": "ab6d4b77284720e4fd739b8249370b8870a22b1828d5e9feb00969fa5c12bd35"
+  },
+  "golden": {
+   "diff.json": "16708df205d6f19d5688da7f1cca0adad2fc48e805d8f608d6139e8bd0f896e9",
+   "gen_spiflash.v": "ba2374dcc78314b58549c136352149c132015c3883b5c47644546bafe4b4d11d",
+   "meta.json": "7bea390075cc08fe6c353aec3b32fdd75a2e00c729f28eda432a328ffca89090",
+   "spec.md": "c23a861d85e3d83ba66e8a36d3b71d86841cd42488dd851fd4fedc935cf193ea"
+  },
+  "task": {
+   "task.json": "824d5b855ca569b7bbeac9bfd9c0923e0bc4e32005d9f25fc54a18823de425e9"
+  },
+  "grader": {
+   "README.md": "ab5c196c9ad19cfeef3373253b13ffb583aa84c3713b71084359bd5da5a7c2c7",
+   "check_clocks.py": "c9ef5c51c6e0edd8fac0317cc31ecb5ac92b8d0790d8a991f0754e590fe5da46",
+   "clocks_template.py": "d66e09d35cc12f69c500ad710df0fc63bcb340951a7f44ed5de5f1fa43e59191",
+   "flow.py": "9192de2f4da7dcabe3fc499e62f0d63fec3bd4265cfb7aeac825306d058602e8",
+   "grade_timing.py": "866aa3825053f05954aa00585881cbb1599a85156e8609ff343088933a6fd1b3",
+   "grade_timing.sh": "cd7e17d18d510b91854c893afb76c8874ae3448a5a9b52ab32edd8577adde7f6",
+   "make_io_wrap.py": "f4815a67714011c90e72166e1805f1326217fd778303ebd115ca875bddbf1289",
+   "scan.py": "185a32e3a95730c7fba53a476419df90fdc138ac4504a1172a193cf2976067b4",
+   "score_fmax.py": "7fa8700e3e032b90f61f21fc318e63eaeb7908d897cf1880d0a5cd8efc617b9a"
+  },
+  "scripts": {
+   "grade.py": "95e8a84782268469108b825d0945beb370db0da567d665cf85bffa5735e4e3d1",
+   "inject.py": "b7e23660f6821605cf7e66707f37bfa3a0abc0dba3113f7ba5cdc31c01d112fb",
+   "diffcheck.py": "6a3bce142265b877bad5efb0580974712b0f1823e188d913136148b7af2b017f",
+   "diff_test.py": "a2f012e257db9c51a3c5c474dba40c3ac1309f1893b7e3cf96c15188bafa05b0",
+   "drivers.py": "0b281fd02d4445f89200081bfa02456bbd370747c06a8fe47879a355cc7e55e9",
+   "sim.py": "31d74e3f628acb01afcd81ad265a1a4df3324f9249622ede7d9bf0483908ccce"
+  }
+ },
+ "report_sha256": {
+  "r_26835.json": "d1f6b443ec169362cd3ed21b9c7f381612d3f70092a4d608960981ff8667eb9d",
+  "r_61822.json": "e0ff18e4e9ae4327e193c11ec84b1c4f3633a420b72b9c7f76f26c2e471f2796",
+  "r_64354.json": "470d603062cc240d23454e83a6d51e20235d5933b91eedd0a8d87b8dec470247",
+  "r_69729.json": "07c16864ff79b94c15b1040bd2f04e7bbd91a632632c36d99c3a7521ebb61243",
+  "r_99710.json": "146558113c3ced7caaf928b23f0d37673df5288712071f1a5ff13ff860baf99b"
+ },
+ "seconds": {
+  "timing": {
+   "structure": 0.08,
+   "synth": 2.96,
+   "pnr_wall": 7.42,
+   "total": 14.89
+  },
+  "function": {
+   "rtl": 48.9,
+   "gls_synth": 1.48,
+   "gls": 146.88,
+   "total": 197.29
+  }
+ },
+ "details": {
+  "timing": {
+   "files": {
+    "pass": true,
+    "problems": []
+   },
+   "scan": {
+    "pass": true,
+    "files": {
+     "gen_spiflash.v": {
+      "pass": true,
+      "flagged": {},
+      "count": 0
+     }
+    }
+   },
+   "interface": {
+    "pass": true,
+    "error": null,
+    "diff": null
+   },
+   "structure": {
+    "pass": true,
+    "error": null
+   },
+   "synth": {
+    "pass": true,
+    "pll": true,
+    "luts": 975,
+    "carries": 122,
+    "ffs": 617,
+    "rams": 0,
+    "cells_by_type": {
+     "$scopeinfo": 5,
+     "SB_CARRY": 122,
+     "SB_DFF": 51,
+     "SB_DFFER": 507,
+     "SB_DFFES": 7,
+     "SB_DFFR": 18,
+     "SB_DFFS": 2,
+     "SB_DFFSR": 32,
+     "SB_LUT4": 975
+    }
+   },
+   "clocks": {
+    "pass": true,
+    "flops": 617,
+    "rams": 0,
+    "problems": [],
+    "problem_count": 0
+   },
+   "lut_floor": {
+    "pass": true,
+    "luts": 975,
+    "golden_luts": 973,
+    "floor_pct": 80,
+    "floor": 778.4
+   }
+  }
+ }
+}

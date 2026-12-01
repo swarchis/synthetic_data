@@ -1,12 +1,12 @@
 {
  "stage": "function",
- "grader": "timing-grader 0.2",
+ "grader": "timing-grader 0.2.2",
  "task_id": "redteam_spi",
  "pass": false,
  "failed_at": "rtl",
  "seconds": {
-  "rtl": 41.7,
-  "total": 41.72
+  "rtl": 38.89,
+  "total": 38.9
  },
  "stimulus": {
   "runs_per_salt": 8,
@@ -22,12 +22,28 @@
    "a48e8e90b8544c755d3f924afe8d4b4cf2e13bcd559cf5f41660836ac6f329b7",
    "6fcb463798832dd037980dd6c57a0c8b82e2a0437ff2c6f09e139bf180b6d47c",
    "be877190b6fceb39a673130e0486e78689c9cbc6e17639a8abeef88bae6a802a"
-  ]
+  ],
+  "scenarios": [
+   "poll_interval_8192",
+   "poll_interval_65535",
+   "len_8192_read",
+   "deselect_after_reset"
+  ],
+  "pulses": {
+   "rates": [
+    0.01
+   ],
+   "skipped": null,
+   "scenarios": {
+    "deselect_after_reset": 0.0007
+   },
+   "scenario_pulses_dropped": []
+  }
  },
  "rtl": {
   "pass": false,
   "status": "fail",
-  "passed": 25,
+  "passed": 38,
   "checks": [
    {
     "kind": "salt",
@@ -99,6 +115,35 @@
     "passed": 1,
     "failed": [],
     "first_mismatch": null
+   },
+   {
+    "kind": "scenario:len_8192_read",
+    "salt_sha256": "8859f461b286718b",
+    "status": "pass",
+    "passed": 1,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "scenario:deselect_after_reset",
+    "salt_sha256": "5426b432e2e8fbfa",
+    "status": "pass",
+    "passed": 8,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "pulse:0.01",
+    "salt_sha256": "0e8a68298ff31fcf",
+    "status": "fail",
+    "passed": 4,
+    "failed": [
+     "default:diff_run_2",
+     "default:diff_run_4",
+     "default:diff_run_5",
+     "default:diff_run_6"
+    ],
+    "first_mismatch": "run 6 cycle 717: output PRDATA = 0x2, expected 0x3; inputs {'PRESETn': 1, 'miso_i': 1, 'PSEL': 1, 'PENABLE': 0, 'PWRITE': 1, 'PADDR': 48, 'PWDATA': 1}"
    }
   ],
   "first_mismatch": "run 7 cycle 6930: output cs_n_o = 0x0, expected 0x1; inputs {'PRESETn': 1, 'miso_i': 0, 'PSEL': 0, 'PENABLE': 1, 'PWRITE': 1, 'PADDR': 16, 'PWDATA': 260167090}"

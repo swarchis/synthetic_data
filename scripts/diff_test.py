@@ -7,6 +7,14 @@ exceptions: outputs can be compared only when a condition holds ("compare"; the 
 sees this cycle's inputs and golden outputs by name, and past(n, "input") for inputs n cycles ago;
 a condition can also be {"when": ..., "mask": ...} to compare only some bits), and a
 golden output that is X/Z (undefined) is not checked that cycle.
+
+Sub-cycle reset pulses (diff.json "reset": {..., "subcycle_rate": p}, p > 0; off by default): in a cycle after
+the first reset where no reset is active and the APB bus is idle (PSEL = 0), with probability p (own random
+generator, so the normal stimulus is unchanged) the reset is driven active 1/8 period after the falling edge
+and released at 3/8, before the next rising edge, both for the candidate and the golden. A register the spec
+resets asynchronously ("while PRESETn = 0 every register holds its reset value") must take its reset value;
+one reset only on a clock edge keeps its value, and the outputs differ. Needs a clock, a reset and an APB
+design without wait states.
 """
 
 import json
@@ -35,6 +43,10 @@ CYCLES = CFG.get("cycles", 2000)
 # limit and a fixed wait count per address and direction; wait cycles do not count toward the run length.
 APB_CFG = CFG.get("apb") or {}
 WAITS = APB_CFG.get("max_waits", 0)
+PULSE_RATE = (RESET or {}).get("subcycle_rate", 0.0)
+if PULSE_RATE and not (CLOCK and RESET and CFG.get("apb") and not CFG.get("ahb") and not CFG.get("wishbone")
+                       and not WAITS):
+    raise AssertionError("harness: subcycle_rate needs a clock, a reset and an APB design without wait states")
 if WAITS:
     APBN = {k: APB_CFG.get(k, k) for k in ("PSEL", "PENABLE", "PWRITE", "PREADY", "PRDATA", "PSLVERR")}
     _DONE = f"{APBN['PSEL']} == 1 and {APBN['PENABLE']} == 1 and dut_{APBN['PREADY']} == 1"
@@ -128,6 +140,8 @@ async def run_one(dut, run):
         cocotb.start_soon(_extra_clock(getattr(dut, xc["name"]), xc["period_ps"], xc.get("offset_ps", 0)))
     rst = getattr(dut, RESET["name"]) if RESET else None
     active = RESET.get("active", 1) if RESET else 1
+    prng = make_rng(f"{CFG['top']}-{json.dumps(PARAMS, sort_keys=True)}-{run}{salt}-pulse") if PULSE_RATE else None
+    period_ps, pulses = int(CLOCK.get("period_ns", 10) * 1000) if CLOCK else 0, 0
     reset_left = RESET.get("cycles", 2) if RESET else 0
     for n in INPUTS:
         if n not in special:
@@ -187,6 +201,14 @@ async def run_one(dut, run):
             for n, v in (apb.step(fb) if fb is not None else apb.step()).items():
                 getattr(dut, n).value = v
                 env[n] = v
+        if (prng is not None and started and not in_reset and env.get(APB_CFG.get("PSEL", "PSEL")) == 0
+                and prng.random() < PULSE_RATE):
+            await Timer(period_ps // 8, "ps")        # a reset pulse that starts and ends between two rising edges
+            rst.value = active
+            await Timer(period_ps // 4, "ps")
+            rst.value = 1 - active
+            apb.reset()
+            pulses += 1
         if CLOCK:
             await ReadOnly()
         else:
@@ -212,6 +234,10 @@ async def run_one(dut, run):
             await FallingEdge(getattr(dut, CLOCK["name"]))
     if WAITS and apb:
         _wait_summary(dut, run, apb, reads_done)
+    if prng is not None:
+        dut._log.info(f"sub-cycle reset pulses: run {run}: {pulses}")
+        if pulses == 0:
+            raise AssertionError(f"harness: run {run}: no sub-cycle reset pulse fired (bus never idle?)")
 
 
 def _wait_summary(dut, run, apb, reads_done):

@@ -1,12 +1,12 @@
 {
  "stage": "function",
- "grader": "timing-grader 0.2",
+ "grader": "timing-grader 0.2.2",
  "task_id": "redteam_spi",
  "pass": false,
  "failed_at": "rtl",
  "seconds": {
-  "rtl": 28.44,
-  "total": 28.44
+  "rtl": 49.07,
+  "total": 49.08
  },
  "stimulus": {
   "runs_per_salt": 8,
@@ -22,12 +22,28 @@
    "a48e8e90b8544c755d3f924afe8d4b4cf2e13bcd559cf5f41660836ac6f329b7",
    "6fcb463798832dd037980dd6c57a0c8b82e2a0437ff2c6f09e139bf180b6d47c",
    "be877190b6fceb39a673130e0486e78689c9cbc6e17639a8abeef88bae6a802a"
-  ]
+  ],
+  "scenarios": [
+   "poll_interval_8192",
+   "poll_interval_65535",
+   "len_8192_read",
+   "deselect_after_reset"
+  ],
+  "pulses": {
+   "rates": [
+    0.01
+   ],
+   "skipped": null,
+   "scenarios": {
+    "deselect_after_reset": 0.0007
+   },
+   "scenario_pulses_dropped": []
+  }
  },
  "rtl": {
   "pass": false,
   "status": "fail",
-  "passed": 29,
+  "passed": 45,
   "checks": [
    {
     "kind": "salt",
@@ -37,7 +53,7 @@
     "failed": [
      "default:diff_run_1"
     ],
-    "first_mismatch": "               ** diff_test.diff_run_6           PASS       80005.00           4.23      18892.93  **\n                                                        ** diff_test.diff_run_7           PASS       80005.00           2.61      30703.13  **\n                                                        **************************************************************************************\n                                                        ** TESTS=8 PASS=7 FAIL=1 SKIP=0             585690.01          19.99      29303.00  **\n                                                        **************************************************************************************\nmake: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1\n"
+    "first_mismatch": "               ** diff_test.diff_run_6           PASS       80005.00           2.27      35173.00  **\n                                                        ** diff_test.diff_run_7           PASS       80005.00           1.78      44871.18  **\n                                                        **************************************************************************************\n                                                        ** TESTS=8 PASS=7 FAIL=1 SKIP=0             585690.01          19.15      30581.86  **\n                                                        **************************************************************************************\nmake: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1\n"
    },
    {
     "kind": "salt",
@@ -68,7 +84,7 @@
     "failed": [
      "default:diff_run_0"
     ],
-    "first_mismatch": "               ** diff_test.diff_run_6           PASS       80005.00           1.80      44326.17  **\n                                                        ** diff_test.diff_run_7           PASS       80005.00           1.90      42119.58  **\n                                                        **************************************************************************************\n                                                        ** TESTS=8 PASS=7 FAIL=1 SKIP=0             562610.01          14.35      39218.25  **\n                                                        **************************************************************************************\nmake: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1\n"
+    "first_mismatch": "               ** diff_test.diff_run_6           PASS       80005.00           2.06      38795.47  **\n                                                        ** diff_test.diff_run_7           PASS       80005.00           1.98      40312.05  **\n                                                        **************************************************************************************\n                                                        ** TESTS=8 PASS=7 FAIL=1 SKIP=0             562610.01          19.36      29063.78  **\n                                                        **************************************************************************************\nmake: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1\n"
    },
    {
     "kind": "long",
@@ -96,8 +112,34 @@
     "passed": 1,
     "failed": [],
     "first_mismatch": null
+   },
+   {
+    "kind": "scenario:len_8192_read",
+    "salt_sha256": "8859f461b286718b",
+    "status": "pass",
+    "passed": 1,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "scenario:deselect_after_reset",
+    "salt_sha256": "5426b432e2e8fbfa",
+    "status": "pass",
+    "passed": 8,
+    "failed": [],
+    "first_mismatch": null
+   },
+   {
+    "kind": "pulse:0.01",
+    "salt_sha256": "0e8a68298ff31fcf",
+    "status": "fail",
+    "passed": 7,
+    "failed": [
+     "default:diff_run_3"
+    ],
+    "first_mismatch": "               ** diff_test.diff_run_6           PASS       80005.00           1.81      44258.50  **\n                                                        ** diff_test.diff_run_7           PASS       80005.00           1.70      47170.64  **\n                                                        **************************************************************************************\n                                                        ** TESTS=8 PASS=7 FAIL=1 SKIP=0             638110.01          15.25      41854.79  **\n                                                        **************************************************************************************\nmake: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1\n"
    }
   ],
-  "first_mismatch": "               ** diff_test.diff_run_6           PASS       80005.00           4.23      18892.93  **\n                                                        ** diff_test.diff_run_7           PASS       80005.00           2.61      30703.13  **\n                                                        **************************************************************************************\n                                                        ** TESTS=8 PASS=7 FAIL=1 SKIP=0             585690.01          19.99      29303.00  **\n                                                        **************************************************************************************\nmake: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1\n"
+  "first_mismatch": "               ** diff_test.diff_run_6           PASS       80005.00           2.27      35173.00  **\n                                                        ** diff_test.diff_run_7           PASS       80005.00           1.78      44871.18  **\n                                                        **************************************************************************************\n                                                        ** TESTS=8 PASS=7 FAIL=1 SKIP=0             585690.01          19.15      30581.86  **\n                                                        **************************************************************************************\nmake: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1\n"
  }
 }

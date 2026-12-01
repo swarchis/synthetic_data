@@ -9,8 +9,9 @@ from code first, so a word in a comment is not code and a pragma is not hidden i
 
   system      $tasks and $functions (file I/O, $finish, Verilator's $c code injection, ...); $signed,
               $unsigned, $clog2 and $bits are always allowed
-  directive   compiler directive kinds (`include, `ifdef, `define, ...), macro names tested by
-              `ifdef/`ifndef/`elsif (SYNTHESIS, YOSYS, VERILATOR, ...), names given to `define, files `included
+  directive   every backtick name in code: directive kinds (`include, `ifdef, `define, `uselib, ...) and macro
+              uses, macro names tested by `ifdef/`ifndef/`elsif (SYNTHESIS, YOSYS, VERILATOR, ...), names given
+              to `define, files `included
   pragma      comments carrying tool pragmas: a comment (or a line of one) that starts with synthesis, synopsys,
               pragma, translate_off, full_case, verilator, ... (Yosys honors only that position; Icarus none;
               the same words later in a comment are prose and allowed)
@@ -22,7 +23,11 @@ from code first, so a word in a comment is not code and a pragma is not hidden i
               user module shadowing a cell model)
   text        non-ASCII characters or NUL bytes; lines longer than max(2000, the golden's longest line)
   keyword also declaration initializers (reg x = ...;), which act like an initial block in simulation
-  port        assignments to the top module's input ports (assign <input> = ...)
+  port        the top module's input ports driven from inside the design: on the left of a continuous
+              assignment (plain, select, concatenation, drive strength, assignment list) or in a net
+              declaration with an assignment (wire <input> = ...). The structure stage also rejects other
+              forms: check -assert catches a second driver, and a top input tied to z or a constant
+              (tri-state gate, submodule port) fails its tied-input check
 """
 
 import json
@@ -78,9 +83,8 @@ def features(src):
     f = {k: set() for k in ("system", "directive", "pragma", "attribute", "keyword", "hierarchy", "escaped",
                             "primitive", "text", "port")}
     f["system"] = {s for s in re.findall(r"\$[A-Za-z_][\w$]*", code) if s not in SAFE_SYSTEM}
-    for d in re.findall(r"`([A-Za-z_]\w*)", code):
-        if d in DIRECTIVES:
-            f["directive"].add("`" + d)
+    for d in re.findall(r"`([A-Za-z_]\w*)", code):   # every directive or macro name, not only DIRECTIVES:
+        f["directive"].add("`" + d)                  # an unlisted one (`uselib, a tool-defined macro) is flagged too
     for kind, name in re.findall(r"`(ifdef|ifndef|elsif)\s+([A-Za-z_]\w*)", code):
         f["directive"].add(f"`{kind} {name}")
     for name in re.findall(r"`define\s+([A-Za-z_]\w*)", code):
@@ -114,12 +118,46 @@ def features(src):
     return f
 
 
+def _depth0_split(text, sep):
+    """Split at `sep` characters outside (), [] and {}."""
+    out, depth, last = [], 0, 0
+    for i, ch in enumerate(text):
+        depth += ch in "([{"
+        depth -= ch in ")]}"
+        if ch == sep and depth == 0:
+            out.append(text[last:i]); last = i + 1
+    return out + [text[last:]]
+
+
+def driven_names(code):
+    """Names a design drives with a continuous assignment: every name on the left of an `assign` (plain, bit/part
+    select, concatenation, after a drive strength, each assignment of a list) and every net declared with an
+    assignment (wire/tri/... name = ...). A top input in this set is driven from inside the design. (A reg or
+    logic redeclaration of an input is a parse error in Yosys, so the structure stage rejects it; reg/logic
+    names are not collected here because function arguments and locals may legally reuse a port name.)"""
+    names = set()
+    for stmt in re.findall(r"\bassign\b([^;]*);", code):
+        for piece in _depth0_split(stmt, ","):
+            m = re.search(r"(?<![=!<>])=(?!=)", piece)
+            if m:
+                lhs = re.sub(r"\[[^\]]*\]", " ", piece[:m.start()])
+                names |= set(re.findall(r"(?<![\w$'`])[A-Za-z_][\w$]*", lhs))
+    for decl in re.findall(r"\b(?:wire|tri|tri0|tri1|triand|trior|wand|wor|uwire|supply0|supply1)\b"
+                           r"(?:\s*\([^)]*\))?(?:\s+(?:signed|unsigned))?\s*(?:\[[^\]]*\]\s*)*([^;]*);", code):
+        for piece in _depth0_split(decl, ","):           # wire a = x, b; -> a; wire [3:0] c = y; -> c
+            m = re.match(r"\s*([A-Za-z_][\w$]*)\s*(?:\[[^\]]*\]\s*)*=(?!=)", piece)
+            if m:
+                names.add(m.group(1))
+    return names
+
+
 def scan(candidate_src, golden_src, inputs=()):
     cand, gold = features(candidate_src), features(golden_src)
     lc, lg = cand.pop("longest_line"), gold.pop("longest_line")
     code_c, code_g = lex(candidate_src)[0], lex(golden_src)[0]
+    driven_c, driven_g = driven_names(code_c), driven_names(code_g)
     for p in inputs:                                    # driving an input port from inside the design
-        if re.search(rf"\bassign\s+{re.escape(p)}\b", code_c) and not re.search(rf"\bassign\s+{re.escape(p)}\b", code_g):
+        if p in driven_c and p not in driven_g:
             cand["port"].add(f"assign to input {p}")
     if lc > max(2000, lg):
         cand["text"].add(f"line of {lc} characters (limit {max(2000, lg)})")

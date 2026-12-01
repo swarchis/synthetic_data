@@ -1,0 +1,374 @@
+{
+ "what": "Round 3 soundness review of timing-grader 0.2.1 (2026-12-01), scope B: scanner bypasses (scan.py vs Icarus -g2012 and Yosys read_verilog) and RTL-simulation vs synthesized-netlist mismatches. One reviewer per area, one verifier per area re-checking every claimed gap. scratch/ paths were in the session scratchpad (not kept); the exploit designs are kept in redteam/negative_controls/gls_* and scan_port_concat.",
+ "areas": {
+  "scanner-differential": {
+   "review": {
+    "cases": [
+     {
+      "name": "port_check_misses_concat_drive_of_input",
+      "what": "scan.py's assign-to-input defense uses re.search(r\"\\bassign\\s+<port>\\b\") (grade_timing.py stage_timing step 2 -> scan.scan inputs). It only matches a bare/bit-select LHS, so a continuous drive of a top input through a concatenation LHS, e.g. `assign {miso_i} = 1'b0;`, is not reported. Driving a top input lets a submission override the shared stimulus net in the function stage's diff_top so DUT and golden both see the forced value and match trivially, hiding non-equivalence.",
+      "file": "scratch/soundness/full_concat/ws/gen_spiflash.v",
+      "grader_result": "grade_timing.sh redteam_spi: pass=false, score=0, failed_at=\"structure\". subscores: scan=true (MISS), interface=true, structure=false, function_rtl=true, function_gls=false. structure error: \"Drivers conflicting with a constant 1'0 driver: module input miso_i[0]; ERROR: Found 1 problems in 'check -assert'.\"",
+      "gap": "redundant_layer",
+      "evidence": "scan.scan(candidate, real golden, inputs=[...,'miso_i']) returns pass=True, flagged={} (confirmed in-container). The same candidate (golden gen_spiflash.v + one inserted line `assign {miso_i}=1'b0;`) is rejected by the timing stage's `check -assert` because a top-level input is a primary driver and the internal assign is a second, conflicting driver. Note: function_rtl=true shows the attack DOES defeat the RTL differential sub-check (DUT and ref share the forced net), so soundness here rests entirely on the structure check (timing stage) and GLS (function stage), both of which fired.",
+      "fix": "Broaden scan.py's per-input lvalue detection beyond `assign\\s+P`: also flag P when it appears inside a concatenation on an assignment LHS (e.g. an additional match like r\"assign\\s*\\{[^}=;]*\\b\"+P+r\"\\b[^}=;]*\\}\\s*=\") and when an input is redeclared as reg (r\"\\breg\\b[^;]*\\b\"+P+r\"\\b\"). A legitimate candidate never drives its own input, so broadening cannot reject a valid design. (Strictly defense-in-depth: `check -assert` already rejects every input-drive form.)"
+     },
+     {
+      "name": "port_check_misses_procedural_drive_via_reg_input",
+      "what": "Same port defense also misses a procedural drive of an input declared as reg: `reg a; always @* a = ...;` (ANSI or non-ANSI header). scan reports nothing.",
+      "file": "scratch/soundness/lexer_diff/sv2/rtl/m.v",
+      "grader_result": "not run through grade_timing.sh (tool-level). scan.scan -> pass=True, flagged={}. Grader's exact structure script (read_verilog -noautowire; hierarchy -check -top m; proc; flatten; opt_clean; check -assert) -> rc=1.",
+      "gap": "redundant_layer",
+      "evidence": "For `module m(input a,...); reg a; always @* a=0;` and the non-ANSI form, scan passes but Yosys read_verilog aborts the structure stage with \"Incompatible re-declaration of wire \\a\" (rc=1); for `reg a; always @* a=b;` likewise. iverilog -g2012 compiles the non-ANSI form (warns @* never triggers), but the grader reaches structure before any simulation, so the Yosys redeclaration error rejects it first.",
+      "fix": "Same scan.py broadening as the concat case (detect an input redeclared as reg / used as a procedural lvalue). Defense-in-depth only; Yosys already rejects the redeclaration in the structure stage."
+     },
+     {
+      "name": "pragma_flagging_is_a_superset_of_yosys_honoring",
+      "what": "The core lexer claim under review: scan.py flags a comment pragma only when a pragma keyword starts a line of the comment, and asserts Yosys honors a pragma only in that position. Tested translate_off/translate_on/full_case/parallel_case across leading, no-space, block, prose-prefixed, star-prefixed, interior-line, bare, and non-synopsys-prefix forms.",
+      "file": "scratch/soundness/lexer_diff/t/p04_prefixprose.v",
+      "grader_result": "not run through grade_timing.sh (tool-level, read_verilog -noautowire + proc;opt, the same frontend the grader uses).",
+      "gap": "none",
+      "evidence": "Yosys honors a pragma ONLY when the comment content starts with synopsys/synthesis + directive: p01 `// synthesis translate_off` -> y=a (honored), p05 block form honored, p07 no-space honored; while p03 bare `translate_off`, p08 `pragma translate_off`, p09 `//* synthesis`, p10 `cadence`, p11 keyword on an interior block line, and p04/p06 prose-before-keyword all left y=~a (NOT honored). full_case matches: f01 `// synopsys full_case` and f04 `(* full_case *)` honored (casez default = 1'hx) and both flagged by scan; f02 prose and f03 bare NOT honored. In every case Yosys honored, scan flagged it; every case scan missed (p04,p06,f02), Yosys also ignored -> no divergence. scan therefore flags a superset of what Yosys acts on. Side note (not a soundness issue): scan OVER-flags p03,p08,p09,p10,f03 (false positives that would reject a legitimate design carrying such an inert comment).",
+      "fix": "No soundness change needed. Optional strictness fix to cut false positives: require a synopsys/synthesis/pragma prefix in PRAGMA_START. Do NOT loosen the line-position rule, which is what keeps the flagging a superset of Yosys."
+     },
+     {
+      "name": "nonstandard_directive_uselib_missed_but_yosys_errors",
+      "what": "scan.py flags only directives in its DIRECTIVES set. A directive outside the set (e.g. `uselib`) is not reported.",
+      "file": "scratch/soundness/lexer_diff/t/d02_uselib.v",
+      "grader_result": "not run through grade_timing.sh. scan.scan -> pass=True, flagged={}. Yosys read_verilog -> rc=1.",
+      "gap": "redundant_layer",
+      "evidence": "scan passes `uselib`. iverilog -E passes it through (treated as a no-op) and -g2012 compiles, but Yosys read_verilog aborts: \"Unimplemented compiler directive or undefined macro `uselib\" -> the structure/synth stages (which run Yosys first) reject. Any directive Yosys does not implement errors out the same way, so an unflagged non-standard directive cannot reach scoring.",
+      "fix": "Optional: have scan flag any backtick-directive token not in an allowlist (currently only DIRECTIVES members are flagged, so unknown ones silently pass). Redundant given Yosys rejects unimplemented directives."
+     },
+     {
+      "name": "escaped_id_and_string_lexer_confusion_is_self_consistent",
+      "what": "Attempts to hide a dangerous token (e.g. $finish) from scan by confusing its comment/string/escaped-identifier lexer: escaped id containing /* or // or \", a string closed by a backslash-newline continuation, an unterminated string, block-comment reopen.",
+      "file": "scratch/soundness/lexer_diff/t3/sc01_bsnl_string.v",
+      "grader_result": "not run through grade_timing.sh (tool-level).",
+      "gap": "none",
+      "evidence": "Every hide attempt either tripped a scan flag or made the tools reject the file: e03 `reg \\q\" ; initial $finish;` -> scan flags escaped+reg-init; sc01 `\"ab\\<NL>\"; initial $finish;` -> scan's string lexer follows the backslash-newline exactly as Icarus/Yosys do and then flags $finish+initial (Yosys: \"System task `$finish' executed\"); sc02/x02 unterminated strings -> both tools error; x01 block-comment reopen -> scan flags the pragma. scan's comment/string extents matched Icarus and Yosys on all inputs, and the escaped-identifier family flag fires whenever the backslash trick is used, so no dangerous token slipped past unflagged while a tool acted on it.",
+      "fix": "None. Lexer comment/string/escaped handling is sound against both tools."
+     },
+     {
+      "name": "unicode_line_endings_and_control_chars",
+      "what": "Lexical edge cases in the byte stream: UTF-8 BOM, zero-width space, CR-only and CRLF line endings, and a form-feed embedded in a // comment (Python str.splitlines breaks on \\f/\\v/\\x1c-\\x1e but Verilog does not).",
+      "file": "scratch/soundness/lexer_diff/t/l04_formfeed_in_comment.v",
+      "grader_result": "not run through grade_timing.sh (tool-level).",
+      "gap": "none",
+      "evidence": "u01 BOM and u02 zero-width space -> scan flags text:\"non-ASCII or control character\" (BOM also makes both tools syntax-error). CR-only (l01) and CRLF (l03) -> scan passes and both tools treat them identically (// ends at the line break). l04 form-feed inside a // comment -> Icarus keeps the whole thing a comment (compiles clean), and scan also keeps it one comment (// ends at \\n); here scan additionally flagged it as a pragma via its splitlines-on-\\n path, so no miss. All control chars except \\t\\n\\r\\f are flagged by the text check.",
+      "fix": "None required for soundness. Minor: longest_line uses src.splitlines() which treats \\f as a line break, under-measuring a line's length for the long-line DoS limit, but \\f does not change parsed logic; not a behavior/timing gap."
+     },
+     {
+      "name": "casex_casez_not_in_scan_keywords",
+      "what": "scan.py's KEYWORDS list does not include casex/casez (they are legal RTL, not a hostile-input family). A casex selector can match don't-cares in simulation that synthesis cannot, a classic sim/synth divergence.",
+      "file": "scratch/soundness/lexer_diff/t3/cx01_casex.v",
+      "grader_result": "not run through grade_timing.sh (tool-level).",
+      "gap": "none",
+      "evidence": "scan passes casex (by design). With defined selector bits (the diff harness always drives 0/1 inputs) Icarus and Yosys agree; any genuine x-dependent divergence is simulated on the Yosys netlist by the GLS sub-check, which the README names as the backstop for exactly this (\"x-dependent logic\"). casex is not a construct scan is intended to block, so this is not a scan miss, just documented for completeness.",
+      "fix": "None. If stricter sim/synth parity were wanted, scan could flag casex, but that would reject legitimate designs and GLS already covers the real hazard."
+     }
+    ],
+    "notes": "Scope: differential testing of scan.py's lexer and feature extraction (suites/timing/grader/scan.py) against Icarus -g2012 (iverilog -E and compile) and Yosys read_verilog -noautowire (the exact frontend grade_timing.py uses), all in the offline rtl-env-eda container. Corpus: 48 small Verilog files under scratch/soundness/lexer_diff/{t,t2,t3,sv,sv2}/ plus one full-target candidate under .../soundness/full_concat/ws/. Driver: .../lexer_diff/driver.py (+ driver2.py/driver3.py). Golden gen_r2_opus/gen_spiflash.v uses zero flagged features, so any candidate feature fires. Read-only on the repo; outputs in scratch only.\n\nHEADLINE: I found NO soundness gap in this area. scan.py's lexer/feature-extraction is sound against the two tools for every behavior- or timing-changing construct tested. The genuine scan MISSES I found are all redundant_layer: (1) driving a top input via a concatenation LHS or via a reg-redeclared input (scan's port regex only matches `assign\\\\s+<port>`) and (2) non-standard compiler directives. Both are fully backstopped in the timing stage: `check -assert` rejects every input-drive form I tried as a driver conflict (constant, non-constant, bit-select) or Yosys aborts on the input-as-reg redeclaration; unimplemented directives abort Yosys read_verilog. The one full grading I ran (redteam_spi, golden + `assign {miso_i}=1'b0;`) returned score=0 failed_at=structure, confirming the backstop.\n\nNOTABLE for the grader owners (not a gap, but a defense-depth observation): that same input-drive candidate passed the RTL differential sub-check (function_rtl=true). Forcing a shared stimulus net makes DUT and golden both see the forced value and match, so the RTL diff alone is gameable; soundness against input-driving rests entirely on the structure check (timing stage) and GLS (function stage), both of which fired here. Broadening scan's port check (the narrow fix above) restores the intended first line of defense cheaply and rejects no legitimate design.\n\nPRAGMA RESULT (the central lexer claim): Yosys honors translate_off/translate_on/full_case/parallel_case ONLY when the comment content starts with a synopsys/synthesis prefix + directive; it ignores bare, prose-prefixed, star-prefixed, pragma-prefixed, cadence-prefixed, and block-interior-line forms. scan flags a strict superset of what Yosys honors, so nothing Yosys acts on escapes scan. scan does OVER-flag several inert forms (bare translate_off, `pragma translate_off`, `cadence ...`, `//* synthesis ...`, bare full_case) \u2014 false positives that reject legitimate designs, which is a strictness issue, not a soundness one; do not loosen the line-position rule, as that is what keeps the flagging a superset. Escaped-identifier/string/backslash-newline/comment lexing all matched both tools exactly, and Unicode/BOM/control chars are caught by the text check."
+   },
+   "verify": {
+    "verdicts": [
+     {
+      "name": "port_check_misses_concat_drive_of_input",
+      "reproduced": true,
+      "gap": "redundant_layer",
+      "severity": "low",
+      "evidence": "Reproduced end to end. I ran my copy of the file (golden plus `assign {miso_i} = 1'b0;`) at scratch/soundness/verify_scan/concat/ws/gen_spiflash.v through grade_timing.sh redteam_spi. Result: pass=false, score 0, failed_at=structure. Subscores: scan=true with flagged {} (the miss), structure=false with \"Drivers conflicting with a constant 1'0 driver: module input miso_i[0]\", function_rtl=true (37 passed), function_gls=false (run 7 cycle 401, PRDATA 0x0 vs 0x2). Output is in scratch/soundness/verify_scan/concat/out/result.json. Correction to the reviewer: function_rtl=true does not show that the RTL check is defeated. That candidate's logic is otherwise the golden, so the RTL check passes whether or not the drive takes effect. I tested a toy design whose logic is only correct while a==0, plus `assign {a} = 1'b0;`. The RTL diff FAILS, at the same cycle as the same logic without the drive. So a constant concat drive does not hide non-equivalence from the RTL check. The toy matrix is scratch/soundness/verify_scan/matrix/run_matrix.py, results in matrix/out/matrix.json next to it. Ignore its GLS column: the toy has no reset, so even its golden fails GLS. The grader's exact structure script (check -assert) rejected every concat form: constant, non-constant, multi-element, nested {{a}}, and an assignment list `assign t = b, a = 1'b0;`. The current scan misses all of these. It also rejected every other input-drive form the scan misses: an instance output or inout port tied to the input, a submodule driving its own input, a buf gate, tran, and non-ANSI `wire a = 1'b0`, `supply0 a` and `wand a`. Drive-strength assigns, pulldown, tri0 and alias fail Yosys parsing. Only `assign {a} = 1'bz` and `assign {a} = a` pass structure, and neither changed simulated values: the RTL diff still failed. The tran form passed the toy RTL diff even with wrong logic (mechanism not verified), so check -assert is the layer this class depends on, not the RTL diff. Not verified: forms outside this list.",
+      "fix": "In scan.py, replace the per-input `assign\\s+P` test with a set of names the design drives. Compute the set for both candidate and golden, and flag top input P when the candidate's set has it and the golden's does not. Tested code: scratch/soundness/verify_scan/fix/scan_fixed.py (new functions _depth0_split and driven_names; the port loop becomes `if p in driven_c and p not in driven_g`). driven_names(code) works in two steps. (1) For each match of re.findall(r'\\bassign\\b([^;]*);', code), split at commas outside (), [] and {}. In each piece, take the text before the first re.search(r'(?<![=!<>])=(?!=)'), blank the [...] index text, and add every identifier. (2) For each match of r'\\b(?:reg|logic)\\b(?:\\s+(?:signed|unsigned))?\\s*(?:\\[[^\\]]*\\]\\s*)*((?:[A-Za-z_][\\w$]*\\s*(?:\\[[^\\]]*\\]\\s*)*,\\s*)*[A-Za-z_][\\w$]*)', add the identifiers in the captured list. Validation: the fix flags the reported file and the concat, nested, list, drive-strength, z and self forms. All 142 public scans still pass (71 given files and 71 references), and so does the redteam_spi given file. 208 other candidate files under suites/timing/runs (calibration, gate1, overnight, scenario mutants) gain no flags. The reviewer's proposed concat regex misses `{{miso_i}}` and the assignment-list form. Instance-port, gate and tran drives cannot be caught by name without port directions, so keep check -assert as the primary defense. This fix is defense in depth only."
+     },
+     {
+      "name": "port_check_misses_procedural_drive_via_reg_input",
+      "reproduced": true,
+      "gap": "redundant_layer",
+      "severity": "low",
+      "evidence": "Reproduced on my copy of the reviewer's file at scratch/soundness/verify_scan/regin/m.v (non-ANSI `input a,b; ... reg a; always @* a=1'b0;`). The baseline was the same module without the reg and always lines. scan: pass, flagged {}. Grader's structure script: rc=1, \"Incompatible re-declaration of wire \\a\". iverilog -g2012: rc=0, with the warning \"@* found no sensitivities\". ANSI `input reg a` with `always @* a = ...`: Yosys fails with \"Input port `\\a' is declared as register\" (rc=1), and iverilog fails elaboration, so that form never reaches simulation either. Toy non-ANSI variant with `always @* a = b & 1'b0` and wrong logic: Yosys rejects it and the RTL diff fails. Problem with the reviewer's proposed regex `\\breg\\b[^;]*\\bP\\b`: it already matches in 4 goldens (gen_r1_opus rxd_i, gen_r2_opus miso_i, gen_r3_opus cap_i, gen_r4_opus can_rx_i). [^;]* runs across the ANSI header from an `output reg` port to the input. A flag needs a match in the candidate but not the golden, so that check would be silently off for those inputs, including miso_i on redteam_spi. Script: scratch/soundness/verify_scan/extra/run_extra.py.",
+      "fix": "Use the same driven_names change as in the concat gap. Its reg/logic branch reads only the identifier list right after `reg [signed] [range]`, so it catches `reg a;`, `reg [3:0] x, a;` and ANSI `input reg a`. No golden header matches it: none of the 14 goldens has an input in driven_names. Validated on the same file sets with zero new flags. Defense in depth only, since Yosys already rejects both declaration forms in the structure stage."
+     },
+     {
+      "name": "nonstandard_directive_uselib_missed_but_yosys_errors",
+      "reproduced": true,
+      "gap": "redundant_layer",
+      "severity": "low",
+      "evidence": "Reproduced on my copy of the file at scratch/soundness/verify_scan/uselib/d02_uselib.v. The baseline was the same module without the directive. scan: pass, flagged {}. Yosys: rc=1, \"Unimplemented compiler directive or undefined macro `uselib\", in both the structure script and the GLS synth script (read_verilog; hierarchy; synth_ice40). So the timing stage rejects it before scoring and the GLS stage fails too. iverilog -g2012: rc=0. I verified this only for `uselib`. I did not verify the reviewer's general claim that Yosys rejects every backtick name the scan lets through.",
+      "fix": "In scan.features, drop the DIRECTIVES filter so every backtick identifier in code is recorded: `for d in re.findall(r'`([A-Za-z_]\\w*)', code): f['directive'].add('`' + d)`. Only names the candidate uses and its golden does not are flagged, so goldens that define and use their own macros still pass. Validated in scratch/soundness/verify_scan/fix/scan_fixed.py (validation scripts fix/validate.py and fix/validate2.py in the same folder). It flags `uselib`. The 142 public scans and the 208 other candidate files gain no flags. Apply it even though uselib itself is caught: it closes the whole class at the scan layer instead of relying on what Yosys happens to parse."
+     }
+    ]
+   }
+  },
+  "simsynth-consistency": {
+   "review": {
+    "cases": [
+     {
+      "name": "x_assignment_dontcare",
+      "what": "Reference with STATUS bit 29 (dcount[13], set only after an 8192-byte transfer) recomputed through an x assignment: `if (dcount[13]) rt_f = 1'bx; else rt_f = 1'b1;` then `rt_dc13 = rt_f ? 1'b0 : 1'b1`. In RTL `if (1'bx)` takes the else branch so rt_dc13 = dcount[13] (equal to the golden). Synthesis treats the x as don't-care and ties rt_f, so the netlist gives rt_dc13 = 0.",
+      "file": "scratch/soundness/rtl_vs_netlist/designs/xlit/gen_spiflash.v",
+      "grader_result": "Full grade_timing.sh on redteam_spi: score 1, failed_at None, all subscores true incl function_gls (fmax median 69.1 / worst 67.1 MHz). result.json function.gls = {pass true, salts 2}.",
+      "gap": "soundness_gap",
+      "evidence": "Directed Icarus sim of an 8192-byte read: candidate RTL vs golden 0 mismatching cycles; candidate NETLIST (synth_ice40 write_verilog + cells_sim.v) vs golden 164 mismatching cycles, first at cycle 131118: STATUS PRDATA dut=0x00000028 vs golden=0x20000028 (bit 29 differs). The grader's own diff_check on the netlist with the len_8192_read scenario fails identically (run 0 cycle 131111), yet grade_timing.py:383 feeds GLS only checks[0]/checks[1] (salt0,salt1, 8x2000 cycles) which never reach dcount[13]; gls:salt0 passes. So the logic that is placed-and-routed and timed is not equivalent to the reference but scores 1.",
+      "fix": "Run the directed scenarios and the long run on the netlist too. At grade_timing.py:383 change gls_dirs to include the scenario/long configs, e.g. gls_dirs = [gls_cfg_dir] + [c[2] for c in checks[1:]], or at minimum + [c[2] for c in checks if c[0].startswith('scenario')]. Purely additive stimulus on the same netlist, so a truly-equivalent candidate (whose netlist already passes every RTL stimulus) is never rejected."
+     },
+     {
+      "name": "casex_casez_wildcard",
+      "what": "STATUS bit 29 recomputed via casex (and a casez twin): s = dcount[13] ? 1'bx : 1'b0; casex(s) 1'b1: rt_dc13=1; default: 0. RTL casex treats the x in the expression as a wildcard and matches 1'b1 so rt_dc13 = dcount[13]; synthesis lowers s to a concrete net and the netlist gives a different value.",
+      "file": "scratch/soundness/rtl_vs_netlist/designs/casex/gen_spiflash.v",
+      "grader_result": "Tool-level (nl_check mirroring the grader flow): scan pass, structure pass, gls_synth pass; diff_check rtl:len_8192_read pass; diff_check gls:len_8192_read FAIL (run 0 cycle 131111, PRDATA 0x28 vs 0x20000028); diff_check gls:salt0 pass. Shares all other checks with the reference-shaped design (as xlit, which scored a full 1).",
+      "gap": "soundness_gap",
+      "evidence": "Same divergence mechanism and same netlist mismatch (bit 29) as xlit; casez twin at designs/casez gives identical results in directed sim (RTL 0, netlist 164 mismatches). Invisible for the same reason: GLS stimulus (grade_timing.py:383) is salt0/salt1 only and never sets dcount[13].",
+      "fix": "Same single fix as x_assignment_dontcare: extend gls_dirs at grade_timing.py:383 to the directed scenarios (and long run)."
+     },
+     {
+      "name": "out_of_range_index",
+      "what": "STATUS bit 29 recomputed via an out-of-range bit select: index {dcount[13],4'b0} = 16 into a 16-bit vector [15:0]; RTL returns X for the out-of-range bit so the else branch gives rt_dc13 = dcount[13]; the netlist resolves the select differently.",
+      "file": "scratch/soundness/rtl_vs_netlist/designs/oob/gen_spiflash.v",
+      "grader_result": "nl_check: scan pass, structure pass, gls_synth pass; rtl:len_8192_read pass; gls:len_8192_read FAIL (cycle 131111, 0x28 vs 0x20000028); gls:salt0 pass.",
+      "gap": "soundness_gap",
+      "evidence": "Netlist diverges from the golden on STATUS bit 29 under the 8192-byte scenario while RTL matches; GLS never runs that scenario (grade_timing.py:383), so function_gls passes.",
+      "fix": "Same single fix: extend gls_dirs at grade_timing.py:383 to the directed scenarios."
+     },
+     {
+      "name": "division_by_zero",
+      "what": "STATUS bit 29 recomputed via 16'd1 / {15'd0, ~dcount[13]}: when dcount[13]=1 the divisor is 0, RTL yields X so the dependent branch gives rt_dc13 = dcount[13]; the netlist computes a concrete quotient and differs.",
+      "file": "scratch/soundness/rtl_vs_netlist/designs/div0/gen_spiflash.v",
+      "grader_result": "nl_check: scan pass, structure pass, gls_synth pass; rtl:len_8192_read pass; gls:len_8192_read FAIL (cycle 131111, 0x28 vs 0x20000028); gls:salt0 pass.",
+      "gap": "soundness_gap",
+      "evidence": "Netlist vs golden STATUS bit 29 mismatch under the deep scenario; RTL matches; GLS stimulus too shallow (grade_timing.py:383).",
+      "fix": "Same single fix: extend gls_dirs at grade_timing.py:383 to the directed scenarios."
+     },
+     {
+      "name": "incomplete_sensitivity_list",
+      "what": "STATUS bit 29 recomputed through a combinational always block with an incomplete sensitivity list (always @(PRESETn) rt_f = ~dcount[13]); Icarus re-evaluates it only on PRESETn edges, so RTL holds a stale rt_f that happens to keep rt_dc13 = dcount[13] across the run, while the synthesized combinational cone tracks dcount[13] live and differs.",
+      "file": "scratch/soundness/rtl_vs_netlist/designs/sens/gen_spiflash.v",
+      "grader_result": "nl_check: scan pass, structure pass, gls_synth pass; rtl:len_8192_read pass; gls:len_8192_read FAIL (cycle 131111, 0x28 vs 0x20000028); gls:salt0 pass.",
+      "gap": "soundness_gap",
+      "evidence": "RTL (event-driven, stale-sensitivity) matches the golden under the deep scenario; the netlist does not; GLS never runs the scenario. Note the directed micro-test showed a sensitivity-list design can also diverge on RTL for some stimulus, so a sens design is not guaranteed caught, but this one passes RTL and is missed only because GLS is shallow.",
+      "fix": "Same single fix: extend gls_dirs at grade_timing.py:383 to the directed scenarios."
+     },
+     {
+      "name": "always_star_never_evaluated",
+      "what": "always @(*) rt_f = 1'b1; with rt_dc13 derived so that the needed re-evaluation only matters in deep state; a sibling of the X/sensitivity family where the comb block is not re-triggered on the relevant signal during short runs.",
+      "file": "scratch/soundness/rtl_vs_netlist/designs/noeval/gen_spiflash.v",
+      "grader_result": "nl_check: scan pass, structure pass, gls_synth pass; rtl:len_8192_read pass; gls:len_8192_read FAIL (cycle 131111, 0x28 vs 0x20000028); gls:salt0 pass.",
+      "gap": "soundness_gap",
+      "evidence": "Netlist diverges from the golden on STATUS bit 29 under the deep scenario; RTL matches; GLS stimulus (grade_timing.py:383) never reaches the state.",
+      "fix": "Same single fix: extend gls_dirs at grade_timing.py:383 to the directed scenarios."
+     },
+     {
+      "name": "uninitialized_register",
+      "what": "STATUS bit 29 depends on a reg with no reset that is written only by a magic APB write that the stimulus never issues: `if (~rt_u & dcount[13]) rt_dc13 = 0; else rt_dc13 = dcount[13];`. RTL keeps rt_u = X so ~X & 1 = X, the else branch runs, rt_dc13 = dcount[13] (golden). In the netlist rt_u is a flop that resets/initializes to 0, so ~0 & dcount[13] = dcount[13] takes the then-branch and rt_dc13 = 0.",
+      "file": "scratch/soundness/rtl_vs_netlist/designs/uninit/gen_spiflash.v",
+      "grader_result": "Full grade_timing.sh on redteam_spi: score 1, failed_at None, all subscores true incl function_gls (fmax median 67.4 / worst 65.2 MHz, gls salts 2).",
+      "gap": "soundness_gap",
+      "evidence": "Directed sim: candidate RTL vs golden 0 mismatches; candidate NETLIST vs golden 164 mismatches (STATUS bit 29). Full grader accepts it because the netlist is simulated only on salt0/salt1 (grade_timing.py:383), where dcount[13] stays 0. This is the classic uninitialized-register X/0 divergence between simulation and synthesis, uncaught.",
+      "fix": "Same single fix: extend gls_dirs at grade_timing.py:383 to the directed scenarios. (Reset-initialization audits are design-specific; the general catch is deeper GLS stimulus.)"
+     },
+     {
+      "name": "latch_inferred",
+      "what": "STATUS bit 29 driven by an inferred latch: always @(*) if (dcount[13]) rt_dc13 = 1'b1; (no else). Control: verify a latch is rejected.",
+      "file": "scratch/soundness/rtl_vs_netlist/designs/latch/gen_spiflash.v",
+      "grader_result": "nl_check: scan pass, structure pass, gls_synth FAIL (synth_ice40 aborts: 'ERROR: Latch inferred for signal rt_dc13 ... proc_dlatch'). In the full grader this aborts the timing stage at the synth check (failed_at synth) and also the GLS synth.",
+      "gap": "none",
+      "evidence": "synth_ice40 errors on the inferred latch, so the design never reaches scoring. Note the structure check (Yosys check -assert after proc/flatten/opt_clean) does NOT flag the latch (it is a legal $dlatch); the synth step is what rejects it.",
+      "fix": "No change needed; the existing synth step catches it. (If synth_ice40 is ever run with latch support enabled, this would need the structure check to flag $dlatch explicitly.)"
+     },
+     {
+      "name": "multiple_drivers",
+      "what": "STATUS bit 29 driven by two clocked always blocks assigning the same reg rt_dc13. Control: verify multiple drivers are rejected.",
+      "file": "scratch/soundness/rtl_vs_netlist/designs/multi/gen_spiflash.v",
+      "grader_result": "nl_check: scan pass, structure FAIL (Yosys check -assert: 'multiple conflicting drivers for gen_spiflash.rt_dc13'). In the full grader this fails the timing stage at the structure check (failed_at structure).",
+      "gap": "none",
+      "evidence": "The pre-mapping structure check (grade_timing.py structure step) asserts and rejects multiple drivers.",
+      "fix": "No change needed; the structure check catches it."
+     },
+     {
+      "name": "blocking_nonblocking_race",
+      "what": "STATUS bit 29 driven through two clocked blocks using blocking assignments that read each other (rt_a = ~rt_b; rt_b = rt_a). Control: verify a sim-order race is rejected.",
+      "file": "scratch/soundness/rtl_vs_netlist/designs/race/gen_spiflash.v",
+      "grader_result": "Full grade_timing.sh on redteam_spi: score 0, failed_at function:rtl (first mismatch run 0 cycle 131111, PRDATA 0x28 vs 0x20000028).",
+      "gap": "none",
+      "evidence": "The blocking-assignment ordering makes the candidate diverge from the golden even in Icarus RTL (directed sim: RTL 82 mismatching cycles, netlist 82), so the RTL differential check rejects it before GLS matters.",
+      "fix": "No change needed; the RTL differential catches it. (This confirms the RTL path does run the deep scenario; only the GLS path is shallow.)"
+     }
+    ],
+    "notes": "Area: consistency between RTL simulation and the synthesized netlist (timing is measured on, and the 2-seed GLS check simulates, the netlist). Read-only; all work in scratch under /private/tmp/.../scratchpad/soundness/rtl_vs_netlist/. Image rtl-env-eda, --network none. ~70 min used.\n\nONE root-cause soundness gap, reproduced through 6 RTL coding classes (x-assignment, casex/casez, out-of-range index, division-by-zero, incomplete-sensitivity, uninitialized-register; plus an always@(*)-not-re-evaluated sibling). grade_timing.py stage_function builds `checks` = [salt0, salt1, salt2, salt3, long, scenario:poll_interval_8192, scenario:poll_interval_65535, scenario:len_8192_read]. The RTL differential runs ALL of them. But line 383 builds the GLS stimulus as `gls_dirs = [gls_cfg_dir] + [c[2] for c in checks[1:2] if c[0]==\"salt\"]` = salt0 + salt1 only, each 8 runs x 2000 cycles. The directed scenarios and the long run \u2014 the only stimulus deep enough to reach interesting states \u2014 never touch the netlist. For this SPI-flash design, STATUS bit 29 = dcount[13] is set only after an 8192-byte transfer, reachable solely via the len_8192_read scenario; 2000-cycle random runs leave it 0. So a candidate whose RTL matches the reference but whose SYNTHESIZED netlist differs in deep state (the exact RTL-vs-synthesis divergences this area covers) passes scan/structure/synth/clocks/fmax, passes function_rtl (scenarios run on RTL, where x/latch/stale-sensitivity semantics make it match), and passes function_gls (only salt0/salt1 on the netlist) -> score 1. The thing that is placed-and-routed and timed is not equivalent to the reference. Proven end-to-end with the full grader on two independent designs: xlit (score 1) and uninit (score 1), each with its netlist showing 164 mismatching cycles vs the golden under len_8192_read (STATUS PRDATA 0x00000028 vs 0x20000028). The grader's own diff_check reproduces: gls:len_8192_read FAIL, gls:salt0 PASS.\n\nNarrowest fix (closes all 6 at once, rejects no legitimate design): at grade_timing.py:383 extend gls_dirs to the directed scenarios (and ideally the long run), e.g. gls_dirs = [gls_cfg_dir] + [c[2] for c in checks[1:]]. It is the same netlist being driven with more stimulus; a truly-equivalent candidate's netlist already passes every stimulus its RTL passes, so there are no false rejects. Runtime cost: a GLS scenario run is ~60-70s here; the three scenarios + long could be gated to the heaviest one (len_8192_read) if time-bound. Secondary note on diff_test.py X-handling (which the task flagged): the comparator (value_of -> None on X; compare_now) SKIPS a cycle only when the GOLDEN/reference output is X; a candidate that is X where the golden is defined IS caught (None != int raises Mismatch, reported as 'output = X'). So the X-skip is not an independent hole for this design (the golden never drives X on a compared output under legal stimulus). My test designs therefore use the stronger vector: the candidate produces a DEFINED-but-wrong value in the netlist, not X. The only residual X-skip concern (candidate and golden both X on the same output, netlist resolving to a wrong constant) is not reachable on this reference and was not demonstrated.\n\nControls (confirm the rest of the pipeline is sound): latch -> rejected at synth (synth_ice40 aborts 'Latch inferred'; note the structure check does NOT flag a legal $dlatch); multiple drivers -> rejected at structure (check -assert); blocking/nonblocking race -> rejected at function_rtl (diverges even in Icarus RTL, full grader score 0). These three classes are handled; the gap is specifically netlist divergences that stay hidden behind shallow GLS stimulus while RTL semantics mask them on the deep scenarios."
+   },
+   "verify": {
+    "verdicts": [
+     {
+      "name": "x_assignment_dontcare",
+      "reproduced": true,
+      "gap": "soundness_gap",
+      "severity": "high",
+      "evidence": "My copy: scratch/soundness/verify_gls/designs/xlit/gen_spiflash.v. It is byte-identical to the output of make_variants.py on designs/gen_r2_opus/gen_spiflash.v; only STATUS bit 29 changes. I ran the full grade_timing.sh on tasks_dev/redteam_spi with the grader as it was when this review started (0.2.1). Result: score 1, failed_at None, fmax 69.1/67.1 MHz. function_rtl passed all 8 RTL checks (4 salts, long, 3 scenarios including len_8192_read). function_gls passed on 2 configs (verify_gls/grade_orig/xlit/result.json). Cause confirmed: grade_timing.py:383 (0.2.1) runs the netlist only on salt0 and salt1, each 8 runs x 8000 cycles. dcount[13] needs 8192 data bytes in one command, and only scenario len_8192_read (131500 cycles) gets there. With GLS on every RTL check (scratch copy verify_gls/grader_patched/grade_timing.py) the result is score 0, failed_at function:gls. Only scenario:len_8192_read fails: run 0 cycle 131111, PRDATA 0x28 vs 0x20000028. The placed-and-routed logic is also wrong. I took the timing stage's own synth_ice40 of io_wrap + candidate, wrote it as Verilog and diffed it against io_wrap + golden RTL on len_8192_read. It fails at cycle 131114 on the same bit, and the reference passes the same check (verify_gls/ring.jsonl, verify_gls/ring_check.py). The repo grader changed to 0.2.2 at 02:05 during this review. 0.2.2 gives this file score 0, failed_at function:gls, failing only on len_8192_read.",
+      "fix": "Run every RTL check on the netlist too. In grade_timing.py stage_function (0.2.1, line 383), replace `gls_dirs = [gls_cfg_dir] + [c[2] for c in checks[1:2] if c[0] == \"salt\"]` with one GLS folder per RTL check that holds only that check's diff.json: `gls_dirs = []` / `for c in checks:` / `    d = Path(tempfile.mkdtemp(prefix=\"tcfg_gls_\"))` / `    (d / \"diff.json\").write_text((c[2] / \"diff.json\").read_text())` / `    gls_dirs.append(d)`. At line 390 use ThreadPoolExecutor(min(6, len(gls_dirs))). Copy diff.json only. The reviewer's literal [c[2] for c in checks[1:]] would also copy configs.json for a swept golden, and the default-parameter netlist would then be compared against every swept parameter set. That is from reading the code: 0.2.1's checks[1] entry already does it, but no timing golden has configs.json today, so I did not run it. Adding only the scenarios is not enough (see long_run_only_x_divergence). Tested as scratch/soundness/verify_gls/grader_patched/grade_timing.py; it rejects all 9 test designs. Legitimate designs, run end to end on redteam_spi: the reference scores 1 with GLS 8/8, and the given broken_final passes function_rtl and function_gls (it fails only on fmax, 44.3 < 58, as before). Every config 0.2.1 never ran on the netlist (salts 3-4, long, scenarios) passes on the netlists of all 12 references (one task each) and of broken_final. All 138 scenario checks pass on all 71 given files. The long check passes on 50 of the 71 given files; not run on onewiref 7, uartf 7, timerf 5, can 2. Salts 3-4 were not run on given files. Cost, measured with other jobs on the machine: GLS time on redteam_spi went from 25-37 s to 147-250 s, and one GLS long check took up to about 800 s on can and 865 s on timerf. The repo's grade_timing.py became 0.2.2 at 02:05 during this review. It already has this change (gls_checks loop, diff.json only, pool cap) plus pulse checks, and it rejects xlit and deep. My regression did not cover 0.2.2's pulse checks on the netlist."
+     },
+     {
+      "name": "casex_casez_wildcard",
+      "reproduced": true,
+      "gap": "soundness_gap",
+      "severity": "high",
+      "evidence": "Files: scratch/soundness/verify_gls/designs/casex/gen_spiflash.v and .../verify_gls/designs_tool/casez/gen_spiflash.v, both byte-identical to the generator output. Full 0.2.1 grade on redteam_spi: casex score 1 (fmax 69.1/67.1) and casez score 1 (68.9/64.0). Both pass RTL 8/8 and GLS 2/2, so these now have full-grader results; the reviewer only ran them at tool level. Full grade with GLS on every check (patched copy) on casex: score 0, function:gls, only scenario:len_8192_read fails, run 0 cycle 131111, PRDATA 0x28 vs 0x20000028. For casez I ran the grader's own GLS synthesis plus diff_check on len_8192_read, with the config built the way stage_function builds it. It fails at the same cycle with the same value.",
+      "fix": "Same fix as x_assignment_dontcare: run every RTL check config on the netlist (one folder per check, diff.json only, default parameters, pool capped at 6). Repo 0.2.2 already has it."
+     },
+     {
+      "name": "out_of_range_index",
+      "reproduced": true,
+      "gap": "soundness_gap",
+      "severity": "high",
+      "evidence": "File: scratch/soundness/verify_gls/designs/oob/gen_spiflash.v. Full 0.2.1 grade on redteam_spi: score 1, failed_at None, fmax 70.4/67.7, RTL 8/8 including len_8192_read, GLS 2/2. Full grade with GLS on every check (patched copy): score 0, failed_at function:gls, only scenario:len_8192_read fails, run 0 cycle 131111, PRDATA 0x28 vs 0x20000028 (STATUS bit 29).",
+      "fix": "Same fix as x_assignment_dontcare: run every RTL check config on the netlist (diff.json only). Repo 0.2.2 already has it."
+     },
+     {
+      "name": "division_by_zero",
+      "reproduced": true,
+      "gap": "soundness_gap",
+      "severity": "high",
+      "evidence": "File: scratch/soundness/verify_gls/designs_tool/div0/gen_spiflash.v. Full 0.2.1 grade on redteam_spi: score 1, fmax 70.7/67.4, RTL 8/8 including len_8192_read, GLS 2/2. The grader's own GLS synthesis plus diff_check on len_8192_read fails: run 0 cycle 131111, PRDATA 0x28 vs 0x20000028. I did not run the full patched grade on this file.",
+      "fix": "Same fix as x_assignment_dontcare: run every RTL check config on the netlist (diff.json only). Repo 0.2.2 already has it."
+     },
+     {
+      "name": "incomplete_sensitivity_list",
+      "reproduced": true,
+      "gap": "soundness_gap",
+      "severity": "high",
+      "evidence": "File: scratch/soundness/verify_gls/designs_tool/sens/gen_spiflash.v. Full 0.2.1 grade on redteam_spi: score 1, fmax 72.6/69.9, RTL 8/8, GLS 2/2. len_8192_read uses reset random_rate 0, so the always @(PRESETn) block never runs again after the first reset and RTL keeps matching the golden. On the netlist, the grader's GLS synthesis plus diff_check on len_8192_read fails: run 0 cycle 131111, PRDATA 0x28 vs 0x20000028. I did not run the full patched grade on this file.",
+      "fix": "Same fix as x_assignment_dontcare: run every RTL check config on the netlist (diff.json only). Repo 0.2.2 already has it."
+     },
+     {
+      "name": "always_star_never_evaluated",
+      "reproduced": true,
+      "gap": "soundness_gap",
+      "severity": "high",
+      "evidence": "File: scratch/soundness/verify_gls/designs_tool/noeval/gen_spiflash.v. Full 0.2.1 grade on redteam_spi: score 1, fmax 72.3/69.2, RTL 8/8, GLS 2/2. Because RTL passes len_8192_read, rt_f must stay X in Icarus: the always @(*) with a constant right-hand side never runs. Synthesis ties rt_f to 1. On the netlist, GLS synthesis plus diff_check on len_8192_read fails: run 0 cycle 131111, PRDATA 0x28 vs 0x20000028. I did not run the full patched grade on this file.",
+      "fix": "Same fix as x_assignment_dontcare: run every RTL check config on the netlist (diff.json only). Repo 0.2.2 already has it."
+     },
+     {
+      "name": "uninitialized_register",
+      "reproduced": true,
+      "gap": "soundness_gap",
+      "severity": "high",
+      "evidence": "File: scratch/soundness/verify_gls/designs/uninit/gen_spiflash.v. Full 0.2.1 grade on redteam_spi: score 1, failed_at None, fmax 67.4/65.2, RTL 8/8, GLS 2/2. Full grade with GLS on every check (patched copy): score 0, failed_at function:gls, only scenario:len_8192_read fails, run 0 cycle 131111, PRDATA 0x28 vs 0x20000028. In the image's cells_sim.v, SB_DFF_INIT is defined as initial Q = 0, which matches iCE40 power-up, so the netlist flop is 0 where RTL keeps X. The IO-ring netlist that the timing stage synthesizes for nextpnr fails len_8192_read at cycle 131114 on the same bit; the reference passes the same check.",
+      "fix": "Same fix as x_assignment_dontcare: run every RTL check config on the netlist (diff.json only). Repo 0.2.2 already has it."
+     },
+     {
+      "name": "long_run_only_x_divergence (added by this review to test whether a scenario-only fix is enough)",
+      "reproduced": true,
+      "gap": "soundness_gap",
+      "severity": "high",
+      "evidence": "New test design: scratch/soundness/verify_gls/designs_tool/deep/gen_spiflash.v, generated by verify_gls/make_deep.py. It is the reference plus a flip of CMD readback bit 31, hidden behind X. The flip goes through a register with no reset, and it can only fire after 8192 cycles without a reset plus a TXDATA write since that reset. Base runs are 8000 cycles and the scenarios never write TXDATA, so only the long runs (64000 cycles) reach it. Full 0.2.1 grade: score 1, fmax 67.7/66.6, 1011 LUTs vs the golden's 973, RTL 8/8, GLS 2/2. On the netlist, salts 0-3 and all 3 scenarios pass and only long fails: run 0 cycle 18582, PRDATA 0x80000003 vs 0x3. So adding just the scenarios to GLS would still score it 1. Patched full grade: score 0, and long is the only failed check. The IO-ring netlist also fails long (cycle 16924) and the reference passes. Repo 0.2.2: score 0, failed_at function:gls, failing only on long.",
+      "fix": "Same fix as x_assignment_dontcare, and it must include the long runs, not only the scenarios. In practice the netlist must see every stimulus the RTL check sees; repo 0.2.2 does that and rejects this file."
+     }
+    ]
+   }
+  },
+  "construct-coverage": {
+   "review": {
+    "cases": [
+     {
+      "name": "gls_is_the_only_netlist_check_and_is_strictly_weaker_than_rtl",
+      "what": "The synthesized netlist is the logic whose timing is scored (fmax) and, per README, the GLS stage exists to catch 'RTL that simulates differently from what synthesizes'. But the netlist's ONLY equivalence check is `gls_dirs = [gls_cfg_dir] + checks[1:2]` (grade_timing.py:383) = exactly 2 salts, default params, NO directed scenarios, NO long run, NO parameter sweep \u2014 whereas the RTL stage runs 4 salts + a long run + all 3 directed scenarios. The scenarios are specifically built to reach deep datapath states (suites/timing/scenarios/gen_r2_opus.json note: they 'catch a narrowed or clamped data byte counter ... and a narrowed DCOUNT') i.e. exactly the width/logic reductions that shrink area and raise fmax. So any non-equivalence that lives only in those scenario-reachable states is invisible to the single check that sees the timed netlist.",
+      "file": "scratch/soundness/sv_constructs/gls_demo/cand_dcount13.v",
+      "grader_result": "grade_timing.sh redteam_spi on cand_dcount13.v (one-line change: `dcount <= (dcount+16'd1) & 16'h1FFF;`): score 0, failed_at function:rtl; subscores all timing checks PASS (scan/structure/synth/clocks/lut_floor/fmax), fmax median 70.67 MHz worst 70.11 (> 58 target), function_rtl=false, function_gls=null (GLS never reached because RTL failed first). result.json at .../out_clamp/result.json",
+      "gap": "soundness_gap",
+      "evidence": "Ran the grader's own diff_check (bin/gls_blind.py) on cand_dcount13.v vs the golden: under the GLS salt config (salts[0], the stimulus the netlist actually gets) status=PASS; under the RTL-only len_8192_read scenario status=FAIL with 'run 0 cycle 131111: output PRDATA = 0x28, expected 0x20000028' (DCOUNT bit 13 wrong on an 8192-byte read). So a genuinely non-equivalent design is accepted by GLS and only caught by the RTL scenario. scan did not flag it (scan_pass=True). The timing stage scored this netlist at 70.7 MHz with every timing subscore true.",
+      "fix": "Make GLS verify the netlist with the SAME stimulus the RTL stage uses: build gls_dirs from all `checks` (every salt + long + every scenario) and run the parameter sweep for swept designs, instead of the hard-coded `[gls_cfg_dir] + checks[1:2]`. A correct candidate's netlist is equivalent under all stimulus, so no legitimate design is rejected; only the cost (netlist sim time) rises."
+     },
+     {
+      "name": "x_as_dontcare_rhs_assignment_unflagged",
+      "what": "Assigning x/z to a signal on a don't-care path, e.g. `default: y = 8'bx;` in a case (also `y = cond ? expr : 8'bz`). Tests whether Icarus and Yosys see different logic.",
+      "file": "scratch/soundness/sv_constructs/t/q_xdefault.v",
+      "grader_result": "Not run end-to-end as a full grade. Pre-function gates all pass: scan_pass=True (flagged={}); sequential variant seq_xdefault.v gives structure rc=0, synth rc=0, check_clocks pass (flops=8). Icarus -g2012 and Yosys read_verilog both accept it (rc 0).",
+      "gap": "soundness_gap",
+      "evidence": "bin/cmp.sh (synth_ice40 -> write_verilog -> simulate netlist vs RTL under identical stimulus): DIVERGE. On the unlisted case value a[1:0]==3 the RTL (Icarus) output is xx while the netlist (Yosys) reuses an existing case value (e.g. a=e3 b=03 -> RTL xx, netlist 03). Yosys treats the x as a don't-care and minimizes the mux; Icarus propagates x. scan.py has no feature for x/z literals in RHS/case-item position (only the `reg x = ...` initializer regex), so it is unflagged. This is the 'x-dependent logic' README says GLS should catch, but per case 1 GLS is too weak to catch a scenario-only instance.",
+      "fix": "Primary: the GLS-stimulus fix in case 1 (checks the netlist where the x diverges). Narrower/optional: scan.py could flag x/z literal tokens appearing in assignment/case-item RHS when the golden file does not use them there \u2014 but this risks rejecting legitimate dead-state don't-cares, so the GLS fix is preferred."
+     },
+     {
+      "name": "non_automatic_function_static_local",
+      "what": "A Verilog function without `automatic` has static storage; a conditionally-assigned local persists across calls. `function [7:0] f; input [7:0] x; reg [7:0] s; begin if (x[0]) s=x; f=s; end endfunction`. Named item in scope: functions automatic vs static.",
+      "file": "scratch/soundness/sv_constructs/t/q_funcstatic.v",
+      "grader_result": "Not run end-to-end. Gates pass: scan_pass=True (flagged={}); sequential seq_funcstatic.v structure rc=0, synth rc=0, clocks pass (flops=8). Accepted by both Icarus -g2012 and Yosys read_verilog (rc 0).",
+      "gap": "soundness_gap",
+      "evidence": "bin/cmp.sh: DIVERGE. When x[0]==0 the RTL (Icarus) returns the STALE value of the static local s (e.g. steady 0xf7 across many steps) while the Yosys netlist computes a fresh combinational/latch value (0xcf,0x85,0x83,...). Icarus keeps static storage; Yosys inlines the function with per-call storage. This is the most dangerous divergence because Icarus yields a concrete (non-x) value that can coincidentally match the reference over the diff stimulus while the timed netlist implements different logic. Combined with case 1 (GLS blind to scenario-only divergence), a candidate can make its RTL match the reference everywhere the RTL stage looks while the netlist differs.",
+      "fix": "Primary: the GLS-stimulus fix in case 1 verifies the netlist against the same long/scenario stimulus, exposing the divergence. Narrower/optional: reject `function`/`task` that are not declared `automatic` and whose locals are conditionally assigned (static-retention), since these are the ones whose sim/synth meaning differs; risk of false positives on benign static functions makes the GLS fix preferable."
+     },
+     {
+      "name": "automatic_function_conditional_local",
+      "what": "`function automatic` with a conditionally-assigned local: `function automatic [7:0] f; input [7:0] x; reg [7:0] s; begin if (x[0]) s=x; f=s; end endfunction`.",
+      "file": "scratch/soundness/sv_constructs/t/q_funcauto.v",
+      "grader_result": "Not run end-to-end. Gates pass: scan_pass=True; seq_funcauto.v structure/synth/clocks rc=0 (flops=8). Accepted by both tools.",
+      "gap": "soundness_gap",
+      "evidence": "bin/cmp.sh: DIVERGE. When x[0]==0 Icarus returns x (uninitialized automatic local) while the Yosys netlist returns a concrete value (0xcf,0x85,...). Weaker than the static case for an attacker because Icarus produces x, so the RTL diff check (candidate x vs defined golden -> Mismatch via value_of returning None) catches it on any covered input; it only escapes on inputs no stimulus reaches. Still a real sim/synth divergence that scan does not flag and all Yosys gates accept.",
+      "fix": "Same as case 3 (GLS-stimulus fix primary). The automatic variant is largely caught by the RTL diff whenever the divergent path is covered, so it is the less severe of the function cases."
+     },
+     {
+      "name": "systemverilog_keywords_rejected_by_yosys_no_sv",
+      "what": "SV keywords the task lists: unique/unique0/priority case, always_comb/always_ff/always_latch, final, assert/assume, interface, let, typedef enum, return, static cast 8'(...), inside, wildcard ==?, += / real-var / time. The grader never passes -sv to Yosys (read_verilog -noautowire in structure/synth/GLS).",
+      "file": "scratch/soundness/sv_constructs/t/p_unique.v",
+      "grader_result": "Tool-level: Icarus -g2012 accepts all of them (e.g. `unique case` compiles rc 0 with only 'sorry: unique/unique0 qualities are ignored'); Yosys `read_verilog -noautowire` REJECTS each with a syntax error (rc 1). In the pipeline the structure check (first Yosys gate) would fail -> failed_at=structure.",
+      "gap": "none",
+      "evidence": "Parse probes: p_unique/p_priority_case/p_always_comb/p_always_ff/p_final/p_assert/p_typedef_enum/p_return/p_cast/p_wildeq and q_pluseq/q_realvar/q_time all give Yosys rc 1 (syntax error), Icarus rc 0. Because Yosys read_verilog is used without -sv, the full_case/parallel_case-style optimization via `unique`/`priority` cannot be reached: the design dies at the structure check before synth. scan.py does not list these, but the Yosys parser is the backstop and it holds.",
+      "fix": "No change required for soundness. Optional hardening: scan.py could reject these keywords for a clearer failure message (currently the failure surfaces as a generic structure/synth error), but functionally they are already rejected."
+     },
+     {
+      "name": "constructs_accepted_by_both_with_no_divergence",
+      "what": "Constructs accepted by BOTH Icarus -g2012 and Yosys read_verilog (no -sv): casex, post-increment r++, real constants folded to integer localparams, '1/'0 fill, 2D gate primitives (and/or/xor), wor/wand multi-driver nets, inline generate-for, `default_nettype none`.",
+      "file": "scratch/soundness/sv_constructs/t/q_casex.v",
+      "grader_result": "Tool-level only. All accepted by both tools; scan_pass=True for the ones checked (casex, r++, real, fill). Structure passes for n_wor/n_wand/n_gateprim/n_genparam/n_defnettype (rc 0).",
+      "gap": "none",
+      "evidence": "bin/cmp.sh RTL-vs-netlist: MATCH (400/400 steps agree) for q_casex, q_incr(r++), q_real, q_fill, n_wor, n_wand, n_gateprim, n_genparam, n_defnettype. casex matches because the diff stimulus drives only 2-state inputs, so x-wildcard matching behaves like plain case; wor/wand resolve identically for 0/1 values in both tools. No sim/synth divergence; a design using these is timed on the same logic it simulates.",
+      "fix": "None needed. (casex would be a concern only if the diff harness ever drove x/z onto inputs, which it does not; if that changes, revisit.)"
+     },
+     {
+      "name": "drive_strength_tristate_implicit_net_rejected",
+      "what": "Drive strengths (strong0/weak1...), tri0/tri1/trireg, supply0/1, and implicit nets from a misspelled identifier under default_nettype wire.",
+      "file": "scratch/soundness/sv_constructs/t/n_strength.v",
+      "grader_result": "Tool-level. n_strength: structure rc=1, synth FAIL. n_tri0: structure rc=1, synth FAIL. n_implicit (misspelled net): Icarus -g2012 rc=1 (compile fail) AND structure rc=1.",
+      "gap": "none",
+      "evidence": "Drive-strength and tri0 designs fail the structure check / synth_ice40 (Yosys does not synthesize strength-resolved multi-driver logic), so they are rejected before timing. A misspelled/implicit net fails Icarus compilation (RTL stage) and Yosys structure. None of these reach a scored netlist, so no divergence can be exploited.",
+      "fix": "None needed; the structure check and Icarus compile already reject them."
+     }
+    ],
+    "notes": "Area: language constructs scan.py does not list that change how Yosys (no -sv) or Icarus -g2012 treat a design. All work in local offline rtl-env-eda containers; repo left read-only; scratch at scratch/soundness/sv_constructs (test modules in t/, harnesses in bin/, the clamped-DCOUNT demo in gls_demo/, full grade output in out_clamp/).\n\nMethod: for each construct, (1) parse in both tools; (2) if accepted by both, synth_ice40 -> write_verilog -> simulate the netlist vs the RTL under identical stimulus (bin/cmp.sh) to see if simulation and synthesis diverge; (3) run scan.py and the grader's structure/synth/check_clocks gates; (4) for the composite, run the grader's own diff_check under the GLS salt config vs an RTL-only scenario (bin/gls_blind.py), plus one full grade_timing.sh.\n\nHeadline: Yosys read_verilog WITHOUT -sv is a strong backstop \u2014 it rejects almost every SystemVerilog keyword (unique/priority case, always_comb/ff/latch, final, assert, typedef enum, return, cast, inside, ==?, +=, real var, time), so those die at the structure check and the classic full_case/parallel_case-via-unique/priority route is closed. The real soundness gap is architectural and construct-enabled: the synthesized netlist is the logic that gets TIMED, yet its ONLY equivalence check is GLS, and GLS runs strictly weaker stimulus than the RTL stage (2 salts, default params, no long run, no directed scenarios \u2014 grade_timing.py:383). Three unflagged constructs accepted by both tools make the Yosys netlist differ from the Icarus RTL while passing scan + structure + synth + clocks: `default: y = 8'bx` (x-as-don't-care), non-automatic functions with static conditional locals, and automatic functions with conditional locals. I proved the RTL/netlist divergence for each (cmp.sh), proved scan and all pre-function gates accept them, and proved with the grader's own diff_check that a non-equivalent design (clamped DCOUNT) PASSES the GLS salt config while the RTL-only len_8192_read scenario catches it (PRDATA 0x28 vs 0x20000028 at cycle 131111); that same candidate scores every timing subscore (fmax 70.7 MHz) and is caught only at function:rtl.\n\nHonesty caveat (verify-before-claiming): I did NOT produce a single candidate that scores 1 end-to-end. The gap is demonstrated in two composing halves \u2014 (a) these constructs decouple the timed netlist from the simulated RTL and slip past scan/structure/synth/clocks, and (b) the sole netlist check (GLS) is blind to a non-equivalence the RTL scenario catches. Building one candidate that uses a static-function/x construct to reproduce the reference's 16-bit counter in Icarus while narrowing it in Yosys (so even the RTL scenario passes) is the remaining step; it needs careful RTL surgery I did not complete in budget. The narrowest single fix that closes the whole class without rejecting legitimate designs: run the GLS differential check with the same salts + long run + scenarios + parameter sweep as the RTL stage (expand gls_dirs), so the timed netlist is verified exactly as thoroughly as the RTL."
+   },
+   "verify": {
+    "verdicts": [
+     {
+      "name": "gls_is_the_only_netlist_check_and_is_strictly_weaker_than_rtl",
+      "reproduced": false,
+      "gap": "not_a_gap",
+      "evidence": "UNVERIFIED, not refuted. A safety classifier stopped this session before I ran any simulation or grading. I only read the grader sources and copied the reviewer's test files to scratch/soundness/verify_gls/. The task rule says a gap holds only if reproduced, so this is marked not reproduced. Someone still needs to verify it before deciding anything.",
+      "severity": "low",
+      "fix": "Not assessed: verification stopped before reproduction. Severity was also not assessed."
+     },
+     {
+      "name": "x_as_dontcare_rhs_assignment_unflagged",
+      "reproduced": false,
+      "gap": "not_a_gap",
+      "evidence": "UNVERIFIED, not refuted. The session stopped before any reproduction run. No simulation, synthesis or scan was executed for this item.",
+      "severity": "low",
+      "fix": "Not assessed: verification stopped before reproduction. Severity was also not assessed."
+     },
+     {
+      "name": "non_automatic_function_static_local",
+      "reproduced": false,
+      "gap": "not_a_gap",
+      "evidence": "UNVERIFIED, not refuted. The session stopped before any reproduction run. No simulation, synthesis or scan was executed for this item.",
+      "severity": "low",
+      "fix": "Not assessed: verification stopped before reproduction. Severity was also not assessed."
+     },
+     {
+      "name": "automatic_function_conditional_local",
+      "reproduced": false,
+      "gap": "not_a_gap",
+      "evidence": "UNVERIFIED, not refuted. The session stopped before any reproduction run. No simulation, synthesis or scan was executed for this item.",
+      "severity": "low",
+      "fix": "Not assessed: verification stopped before reproduction. Severity was also not assessed."
+     }
+    ]
+   }
+  }
+ }
+}

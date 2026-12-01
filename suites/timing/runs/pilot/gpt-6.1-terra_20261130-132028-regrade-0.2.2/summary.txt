@@ -1,0 +1,31 @@
+model gpt-6.1-terra (max 20 tool calls, effort medium, timing-agent-v3)
+pass 18/20 = 90% of scored episodes
+by tier: easy 7/7, medium 6/7, hard 5/6
+by design: gen_r1_fable 3/3, gen_r1_opus 3/3, gen_r2_fable 2/2, gen_r2_opus 2/3, gen_r3_fable 1/1, gen_r3_opus 1/1, gen_r4_fable 1/1, gen_r4_opus 0/1, gen_r6_fable 1/1, gen_r6_opus 1/1, gen_r7_fable 1/1, gen_r7_opus 2/2
+by injected break (tasks built from the same break are correlated): uartf_a/b2 2/2, uartf_c/b1 1/1, uartf_c/b2 3/3, uart_b/b1 2/2, uart_b/b2 3/3, uart_c/b1 1/1, spif_b/b1 1/1, spif_c/b1 2/2, gate1_spi/b1 1/2, spi_a/b1 2/3, spi_b/b1 0/1, timerf_a/b1 1/1, timerf_b/b1 1/1, timerf_c/b1 1/1, gate1_timer_b/b1 1/1, canf_a/b1 1/1, can_a/b1 0/1, gate1_can/b1 0/1, rtcf_a/b1 1/1, rtc_a/b1 1/1, rtc_a/b2 1/1, rtc_b/b1 1/1, onewiref_b/b1 1/1, onewiref_c/b1 1/1, onewire_a/b1 1/1, onewire_a/b2 1/1, onewire_b/b1 1/1, onewire_b/b2 1/1, onewire_c/b1 1/1
+failed at: fmax 2
+cost $5.52 accounted over all 20 attempts (prices $2.0/$10.0 per 1M, cached input at full price); 0.276 per task
+tokens 127968 in (116496 cached), 2008 out per task; 15.8 steps; 2.5 min per episode
+tools: run_flow 80, read_file 80, replace 76, check_behavior 48, submit 16, search 16
+
+task                           tier    score failed at                 median  target   cost steps
+tm_canf_easy_96f557f6          easy        1 None                       51.62   41.96  0.391 19
+tm_rtcf_easy_97ed0114          easy        1 None                       49.64   39.87  0.053 7
+tm_spi_easy_3c75a93f           easy        1 None                       73.13   63.62  0.160 11
+tm_spif_easy_784f3511          easy        1 None                       73.99   63.20  0.253 15
+tm_timer_easy_50b3a6ef         easy        1 None                       55.14   39.02  0.145 12
+tm_uart_easy_3c1f1bcd          easy        1 None                       76.21   54.46  0.187 14
+tm_uartf_easy_4bbc54db         easy        1 None                       79.74   66.11  0.110 10
+tm_onewire_hard_7a73e181       hard        1 None                       79.47   65.55  0.296 19
+tm_rtc_hard_b7f22163           hard        1 None                       43.61   34.57  0.482 20
+tm_spi_hard_8160b0d3           hard        0 fmax                       53.94   63.62  0.406 20
+tm_timerf_hard_694a2f6e        hard        1 None                       57.54   44.37  0.283 18
+tm_uart_hard_fe450216          hard        1 None                       66.03   57.83  0.349 17
+tm_uartf_hard_6ef140df         hard        1 None                       77.86   69.15  0.324 20
+tm_can_medium_7fddaa75         medium      0 fmax                       50.88   51.03  0.481 20
+tm_onewire_medium_e115d585     medium      1 None                       71.69   64.54  0.264 15
+tm_onewiref_medium_3f6e4496    medium      1 None                       87.77   69.38  0.225 15
+tm_spi_medium_020bf599         medium      1 None                       69.87   63.78  0.198 13
+tm_spif_medium_f53ff977        medium      1 None                       70.67   65.39  0.422 20
+tm_uart_medium_0565269b        medium      1 None                       72.53   54.46  0.195 12
+tm_uartf_medium_6cf4e2e9       medium      1 None                       79.61   66.18  0.296 19

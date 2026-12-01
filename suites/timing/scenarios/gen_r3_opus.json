@@ -1,6 +1,6 @@
 {
  "design": "gen_r3_opus",
- "note": "Directed long-horizon scenarios (hidden). Each entry overrides diff.json keys for one extra RTL check: no random resets, cap_i held at 0, only the init writes, then reads of one register with no side effect. psc_65535: PSC = 0xFFFF loaded by UG, CEN = 1; the first tick (CNT 0 -> 1 on PRDATA) comes 65536 cycles later, so a prescaler counter narrower than 16 bits never ticks. cnt_carry_bit31: CNT preloaded to 0x7FFFFFF0, ARR = 0x80000008, center-aligned up then down, so the counter carries and borrows through all 32 bits (0x7FFFFFFF <-> 0x80000000), which natural counting reaches only after 2^31 ticks. cmp_bit31: CNT preloaded to 0x7FFF0000 counting up; CCR0 = 0xFFFF0010 differs from a passing count only in bit 31 (no match allowed), CCR1 = 0x7FFF0020 must match; SR and IRQ show any compare narrower than 32 bits. Mutants and logs: suites/timing/runs/scenarios/timer/gen_r3_opus/.",
+ "note": "Directed long-horizon scenarios (hidden). Each entry overrides diff.json keys for one extra RTL check: no random resets, cap_i held at 0, only the init writes, then reads of one register with no side effect. psc_65535: PSC = 0xFFFF loaded by UG, CEN = 1; the first tick (CNT 0 -> 1 on PRDATA) comes 65536 cycles later, so a prescaler counter narrower than 16 bits never ticks. cnt_carry_bit31: CNT preloaded to 0x7FFFFFF0, ARR = 0x80000008, center-aligned up then down, so the counter carries and borrows through all 32 bits (0x7FFFFFFF <-> 0x80000000), which natural counting reaches only after 2^31 ticks. cmp_bit31: CNT preloaded to 0x7FFF0000 counting up; CCR0 = 0xFFFF0010 differs from a passing count only in bit 31 (no match allowed), CCR1 = 0x7FFF0020 must match; SR and IRQ show any compare narrower than 32 bits. Mutants and logs: suites/timing/runs/scenarios/timer/gen_r3_opus/. deadtime_after_reset (added 2026-12-01, grader 0.2.2, from the 0.2.2 code review): channel 0 in PWM mode 1 with complementary output and the maximum dead time (BDTR MOE=1 DTG=255, CTRL2 PAIR0, CCER all outputs on, ARR 511, CCR0 256, CEN), read-only bus traffic, and reset pulses between two clock edges (subcycle_rate 0.002); every pulse replays the init writes. The spec makes PRESETn asynchronous; a dead-time block that resets only on a clock edge keeps its count through a pulse, and pwm_o[1] differs for a few cycles: catches the gen_r3_opus mutant whose dead-time block resets on a clock edge (mutation study m05_L955), which scored 1 on tm_timer_easy_50b3a6ef without it.",
  "scenarios": [
   {
    "name": "psc_65535",
@@ -204,6 +204,78 @@
    ],
    "cycles": 200,
    "runs": 1
+  },
+  {
+   "name": "deadtime_after_reset",
+   "reset": {
+    "random_rate": 0.0,
+    "subcycle_rate": 0.002
+   },
+   "apb": {
+    "phases": [],
+    "weights": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "p_idle": 0.8,
+    "p_write": 0.0,
+    "p_misaligned": 0.0,
+    "p_alias": 0.0,
+    "p_random_addr": 0.0,
+    "p_near_addr": 0.0,
+    "init_writes": [
+     [
+      72,
+      8447
+     ],
+     [
+      76,
+      4
+     ],
+     [
+      32,
+      4369
+     ],
+     [
+      44,
+      511
+     ],
+     [
+      48,
+      256
+     ],
+     [
+      16,
+      96
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "cycles": 12000,
+   "runs": 8
   }
  ]
 }
