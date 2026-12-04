@@ -1,0 +1,134 @@
+{
+ "source": "reports/Hard design generator prompt draft.md",
+ "source_sha256": "7a00472490c12bf47d85d08debe60eed6a4d7942262fbc94bfd2482984b1e3c9",
+ "rounds": [
+  {
+   "round": 8,
+   "product": "spi_tgt",
+   "name": "SPI target",
+   "arm": "A",
+   "top": "gen_spi_tgt",
+   "pins": "sck_i:in:1,cs_n_i:in:1,mosi_i:in:1,miso_o:out:1,miso_oe:out:1",
+   "prompt": null,
+   "brief": "An SPI target (slave) controller. The external controller drives `sck_i`, `cs_n_i` and `mosi_i`, and the block drives `miso_o` with `miso_oe`. All three inputs are sampled on PCLK through a 2-stage synchronizer, and SCK is at most PCLK/8. Four clock modes defined by edge index, word sizes of 8, 16 and 32 bits, MSB or LSB first, 4-entry TX and RX FIFOs, a transmit-arm bit sampled when CS falls, an underrun pattern register, overflow, underrun and CS-abort flags, a CS-inactive timeout, and interrupts.",
+   "added_to_draft": null,
+   "seeds": [
+    "gen_r8_opus",
+    "gen_r8_fable"
+   ],
+   "brief_sha256": "6c850a07f756b673f62c491b522273a318c8cd12f0d6d4f09088696eaa005595"
+  },
+  {
+   "round": 9,
+   "product": "spi_tgt",
+   "name": "SPI target",
+   "arm": "B",
+   "top": "gen_spi_tgt",
+   "pins": "sck_i:in:1,cs_n_i:in:1,mosi_i:in:1,miso_o:out:1,miso_oe:out:1",
+   "prompt": "prompts/hard_v2.md",
+   "brief": "An SPI target (slave) controller. The external controller drives `sck_i`, `cs_n_i` and `mosi_i`, and the block drives `miso_o` with `miso_oe`. All three inputs are sampled on PCLK through a 2-stage synchronizer, and SCK is at most PCLK/8. Four clock modes defined by edge index, word sizes of 8, 16 and 32 bits, MSB or LSB first, 4-entry TX and RX FIFOs, a transmit-arm bit sampled when CS falls, an underrun pattern register, overflow, underrun and CS-abort flags, a CS-inactive timeout, and interrupts. Mechanisms: (A) an external clock sampled with PCLK, (F) FIFO push and pop on the same edge, (C) reconfiguration while a transaction runs. Interaction points: a TX FIFO write completes on the PCLK edge where the synchronized SCK edge loads the next word; CS rises in the middle of a word while the RX FIFO is full; the underrun pattern register is written while the pattern is being shifted out; an APB read pops the RX FIFO on the edge a completed word is pushed.",
+   "added_to_draft": null,
+   "seeds": [
+    "gen_r9_opus",
+    "gen_r9_fable"
+   ],
+   "brief_sha256": "1fd6fbad90eb63ed2389de8b4d9e5ee88f967ec066c0e3c7cf40f1f074acf1a9"
+  },
+  {
+   "round": 10,
+   "product": "lin",
+   "name": "LIN responder",
+   "arm": "A",
+   "top": "gen_lin",
+   "pins": "lin_rx_i:in:1,lin_tx_o:out:1",
+   "prompt": null,
+   "brief": "A LIN responder (slave) node controller on one shared line. `lin_rx_i` is the bus level and `lin_tx_o` drives it dominant (0), and the block judges the AND of the bus and its own drive. A break detector and an auto-baud measurement of the sync field, both timed in PCLK through a 2-stage synchronizer and a programmable glitch filter; header reception with an identifier parity check; a response table of 8 identifiers, each set to publish, subscribe or ignore with a data length of 1 to 8 bytes; classic and enhanced checksums; bit-error detection while transmitting; header and response timeouts; a sleep command and wake-up pulse detection; error flags and interrupts.",
+   "added_to_draft": null,
+   "seeds": [
+    "gen_r10_opus",
+    "gen_r10_fable"
+   ],
+   "brief_sha256": "293e753f5d35edff41111c3a76d137a80c1b789bc7a26c8dc2056e6563be1b4b"
+  },
+  {
+   "round": 11,
+   "product": "lin",
+   "name": "LIN responder",
+   "arm": "B",
+   "top": "gen_lin",
+   "pins": "lin_rx_i:in:1,lin_tx_o:out:1",
+   "prompt": "prompts/hard_v2.md",
+   "brief": "A LIN responder (slave) node controller on one shared line. `lin_rx_i` is the bus level and `lin_tx_o` drives it dominant (0), and the block judges the AND of the bus and its own drive. A break detector and an auto-baud measurement of the sync field, both timed in PCLK through a 2-stage synchronizer and a programmable glitch filter; header reception with an identifier parity check; a response table of 8 identifiers, each set to publish, subscribe or ignore with a data length of 1 to 8 bytes; classic and enhanced checksums; bit-error detection while transmitting; header and response timeouts; a sleep command and wake-up pulse detection; error flags and interrupts. Mechanisms: (B) an input judged against the block's own timebase through a synchronizer and a filter, (D) a second agent sharing the line, (E) a multi-step protocol with abort and error recovery. Interaction points: the filter length is changed while the sync field is being measured; a bit error is detected on the last data byte of a published response; a new break arrives while a response is being transmitted; the measured bit time from a sync field falls outside the accepted range while a response is pending.",
+   "added_to_draft": null,
+   "seeds": [
+    "gen_r11_opus",
+    "gen_r11_fable"
+   ],
+   "brief_sha256": "c19fe971d803064196b02e40b9c3eb63911d40fccd3b51ebdabae5e53ae4b06c"
+  },
+  {
+   "round": 12,
+   "product": "wdt",
+   "name": "windowed watchdog",
+   "arm": "A",
+   "top": "gen_wdt",
+   "pins": "rst_req_o:out:1,freeze_i:in:1",
+   "prompt": null,
+   "brief": "A windowed watchdog with a key-protected register interface. A 12-bit down-counter clocked by a prescaled tick derived from PCLK; start, unlock, refresh and relock key values; prescaler, reload, window and early-warning registers that update through busy flags and take effect at stated later events; stated outcomes for a refresh outside the window and for a refresh while a previous refresh is pending; an early-warning interrupt; a reset-request output held until a stated clear; a sticky reset-cause register; a debug freeze input. Pins: `rst_req_o`, `freeze_i`, `IRQ`.",
+   "added_to_draft": "Pins: `rst_req_o`, `freeze_i`, `IRQ`.",
+   "seeds": [
+    "gen_r12_opus",
+    "gen_r12_fable"
+   ],
+   "brief_sha256": "632bf095708e1001ccd330b70c4aeb3c4f9f4e2db179a66c47c41c9ec4f72199"
+  },
+  {
+   "round": 13,
+   "product": "wdt",
+   "name": "windowed watchdog",
+   "arm": "B",
+   "top": "gen_wdt",
+   "pins": "rst_req_o:out:1,freeze_i:in:1",
+   "prompt": "prompts/hard_v2.md",
+   "brief": "A windowed watchdog with a key-protected register interface. A 12-bit down-counter clocked by a prescaled tick derived from PCLK; start, unlock, refresh and relock key values; prescaler, reload, window and early-warning registers that update through busy flags and take effect at stated later events; stated outcomes for a refresh outside the window and for a refresh while a previous refresh is pending; an early-warning interrupt; a reset-request output held until a stated clear; a sticky reset-cause register; a debug freeze input. Pins: `rst_req_o`, `freeze_i`, `IRQ`. Mechanisms: (C) reconfiguration while the counter runs, (G) shadow registers that load at a later event, (F) a counter where reload and count can land on the same edge. Interaction points: a prescaler write completes in the middle of a division; a window write lands on the edge the counter reaches the window value; a refresh is issued on the edge a reload update completes; the freeze input rises while a busy flag is set.",
+   "added_to_draft": "Pins: `rst_req_o`, `freeze_i`, `IRQ`.",
+   "seeds": [
+    "gen_r13_opus",
+    "gen_r13_fable"
+   ],
+   "brief_sha256": "1ccc30b13409267ffce36666a9e79179d9d4c0c80b9ea2ed1f1169b78268e00b"
+  },
+  {
+   "round": 14,
+   "product": "timer",
+   "name": "general-purpose timer (control)",
+   "arm": "A",
+   "top": "gen_timer",
+   "pins": "cap_i:in:4,pwm_o:out:4",
+   "prompt": null,
+   "brief": "A general-purpose timer in the style of a microcontroller timer: 32-bit counter, 16-bit prescaler; up, down and center-aligned modes; 4 channels, each capture or compare/PWM; capture input filter (programmable sample count) and edge select; preload (shadow) registers applied at the update event; software update event; one-pulse mode; per-channel flags, write-1-to-clear, with overcapture flags; interrupt enables. Pins: `cap_i[3:0]`, `pwm_o[3:0]`, `IRQ`.",
+   "added_to_draft": null,
+   "seeds": [
+    "gen_r14_opus",
+    "gen_r14_fable"
+   ],
+   "brief_sha256": "47273f4abe2bb6c78e2b85524c1b7bce2471aeae369cbc0f22a94a7bab79cf10"
+  },
+  {
+   "round": 15,
+   "product": "timer",
+   "name": "general-purpose timer (control)",
+   "arm": "B",
+   "top": "gen_timer",
+   "pins": "cap_i:in:4,pwm_o:out:4",
+   "prompt": "prompts/hard_v2.md",
+   "brief": "A general-purpose timer in the style of a microcontroller timer: 32-bit counter, 16-bit prescaler; up, down and center-aligned modes; 4 channels, each capture or compare/PWM; capture input filter (programmable sample count) and edge select; preload (shadow) registers applied at the update event; software update event; one-pulse mode; per-channel flags, write-1-to-clear, with overcapture flags; interrupt enables. Pins: `cap_i[3:0]`, `pwm_o[3:0]`, `IRQ`. Mechanisms: (G) shadow registers that load at the update event, (C) reconfiguration while counting, (B) capture inputs judged through a synchronizer and a filter. Interaction points: a preload write lands on the update-event edge; the direction changes at a center-aligned turnaround on the same edge as a compare match; a capture edge arrives on the edge the filter length is changed; a software update event and an overflow land on the same edge.",
+   "added_to_draft": null,
+   "seeds": [
+    "gen_r15_opus",
+    "gen_r15_fable"
+   ],
+   "brief_sha256": "0513186e9b62a15bafa82ddbb54bee2ba392b5629a64239cc11b177048ee8de6"
+  }
+ ]
+}

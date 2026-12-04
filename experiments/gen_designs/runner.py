@@ -68,7 +68,7 @@ RUN_RESULTS = "run3"               # results/gen/<this>: this run's probes and f
 REPROBE_BAND = (0.35, 0.65)        # pooled Terra strict in this band after one probe: probe once more
 CLAUDE_PROBE_GATE, CLAUDE_PROBE_SAMPLES = 0.65, 4   # Terra pooled strict <= gate: cross-family Claude probe
 TIE_MARGIN, HARD_FLOOR = 0.05, 0.50
-TERMINAL = ("done", "dropped", "not_selected")
+TERMINAL = ("done", "dropped", "not_selected", "held")   # held: a "hold" round stopped after install
 MAX_STEP_FAILURES = 3
 MUTANTS = 40
 GRADE_JOBS, BUILD_JOBS = 6, 6
@@ -112,6 +112,29 @@ ROUNDS = [
     {"round": 7, "top": "gen_onewire", "pins": "ow_o:out:1,ow_oe:out:1,ow_i:in:1,spu_o:out:1",
      "prompt": "prompts/onewire.md",
      "brief": "A 1-Wire bus master with an APB interface, following the semantics of Maxim's DS1WM and DS2482 with its own register layout. Standard and overdrive speed, each with its own clock divisor; bus reset with presence detect and short detect; single-bit, write-byte and read-byte commands; a block-transfer command that moves a programmed number of bytes through 4-entry TX and RX FIFOs; a search Triplet command (two read slots and one direction write slot, with the direction result reported); a 2-flop synchronizer and a programmable glitch filter on the bus input, with every sample taken from the filtered level; a recovery wait for the bus to be high before each slot, with a programmable stuck-low timeout; strong pullup output armed by a configuration bit that clears itself; active pullup on the bus output; a configuration register that accepts a write only when its upper nibble is the complement of its lower nibble; a Dallas CRC-8 accumulator over transferred bytes; abort; busy, presence, short, timeout, command-rejected and FIFO status with write-1-to-clear flags and interrupt enables. Pins: `ow_o`, `ow_oe`, `ow_i`, `spu_o`, `IRQ`. The block contains a model of the open-drain wire: it sees the AND of `ow_i` and its own pulldown."},
+    # hard_ab A/B rounds (experiments/hard_ab/PREREG.md): arm A = generate_prompt.md with the product paragraph,
+    # arm B = prompts/hard_v2.md with the full brief; briefs from experiments/hard_ab/briefs.json. "hold": after
+    # install the seed goes to stage "held" (terminal): no probes, no selection, no final solve here.
+    {"round": 8, "top": "gen_spi_tgt", "pins": "sck_i:in:1,cs_n_i:in:1,mosi_i:in:1,miso_o:out:1,miso_oe:out:1", "hold": True,
+     "brief": "An SPI target (slave) controller. The external controller drives `sck_i`, `cs_n_i` and `mosi_i`, and the block drives `miso_o` with `miso_oe`. All three inputs are sampled on PCLK through a 2-stage synchronizer, and SCK is at most PCLK/8. Four clock modes defined by edge index, word sizes of 8, 16 and 32 bits, MSB or LSB first, 4-entry TX and RX FIFOs, a transmit-arm bit sampled when CS falls, an underrun pattern register, overflow, underrun and CS-abort flags, a CS-inactive timeout, and interrupts."},
+    {"round": 9, "top": "gen_spi_tgt", "pins": "sck_i:in:1,cs_n_i:in:1,mosi_i:in:1,miso_o:out:1,miso_oe:out:1", "hold": True,
+     "prompt": "prompts/hard_v2.md",
+     "brief": "An SPI target (slave) controller. The external controller drives `sck_i`, `cs_n_i` and `mosi_i`, and the block drives `miso_o` with `miso_oe`. All three inputs are sampled on PCLK through a 2-stage synchronizer, and SCK is at most PCLK/8. Four clock modes defined by edge index, word sizes of 8, 16 and 32 bits, MSB or LSB first, 4-entry TX and RX FIFOs, a transmit-arm bit sampled when CS falls, an underrun pattern register, overflow, underrun and CS-abort flags, a CS-inactive timeout, and interrupts. Mechanisms: (A) an external clock sampled with PCLK, (F) FIFO push and pop on the same edge, (C) reconfiguration while a transaction runs. Interaction points: a TX FIFO write completes on the PCLK edge where the synchronized SCK edge loads the next word; CS rises in the middle of a word while the RX FIFO is full; the underrun pattern register is written while the pattern is being shifted out; an APB read pops the RX FIFO on the edge a completed word is pushed."},
+    {"round": 10, "top": "gen_lin", "pins": "lin_rx_i:in:1,lin_tx_o:out:1", "hold": True,
+     "brief": "A LIN responder (slave) node controller on one shared line. `lin_rx_i` is the bus level and `lin_tx_o` drives it dominant (0), and the block judges the AND of the bus and its own drive. A break detector and an auto-baud measurement of the sync field, both timed in PCLK through a 2-stage synchronizer and a programmable glitch filter; header reception with an identifier parity check; a response table of 8 identifiers, each set to publish, subscribe or ignore with a data length of 1 to 8 bytes; classic and enhanced checksums; bit-error detection while transmitting; header and response timeouts; a sleep command and wake-up pulse detection; error flags and interrupts."},
+    {"round": 11, "top": "gen_lin", "pins": "lin_rx_i:in:1,lin_tx_o:out:1", "hold": True,
+     "prompt": "prompts/hard_v2.md",
+     "brief": "A LIN responder (slave) node controller on one shared line. `lin_rx_i` is the bus level and `lin_tx_o` drives it dominant (0), and the block judges the AND of the bus and its own drive. A break detector and an auto-baud measurement of the sync field, both timed in PCLK through a 2-stage synchronizer and a programmable glitch filter; header reception with an identifier parity check; a response table of 8 identifiers, each set to publish, subscribe or ignore with a data length of 1 to 8 bytes; classic and enhanced checksums; bit-error detection while transmitting; header and response timeouts; a sleep command and wake-up pulse detection; error flags and interrupts. Mechanisms: (B) an input judged against the block's own timebase through a synchronizer and a filter, (D) a second agent sharing the line, (E) a multi-step protocol with abort and error recovery. Interaction points: the filter length is changed while the sync field is being measured; a bit error is detected on the last data byte of a published response; a new break arrives while a response is being transmitted; the measured bit time from a sync field falls outside the accepted range while a response is pending."},
+    {"round": 12, "top": "gen_wdt", "pins": "rst_req_o:out:1,freeze_i:in:1", "hold": True,
+     "brief": "A windowed watchdog with a key-protected register interface. A 12-bit down-counter clocked by a prescaled tick derived from PCLK; start, unlock, refresh and relock key values; prescaler, reload, window and early-warning registers that update through busy flags and take effect at stated later events; stated outcomes for a refresh outside the window and for a refresh while a previous refresh is pending; an early-warning interrupt; a reset-request output held until a stated clear; a sticky reset-cause register; a debug freeze input. Pins: `rst_req_o`, `freeze_i`, `IRQ`."},
+    {"round": 13, "top": "gen_wdt", "pins": "rst_req_o:out:1,freeze_i:in:1", "hold": True,
+     "prompt": "prompts/hard_v2.md",
+     "brief": "A windowed watchdog with a key-protected register interface. A 12-bit down-counter clocked by a prescaled tick derived from PCLK; start, unlock, refresh and relock key values; prescaler, reload, window and early-warning registers that update through busy flags and take effect at stated later events; stated outcomes for a refresh outside the window and for a refresh while a previous refresh is pending; an early-warning interrupt; a reset-request output held until a stated clear; a sticky reset-cause register; a debug freeze input. Pins: `rst_req_o`, `freeze_i`, `IRQ`. Mechanisms: (C) reconfiguration while the counter runs, (G) shadow registers that load at a later event, (F) a counter where reload and count can land on the same edge. Interaction points: a prescaler write completes in the middle of a division; a window write lands on the edge the counter reaches the window value; a refresh is issued on the edge a reload update completes; the freeze input rises while a busy flag is set."},
+    {"round": 14, "top": "gen_timer", "pins": "cap_i:in:4,pwm_o:out:4", "hold": True,
+     "brief": "A general-purpose timer in the style of a microcontroller timer: 32-bit counter, 16-bit prescaler; up, down and center-aligned modes; 4 channels, each capture or compare/PWM; capture input filter (programmable sample count) and edge select; preload (shadow) registers applied at the update event; software update event; one-pulse mode; per-channel flags, write-1-to-clear, with overcapture flags; interrupt enables. Pins: `cap_i[3:0]`, `pwm_o[3:0]`, `IRQ`."},
+    {"round": 15, "top": "gen_timer", "pins": "cap_i:in:4,pwm_o:out:4", "hold": True,
+     "prompt": "prompts/hard_v2.md",
+     "brief": "A general-purpose timer in the style of a microcontroller timer: 32-bit counter, 16-bit prescaler; up, down and center-aligned modes; 4 channels, each capture or compare/PWM; capture input filter (programmable sample count) and edge select; preload (shadow) registers applied at the update event; software update event; one-pulse mode; per-channel flags, write-1-to-clear, with overcapture flags; interrupt enables. Pins: `cap_i[3:0]`, `pwm_o[3:0]`, `IRQ`. Mechanisms: (G) shadow registers that load at the update event, (C) reconfiguration while counting, (B) capture inputs judged through a synchronizer and a filter. Interaction points: a preload write lands on the update-event edge; the direction changes at a center-aligned turnaround on the same edge as a compare match; a capture edge arrives on the edge the filter length is changed; a software update event and an overflow land on the same edge."},
 ]
 ROUND_BY = {r["round"]: r for r in ROUNDS}
 
@@ -1046,6 +1069,9 @@ def do_install(seed, rnd):
                                "from_call": st["gen_calls"][-1]["name"] if st["gen_calls"] else None})
         save_state()
     log(f"{seed}: installed v{v}: {lines} lines, {counts['caught']} caught bugs, pool {counts['pool']}")
+    if rnd.get("hold"):              # hard_ab rounds: never go on to paid probes from this runner
+        set_stage(seed, "held")
+        return
     set_stage(seed, "probe")
 
 
@@ -1709,12 +1735,18 @@ def runner_alive():
 
 
 def main():
-    global MODE, LOCK_FD
+    global MODE, LOCK_FD, RUN_RESULTS, MAX_LIMIT_WAITS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["run", "smoke", "report", "status"])
     ap.add_argument("--stop-after", choices=["gen", "gate", "install", "probe"])
     ap.add_argument("--smoke", action="store_true", help="report/status for the smoke test")
+    ap.add_argument("--run-results", default=RUN_RESULTS,
+                    help=f"name of this run: results/gen/<name>, and per-run counters (limit waits) start fresh "
+                         f"the first time a name is used (default {RUN_RESULTS})")
+    ap.add_argument("--max-limit-waits", type=int, default=MAX_LIMIT_WAITS,
+                    help=f"30-minute plan usage-limit waits before the run stops (default {MAX_LIMIT_WAITS})")
     a = ap.parse_args()
+    RUN_RESULTS, MAX_LIMIT_WAITS = a.run_results, a.max_limit_waits
     if a.cmd in ("run", "smoke"):      # one runner at a time (they share the Terra ledger and the Claude limit)
         LOCK_FD = open(LOCK_PATH, "a+")
         try:
