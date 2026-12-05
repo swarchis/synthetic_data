@@ -133,6 +133,11 @@ async def run_one(dut, run):
     gens = {n: InputGen(rules.get(n, CFG.get("default_input", {"kind": "random"})), len(getattr(dut, n)), rng)
             for n in INPUTS if n not in special | bus}
     phases = CFG.get("phases") or [{"cycles": CYCLES, "inputs": {}}]
+    # Opt-in (diff.json "phase_offset": true; off by default): each run starts at a seeded point of the phase
+    # schedule instead of at phase 0, so runs shorter than the schedule still sample all of it. The start has its
+    # own generator and takes no draw from the stimulus generator.
+    start = (make_rng(f"{CFG['top']}-{json.dumps(PARAMS, sort_keys=True)}-{run}{salt}-phase")
+             .randrange(sum(p["cycles"] for p in phases)) if CFG.get("phase_offset") else 0)
 
     if CLOCK:
         cocotb.start_soon(Clock(getattr(dut, CLOCK["name"]), CLOCK.get("period_ns", 10), "ns").start())
@@ -155,7 +160,7 @@ async def run_one(dut, run):
         if WAITS and cycle >= CYCLES + apb.total_waits:      # wait cycles do not count toward the run length
             break
         # Which phase are we in? Phases repeat.
-        t, ph = cycle % sum(p["cycles"] for p in phases), None
+        t, ph = (cycle + start) % sum(p["cycles"] for p in phases), None
         for p in phases:
             if t < p["cycles"]:
                 ph = p
