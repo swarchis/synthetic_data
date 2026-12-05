@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -510,7 +510,6 @@
+                                         csum       <= m_enh ? rsh : 8'd0;
+                                         if (m_mode == M_SUB) begin
+                                             state   <= S_RX;
+-                                            rto_pre <= 13'd0;
+                                             rto_cnt <= 7'd0;
+                                         end else if (m_mode == M_PUB) begin
+                                             state <= S_TX;

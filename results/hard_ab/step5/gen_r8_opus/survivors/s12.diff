@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -362,7 +362,6 @@
+             if (samp) begin
+                 if (last_rx) begin
+                     rbits <= 5'd0;
+-                    rxsh  <= 32'h0000_0000;
+                     wcnt  <= wcnt + 8'd1;
+                 end else begin
+                     rbits        <= rbits + 5'd1;

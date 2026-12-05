@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The edit drops the reset of the pair-0 dead-time count, so it is unknown after reset and stays unknown until the lead channel's output reference changes. The spec requires DT0 = 0 after reset, so with complementary mode, enabled pins and MOE = 1 the complementary pin must show 1.",
+ "spec_quote": [
+  "Its **complementary level** is 1 while Q*k* = 0 and DT*k* = 0, and 0 otherwise.",
+  "While PRESETn = 0: every register field has the reset value in the register map (so MOE = 0); the prescaler counter, the active prescaler value, the active compare values, the repetition counter REP, OCREF0 to OCREF3, the overcapture counts, the active output modes and active output enables, the delayed references Q0 and Q1, the dead-time counts DT0 and DT1, the synchronizer flip-flops, the filtered levels, the filter counts, the edge-detector registers, the sample counter D, the trigger edge register TRD, the clear latch CLRL and the event counters are 0; the active auto-reload value is 0xFFFFFFFF; IRQ is 0."
+ ],
+ "input_limits": [],
+ "effect": "After reset, with pair 0 in complementary mode, both pins enabled and MOE set, pin 1 of pwm_o is unknown instead of showing 1."
+}

@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -218,7 +218,7 @@
+         if (!rst_n) begin
+             ent0 <= 32'h0000_0000;
+             ent1 <= 32'h0000_0000;
+-            ent2 <= 32'h0000_0000;
++            ent2 <= 32'h00000001;
+             ent3 <= 32'h0000_0000;
+         end else if (do_push) begin
+             case (wptr)

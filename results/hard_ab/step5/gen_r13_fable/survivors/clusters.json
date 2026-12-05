@@ -1,0 +1,27 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   68,
+   74
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s01",
+   "s03"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "instance",
+  "lines": [
+   1068,
+   1078
+  ],
+  "first_line": "gen_wdt_irq u_irq (",
+  "survivors": [
+   "s02"
+  ]
+ }
+]

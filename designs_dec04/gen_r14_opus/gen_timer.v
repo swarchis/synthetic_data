@@ -606,7 +606,6 @@ module gen_timer (
     assign word   = PADDR[11:2];
 
     // PADDR[31:12] and PADDR[1:0] are not decoded.
-    wire   unused_paddr_bits = |{PADDR[31:12], PADDR[1:0]};
 
     assign apb_wr = PSEL & PENABLE &  PWRITE;
     assign apb_rd = PSEL & PENABLE & ~PWRITE;

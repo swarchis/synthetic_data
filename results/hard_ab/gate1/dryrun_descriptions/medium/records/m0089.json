@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit removes the prescaler-counter restart on an immediate prescaler load, so the prescaler keeps the count it had when the counter was stopped. The spec says an immediate prescaler load makes the prescaler counter 0.",
+ "spec_quote": [
+  "On its edge, besides the PSC register taking PWDATA[15:0], the active prescaler value also takes PWDATA[15:0] and the prescaler counter becomes 0."
+ ],
+ "input_limits": [],
+ "effect": "After the counter is stopped part-way through a prescaler period and PSC is written with PSCIM = 1, re-enabling the counter makes CNT advance too early: the first count comes after fewer than PSC + 1 cycles, because the prescaler resumes from where it stopped instead of starting from 0."
+}

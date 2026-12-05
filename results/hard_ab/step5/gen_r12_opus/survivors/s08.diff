@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -589,7 +589,7 @@
+     .clk    (PCLK),
+     .rst_n  (PRESETn),
+     .wr     (prot_ok & sel_ewr),
+-    .wdata  (PWDATA[11:0]),
++    .wdata  (PWDATA[12:0]),
+     .upd    (upd),
+     .active (ewr_q),
+     .busy   (evu)

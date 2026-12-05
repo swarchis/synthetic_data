@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -461,7 +461,7 @@
+                         if ((state == S_PID) && hto_hit) begin
+                             state      <= S_IDLE;
+                             ev[EV_HTO] <= 1'b1;
+-                        end else if ((state == S_RX) && rto_hit) begin
++                        end else if ((state != S_RX) && rto_hit) begin
+                             state      <= S_IDLE;
+                             ev[EV_RTO] <= 1'b1;
+                         end else if (!rxph) begin

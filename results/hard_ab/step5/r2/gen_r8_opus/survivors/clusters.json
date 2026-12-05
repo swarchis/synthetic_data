@@ -1,0 +1,68 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   120,
+   134
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s04"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "function",
+  "lines": [
+   245,
+   254
+  ],
+  "first_line": "function [4:0] last_bit;",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   300,
+   379
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s02",
+   "s05",
+   "s06",
+   "s07",
+   "s08",
+   "s09",
+   "s10"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "assign",
+  "lines": [
+   384,
+   384
+  ],
+  "first_line": "assign tx_pop_o   = tx_load & ~tx_empty_i;",
+  "survivors": [
+   "s11"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "instance",
+  "lines": [
+   649,
+   654
+  ],
+  "first_line": "spi_tgt_sync #(.RST_VAL(1'b0)) u_sync_sck (",
+  "survivors": [
+   "s03"
+  ]
+ }
+]

@@ -1,0 +1,10 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -169,7 +169,6 @@
+   always @(posedge clk or negedge rst_n) begin
+     if (!rst_n) begin
+       unlocked <= 1'b0;
+-      ucnt     <= {UWIN_W{1'b0}};
+     end else if (k_unlock) begin
+       unlocked <= 1'b1;
+       ucnt     <= {UWIN_W{1'b1}};

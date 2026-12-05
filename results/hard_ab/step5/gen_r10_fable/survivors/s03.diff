@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -778,7 +778,7 @@
+                                 3'd2:    asm_n[23:16] = rx_byte_i;
+                                 3'd3:    asm_n[31:24] = rx_byte_i;
+                                 3'd4:    asm_n[39:32] = rx_byte_i;
+-                                3'd5:    asm_n[47:40] = rx_byte_i;
++                                3'd5:    asm_n[46:40] = rx_byte_i;
+                                 3'd6:    asm_n[55:48] = rx_byte_i;
+                                 default: asm_n[63:56] = rx_byte_i;
+                             endcase

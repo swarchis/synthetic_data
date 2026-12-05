@@ -1,0 +1,149 @@
+{
+ "seed": "gen_r11_fable",
+ "golden_sha256": "00933a24910bb75cb97d2522bdfca88922575f52a884269967903f1e5083a8cb",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "compare_flip",
+   "line": 1080,
+   "end_line": 1080,
+   "before": "wire [15:0] bt_wval  = (PWDATA[15:0] < BT_FLOOR) ? BT_FLOOR : PWDATA[15:0];",
+   "after": "wire [15:0] bt_wval  = (PWDATA[15:0] <= BT_FLOOR) ? BT_FLOOR : PWDATA[15:0];",
+   "cluster": "c09",
+   "sha256": "4f66138e454f57b03855115cdc02a4910aa7996699b43407ae8c061767708285"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 47,
+   "end_line": 47,
+   "before": "sync1 <= 1'b1;",
+   "after": "sync1 <= 1'b0;",
+   "cluster": "c01",
+   "sha256": "051e9ac15a694bf9451ad7926e30efcea2e7a5f276614eec42ca47077fc272f2"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 111,
+   "end_line": 111,
+   "before": "used    <= 1'b0;",
+   "after": "used    <= 1'b1;",
+   "cluster": "c02",
+   "sha256": "98e9f6ad9155342ef040d0cf4fa6d8dd06026b67132f8647c27c063972ea2ce7"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 523,
+   "end_line": 523,
+   "before": "htmr <= 16'd0;",
+   "after": "htmr <= 16'd1;",
+   "cluster": "c04",
+   "sha256": "8f3d2e36e6936143c5f2c5aa3aa73342d905b619fdee6c1a2e9b12cd0486de44"
+  },
+  {
+   "id": "s05",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 623,
+   "end_line": 623,
+   "before": "wire diag = (lk_id == 6'h3C) | (lk_id == 6'h3D);",
+   "after": "wire diag = (lk_id == 6'h3C) | (lk_id == 6'h3C);",
+   "cluster": "c05",
+   "sha256": "36848a9cbf6b2063e051f36e65b1b2a537fc6805aff85a2937c385aac9fdeab5"
+  },
+  {
+   "id": "s06",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 787,
+   "end_line": 787,
+   "before": "3'd5:    byte_of = d[47:40];",
+   "after": "3'd4:    byte_of = d[47:40];",
+   "cluster": "c07",
+   "sha256": "8df4ca35474b7adc4e536082120c8303819fbf1de0357d5abda3f2f9f79bf7b4"
+  },
+  {
+   "id": "s07",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 803,
+   "end_line": 803,
+   "before": "tbyte <= 4'd0;",
+   "after": "tbyte <= 4'd1;",
+   "cluster": "c08",
+   "sha256": "fa3061fac08076bcb67e45e7c52fb70191f39137a5c93b857cc358b3bab3aff6"
+  },
+  {
+   "id": "s08",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 1125,
+   "end_line": 1125,
+   "before": "ien <= PWDATA[23:0] & FLAG_MASK;",
+   "after": "ien <= PWDATA[24:0] & FLAG_MASK;",
+   "cluster": "c10",
+   "sha256": "53522c6b56bdcc97cbaf2901f51e956bbb550eb069417dd3a81a89ac3e46ec86"
+  },
+  {
+   "id": "s09",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 47,
+   "end_line": 47,
+   "before": "sync1 <= 1'b1;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "7e3365de97bafb14dd9a320271b4ebece6f1bfb193c62e461fdc89db7683045d"
+  },
+  {
+   "id": "s10",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 112,
+   "end_line": 112,
+   "before": "slp_run <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c02",
+   "sha256": "28b0cb7f786e7a6ba54b9c59a28bdb667c09744c883487a5d9de679b1f000d9e"
+  },
+  {
+   "id": "s11",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 206,
+   "end_line": 206,
+   "before": "bitn   <= 4'd0;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "bd02ff7d6ad4b6498b01010d8aee968b62efc14ad334b890a453af517b494722"
+  },
+  {
+   "id": "s12",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 698,
+   "end_line": 698,
+   "before": "wire e_rxok    = e_rxlast & ~rx_ferr & cks_ok;",
+   "after": "wire e_rxok    = e_rxlast & ~st_slp & cks_ok;",
+   "cluster": "c06",
+   "sha256": "e9016d0fb721b7395151b5ca72bf175a479b6825b91b84506d1c15165b857ada"
+  },
+  {
+   "id": "s13",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 806,
+   "end_line": 806,
+   "before": "end else if (!en | cmd_sleep | brk_ev) begin",
+   "after": "end else if (!en | cmd_sleep | st_slp) begin",
+   "cluster": "c08",
+   "sha256": "f4d2d94b48e598d216a6eba4fe367167b760f37deaf321b0addeab332ec78a95"
+  }
+ ]
+}

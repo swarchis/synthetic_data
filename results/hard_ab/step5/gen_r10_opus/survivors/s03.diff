@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -252,7 +252,7 @@
+     wire [3:0] nlast   = {1'b0, cap_len} + 4'd1;            // index of checksum byte
+     wire [3:0] nfr     = {1'b0, cap_len} + 4'd2;            // bytes in response
+     wire [7:0] rto_lim = {nfr, 4'd0} - {3'd0, nfr, 1'b0};   // 14 x bytes
+-    wire rto_hit = (state == S_RX) && (rto_pre == bt_m1) &&
++    wire rto_hit = (state != S_RX) && (rto_pre == bt_m1) &&
+                    ({1'b0, rto_cnt} == rto_lim - 8'd1);
+ 
+     wire [7:0] be_mask = 8'hFF >> (3'd7 - cap_len);

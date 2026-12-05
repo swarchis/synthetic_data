@@ -1,0 +1,474 @@
+{
+ "candidates": {
+  "245": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "overcapture_count_clear"
+      ],
+      "mutant_failure": "AssertionError: OCNT0 right after a CC0OF clear with an overcapture must be 1, got 7"
+     },
+     "ok": true
+    },
+    "call": "001_245_89_135_100"
+   }
+  },
+  "89": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "immediate_psc_load_restarts_prescaler"
+      ],
+      "mutant_failure": "AssertionError: first count expected 8 edges after enabling, got 5"
+     },
+     "ok": true
+    },
+    "call": "001_245_89_135_100"
+   }
+  },
+  "135": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "underflow_update_reloads_from_arr"
+      ],
+      "mutant_failure": "AssertionError: after the underflow CNT should be 20, sequence [2, 1, 0, 10, 9, 8, 7]"
+     },
+     "ok": true
+    },
+    "call": "001_245_89_135_100"
+   }
+  },
+  "100": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "rep_write_wins_over_reinit"
+      ],
+      "mutant_failure": "AssertionError: REP right after the write should be 0x55, got 0x0"
+     },
+     "ok": true
+    },
+    "call": "001_245_89_135_100"
+   }
+  },
+  "116": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "immediate_prescaler_load"
+      ],
+      "mutant_failure": "AssertionError: counter advanced 0 in 40 cycles with prescaler 1 (expected 20)"
+     },
+     "ok": true
+    },
+    "call": "002_116_291_329_17"
+   }
+  },
+  "291": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "ccr_write_on_update_edge"
+      ],
+      "mutant_failure": "AssertionError: pwm_o[0] low at CNT 35: compare value in use is not 50"
+     },
+     "ok": true
+    },
+    "call": "002_116_291_329_17"
+   }
+  },
+  "329": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "terr_on_transition_error"
+      ],
+      "mutant_failure": "AssertionError: TERR not set after simultaneous pin-0/pin-1 edges: SR=0x0"
+     },
+     "ok": true
+    },
+    "call": "002_116_291_329_17"
+   }
+  },
+  "17": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "synchronizer_reset"
+      ],
+      "mutant_failure": "AssertionError: BIF set after edge 2, too early after reset: SR=0x100"
+     },
+     "ok": true
+    },
+    "call": "002_116_291_329_17"
+   }
+  },
+  "102": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "ctrl_write_wins_over_trigger_start"
+      ],
+      "mutant_failure": "AssertionError: CEN should be 0 (CTRL write wins over trigger start), CTRL=0x1"
+     },
+     "ok": true
+    },
+    "call": "003_102_140_368_330"
+   }
+  },
+  "140": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "reinit_uses_dir_before_edge"
+      ],
+      "mutant_failure": "AssertionError: CNT should be 0 after the reinitialization (DIR was 0 before the edge), got 100"
+     },
+     "ok": true
+    },
+    "call": "003_102_140_368_330"
+   }
+  },
+  "368": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "irq_follows_terr_one_edge_later"
+      ],
+      "mutant_failure": "AssertionError: IRQ rose on the same edge as TERR; it must rise one edge later"
+     },
+     "ok": true
+    },
+    "call": "003_102_140_368_330"
+   }
+  },
+  "330": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "terr_is_sticky"
+      ],
+      "mutant_failure": "AssertionError: TERR should stay 1 after a transition error, SR=0x0"
+     },
+     "ok": true
+    },
+    "call": "003_102_140_368_330"
+   }
+  },
+  "18": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "reset_clears_filtered_level"
+      ],
+      "mutant_failure": "AssertionError: pwm_o[0] expected 1 (force active, no clear), got 0000"
+     },
+     "ok": true
+    },
+    "call": "004_18"
+   }
+  }
+ },
+ "calls": [
+  {
+   "name": "001_245_89_135_100",
+   "start": "2026-12-04T15:18:33",
+   "minutes": 2.63,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 23,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 14784,
+   "input_tokens": 451426,
+   "denials": [
+    "{'tool_name': 'Read', 'tool_use_id': 'toolu_01F8DysYRkQDPaJJbNRGe12S', 'tool_input': {'file_path': '/Users/swarchisk./.claude/projects/-Users-Shared-rtl-env-gen-audit-results--hard-ab--gate1--dryrun-d",
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01AjbVDZA3qTnSZHQ9qMZBZB', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__gate1__dryrun_descriptions__medium/001_245_89_135"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    245,
+    89,
+    135,
+    100
+   ],
+   "records_written": [
+    "m0089",
+    "m0100",
+    "m0135",
+    "m0245"
+   ]
+  },
+  {
+   "name": "002_116_291_329_17",
+   "start": "2026-12-04T15:18:33",
+   "minutes": 2.75,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 13,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 18137,
+   "input_tokens": 264771,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_019TKqFCz35eeoDLKtnBpPgX', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__gate1__dryrun_descriptions__medium/002_116_291_32"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    116,
+    291,
+    329,
+    17
+   ],
+   "records_written": [
+    "m0017",
+    "m0116",
+    "m0291",
+    "m0329"
+   ]
+  },
+  {
+   "name": "004_18",
+   "start": "2026-12-04T15:21:26",
+   "minutes": 1.35,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 13,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 7765,
+   "input_tokens": 203478,
+   "denials": [
+    "{'tool_name': 'Read', 'tool_use_id': 'toolu_01Unz4idfV746qKjjcsPZjSz', 'tool_input': {'file_path': '/Users/swarchisk./.claude/projects/-Users-Shared-rtl-env-gen-audit-results--hard-ab--gate1--dryrun-d",
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01LdAe5ZjNCTzXz3c3XVbxJo', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__gate1__dryrun_descriptions__medium/004_18; cat > "
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    18
+   ],
+   "records_written": [
+    "m0018"
+   ]
+  },
+  {
+   "name": "003_102_140_368_330",
+   "start": "2026-12-04T15:21:19",
+   "minutes": 2.16,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 17,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 13841,
+   "input_tokens": 594284,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01PAf9CXq2EetcyAjX1fDbb7', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__gate1__dryrun_descriptions__medium/003_102_140_36"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    102,
+    140,
+    368,
+    330
+   ],
+   "records_written": [
+    "m0102",
+    "m0140",
+    "m0330",
+    "m0368"
+   ]
+  }
+ ],
+ "limit_waits": 0,
+ "settings": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "batch": 4,
+  "parallel": 2,
+  "call_timeout_min": 75,
+  "max_tries": 3,
+  "tier": "medium",
+  "quota": 13,
+  "design": "designs_nov15/gen_r3_opus",
+  "bugs": "experiments/nov15/bugs/gen_r3_opus",
+  "screen": null,
+  "only": "245,89,135,100,116,291,329,17,102,140,368,330,18",
+  "prompt_sha256": "80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065"
+ }
+}

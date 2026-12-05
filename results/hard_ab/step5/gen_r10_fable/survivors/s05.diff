@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -553,7 +553,6 @@
+         bidx_n     = bidx;
+         acc_n      = acc;
+         asm_n      = asm;
+-        txbt_n     = txbt;
+         txph_n     = txph;
+         txbi_n     = txbi;
+         txsh_n     = txsh;

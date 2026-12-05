@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -318,7 +318,7 @@
+             // disabled: the engine is held idle
+             act     <= 1'b0;
+             started <= 1'b0;
+-            epos    <= 6'd0;
++            epos    <= 6'd1;
+             rbits   <= 5'd0;
+             rxsh    <= 32'h0000_0000;
+             dout    <= 1'b0;

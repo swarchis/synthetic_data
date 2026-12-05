@@ -1,0 +1,126 @@
+{
+ "seed": "gen_r8_fable",
+ "golden_sha256": "d9ed67e886a52f228f82c2b71acde1253d5bad9d9d99cf2e04e2bc47a792b3ea",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 83,
+   "end_line": 83,
+   "before": ".RST_VAL (1'b0)",
+   "after": ".RST_VAL (1'b1)",
+   "cluster": "c02",
+   "sha256": "772ad6b4e7c2e4ec06f9b75cbd0defa9498c845bf140c532528fd0c057aeeb07"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 562,
+   "end_line": 562,
+   "before": "2'd1:    ld_sh = {ld_word[15:0], 16'd0};",
+   "after": "2'd1:    ld_sh = {ld_word[15:0], 16'd1};",
+   "cluster": "c05",
+   "sha256": "443b1e4e846e0b7de67c99b7b4654b71afd745e1daab45787ff9a47d1c340dfc"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 846,
+   "end_line": 846,
+   "before": "assign unused_addr = &{1'b0, PADDR[31:12], PADDR[1:0]};",
+   "after": "assign unused_addr = &{1'b0, PADDR[32:12], PADDR[1:0]};",
+   "cluster": "c07",
+   "sha256": "d2107612be4129a2dc949f2cb3086cb2a601b2dd312e0d94dec1f7c4ad02726b"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 916,
+   "end_line": 916,
+   "before": "r_rxdis   <= 1'b0;",
+   "after": "r_rxdis   <= 1'b1;",
+   "cluster": "c08",
+   "sha256": "2928fd7344a9dfb872ae1486d2d4bd4afb7b7aaae389049aa64df2aa3bad1103"
+  },
+  {
+   "id": "s05",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 43,
+   "end_line": 43,
+   "before": "stage1 <= RST_VAL;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "4725bc0396ce562d94001066720a8e1d8110d80b2d22c240f72b2eb66952bde6"
+  },
+  {
+   "id": "s06",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 112,
+   "end_line": 112,
+   "before": "cs_hist  <= 1'b1;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "0c0690e05e75cb0e58f408a9ac557d59650fb90930dd4d948a9995ab2a54f9a5"
+  },
+  {
+   "id": "s07",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 198,
+   "end_line": 198,
+   "before": "mem2 <= 32'd0;",
+   "after": "(line deleted)",
+   "cluster": "c04",
+   "sha256": "d22961e0dbde5d3b9a46697ad7a1b43d7ade151f5861ff3fadb7d4117d7f70af"
+  },
+  {
+   "id": "s08",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 570,
+   "end_line": 570,
+   "before": "tx_sh        <= 32'd0;",
+   "after": "(line deleted)",
+   "cluster": "c06",
+   "sha256": "a2976e69a328de0bb02e88ab660e4e5352bbf80d3126380661aa722ea945e823"
+  },
+  {
+   "id": "s09",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 917,
+   "end_line": 917,
+   "before": "r_tmoen   <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c08",
+   "sha256": "aef0cf11a5884d0d46dca467d49937e30ad58c1cd751dcd2fac84959f8260a80"
+  },
+  {
+   "id": "s10",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 43,
+   "end_line": 43,
+   "before": "stage1 <= RST_VAL;",
+   "after": "stage2 <= RST_VAL;",
+   "cluster": "c01",
+   "sha256": "900e06628baea383e59f63e8cbae2d71a04ca6d1e6e409941611e45e4ea361ea"
+  },
+  {
+   "id": "s11",
+   "what": "hole",
+   "kind": "assign",
+   "line": 846,
+   "end_line": 846,
+   "removed": "    assign unused_addr = &{1'b0, PADDR[31:12], PADDR[1:0]};\n",
+   "cluster": "c07",
+   "sha256": "2d24db7c40acc25ff142d017fe87362efa30d719df6872be0aba817bd0c4aa2e"
+  }
+ ]
+}

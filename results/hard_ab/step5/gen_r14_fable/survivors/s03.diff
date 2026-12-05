@@ -1,0 +1,10 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -876,6 +876,6 @@
+     end
+ 
+     // address bits outside the decoded window are ignored
+-    wire unused_addr = &{1'b0, PADDR[31:8], PADDR[1:0]};
++    wire unused_addr = &{1'b0, PADDR[31:8], PADDR[1:1]};
+ 
+ endmodule

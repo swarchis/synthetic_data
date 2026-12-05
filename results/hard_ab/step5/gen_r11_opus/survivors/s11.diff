@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -749,7 +749,7 @@
+             phase  <= PH_IDLE;
+             wk     <= WK_NONE;
+             lin_tx <= 1'b1;
+-            btmr   <= 16'd0;
++            r_btmr   <= 16'd0;
+             bidx   <= 4'd0;
+             rxact  <= 1'b0;
+             shreg  <= 8'd0;

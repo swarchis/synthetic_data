@@ -1,0 +1,19 @@
+FAIL host: check refuses   openai:fake-a|gen_r3_opus/m0098|a1: not certified (refused: ['no code block'])
+
+FAIL host: nothing written ['checks.jsonl']
+FAIL .env visible: check refuses   openai:fake-a|gen_r3_opus/m0098|a1: CERTIFIED
+
+FAIL .env visible: nothing written ['checks.jsonl']
+ok   dryrun.sh: check() found, one docker label to swap 1 labels
+FAIL dryrun.sh check() mounts: no .env, run dir and ledger read-only, checks/ writable, no network {'env_visible': True, 'run_writable': True, 'ledger_writable': True, 'checks_writable': False, 'scripts_writable': False, 'network_route': False, 'work': ['.env', 'designs_nov15', 'experiments', 'results', 'scripts']}
+FAIL dryrun.sh check(): runs, writes checks/checks.jsonl, the auditor's witness is certified rc 0, rows []
+FAIL dryrun.sh check(): ledger and config unchanged, nothing at the old checks.jsonl 
+ok   dryrun.sh check(): the dummy .env was in the scratch repo the whole time 
+FAIL lock across containers: a second ask exits without sending ['OPENAI_API_KEY is not set (in Docker, add: --env-file .env)']
+ok   lock free: the ask gets past it (and stops at the missing key, nothing sent) ['OPENAI_API_KEY is not set (in Docker, add: --env-file .env)']
+FAIL dryrun.sh: ask() passes --budget $BUDGET 
+FAIL dryrun.sh config check: passes only the config with the script's settings and bug list {} ['results/t/cfg_test.sh: line 7: MODELS[0]: unbound variable']
+FAIL dryrun.sh config check: names what differs (a price is part of models) []
+
+FAILED: ['host: check refuses', 'host: nothing written', '.env visible: check refuses', '.env visible: nothing written', 'dryrun.sh check() mounts: no .env, run dir and ledger read-only, checks/ writable, no network', "dryrun.sh check(): runs, writes checks/checks.jsonl, the auditor's witness is certified", 'dryrun.sh check(): ledger and config unchanged, nothing at the old checks.jsonl', 'lock across containers: a second ask exits without sending', 'dryrun.sh: ask() passes --budget $BUDGET', "dryrun.sh config check: passes only the config with the script's settings and bug list", 'dryrun.sh config check: names what differs (a price is part of models)']
+exit 1

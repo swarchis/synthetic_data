@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -789,7 +789,7 @@
+     end
+ 
+     // the timeout counter always loads the value TOCNT has after the edge
+-    wire [7:0] tocnt_nxt = wr_idlecfg ? PWDATA[7:0] : tocnt;
++    wire [7:0] tocnt_nxt = wr_idlecfg ? PWDATA[8:0] : tocnt;
+ 
+     //------------------------------------------------------------------
+     // FIFOC: watermarks (stored) and flush strobes (not stored)

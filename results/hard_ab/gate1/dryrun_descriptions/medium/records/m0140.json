@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The edit makes a reinitialization choose the restart value from the direction after the edge instead of DIR before the edge, so a CTRL write setting DIR = 1 in the same cycle as a reinitialization loads CNT with ARR instead of 0. The spec computes the restart value from DIR before the edge.",
+ "spec_quote": [
+  "CNT becomes the ARR register's value (before the edge) if edge-aligned counting is in effect and DIR = 1, and 0 otherwise (a CNT write in the same cycle wins, see \"Counter\");",
+  "Unless a rule says otherwise, the value a register takes on an edge is computed from the values that registers and inputs have in the cycle that ends at that edge, called the values **before the edge**."
+ ],
+ "input_limits": [],
+ "effect": "In reset slave mode with edge-aligned counting and DIR = 0, if a trigger rising edge restarts the counter in the same cycle as a CTRL write that sets DIR to 1, CNT reads back as the ARR value instead of 0."
+}

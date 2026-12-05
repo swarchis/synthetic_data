@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -119,7 +119,6 @@
+     // storage
+     always @(posedge PCLK or negedge PRESETn) begin
+         if (!PRESETn) begin
+-            mem0 <= 32'h0000_0000;
+             mem1 <= 32'h0000_0000;
+             mem2 <= 32'h0000_0000;
+             mem3 <= 32'h0000_0000;

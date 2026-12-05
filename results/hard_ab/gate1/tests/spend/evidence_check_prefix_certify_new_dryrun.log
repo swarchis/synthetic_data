@@ -1,0 +1,19 @@
+FAIL host: check refuses   openai:fake-a|gen_r3_opus/m0098|a1: not certified (refused: ['no code block'])
+
+FAIL host: nothing written ['checks.jsonl']
+FAIL .env visible: check refuses   openai:fake-a|gen_r3_opus/m0098|a1: CERTIFIED
+
+FAIL .env visible: nothing written ['checks.jsonl']
+ok   dryrun.sh: check() found, one docker label to swap 1 labels
+ok   dryrun.sh check() mounts: no .env, run dir and ledger read-only, checks/ writable, no network {'env_visible': False, 'run_writable': False, 'ledger_writable': False, 'checks_writable': True, 'scripts_writable': False, 'network_route': False, 'work': ['designs_nov15', 'experiments', 'results', 'scripts']}
+FAIL dryrun.sh check(): runs, writes checks/checks.jsonl, the auditor's witness is certified rc 1, rows []
+ok   dryrun.sh check(): ledger and config unchanged, nothing at the old checks.jsonl 
+ok   dryrun.sh check(): the dummy .env was in the scratch repo the whole time 
+FAIL lock across containers: a second ask exits without sending ['OPENAI_API_KEY is not set (in Docker, add: --env-file .env)']
+ok   lock free: the ask gets past it (and stops at the missing key, nothing sent) ['OPENAI_API_KEY is not set (in Docker, add: --env-file .env)']
+ok   dryrun.sh: ask() passes --budget $BUDGET 
+ok   dryrun.sh config check: passes only the config with the script's settings and bug list {'match': '0', 'budget': '1', 'max_output': '1', 'effort': '1', 'bugs': '1', 'models': '1', 'price': '1'} 
+ok   dryrun.sh config check: names what differs (a price is part of models) ['budget', 'max_output', 'effort', 'bugs', 'models', 'models']
+
+FAILED: ['host: check refuses', 'host: nothing written', '.env visible: check refuses', '.env visible: nothing written', "dryrun.sh check(): runs, writes checks/checks.jsonl, the auditor's witness is certified", 'lock across containers: a second ask exits without sending']
+exit 1

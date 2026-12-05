@@ -1,0 +1,11 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -756,7 +756,7 @@
+     //  SR[3:0] CCIF   SR[7:4] CCOF   SR[8] UIF
+     //  Write 1 to clear.  Reading a CCR in capture mode also clears its CCIF.
+     wire [3:0] ccif_clr = ({4{wr_sr}} & PWDATA[3:0]) | ccif_rdclr;
+-    wire [3:0] ccof_clr =  {4{wr_sr}} & PWDATA[7:4];
++    wire [3:0] ccof_clr =  {4{wr_sr}} & PWDATA[8:4];
+     wire       uif_clr  =  wr_sr & PWDATA[8];
+ 
+     gt_flag u_ccif0 (

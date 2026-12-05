@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -247,7 +247,7 @@
+   // ------------------------------------------------------------ TX load
+   wire        txf_empty = (txf_level == 3'd0);
+   wire [31:0] ld_word   = txf_empty ? upat : txf_head;
+-  wire [31:0] ld_msb    = (wsize == 2'd0) ? {ld_word[7:0],  24'd0} :
++  wire [31:0] ld_msb    = (wsize == 2'd0) ? {ld_word[8:0],  24'd0} :
+                           (wsize == 2'd1) ? {ld_word[15:0], 16'd0} :
+                                             ld_word;
+   wire [31:0] ld_sh     = lsbf ? ld_word : ld_msb;

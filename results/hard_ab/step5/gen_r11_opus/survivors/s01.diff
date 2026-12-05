@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -107,7 +107,7 @@
+         input [15:0] e;
+         input [5:0]  i;
+         begin
+-            ent_ok = (e[5:0] == i) && ((e[9:8] == 2'b01) || (e[9:8] == 2'b10));
++            ent_ok = (e[6:0] == i) && ((e[9:8] == 2'b01) || (e[9:8] == 2'b10));
+         end
+     endfunction
+ 

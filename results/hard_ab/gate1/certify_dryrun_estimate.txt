@@ -1,0 +1,38 @@
+dryrun.sh settings: budget $3.00, models openai:gpt-6-luna:0.2:1.0, openai:gpt-6.1-terra:2.0:10.0, max_output 24000, effort medium, jobs 4, bugs results/hard_ab/gate1/certify_dryrun_bugs.json
+
+$ certify.py init <tmp run dir> (dryrun.sh's arguments)
+<tmp run dir>: 22 bugs x 2 models, budget $3.00
+
+$ certify.py ask <tmp run dir> --attempt 1 --budget 3   (no --yes: nothing sent)
+attempt 1: 44 requests (openai:gpt-6-luna 22, openai:gpt-6.1-terra 22)
+  likely cost   ~$2.53  (guess: 8,000 output tokens per request incl. reasoning)
+  worst case     $7.02  (every answer uses all 24000 output tokens)
+  budget         $3.00, already spent $0.0000
+
+Estimate only: nothing was sent. Re-run with --yes to start.
+
+Attempt 1 by group (same formulas as ask; totals match its output):
+  group       bugs  requests   likely    worst
+  s6_kept       13        26    $1.50    $4.15
+  s6_dropped     9        18    $1.04    $2.87
+  all           22        44    $2.53    $7.02
+  per request (largest prompt): gpt-6-luna likely $0.010, worst $0.029; gpt-6.1-terra likely $0.105, worst $0.290
+  after a likely attempt 1, the $3.00 budget leaves $0.47 for attempt 2
+
+The $3.00 guard played forward (each ask on its own; every request at its likely cost, none failing; see the docstring):
+  dryrun.sh's order (all of attempt 1, then attempt 2):
+    no attempt-1 failure: sent 44 of 44 (s6_kept a1 26/26, s6_dropped a1 18/18), spent $2.53
+    every attempt-1 answer fails: sent 49 of 88 (s6_kept a1 26/26, s6_kept a2 5/26, s6_dropped a1 18/18, s6_dropped a2 0/18), spent $2.77; cut at: s6_kept a2 gpt-6.1-terra
+    smallest whole-cent budget that sends every request even if every attempt-1 answer fails: $5.25 (exactly $5.2464450)
+  S6-kept first (both attempts of S6-kept bugs, then S6-dropped):
+    no attempt-1 failure: sent 44 of 44 (s6_kept a1 26/26, s6_dropped a1 18/18), spent $2.53
+    every attempt-1 answer fails: sent 51 of 88 (s6_kept a1 26/26, s6_kept a2 23/26, s6_dropped a1 1/18, s6_dropped a2 1/18), spent $2.79; cut at: s6_kept a2 gpt-6.1-terra, s6_dropped a1 gpt-6.1-terra, s6_dropped a2 gpt-6.1-terra
+    smallest whole-cent budget that sends every request even if every attempt-1 answer fails: $5.25 (exactly $5.2464450)
+
+With every request at its worst case (24,000 output tokens), a budget of $14.05 sends all 88 (both attempts).
+The $3.00 budget sends all 44 attempt-1 requests if every answer has at most 9,224 output tokens (input at len/4). The limit is on the total cost, so a longer answer fits if others are shorter; with every answer above it, the budget cuts attempt 1 itself (every answer at 9,225: 43 of 44 sent).
+One failed gpt-6-luna request in attempt 1 (any one of its 22; billed at its worst case, the rest at the likely cost): $2.55 spent after the first ask; 44 of 44 attempt-1 units answered after the retry ask (its retry fits).
+One failed gpt-6.1-terra request in attempt 1 (any one of its 22; billed at its worst case, the rest at the likely cost): $2.72 spent after the first ask; 43 of 44 attempt-1 units answered after the retry ask (the retry's worst case no longer fits: that bug gets no answer from this model, and no attempt 2).
+For scale (suite answers, not witnesses): results/gen/run3/final/*/terra/testgen_*/answers.jsonl has 16 answers, 7,466 output tokens on average, at most 8,442; 0 above 9,224.
+
+Inputs (sha256): experiments/hard_ab/dryrun_estimate.py 0d50e425625d; experiments/hard_ab/certify.py 5390a538e1d7; experiments/hard_ab/dryrun.sh 44f75c64c0a4; experiments/hard_ab/prompts/certify.md 66f6ae714a9a; experiments/hard_ab/witness.py 4f45dcd7f022; scripts/run_testgen.py 0614629ad3fe; scripts/testgen.py 5d1de144e192; scripts/llm.py b551b1cd4386; scripts/build_tasks.py b0ffd22eec6f; scripts/grade.py 95e8a8478226; scripts/holes.py af17cd88fe37; scripts/inject.py b7e23660f682; scripts/sim.py 31d74e3f628a; results/hard_ab/gate1/certify_dryrun_bugs.json 89a387b2728a; designs_nov15/gen_r3_opus/diff.json 5b3c4a025037; designs_nov15/gen_r3_opus/meta.json 7e52dd5a5bab; designs_nov15/gen_r3_opus/spec.md c2b356919e81; designs_nov15/gen_r3_opus/gen_timer.v aed9efa7d4fd; the 22 prompts 4df63c87cdd4

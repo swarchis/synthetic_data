@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -559,7 +559,7 @@
+         end else begin
+             case (ld_wsize)
+                 2'd0:    ld_sh = {ld_word[7:0], 24'd0};
+-                2'd1:    ld_sh = {ld_word[15:0], 16'd0};
++                2'd1:    ld_sh = {ld_word[15:0], 16'd1};
+                 default: ld_sh = ld_word;
+             endcase
+         end

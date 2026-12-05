@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -416,7 +416,6 @@
+     always @* begin
+         n_phase = phase;
+         n_wk    = wk;
+-        n_tx    = lin_tx;
+         n_btmr  = btmr;
+         n_bidx  = bidx;
+         n_rxact = rxact;

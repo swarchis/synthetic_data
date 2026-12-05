@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -800,7 +800,7 @@
+         if (!rst_n) begin
+             txo   <= 1'b1;
+             tbit  <= 4'd0;
+-            tbyte <= 4'd0;
++            tbyte <= 4'd1;
+             tsh   <= 8'h00;
+             txerr <= 1'b0;
+         end else if (!en | cmd_sleep | brk_ev) begin

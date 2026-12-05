@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -1001,7 +1001,7 @@
+         .busy    (wvu)
+     );
+ 
+-    wdt_shadow #(.W(12), .RV(12'h000)) u_sh_ewarn (
++    wdt_shadow #(.W(13), .RV(12'h000)) u_sh_ewarn (
+         .clk     (PCLK),
+         .rst_n   (PRESETn),
+         .wr_acc  (ewv_acc),

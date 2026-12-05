@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -302,7 +302,6 @@
+         if (!PRESETn) begin
+             act     <= 1'b0;
+             started <= 1'b0;
+-            arm_l   <= 1'b0;
+             cpha_l  <= 1'b0;
+             cpol_l  <= 1'b0;
+             wsz_l   <= 2'd0;

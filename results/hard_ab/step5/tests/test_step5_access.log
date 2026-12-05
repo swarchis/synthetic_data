@@ -1,0 +1,37 @@
+# test_step5_access.py run 2026-12-05 02:46:53 PST
+# sha256 3e0ab527c1b74f4d6f3de095fcc27f666750af58159ecac2386a52011777e82f  experiments/hard_ab/step5_access.py
+# sha256 4cf851b80ce333f66f7af82bc7b64731fc53f2d6bf85502357310dc79dcc83e4  experiments/hard_ab/test_step5_access.py
+ok   screen exits 0
+ok   abs_inputs: not flagged
+ok   abs_own: not flagged
+ok   cd_round_then_own: not flagged
+ok   cd_round_then_other: flagged
+ok   cd_inputs_then_up: flagged
+ok   relative_no_cd: flagged
+ok   ls_work_root: flagged
+ok   cd_work_root_only: not flagged
+ok   prefix_confusion: flagged
+ok   other_round: flagged
+ok   other_design: flagged
+ok   repo_tool_file: not flagged
+ok   cd_repo_tool_file: not flagged
+ok   cd_repo_other_file: flagged
+ok   repo_other_abs: flagged
+ok   docker_mounts: not flagged
+ok   suspect_relative: flagged
+ok   env_file: flagged
+ok   heredoc_body: not flagged
+ok   after_heredoc: flagged
+ok   container_prefix_lookalike: flagged
+ok   outside_allowed: flagged
+ok   system_path: not flagged
+ok   sed_script_with_slashes: not flagged
+ok   grep_pattern_then_other: flagged
+ok   vars_own_and_repo: not flagged
+ok   var_to_other: flagged
+ok   python_quoted_other: flagged
+ok   quoted_semicolon: not flagged
+ok   summary line counts 29 calls and 17 flagged
+ALL OK
+31 ok, 0 FAIL
+# exit 0

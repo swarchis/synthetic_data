@@ -1,0 +1,62 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   86,
+   94
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s04"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "always",
+  "lines": [
+   169,
+   183
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   653,
+   670
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s05"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "assign",
+  "lines": [
+   869,
+   869
+  ],
+  "first_line": "wire [1:0] cmode_nxt = ctrl_we ? PWDATA[2:1] : cmode_r;",
+  "survivors": [
+   "s02"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "instance",
+  "lines": [
+   895,
+   907
+  ],
+  "first_line": "gt_prescaler u_prescaler (",
+  "survivors": [
+   "s03"
+  ]
+ }
+]

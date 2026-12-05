@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "OCPE is written with a blocking assignment, so on the edge of a CCMR write that sets OCPE from 0 to 1 the active compare value already sees OCPE = 1 and holds, instead of taking CCRn as the spec requires when OCPE = 0 before the edge; this shows when CCRn changed on the edge just before (a capture).",
+ "spec_quote": [
+  "It takes CCRn's value (before the edge) on every edge where OCPE = 0 in CCMRn, and on every update event."
+ ],
+ "input_limits": [],
+ "effect": "If channel 0 captures the count (0x55) on the edge just before a CCMR0 write that switches it to PWM mode 1 with OCPE = 1, the compare value in use stays at the older CCR0 value (0) instead of 0x55, so with CNT = 0x10 pin 0 stays low where the spec says it must be high."
+}

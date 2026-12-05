@@ -1,0 +1,10 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -86,7 +86,6 @@
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+             meta_r <= 4'b0000;
+-            syn_r  <= 4'b0000;
+         end else begin
+             meta_r <= cap_i;
+             syn_r  <= meta_r;

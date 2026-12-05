@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -569,7 +569,7 @@
+         if (!rst_n) begin
+             tx_sh        <= 32'd0;
+             tx_word      <= 32'd0;
+-            tx_from_fifo <= 1'b0;
++            lsbf_r <= 1'b0;
+         end else if (tx_load) begin
+             tx_sh        <= ld_sh;
+             tx_word      <= ld_word;

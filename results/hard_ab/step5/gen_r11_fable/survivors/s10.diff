@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -109,7 +109,6 @@
+         if (!rst_n) begin
+             dom     <= 18'd0;
+             used    <= 1'b0;
+-            slp_run <= 1'b0;
+         end else if (!active) begin
+             dom     <= 18'd0;
+             used    <= 1'b0;

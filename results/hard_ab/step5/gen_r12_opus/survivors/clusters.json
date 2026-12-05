@@ -1,0 +1,122 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   57,
+   65
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s02",
+   "s09",
+   "s10",
+   "s19"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "always",
+  "lines": [
+   97,
+   112
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s11",
+   "s12",
+   "s13"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   169,
+   185
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s01",
+   "s03",
+   "s04",
+   "s14",
+   "s15"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "always",
+  "lines": [
+   240,
+   251
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s16",
+   "s20"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "always",
+  "lines": [
+   259,
+   270
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s17"
+  ]
+ },
+ {
+  "cluster": "c06",
+  "kind": "always",
+  "lines": [
+   331,
+   344
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s18"
+  ]
+ },
+ {
+  "cluster": "c07",
+  "kind": "assign",
+  "lines": [
+   473,
+   473
+  ],
+  "first_line": "wire unused_bus = &{1'b0, PADDR[31:12], PADDR[1:0], PWDATA[31:16]};",
+  "survivors": [
+   "s05",
+   "s06",
+   "s07"
+  ]
+ },
+ {
+  "cluster": "c08",
+  "kind": "instance",
+  "lines": [
+   588,
+   596
+  ],
+  "first_line": "gen_wdt_shadow #(.W(12), .RST(EWR_RST)) u_ewr (",
+  "survivors": [
+   "s08"
+  ]
+ },
+ {
+  "cluster": "c09",
+  "kind": "assign",
+  "lines": [
+   605,
+   605
+  ],
+  "first_line": "wire rf_ok     = rf_try & ~rfp & ~(cnt > winr_q);",
+  "survivors": [
+   "s21"
+  ]
+ }
+]

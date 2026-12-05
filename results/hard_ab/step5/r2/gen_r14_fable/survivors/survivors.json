@@ -1,0 +1,60 @@
+{
+ "seed": "gen_r14_fable",
+ "golden_sha256": "32629335cd1dbdc6ba22a298ccea52fe8baecb3b9391f70feb2b2200ccdadce3",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 447,
+   "end_line": 447,
+   "before": "icdiv <= 3'd0;",
+   "after": "icdiv <= 3'd1;",
+   "cluster": "c02",
+   "sha256": "b23a94e6b4b01293d42df33a2494d491659669ed632c958c05fb1cb6f5b29ab0"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 843,
+   "end_line": 843,
+   "before": "ier <= PWDATA[8:0];",
+   "after": "ier <= PWDATA[9:0];",
+   "cluster": "c04",
+   "sha256": "9f3365bbe4c218e95ceadd587e622bba8d38f9233e787bd214258575882d59b0"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 75,
+   "end_line": 75,
+   "before": "sync1 <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "1cbb0a7a4945ea2f2708c0492176a43c55f860f3598d008a5cb47473894f7a8e"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 76,
+   "end_line": 76,
+   "before": "sync2 <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "abb10f9766db1decf6f126a43a7d3f1bf370ce666ce14d8ee8c011876bdd5833"
+  },
+  {
+   "id": "s05",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 500,
+   "end_line": 500,
+   "removed": "                default: ocref <= ocref;                // frozen\n",
+   "cluster": "c03",
+   "sha256": "0dcc8acd9ade5eab328df061638a41b02a8c150e6a36a99028c3380f50a050e3"
+  }
+ ]
+}

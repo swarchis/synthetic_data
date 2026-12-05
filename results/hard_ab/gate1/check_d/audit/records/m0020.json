@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The edit drops the reset of the input filter count. Only the filtered level depends on it, and that level is reset; after reset CKD = 0 makes the first edge a sample edge where the synchronized input (reset 0) equals the filtered level (reset 0), so the count becomes 0 on that edge, before it can matter.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

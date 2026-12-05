@@ -842,8 +842,6 @@ module gen_spi_tgt (
     assign rd_rxdata  = apb_rd & (reg_idx == IDX_RXDATA);
 
     // Address bits outside [11:2] are not decoded.
-    wire unused_addr;
-    assign unused_addr = &{1'b0, PADDR[31:12], PADDR[1:0]};
 
     //--------------------------------------------------------------------------
     // Internal connections.

@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -1192,7 +1192,6 @@
+     // read mux (combinational, follows PADDR in every cycle)
+     // ------------------------------------------------------------------
+     always @* begin
+-        PRDATA = 32'd0;
+         case (wa)
+             A_CTRL:    PRDATA = {21'd0, ctl_rsp, ctl_flen, 2'b00, ctl_tol, ctl_en};
+             A_NOMBT:   PRDATA = {20'd0, nombt};

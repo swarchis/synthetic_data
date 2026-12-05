@@ -1,0 +1,8 @@
+audit_smoke: equivalent 1
+audit_smoke: keep 1
+check_d/audit: equivalent 2
+check_d/audit: keep 9
+check_d/audit_noundef: equivalent 2
+check_d/audit_noundef: keep 9
+dryrun_descriptions/medium: keep 13
+keep records: 32 (22 in check_d/audit and dryrun_descriptions/medium, the dry run's); with a non-empty input_limits: 0 []

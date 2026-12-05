@@ -1,0 +1,11 @@
+--- before/spec.md
++++ after/spec.md
+@@ -126,7 +126,7 @@
+ 
+ The synchronizer and the filter run on every edge, whatever the values of EN and STATE.
+ 
+-When `lin_rx_i` stops changing, FLVL stops changing. With the line held recessive, a frame in progress ends by the header timeout (see "Header timeout") or the response timeout (see "Subscribed response"), and in STATE IDLE and SLEEP the block waits without limit. With the line held dominant, the block produces the single break event or wake-up event of "Dominant runs" and no further event until the next rising event, apart from the header timeout that follows a break event.
++When the line level (`lin_rx_i` AND `lin_tx_o`) stops changing, FLVL stops changing. With `lin_rx_i` held recessive, a frame in progress in STATE BRK, SYN0, SYN1 or PID ends by the header timeout (see "Header timeout"), one in STATE RXR ends by the response timeout (see "Subscribed response"), and one in STATE TXW or TXR ends when its response ends under "End of a field (tick 10)" (no timeout applies), FLVL following `lin_tx_o` while it is transmitted; in STATE IDLE and SLEEP the block waits without limit. With the line held dominant, the block produces the single break event or wake-up event of "Dominant runs" and no further event until the next rising event, apart from the header timeout that follows a break event.
+ 
+ ## Enable
+ 

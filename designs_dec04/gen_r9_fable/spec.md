@@ -87,7 +87,7 @@ Access: RW = read and write, RO = read only, WO = write only, W1C = read, and wr
 | 0x08 | TXD | DATA | 31:0 | WO | reads 0 | Immediate. | A write is a push request to the TX FIFO with PWDATA[31:0], because TXD is the software end of that FIFO (see "FIFOs"). No read side effect. |
 | 0x0C | RXD | DATA | 31:0 | RO | 0 | | Reads the oldest word of the RX FIFO, or 0x00000000 when the RX FIFO is empty. A read is a pop request to the RX FIFO, because RXD is the software end of that FIFO (see "FIFOs"). Writes are ignored. |
 | 0x10 | FILL | PATTERN | 31:0 | RW | 0xFFFFFFFF: underrun words are all ones | Immediate. The block uses it only at a load (see "Transmit"). While a word loaded from FILL is being presented, a write changes the field (reads return the written value) and does not change that word. | None. |
-| 0x14 | IDLECFG | TOCNT | 7:0 | RW | 0: timeout disabled | Immediate. | A write to IDLECFG while STAT.TORUN = 1 restarts the timeout, so that the interval always has the length last written (see "CS-inactive timeout"). No read side effect. |
+| 0x14 | IDLECFG | TOCNT | 7:0 | RW | 0: timeout disabled | Immediate. | A write to IDLECFG while STAT.TORUN = 1 restarts the timeout, so that the interval always has the length last written, except on an edge with a transaction start, where the timeout stops instead (see "CS-inactive timeout"). No read side effect. |
 | | | TOPRE | 10:8 | RW | 0: prescaler period 1 | Immediate. | As TOCNT. |
 | | | (reserved) | 31:11 | RO | 0 | | |
 | 0x18 | FIFOC | TXFLUSH | 0 | WO | reads 0 | Immediate. | Writing 1 flushes the TX FIFO, so that software can discard queued words (see "FIFOs"). Writing 0 does nothing. |
@@ -129,6 +129,7 @@ Legal input timing:
 
 - After each transition, `sck_i` must be sampled at its new level on at least 4 consecutive edges, the sampling edge included. So its high time and its low time are each at least 4 PCLK cycles and its frequency is at most PCLK/8. Faster input is illegal.
 - After each transition, `cs_n_i` must be sampled at its new level on at least 4 consecutive edges, the sampling edge included. Shorter levels are illegal.
+- Two exceptions to the two rules above make a shorter level of `sck_i` or `cs_n_i` legal. First, a reset ends the requirement: PRESETn may fall at any time after the first reset, also before the pin has been sampled at its new level on 4 edges, and everything then follows "Reset". Second, a level may be sampled on fewer than 4 edges if CTRL.EN = 0 before the event edge of the transition that starts it and before the event edge of the transition that ends it. Both transitions are then still events on their own event edges, and each changes only STAT.SEL or STAT.SCKS, because with CTRL.EN = 0 there is no transaction start and STAT.BUSY is 0. This includes a level that starts with a transition at edge R against the reset record and ends before CTRL.EN is written to 1.
 - `mosi_i` has no timing requirement.
 - No relation is required between transitions of different pins; two of them may have the same sampling edge. `sck_i` may toggle while `cs_n_i` is high.
 
@@ -226,7 +227,7 @@ The timeout measures how long the controller leaves the block unselected after a
 | P (PCLK cycles) | 1 | 2 | 4 | 8 | 16 | 64 | 256 | 1024 |
 
 - **Begin.** The edge exactly 1 PCLK cycle after a transaction end is the **begin edge**. On the begin edge, if IDLECFG.TOCNT != 0, an interval begins and STAT.TORUN becomes 1; if IDLECFG.TOCNT = 0, nothing begins.
-- **Restart.** An IDLECFG write that completes on an edge before which STAT.TORUN = 1 makes the interval begin again on that edge with the written TOCNT and TOPRE. If the written TOCNT is 0, the interval is cancelled instead: STAT.TORUN becomes 0 on that edge. An IDLECFG write with STAT.TORUN = 0 before the edge writes the fields and restarts nothing.
+- **Restart.** An IDLECFG write that completes on an edge before which STAT.TORUN = 1 makes the interval begin again on that edge with the written TOCNT and TOPRE, unless a transaction start happens on that edge (see "Stop" and "Same-edge winners"). If the written TOCNT is 0, the interval is cancelled instead: STAT.TORUN becomes 0 on that edge. An IDLECFG write with STAT.TORUN = 0 before the edge writes the fields and restarts nothing.
 - **Stop.** On a transaction start and on a disable write, STAT.TORUN becomes 0 and the interval is cancelled.
 - **Expiry.** An interval that began, or last began again, on edge B with the values TOCNT and P expires on edge B + TOCNT x P, unless it is restarted or stopped on that edge or on an earlier one. On the expiry edge IFLG.TOUT is set and STAT.TORUN becomes 0. This holds for every TOCNT from 1 to 255 and every TOPRE.
 
@@ -238,6 +239,7 @@ Same-edge winners:
 | Begin edge and disable write | Nothing begins. |
 | Expiry and IDLECFG write | The interval is restarted or cancelled as in "Restart"; IFLG.TOUT is not set. |
 | Expiry and transaction start, or expiry and disable write | The interval is stopped; IFLG.TOUT is not set. |
+| Transaction start and IDLECFG write, with or without expiry | The interval is stopped as in "Stop": STAT.TORUN becomes 0, nothing begins again and IFLG.TOUT is not set. The write still updates TOCNT and TOPRE. |
 
 Worked example: TOCNT = 6 and TOPRE = 5 give P = 64 and an interval of 6 x 64 = 384 PCLK cycles. A transaction end on edge E has its begin edge at E + 1 and sets IFLG.TOUT on edge E + 385.
 

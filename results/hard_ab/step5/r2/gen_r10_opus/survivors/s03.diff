@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -111,7 +111,7 @@
+             if (wr_cfg) begin
+                 cfg <= wdata[11:0];
+             end
+-            for (j = 0; j < 4; j = j + 1) begin
++            for (j = 0; j <= 4; j = j + 1) begin
+                 // a committed byte wins over a software write to that byte
+                 if (cm_en && cm_be[j]) begin
+                     d0[j*8 +: 8] <= cm_data[j*8 +: 8];

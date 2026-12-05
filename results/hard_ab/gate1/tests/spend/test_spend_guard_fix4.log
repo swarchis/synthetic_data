@@ -1,0 +1,111 @@
+# 2026-12-05 04:43:16 PST; git HEAD 9094c61; command: docker run --rm --network none -v /Users/swarchisk./Downloads/rtl-env/scripts:/work/scripts:ro -v /Users/swarchisk./Downloads/rtl-env/experiments/hard_ab:/work/experiments/hard_ab:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab:/work/results/hard_ab:ro --label hard_ab_test=spend -v /Users/swarchisk./Downloads/rtl-env/designs_nov15/gen_r3_opus:/work/designs_nov15/gen_r3_opus:ro -w /work rtl-env python3 -B experiments/hard_ab/test_spend_guard.py
+# sha256 e9b93b1fbc74d5e3cf010876ed96f4bf8bcc4af41e766eb0a1cef9665ec1640c  experiments/hard_ab/test_spend_guard.py
+# sha256 5390a538e1d786ece85e7d746c6cc2150ad0dd0d8aaedbe2d6949555c2db70a0  experiments/hard_ab/certify.py
+# sha256 4f45dcd7f022e1c51f25e0739cec9a7077978549924a5989b181986267861dcd  experiments/hard_ab/witness.py
+# sha256 in the container e9b93b1fbc74d5e3cf010876ed96f4bf8bcc4af41e766eb0a1cef9665ec1640c experiments/hard_ab/test_spend_guard.py
+# sha256 in the container 5390a538e1d786ece85e7d746c6cc2150ad0dd0d8aaedbe2d6949555c2db70a0 experiments/hard_ab/certify.py
+# sha256 in the container 4f45dcd7f022e1c51f25e0739cec9a7077978549924a5989b181986267861dcd experiments/hard_ab/witness.py
+ok   normal: 8 requests, 8 answered 8 requests, 8 answered
+ok   normal: ledger == server bill 0.113326 vs 0.113326
+ok   normal: background polling used 8 polls
+ok   normal: code extracted 
+ok   normal: each response id is in a created row before its done row, and in the done row 8 created rows
+ok   normal: request body == llm.ask_openai's ['background', 'input', 'instructions', 'max_output_tokens', 'model', 'reasoning'] vs ['background', 'input', 'instructions', 'max_output_tokens', 'model', 'reasoning']
+ok   normal: resume sends nothing new 8 requests
+ok   tight: stopped early 2 requests
+ok   tight: server bill <= budget $0.0738 (8 requests worst $0.3)
+ok   tight: ledger == server bill 0.073788 vs 0.073788
+ok   tight resume, same budget: nothing sent, bill <= budget 2 requests, $0.0738
+ok   tight resume, raised budget: all 8 answered, none twice 8 requests, 8 answered
+ok   tight: total ledger == server bill 
+ok   greedy: each request billed at most its reserved worst case 
+ok   errors: ask stops m0098|a1 error  $0.0370 spent
+  [2/8] openai:fake-b|gen_r3_opus/m0098|a1 error  $0.0740 spent
+  [3/8] openai:fake-a|gen_r3_opus/m0240|a1 error  $0.1110 spent
+  [4/8] openai:fake-b|gen_r3_opus/m0240|a1 error  $0.1480 spent
+
+STOPPED: 3 errors in a row (see above); not retrying
+
+$0.1480 spent of $5.00
+
+ok   errors: few requests 4 requests
+ok   errors: failed requests charged their worst case 
+ok   errors: at most 2 requests per bug and attempt {'openai:fake-a|gen_r3_opus/m0098|a1': 2, 'openai:fake-b|gen_r3_opus/m0098|a1': 2, 'openai:fake-a|gen_r3_opus/m0240|a1': 2, 'openai:fake-b|gen_r3_opus/m0240|a1': 2, 'openai:fake-a|gen_r3_opus/m0144|a1': 1, 'openai:fake-b|gen_r3_opus/m0144|a1': 1, 'openai:fake-a|gen_r3_opus/m0103|a1': 1, 'openai:fake-b|gen_r3_opus/m0103|a1': 1}
+ok   twice: a unit that failed twice is not asked a third time 2 failed requests, then 0; 2 sent rows
+ok   crash: open request counted at its worst case 
+ok   crash: retried once, not more 2 sent, 8 requests
+ok   created: resumed by polling its id, no second request 8 requests, 1 for the unit, done [('answered', 'resp_39')]
+ok   created: one bill, ledger == server bill 0.112564 vs 0.112564
+ok   created: the next resume sends nothing 8 requests
+ok   created, then an error: cancelled, booked at its worst case with its id, retried once in the same ask 2 requests, sent ['openai:fake-a|gen_r3_opus/m0098|a1#1', 'openai:fake-a|gen_r3_opus/m0098|a1#2'], cancels ['resp_47'], done [('openai:fake-a|gen_r3_opus/m0098|a1#1', 'error', 0.5, 'resp_47'), ('openai:fake-a|gen_r3_opus/m0098|a1#2', 'answered', 0.012968, 'resp_48')]
+ok   created, then an error: the ledger is at least the server bill (the error at its worst case) 0.512968 vs 0.027952
+ok   created, then an error: the next resume sends nothing 2 requests
+ok   503: the poll error is retried, 8 requests, 8 answered 8 requests, 8 answered
+ok   503: ledger == server bill, nothing cancelled 0.113578 vs 0.113578, cancels []
+ok   503: the resume sends nothing 8 requests
+ok   give-up: the response is cancelled cancels ['resp_57'], created resp_57
+ok   give-up: done row is an error with the rid, charged its worst case [('error', 'resp_57', 0.036995)]
+ok   attempt 2: never for an unchecked attempt-1 answer []
+ok   attempt 2: exactly the failed attempt-1 checks (both checks files) ['openai:fake-a|gen_r3_opus/m0098|a2', 'openai:fake-b|gen_r3_opus/m0098|a2']
+ok   attempt 3 refused 
+ok   dry run: nothing sent request incl. reasoning)
+  worst case     $0.30  (every answer uses all 2000 output tokens)
+  budget         $5.00, already spent $0.0000
+
+Estimate only: nothing was sent. Re-run with --yes to start.
+
+ok   --budget without --yes: shown in the estimate, config.json unchanged, nothing sent ut tokens)
+  budget         $10.00, already spent $0.0000
+
+Estimate only: nothing was sent. Re-run with --yes to start.
+
+ok   --budget --yes without a key: config.json unchanged, nothing sent tput tokens)
+  budget         $10.00, already spent $0.0000
+OPENAI_API_KEY is not set (in Docker, add: --env-file .env)
+
+ok   nan_budget: init refused --budget and prices must be positive numbers (not NaN or infinite)
+
+ok   inf_budget: init refused --budget and prices must be positive numbers (not NaN or infinite)
+
+ok   nan_price: init refused --budget and prices must be positive numbers (not NaN or infinite)
+
+ok   inf_price: init refused --budget and prices must be positive numbers (not NaN or infinite)
+
+ok   zero_output: init refused --max-output must be positive
+
+ok   ask --budget nan: refused, nothing sent, config.json unchanged --budget and prices must be positive numbers (not NaN or infinite)
+
+ok   ask --budget inf: refused, nothing sent, config.json unchanged --budget and prices must be positive numbers (not NaN or infinite)
+
+ok   ask --budget -1: refused, nothing sent, config.json unchanged --budget and prices must be positive numbers (not NaN or infinite)
+
+ok   lock: a second ask exits without sending /tmp/tmp4dqlz5tk/lock is in use: another certify.py ask or check holds /tmp/tmp4dqlz5tk/lock/.lock; nothing was sent
+
+ok   lock: released when the holder ends put tokens)
+  budget         $5.00, already spent $0.0000
+
+Estimate only: nothing was sent. Re-run with --yes to start.
+
+ok   outside Docker: the estimate works, nothing sent put tokens)
+  budget         $5.00, already spent $0.5000
+
+Estimate only: nothing was sent. Re-run with --yes to start.
+
+ok   outside Docker: ask --yes refused with a key set; nothing sent, polled or written Docker, as dryrun.sh runs it. Docker Desktop does not share the lock on /tmp/tmp4dqlz5tk/outside/.lock between the host and its containers, so an ask here could run beside one there. Nothing was sent
+
+ok   outside Docker: ask --yes --budget 10 refused with a key set; nothing sent, polled or written Docker, as dryrun.sh runs it. Docker Desktop does not share the lock on /tmp/tmp4dqlz5tk/outside/.lock between the host and its containers, so an ask here could run beside one there. Nothing was sent
+
+ok   outside Docker, then in Docker: the open request is collected and the other 7 sent, ledger == bill 8 requests, 8 done
+ok   order: requests sent bug by bug, then model ['openai:fake-a|gen_r3_opus/m0098|a1', 'openai:fake-b|gen_r3_opus/m0098|a1', 'openai:fake-a|gen_r3_opus/m0240|a1']
+ok   order: both models' S6-kept units before any S6-dropped unit [('openai:fake-a', 'gen_r3_opus/m0098'), ('openai:fake-b', 'gen_r3_opus/m0098'), ('openai:fake-a', 'gen_r3_opus/m0240'), ('openai:fake-b', 'gen_r3_opus/m0240'), ('openai:fake-a', 'gen_r3_opus/m0144'), ('openai:fake-b', 'gen_r3_opus/m0144')]
+ok   report: groups counted right {'openai:fake-a': {'all': {'bugs': 5, 'certified': 3}, 's6_kept': {'bugs': 3, 'certified': 2}, 's6_dropped': {'bugs': 2, 'certified': 1}, 'hard': {'bugs': 2, 'certified': 2}, 'medium': {'bugs': 3, 'certified': 1}, 's6_kept_hard': {'bugs': 1, 'certified': 1}, 's6_kept_medium': {'bugs': 2, 'certified': 1}}, 'openai:fake-b': {'all': {'bugs': 5, 'certified': 0}, 's6_kept': {'bugs': 3, 'certified': 0}, 's6_dropped': {'bugs': 2, 'certified': 0}, 'hard': {'bugs': 2, 'certified': 0}, 'medium': {'bugs': 3, 'certified': 0}, 's6_kept_hard': {'bugs': 1, 'certified': 0}, 's6_kept_medium': {'bugs': 2, 'certified': 0}}}
+ok   report: s6_kept_op per bug 
+ok   report: budget, spent and the per-model fields kept 
+ok   check refused (key set) refusing to run model-written tests: an API key is reachable (environment or .env)
+ok   check refused (no key) refusing to run model-written tests: /tmp/tmp4dqlz5tk/created is writable (mount it read-only, and only /tmp/tmp4dqlz5tk/created/checks read-write)
+ok   poll: a connection reset is retried 2 polls, None
+ok   poll: too many 503s in a row give up, cancel, keep the id 21 polls, cancels ['https://api.openai.com/v1/responses/resp_x/cancel'], polling response resp_x failed 21 times in a row (HTTP 503); cancelled
+ok   poll: the deadline gives up, cancels, keeps the id 4 polls, cancels ['https://api.openai.com/v1/responses/resp_x/cancel'], no result after 2400s (response resp_x cancelled)
+ok   request ids are unique in every ledger 68 sent rows
+
+ALL OK

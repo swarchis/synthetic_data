@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit removes the saturation of the per-channel overcapture count, so the 16th overcapture wraps it from 15 to 0. The spec says it stays 15 once it is 15.",
+ "spec_quote": [
+  "otherwise, if the edge has an overcapture on channel n, OCNT*n* increments by 1, except that it stays 15 once it is 15; otherwise it holds."
+ ],
+ "input_limits": [],
+ "effect": "After 16 or more overcaptures on a channel without clearing its overcapture flag, OCNT reads 0 (then 1, 2, ...) for that channel instead of staying at 15."
+}

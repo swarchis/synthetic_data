@@ -1,0 +1,13 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -1219,7 +1219,9 @@
+             10'h025:   PRDATA = {16'd0, tbl5};
+             10'h026:   PRDATA = {16'd0, tbl6};
+             10'h027:   PRDATA = {16'd0, tbl7};
+-            default:   PRDATA = 32'd0;
++            default: begin
++              // TODO: missing logic
++            end
+         endcase
+     end
+ endmodule

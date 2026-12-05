@@ -1,0 +1,50 @@
+{
+ "seed": "gen_r9_fable",
+ "tag": "fix1",
+ "dry": false,
+ "top": "gen_spi_tgt",
+ "pins": "sck_i:in:1,cs_n_i:in:1,mosi_i:in:1,miso_o:out:1,miso_oe:out:1",
+ "started": "2026-12-05T03:19:05-08:00",
+ "fixed": {
+  "spec.md": "f8980b17e18bd4ae35b957a98a4d4633d8a5590a6739a403efc66f69d1624d4e",
+  "gen_spi_tgt.v": "4b8c32f2e667d14d3b5b4c3e0f3e2ffa823f229712985f855b82825cc98c0259",
+  "diff.json": "041e365d6e2aa32598d57866f3fd17975d585c88b4197c0562e2e6de7365bb4e"
+ },
+ "before": {
+  "designs_dec04/gen_r9_fable/spec.md": "6dc29f72bcd83813aa567288f137e6337d4608de11f3be9a3199356b5a577231",
+  "designs_dec04/gen_r9_fable/gen_spi_tgt.v": "4b8c32f2e667d14d3b5b4c3e0f3e2ffa823f229712985f855b82825cc98c0259",
+  "designs_dec04/gen_r9_fable/diff.json": "a09fd86bf5c18df4b7065db50f6abc1dc8f14bee86eac3fa57ea367bfca5f14d",
+  "designs/gen_r9_fable/spec.md": "6dc29f72bcd83813aa567288f137e6337d4608de11f3be9a3199356b5a577231",
+  "designs/gen_r9_fable/gen_spi_tgt.v": "4b8c32f2e667d14d3b5b4c3e0f3e2ffa823f229712985f855b82825cc98c0259",
+  "designs/gen_r9_fable/diff.json": "a09fd86bf5c18df4b7065db50f6abc1dc8f14bee86eac3fa57ea367bfca5f14d"
+ },
+ "gate": {
+  "rc": 0,
+  "result": "RESULT: PASS (173 caught bugs, 110 bug tasks, 784s)",
+  "minutes": 13.1
+ },
+ "build": {
+  "rc": 0,
+  "minutes": 2.7,
+  "made": 185,
+  "no_compile": 1,
+  "hang": 0,
+  "survived": 9,
+  "caught": 175,
+  "bugfix": 80,
+  "multibug": 30,
+  "pool": 110,
+  "total_tasks": 135
+ },
+ "after": {
+  "designs_dec04/gen_r9_fable/spec.md": "f8980b17e18bd4ae35b957a98a4d4633d8a5590a6739a403efc66f69d1624d4e",
+  "designs_dec04/gen_r9_fable/gen_spi_tgt.v": "4b8c32f2e667d14d3b5b4c3e0f3e2ffa823f229712985f855b82825cc98c0259",
+  "designs_dec04/gen_r9_fable/diff.json": "041e365d6e2aa32598d57866f3fd17975d585c88b4197c0562e2e6de7365bb4e",
+  "designs/gen_r9_fable/spec.md": "f8980b17e18bd4ae35b957a98a4d4633d8a5590a6739a403efc66f69d1624d4e",
+  "designs/gen_r9_fable/gen_spi_tgt.v": "4b8c32f2e667d14d3b5b4c3e0f3e2ffa823f229712985f855b82825cc98c0259",
+  "designs/gen_r9_fable/diff.json": "041e365d6e2aa32598d57866f3fd17975d585c88b4197c0562e2e6de7365bb4e"
+ },
+ "ok": true,
+ "why": "installed: 175 caught, pool 110, 9 survived",
+ "finished": "2026-12-05T03:34:52-08:00"
+}

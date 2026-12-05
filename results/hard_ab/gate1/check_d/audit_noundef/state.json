@@ -1,0 +1,367 @@
+{
+ "candidates": {
+  "98": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "immediate_psc_load_wins_over_update"
+      ],
+      "mutant_failure": "AssertionError: expected prescale by 4, got CNT delta 42 over ~42 cycles"
+     },
+     "ok": true
+    },
+    "call": "001_98_240_144_16"
+   }
+  },
+  "240": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "overcapture_count_saturates"
+      ],
+      "mutant_failure": "AssertionError: OCNT0 must stay 15, got 0"
+     },
+     "ok": true
+    },
+    "call": "001_98_240_144_16"
+   }
+  },
+  "144": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "immediate_psc_load_full_width"
+      ],
+      "mutant_failure": "AssertionError: CNT = 100; with active prescaler 0x8001 no tick yet"
+     },
+     "ok": true
+    },
+    "call": "001_98_240_144_16"
+   }
+  },
+  "16": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "synchronizer_cleared_by_reset"
+      ],
+      "mutant_failure": "AssertionError: TIF set without any pin edge after reset (SR = 0x20)"
+     },
+     "ok": true
+    },
+    "call": "001_98_240_144_16"
+   }
+  },
+  "103": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "trigger_beats_opm_stop"
+      ],
+      "mutant_failure": "AssertionError: CEN cleared: a trigger event must win over the one-pulse stop (CTRL=0x8)"
+     },
+     "ok": true
+    },
+    "call": "002_103_272_315_20"
+   }
+  },
+  "272": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "equivalent",
+    "kept": false,
+    "problems": [],
+    "witness": null,
+    "call": "002_103_272_315_20"
+   }
+  },
+  "315": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "comp_level_after_reset"
+      ],
+      "mutant_failure": "AssertionError: pwm_o not resolvable: 00X0"
+     },
+     "ok": true
+    },
+    "call": "002_103_272_315_20"
+   }
+  },
+  "20": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "equivalent",
+    "kept": false,
+    "problems": [],
+    "witness": null,
+    "call": "002_103_272_315_20"
+   }
+  },
+  "288": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "com_same_edge_as_ccmr_write"
+      ],
+      "mutant_failure": "AssertionError: COM loaded the new OCM instead of the value before the edge"
+     },
+     "ok": true
+    },
+    "call": "003_288_290_287"
+   }
+  },
+  "290": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "capture_reinit_update_uses_old_ccr"
+      ],
+      "mutant_failure": "AssertionError: active compare value took the captured count on the update edge"
+     },
+     "ok": true
+    },
+    "call": "003_288_290_287"
+   }
+  },
+  "287": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "ocpe_set_right_after_capture"
+      ],
+      "mutant_failure": "AssertionError: compare value in use is not the CCR0 value from before the OCPE write"
+     },
+     "ok": true
+    },
+    "call": "003_288_290_287"
+   }
+  }
+ },
+ "calls": [
+  {
+   "name": "002_103_272_315_20",
+   "start": "2026-12-04T15:30:33",
+   "minutes": 1.82,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 13,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 12030,
+   "input_tokens": 328154,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01LLvVAMwmkEAMYgcaTZPGWq', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__gate1__check_d__audit/002_103_272_315_20; mkdir -"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    103,
+    272,
+    315,
+    20
+   ],
+   "records_written": [
+    "m0020",
+    "m0103",
+    "m0272",
+    "m0315"
+   ]
+  },
+  {
+   "name": "001_98_240_144_16",
+   "start": "2026-12-04T15:30:33",
+   "minutes": 2.54,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 19,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 15943,
+   "input_tokens": 474497,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01M4YrYb6NNzG9mqNrPvS989', 'tool_input': {'command': 'mkdir -p /Users/Shared/rtl-env-gen/audit/results__hard_ab__gate1__check_d__audit/001_98_240_144_16/wit"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    98,
+    240,
+    144,
+    16
+   ],
+   "records_written": [
+    "m0016",
+    "m0098",
+    "m0144",
+    "m0240"
+   ]
+  },
+  {
+   "name": "003_288_290_287",
+   "start": "2026-12-04T15:32:25",
+   "minutes": 2.82,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 20,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 17037,
+   "input_tokens": 541517,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_0141DVvd3rw3jRHgG2vQe129', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__gate1__check_d__audit/003_288_290_287; mkdir -p w",
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_011E18FbUhyVEd7suGR34MQD', 'tool_input': {'command': 'head -48 witness/m0288.py > witness/m0290.py && cat >> witness/m0290.py <<\\'EOF\\'\\n\\n\\n@cocotb.test()\\"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    288,
+    290,
+    287
+   ],
+   "records_written": [
+    "m0287",
+    "m0288",
+    "m0290"
+   ]
+  }
+ ],
+ "limit_waits": 0,
+ "settings": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "batch": 4,
+  "parallel": 2,
+  "call_timeout_min": 75,
+  "max_tries": 3,
+  "tier": "hard",
+  "quota": 14,
+  "design": "designs_nov15/gen_r3_opus",
+  "bugs": "experiments/nov15/bugs/gen_r3_opus",
+  "screen": "results/hard_ab/gate1/check_d/screen.json",
+  "only": null,
+  "prompt_sha256": "80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065"
+ }
+}

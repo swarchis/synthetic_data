@@ -1,0 +1,82 @@
+{
+ "seed": "gen_r14_fable",
+ "golden_sha256": "801319f8fd55588db212f0fb9413056dbe0c6c39ce103630418a9be9b3bc1c09",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 424,
+   "end_line": 424,
+   "before": "ti_d <= 1'b0;",
+   "after": "ti_d <= 1'b1;",
+   "cluster": "c02",
+   "sha256": "beebe9765f132db7cd114b27326bd50dc8cd3a18e69eefb3046e683a0d206380"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 759,
+   "end_line": 759,
+   "before": "wire [3:0] ccof_clr =  {4{wr_sr}} & PWDATA[7:4];",
+   "after": "wire [3:0] ccof_clr =  {4{wr_sr}} & PWDATA[8:4];",
+   "cluster": "c04",
+   "sha256": "4e8143355cdd44944bd5665546d1c67554e46b3808be9ed429f2d5e1f5627c7b"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 879,
+   "end_line": 879,
+   "before": "wire unused_addr = &{1'b0, PADDR[31:8], PADDR[1:0]};",
+   "after": "wire unused_addr = &{1'b0, PADDR[31:8], PADDR[1:1]};",
+   "cluster": "c05",
+   "sha256": "06b859fd59023c59b65e29de1b7a5c7fd8bdb10a82029087817720338ad2c57f"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 75,
+   "end_line": 75,
+   "before": "sync1 <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "c1d53973ae787a1a9212c226b6f26b7876bb55a348d3a015cd09a6d51ff97939"
+  },
+  {
+   "id": "s05",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 76,
+   "end_line": 76,
+   "before": "sync2 <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "94583f67fddd88bf3c16049208ad5b60c1558a45cd2eccc7bbacea64e7f6749e"
+  },
+  {
+   "id": "s06",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 879,
+   "end_line": 879,
+   "before": "wire unused_addr = &{1'b0, PADDR[31:8], PADDR[1:0]};",
+   "after": "wire unused_addr = &{1'b0, PADDR[31:8], cnt[1:0]};",
+   "cluster": "c05",
+   "sha256": "fe0855e468bc8a9c1788bdfc451124c7880e0c45e36991d44d66f3e9b61eac8e"
+  },
+  {
+   "id": "s07",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 500,
+   "end_line": 500,
+   "removed": "                default: ocref <= ocref;                // frozen\n",
+   "cluster": "c03",
+   "sha256": "ebd43201e5bb0b90275828430d7584374943068173cc439685607a24a0b117cf"
+  }
+ ]
+}

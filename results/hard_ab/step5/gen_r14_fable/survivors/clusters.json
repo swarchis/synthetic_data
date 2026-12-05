@@ -1,0 +1,64 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   73,
+   81
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s04",
+   "s05"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "always",
+  "lines": [
+   422,
+   427
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   488,
+   503
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s07"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "assign",
+  "lines": [
+   759,
+   759
+  ],
+  "first_line": "wire [3:0] ccof_clr =  {4{wr_sr}} & PWDATA[7:4];",
+  "survivors": [
+   "s02"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "assign",
+  "lines": [
+   879,
+   879
+  ],
+  "first_line": "wire unused_addr = &{1'b0, PADDR[31:8], PADDR[1:0]};",
+  "survivors": [
+   "s03",
+   "s06"
+  ]
+ }
+]

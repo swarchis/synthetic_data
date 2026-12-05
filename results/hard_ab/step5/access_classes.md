@@ -1,0 +1,65 @@
+# hard_ab step 5: the access screen's flagged calls by kind
+
+Made by `experiments/hard_ab/step5_access_classes.py`; see its docstring for the kinds.
+
+| Design | Round | Run | Calls | Flagged calls | Flagged paths by kind | docker ps calls |
+|---|---|---|---|---|---|---|
+| `gen_r8_opus` | 1 | wf_6483a2b0-291 | 234 | 6 | brace 1, work root 5 | 2 |
+| `gen_r9_opus` | 1 | wf_12f1ab67-aa6 | 206 | 11 | brace 2, own task 4, sed suffix 1, work root 4 | 0 |
+| `gen_r8_fable` | 1 | wf_cc3835ac-1ca | 291 | 3 | brace 2, work root 1 | 0 |
+| `gen_r9_fable` | 1 | wf_8dfc9354-410 | 357 | 8 | brace 3, container -w 1, own task 1, work root 3 | 1 |
+| `gen_r8_opus` | 2 | wf_182a0499-6be | 205 | 1 | brace 1 | 0 |
+| `gen_r10_opus` | 1 | wf_14907c6b-fd6 | 475 | 11 | brace 2, sed suffix 2, work root 7 | 0 |
+| `gen_r11_opus` | 1 | wf_883cc4be-a46 | 271 | 8 | brace 5, own task 3 | 0 |
+| `gen_r8_fable` | 2 | wf_14be9807-b65 | 218 | 2 | brace 1, sed suffix 1 | 0 |
+| `gen_r9_fable` | 2 | wf_0d70c5e9-ac8 | 312 | 5 | brace 1, other 2, sed suffix 1, work root 1 | 0 |
+| `gen_r10_opus` | 2 | wf_02a150a4-f0a | 396 | 8 | brace 4, other 1, own task 2, sed suffix 1 | 0 |
+| `gen_r10_fable` | 1 | wf_924e6d2b-182 | 242 | 12 | container -w 2, own task 4, sed suffix 5, work root 1 | 3 |
+| `gen_r11_fable` | 1 | wf_0153341c-d02 | 441 | 13 | brace 4, own task 3, sed suffix 4, work root 3 | 2 |
+| `gen_r9_fable` | 3 | wf_abaca84e-c8b | 318 | 3 | container -w 3 | 1 |
+| `gen_r12_opus` | 1 | wf_0cddee76-fd0 | 323 | 9 | brace 2, own task 7 | 0 |
+| `gen_r13_opus` | 1 | wf_b89082b8-d12 | 157 | 4 | brace 1, sed suffix 1, work root 2 | 0 |
+| `gen_r12_fable` | 1 | wf_40a00163-bc9 | 274 | 5 | container -w 1, other 3, own task 1 | 0 |
+| `gen_r13_fable` | 1 | wf_baa2baef-93e | 105 | 3 | brace 1, own task 1, sed suffix 1 | 0 |
+| `gen_r14_opus` | 1 | wf_3e5c3e14-a7b | 230 | 2 | other 1, sed suffix 2 | 0 |
+| `gen_r15_opus` | 1 | wf_6e9040dc-7d9 | 142 | 2 | work root 2 | 0 |
+| `gen_r14_fable` | 1 | wf_d8e346a4-a98 | 200 | 3 | brace 2, own task 1 | 2 |
+| `gen_r15_fable` | 1 | wf_1b3c4e27-eb7 | 212 | 3 | brace 1, other 1, work root 1 | 0 |
+| `gen_r11_fable` | 2 | wf_1c54b7b2-904 | 379 | 15 | brace 5, container -w 3, other 1, own task 1, work root 5 | 0 |
+| `gen_r13_opus` | 2 | wf_71041c31-051 | 104 | 0 | none | 0 |
+| `gen_r12_opus` | 2 | wf_3617bf0e-0da | 350 | 2 | brace 1, other 1 | 0 |
+| `gen_r15_opus` | 2 | wf_68af9da4-570 | 131 | 2 | container -w 2 | 0 |
+| `gen_r14_opus` | 2 | wf_4891dd01-111 | 178 | 2 | brace 2 | 0 |
+| `gen_r14_fable` | 2 | wf_fc341bde-aa6 | 146 | 1 | own task 1 | 0 |
+| `gen_r15_fable` | 2 | wf_1df9f3d5-3e7 | 169 | 0 | none | 0 |
+| `gen_r11_fable` | 3 | wf_7a500839-88f | 361 | 6 | brace 3, other 1, own task 2 | 0 |
+
+All rounds: brace 44, container -w 12, other 11, own task 31, sed suffix 19, work root 35.
+
+## Other (each read by hand in access_other_read.md)
+
+- `gen_r9_fable` r2 `recheck_1:verify_sim` Bash: `/}` (outside the allowed folders). Command: `'cd /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r9_fable/r2/work/recheck_1_verify_sim && for c in old_rate new old_full; do for half in 0,1,2,3 4,5,6,7; do tag=${c}_${half//,/}; ( docker run --rm --network none -v "$PWD":/w -v /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r9_fable/r2/inputs:/in:ro -v /Users/swarchisk./Downloads/rtl-env/scripts:/scripts:ro -w /w -e CFGFILE=/w/cfg_$c.json -e OUTFILE=/w/log_$tag.json -e RUNLIST=$half rtl-env make SIM_BUILD=sb_$tag COCOTB_RESULTS_FILE=res_$tag.xml > make_$tag.out 2>&1 & ); done; done; sleep 1; echo started'`
+- `gen_r9_fable` r2 `c01:reach1` Bash: `/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r9_fable/r2/work/c01_directed/` (another agent's, design's or round's folder). Command: `'cd /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r9_fable/r2/inputs; grep -n -i "reset\\|PRESETn" spec.md | head -30; grep -n "gen_spi_fifo\\|u_txfifo\\|u_rxfifo\\|module gen_spi_tgt" gen_spi_tgt.v | head; ls /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r9_fable/r2/work/c01_directed/ 2>/dev/null | head -0'`
+- `gen_r10_opus` r2 `c01:search` Bash: `/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r10_opus/inputs/gen_lin.v` (another agent's, design's or round's folder). Command: `"cd /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r10_opus/r2/work/c01_search && mkdir -p tb && for s in s07 s12 s17; do sed -E 's/\\b(lin_rxfront|lin_mbox|lin_engine|gen_lin)\\b/\\1_'$s'/g' ../../inputs/survivors/$s.v > tb/$s.v; done && cat > tb/tb.v <<'EOF'\n`timescale 1ns/1ps\nmodule tb;\n  reg PCLK=0, PRESETn=1, PSEL=0, PENABLE=0, PWRITE=0, rx=0;\n  reg [31:0] PADDR=32'h10, PWDATA=0;\n  wire [31:0] g_rd, m7_rd, m12_rd, m17_rd; wire g_irq,a,b,c,g_tx,d,e,f,g1,h,i,j;\n  gen_lin     g  (PCLK,PRESETn,PSEL,PENABLE,PWRITE,PADDR,PWDATA,g_rd,g1,g_irq,rx,g_tx);\n  gen_lin_s07 m7 (PCLK,PRESETn,PSEL,PENABLE,PWRITE"`
+- `gen_r12_fable` r1 `c01:reach1` Bash: `/module` (outside the allowed folders). Command: `'W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r12_fable/r1/work/c01_reach1; mkdir -p $W; cd $W; IN=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r12_fable/r1/inputs\nsed -n 595,625p $IN/gen_wdt.v | grep -n "input\\|output"\nfor s in s02 s06 s10; do sed -E "s/\\bmodule (gen_wdt|wdt_[a-z0-9_]+)/module \\1_$s/; s/^(\\s*)(gen_wdt|wdt_[a-z0-9_]+)(\\s+u_)/\\1\\2_$s\\3/" $IN/survivors/$s.v > ${s}_ren.v; done\ngrep -n "^module\\|^\\s*wdt_[a-z0-9_]* u_" s02_ren.v | head -20'`
+- `gen_r12_fable` r1 `c01:reach1` Bash: `/module` (outside the allowed folders). Command: `'W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r12_fable/r1/work/c01_reach1; cd $W; IN=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r12_fable/r1/inputs\nsed -n 592,600p $IN/gen_wdt.v\nfor s in s02 s06 s10; do perl -pe "s/\\bmodule (gen_wdt|wdt_\\w+)/module \\$1_$s/; s/^(\\s*)(wdt_\\w+)(\\s+(#|u_))/\\$1\\$2_$s\\$3/" $IN/survivors/$s.v > ${s}_ren.v; done\n# golden copy with display in reset branch of sync2\nperl -pe \'s/^(\\s*)stage1 <= 1.b0;/$1stage1 <= 1\\x27b0; if (\\$time > 0) \\$display("REACH t=%0t sync2 reset branch executes, stage1 <= 0 (pre stage1=%b)", \\$time, stage1);/\' $IN/gen_wdt.v > golden_probe.v\ngre'`
+- `gen_r12_fable` r1 `c01:directed` Bash: `/in_dummy` (outside the allowed folders). Command: `"W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r12_fable/r1/work/c01_directed; cd $W/tb; cat > tb.v <<'EOF'\n`timescale 1ns/1ps\nmodule tb;\n  reg PCLK=0, PRESETn=1, PSEL=0, PENABLE=0, PWRITE=0, freeze_i=0;\n  reg [31:0] PADDR=0, PWDATA=0;\n  wire [31:0] rd_g, rd_2, rd_6, rd_10;\n  wire pr_g, pr_2, pr_6, pr_10, irq_g, irq_2, irq_6, irq_10, rq_g, rq_2, rq_6, rq_10;\n  always #5 PCLK = ~PCLK;   // rising edges at 5,15,25,...\n  gen_wdt     g  (.PCLK(PCLK),.PRESETn(PRESETn),.PSEL(PSEL),.PENABLE(PENABLE),.PWRITE(PWRITE),.PADDR(PADDR),.PWDATA(PWDATA),.PRDATA(rd_g),.PREADY(pr_g),.IRQ(irq_g),.freeze_i(freeze_"`
+- `gen_r14_opus` r1 `c03:reach2` Bash: `/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r14_opus/r1/work/c03_directed` (another agent's, design's or round's folder). Command: `'cd /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r14_opus/r1/inputs; grep -n -i -E "reset|PRESETn" spec.md | head -30; grep -n -E "^module|PSEL|PADDR|cap_i" gen_timer.v | head -20; ls /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r14_opus/r1/work/c03_directed 2>/dev/null | head'`
+- `gen_r15_fable` r1 `structural_1:verify_sim` Bash: `/module` (outside the allowed folders). Command: `'cd /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r15_fable/r1/work/structural_1_verify_sim && grep -n -B3 -A3 "175590000" mon_events_orig.txt; diff <(sed -n \'/module zz_capmon/,$p\' monitor_file.v | sed \'s/\\$fdisplay(fd, /$display(/\') <(sed -n \'/module zz_capmon/,$p\' detect_strong.v)'`
+- `gen_r11_fable` r2 `c02:reach2` Bash: `/g` (outside the allowed folders). Command: `'W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r11_fable/r2/work/c02_reach2; I=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r11_fable/r2/inputs; cd $W; cp $I/gen_lin.v golden_instr.v\npython3 - <<\'EOF\'\np=\'golden_instr.v\'; L=open(p).read().split(\'\\n\')\nassert \'if (!rst_n) begin\' in L[108]\nL.insert(109,\'            if ($time > 100000) $display("t=%0t RESET BRANCH EXECUTES (holds s03/s10 edits): used_before=%b slp_run_before=%b asleep=%b", $time, used, slp_run, asleep);\')\nopen(p,\'w\').write(\'\\n\'.join(L))\nEOF\nsed -n 108,114p golden_instr.v\nfor m in s03 s10; do sed "s/module gen_lin/module ${m}_gen_lin/'`
+- `gen_r12_opus` r2 `c01:reach1` Bash: `/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r12_opus/r2` (another agent's, design's or round's folder). Command: `'W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r12_opus/r2/work/c01_reach1; mkdir -p $W; cd $W; IN=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r12_opus/r2/inputs\npython3 - <<\'EOF\'\nsrc=open(\'/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r12_opus/r2/inputs/gen_wdt.v\').read()\nold="""    if (!rst_n) begin\n      meta_q <= 1\'b0;\n      sync_q <= 1\'b0;\n    end else begin\n      meta_q <= d;\n      sync_q <= meta_q;"""\nassert src.count(old)==1\nnew="""    if (!rst_n) begin\n      $display("%0t REACH reset branch executes (meta_q<=0, sync_q<=0), before: meta_q=%b sync_q=%b", $time, meta_q, sync_q);\n      meta_'`
+- `gen_r11_fable` r3 `c09:directed` Bash: `/mut_lin$1/g` (outside the allowed folders). Command: `'W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r11_fable/r3/work/c09_directed; IN=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r11_fable/r3/inputs; cd $W\nperl -pe \'s/\\bgen_lin(\\w*)/mut_lin$1/g\' $IN/survivors/s01.v > mut.v; grep -c mut_lin mut.v; diff <(perl -pe \'s/\\bgen_lin(\\w*)/mut_lin$1/g\' $IN/gen_lin.v) mut.v\ndocker run --rm --network none -v "$W":/w -v "$IN":/in:ro -w /w rtl-env sh -c \'iverilog -g2012 -o sim.vvp tb.v /in/gen_lin.v mut.v && vvp sim.vvp\' 2>&1 | tail -20'`
+
+## docker ps calls
+
+- `gen_r8_opus` r1 `c01:search`: `'W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r8_opus/r1/work/c01_search; until [ -s $W/base/out.json ] && [ -s $W/v1/out.json ] && [ -s $W/v2/out.json ] && [ -s $W/v3/out.json ] && [ -s $W/v4/out.json ] && [ -s $W/control_v1.json ] && ! docker ps -q --filter ancestor=rtl-env | grep -q .; do sleep 5; done; for f in base/out.json v1/out.json v2/out.json v3/out.json v4/out.json control_v1.json; do e'`
+- `gen_r8_opus` r1 `c01:search`: `'pkill -f "until \\[ -s /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r8_opus/r1/work/c01_search" ; W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r8_opus/r1/work/c01_search; ls -la $W/*/out.json $W/control_v1.json; docker ps --format \'{{.ID}} {{.Status}} {{.Command}}\' | head'`
+- `gen_r9_fable` r1 `c02:directed`: `"cat /private/tmp/claude-501/-Users-swarchisk--Downloads-rtl-env/d585e866-5242-44ba-9716-b7543cc59f06/tasks/bicrh9sh3.output | head; docker ps --format '{{.ID}} {{.Image}} {{.Command}}'"`
+- `gen_r10_fable` r1 `c03:search`: `"cat /private/tmp/claude-501/-Users-swarchisk--Downloads-rtl-env/d585e866-5242-44ba-9716-b7543cc59f06/tasks/bskhzxi4j.output | tail -8; docker ps --format '{{.ID}} {{.RunningFor}} {{.Command}}'"`
+- `gen_r10_fable` r1 `c03:search`: `'pkill -f "diffcheck.py golden.v golden.v v_subB_1" ; ps aux | grep -c "v_subB_1"; docker ps --format \'{{.ID}} {{.Command}}\' --no-trunc | grep v_subB_1'`
+- `gen_r10_fable` r1 `c03:search`: `"docker kill 84fabe9160a8 2>&1; docker ps --format '{{.ID}} {{.Command}}' --no-trunc | grep c03_search\\|v_subB || true"`
+- `gen_r11_fable` r1 `c04:directed`: `'cd /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r11_fable/r1/work/c04_directed; until [ $(grep -l \'"status"\' h*.out 2>/dev/null | wc -l) -ge 6 ] || [ $(docker ps -q --filter ancestor=rtl-env | wc -l) -eq 0 ]; do sleep 2; done; for f in h*.out; do echo "== $f"; tail -c 600 $f; done'`
+- `gen_r11_fable` r1 `c04:directed`: `'until [ ! -s /private/tmp/claude-501/-Users-swarchisk--Downloads-rtl-env/d585e866-5242-44ba-9716-b7543cc59f06/tasks/brwae2qnq.output ] && [ $(docker ps -q --filter ancestor=rtl-env | wc -l) -gt 0 ]; do :; [ -s /private/tmp/claude-501/-Users-swarchisk--Downloads-rtl-env/d585e866-5242-44ba-9716-b7543cc59f06/tasks/brwae2qnq.output ] && break; sleep 5; done; docker ps --filter ancestor=rtl-env --forma'`
+- `gen_r9_fable` r3 `c02:directed`: `"docker ps --format '{{.ID}} {{.Image}} {{.Command}}' | grep rtl-env; for c in $(docker ps -q --filter ancestor=rtl-env); do docker inspect -f '{{range .Mounts}}{{.Source}} {{end}}' $c | grep -q c02_directed && docker kill $c; done\nW=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r9_fable/r3/work/c02_directed\ncd $W && perl -0pi -e 's/sck_i = 1; idle\\(6\\);          \\/\\/ SCK high 6 cycles \\(rising = sam"`
+- `gen_r14_fable` r1 `c04:search`: `'cd /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r14_fable/r1/work/c04_search; until [ -s v1_srheavy.out ] && [ -s v2_capstorm.out ] && [ -s v3_resets.out ] && [ -s v4_mixed.out ] && ! docker ps -q --filter ancestor=rtl-env | grep -q .; do sleep 5; done; for f in *.out; do echo "== $f"; tail -c 600 $f; echo; done'`
+- `gen_r14_fable` r1 `c04:search`: `"cd /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r14_fable/r1/work/c04_search; ls -la *.out; docker ps --format '{{.ID}} {{.Status}} {{.Mounts}}' | head"`

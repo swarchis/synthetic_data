@@ -1,0 +1,21 @@
+{
+ "note": "hard_ab step 5 design order (PREREG: an order that alternates arms). Run two designs at a time, in this order, as pairs of one arm A and one arm B design of the same product and generator: (1,2), (3,4), ... Hashed in FROZEN.md before the first step 5 agent.",
+ "order": [
+  {"seed": "gen_r8_opus", "arm": "A", "product": "SPI target", "top": "gen_spi_tgt"},
+  {"seed": "gen_r9_opus", "arm": "B", "product": "SPI target", "top": "gen_spi_tgt"},
+  {"seed": "gen_r8_fable", "arm": "A", "product": "SPI target", "top": "gen_spi_tgt"},
+  {"seed": "gen_r9_fable", "arm": "B", "product": "SPI target", "top": "gen_spi_tgt"},
+  {"seed": "gen_r10_opus", "arm": "A", "product": "LIN responder", "top": "gen_lin"},
+  {"seed": "gen_r11_opus", "arm": "B", "product": "LIN responder", "top": "gen_lin"},
+  {"seed": "gen_r10_fable", "arm": "A", "product": "LIN responder", "top": "gen_lin"},
+  {"seed": "gen_r11_fable", "arm": "B", "product": "LIN responder", "top": "gen_lin"},
+  {"seed": "gen_r12_opus", "arm": "A", "product": "windowed watchdog", "top": "gen_wdt"},
+  {"seed": "gen_r13_opus", "arm": "B", "product": "windowed watchdog", "top": "gen_wdt"},
+  {"seed": "gen_r12_fable", "arm": "A", "product": "windowed watchdog", "top": "gen_wdt"},
+  {"seed": "gen_r13_fable", "arm": "B", "product": "windowed watchdog", "top": "gen_wdt"},
+  {"seed": "gen_r14_opus", "arm": "A", "product": "general-purpose timer", "top": "gen_timer"},
+  {"seed": "gen_r15_opus", "arm": "B", "product": "general-purpose timer", "top": "gen_timer"},
+  {"seed": "gen_r14_fable", "arm": "A", "product": "general-purpose timer", "top": "gen_timer"},
+  {"seed": "gen_r15_fable", "arm": "B", "product": "general-purpose timer", "top": "gen_timer"}
+ ]
+}

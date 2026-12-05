@@ -1,0 +1,237 @@
+{
+ "seed": "gen_r12_opus",
+ "golden_sha256": "04bb696b18f8cf4b7a50bc26caeb48a20560a2c8ef48f802b787c131195acc16",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "arith_flip",
+   "line": 183,
+   "end_line": 183,
+   "before": "ucnt <= ucnt - {{(UWIN_W-1){1'b0}}, 1'b1};",
+   "after": "ucnt <= ucnt - {{(UWIN_W+1){1'b0}}, 1'b1};",
+   "cluster": "c03",
+   "sha256": "69facad70dec621e897aab79c04cb2335776daeb6f67216f669897fa0d862dc6"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 59,
+   "end_line": 59,
+   "before": "meta_q <= 1'b0;",
+   "after": "meta_q <= 1'b1;",
+   "cluster": "c01",
+   "sha256": "67a3dfa4b0decc4b2f1705a45c2a0ffe8927e4cc6f895c3f14e96195be69ff02"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 171,
+   "end_line": 171,
+   "before": "unlocked <= 1'b0;",
+   "after": "unlocked <= 1'b1;",
+   "cluster": "c03",
+   "sha256": "436b62bfe97fa7b7c87f0e0e153e6542721fa08e8f4fb6bf68949d18fd1810f4"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 178,
+   "end_line": 178,
+   "before": "ucnt     <= {UWIN_W{1'b0}};",
+   "after": "ucnt     <= {UWIN_W{1'b1}};",
+   "cluster": "c03",
+   "sha256": "4cf001945f6f7d6c558f95e5fa3ef0d699e09c3b3d183cf9e97141253734e45c"
+  },
+  {
+   "id": "s05",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 473,
+   "end_line": 473,
+   "before": "wire unused_bus = &{1'b0, PADDR[31:12], PADDR[1:0], PWDATA[31:16]};",
+   "after": "wire unused_bus = &{1'b1, PADDR[31:12], PADDR[1:0], PWDATA[31:16]};",
+   "cluster": "c07",
+   "sha256": "0c5ab30fb96b961b3a7d7e6030f24b4e739a4f0b162386f2e551601c4237ea73"
+  },
+  {
+   "id": "s06",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 473,
+   "end_line": 473,
+   "before": "wire unused_bus = &{1'b0, PADDR[31:12], PADDR[1:0], PWDATA[31:16]};",
+   "after": "wire unused_bus = &{1'b0, PADDR[31:11], PADDR[1:0], PWDATA[31:16]};",
+   "cluster": "c07",
+   "sha256": "b85c5c8b6a3ebc05d97f690f98f3aceac369197bdeac49fae176a5b8d3d28e13"
+  },
+  {
+   "id": "s07",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 473,
+   "end_line": 473,
+   "before": "wire unused_bus = &{1'b0, PADDR[31:12], PADDR[1:0], PWDATA[31:16]};",
+   "after": "wire unused_bus = &{1'b0, PADDR[31:12], PADDR[1:0], PWDATA[30:16]};",
+   "cluster": "c07",
+   "sha256": "f97760042a0e7df0a7fe9407edde83f3456e58787f7310936e6e25b019ffbaec"
+  },
+  {
+   "id": "s08",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 592,
+   "end_line": 592,
+   "before": ".wdata  (PWDATA[11:0]),",
+   "after": ".wdata  (PWDATA[12:0]),",
+   "cluster": "c08",
+   "sha256": "6c17bf1edbf215d908f96b1b267d3b06c07bc11fedd73f7880eb109ff862eed0"
+  },
+  {
+   "id": "s09",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 59,
+   "end_line": 59,
+   "before": "meta_q <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "35747bf5b503f1422bc7c3ed4db811b3066f202264b99840b1a8514c6924cccc"
+  },
+  {
+   "id": "s10",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 60,
+   "end_line": 60,
+   "before": "sync_q <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "7cbdebb29afa7125fcefe168db6fa8c6c4b9ec2b6bdd337a37139b930299612e"
+  },
+  {
+   "id": "s11",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 99,
+   "end_line": 99,
+   "before": "pend   <= RST;",
+   "after": "(line deleted)",
+   "cluster": "c02",
+   "sha256": "f149c0dcf3df121ff670f075a65e6e5164b004b8a115037d13d140066b20e27b"
+  },
+  {
+   "id": "s12",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 100,
+   "end_line": 100,
+   "before": "active <= RST;",
+   "after": "(line deleted)",
+   "cluster": "c02",
+   "sha256": "251a7696686cd1df1c2917a297d0d7aa7f92dbf911b1b546110b9185c03f41e1"
+  },
+  {
+   "id": "s13",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 101,
+   "end_line": 101,
+   "before": "busy   <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c02",
+   "sha256": "a91ff8bfeb4e930c883e5616c4d97d574f66f35a1ff1ee07f2be79cbe2ea0663"
+  },
+  {
+   "id": "s14",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 172,
+   "end_line": 172,
+   "before": "ucnt     <= {UWIN_W{1'b0}};",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "007fc422f4c929419d4aea0080f7d73e06ab871a256f57966fa352654449384c"
+  },
+  {
+   "id": "s15",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 178,
+   "end_line": 178,
+   "before": "ucnt     <= {UWIN_W{1'b0}};",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "ee8cca612bc4518873376d9e32f65000e956d91301e4b88867ddffbcf9d0a867"
+  },
+  {
+   "id": "s16",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 244,
+   "end_line": 244,
+   "before": "pcnt <= 8'd0;",
+   "after": "(line deleted)",
+   "cluster": "c04",
+   "sha256": "d7df99008789398e18fe17d2506aee3d73c609d4c7e9285bde9c32793cf5e74e"
+  },
+  {
+   "id": "s17",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 261,
+   "end_line": 261,
+   "before": "cnt <= 12'hFFF;",
+   "after": "(line deleted)",
+   "cluster": "c05",
+   "sha256": "d2d47f3f7cb97c616268b6b5efb7ce489ce5f36989ab28457726b722a661bf2c"
+  },
+  {
+   "id": "s18",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 334,
+   "end_line": 334,
+   "before": "hold    <= 4'd0;",
+   "after": "(line deleted)",
+   "cluster": "c06",
+   "sha256": "7ec2f19485ec23d31838e442f605726d0f7a43817ed9f99b1d2bea85d166b4f5"
+  },
+  {
+   "id": "s19",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 59,
+   "end_line": 59,
+   "before": "meta_q <= 1'b0;",
+   "after": "sync_q <= 1'b0;",
+   "cluster": "c01",
+   "sha256": "31e199959d0a6414f5d385f71c20a5bdcc817c5c9d97d8089333e9bd8319cedc"
+  },
+  {
+   "id": "s20",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 243,
+   "end_line": 243,
+   "before": "end else if (start) begin",
+   "after": "end else if (timeout) begin",
+   "cluster": "c04",
+   "sha256": "e96a267b7d6276703aef6263a880aef05ad958f5bfc487556b5c6f5332132b51"
+  },
+  {
+   "id": "s21",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 605,
+   "end_line": 605,
+   "before": "wire rf_ok     = rf_try & ~rfp & ~(cnt > winr_q);",
+   "after": "wire rf_ok     = rf_try & ~sel_sr & ~(cnt > winr_q);",
+   "cluster": "c09",
+   "sha256": "dec1f9f4f99233795f30d3ec4fd938b04ab58ebc0cbf0c4a3c23f6f201603b3f"
+  }
+ ]
+}

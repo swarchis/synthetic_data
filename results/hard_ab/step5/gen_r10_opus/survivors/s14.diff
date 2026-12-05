@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -331,7 +331,6 @@
+             rxph      <= 1'b0;
+             bitn      <= 4'd0;
+             cnt       <= 13'd0;
+-            rsh       <= 8'd0;
+             k         <= 4'd0;
+             csum      <= 8'd0;
+             cap_len   <= 3'd0;

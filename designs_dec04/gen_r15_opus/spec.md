@@ -184,7 +184,7 @@ Channel n is in compare mode while CAP = 0. Each channel has an *active compare 
 
 Each cap_i[n] has its own synchronizer and filter. They run in both modes and whatever EN is.
 
-**Input timing.** cap_i[n] is asynchronous to PCLK. Each high level and each low level must last at least 2 PCLK cycles, that is, be present at 2 or more consecutive edges; shorter levels are illegal. The block acts on both the rising and the falling edges of cap_i[n]: the filter follows the level, and RISE and FALL select which filtered transitions capture. There is no timeout: when cap_i[n] stops toggling, the filter keeps following its rules on the constant level.
+**Input timing.** cap_i[n] is asynchronous to PCLK, and the block samples it only at edges. There is no minimum level length: a level present at only one edge is sampled like any other level and passes through the synchronizer and filter by their rules below. The block acts on both the rising and the falling edges of cap_i[n]: the filter follows the level, and RISE and FALL select which filtered transitions capture. There is no timeout: when cap_i[n] stops toggling, the filter keeps following its rules on the constant level.
 
 **Synchronizer.** Two flip-flop stages. If cap_i[n] has a new level at edge S, the first edge at which it is sampled, the *synchronized input* has that level after edge S+1.
 

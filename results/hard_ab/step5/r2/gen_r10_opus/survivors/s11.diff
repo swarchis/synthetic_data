@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -867,7 +867,7 @@
+     //------------------------------------------------------------------
+     wire [11:0] rd_cfg = tbl_cfg[{mb_n, 4'b0000} +: 12];
+     wire [31:0] rd_d0  = tbl_d0[{mb_n, 5'b00000} +: 32];
+-    wire [31:0] rd_d1  = tbl_d1[{mb_n, 5'b00000} +: 32];
++    wire [31:0] rd_d1  = tbl_d1[{mb_n, 5'b00000} +: 33];
+ 
+     always @(*) begin
+         PRDATA = 32'd0;

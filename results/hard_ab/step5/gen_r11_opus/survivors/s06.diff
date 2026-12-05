@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -544,7 +544,6 @@
+                         if (secnt != 3'd0) n_spcnt = spcnt + 16'd1;
+                         if (fall_now && (secnt == 3'd4)) begin
+                             // fifth falling edge: measurement complete
+-                            n_secnt = 3'd0;
+                             n_span  = spcnt;
+                             if (bt_ok) begin
+                                 n_bt    = btm[12:0];

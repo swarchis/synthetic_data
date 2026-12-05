@@ -1,0 +1,108 @@
+ok   normal: 8 requests, 8 answered 8 requests, 8 answered
+ok   normal: ledger == server bill 0.112966 vs 0.112966
+ok   normal: background polling used 8 polls
+ok   normal: code extracted 
+FAIL normal: each response id is in a created row before its done row, and in the done row 0 created rows
+ok   normal: request body == llm.ask_openai's ['background', 'input', 'instructions', 'max_output_tokens', 'model', 'reasoning'] vs ['background', 'input', 'instructions', 'max_output_tokens', 'model', 'reasoning']
+ok   normal: resume sends nothing new 8 requests
+ok   tight: stopped early 2 requests
+ok   tight: server bill <= budget $0.0736 (8 requests worst $0.3)
+ok   tight: ledger == server bill 0.073608 vs 0.073608
+ok   tight resume, same budget: nothing sent, bill <= budget 2 requests, $0.0736
+ok   tight resume, raised budget: all 8 answered, none twice 8 requests, 8 answered
+ok   tight: total ledger == server bill 
+ok   greedy: each request billed at most its reserved worst case 
+ok   errors: ask stops m0098|a1 error  $0.0369 spent
+  [2/8] openai:fake-a|gen_r3_opus/m0103|a1 error  $0.0738 spent
+  [3/8] openai:fake-a|gen_r3_opus/m0240|a1 error  $0.1107 spent
+  [4/8] openai:fake-a|gen_r3_opus/m0144|a1 error  $0.1476 spent
+
+STOPPED: 3 errors in a row (see above); not retrying
+
+$0.1476 spent of $5.00
+
+ok   errors: few requests 4 requests
+ok   errors: failed requests charged their worst case 
+ok   errors: at most 2 requests per bug and attempt {'openai:fake-a|gen_r3_opus/m0098|a1': 2, 'openai:fake-a|gen_r3_opus/m0240|a1': 2, 'openai:fake-a|gen_r3_opus/m0144|a1': 2, 'openai:fake-a|gen_r3_opus/m0103|a1': 2, 'openai:fake-b|gen_r3_opus/m0098|a1': 1, 'openai:fake-b|gen_r3_opus/m0240|a1': 1, 'openai:fake-b|gen_r3_opus/m0144|a1': 1, 'openai:fake-b|gen_r3_opus/m0103|a1': 1}
+ok   twice: a unit that failed twice is not asked a third time 2 failed requests, then 0; 2 sent rows
+ok   crash: open request counted at its worst case 
+ok   crash: retried once, not more 2 sent, 8 requests
+FAIL created: resumed by polling its id, no second request 1 requests, 1 for the unit, done []
+FAIL crash_created: ran to the end KeyError: 'cost'
+FAIL 503: the poll error is retried, 8 requests, 8 answered 8 requests, 7 answered
+FAIL 503: ledger == server bill, nothing cancelled 0.135394 vs 0.113674, cancels []
+FAIL 503: the resume sends nothing 9 requests
+FAIL give-up: the response is cancelled cancels [], created None
+ok   give-up: done row is an error with the rid, charged its worst case [('error', None, 0.036905)]
+ok   attempt 2: never for an unchecked attempt-1 answer []
+FAIL attempt 2: exactly the failed attempt-1 checks (both checks files) ['openai:fake-a|gen_r3_opus/m0098|a2']
+FAIL attempt 3 refused 
+ok   dry run: nothing sent request incl. reasoning)
+  worst case     $0.30  (every answer uses all 2000 output tokens)
+  budget         $5.00, already spent $0.0000
+
+Estimate only: nothing was sent. Re-run with --yes to start.
+
+FAIL --budget without --yes: shown in the estimate, config.json unchanged, nothing sent ut tokens)
+  budget         $10.00, already spent $0.0000
+
+Estimate only: nothing was sent. Re-run with --yes to start.
+
+FAIL --budget --yes without a key: config.json unchanged, nothing sent tput tokens)
+  budget         $10.00, already spent $0.0000
+OPENAI_API_KEY is not set (in Docker, add: --env-file .env)
+
+FAIL nan_budget: init refused /tmp/tmpm_voy4gm/nan_budget: 4 bugs x 1 models, budget $nan
+
+FAIL inf_budget: init refused /tmp/tmpm_voy4gm/inf_budget: 4 bugs x 1 models, budget $inf
+
+FAIL nan_price: init refused /tmp/tmpm_voy4gm/nan_price: 4 bugs x 1 models, budget $5.00
+
+FAIL inf_price: init refused /tmp/tmpm_voy4gm/inf_price: 4 bugs x 1 models, budget $5.00
+
+FAIL zero_output: init refused /tmp/tmpm_voy4gm/zero_output: 4 bugs x 1 models, budget $5.00
+
+FAIL ask --budget nan: refused, nothing sent, config.json unchanged  openai:fake-b|gen_r3_opus/m0240|a1 answered  $0.0977 spent
+  [8/8] openai:fake-b|gen_r3_opus/m0144|a1 answered  $0.1113 spent
+
+$0.1113 spent of $nan
+
+FAIL ask --budget inf: refused, nothing sent, config.json unchanged cl. reasoning)
+  worst case     $0.00  (every answer uses all 2000 output tokens)
+  budget         $inf, already spent $0.1113
+
+$0.1113 spent of $inf
+
+FAIL ask --budget -1: refused, nothing sent, config.json unchanged --budget must be positive
+
+FAIL lock: a second ask exits without sending _r3_opus/m0098|a1 answered  $0.0841 spent
+  [7/8] openai:fake-b|gen_r3_opus/m0240|a1 answered  $0.0995 spent
+  [8/8] openai:fake-b|gen_r3_opus/m0144|a1 answered  $0.1138 spent
+
+$0.1138 spent of $5.00
+
+ok   lock: released when the holder ends put tokens)
+  budget         $5.00, already spent $0.1138
+
+Estimate only: nothing was sent. Re-run with --yes to start.
+
+FAIL order: requests sent bug by bug, then model ['openai:fake-a|gen_r3_opus/m0098|a1', 'openai:fake-a|gen_r3_opus/m0240|a1', 'openai:fake-a|gen_r3_opus/m0144|a1']
+FAIL order: both models' S6-kept units before any S6-dropped unit [('openai:fake-a', 'gen_r3_opus/m0098'), ('openai:fake-a', 'gen_r3_opus/m0240'), ('openai:fake-a', 'gen_r3_opus/m0144'), ('openai:fake-b', 'gen_r3_opus/m0098'), ('openai:fake-b', 'gen_r3_opus/m0240'), ('openai:fake-b', 'gen_r3_opus/m0144')]
+FAIL report: groups counted right {'openai:fake-a': None, 'openai:fake-b': None}
+FAIL report: s6_kept_op per bug 
+FAIL report: budget, spent and the per-model fields kept 
+FAIL check refused (key set) _ab/certify.py", line 125, in <genexpr>
+    spent = sum(r["cost"] for rows in done.values() for r in rows)
+                ~^^^^^^^^
+KeyError: 'cost'
+
+FAIL check refused (no key) _ab/certify.py", line 125, in <genexpr>
+    spent = sum(r["cost"] for rows in done.values() for r in rows)
+                ~^^^^^^^^
+KeyError: 'cost'
+
+FAIL poll_limits: ran to the end AttributeError: module 'certify' has no attribute 'urllib'
+ok   request ids are unique in every ledger 67 sent rows
+
+FAILED: ['normal: each response id is in a created row before its done row, and in the done row', 'created: resumed by polling its id, no second request', 'crash_created: ran to the end', '503: the poll error is retried, 8 requests, 8 answered', '503: ledger == server bill, nothing cancelled', '503: the resume sends nothing', 'give-up: the response is cancelled', 'attempt 2: exactly the failed attempt-1 checks (both checks files)', 'attempt 3 refused', '--budget without --yes: shown in the estimate, config.json unchanged, nothing sent', '--budget --yes without a key: config.json unchanged, nothing sent', 'nan_budget: init refused', 'inf_budget: init refused', 'nan_price: init refused', 'inf_price: init refused', 'zero_output: init refused', 'ask --budget nan: refused, nothing sent, config.json unchanged', 'ask --budget inf: refused, nothing sent, config.json unchanged', 'ask --budget -1: refused, nothing sent, config.json unchanged', 'lock: a second ask exits without sending', 'order: requests sent bug by bug, then model', "order: both models' S6-kept units before any S6-dropped unit", 'report: groups counted right', 'report: s6_kept_op per bug', 'report: budget, spent and the per-model fields kept', 'check refused (key set)', 'check refused (no key)', 'poll_limits: ran to the end']
+exit 1

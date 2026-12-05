@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -913,7 +913,7 @@
+             r_en      <= 1'b0;
+             r_txarm   <= 1'b0;
+             r_oneshot <= 1'b0;
+-            r_rxdis   <= 1'b0;
++            r_rxdis   <= 1'b1;
+             r_tmoen   <= 1'b0;
+             r_tmorx   <= 1'b0;
+         end else if (wr_ctrl) begin

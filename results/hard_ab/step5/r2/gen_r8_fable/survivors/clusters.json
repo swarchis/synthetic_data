@@ -1,0 +1,101 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   41,
+   49
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s05",
+   "s10"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "instance",
+  "lines": [
+   82,
+   89
+  ],
+  "first_line": "gen_spi_tgt_sync #(",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   109,
+   117
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s06"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "always",
+  "lines": [
+   194,
+   208
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s07"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "assign",
+  "lines": [
+   477,
+   477
+  ],
+  "first_line": "assign rx_next = lsbf_r ? {mosi_s, rx_sh[31:1]} : {rx_sh[30:0], mosi_s};",
+  "survivors": [
+   "s02"
+  ]
+ },
+ {
+  "cluster": "c06",
+  "kind": "always",
+  "lines": [
+   568,
+   587
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s03",
+   "s08",
+   "s11"
+  ]
+ },
+ {
+  "cluster": "c07",
+  "kind": "always",
+  "lines": [
+   909,
+   927
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s09"
+  ]
+ },
+ {
+  "cluster": "c08",
+  "kind": "always",
+  "lines": [
+   939,
+   953
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s04"
+  ]
+ }
+]

@@ -1,0 +1,50 @@
+{
+ "seed": "gen_r8_opus",
+ "tag": "fix1",
+ "dry": false,
+ "top": "gen_spi_tgt",
+ "pins": "sck_i:in:1,cs_n_i:in:1,mosi_i:in:1,miso_o:out:1,miso_oe:out:1",
+ "started": "2026-12-05T03:04:40-08:00",
+ "fixed": {
+  "spec.md": "67af05e3d13ccf6d82745d1c3648ba412e2cdbda58ceb246222bb3cdbdb02baf",
+  "gen_spi_tgt.v": "1c0e2a099f366323715317339292a99ca4da84bc51adf153551397606e7985c3",
+  "diff.json": "fc3f1cb8ae0c3019988add33e63a016f3dc39f225bc2ab7d0596e78d3d9fca1b"
+ },
+ "before": {
+  "designs_dec04/gen_r8_opus/spec.md": "4975b2a6e005963dcffc5ea516a031f004e0cc5fa471c8c68e751d8fc39240fb",
+  "designs_dec04/gen_r8_opus/gen_spi_tgt.v": "69317b7c63df52c2bc421f367fabcfacfd8998b62f62252c999645f6739ac07d",
+  "designs_dec04/gen_r8_opus/diff.json": "fc3f1cb8ae0c3019988add33e63a016f3dc39f225bc2ab7d0596e78d3d9fca1b",
+  "designs/gen_r8_opus/spec.md": "4975b2a6e005963dcffc5ea516a031f004e0cc5fa471c8c68e751d8fc39240fb",
+  "designs/gen_r8_opus/gen_spi_tgt.v": "69317b7c63df52c2bc421f367fabcfacfd8998b62f62252c999645f6739ac07d",
+  "designs/gen_r8_opus/diff.json": "fc3f1cb8ae0c3019988add33e63a016f3dc39f225bc2ab7d0596e78d3d9fca1b"
+ },
+ "gate": {
+  "rc": 0,
+  "result": "RESULT: PASS (175 caught bugs, 110 bug tasks, 99s)",
+  "minutes": 1.7
+ },
+ "build": {
+  "rc": 0,
+  "minutes": 1.8,
+  "made": 187,
+  "no_compile": 1,
+  "hang": 0,
+  "survived": 11,
+  "caught": 175,
+  "bugfix": 80,
+  "multibug": 30,
+  "pool": 110,
+  "total_tasks": 135
+ },
+ "after": {
+  "designs_dec04/gen_r8_opus/spec.md": "67af05e3d13ccf6d82745d1c3648ba412e2cdbda58ceb246222bb3cdbdb02baf",
+  "designs_dec04/gen_r8_opus/gen_spi_tgt.v": "1c0e2a099f366323715317339292a99ca4da84bc51adf153551397606e7985c3",
+  "designs_dec04/gen_r8_opus/diff.json": "fc3f1cb8ae0c3019988add33e63a016f3dc39f225bc2ab7d0596e78d3d9fca1b",
+  "designs/gen_r8_opus/spec.md": "67af05e3d13ccf6d82745d1c3648ba412e2cdbda58ceb246222bb3cdbdb02baf",
+  "designs/gen_r8_opus/gen_spi_tgt.v": "1c0e2a099f366323715317339292a99ca4da84bc51adf153551397606e7985c3",
+  "designs/gen_r8_opus/diff.json": "fc3f1cb8ae0c3019988add33e63a016f3dc39f225bc2ab7d0596e78d3d9fca1b"
+ },
+ "ok": true,
+ "why": "installed: 175 caught, pool 110, 11 survived",
+ "finished": "2026-12-05T03:08:06-08:00"
+}

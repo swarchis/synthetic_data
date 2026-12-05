@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -1122,7 +1122,7 @@
+         if (!PRESETn)
+             ien <= 24'd0;
+         else if (wr_ien)
+-            ien <= PWDATA[23:0] & FLAG_MASK;
++            ien <= PWDATA[24:0] & FLAG_MASK;
+     end
+ 
+     // -------------------------------------------------------------------------

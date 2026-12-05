@@ -1,0 +1,7 @@
+# Verilator usability test (PREREG Bug sets item 3): nov15 golden witness m0288 under SIM=verilator, rtl-env image
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+cocotb 2.1.0
+golden under verilator: compile_error
+/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:29: *** cocotb requires Verilator 5.036 or later, but using 5.020.  Stop.
+
+golden under icarus: pass

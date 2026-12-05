@@ -1,0 +1,167 @@
+{
+ "seed": "gen_r11_opus",
+ "golden_sha256": "539baa94d927d2e4afbc3860cc0f01d377f8e9cd0be5b1460d9324d9b5722b10",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 110,
+   "end_line": 110,
+   "before": "ent_ok = (e[5:0] == i) && ((e[9:8] == 2'b01) || (e[9:8] == 2'b10));",
+   "after": "ent_ok = (e[6:0] == i) && ((e[9:8] == 2'b01) || (e[9:8] == 2'b10));",
+   "cluster": "c01",
+   "sha256": "3809083d98af38de7dca839603b5d76595bfd848a7ee657ed12f7040c72cf878"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 505,
+   "end_line": 505,
+   "before": "ev_err   = 1'b1;",
+   "after": "ev_err   = 1'b0;",
+   "cluster": "c03",
+   "sha256": "a933e3e72281581c00be902dadd4f382320096c49218126c80b5c2a4aaa05923"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 419,
+   "end_line": 419,
+   "before": "n_tx    = lin_tx;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "7c6f421c34b3596227c7b4e7369fe8340ba5041373ccf73c7f8f37b6c60d0274"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 440,
+   "end_line": 440,
+   "before": "hdr_act   = 2'd0;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "7d76bb685064a3263f9417be0953391c7ddfad8362281f6f59645f521a531a16"
+  },
+  {
+   "id": "s05",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 507,
+   "end_line": 507,
+   "before": "err_byte = bcnt;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "c2aa5b2669b95afea561b3556c07dc57de3b738e1e7d5ad76df3a17d715ae8c0"
+  },
+  {
+   "id": "s06",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 547,
+   "end_line": 547,
+   "before": "n_secnt = 3'd0;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "161b7c09225148d5a57dafbf042e5e004d9cf99bcd84a010e9f7ac3c55da6f45"
+  },
+  {
+   "id": "s07",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 634,
+   "end_line": 634,
+   "before": "n_hton   = 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "c5dc9b422b564cc9029d7fa424451d68aae7a95ffc9ddb28a8cc1483bf7989c6"
+  },
+  {
+   "id": "s08",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 752,
+   "end_line": 752,
+   "before": "btmr   <= 16'd0;",
+   "after": "(line deleted)",
+   "cluster": "c04",
+   "sha256": "dc6f3f479429dacbe0e826f9f61af1cfc8c8192136471ce35c4c34a4a94337cf"
+  },
+  {
+   "id": "s09",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 1195,
+   "end_line": 1195,
+   "before": "PRDATA = 32'd0;",
+   "after": "(line deleted)",
+   "cluster": "c06",
+   "sha256": "410bb51b03d6c3bc14ab4b77b78a25874582c3fd4cb15fa061bb9217d6f8e725"
+  },
+  {
+   "id": "s10",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 395,
+   "end_line": 395,
+   "before": "if (bidx == 4'd0) begin",
+   "after": "if (n1 == 4'd0) begin",
+   "cluster": "c02",
+   "sha256": "f9242df7c5b9239ba0d21168eb6e635a92cff6123b8511ec1245ea5df196f055"
+  },
+  {
+   "id": "s11",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 752,
+   "end_line": 752,
+   "before": "btmr   <= 16'd0;",
+   "after": "r_btmr   <= 16'd0;",
+   "cluster": "c04",
+   "sha256": "f41d8289af4b5919e39fd6b0db2df9cf5edd9f495a08370270f14f358d0c4497"
+  },
+  {
+   "id": "s12",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 737,
+   "end_line": 739,
+   "removed": "                default: begin\n                    // PH_IDLE: wait for a break\n                end\n",
+   "cluster": "c03",
+   "sha256": "03e3d8df157b0d2f6fa9a50bf3c47fcab2355c901b41344d775a7a7ccdcb0548"
+  },
+  {
+   "id": "s13",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 1122,
+   "end_line": 1122,
+   "removed": "                default: fset[15] = 1'b1;\n",
+   "cluster": "c05",
+   "sha256": "9e86e65cc92fca9fe6757de4c21bd23684bf6ee9343f6afa5bf1274cc3f9e03c"
+  },
+  {
+   "id": "s14",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 1201,
+   "end_line": 1201,
+   "removed": "            A_CMD:     PRDATA = 32'd0;\n",
+   "cluster": "c06",
+   "sha256": "7ec07b9d3c5442b77d9919504b0569e94136c1e922e6accedb16e79b25484738"
+  },
+  {
+   "id": "s15",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 1222,
+   "end_line": 1222,
+   "removed": "            default:   PRDATA = 32'd0;\n",
+   "cluster": "c06",
+   "sha256": "5fe9533adaf0201b67a40b9972f646f72ef47ea8bf29d51ee794adab322961aa"
+  }
+ ]
+}

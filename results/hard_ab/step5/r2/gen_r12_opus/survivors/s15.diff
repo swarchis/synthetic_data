@@ -1,0 +1,10 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -98,7 +98,6 @@
+     if (!rst_n) begin
+       pend   <= RST;
+       active <= RST;
+-      busy   <= 1'b0;
+     end else if (busy) begin
+       // Update in progress: writes are ignored until the transfer.
+       if (upd) begin

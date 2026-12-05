@@ -1,0 +1,36 @@
+[2026-12-05 02:14:21 PST] python3 -B experiments/hard_ab/test_certify_check.py
+604904c2be3651f8596daa42165515ce05f3256030c51bebe9ef9f1bc5ef1aef  experiments/hard_ab/test_certify_check.py
+f6905a9a89e0d62c3fdc5b7b3e29eb7723c92908df04db34ed360cd46dc2d4d7  experiments/hard_ab/certify.py
+739ecd77f160ea4effccd9c34cb569a527dfb5324db7919506a4cafb301962a9  experiments/hard_ab/witness.py
+606fbf4693506e922766465eda2602c5d0c80dda6cc6dca97290b9b75f112148  experiments/hard_ab/dryrun.sh
+5d1de144e19298ef3674eb09145f000389f65defa5c6c4134963136d2069b655  scripts/testgen.py
+ok   host: check refuses refusing to run model-written tests: not inside a Docker container
+ok   host: nothing written []
+ok   .env visible: check refuses refusing to run model-written tests: an API key is reachable (environment or .env)
+ok   .env visible: nothing written []
+ok   dryrun.sh: check() found, one docker label to swap 1 labels
+ok   dryrun.sh check() mounts: no .env, run dir and ledger read-only, checks/ writable, no network {'env_visible': False, 'run_writable': False, 'ledger_writable': False, 'checks_writable': True, 'scripts_writable': False, 'network_route': False, 'work': ['designs_nov15', 'experiments', 'results', 'scripts']}
+ok   dryrun.sh check(): runs, writes checks/checks.jsonl, the auditor's witness is certified rc 0, rows [('openai:fake-a|gen_r3_opus/m0098|a1', True, 'pass', 'fail', 'AssertionError: CNT=10: prescaler did not take the immediately loaded value 0')]
+ok   dryrun.sh check(): ledger and config unchanged, nothing at the old checks.jsonl 
+ok   dryrun.sh check(): the dummy .env was in the scratch repo the whole time 
+ok   lock across containers: a second ask exits without sending ['results/t/run_lock is in use: another certify.py ask or check holds results/t/run_lock/.lock; nothing was sent']
+ok   lock across containers: a check exits without checking ['results/t/run_lock is in use: another certify.py ask or check holds results/t/run_lock/.lock; nothing was checked']
+ok   host ask --yes with a key set, while a container holds the lock: refused, nothing sent or written ['ask --yes sends requests only inside Docker, as dryrun.sh runs it. Docker Desktop does not share the lock on /Users/Shared/rtl-env-gen/test_spend_12893b49/repo/results/t/run_lock/.lock between the host and its containers, so an ask here could run beside one there. Nothing was sent']
+info: that host ask got past the lock the container held
+ok   lock free: the ask gets past it (and stops at the missing key, nothing sent) ['OPENAI_API_KEY is not set (in Docker, add: --env-file .env)']
+info: while this host process held run_lock/.lock, container: got the lock
+ok   dryrun.sh: ask() passes --budget $BUDGET 
+ok   dryrun.sh config check: passes only the config with the script's settings and bug list {'match': '0', 'budget': '1', 'max_output': '1', 'effort': '1', 'bugs': '1', 'models': '1', 'price': '1'} 
+ok   dryrun.sh config check: names what differs (a price is part of models) ['budget', 'max_output', 'effort', 'bugs', 'models', 'models']
+ok   dryrun.sh: the attempt loop found 
+ok   dryrun.sh loop: all asks and checks work: both attempts, no stop line rc 0, ['ask 1', 'ask 1', 'check', 'ask 2', 'ask 2', 'check', 'after'], []
+ok   dryrun.sh loop: only the first ask of each attempt fails: goes on rc 0, ['ask 1', 'ask 1', 'check', 'ask 2', 'ask 2', 'check', 'after'], []
+ok   dryrun.sh loop: both asks of attempt 1 fail: stops before the check, says why rc 1, ['ask 1', 'ask 1'], ['dryrun stopped: both asks of attempt 1 failed (exit 1, 2) 2026-12-05 02:14:26 PST']
+ok   dryrun.sh loop: the attempt-1 check fails: stops before attempt 2, says why rc 1, ['ask 1', 'ask 1', 'check'], ['dryrun stopped: the attempt 1 check failed (exit 3) 2026-12-05 02:14:26 PST']
+ok   dryrun.sh loop: the attempt-2 check fails: stops before the report, says why rc 1, ['ask 1', 'ask 1', 'check', 'ask 2', 'ask 2', 'check'], ['dryrun stopped: the attempt 2 check failed (exit 5) 2026-12-05 02:14:26 PST']
+ok   witness: functools.wraps is refused before any simulator runs (check_source alone allows it) {'ok': False, 'refused': ["name wraps (functools.wraps can copy another function's globals)"]}
+ok   witness: the auditor's m0098 witness names no wraps 
+ok   witness: none of the 32 witnesses saved under results/hard_ab/gate1 (not tests/) names wraps {'audit_smoke/records': 1, 'check_d/audit/records': 9, 'check_d/audit_noundef/records': 9, 'dryrun_descriptions/medium/records': 13}, refused []
+
+ALL OK
+exit 0

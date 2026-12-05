@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit lets an overcapture increment win over a CCnOF clear on the same edge, so the overcapture count becomes its old value plus 1 instead of 1. The spec says a clear of CCnOF with an overcapture on the same edge leaves OCNTn at 1.",
+ "spec_quote": [
+  "On each edge: if the edge has a clear of CC*n*OF (an SR write with PWDATA[n + 9] = 1, or an SR read while RCLR = 1, see \"Status flags\"), OCNT*n* becomes 1 if the edge also has an overcapture on channel n, and 0 otherwise; otherwise, if the edge has an overcapture on channel n, OCNT*n* increments by 1, except that it stays 15 once it is 15; otherwise it holds."
+ ],
+ "input_limits": [],
+ "effect": "When software clears a channel's overcapture flag on the same clock edge as a new overcapture, and the channel's overcapture count in OCNT is between 1 and 14, the count is not restarted at 1 but keeps counting up from its old value, so OCNT reads too high."
+}

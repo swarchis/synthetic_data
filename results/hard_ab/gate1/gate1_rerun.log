@@ -1,0 +1,25 @@
+[2026-12-05 00:17:46] start
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/check_a as results/hard_ab/gate1/check_a_prefix
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/check_b/current_gen_r7_opus.json as results/hard_ab/gate1/check_b/current_gen_r7_opus_prefix.json
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/check_c/test_spend_guard.log as results/hard_ab/gate1/check_c/test_spend_guard_prefix.log
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/check_d/screen.json as results/hard_ab/gate1/check_d/screen_noundef.json
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/check_d/screen.log as results/hard_ab/gate1/check_d/screen_noundef.log
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/check_d/screen_kept8.json as results/hard_ab/gate1/check_d/screen_kept8_noundef.json
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/check_d/screen_kept8.log as results/hard_ab/gate1/check_d/screen_kept8_noundef.log
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/check_d/audit as results/hard_ab/gate1/check_d/audit_noundef
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/certify_dryrun_bugs.json as results/hard_ab/gate1/certify_dryrun_bugs_v1.json
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/certify_dryrun_bugs.log as results/hard_ab/gate1/certify_dryrun_bugs_v1.log
+[2026-12-05 00:21:16] kept results/hard_ab/gate1/GATE1.md as results/hard_ab/gate1/GATE1_prefix.md
+[2026-12-05 00:21:16] screen (75) start
+[2026-12-05 00:30:37] screen (75) rc=0: 75 screened: 65 equivalent, 10 to the audit (9.3 min)
+[2026-12-05 00:30:37] hard audit start (test_audit.log: ALL OK)
+[2026-12-05 00:30:37] screen (kept 8) start
+[2026-12-05 00:35:17] screen (kept 8) rc=0: 8 screened: 0 equivalent, 8 to the audit (4.7 min)
+[2026-12-05 00:35:17] check (a) start
+[2026-12-05 00:39:17] check (a) rc=0: wrote results/hard_ab/gate1/check_a/gen_r3_opus/candidates.json in 4.0 min
+[2026-12-05 00:39:17] check (b) rc=0
+[2026-12-05 00:39:17] hard audit rc=0: [2026-12-05 00:34:45] done: 11 done (11 valid audits), 0 pending, 9 kept [98, 240, 144, 16, 103, 315, 288, 290, 287]; 3 calls, 6.6 plan minutes (0.6 per valid audit)
+[2026-12-05 00:39:17] dry-run bug list rc=0: 22 of 22 bugs have a new auditor description that passes the check (13 of them with operators S6 keeps; 22 with a working auditor witness)
+[2026-12-05 00:39:17] check (c): the final spend test's log copied
+[2026-12-05 00:39:17] GATE1.md rc=0
+[2026-12-05 00:39:17] done

@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -862,7 +862,7 @@
+         end else begin
+             flags  <= fl_set | (flags & ~fl_clr);
+             mbfull <= full_set | (mbfull & ~full_clr);
+-            IRQ    <= (dbg_x && (fr_nbytes == 4'd1)) ? 1'bx : |mis;   // DEBUG PROBE (temporary)
++            IRQ    <= (dbg_x && (fr_nbytes != 4'd1)) ? 1'bx : |mis;   // DEBUG PROBE (temporary)
+         end
+     end
+ 

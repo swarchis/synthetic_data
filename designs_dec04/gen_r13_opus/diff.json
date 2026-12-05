@@ -248,21 +248,62 @@
   },
   "rules": {
     "freeze_i": {
-      "kind": "steady",
-      "p_change": 0.004,
-      "values": [
-        0,
-        1
-      ],
-      "init": 0
+      "kind": "const",
+      "value": 0
     }
   },
   "phases": [
     {
-      "cycles": 2500,
+      "cycles": 600,
       "inputs": {
         "freeze_i": {
-          "p_change": 0.004
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "cycles": 300,
+      "inputs": {
+        "freeze_i": {
+          "kind": "const",
+          "value": 1
+        }
+      }
+    },
+    {
+      "cycles": 900,
+      "inputs": {
+        "freeze_i": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "cycles": 150,
+      "inputs": {
+        "freeze_i": {
+          "kind": "const",
+          "value": 1
+        }
+      }
+    },
+    {
+      "cycles": 400,
+      "inputs": {
+        "freeze_i": {
+          "kind": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "cycles": 150,
+      "inputs": {
+        "freeze_i": {
+          "kind": "const",
+          "value": 1
         }
       }
     },

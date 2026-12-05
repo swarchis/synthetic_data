@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The capture into CCRn is a blocking assignment, so when a capture coincides with an update event (capture with CRST = 1) the active compare value takes the newly captured count instead of CCRn before the edge. With OCPE = 1 that wrong value is later used as the compare value.",
+ "spec_quote": [
+  "It takes CCRn's value (before the edge) on every edge where OCPE = 0 in CCMRn, and on every update event."
+ ],
+ "input_limits": [],
+ "effect": "After a capture with counter reset while OCPE = 1, switching the channel back to output mode makes it compare against the captured count (CC0IF sets when CNT reaches 50) instead of the previously loaded compare value 1000."
+}

@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -446,7 +446,7 @@
+                                 end
+                             end else begin
+                                 ecnt <= ecnt + 3'd1;
+-                                if (t8 != 16'hFFFF) begin
++                                if (t8 != 16'hFFFE) begin
+                                     t8 <= t8 + 16'd1;
+                                 end
+                             end

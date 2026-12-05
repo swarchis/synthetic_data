@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "On an immediate prescaler load the active prescaler value is loaded from the low 16 bits of the ARR register instead of PWDATA[15:0], so the counter runs at a rate set by ARR rather than by the written PSC value.",
+ "spec_quote": [
+  "On its edge, besides the PSC register taking PWDATA[15:0], the active prescaler value also takes PWDATA[15:0] and the prescaler counter becomes 0."
+ ],
+ "input_limits": [],
+ "effect": "With PSCIM = 1 and the counter stopped, writing PSC = 1 and then enabling the counter does not make CNT advance once every 2 cycles; it counts at a rate given by the low half of ARR (with ARR = 1000 it barely moves)."
+}

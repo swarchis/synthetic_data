@@ -1,0 +1,125 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   45,
+   53
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s02",
+   "s09"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "always",
+  "lines": [
+   108,
+   122
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s03",
+   "s10"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   203,
+   229
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s11"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "always",
+  "lines": [
+   521,
+   528
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s04"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "assign",
+  "lines": [
+   623,
+   623
+  ],
+  "first_line": "wire diag = (lk_id == 6'h3C) | (lk_id == 6'h3D);",
+  "survivors": [
+   "s05"
+  ]
+ },
+ {
+  "cluster": "c06",
+  "kind": "assign",
+  "lines": [
+   698,
+   698
+  ],
+  "first_line": "wire e_rxok    = e_rxlast & ~rx_ferr & cks_ok;",
+  "survivors": [
+   "s12"
+  ]
+ },
+ {
+  "cluster": "c07",
+  "kind": "function",
+  "lines": [
+   778,
+   792
+  ],
+  "first_line": "function [7:0] byte_of;",
+  "survivors": [
+   "s06"
+  ]
+ },
+ {
+  "cluster": "c08",
+  "kind": "always",
+  "lines": [
+   799,
+   833
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s07",
+   "s13"
+  ]
+ },
+ {
+  "cluster": "c09",
+  "kind": "assign",
+  "lines": [
+   1080,
+   1080
+  ],
+  "first_line": "wire [15:0] bt_wval  = (PWDATA[15:0] < BT_FLOOR) ? BT_FLOOR : PWDATA[15:0];",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c10",
+  "kind": "always",
+  "lines": [
+   1121,
+   1126
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s08"
+  ]
+ }
+]

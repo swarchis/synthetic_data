@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit loads only PWDATA[14:0] into the active prescaler on an immediate prescaler load, dropping bit 15. The spec says the active prescaler value takes PWDATA[15:0].",
+ "spec_quote": [
+  "On its edge, besides the PSC register taking PWDATA[15:0], the active prescaler value also takes PWDATA[15:0] and the prescaler counter becomes 0."
+ ],
+ "input_limits": [],
+ "effect": "With immediate prescaler load enabled, writing PSC = 0x8000 while stopped and then starting the counter makes CNT count every cycle instead of once every 32769 cycles."
+}

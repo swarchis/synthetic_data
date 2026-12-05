@@ -1,0 +1,4 @@
+Request time (runner log, 31 Terra asks of 8 suites at 4 jobs): median 0.41 min per request, slowest ask 3.90 min per request.
+Check time (GATE 1 audit, 3 groups of harness checks, 4 at a time): at most 2 s per group of 4.
+dryrun.sh's order (all of attempt 1, then attempt 2), no attempt-1 failure: 44 + 0 requests, about 18 min at the median rate, 172 min at the slowest ask's rate.
+dryrun.sh's order (all of attempt 1, then attempt 2), every attempt-1 answer fails: 44 + 5 requests, about 21 min at the median rate, 191 min at the slowest ask's rate.

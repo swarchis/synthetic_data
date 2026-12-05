@@ -1,0 +1,11 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -790,7 +790,7 @@
+         .ccr      (ccr1),
+         .ccf      (ccf[1]),
+         .ocf      (ocf[1]),
+-        .capture  (capture[1]),
++        .capture  (capture[2]),
+         .pwm      (pwm_o[1])
+     );
+ 

@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -437,7 +437,7 @@
+                                 t8   <= 16'd1;
+                             end else if (ecnt == 3'd4) begin
+                                 btime <= t8;
+-                                if (t8 < 16'd32) begin
++                                if (t8 <= 16'd32) begin
+                                     state         <= S_IDLE;
+                                     ev[EV_SYNERR] <= 1'b1;
+                                 end else begin

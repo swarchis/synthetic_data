@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -80,7 +80,7 @@
+     reg cs_hist;
+ 
+     gen_spi_tgt_sync #(
+-        .RST_VAL (1'b0)
++        .RST_VAL (1'b1)
+     ) u_sync_sck (
+         .clk   (clk),
+         .rst_n (rst_n),

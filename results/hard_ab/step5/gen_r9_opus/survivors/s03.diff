@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -360,7 +360,7 @@
+             txsh   <= {1'b0, txsh[31:1]};
+             miso_o <= txsh[1];
+           end else begin
+-            txsh   <= {txsh[30:0], 1'b0};
++            txsh   <= {txsh[31:0], 1'b0};
+             miso_o <= txsh[30];
+           end
+         end

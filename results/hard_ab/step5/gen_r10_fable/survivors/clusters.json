@@ -1,0 +1,56 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   137,
+   173
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "assign",
+  "lines": [
+   512,
+   512
+  ],
+  "first_line": "assign ld_idx = (st == S_RSPACE) ? 3'd0 : (bidx[2:0] + 3'd1);",
+  "survivors": [
+   "s02"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   540,
+   813
+  ],
+  "first_line": "always @* begin",
+  "survivors": [
+   "s03",
+   "s05",
+   "s06",
+   "s08",
+   "s09",
+   "s10"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "always",
+  "lines": [
+   818,
+   860
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s04",
+   "s07"
+  ]
+ }
+]

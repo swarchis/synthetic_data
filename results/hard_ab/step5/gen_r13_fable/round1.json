@@ -1,0 +1,285 @@
+{
+ "seed": "gen_r13_fable",
+ "arm": "B",
+ "round": 1,
+ "transcripts": "/Users/swarchisk./.claude/projects/-Users-swarchisk--Downloads-rtl-env/d585e866-5242-44ba-9716-b7543cc59f06/subagents/workflows/wf_baa2baef-93e",
+ "collected": "2026-12-05T04:23:43-08:00",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "agents": 12,
+ "missing": [],
+ "findings": [],
+ "clusters": [
+  {
+   "cluster": "c01",
+   "outcome": "reachable but equivalent",
+   "directed": {
+    "distinguished": false,
+    "survivor": "",
+    "command": "W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_directed; docker run --rm --network none -v \"$W\":/w -v /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/inputs:/in:ro -v /Users/swarchisk./Downloads/rtl-env/scripts:/scripts:ro -w /w rtl-env sh -c \"iverilog -g2012 -o sim.vvp tb.v golden.v s01.v s03.v && vvp sim.vvp\"   (also: python3 /scripts/diffcheck.py /w/dj_reset/<s01|s03>.v /in/gen_wdt.v /w/dj_reset)",
+    "stimulus_path": "/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_directed/tb.v (log run1.log); secondary /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_directed/dj_reset/diff.json",
+    "mismatch": "None. Harness final line: \"FINAL: cycles=11634 mism_s01=0 mism_s03=0 internal frz_sync diff cycles s01=608 s03=949, internal frozen diff s01=0 s03=0\". diffcheck with reset-heavy diff.json: status pass for both s01 and s03 (4 runs each).",
+    "legality": "Spec rules on driven inputs: (1) Reset: PRESETn async, active low; behavior before first reset completes not compared (harness compares only after power-on reset releases and only while PRESETn=1). (2) APB: \"A transfer takes two consecutive PCLK cycles: a setup cycle ... then an access cycle\", PADDR/PWRITE/PWDATA stable across both. Scenario A uses strict setup+access for every transfer (UNLOCK at edge 2, CTRL FRZEN=1 at edge 4 after reset). Scenarios B, C and D are closest-case probes that put the setup cycle in the last reset cycle and/or issue back-to-back access cycles (the spec says the block does not check setup, but the bus rules say it relies on them, so these are at best borderline; they also showed no mismatch). (3) freeze_i: \"must stay at each level for at least 2 PCLK cycles\"; every freeze_i level in the harness is held >= 2 cycles (idle(n) with n >= 2, toggles followed by >= 3 cycles). (4) Protected registers written only after UNLOCK; KEY values are the spec codes. (5) PADDR within the decoded map (0x00-0x30).",
+    "tried": "Directed iverilog harness running golden, s01 and s03 side by side (modules renamed with perl), comparing PRDATA, PREADY, IRQ and rst_req_o at every negedge and 1 ns before every posedge, plus internal probes of frz_sync and frozen. Scenario A: set FRZEN=1, START, hold freeze_i=1, async reset mid-cycle for 2 cycles with freeze_i still 1, then strict-APB UNLOCK and CTRL FRZEN=1 as fast as legal, STATUS on PADDR. Scenario B: same but UNLOCK access on edge 1 (setup during reset) and CTRL write on edge 2 back-to-back (the earliest FRZEN can possibly be 1). Scenario C: rejected CTRL write on edge 1, STATUS/COUNT read right after reset. Scenario D: 300 resets with random RSTMODE/RELOAD, random held freeze_i levels, reset lengths 1-3 cycles and sub-cycle pulses, immediate UNLOCK+CTRL after release, alternating STATUS/COUNT on PADDR. Also diffcheck.py with my own diff.json (random reset rate 0.03, subcycle_rate 0.01, init writes setting FRZEN=1 and START, CTRL data mostly FRZEN=1, freeze_i half-period 2-12) on both survivors.",
+    "reasoning": "Both survivors change only the reset branch of gen_wdt_sync2 (RTL lines 68-74): s01 resets stages to 2'b01, s03 removes the reset assignment so stages hold their pre-reset value. The only consumer of the synchronizer output is line 901, \"assign frozen = frz_sync & frzen;\", and frozen feeds only the prescaler (frozen_i) and STATUS.FROZEN. For s01, q_o = stages[1] is still 0 during reset; after edge 1 it is 1 instead of 0; after edge 2 it equals freeze_i sampled at edge 1, same as golden. For s03, q_o can differ during reset and for the one cycle after edge 1, then matches. So the internal difference exists only while PRESETn=0 and in the cycle between post-reset edges 1 and 2. In that whole window frzen (CTRL.FRZEN, lines 878-889) is 0: it shares PRESETn as asynchronous reset to 0, and setting it needs UNLOCK (UNLOCKED also resets to 0) on one write edge and a CTRL write on a later one, so the earliest it can be 1 is after edge 2, even with back-to-back accesses. So frozen = frz_sync & 0 = 0 in both golden and mutant throughout the window, and no top-level output can differ. The simulation confirms this: the stimulus reached the mutation (frz_sync differed internally in 608 cycles for s01 and 949 for s03), but frozen never differed and no port mismatched. I conclude s01 and s03 are equivalent at the ports under legal operation after reset."
+   },
+   "search": {
+    "distinguished": false,
+    "survivor": "",
+    "command": "For each v in vA..vF and s in s01,s03: docker run --rm --network none -v \"/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_search\":/w -v \"/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/inputs\":/in:ro -v /Users/swarchisk./Downloads/rtl-env/scripts:/scripts:ro -w /w rtl-env python3 /scripts/diffcheck.py /w/$s.v /in/gen_wdt.v /w/$v . Directed harness: docker run --rm --network none -v <work>:/w -v <inputs>:/in:ro -w /w/tb rtl-env sh -c \"iverilog -g2012 -o sim.vvp tb.v /w/tb/s01_r.v /w/tb/s03_r.v /in/gen_wdt.v && vvp -n sim.vvp\"",
+    "stimulus_path": "/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_search/vA/diff.json (also vB..vF/diff.json, tb/tb.v; results in results.txt and tb/directed.log)",
+    "mismatch": "None. All 12 diffcheck runs (6 variants x 2 survivors, 8 seeds each) returned \"status\": \"pass\". The directed harness reported \"DONE mismatches=0\".",
+    "legality": "APB: every variant uses the repository's APB driver, which makes legal two-cycle transfers (setup then access, with PADDR, PWRITE and PWDATA held). The directed harness does the same: wr_b2b drives a setup cycle followed by an access cycle. freeze_i: the spec says it \"must stay at each level for at least 2 PCLK cycles\". vA, vB, vE and vF use the clock rule with half >= 2. vC and vD hold it constant at 1, and the spec says it \"may stay at either level for any length of time\". The directed harness holds it at 1. PRESETn: the spec makes reset asynchronous, so mid-run resets and sub-cycle reset pulses (subcycle_rate, applied only while the bus is idle) are legal. No mismatch is counted before the first reset completes, because the harness starts comparing only after the first reset. Data: all writes are ordinary key and register values, and every pending-field value is legal.",
+    "tried": "I ran 6 diff.json variants against both survivors, 8 seeds each. Every variant used init_writes that run after each reset: UNLOCK, CTRL=1 (FRZEN=1), PRESC=0 (ratio 2), RELOAD=3, WINDOW=0xFFF, EWARN=1, START, INTEN=63. The CTRL data list was biased toward FRZEN=1.\n- vA: reset random_rate 0.02, freeze_i fast clock (half 2-4).\n- vB: random_rate 0.01 plus subcycle_rate 0.03, fast freeze.\n- vC: random_rate 0.03, freeze_i constant 1.\n- vD: random_rate 0.005, subcycle_rate 0.05, freeze_i constant 1.\n- vE: random_rate 0.05, freeze_i toggling every 2 cycles, p_idle 0.\n- vF: random_rate 0.01, subcycle_rate 0.02, slow and stopping freeze clock, 12000 cycles.\nAll passed.\nI also wrote a directed iverilog harness (tb/tb.v) that runs golden, s01 and s03 side by side. It starts the watchdog with FRZEN=1 and freeze_i=1. It then applies a mid-run reset and, at the fastest legal rate, writes UNLOCK, then CTRL=1, then START. The harness confirms the mutations are activated: frz_sync is golden/s01/s03 = 0/1/1 in the cycle after the first post-reset edge, and s03 also holds 1 during reset. Because frzen=0 in those cycles, PRDATA, IRQ and rst_req_o matched every cycle (0 mismatches).",
+    "reasoning": "Both mutants change only the reset value of the freeze synchronizer stages (RTL line 70). s01 resets to 2'b01; s03 keeps its old value. The synchronized level frz_sync is used in one place, frozen = frz_sync & frzen (line 901). The top-level ports see it only through STATUS.FROZEN and through prescaler counting (counting = run & ~frozen).\n\nAfter reset, the stages in golden and mutant are equal from edge 2 on, because both stages have been shifted in from freeze_i by then. The mutant's frz_sync therefore differs only during reset and in the one cycle between edge 1 and edge 2. frzen is reset by the same asynchronous PRESETn (line 883). It is protected, so setting it needs an UNLOCK write edge followed by a CTRL write edge. Each APB transfer takes 2 cycles, so the earliest frzen=1 comes long after edge 2. Even ignoring the setup cycle, frzen could be 1 at the earliest after edge 2. So frozen = frz_sync & 0 = 0 in both designs throughout the window where they differ. RUN is also 0 then, so the prescaler holds in either case.\n\nConclusion: s01 and s03 appear equivalent at the ports under any legal stimulus. The search and the directed run agree: the mutation is activated but never reaches a port."
+   },
+   "reach1": {
+    "unreachable": false,
+    "per_survivor": [
+     {
+      "id": "s01",
+      "unreachable": false,
+      "reason": "The edit is at RTL line 70, `stages <= 2'b01;` in the reset branch of gen_wdt_sync2. That branch runs on every PRESETn low, and spec.md allows a reset in the middle of a run (\"PRESETn | in | 1 | Reset, active low, asynchronous\"). In my run, a legal mid-run reset (freeze_i held at 1 for 6 cycles, then PRESETn=0 for 2 cycles with the bus idle) set stages to 01 where golden has 00. After post-reset edge 1, stages was 11 against golden 01, and frz_sync was 1 against 0. The value goes into a register (stages), and line 901 reads it in `frozen = frz_sync & frzen`. So the edit is reached. It is masked: CTRL.FRZEN is reset to 0 by the same PRESETn and cannot be set back to 1 before edge 2, by which point stages matches golden again. So frozen=0 in both designs, and the change is reachable but equivalent."
+     },
+     {
+      "id": "s03",
+      "unreachable": false,
+      "reason": "The edit deletes the reset assignment at RTL line 70, so on reset the stages register keeps its old value. A legal mid-run reset after freeze_i has been held at 1 makes this matter. In my run, during reset s03 had stages=11 and frz_sync=1, where golden had 00 and 0. After edge 1, s03 had stages=11 and frz_sync=1, where golden had 01 and 0. Line 901 (`frozen = frz_sync & frzen`) uses that level. So the edit is reached. As with s01, it is masked because frzen=0 throughout the window where the designs differ. Reachable but equivalent."
+     }
+    ],
+    "evidence": "Command: W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_reach1; docker run --rm --network none -v \"$W\":/w -v <inputs>:/in:ro -w /w rtl-env sh -c \"iverilog -g2012 -o sim.vvp tb.v golden_instr.v s01.v s03.v && vvp -n sim.vvp\". The testbench is $W/tb.v and the log is $W/run.log. golden_instr.v is the golden RTL with a $display inside the reset branch at line 70. s01.v and s03.v are the survivors with their modules renamed.\n\nStimulus: power-on reset for 3 cycles, then release. freeze_i set to 1 and held for 6 cycles; the spec rule is \"must stay at each level for at least 2 PCLK cycles\". Then an asynchronous mid-run PRESETn=0 for 2 cycles with the bus idle, then release.\n\nLog excerpts:\n- \"T=92000 RESET BRANCH EXEC (golden) stages_before=11\": the edited branch runs after the first reset has completed.\n- \"in reset: stages g=00 s01=01 s03=11 frz_sync g=0 s01=0 s03=1\"\n- \"after edge 1: stages g=01 s01=11 s03=11 frz_sync g=0 s01=1 s03=1 frozen g=0 s01=0 s03=0\"\n- \"after edge 2: stages g=11 s01=11 s03=11 ... frozen g=0 s01=0 s03=0\"\n\nSo, under legal input, both edits execute and change a register (stages) and the synchronizer output (frz_sync). Line 901, `assign frozen = frz_sync & frzen;`, evaluates that output. CTRL.FRZEN masks it: frzen is 0 throughout the window where the designs differ (during reset and the one cycle after edge 1). Both refuters reported the same.\n\nVerdict: s01 and s03 are reachable but equivalent at the ports, so the cluster is not unreachable. One gap against the spec: spec.md says \"the synchronized freeze level is 0 during reset\", while s03 has internal frz_sync=1 during reset. That difference does not reach a port, because STATUS.FROZEN = level AND FRZEN, and FRZEN is 0 during reset."
+   },
+   "reach2": {
+    "unreachable": false,
+    "per_survivor": [
+     {
+      "id": "s01",
+      "unreachable": false,
+      "reason": "The edit, stages <= 2'b01 at RTL line 70 in the reset branch of gen_wdt_sync2, runs on every assertion of PRESETn. Spec line 12 makes PRESETn an asynchronous, active-low reset, so a mid-run reset after the first reset completes is legal. In simulation, with freeze_i held at 1 and PRESETn pulled low mid-run, s01's stages became 01 where golden's became 00. After the first edge following reset release, frz_sync was 1 in s01 and 0 in golden. That value is evaluated at line 901 (frozen = frz_sync & frzen), and frozen drives the prescaler (frozen_i, line 987) and STATUS (line 1109). It is masked because frzen is 0 throughout that window, as both refuters argued. So the edit is reachable but equivalent at the ports, not dead."
+     },
+     {
+      "id": "s03",
+      "unreachable": false,
+      "reason": "The edit deletes the reset assignment in the same branch (lines 69-70), and that branch still runs on every legal mid-run PRESETn assertion. In simulation, s03's stages held 11 during reset where golden's went to 00, so frz_sync was 1 in s03 and 0 in golden during reset. It stayed 1 against golden's 0 after post-reset edge 1. That differing value feeds frozen = frz_sync & frzen (line 901) and is masked only by frzen=0. So the edit is reachable but equivalent."
+     }
+    ],
+    "evidence": "Command: W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_reach2; docker run --rm --network none -v \"$W\":/w -w /w rtl-env sh -c \"iverilog -g2012 -o sim.vvp tb.v golden_probe.v s01.v s03.v && vvp -n sim.vvp\". The log is in run.log.\n\nSetup: golden_probe.v is a copy of the golden RTL with a $display inside the reset branch at line 70. It prints only after the power-on reset has completed. s01.v and s03.v are the two survivors with their modules renamed. tb.v runs all three side by side.\n\nStimulus (all legal):\n1. Power-on reset, then release PRESETn.\n2. Set freeze_i=1 and hold it for 10 or more cycles. Spec: a level \"must stay at each level for at least 2 PCLK cycles\".\n3. Assert PRESETn asynchronously mid-run for about 2 cycles, then release it. Spec line 12: \"Reset, active low, asynchronous\".\n\nResult:\n- \"REACH golden reset branch t=128000 stages<=00 freeze_i=1\" (printed 3 times). The edited branch executes after the first reset.\n- During reset: stages golden/s01/s03 = 00/01/11, frz_sync = 0/0/1.\n- After post-reset edge 1: frz_sync = 0/1/1.\n- After edge 2: all three equal.\n- frozen stayed 0/0/0 and PRDATA matched throughout, because frzen=0 masks the difference (line 901: frozen = frz_sync & frzen).\n\nConclusion: both edits are active under legal inputs, and their values are evaluated by logic that feeds the prescaler and STATUS. The cluster is reachable but equivalent at the ports, not unreachable. This agrees with both refuters' internal probes.\n\nFiles are in /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_reach2: tb.v, golden_probe.v, s01.v, s03.v and run.log."
+   }
+  },
+  {
+   "cluster": "c02",
+   "outcome": "reachable but equivalent",
+   "directed": {
+    "distinguished": false,
+    "survivor": "",
+    "command": "W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_directed; docker run --rm --network none -v \"$W\":/w -v /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/inputs:/in:ro -v /Users/swarchisk./Downloads/rtl-env/scripts:/scripts:ro -w /w rtl-env python3 /scripts/diffcheck.py /in/survivors/s02.v /in/gen_wdt.v /w/d1   (and: docker run ... rtl-env sh -c 'iverilog -g2012 -Wall -o sim.vvp tb.v /in/gen_wdt.v mut.v; vvp sim.vvp')",
+    "stimulus_path": "/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_directed/tb.v (directed side-by-side harness; mut.v is s02 with modules renamed m_*), plus /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_directed/d1/diff.json",
+    "mismatch": "None observed. diffcheck: {\"status\": \"pass\", 6 runs, \"failed\": []}. Directed harness: \"DONE cycles=2461 mismatches=0\"; all INTEN/INTSTAT reads equal (for example, writing INTEN = 0x40 reads back 0 in both).",
+    "legality": "The stimulus drives only legal inputs. (1) APB protocol: each transfer has a setup phase (PSEL=1, PENABLE=0) followed by an access phase (PENABLE=1), and PADDR/PWDATA stay stable through both. PREADY is tied high, so every transfer ends in one access cycle. (2) The INTEN write at 0x024 is legal \"in every state of the watchdog\". The spec says \"A write edge at INTEN stores PWDATA[5:0]\", so setting the upper PWDATA bits, including bit 6, is allowed and has a defined result: those bits are ignored. (3) INTSTAT (0x028) is W1C and not protected: \"A write edge at INTSTAT clears each bit whose PWDATA bit is 1\". Bit 6 has no field, so writing it is legal. (4) KEY writes with arbitrary PWDATA[15:0] are legal; a value that is not a command is a bad key and sets INTSTAT.KEYERR. I used these to generate interrupt events. (5) PRESETn is held low for 3 cycles at the start, and comparisons count only after reset is released. freeze_i is held at 0. In d1/diff.json, address/data/reset/freeze come from the design's own generator rules; I changed only the weights, the data lists and init_writes.",
+    "tried": "1) Read gen_wdt_irq (RTL lines 661-707) and the instance (lines 1068-1078). 2) Directed iverilog harness (tb.v) running golden and the renamed s02 side by side. It writes INTEN = 0x7F, 0xFFFFFFFF, 0x40 and 0x50, sends bad keys to set KEYERR, writes INTSTAT = 0x40 (only bit 6 set), 0xC0 and 0x7F, then runs 200 random rounds of KEY / INTSTAT (bit 6 forced on) / INTEN writes with reads. It compares PRDATA, PREADY, IRQ and rst_req_o on every cycle after reset: 0 mismatches. 3) diffcheck with d1/diff.json: weights shifted heavily to INTEN/INTSTAT (12 each), p_idle 0.15, data lists full of values with bit 6 set (64, 127, 0x41, 0xC0, 0xFFFFFFFF), init_writes ending with INTEN = 127, 6 runs of 8000 cycles: pass.",
+    "reasoning": "s02 changes the instance connection `.wdata_i (PWDATA[5:0])` to `.wdata_i (PWDATA[6:0])` (RTL line 1074). The port it feeds is declared `input wire [5:0] wdata_i` (line 667). In Verilog, connecting a 7-bit expression to a 6-bit input port drops the extra high bit, so the module still receives PWDATA[5:0] exactly as in golden. iverilog confirms the truncation with its warning: \"Port 6 (wdata_i) of m_gen_wdt_irq expects 6 bits, got 7.\" Inside gen_wdt_irq, wdata_i is used only for clr (line 677) and the ien load (line 691), and both use all 6 bits. Every signal therefore matches golden on every cycle. The mutant is structurally equivalent, so no stimulus, legal or not, can make the two differ at a top-level port. Even the closest case, writes with PWDATA[6] = 1 to INTEN and INTSTAT while events fire, showed no difference in either the directed harness or the stress diffcheck."
+   },
+   "search": {
+    "distinguished": false,
+    "survivor": "",
+    "command": "docker run --rm --network none -v /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_search:/w -v /Users/swarchisk./Downloads/rtl-env/scripts:/scripts:ro -w /w rtl-env python3 /scripts/diffcheck.py s02.v golden.v v2   (same for v1, v3, v4)",
+    "stimulus_path": "/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_search/v2/diff.json (also v1/, v3/, v4/ diff.json in the same work folder)",
+    "mismatch": "None. All 52 runs across 4 variants passed for s02. Control mutant ctrl.v ({PWDATA[6],PWDATA[4:0]}) fails on v2: \"run 11 cycle 39: output PRDATA = 0x3f, expected 0x1f\", so the stimulus does reach this port with PWDATA[6]=1.",
+    "legality": "Stimulus comes from the repo's legal APB driver (drivers.py apb rule) with the design's own addresses, reset style (PRESETn active low, 2 cycles) and freeze_i clock rule, unchanged from the design diff.json. Spec rules: line 73, INTEN at 0x024 is RW and \"A write edge at INTEN stores PWDATA[5:0]\" (line 233), so any 32-bit PWDATA is legal there, including bit 6 = 1. Lines 74-79 and 233: INTSTAT at 0x028 is W1C and accepts any PWDATA (\"clears each bit whose PWDATA bit is 1\"). INTEN and INTSTAT are not protected (line 103), so no key sequence is required. Only data values and address weights were changed (more writes to 0x24/0x28, data like 0x40, 0x7F, 0xFFFFFFFF, 0xFFFFFFBF), plus more random resets and different seeds (salt). The APB protocol timing is generated by the unchanged driver.",
+    "tried": "I wrote 4 diff.json variants in /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_search. v1: INTEN/INTSTAT weights raised to 15, data lists that set bit 6, an init write of 0x7F to INTEN, 12 runs. v2: INTEN/INTSTAT weights at 20 each, p_idle 0.05, p_write 0.8, reset random_rate 0.003, 12 runs. v3: p_listed_data 0.2 so data is mostly random full-width, 20000 cycles, 12 runs. v4: like v2 but with p_idle 0.6, 16 runs. Each variant has its own salt. s02 passed every run of every variant. As a control I made a mutant that does pass PWDATA[6] into bit 5. It failed on v2 at cycle 39, which shows the search does drive bit 6 into this port. iverilog -Wall on s02.v reports \"Port 6 (wdata_i) of gen_wdt_irq expects 6 bits, got 7.\"",
+    "reasoning": "s02 changes the u_irq port connection from .wdata_i(PWDATA[5:0]) to .wdata_i(PWDATA[6:0]) (RTL line 1074). In gen_wdt_irq, wdata_i is declared as input wire [5:0] (RTL line 667). When the expression connected to a port is wider than the port, Verilog truncates the high bits, so wdata_i still receives PWDATA[5:0]. iverilog's width warning confirms the 7-bit to 6-bit truncation. Every consumer of wdata_i (clr at line 677, ien <= wdata_i at line 691) therefore sees the same bits in golden and in s02. The mutant is structurally equivalent, and no legal or illegal stimulus can make it differ at a port. The search agrees: 52 runs, heavy INTEN/INTSTAT traffic with PWDATA[6]=1, no mismatch. The control mutant shows the same stimulus would catch a real change on this connection."
+   },
+   "reach1": {
+    "unreachable": false,
+    "per_survivor": [
+     {
+      "id": "s02",
+      "unreachable": false,
+      "reason": "The edit changes the u_irq connection .wdata_i(PWDATA[5:0]) to .wdata_i(PWDATA[6:0]) (RTL line 1074). That expression drives wdata_i (declared input wire [5:0], line 667), which feeds clr (line 677, used every cycle in the ist update at line 683) and ien <= wdata_i (line 691) whenever ien_wr_i = inten_wr = apb_wr & sel_inten (line 847) is 1. Any legal APB write to INTEN (0x024) after reset reaches it. The spec allows this: INTEN is RW, writable \"On the write edge, in every state of the watchdog\" (spec line 73), and INTEN is not protected (line 103). A $display placed inside the ien_wr_i branch of a golden copy fired on such writes, and ien loaded the value. So the edit is reachable. It is equivalent, because the 7-bit expression is truncated to the 6-bit port, but that is not a defect."
+     }
+    ],
+    "evidence": "The edited connection is active on every APB write to INTEN, which the spec makes legal in all states. Spec line 73: INTEN at 0x024 is RW, written \"On the write edge, in every state of the watchdog\". Spec line 103: \"INTEN and INTSTAT are not protected.\" Spec line 233: \"A write edge at INTEN stores PWDATA[5:0].\"\n\nProbe: in /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_reach1/golden_probe.v (a copy of the golden RTL), I put a $display inside the `else if (ien_wr_i)` branch of gen_wdt_irq (line 691). The testbench /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_reach1/tb.v holds PRESETn low for 3 cycles and freeze_i at 0. It then does legal APB writes (a setup phase, then an access phase, with PADDR and PWDATA held stable) to 0x024 with PWDATA = 0x7F and then 0x15, and reads 0x024 back after each write.\n\nCommand: docker run --rm --network none -v \"$W\":/w -w /w rtl-env sh -c 'iverilog -g2012 -o sim.vvp tb.v golden_probe.v && vvp sim.vvp'\n\nOutput: \"REACH t=55000 ien_wr_i=1 wdata_i=3f\", \"READ 00000024 = 0000003f\", \"REACH t=115000 ien_wr_i=1 wdata_i=15\", \"READ 00000024 = 00000015\".\n\nSo the edited expression is evaluated, and its value is loaded into the ien register under legal stimulus. The clr path (line 677) also uses it on INTSTAT writes. The mutation is reachable. It is equivalent because PWDATA[6:0] is truncated to the 6-bit wdata_i port, which agrees with both refuters' findings. The cluster is not unreachable."
+   },
+   "reach2": {
+    "unreachable": false,
+    "per_survivor": [
+     {
+      "id": "s02",
+      "unreachable": false,
+      "reason": "s02 changes the u_irq port connection at RTL line 1074 from .wdata_i(PWDATA[5:0]) to .wdata_i(PWDATA[6:0]). A port connection is always evaluated. Its value is used by registers through two paths. ien loads it on every INTEN write (line 691, `ien <= wdata_i` when ien_wr_i = inten_wr = apb_wr & sel_inten, line 847). ist uses it through clr = {6{ist_wr_i}} & wdata_i (line 677) on every INTSTAT write (line 848). Spec line 73 allows INTEN writes \"in every state of the watchdog\", and spec line 103 says \"INTEN and INTSTAT are not protected\", so one legal APB write to 0x024 after reset activates the edited expression. Simulation confirmed this. Because wdata_i is declared [5:0] (line 667), bit 6 is truncated, so the mutant is reachable but equivalent, which is not a defect."
+     }
+    ],
+    "evidence": "I simulated s02 (copied to /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_reach2/s02.v) with the probe harness /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_reach2/tb.v. Command: docker run --rm --network none -v \"$W\":/w -w /w rtl-env sh -c 'iverilog -g2012 -Wall -o sim.vvp tb.v s02.v; vvp sim.vvp'. Stimulus: hold PRESETn low for 3 cycles and release it, with freeze_i = 0. Then two legal APB writes, each a setup phase followed by an access phase with PREADY tied high: INTEN (0x24) = 0x7F, then INTSTAT (0x28) = 0xFF, each followed by a read. Output: \"REACH t=55000 ien_wr=1 ist_wr=0 PWDATA=0000007f wdata_i=111111 ien(before)=000000\" then \"READ 00000024 = 0000003f\". Then \"REACH t=115000 ien_wr=0 ist_wr=1 PWDATA=000000ff wdata_i=111111\" then \"READ 00000028 = 00000000\". iverilog also warns: \"Port 6 (wdata_i) of gen_wdt_irq expects 6 bits, got 7.\" So the edited connection is evaluated and loaded into ien and clr under legal stimulus. Its extra bit 6 is dropped by the 6-bit port, which explains why neither refuter could distinguish it: the mutant is reachable and equivalent, not dead. The cluster is reachable."
+   }
+  }
+ ],
+ "raw": {
+  "review_a": {
+   "agent_id": "a9d9500a062408d60",
+   "phase": "Review",
+   "model": "claude-opus-5-5",
+   "result": {
+    "findings": []
+   }
+  },
+  "review_b": {
+   "agent_id": "a97b57e610561b6c4",
+   "phase": "Review",
+   "model": "claude-opus-5-5",
+   "result": {
+    "findings": []
+   }
+  },
+  "review_c": {
+   "agent_id": "ace68e35d363e5712",
+   "phase": "Review",
+   "model": "claude-opus-5-5",
+   "result": {
+    "findings": []
+   }
+  },
+  "structural": {
+   "agent_id": "a0669391e1fe1d7b4",
+   "phase": "Review",
+   "model": "claude-opus-5-5",
+   "result": {
+    "issues": []
+   }
+  },
+  "c01:directed": {
+   "agent_id": "a179734be19b401a1",
+   "phase": "Refute",
+   "model": "claude-opus-5-5",
+   "result": {
+    "distinguished": false,
+    "survivor": "",
+    "command": "W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_directed; docker run --rm --network none -v \"$W\":/w -v /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/inputs:/in:ro -v /Users/swarchisk./Downloads/rtl-env/scripts:/scripts:ro -w /w rtl-env sh -c \"iverilog -g2012 -o sim.vvp tb.v golden.v s01.v s03.v && vvp sim.vvp\"   (also: python3 /scripts/diffcheck.py /w/dj_reset/<s01|s03>.v /in/gen_wdt.v /w/dj_reset)",
+    "stimulus_path": "/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_directed/tb.v (log run1.log); secondary /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_directed/dj_reset/diff.json",
+    "mismatch": "None. Harness final line: \"FINAL: cycles=11634 mism_s01=0 mism_s03=0 internal frz_sync diff cycles s01=608 s03=949, internal frozen diff s01=0 s03=0\". diffcheck with reset-heavy diff.json: status pass for both s01 and s03 (4 runs each).",
+    "legality": "Spec rules on driven inputs: (1) Reset: PRESETn async, active low; behavior before first reset completes not compared (harness compares only after power-on reset releases and only while PRESETn=1). (2) APB: \"A transfer takes two consecutive PCLK cycles: a setup cycle ... then an access cycle\", PADDR/PWRITE/PWDATA stable across both. Scenario A uses strict setup+access for every transfer (UNLOCK at edge 2, CTRL FRZEN=1 at edge 4 after reset). Scenarios B, C and D are closest-case probes that put the setup cycle in the last reset cycle and/or issue back-to-back access cycles (the spec says the block does not check setup, but the bus rules say it relies on them, so these are at best borderline; they also showed no mismatch). (3) freeze_i: \"must stay at each level for at least 2 PCLK cycles\"; every freeze_i level in the harness is held >= 2 cycles (idle(n) with n >= 2, toggles followed by >= 3 cycles). (4) Protected registers written only after UNLOCK; KEY values are the spec codes. (5) PADDR within the decoded map (0x00-0x30).",
+    "tried": "Directed iverilog harness running golden, s01 and s03 side by side (modules renamed with perl), comparing PRDATA, PREADY, IRQ and rst_req_o at every negedge and 1 ns before every posedge, plus internal probes of frz_sync and frozen. Scenario A: set FRZEN=1, START, hold freeze_i=1, async reset mid-cycle for 2 cycles with freeze_i still 1, then strict-APB UNLOCK and CTRL FRZEN=1 as fast as legal, STATUS on PADDR. Scenario B: same but UNLOCK access on edge 1 (setup during reset) and CTRL write on edge 2 back-to-back (the earliest FRZEN can possibly be 1). Scenario C: rejected CTRL write on edge 1, STATUS/COUNT read right after reset. Scenario D: 300 resets with random RSTMODE/RELOAD, random held freeze_i levels, reset lengths 1-3 cycles and sub-cycle pulses, immediate UNLOCK+CTRL after release, alternating STATUS/COUNT on PADDR. Also diffcheck.py with my own diff.json (random reset rate 0.03, subcycle_rate 0.01, init writes setting FRZEN=1 and START, CTRL data mostly FRZEN=1, freeze_i half-period 2-12) on both survivors.",
+    "reasoning": "Both survivors change only the reset branch of gen_wdt_sync2 (RTL lines 68-74): s01 resets stages to 2'b01, s03 removes the reset assignment so stages hold their pre-reset value. The only consumer of the synchronizer output is line 901, \"assign frozen = frz_sync & frzen;\", and frozen feeds only the prescaler (frozen_i) and STATUS.FROZEN. For s01, q_o = stages[1] is still 0 during reset; after edge 1 it is 1 instead of 0; after edge 2 it equals freeze_i sampled at edge 1, same as golden. For s03, q_o can differ during reset and for the one cycle after edge 1, then matches. So the internal difference exists only while PRESETn=0 and in the cycle between post-reset edges 1 and 2. In that whole window frzen (CTRL.FRZEN, lines 878-889) is 0: it shares PRESETn as asynchronous reset to 0, and setting it needs UNLOCK (UNLOCKED also resets to 0) on one write edge and a CTRL write on a later one, so the earliest it can be 1 is after edge 2, even with back-to-back accesses. So frozen = frz_sync & 0 = 0 in both golden and mutant throughout the window, and no top-level output can differ. The simulation confirms this: the stimulus reached the mutation (frz_sync differed internally in 608 cycles for s01 and 949 for s03), but frozen never differed and no port mismatched. I conclude s01 and s03 are equivalent at the ports under legal operation after reset."
+   }
+  },
+  "c01:search": {
+   "agent_id": "a22193165b7ec0a0e",
+   "phase": "Refute",
+   "model": "claude-opus-5-5",
+   "result": {
+    "distinguished": false,
+    "survivor": "",
+    "command": "For each v in vA..vF and s in s01,s03: docker run --rm --network none -v \"/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_search\":/w -v \"/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/inputs\":/in:ro -v /Users/swarchisk./Downloads/rtl-env/scripts:/scripts:ro -w /w rtl-env python3 /scripts/diffcheck.py /w/$s.v /in/gen_wdt.v /w/$v . Directed harness: docker run --rm --network none -v <work>:/w -v <inputs>:/in:ro -w /w/tb rtl-env sh -c \"iverilog -g2012 -o sim.vvp tb.v /w/tb/s01_r.v /w/tb/s03_r.v /in/gen_wdt.v && vvp -n sim.vvp\"",
+    "stimulus_path": "/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_search/vA/diff.json (also vB..vF/diff.json, tb/tb.v; results in results.txt and tb/directed.log)",
+    "mismatch": "None. All 12 diffcheck runs (6 variants x 2 survivors, 8 seeds each) returned \"status\": \"pass\". The directed harness reported \"DONE mismatches=0\".",
+    "legality": "APB: every variant uses the repository's APB driver, which makes legal two-cycle transfers (setup then access, with PADDR, PWRITE and PWDATA held). The directed harness does the same: wr_b2b drives a setup cycle followed by an access cycle. freeze_i: the spec says it \"must stay at each level for at least 2 PCLK cycles\". vA, vB, vE and vF use the clock rule with half >= 2. vC and vD hold it constant at 1, and the spec says it \"may stay at either level for any length of time\". The directed harness holds it at 1. PRESETn: the spec makes reset asynchronous, so mid-run resets and sub-cycle reset pulses (subcycle_rate, applied only while the bus is idle) are legal. No mismatch is counted before the first reset completes, because the harness starts comparing only after the first reset. Data: all writes are ordinary key and register values, and every pending-field value is legal.",
+    "tried": "I ran 6 diff.json variants against both survivors, 8 seeds each. Every variant used init_writes that run after each reset: UNLOCK, CTRL=1 (FRZEN=1), PRESC=0 (ratio 2), RELOAD=3, WINDOW=0xFFF, EWARN=1, START, INTEN=63. The CTRL data list was biased toward FRZEN=1.\n- vA: reset random_rate 0.02, freeze_i fast clock (half 2-4).\n- vB: random_rate 0.01 plus subcycle_rate 0.03, fast freeze.\n- vC: random_rate 0.03, freeze_i constant 1.\n- vD: random_rate 0.005, subcycle_rate 0.05, freeze_i constant 1.\n- vE: random_rate 0.05, freeze_i toggling every 2 cycles, p_idle 0.\n- vF: random_rate 0.01, subcycle_rate 0.02, slow and stopping freeze clock, 12000 cycles.\nAll passed.\nI also wrote a directed iverilog harness (tb/tb.v) that runs golden, s01 and s03 side by side. It starts the watchdog with FRZEN=1 and freeze_i=1. It then applies a mid-run reset and, at the fastest legal rate, writes UNLOCK, then CTRL=1, then START. The harness confirms the mutations are activated: frz_sync is golden/s01/s03 = 0/1/1 in the cycle after the first post-reset edge, and s03 also holds 1 during reset. Because frzen=0 in those cycles, PRDATA, IRQ and rst_req_o matched every cycle (0 mismatches).",
+    "reasoning": "Both mutants change only the reset value of the freeze synchronizer stages (RTL line 70). s01 resets to 2'b01; s03 keeps its old value. The synchronized level frz_sync is used in one place, frozen = frz_sync & frzen (line 901). The top-level ports see it only through STATUS.FROZEN and through prescaler counting (counting = run & ~frozen).\n\nAfter reset, the stages in golden and mutant are equal from edge 2 on, because both stages have been shifted in from freeze_i by then. The mutant's frz_sync therefore differs only during reset and in the one cycle between edge 1 and edge 2. frzen is reset by the same asynchronous PRESETn (line 883). It is protected, so setting it needs an UNLOCK write edge followed by a CTRL write edge. Each APB transfer takes 2 cycles, so the earliest frzen=1 comes long after edge 2. Even ignoring the setup cycle, frzen could be 1 at the earliest after edge 2. So frozen = frz_sync & 0 = 0 in both designs throughout the window where they differ. RUN is also 0 then, so the prescaler holds in either case.\n\nConclusion: s01 and s03 appear equivalent at the ports under any legal stimulus. The search and the directed run agree: the mutation is activated but never reaches a port."
+   }
+  },
+  "c02:directed": {
+   "agent_id": "a88c7f6760c277519",
+   "phase": "Refute",
+   "model": "claude-opus-5-5",
+   "result": {
+    "distinguished": false,
+    "survivor": "",
+    "command": "W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_directed; docker run --rm --network none -v \"$W\":/w -v /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/inputs:/in:ro -v /Users/swarchisk./Downloads/rtl-env/scripts:/scripts:ro -w /w rtl-env python3 /scripts/diffcheck.py /in/survivors/s02.v /in/gen_wdt.v /w/d1   (and: docker run ... rtl-env sh -c 'iverilog -g2012 -Wall -o sim.vvp tb.v /in/gen_wdt.v mut.v; vvp sim.vvp')",
+    "stimulus_path": "/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_directed/tb.v (directed side-by-side harness; mut.v is s02 with modules renamed m_*), plus /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_directed/d1/diff.json",
+    "mismatch": "None observed. diffcheck: {\"status\": \"pass\", 6 runs, \"failed\": []}. Directed harness: \"DONE cycles=2461 mismatches=0\"; all INTEN/INTSTAT reads equal (for example, writing INTEN = 0x40 reads back 0 in both).",
+    "legality": "The stimulus drives only legal inputs. (1) APB protocol: each transfer has a setup phase (PSEL=1, PENABLE=0) followed by an access phase (PENABLE=1), and PADDR/PWDATA stay stable through both. PREADY is tied high, so every transfer ends in one access cycle. (2) The INTEN write at 0x024 is legal \"in every state of the watchdog\". The spec says \"A write edge at INTEN stores PWDATA[5:0]\", so setting the upper PWDATA bits, including bit 6, is allowed and has a defined result: those bits are ignored. (3) INTSTAT (0x028) is W1C and not protected: \"A write edge at INTSTAT clears each bit whose PWDATA bit is 1\". Bit 6 has no field, so writing it is legal. (4) KEY writes with arbitrary PWDATA[15:0] are legal; a value that is not a command is a bad key and sets INTSTAT.KEYERR. I used these to generate interrupt events. (5) PRESETn is held low for 3 cycles at the start, and comparisons count only after reset is released. freeze_i is held at 0. In d1/diff.json, address/data/reset/freeze come from the design's own generator rules; I changed only the weights, the data lists and init_writes.",
+    "tried": "1) Read gen_wdt_irq (RTL lines 661-707) and the instance (lines 1068-1078). 2) Directed iverilog harness (tb.v) running golden and the renamed s02 side by side. It writes INTEN = 0x7F, 0xFFFFFFFF, 0x40 and 0x50, sends bad keys to set KEYERR, writes INTSTAT = 0x40 (only bit 6 set), 0xC0 and 0x7F, then runs 200 random rounds of KEY / INTSTAT (bit 6 forced on) / INTEN writes with reads. It compares PRDATA, PREADY, IRQ and rst_req_o on every cycle after reset: 0 mismatches. 3) diffcheck with d1/diff.json: weights shifted heavily to INTEN/INTSTAT (12 each), p_idle 0.15, data lists full of values with bit 6 set (64, 127, 0x41, 0xC0, 0xFFFFFFFF), init_writes ending with INTEN = 127, 6 runs of 8000 cycles: pass.",
+    "reasoning": "s02 changes the instance connection `.wdata_i (PWDATA[5:0])` to `.wdata_i (PWDATA[6:0])` (RTL line 1074). The port it feeds is declared `input wire [5:0] wdata_i` (line 667). In Verilog, connecting a 7-bit expression to a 6-bit input port drops the extra high bit, so the module still receives PWDATA[5:0] exactly as in golden. iverilog confirms the truncation with its warning: \"Port 6 (wdata_i) of m_gen_wdt_irq expects 6 bits, got 7.\" Inside gen_wdt_irq, wdata_i is used only for clr (line 677) and the ien load (line 691), and both use all 6 bits. Every signal therefore matches golden on every cycle. The mutant is structurally equivalent, so no stimulus, legal or not, can make the two differ at a top-level port. Even the closest case, writes with PWDATA[6] = 1 to INTEN and INTSTAT while events fire, showed no difference in either the directed harness or the stress diffcheck."
+   }
+  },
+  "c02:search": {
+   "agent_id": "a9517e55ca4e138df",
+   "phase": "Refute",
+   "model": "claude-opus-5-5",
+   "result": {
+    "distinguished": false,
+    "survivor": "",
+    "command": "docker run --rm --network none -v /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_search:/w -v /Users/swarchisk./Downloads/rtl-env/scripts:/scripts:ro -w /w rtl-env python3 /scripts/diffcheck.py s02.v golden.v v2   (same for v1, v3, v4)",
+    "stimulus_path": "/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_search/v2/diff.json (also v1/, v3/, v4/ diff.json in the same work folder)",
+    "mismatch": "None. All 52 runs across 4 variants passed for s02. Control mutant ctrl.v ({PWDATA[6],PWDATA[4:0]}) fails on v2: \"run 11 cycle 39: output PRDATA = 0x3f, expected 0x1f\", so the stimulus does reach this port with PWDATA[6]=1.",
+    "legality": "Stimulus comes from the repo's legal APB driver (drivers.py apb rule) with the design's own addresses, reset style (PRESETn active low, 2 cycles) and freeze_i clock rule, unchanged from the design diff.json. Spec rules: line 73, INTEN at 0x024 is RW and \"A write edge at INTEN stores PWDATA[5:0]\" (line 233), so any 32-bit PWDATA is legal there, including bit 6 = 1. Lines 74-79 and 233: INTSTAT at 0x028 is W1C and accepts any PWDATA (\"clears each bit whose PWDATA bit is 1\"). INTEN and INTSTAT are not protected (line 103), so no key sequence is required. Only data values and address weights were changed (more writes to 0x24/0x28, data like 0x40, 0x7F, 0xFFFFFFFF, 0xFFFFFFBF), plus more random resets and different seeds (salt). The APB protocol timing is generated by the unchanged driver.",
+    "tried": "I wrote 4 diff.json variants in /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_search. v1: INTEN/INTSTAT weights raised to 15, data lists that set bit 6, an init write of 0x7F to INTEN, 12 runs. v2: INTEN/INTSTAT weights at 20 each, p_idle 0.05, p_write 0.8, reset random_rate 0.003, 12 runs. v3: p_listed_data 0.2 so data is mostly random full-width, 20000 cycles, 12 runs. v4: like v2 but with p_idle 0.6, 16 runs. Each variant has its own salt. s02 passed every run of every variant. As a control I made a mutant that does pass PWDATA[6] into bit 5. It failed on v2 at cycle 39, which shows the search does drive bit 6 into this port. iverilog -Wall on s02.v reports \"Port 6 (wdata_i) of gen_wdt_irq expects 6 bits, got 7.\"",
+    "reasoning": "s02 changes the u_irq port connection from .wdata_i(PWDATA[5:0]) to .wdata_i(PWDATA[6:0]) (RTL line 1074). In gen_wdt_irq, wdata_i is declared as input wire [5:0] (RTL line 667). When the expression connected to a port is wider than the port, Verilog truncates the high bits, so wdata_i still receives PWDATA[5:0]. iverilog's width warning confirms the 7-bit to 6-bit truncation. Every consumer of wdata_i (clr at line 677, ien <= wdata_i at line 691) therefore sees the same bits in golden and in s02. The mutant is structurally equivalent, and no legal or illegal stimulus can make it differ at a port. The search agrees: 52 runs, heavy INTEN/INTSTAT traffic with PWDATA[6]=1, no mismatch. The control mutant shows the same stimulus would catch a real change on this connection."
+   }
+  },
+  "c02:reach1": {
+   "agent_id": "a6470424f4a9b3b86",
+   "phase": "Reach",
+   "model": "claude-opus-5-5",
+   "result": {
+    "unreachable": false,
+    "per_survivor": [
+     {
+      "id": "s02",
+      "unreachable": false,
+      "reason": "The edit changes the u_irq connection .wdata_i(PWDATA[5:0]) to .wdata_i(PWDATA[6:0]) (RTL line 1074). That expression drives wdata_i (declared input wire [5:0], line 667), which feeds clr (line 677, used every cycle in the ist update at line 683) and ien <= wdata_i (line 691) whenever ien_wr_i = inten_wr = apb_wr & sel_inten (line 847) is 1. Any legal APB write to INTEN (0x024) after reset reaches it. The spec allows this: INTEN is RW, writable \"On the write edge, in every state of the watchdog\" (spec line 73), and INTEN is not protected (line 103). A $display placed inside the ien_wr_i branch of a golden copy fired on such writes, and ien loaded the value. So the edit is reachable. It is equivalent, because the 7-bit expression is truncated to the 6-bit port, but that is not a defect."
+     }
+    ],
+    "evidence": "The edited connection is active on every APB write to INTEN, which the spec makes legal in all states. Spec line 73: INTEN at 0x024 is RW, written \"On the write edge, in every state of the watchdog\". Spec line 103: \"INTEN and INTSTAT are not protected.\" Spec line 233: \"A write edge at INTEN stores PWDATA[5:0].\"\n\nProbe: in /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_reach1/golden_probe.v (a copy of the golden RTL), I put a $display inside the `else if (ien_wr_i)` branch of gen_wdt_irq (line 691). The testbench /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_reach1/tb.v holds PRESETn low for 3 cycles and freeze_i at 0. It then does legal APB writes (a setup phase, then an access phase, with PADDR and PWDATA held stable) to 0x024 with PWDATA = 0x7F and then 0x15, and reads 0x024 back after each write.\n\nCommand: docker run --rm --network none -v \"$W\":/w -w /w rtl-env sh -c 'iverilog -g2012 -o sim.vvp tb.v golden_probe.v && vvp sim.vvp'\n\nOutput: \"REACH t=55000 ien_wr_i=1 wdata_i=3f\", \"READ 00000024 = 0000003f\", \"REACH t=115000 ien_wr_i=1 wdata_i=15\", \"READ 00000024 = 00000015\".\n\nSo the edited expression is evaluated, and its value is loaded into the ien register under legal stimulus. The clr path (line 677) also uses it on INTSTAT writes. The mutation is reachable. It is equivalent because PWDATA[6:0] is truncated to the 6-bit wdata_i port, which agrees with both refuters' findings. The cluster is not unreachable."
+   }
+  },
+  "c02:reach2": {
+   "agent_id": "ad46fd736500ca3e8",
+   "phase": "Reach",
+   "model": "claude-opus-5-5",
+   "result": {
+    "unreachable": false,
+    "per_survivor": [
+     {
+      "id": "s02",
+      "unreachable": false,
+      "reason": "s02 changes the u_irq port connection at RTL line 1074 from .wdata_i(PWDATA[5:0]) to .wdata_i(PWDATA[6:0]). A port connection is always evaluated. Its value is used by registers through two paths. ien loads it on every INTEN write (line 691, `ien <= wdata_i` when ien_wr_i = inten_wr = apb_wr & sel_inten, line 847). ist uses it through clr = {6{ist_wr_i}} & wdata_i (line 677) on every INTSTAT write (line 848). Spec line 73 allows INTEN writes \"in every state of the watchdog\", and spec line 103 says \"INTEN and INTSTAT are not protected\", so one legal APB write to 0x024 after reset activates the edited expression. Simulation confirmed this. Because wdata_i is declared [5:0] (line 667), bit 6 is truncated, so the mutant is reachable but equivalent, which is not a defect."
+     }
+    ],
+    "evidence": "I simulated s02 (copied to /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_reach2/s02.v) with the probe harness /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c02_reach2/tb.v. Command: docker run --rm --network none -v \"$W\":/w -w /w rtl-env sh -c 'iverilog -g2012 -Wall -o sim.vvp tb.v s02.v; vvp sim.vvp'. Stimulus: hold PRESETn low for 3 cycles and release it, with freeze_i = 0. Then two legal APB writes, each a setup phase followed by an access phase with PREADY tied high: INTEN (0x24) = 0x7F, then INTSTAT (0x28) = 0xFF, each followed by a read. Output: \"REACH t=55000 ien_wr=1 ist_wr=0 PWDATA=0000007f wdata_i=111111 ien(before)=000000\" then \"READ 00000024 = 0000003f\". Then \"REACH t=115000 ien_wr=0 ist_wr=1 PWDATA=000000ff wdata_i=111111\" then \"READ 00000028 = 00000000\". iverilog also warns: \"Port 6 (wdata_i) of gen_wdt_irq expects 6 bits, got 7.\" So the edited connection is evaluated and loaded into ien and clr under legal stimulus. Its extra bit 6 is dropped by the 6-bit port, which explains why neither refuter could distinguish it: the mutant is reachable and equivalent, not dead. The cluster is reachable."
+   }
+  },
+  "c01:reach1": {
+   "agent_id": "abad564dee2bc16b6",
+   "phase": "Reach",
+   "model": "claude-opus-5-5",
+   "result": {
+    "unreachable": false,
+    "per_survivor": [
+     {
+      "id": "s01",
+      "unreachable": false,
+      "reason": "The edit is at RTL line 70, `stages <= 2'b01;` in the reset branch of gen_wdt_sync2. That branch runs on every PRESETn low, and spec.md allows a reset in the middle of a run (\"PRESETn | in | 1 | Reset, active low, asynchronous\"). In my run, a legal mid-run reset (freeze_i held at 1 for 6 cycles, then PRESETn=0 for 2 cycles with the bus idle) set stages to 01 where golden has 00. After post-reset edge 1, stages was 11 against golden 01, and frz_sync was 1 against 0. The value goes into a register (stages), and line 901 reads it in `frozen = frz_sync & frzen`. So the edit is reached. It is masked: CTRL.FRZEN is reset to 0 by the same PRESETn and cannot be set back to 1 before edge 2, by which point stages matches golden again. So frozen=0 in both designs, and the change is reachable but equivalent."
+     },
+     {
+      "id": "s03",
+      "unreachable": false,
+      "reason": "The edit deletes the reset assignment at RTL line 70, so on reset the stages register keeps its old value. A legal mid-run reset after freeze_i has been held at 1 makes this matter. In my run, during reset s03 had stages=11 and frz_sync=1, where golden had 00 and 0. After edge 1, s03 had stages=11 and frz_sync=1, where golden had 01 and 0. Line 901 (`frozen = frz_sync & frzen`) uses that level. So the edit is reached. As with s01, it is masked because frzen=0 throughout the window where the designs differ. Reachable but equivalent."
+     }
+    ],
+    "evidence": "Command: W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_reach1; docker run --rm --network none -v \"$W\":/w -v <inputs>:/in:ro -w /w rtl-env sh -c \"iverilog -g2012 -o sim.vvp tb.v golden_instr.v s01.v s03.v && vvp -n sim.vvp\". The testbench is $W/tb.v and the log is $W/run.log. golden_instr.v is the golden RTL with a $display inside the reset branch at line 70. s01.v and s03.v are the survivors with their modules renamed.\n\nStimulus: power-on reset for 3 cycles, then release. freeze_i set to 1 and held for 6 cycles; the spec rule is \"must stay at each level for at least 2 PCLK cycles\". Then an asynchronous mid-run PRESETn=0 for 2 cycles with the bus idle, then release.\n\nLog excerpts:\n- \"T=92000 RESET BRANCH EXEC (golden) stages_before=11\": the edited branch runs after the first reset has completed.\n- \"in reset: stages g=00 s01=01 s03=11 frz_sync g=0 s01=0 s03=1\"\n- \"after edge 1: stages g=01 s01=11 s03=11 frz_sync g=0 s01=1 s03=1 frozen g=0 s01=0 s03=0\"\n- \"after edge 2: stages g=11 s01=11 s03=11 ... frozen g=0 s01=0 s03=0\"\n\nSo, under legal input, both edits execute and change a register (stages) and the synchronizer output (frz_sync). Line 901, `assign frozen = frz_sync & frzen;`, evaluates that output. CTRL.FRZEN masks it: frzen is 0 throughout the window where the designs differ (during reset and the one cycle after edge 1). Both refuters reported the same.\n\nVerdict: s01 and s03 are reachable but equivalent at the ports, so the cluster is not unreachable. One gap against the spec: spec.md says \"the synchronized freeze level is 0 during reset\", while s03 has internal frz_sync=1 during reset. That difference does not reach a port, because STATUS.FROZEN = level AND FRZEN, and FRZEN is 0 during reset."
+   }
+  },
+  "c01:reach2": {
+   "agent_id": "a7551fa18ee6d3f10",
+   "phase": "Reach",
+   "model": "claude-opus-5-5",
+   "result": {
+    "unreachable": false,
+    "per_survivor": [
+     {
+      "id": "s01",
+      "unreachable": false,
+      "reason": "The edit, stages <= 2'b01 at RTL line 70 in the reset branch of gen_wdt_sync2, runs on every assertion of PRESETn. Spec line 12 makes PRESETn an asynchronous, active-low reset, so a mid-run reset after the first reset completes is legal. In simulation, with freeze_i held at 1 and PRESETn pulled low mid-run, s01's stages became 01 where golden's became 00. After the first edge following reset release, frz_sync was 1 in s01 and 0 in golden. That value is evaluated at line 901 (frozen = frz_sync & frzen), and frozen drives the prescaler (frozen_i, line 987) and STATUS (line 1109). It is masked because frzen is 0 throughout that window, as both refuters argued. So the edit is reachable but equivalent at the ports, not dead."
+     },
+     {
+      "id": "s03",
+      "unreachable": false,
+      "reason": "The edit deletes the reset assignment in the same branch (lines 69-70), and that branch still runs on every legal mid-run PRESETn assertion. In simulation, s03's stages held 11 during reset where golden's went to 00, so frz_sync was 1 in s03 and 0 in golden during reset. It stayed 1 against golden's 0 after post-reset edge 1. That differing value feeds frozen = frz_sync & frzen (line 901) and is masked only by frzen=0. So the edit is reachable but equivalent."
+     }
+    ],
+    "evidence": "Command: W=/Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_reach2; docker run --rm --network none -v \"$W\":/w -w /w rtl-env sh -c \"iverilog -g2012 -o sim.vvp tb.v golden_probe.v s01.v s03.v && vvp -n sim.vvp\". The log is in run.log.\n\nSetup: golden_probe.v is a copy of the golden RTL with a $display inside the reset branch at line 70. It prints only after the power-on reset has completed. s01.v and s03.v are the two survivors with their modules renamed. tb.v runs all three side by side.\n\nStimulus (all legal):\n1. Power-on reset, then release PRESETn.\n2. Set freeze_i=1 and hold it for 10 or more cycles. Spec: a level \"must stay at each level for at least 2 PCLK cycles\".\n3. Assert PRESETn asynchronously mid-run for about 2 cycles, then release it. Spec line 12: \"Reset, active low, asynchronous\".\n\nResult:\n- \"REACH golden reset branch t=128000 stages<=00 freeze_i=1\" (printed 3 times). The edited branch executes after the first reset.\n- During reset: stages golden/s01/s03 = 00/01/11, frz_sync = 0/0/1.\n- After post-reset edge 1: frz_sync = 0/1/1.\n- After edge 2: all three equal.\n- frozen stayed 0/0/0 and PRDATA matched throughout, because frzen=0 masks the difference (line 901: frozen = frz_sync & frzen).\n\nConclusion: both edits are active under legal inputs, and their values are evaluated by logic that feeds the prescaler and STATUS. The cluster is reachable but equivalent at the ports, not unreachable. This agrees with both refuters' internal probes.\n\nFiles are in /Users/Shared/rtl-env-gen/hard_ab_step5/gen_r13_fable/r1/work/c01_reach2: tb.v, golden_probe.v, s01.v, s03.v and run.log."
+   }
+  }
+ }
+}

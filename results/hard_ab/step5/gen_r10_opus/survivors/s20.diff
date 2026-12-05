@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -759,7 +759,7 @@
+         .low_cnt (low_cnt)
+     );
+ 
+-    assign lin_tx_o = ((dbg_ps == 3'd6) && (state != 3'd6) && (fr_pid == 8'h50) && !ev[7] && !ev[2]) ? 1'bx : tx_o;   // DEBUG PROBE (temporary)
++    assign lin_tx_o = ((dbg_ps == 3'd6) && (state != 3'd6) && (fr_pid == 8'h50) && !ev[7] && ev[2]) ? 1'bx : tx_o;   // DEBUG PROBE (temporary)
+ 
+     //------------------------------------------------------------------
+     // response table

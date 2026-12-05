@@ -1,0 +1,13 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -1198,7 +1198,9 @@
+             A_NOMBT:   PRDATA = {20'd0, nombt};
+             A_HTOCFG:  PRDATA = {24'd0, hto};
+             A_WAKECFG: PRDATA = {wuptx, wupth};
+-            A_CMD:     PRDATA = 32'd0;
++            A_CMD: begin
++              // TODO: missing logic
++            end
+             A_STATUS:  PRDATA = {27'd0, flv, wktx, phase};
+             A_FLAGS:   PRDATA = {16'd0, flags};
+             A_IEN:     PRDATA = {16'd0, ien};

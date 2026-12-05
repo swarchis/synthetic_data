@@ -1,0 +1,10 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -72,7 +72,6 @@
+     // two-stage synchroniser
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+-            sync1 <= 1'b0;
+             sync2 <= 1'b0;
+         end else begin
+             sync1 <= pin_i;

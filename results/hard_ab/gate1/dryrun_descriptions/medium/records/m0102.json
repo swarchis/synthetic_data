@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives the trigger-mode start priority over a CTRL write, so a CTRL write in the same cycle as a trigger event in trigger mode is dropped and CEN becomes 1. The spec says a CTRL write wins: CEN takes PWDATA[0] and the other fields are written.",
+ "spec_quote": [
+  "CEN on each edge, in this priority: if CTRL is written, CEN takes PWDATA[0]; otherwise, if SMS = 110 and the cycle has a trigger event, CEN becomes 1 (whatever RETRIG is); otherwise, if OPM = 1 and the edge is a last wrap, CEN becomes 0; otherwise CEN holds."
+ ],
+ "input_limits": [],
+ "effect": "In trigger mode, if software writes CTRL in the same cycle as a trigger rising edge on the trigger pin, the write is lost: the counter starts (CEN reads 1) even though the write cleared CEN, and other written CTRL fields such as OPM keep their old values."
+}

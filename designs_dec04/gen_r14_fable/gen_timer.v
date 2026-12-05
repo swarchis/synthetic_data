@@ -875,7 +875,4 @@ module gen_timer (
         endcase
     end
 
-    // address bits outside the decoded window are ignored
-    wire unused_addr = &{1'b0, PADDR[31:8], PADDR[1:0]};
-
 endmodule

@@ -1,0 +1,11 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -46,7 +46,7 @@
+ 
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+-            s1_q <= 1'b0;
++            s1_q <= 1'b1;
+             s2_q <= 1'b0;
+         end else begin
+             s1_q <= d;

@@ -36,3 +36,41 @@ Written only by `experiments/hard_ab/freeze.py`, one section per freeze, appende
 | `scripts/testgen.py` | `5d1de144e19298ef3674eb09145f000389f65defa5c6c4134963136d2069b655` | 21220 | clean |
 | `scripts/run_testgen.py` | `0614629ad3fe07282a601c8e5749343b21da0586ed9e316b3562f678b5f47870` | 28571 | modified (M) |
 | `scripts/llm.py` | `b551b1cd43861553b2453dea6f7cae3d82128bb40afe66e6a05bad59e2d331d3` | 13581 | modified (M) |
+
+## Step 5: validity-gate role prompts, tools, workflow scripts and design order (before the first step 5 agent)
+
+- Frozen at 2026-12-05T02:52:13-08:00, branch `main`, HEAD `9094c613dc4540a7c3b365c55260f5152245a4b9`.
+- Role prompts (each the same for both arms), the scripts that prepare inputs, route agents, collect and screen results, record fixes and reinstall, the design order, and the shared tools the agents and the reinstall run. DEVIATIONS.md entry 8 says how PREREG's step 5 text is applied. The workflow scripts run as the Workflow tool's saved copies, each checked to be byte-identical to the repository file before use.
+- 29 files.
+
+| File | sha256 | Bytes | Git state |
+|---|---|---|---|
+| `experiments/hard_ab/prompts/validity/common.md` | `e8836d73e9aee7ed4c19f110b13f6ccf3d675ac80a58b7dcd19dbe6c73342e4b` | 3097 | untracked |
+| `experiments/hard_ab/prompts/validity/fix.md` | `2c4ba4038f62e9b9aca6cb193b50516304814dcf57505150fc1dcc4f51911d1b` | 1294 | untracked |
+| `experiments/hard_ab/prompts/validity/reach.md` | `3bb2a18a013c88870de22a2823c8162788cadd9535666282b1099e0bf2069bfb` | 1381 | untracked |
+| `experiments/hard_ab/prompts/validity/recheck.md` | `59a2db588d47634795606aaa78f014f77dba1ddcb48a269dba7662ce08923348` | 717 | untracked |
+| `experiments/hard_ab/prompts/validity/refute.md` | `5ead156be15438d8f0534bd68021de5d04d714e9a95dec042002c2c9c693b368` | 2364 | untracked |
+| `experiments/hard_ab/prompts/validity/review.md` | `1b6578125db8b757d24ea5daa2c61943e68ff0c55e325a3aa483663638d353a4` | 2314 | untracked |
+| `experiments/hard_ab/prompts/validity/structural.md` | `e0af5446956819350388c0a33a07a35ff5f2a8ea40d337babff21f0e19544c60` | 1253 | untracked |
+| `experiments/hard_ab/prompts/validity/verify_reader.md` | `4cb3cc577e5987014e7ac6a27ed24d1c8a58b0449d8fc0c49f7d984db0abb921` | 1372 | untracked |
+| `experiments/hard_ab/prompts/validity/verify_sim.md` | `01c9c0f50957a297854649e79e48ce566ed9ff88e99b961d0a0c6098e7186603` | 1396 | untracked |
+| `experiments/hard_ab/step5_design.workflow.js` | `3544bb26de61d7064621026734ff41abf42ba8f8c62455daaf2108dee6c1e52e` | 8980 | untracked |
+| `experiments/hard_ab/step5_fix.workflow.js` | `aa1392c2a9205fd162e97b63d9e46e7e5d0c5915b845a414e4655e639eb2a817` | 2205 | untracked |
+| `experiments/hard_ab/survivors.py` | `1ebdf5edb2c2c185f026c0c3e413b068807545c89ab3e70d177d85ec2cda6a93` | 11804 | untracked |
+| `experiments/hard_ab/step5_prep.py` | `b96850be8636afadfe2dd0b8bf655122b74b2cf1773df46a1fcfe5b2991af84a` | 4088 | untracked |
+| `experiments/hard_ab/step5_collect.py` | `111b574a77a5a27c7db0312602d3a1c4c113da07359fb9bf7bef956688f537ba` | 5991 | untracked |
+| `experiments/hard_ab/step5_access.py` | `3e0ab527c1b74f4d6f3de095fcc27f666750af58159ecac2386a52011777e82f` | 9406 | untracked |
+| `experiments/hard_ab/step5_defects.py` | `c37798e0015453b93e6dd9db7c18737237a0ea6b471cdee39aa5f9b09caaf54a` | 2421 | untracked |
+| `experiments/hard_ab/step5_fixdiff.py` | `0041f1f910bfb5b6b4b6e8b59bd12b31ac91131e834c8437ae9ab9de498e46c8` | 4900 | untracked |
+| `experiments/hard_ab/step5_install.py` | `51a2598bb4ef29b6036d019d02740de11cda2add9d52f716066deb8bdc6c614e` | 8290 | untracked |
+| `experiments/hard_ab/step5_order.json` | `5d50f659ed5900a72f646c572f90b080fdb82a43ab50a4a21bccdc2d4f59506e` | 1728 | untracked |
+| `experiments/hard_ab/test_survivors.py` | `9c1a096b307b00b88942db13cb39362e04d9cf1b32d5ee57032aea70bc28636d` | 7868 | untracked |
+| `experiments/hard_ab/test_step5_access.py` | `4cf851b80ce333f66f7af82bc7b64731fc53f2d6bf85502357310dc79dcc83e4` | 6910 | untracked |
+| `experiments/gen_designs/check_design.sh` | `ded07e6a5def74c61afa6992f761321121be21dbde4037c57f51ea29304f08a4` | 1800 | clean |
+| `experiments/gen_designs/check_inner.py` | `b5b499354df7e5af348cf5b64e192942d3f247d31c37d4dcc0332bcfec54e3f7` | 22287 | clean |
+| `scripts/build_tasks.py` | `b0ffd22eec6f8d2dedb7800713eafebdb35675f1192c58fe1f990ba83d98b2b8` | 13356 | clean |
+| `scripts/inject.py` | `b7e23660f6821605cf7e66707f37bfa3a0abc0dba3113f7ba5cdc31c01d112fb` | 21012 | clean |
+| `scripts/holes.py` | `af17cd88fe3749348d7d3afaba3e5a059fdca25d8a945fe437f40cc96ea2a317` | 9167 | clean |
+| `scripts/diffcheck.py` | `6a3bce142265b877bad5efb0580974712b0f1823e188d913136148b7af2b017f` | 8128 | clean |
+| `scripts/diff_test.py` | `406da031a10823e738a7683cc4881fb43aa888aa35c9354959eb324adaaabe22` | 13696 | modified (M) |
+| `scripts/drivers.py` | `0b281fd02d4445f89200081bfa02456bbd370747c06a8fe47879a355cc7e55e9` | 24388 | clean |

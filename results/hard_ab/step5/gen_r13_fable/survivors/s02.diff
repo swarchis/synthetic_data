@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -1071,7 +1071,7 @@
+         .set_i    (irq_set),
+         .ist_wr_i (intstat_wr),
+         .ien_wr_i (inten_wr),
+-        .wdata_i  (PWDATA[5:0]),
++        .wdata_i  (PWDATA[6:0]),
+         .ist_o    (ist),
+         .ien_o    (ien),
+         .irq_o    (IRQ)

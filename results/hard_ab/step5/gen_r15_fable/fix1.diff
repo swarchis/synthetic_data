@@ -1,0 +1,11 @@
+--- before/spec.md
++++ after/spec.md
+@@ -196,7 +196,7 @@
+ 
+ **Sampling.** Each `cap_i[n]` is sampled on every edge by a two-stage synchronizer: on every edge the first stage takes `cap_i[n]` and SYN[n] (the second stage) takes the first stage. The level `cap_i[n]` has before an edge S is the value of SYN[n] after the edge exactly 1 PCLK cycle after S.
+ 
+-**Legal input timing.** Each `cap_i[n]` must hold every high level and every low level over at least 2 consecutive edges (minimum high time 2 PCLK cycles, minimum low time 2 PCLK cycles). Faster input is illegal. The block acts on rising and on falling transitions, as EDGE selects. When an input stops toggling, FLT[n] follows the filter rule below and then keeps its value; there is no timeout.
++**Legal input timing.** Each `cap_i[n]` must hold every high level and every low level over at least 2 consecutive edges (minimum high time 2 PCLK cycles, minimum low time 2 PCLK cycles). Faster input is illegal, with one exception at resets: edges before a reset and edges after it are not consecutive, and the level `cap_i[n]` has at the last edge before PRESETn falls, and the level it has at edge 1 after PRESETn rises, may each be held for fewer than 2 edges. Every rule in this section applies to such input unchanged; for example, if `cap_i[n]` is 1 just before edge 1 and 0 just before edge 2, SYN[n] is 0 after edge 1, 1 after edge 2 and 0 after edge 3. The block acts on rising and on falling transitions, as EDGE selects. When an input stops toggling, FLT[n] follows the filter rule below and then keeps its value; there is no timeout.
+ 
+ **Sample divider.** D is a 3-bit counter that takes D + 1 modulo 8 on every edge. For a sample period T of 1, 2, 4 or 8, an edge is a **sample edge** when D modulo T = T − 1.
+ 

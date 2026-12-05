@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The capture into CCRn is a blocking assignment, so when a capture with CRST = 1 also causes an update event on the same edge, the active compare value takes the newly captured count instead of CCRn's value before the edge.",
+ "spec_quote": [
+  "On an update event, using values before the edge:",
+  "each channel's active compare value takes its CCRn register's value;"
+ ],
+ "input_limits": [],
+ "effect": "After a software capture with CRST = 1 and OCPE = 1 on channel 0, then switching channel 0 to PWM mode 1 with OCPE still 1, the compare value in use is the captured count instead of the earlier CCR0 value (0), so pin 0 goes high when CNT is below the captured count, where the spec says it must stay low."
+}

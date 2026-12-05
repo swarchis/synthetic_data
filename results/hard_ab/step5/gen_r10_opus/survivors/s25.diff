@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -847,7 +847,7 @@
+     //------------------------------------------------------------------
+     // flags, mailbox-full bits and interrupt
+     //------------------------------------------------------------------
+-    wire        ovr_set  = cm_stb & mbfull[fr_idx];
++    wire        ovr_set  = cmd_sleep & mbfull[fr_idx];
+     wire [14:0] fl_set   = ev | {2'b00, ovr_set, 12'd0};
+     wire [14:0] fl_clr   = (wr_glb && (wa == A_FLAGS)) ? PWDATA[14:0] : 15'd0;
+     wire [7:0]  full_set = cm_stb ? (8'd1 << fr_idx) : 8'd0;

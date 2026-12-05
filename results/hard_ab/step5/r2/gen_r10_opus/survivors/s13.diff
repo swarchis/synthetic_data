@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -323,7 +323,6 @@
+             fr_nbytes <= 4'd0;
+             rx_buf    <= 64'd0;
+             cm_stb    <= 1'b0;
+-            cm_be     <= 8'd0;
+             ev        <= 15'd0;
+             txbit     <= 1'b1;
+             t8        <= 16'd0;

@@ -469,9 +469,6 @@ module gen_wdt (
 
   wire sel_prot  = sel_cfg | sel_pr | sel_rlr | sel_winr | sel_ewr;
 
-  // Bits of the bus that the block does not decode.
-  wire unused_bus = &{1'b0, PADDR[31:12], PADDR[1:0], PWDATA[31:16]};
-
   // -------------------------------------------------------------------------
   // Internal interconnect
   // -------------------------------------------------------------------------

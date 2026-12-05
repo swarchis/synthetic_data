@@ -1,0 +1,184 @@
+--- audit.py run by check (d)'s audit (sha256 32e927bb)
++++ experiments/hard_ab/audit.py now (sha256 2760f56c)
+@@ -23,14 +23,16 @@
+ 
+ Docker is checked at start, before each call, every WATCH_EVERY seconds while calls run, when each call ends and
+ before each harness check (docker info, the image, a trivial docker run), and ./check.sh notes in the sandbox each
+-time Docker does not answer it or a docker run fails because of Docker (exit 125 or more, no container created, or
+-Docker not answering right after). A call during which Docker failed counts for nothing, as the auditor may not have been able to run ./check.sh: none of its records
+-is used, it costs no try, and the run stops. A candidate without a well-formed record (failed, timed-out or
+-unparseable call) is audited again, at most 2 more times. Not counted as tries: a plan usage limit (the next call
+-waits 30 minutes), an authentication failure, a call the harness could not run, a failed call with no model output
+-and no records (it never reached the model, as in a connection outage), and the candidates left without a record by
+-a call that a second Ctrl-C or SIGTERM killed; a timed-out call is counted. After a failed call that is not a usage
+-limit, the next call waits 120 s times the number of failed calls in a row, and 3 failed calls in a row stop the run.
++time Docker does not answer it or a docker run fails because of Docker (exit 125 to 127, no container created, or
++Docker not answering right after the failed run). A call during which Docker failed counts for nothing, as the
++auditor may not have been able to run ./check.sh: none of its records is used, it costs no try, and the run stops. A
++candidate without a well-formed record (failed, timed-out or unparseable call) is audited again, at most 2 more
++times. Not counted as tries: a plan usage limit (the next call waits 30 minutes), an authentication failure, a call
++that fails the model check (another model did the work; its records are not used and the run stops), a call the
++harness could not run, a failed call with no model output and no records (it never reached the model, as in a
++connection outage), and the candidates left without a record by a call that a second Ctrl-C or SIGTERM killed; a
++timed-out call is counted. After a failed call that is not a usage limit, the next call waits 120 s times the number
++of failed calls in a row, and 3 failed calls in a row stop the run.
+ 
+ Stopping (model check or authentication failure, too many usage-limit waits, 3 failed calls in a row, Docker not
+ answering, a harness error, Ctrl-C or SIGTERM): no new call starts, running calls are waited for and saved like any
+@@ -38,8 +40,8 @@
+ containers first; a third exits at once. Resumable: out_dir/state.json holds each candidate's status (pending,
+ received or done) and the process group of each running call. A resume kills what a killed run left running, never
+ reuses a call name, gives received candidates the harness check only, never audits a done candidate again, and
+-refuses to start if the stored settings differ (only --parallel may change). One run at a time per out_dir
+-(out_dir/.lock).
++refuses to start if the stored settings differ (only --parallel may change). A new out_dir at a path an earlier run
++used keeps that run's sandboxes under another name. One run at a time per out_dir (out_dir/.lock).
+ """
+ 
+ import argparse
+@@ -65,6 +67,7 @@
+ sys.path.insert(0, str(HERE))
+ sys.path.insert(0, str(REPO / "experiments" / "gen_designs"))
+ import audit_check                                         # noqa: E402
++import witness                                             # noqa: E402  rules_text
+ import runner                                              # noqa: E402  LIMIT_RE, LIMIT_KINDS, AUTH_RE, CLAUDE
+ import run_testgen                                         # noqa: E402  RULES, TIMEOUT, TIMING_TS3
+ from testgen import skeleton                               # noqa: E402
+@@ -110,8 +113,23 @@
+         return str(p)
+ 
+ 
++def sandbox_root(out):
++    """The folder of an out_dir's sandboxes: the out_dir's path with "/" as "__" (readable), then 8 hex digits of the
++    sha256 of its full path, so two out_dirs never share one (results/x/y and results/x__y would both be
++    results__x__y): the out_dir lock then also guards the folder, which a fresh run renames."""
++    name = re.sub(r"[^A-Za-z0-9_.-]", "_", rel(out).strip("/").replace("/", "__"))
++    return SB_ROOT / f"{name}__{hashlib.sha256(str(Path(out).resolve()).encode()).hexdigest()[:8]}"
++
++
++def container_label(sb):
++    """The hard_ab_audit label of a sandbox's check containers: its sandbox folder and call name. Call names repeat
++    across runs (001_...), so a label of the call name alone let one run kill another run's containers."""
++    return f"{sb.parent.name}.{sb.name}"
++
++
+ def rules_text(design_dir, golden, top):
+-    """The suite rules (run_testgen.RULES with ts3's timing paragraph) and the skeleton suites get."""
++    """The suite rules (run_testgen.RULES with ts3's timing paragraph, as witness.rules_text states hard_ab's own
++    rules) and the skeleton suites get."""
+     td = Path(tempfile.mkdtemp(prefix="audit_task_"))
+     try:
+         (td / "golden.v").write_text(golden)
+@@ -124,7 +142,7 @@
+         skel = skeleton(td)
+     finally:
+         shutil.rmtree(td, ignore_errors=True)
+-    rules = run_testgen.RULES.format(top=top, timeout=run_testgen.TIMEOUT)
++    rules = witness.rules_text(run_testgen.RULES.format(top=top, timeout=run_testgen.TIMEOUT))
+     rules = "\n".join(l for l in rules.splitlines() if not l.startswith("- Reply with the complete test file"))
+     return (f"# Test file rules\n\n{rules}\n\n{run_testgen.TIMING_TS3}\n\n"
+             f"A file that breaks these rules is refused by ./check.sh and by the harness.\n\n"
+@@ -148,22 +166,25 @@
+     mounts = (f'-v "$PWD":/sb:ro -v "{REPO}/scripts":/work/scripts:ro '
+               f'-v "{REPO}/experiments/hard_ab":/work/experiments/hard_ab:ro')
+     # A note goes in DOCKER_NOTES when Docker does not answer before the run, or when the run fails because of
+-    # Docker: exit 125 or more (Docker's own errors), no container created (no --cidfile; docker run exits 1 when
+-    # the daemon cannot be reached, as audit_check.py does when it fails), or Docker not answering right after.
++    # Docker: exit 125 to 127 (Docker's own errors: the daemon refused, the command could not be run or found), no
++    # container created (no --cidfile; docker run exits 1 when the daemon cannot be reached, as audit_check.py does
++    # when it fails), or Docker not answering right after the failed run. Exit 128 and up is a container killed by
++    # a signal (the harness kills a timed-out call's containers): a note only if Docker does not answer after it.
++    # rm -rf: the auditor can make a directory of that name (Write creates parent folders).
+     (sb / "check.sh").write_text(
+         "#!/bin/sh\n# ./check.sh <name> [<name> ...]: checks the audit.json record, then runs witness/<name>.py on "
+         "golden and on the mutant\ncd \"$(dirname \"$0\")\" || exit 1\n"
+         f"note() {{ date \"+%Y-%m-%d %H:%M:%S $1\" >> {DOCKER_NOTES}; }}\n"
+         "docker info >/dev/null 2>&1 || note 'Docker did not answer'\n"
+-        "cid=\".check_cid.$$\"\nrm -f \"$cid\"\n"
+-        f"docker run --cidfile \"$cid\" --rm --network none --label hard_ab_audit={sb.name} {mounts} -w /work rtl-env "
+-        "python3 experiments/hard_ab/audit_check.py sandbox /sb \"$@\"\n"
++        "cid=\".check_cid.$$\"\nrm -rf \"$cid\"\n"
++        f"docker run --cidfile \"$cid\" --rm --network none --label hard_ab_audit={container_label(sb)} {mounts} "
++        "-w /work rtl-env python3 experiments/hard_ab/audit_check.py sandbox /sb \"$@\"\n"
+         "rc=$?\n"
+         "if [ \"$rc\" -ne 0 ]; then\n"
+-        "  if [ \"$rc\" -ge 125 ]; then note \"docker run exited $rc\"\n"
++        "  if [ \"$rc\" -ge 125 ] && [ \"$rc\" -le 127 ]; then note \"docker run exited $rc\"\n"
+         "  elif [ ! -s \"$cid\" ]; then note \"docker run exited $rc without creating a container\"\n"
+         "  elif ! docker info >/dev/null 2>&1; then note \"Docker did not answer after docker run exited $rc\"\n"
+-        "  fi\nfi\nrm -f \"$cid\"\nexit \"$rc\"\n")
++        "  fi\nfi\nrm -rf \"$cid\"\nexit \"$rc\"\n")
+     os.chmod(sb / "check.sh", 0o755)
+     task = PROMPT.read_text().format(top=top, n=len(names), candidates=", ".join(names))
+     (sb / "TASK.md").write_text(task)
+@@ -272,9 +293,10 @@
+         return False
+ 
+ 
+-def kill_calls(calls):
++def kill_calls(calls, sb_root):
+     """Kill these calls' process groups ({name: {"pgid", "started"}}): SIGTERM, SIGKILL after KILL_GRACE seconds,
+-    then their check containers. A group recorded before the last boot is gone, and its number may be reused now."""
++    then their check containers (sandboxes in sb_root). A group recorded before the last boot is gone, and its number
++    may be reused now."""
+     boot = boot_time()
+     pgids = [c["pgid"] for c in calls.values()
+              if not (boot and c.get("started", 0) < boot) and c["pgid"] != os.getpgrp()]
+@@ -288,7 +310,7 @@
+         while sig == signal.SIGTERM and time.time() < end and any(group_alive(g) for g in pgids):
+             time.sleep(0.2)
+     for name in calls:
+-        kill_containers(name)
++        kill_containers(container_label(sb_root / name))
+ 
+ 
+ def track(a, name, pgid):
+@@ -324,7 +346,7 @@
+                 except OSError:
+                     pass
+                 p.wait()
+-                kill_containers(sb.name)
++                kill_containers(container_label(sb))
+             track(a, name, None)
+     raw = (calls_dir / f"{name}.json").read_text(errors="replace")
+     err = (calls_dir / f"{name}.err.txt").read_text(errors="replace")
+@@ -538,7 +560,7 @@
+     a.spec = (a.design_dir / "spec.md").read_text()
+     a.ctx = audit_check.Context(a.golden, a.spec, a.top)
+     a.rules = rules_text(a.design_dir, a.golden, a.top)
+-    a.sb_root = SB_ROOT / rel(a.out).strip("/").replace("/", "__")
++    a.sb_root = sandbox_root(a.out)
+ 
+     queue = json.loads((a.bugs_dir / "queue.json").read_text())["queue"][a.tier]
+     screened = {}
+@@ -570,6 +592,12 @@
+                  f"stored settings):\n  " + "\n  ".join(diff))
+     for d in ("records", "calls"):
+         (a.out / d).mkdir(parents=True, exist_ok=True)
++    if not resumed and a.sb_root.exists() and any(a.sb_root.iterdir()):
++        # a new out_dir at a path an earlier run used (its out_dir was moved aside): call numbers start at 1 again,
++        # so keep that run's sandboxes under another name instead of deleting them call by call
++        kept = a.sb_root.with_name(f"{a.sb_root.name}__before_{datetime.now():%Y%m%d-%H%M%S}")
++        a.sb_root.rename(kept)
++        log(a.out, f"an earlier run's sandboxes were kept as {kept}")
+     a.sb_root.mkdir(parents=True, exist_ok=True)
+     a.state = state
+     state["settings"] = settings
+@@ -578,7 +606,7 @@
+     if left:                                         # a killed run's calls may still be running: kill them
+         log(a.out, "killing what an earlier run left running: "
+                    + ", ".join(f"{n} (pgid {v['pgid']})" for n, v in left.items()))
+-        kill_calls(left)
++        kill_calls(left, a.sb_root)
+         state["running"] = {}
+     for i in order:
+         state["candidates"].setdefault(str(i), {"attempts": 0, "status": "pending", "outcome": None})
+@@ -625,7 +653,7 @@
+                         running = {n: dict(v) for n, v in state["running"].items()}
+                     killed.update(n for _, n, _ in calls_run.values())
+                     log(a.out, f"second signal: killing the running calls {sorted(running)} and their containers")
+-                    kill_calls(running)
++                    kill_calls(running, a.sb_root)
+                 free = a.parallel - len(calls_run) - len(finals_run)
+                 groups = {}
+                 for i in order:

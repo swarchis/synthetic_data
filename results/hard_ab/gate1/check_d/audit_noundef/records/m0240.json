@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit removes the saturation of the per-channel overcapture count, so a 16th overcapture wraps the count from 15 to 0 instead of leaving it at 15 as the spec requires.",
+ "spec_quote": [
+  "On each edge: if the edge has a clear of CC*n*OF (an SR write with PWDATA[n + 9] = 1, or an SR read while RCLR = 1, see \"Status flags\"), OCNT*n* becomes 1 if the edge also has an overcapture on channel n, and 0 otherwise; otherwise, if the edge has an overcapture on channel n, OCNT*n* increments by 1, except that it stays 15 once it is 15; otherwise it holds."
+ ],
+ "input_limits": [],
+ "effect": "After more than 15 overcaptures on a channel without clearing its overcapture flag, the channel's field in OCNT reads 0 (then 1, 2, ...) instead of staying at 15."
+}

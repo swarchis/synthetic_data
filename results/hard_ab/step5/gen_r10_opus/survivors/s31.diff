@@ -1,0 +1,13 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -880,7 +880,9 @@
+                 2'd0:    PRDATA = {20'd0, rd_cfg};
+                 2'd1:    PRDATA = rd_d0;
+                 2'd2:    PRDATA = rd_d1;
+-                default: PRDATA = 32'd0;
++                default: begin
++                  // TODO: missing logic
++                end
+             endcase
+         end else begin
+             case (wa)

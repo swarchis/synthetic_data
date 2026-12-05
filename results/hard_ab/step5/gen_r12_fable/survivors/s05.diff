@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -860,7 +860,7 @@
+         .set       ({ev_any, busy_viol, lock_viol, k_bad, ewarn_ev}),
+         .flag_wr   (wr_intflag),
+         .enable_wr (wr_inten),
+-        .wr_data   (PWDATA[4:0]),
++        .wr_data   (PWDATA[5:0]),
+         .flag      (int_flag),
+         .enable    (int_enable),
+         .irq       (IRQ)

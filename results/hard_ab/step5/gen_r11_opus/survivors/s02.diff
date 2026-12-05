@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -502,7 +502,7 @@
+             ev_brk = 1'b1;
+             // a response in transmission or reception is cut off
+             if ((phase == PH_TX) || (phase == PH_RX)) begin
+-                ev_err   = 1'b1;
++                ev_err   = 1'b0;
+                 err_code = E_ABRT;
+                 err_byte = bcnt;
+             end

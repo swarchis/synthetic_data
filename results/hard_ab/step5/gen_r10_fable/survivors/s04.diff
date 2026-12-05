@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -821,7 +821,7 @@
+             txbit    <= 1'b1;
+             hto_t    <= 14'd0;
+             ecnt     <= 3'd0;
+-            mcnt     <= 11'd0;
++            mcnt     <= 11'd1;
+             mhalf    <= 11'd0;
+             tkph     <= 8'd0;
+             wsp      <= 4'd0;

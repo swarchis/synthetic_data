@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -1077,7 +1077,7 @@
+     // software while no frame is in progress. Values below the floor are
+     // stored as the floor.
+     wire        st_quiet = (state == 4'd0) | (state == 4'd8);
+-    wire [15:0] bt_wval  = (PWDATA[15:0] < BT_FLOOR) ? BT_FLOOR : PWDATA[15:0];
++    wire [15:0] bt_wval  = (PWDATA[15:0] <= BT_FLOOR) ? BT_FLOOR : PWDATA[15:0];
+ 
+     always @(posedge PCLK or negedge PRESETn) begin
+         if (!PRESETn)

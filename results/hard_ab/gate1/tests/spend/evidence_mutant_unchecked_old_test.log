@@ -1,0 +1,37 @@
+ok   normal: 8 requests, 8 answered 8 requests, 8 answered
+ok   normal: ledger == server bill 0.112966 vs 0.112966
+ok   normal: background polling used 8 polls
+ok   normal: code extracted 
+ok   normal: resume sends nothing new 8 requests
+ok   tight: stopped early 2 requests
+ok   tight: server bill <= budget $0.0736 (8 requests worst $0.3)
+ok   tight: ledger == server bill 0.073608 vs 0.073608
+ok   tight resume, same budget: nothing sent, bill <= budget 2 requests, $0.0736
+ok   tight resume, raised budget: all 8 answered, none twice 8 requests, 8 answered
+ok   tight: total ledger == server bill 
+ok   greedy: each request billed at most its reserved worst case 
+ok   errors: ask stops m0098|a1 error  $0.0369 spent
+  [2/8] openai:fake-a|gen_r3_opus/m0144|a1 error  $0.0738 spent
+  [3/8] openai:fake-a|gen_r3_opus/m0103|a1 error  $0.1107 spent
+  [4/8] openai:fake-a|gen_r3_opus/m0240|a1 error  $0.1476 spent
+
+STOPPED: 3 errors in a row (see above); not retrying
+
+$0.1476 spent of $5.00
+
+ok   errors: few requests 4 requests
+ok   errors: failed requests charged 
+ok   errors: at most 2 requests per bug and attempt {'openai:fake-a|gen_r3_opus/m0098|a1': 2, 'openai:fake-a|gen_r3_opus/m0240|a1': 2, 'openai:fake-a|gen_r3_opus/m0144|a1': 2, 'openai:fake-a|gen_r3_opus/m0103|a1': 2, 'openai:fake-b|gen_r3_opus/m0098|a1': 1, 'openai:fake-b|gen_r3_opus/m0240|a1': 1, 'openai:fake-b|gen_r3_opus/m0144|a1': 1, 'openai:fake-b|gen_r3_opus/m0103|a1': 1}
+ok   crash: open request counted at its worst case 
+ok   crash: retried once, not more 2 sent, 8 requests
+ok   attempt 2: only failed attempt-1 bugs asked ['openai:fake-a|gen_r3_opus/m0103|a2', 'openai:fake-a|gen_r3_opus/m0240|a2', 'openai:fake-b|gen_r3_opus/m0103|a2', 'openai:fake-b|gen_r3_opus/m0240|a2']
+ok   attempt 3 refused 
+ok   dry run: nothing sent request incl. reasoning)
+  worst case     $0.30  (every answer uses all 2000 output tokens)
+  budget         $5.00, already spent $0.0000
+
+Estimate only: nothing was sent. Re-run with --yes to start.
+
+
+ALL OK
+exit 0

@@ -1,0 +1,11 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -168,7 +168,7 @@
+ 
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+-            flt_r  <= 1'b0;
++            flt_r  <= 1'b1;
+             fcnt_r <= 3'd0;
+         end else if (smp) begin
+             if (din == flt_r) begin

@@ -1,0 +1,31 @@
+--- before/gen_lin.v
++++ after/gen_lin.v
+@@ -663,10 +663,6 @@
+ 
+     localparam [31:0] IP_ID = 32'h4C49_4E01;
+ 
+-    reg [2:0] dbg_ps;   // DEBUG PROBE (temporary)
+-    always @(posedge PCLK or negedge PRESETn) if (!PRESETn) dbg_ps <= 3'd0; else dbg_ps <= state;
+-    wire dbg_x  = (dbg_ps == 3'd6) && (state != 3'd6) && (fr_pid == 8'h50) && (fr_nbytes != 4'd5);
+-    wire dbg_on = 1'b0;
+     assign PREADY = 1'b1;
+ 
+     wire       wr      = PSEL & PENABLE & PWRITE;
+@@ -759,7 +755,7 @@
+         .low_cnt (low_cnt)
+     );
+ 
+-    assign lin_tx_o = ((dbg_ps == 3'd6) && (state != 3'd6) && (fr_pid == 8'h50) && !ev[7] && !ev[2]) ? 1'bx : tx_o;   // DEBUG PROBE (temporary)
++    assign lin_tx_o = tx_o;
+ 
+     //------------------------------------------------------------------
+     // response table
+@@ -862,7 +858,7 @@
+         end else begin
+             flags  <= fl_set | (flags & ~fl_clr);
+             mbfull <= full_set | (mbfull & ~full_clr);
+-            IRQ    <= (dbg_x && (fr_nbytes == 4'd1)) ? 1'bx : |mis;   // DEBUG PROBE (temporary)
++            IRQ    <= |mis;
+         end
+     end
+ 

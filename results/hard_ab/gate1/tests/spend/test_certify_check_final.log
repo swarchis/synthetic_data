@@ -1,0 +1,20 @@
+ok   host: check refuses refusing to run model-written tests: not inside a Docker container
+ok   host: nothing written []
+ok   .env visible: check refuses refusing to run model-written tests: an API key is reachable (environment or .env)
+ok   .env visible: nothing written []
+ok   dryrun.sh: check() found, one docker label to swap 1 labels
+ok   dryrun.sh check() mounts: no .env, run dir and ledger read-only, checks/ writable, no network {'env_visible': False, 'run_writable': False, 'ledger_writable': False, 'checks_writable': True, 'scripts_writable': False, 'network_route': False, 'work': ['designs_nov15', 'experiments', 'results', 'scripts']}
+ok   dryrun.sh check(): runs, writes checks/checks.jsonl, the auditor's witness is certified rc 0, rows [('openai:fake-a|gen_r3_opus/m0098|a1', True, 'pass', 'fail', 'AssertionError: expected prescale by 4, got CNT delta 42 over ~42 cycles')]
+ok   dryrun.sh check(): ledger and config unchanged, nothing at the old checks.jsonl 
+ok   dryrun.sh check(): the dummy .env was in the scratch repo the whole time 
+ok   lock across containers: a second ask exits without sending ['results/t/run_lock is in use: another certify.py ask or check holds results/t/run_lock/.lock; nothing was sent']
+ok   lock across containers: a check exits without checking ['results/t/run_lock is in use: another certify.py ask or check holds results/t/run_lock/.lock; nothing was checked']
+ok   host ask --yes with a key set, while a container holds the lock: refused, nothing sent or written ['ask --yes sends requests only inside Docker, as dryrun.sh runs it. Docker Desktop does not share the lock on /Users/Shared/rtl-env-gen/test_spend_fb146487/repo/results/t/run_lock/.lock between the host and its containers, so an ask here could run beside one there. Nothing was sent']
+info: that host ask got past the lock the container held
+ok   lock free: the ask gets past it (and stops at the missing key, nothing sent) ['OPENAI_API_KEY is not set (in Docker, add: --env-file .env)']
+info: while this host process held run_lock/.lock, container: got the lock
+ok   dryrun.sh: ask() passes --budget $BUDGET 
+ok   dryrun.sh config check: passes only the config with the script's settings and bug list {'match': '0', 'budget': '1', 'max_output': '1', 'effort': '1', 'bugs': '1', 'models': '1', 'price': '1'} 
+ok   dryrun.sh config check: names what differs (a price is part of models) ['budget', 'max_output', 'effort', 'bugs', 'models', 'models']
+
+ALL OK

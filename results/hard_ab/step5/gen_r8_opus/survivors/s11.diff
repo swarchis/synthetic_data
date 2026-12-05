@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -346,7 +346,6 @@
+         end else if (cs_end) begin
+             // CS deassertion: end the transaction, drop any partial word
+             act     <= 1'b0;
+-            started <= 1'b0;
+             epos    <= 6'd0;
+             rbits   <= 5'd0;
+             rxsh    <= 32'h0000_0000;

@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -727,6 +727,7 @@
+                     ie <= PWDATA[14:0];
+                 end
+                 default: begin
++                  // TODO: missing logic
+                 end
+             endcase
+         end

@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -180,7 +180,7 @@
+       if (ucnt == {UWIN_W{1'b0}})
+         unlocked <= 1'b0;
+       else
+-        ucnt <= ucnt - {{(UWIN_W-1){1'b0}}, 1'b1};
++        ucnt <= ucnt - {{(UWIN_W-2){1'b0}}, 1'b1};
+     end
+   end
+ 

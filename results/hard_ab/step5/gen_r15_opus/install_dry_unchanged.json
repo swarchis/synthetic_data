@@ -1,0 +1,42 @@
+{
+ "seed": "gen_r15_opus",
+ "tag": "dry_unchanged",
+ "dry": true,
+ "top": "gen_timer",
+ "pins": "cap_i:in:4,pwm_o:out:4",
+ "started": "2026-12-05T02:34:22-08:00",
+ "fixed": {
+  "spec.md": "d44d57e0a1a5b57b2c549807a29664636b387de18ba0811cb2b8f5a592919af0",
+  "gen_timer.v": "f753d5968c3f494b4c889d316a097d508e60005d153cc2af5086c62516c5b61e",
+  "diff.json": "d4e3b89fcb0ff15fd1f2c0dab7382e6110cff71910ccbdd3f609368628f24b53"
+ },
+ "before": {
+  "designs_dec04/gen_r15_opus/spec.md": "d44d57e0a1a5b57b2c549807a29664636b387de18ba0811cb2b8f5a592919af0",
+  "designs_dec04/gen_r15_opus/gen_timer.v": "f753d5968c3f494b4c889d316a097d508e60005d153cc2af5086c62516c5b61e",
+  "designs_dec04/gen_r15_opus/diff.json": "d4e3b89fcb0ff15fd1f2c0dab7382e6110cff71910ccbdd3f609368628f24b53",
+  "designs/gen_r15_opus/spec.md": "d44d57e0a1a5b57b2c549807a29664636b387de18ba0811cb2b8f5a592919af0",
+  "designs/gen_r15_opus/gen_timer.v": "f753d5968c3f494b4c889d316a097d508e60005d153cc2af5086c62516c5b61e",
+  "designs/gen_r15_opus/diff.json": "d4e3b89fcb0ff15fd1f2c0dab7382e6110cff71910ccbdd3f609368628f24b53"
+ },
+ "gate": {
+  "rc": 0,
+  "result": "RESULT: PASS (176 caught bugs, 104 bug tasks, 47s)",
+  "minutes": 0.8
+ },
+ "build": {
+  "rc": 0,
+  "minutes": 0.9,
+  "made": 179,
+  "no_compile": 1,
+  "hang": 0,
+  "survived": 2,
+  "caught": 176,
+  "bugfix": 74,
+  "multibug": 30,
+  "pool": 104,
+  "total_tasks": 128
+ },
+ "ok": true,
+ "why": "dry: gate passes, build gives 176 caught / 104 pool; nothing swapped",
+ "finished": "2026-12-05T02:36:06-08:00"
+}

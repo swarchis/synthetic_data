@@ -1,0 +1,54 @@
+[2026-12-05 02:38:30 PST] docker run --rm --network none -v $PWD:/work:ro -w /work rtl-env python3 -B experiments/hard_ab/test_survivors.py
+survivors.py sha256 1ebdf5edb2c2c185f026c0c3e413b068807545c89ab3e70d177d85ec2cda6a93; test_survivors.py sha256 9c1a096b307b00b88942db13cb39362e04d9cf1b32d5ee57032aea70bc28636d
+ok   sample: line 13 (localparam K = 4'd3;) is in ('other', 13, 13): ('other', 13, 13)
+ok   sample: line 17 (r = 4'd0;) is in ('initial', 16, 18): ('initial', 16, 18)
+ok   sample: line 22 (else) is in ('always', 19, 24): ('always', 19, 24)
+ok   sample: line 27 (2'd0: st <= 2'd1;) is in ('always', 25, 31): ('always', 25, 31)
+ok   sample: line 29 (default: st <= 2'd0;) is in ('always', 25, 31): ('always', 25, 31)
+ok   sample: line 33 ((st == 2'd1) ? ~a : 4'd0;) is in ('assign', 32, 33): ('assign', 32, 33)
+ok   sample: line 34 (wire [3:0] w = a & q;) is in ('assign', 34, 34): ('assign', 34, 34)
+ok   sample: line 38 (assign z[g] = w[g] ^ r[g];) is in ('assign', 38, 38): ('assign', 38, 38)
+ok   sample: line 44 (inc = v + 4'd1;) is in ('function', 41, 46): ('function', 41, 46)
+ok   sample: line 47 (assign z[7:2] = {2'b0, inc(a)};) is in ('assign', 47, 47): ('assign', 47, 47)
+ok   sample: line 48 (leaf #(.W(4)) u_leaf () is in ('instance', 48, 52): ('instance', 48, 52)
+ok   sample: line 50 (.a   (a),) is in ('instance', 48, 52): ('instance', 48, 52)
+ok   sample: lines 27 and 29 (one always block) share a cluster; 33 and 34 do not
+ok   designs: 16 designs_dec04 seeds: 16
+gen_r10_fable: 10 survivors (7 bugs, 3 holes), 4 clusters (always 3, assign 1)
+ok   gen_r10_fable: 10 logged survivors, 10 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r10_opus: 32 survivors (25 bugs, 7 holes), 11 clusters (always 7, assign 4)
+ok   gen_r10_opus: 32 logged survivors, 32 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r11_fable: 13 survivors (13 bugs, 0 holes), 10 clusters (always 6, assign 3, function 1)
+ok   gen_r11_fable: 13 logged survivors, 13 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r11_opus: 15 survivors (11 bugs, 4 holes), 6 clusters (always 5, function 1)
+ok   gen_r11_opus: 15 logged survivors, 15 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r12_fable: 10 survivors (10 bugs, 0 holes), 7 clusters (always 5, instance 2)
+ok   gen_r12_fable: 10 logged survivors, 10 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r12_opus: 21 survivors (21 bugs, 0 holes), 9 clusters (always 6, assign 2, instance 1)
+ok   gen_r12_opus: 21 logged survivors, 21 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r13_fable: 3 survivors (3 bugs, 0 holes), 2 clusters (always 1, instance 1)
+ok   gen_r13_fable: 3 logged survivors, 3 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r13_opus: 5 survivors (5 bugs, 0 holes), 3 clusters (always 2, instance 1)
+ok   gen_r13_opus: 5 logged survivors, 5 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r14_fable: 7 survivors (6 bugs, 1 holes), 5 clusters (always 3, assign 2)
+ok   gen_r14_fable: 7 logged survivors, 7 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r14_opus: 8 survivors (7 bugs, 1 holes), 6 clusters (always 4, assign 1, instance 1)
+ok   gen_r14_opus: 8 logged survivors, 8 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r15_fable: 5 survivors (4 bugs, 1 holes), 5 clusters (always 3, assign 1, instance 1)
+ok   gen_r15_fable: 5 logged survivors, 5 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r15_opus: 3 survivors (2 bugs, 1 holes), 3 clusters (always 3)
+ok   gen_r15_opus: 3 logged survivors, 3 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r8_fable: 11 survivors (10 bugs, 1 holes), 8 clusters (always 6, assign 1, instance 1)
+ok   gen_r8_fable: 11 logged survivors, 11 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r8_opus: 14 survivors (14 bugs, 0 holes), 4 clusters (always 3, function 1)
+ok   gen_r8_opus: 14 logged survivors, 14 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r9_fable: 9 survivors (9 bugs, 0 holes), 8 clusters (always 7, assign 1)
+ok   gen_r9_fable: 9 logged survivors, 9 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+gen_r9_opus: 10 survivors (9 bugs, 1 holes), 5 clusters (always 4, assign 1)
+ok   gen_r9_opus: 10 logged survivors, 10 rebuilt, each edit inside its lines, each in one cluster that holds it, no empty diff: [] [] []
+total survivors: 176
+ok   tamper: one changed character in a survivors.txt entry stops the run, nothing written: (1, 'gen_r9_fable: survivor bug const_change L221 "Xnt2 <= 32\'h00000001;" matches 0 candidates, not 1\n')
+ok   tamper: an installed golden.v that is not the design stops the run, nothing written: (1, "gen_r9_fable: tasks_gen/gen_r9_fable/t_*/golden.v (1 distinct) is not designs_dec04's gen_r9_fable design\n")
+
+ALL OK
+exit 0

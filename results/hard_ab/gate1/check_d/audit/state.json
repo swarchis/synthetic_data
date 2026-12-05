@@ -1,0 +1,398 @@
+{
+ "candidates": {
+  "98": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "immediate_load_wins_over_update"
+      ],
+      "mutant_failure": "AssertionError: CNT=10: prescaler did not take the immediately loaded value 0"
+     },
+     "ok": true
+    },
+    "call": "001_98_240_144_16"
+   },
+   "call": "001_98_240_144_16"
+  },
+  "240": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "overcapture_count_saturates"
+      ],
+      "mutant_failure": "AssertionError: OCNT0=0: must stay 15 once it is 15"
+     },
+     "ok": true
+    },
+    "call": "001_98_240_144_16"
+   },
+   "call": "001_98_240_144_16"
+  },
+  "144": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "immediate_load_full_16_bits"
+      ],
+      "mutant_failure": "AssertionError: CNT=201: active prescaler value is not 0x8000"
+     },
+     "ok": true
+    },
+    "call": "001_98_240_144_16"
+   },
+   "call": "001_98_240_144_16"
+  },
+  "16": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "reset_clears_synchronizer"
+      ],
+      "mutant_failure": "AssertionError: pwm_o=0000: OCREF0 was cleared"
+     },
+     "ok": true
+    },
+    "call": "001_98_240_144_16"
+   },
+   "call": "001_98_240_144_16"
+  },
+  "103": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "trigger_start_beats_one_pulse_stop"
+      ],
+      "mutant_failure": "AssertionError: CEN should stay 1: trigger start has priority over one-pulse stop (CTRL=0x8)"
+     },
+     "ok": true
+    },
+    "call": "002_103_272_315_20"
+   },
+   "call": "002_103_272_315_20"
+  },
+  "272": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "equivalent",
+    "kept": false,
+    "problems": [],
+    "witness": null,
+    "call": "002_103_272_315_20"
+   },
+   "call": "002_103_272_315_20"
+  },
+  "315": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "complementary_level_after_reset"
+      ],
+      "mutant_failure": "AssertionError: pwm_o has unknown bits: 00X0"
+     },
+     "ok": true
+    },
+    "call": "002_103_272_315_20"
+   },
+   "call": "002_103_272_315_20"
+  },
+  "20": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "equivalent",
+    "kept": false,
+    "problems": [],
+    "witness": null,
+    "call": "002_103_272_315_20"
+   },
+   "call": "002_103_272_315_20"
+  },
+  "288": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "witness"
+      ],
+      "mutant_failure": "AssertionError: pwm_o[0] went high: active output mode took the new OCM"
+     },
+     "ok": true
+    },
+    "call": "003_288_290_287"
+   },
+   "call": "003_288_290_287"
+  },
+  "290": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "witness"
+      ],
+      "mutant_failure": "AssertionError: CC0IF set: compare matched captured value, active compare value should be 1000"
+     },
+     "ok": true
+    },
+    "call": "003_288_290_287"
+   },
+   "call": "003_288_290_287"
+  },
+  "287": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "witness"
+      ],
+      "mutant_failure": "AssertionError: CC0IF not set: active compare value should be 77"
+     },
+     "ok": true
+    },
+    "call": "003_288_290_287"
+   },
+   "call": "003_288_290_287"
+  }
+ },
+ "calls": [
+  {
+   "name": "002_103_272_315_20",
+   "start": "2026-12-05T00:30:38",
+   "minutes": 1.54,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 12,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 10587,
+   "input_tokens": 243712,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01FWpQcZEFFguB3D4ayGA8NR', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__gate1__check_d__audit/002_103_272_315_20; mkdir -"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    103,
+    272,
+    315,
+    20
+   ],
+   "records_written": [
+    "m0020",
+    "m0103",
+    "m0272",
+    "m0315"
+   ],
+   "received": [
+    103,
+    272,
+    315,
+    20
+   ]
+  },
+  {
+   "name": "001_98_240_144_16",
+   "start": "2026-12-05T00:30:38",
+   "minutes": 2.58,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 21,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 16990,
+   "input_tokens": 557282,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01WFiKzHYU9QCo1MT9XdaPBT', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__gate1__check_d__audit/001_98_240_144_16; cat cand",
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01WkMzSbdddX86MNZMJEeHgM', 'tool_input': {'command': 'for m in m0240 m0144 m0016; do ./check.sh $m 2>&1 | tail -5; done', 'timeout': 600000}}"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    98,
+    240,
+    144,
+    16
+   ],
+   "records_written": [
+    "m0016",
+    "m0098",
+    "m0144",
+    "m0240"
+   ],
+   "received": [
+    98,
+    240,
+    144,
+    16
+   ]
+  },
+  {
+   "name": "003_288_290_287",
+   "start": "2026-12-05T00:32:12",
+   "minutes": 2.52,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 16,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 17068,
+   "input_tokens": 274568,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01NRas233A1CALzHPG42Pfn3', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__gate1__check_d__audit/003_288_290_287; cat candid"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    288,
+    290,
+    287
+   ],
+   "records_written": [
+    "m0287",
+    "m0288",
+    "m0290"
+   ],
+   "received": [
+    288,
+    290,
+    287
+   ]
+  }
+ ],
+ "limit_waits": 0,
+ "settings": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "batch": 4,
+  "parallel": 2,
+  "call_timeout_min": 75,
+  "max_tries": 3,
+  "tier": "hard",
+  "quota": 14,
+  "design": "designs_nov15/gen_r3_opus",
+  "bugs": "experiments/nov15/bugs/gen_r3_opus",
+  "screen": "results/hard_ab/gate1/check_d/screen.json",
+  "screen_sha256": "302b5ce831684a60e05381dc9f2759d6a574827f031c7308ae85a605044b2790",
+  "only": null,
+  "prompt_sha256": "80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065"
+ },
+ "next_call": 4,
+ "running": {}
+}

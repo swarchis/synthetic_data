@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -803,7 +803,7 @@
+             rxwm <= 2'd0;
+         end else if (wr_fifoc) begin
+             txwm <= PWDATA[5:4];
+-            rxwm <= PWDATA[9:8];
++            rxwm <= PWDATA[10:8];
+         end
+     end
+ 

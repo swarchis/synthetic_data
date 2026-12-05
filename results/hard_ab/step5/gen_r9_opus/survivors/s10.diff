@@ -1,0 +1,13 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -405,7 +405,9 @@
+       3'd2:    pmax = 10'd3;      // P = 4
+       3'd3:    pmax = 10'd7;      // P = 8
+       3'd4:    pmax = 10'd15;     // P = 16
+-      3'd5:    pmax = 10'd63;     // P = 64
++      3'd5: begin
++        // TODO: missing logic
++      end
+       3'd6:    pmax = 10'd255;    // P = 256
+       default: pmax = 10'd1023;   // P = 1024
+     endcase

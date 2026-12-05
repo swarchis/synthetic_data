@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -300,7 +300,6 @@
+     always @(posedge PCLK or negedge PRESETn) begin
+         if (!PRESETn) begin
+             act     <= 1'b0;
+-            started <= 1'b0;
+             cpha_l  <= 1'b0;
+             cpol_l  <= 1'b0;
+             wsz_l   <= 2'd0;

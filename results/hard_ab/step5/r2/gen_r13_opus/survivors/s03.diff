@@ -1,0 +1,10 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -63,7 +63,6 @@
+ 
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+-            stage1 <= 1'b0;
+             stage2 <= 1'b0;
+         end else begin
+             stage1 <= d;

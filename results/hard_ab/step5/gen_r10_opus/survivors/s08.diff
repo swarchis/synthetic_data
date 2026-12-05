@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -342,7 +342,7 @@
+             hc        <= 16'd0;
+             rto_pre   <= 13'd0;
+             rto_cnt   <= 7'd0;
+-            idc       <= 26'd0;
++            idc       <= 26'd1;
+             wup_cnt   <= 16'd0;
+         end else begin
+             ev     <= 15'd0;

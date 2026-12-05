@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -448,7 +448,6 @@
+             tcnt  <= 12'd0;
+         end else if (start_i) begin
+             armed <= 1'b0;
+-            tcnt  <= 12'd0;
+         end else if (end_i) begin
+             armed <= 1'b1;
+             tcnt  <= 12'd0;

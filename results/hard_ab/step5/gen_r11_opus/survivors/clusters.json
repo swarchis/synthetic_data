@@ -1,0 +1,83 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "function",
+  "lines": [
+   106,
+   112
+  ],
+  "first_line": "function ent_ok;",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "always",
+  "lines": [
+   380,
+   411
+  ],
+  "first_line": "always @* begin",
+  "survivors": [
+   "s10"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   416,
+   742
+  ],
+  "first_line": "always @* begin",
+  "survivors": [
+   "s02",
+   "s03",
+   "s04",
+   "s05",
+   "s06",
+   "s07",
+   "s12"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "always",
+  "lines": [
+   747,
+   789
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s08",
+   "s11"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "always",
+  "lines": [
+   1104,
+   1125
+  ],
+  "first_line": "always @* begin",
+  "survivors": [
+   "s13"
+  ]
+ },
+ {
+  "cluster": "c06",
+  "kind": "always",
+  "lines": [
+   1194,
+   1224
+  ],
+  "first_line": "always @* begin",
+  "survivors": [
+   "s09",
+   "s14",
+   "s15"
+  ]
+ }
+]

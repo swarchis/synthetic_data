@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit turns the TERR update into a blocking assignment, so the interrupt register sees the new TERR value on the same edge and IRQ rises (and falls) one edge early for transition errors. The spec says IRQ uses the flags as they are before the edge.",
+ "spec_quote": [
+  "On every edge it takes (UIF AND UIE) OR (CC0IF AND CC0IE) OR (CC1IF AND CC1IE) OR (CC2IF AND CC2IE) OR (CC3IF AND CC3IE) OR (TIF AND TIE) OR (TERR AND TERRIE) OR (COMIF AND COMIE) OR (BIF AND BIE), using the flags and IER as they are before the edge."
+ ],
+ "input_limits": [],
+ "effect": "With TERRIE = 1, IRQ goes high on the same edge on which TERR becomes 1 in SR, one cycle earlier than specified (and drops on the same edge a clear takes effect)."
+}

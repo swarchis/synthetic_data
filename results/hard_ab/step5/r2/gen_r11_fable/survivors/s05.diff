@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -620,7 +620,7 @@
+ 
+     // Identifiers 0x3C and 0x3D (diagnostic frames) always carry eight data
+     // bytes and the classic checksum.
+-    wire diag = (lk_id == 6'h3C) | (lk_id == 6'h3D);
++    wire diag = (lk_id == 6'h3C) | (lk_id == 6'h3C);
+     wire enh  = lk_cks & ~diag;
+ 
+     always @(posedge clk or negedge rst_n) begin

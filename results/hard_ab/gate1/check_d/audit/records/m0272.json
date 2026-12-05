@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The edit drops the reset of the capture event counter. After reset CCS = 0, so the first edge clears the counter, and input events (which need CCS = 1) cannot occur before that, so no port can differ.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

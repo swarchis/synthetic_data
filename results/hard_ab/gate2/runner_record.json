@@ -1,0 +1,525 @@
+{
+ "made_by": "experiments/hard_ab/gate2_report.py --snapshot",
+ "sources": {
+  "experiments/gen_designs/state.json": "a6d51dfd8a7d94012c22d2d922c5b29e69bac6c78eed70891badc826f4cf16d7",
+  "experiments/gen_designs/calls.jsonl": "5fcf7af6d6ffef5e4e798c34c2f99353339eede7090adf5ae1c7890c3d7a435a"
+ },
+ "designs": {
+  "gen_r8_opus": {
+   "maker": "opus",
+   "top": "gen_spi_tgt",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 15:47:34",
+    "lines": 827,
+    "caught": 173,
+    "pool": 110
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 45.81,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T14:44:09",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 45.81,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r9_opus": {
+   "maker": "opus",
+   "top": "gen_spi_tgt",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 16:19:20",
+    "lines": 828,
+    "caught": 177,
+    "pool": 110
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 87.11,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T14:44:09",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 87.11,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r8_fable": {
+   "maker": "fable",
+   "top": "gen_spi_tgt",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 16:08:12",
+    "lines": 1234,
+    "caught": 172,
+    "pool": 108
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 62.39,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T14:44:09",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 62.39,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r9_fable": {
+   "maker": "fable",
+   "top": "gen_spi_tgt",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 18:13:07",
+    "lines": 1091,
+    "caught": 175,
+    "pool": 110
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 79.67,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T16:32:31",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 79.67,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r10_opus": {
+   "maker": "opus",
+   "top": "gen_lin",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 16:52:20",
+    "lines": 904,
+    "caught": 172,
+    "pool": 110
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 120.01,
+     "timed_out": true
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T14:44:09",
+     "ok": false,
+     "timed_out": true,
+     "minutes": 120.01,
+     "error": "timed out; "
+    }
+   ]
+  },
+  "gen_r11_opus": {
+   "maker": "opus",
+   "top": "gen_lin",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 19:14:38",
+    "lines": 1225,
+    "caught": 133,
+    "pool": 110
+   },
+   "kept_calls": [
+    {
+     "name": "002_gen_initial",
+     "minutes": 88.39,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T14:44:09",
+     "ok": false,
+     "timed_out": false,
+     "minutes": 84.39,
+     "error": "API Error: Unable to connect to API: SSL certificate hostname mismatch\nsuccess"
+    },
+    {
+     "name": "002_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T17:29:59",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 88.39,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r10_fable": {
+   "maker": "fable",
+   "top": "gen_lin",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 18:01:10",
+    "lines": 1460,
+    "caught": 193,
+    "pool": 110
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 120.01,
+     "timed_out": true
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T15:29:58",
+     "ok": false,
+     "timed_out": true,
+     "minutes": 120.01,
+     "error": "timed out; "
+    }
+   ]
+  },
+  "gen_r11_fable": {
+   "maker": "fable",
+   "top": "gen_lin",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 20:16:16",
+    "lines": 1390,
+    "caught": 182,
+    "pool": 110
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 120.01,
+     "timed_out": true
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T17:52:11",
+     "ok": false,
+     "timed_out": true,
+     "minutes": 120.01,
+     "error": "timed out; "
+    }
+   ]
+  },
+  "gen_r12_opus": {
+   "maker": "opus",
+   "top": "gen_wdt",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 16:38:04",
+    "lines": 694,
+    "caught": 159,
+    "pool": 104
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 23.96,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T16:08:33",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 23.96,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r13_opus": {
+   "maker": "opus",
+   "top": "gen_wdt",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 18:04:35",
+    "lines": 1075,
+    "caught": 166,
+    "pool": 102
+   },
+   "kept_calls": [
+    {
+     "name": "002_gen_initial",
+     "minutes": 43.24,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T16:08:32",
+     "ok": false,
+     "timed_out": false,
+     "minutes": 0.03,
+     "error": "API Error: Unable to connect to API: SSL certificate hostname mismatch\nsuccess"
+    },
+    {
+     "name": "002_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T16:54:02",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 43.24,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r12_fable": {
+   "maker": "fable",
+   "top": "gen_wdt",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 18:14:16",
+    "lines": 896,
+    "caught": 163,
+    "pool": 103
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 44.79,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T17:17:19",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 44.79,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r13_fable": {
+   "maker": "fable",
+   "top": "gen_wdt",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 18:26:27",
+    "lines": 1138,
+    "caught": 176,
+    "pool": 104
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 45.27,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T17:37:16",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 45.27,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r14_opus": {
+   "maker": "opus",
+   "top": "gen_timer",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 18:16:38",
+    "lines": 896,
+    "caught": 176,
+    "pool": 108
+   },
+   "kept_calls": [
+    {
+     "name": "002_gen_initial",
+     "minutes": 22.68,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T16:08:31",
+     "ok": false,
+     "timed_out": false,
+     "minutes": 0.03,
+     "error": "API Error: Unable to connect to API: SSL certificate hostname mismatch\nsuccess"
+    },
+    {
+     "name": "002_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T17:39:27",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 22.68,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r15_opus": {
+   "maker": "opus",
+   "top": "gen_timer",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 17:19:57",
+    "lines": 917,
+    "caught": 176,
+    "pool": 104
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 33.15,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T16:44:10",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 33.15,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r14_fable": {
+   "maker": "fable",
+   "top": "gen_timer",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 18:20:32",
+    "lines": 881,
+    "caught": 174,
+    "pool": 107
+   },
+   "kept_calls": [
+    {
+     "name": "002_gen_initial",
+     "minutes": 88.18,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T15:46:33",
+     "ok": false,
+     "timed_out": false,
+     "minutes": 21.98,
+     "error": "API Error: Unable to connect to API: SSL certificate hostname mismatch\nsuccess"
+    },
+    {
+     "name": "002_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T16:11:16",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 88.18,
+     "error": ""
+    }
+   ]
+  },
+  "gen_r15_fable": {
+   "maker": "fable",
+   "top": "gen_timer",
+   "gate_retries_total": 0,
+   "installed": {
+    "v": 1,
+    "installed": "2026-12-04 17:00:37",
+    "lines": 1155,
+    "caught": 177,
+    "pool": 107
+   },
+   "kept_calls": [
+    {
+     "name": "001_gen_initial",
+     "minutes": 45.47,
+     "timed_out": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "001_gen_initial",
+     "tag": "gen_initial",
+     "start": "2026-12-04T16:08:34",
+     "ok": true,
+     "timed_out": false,
+     "minutes": 45.47,
+     "error": ""
+    }
+   ]
+  }
+ }
+}

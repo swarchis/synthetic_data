@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -240,7 +240,7 @@
+   always @(posedge clk or negedge rst_n) begin
+     if (!rst_n) begin
+       pcnt <= 8'd0;
+-    end else if (start) begin
++    end else if (timeout) begin
+       pcnt <= 8'd0;
+     end else if (counting) begin
+       if (pwrap)

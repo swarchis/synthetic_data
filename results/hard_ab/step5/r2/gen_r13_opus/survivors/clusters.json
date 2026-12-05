@@ -1,0 +1,40 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   64,
+   72
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s01",
+   "s03",
+   "s04"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "always",
+  "lines": [
+   365,
+   373
+  ],
+  "first_line": "always @(*) begin",
+  "survivors": [
+   "s05"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "instance",
+  "lines": [
+   1004,
+   1013
+  ],
+  "first_line": "wdt_shadow #(.W(12), .RV(12'h000)) u_sh_ewarn (",
+  "survivors": [
+   "s02"
+  ]
+ }
+]

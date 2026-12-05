@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -579,7 +579,7 @@
+             tx_sh        <= 32'd0;
+         end else if (tx_shift) begin
+             if (lsbf_r) begin
+-                tx_sh <= {1'b0, tx_sh[31:1]};
++                tx_sh <= {1'b0, tx_sh[30:1]};
+             end else begin
+                 tx_sh <= {tx_sh[30:0], 1'b0};
+             end

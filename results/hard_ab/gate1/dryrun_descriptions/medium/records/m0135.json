@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit makes an edge-aligned down-counting underflow (SAT = 0) always reload from the previous active auto-reload value. The spec says that with ARPE = 1 an underflow that is an update event reloads the ARR register's value.",
+ "spec_quote": [
+  "The **reload value** of an edge-aligned underflow with SAT = 0 is the ARR register if ARPE = 0, or if ARPE = 1 and the underflow is an update event."
+ ],
+ "input_limits": [],
+ "effect": "With ARPE = 1 and a new value written to ARR, a down-counting underflow that is an update event restarts CNT from the old auto-reload value instead of the newly written ARR value (for example 10 instead of 20)."
+}

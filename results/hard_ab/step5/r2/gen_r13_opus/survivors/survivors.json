@@ -1,0 +1,61 @@
+{
+ "seed": "gen_r13_opus",
+ "golden_sha256": "cc530aa7dc3b7502ce88a83e5e4abeacda58d2680f59793a82f4cb4be4497f12",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 66,
+   "end_line": 66,
+   "before": "stage1 <= 1'b0;",
+   "after": "stage1 <= 1'b1;",
+   "cluster": "c01",
+   "sha256": "f9d905f6b8c57b38d0f192e202071d44eb38d9579d825660ad01c676f22abab1"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 1004,
+   "end_line": 1004,
+   "before": "wdt_shadow #(.W(12), .RV(12'h000)) u_sh_ewarn (",
+   "after": "wdt_shadow #(.W(13), .RV(12'h000)) u_sh_ewarn (",
+   "cluster": "c03",
+   "sha256": "c41754071cd5cb538608579c0d3dda5a5a5f4dda4ecda7b64bf6823f6265e81f"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 66,
+   "end_line": 66,
+   "before": "stage1 <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "4b622c1d81debc5f75f82b849d607b0aa079e94c3933e1e7ab08f0d0e8259c09"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 66,
+   "end_line": 66,
+   "before": "stage1 <= 1'b0;",
+   "after": "stage2 <= 1'b0;",
+   "cluster": "c01",
+   "sha256": "a847893b159da29d380d04f27c27ff9ad830996491bf049ff3196fab34b169eb"
+  },
+  {
+   "id": "s05",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 368,
+   "end_line": 368,
+   "before": "end else if (above_win) begin",
+   "after": "end else if (viol_early) begin",
+   "cluster": "c02",
+   "sha256": "5bebb2641ad5faecf4070eb450394ae88d2516b0d28a2e03a7ba072a107a00b8"
+  }
+ ]
+}

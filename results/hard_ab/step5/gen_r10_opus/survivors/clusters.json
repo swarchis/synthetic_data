@@ -1,0 +1,155 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   43,
+   75
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s07",
+   "s12",
+   "s21"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "assign",
+  "lines": [
+   255,
+   256
+  ],
+  "first_line": "wire rto_hit = (state == S_RX) && (rto_pre == bt_m1) &&",
+  "survivors": [
+   "s03",
+   "s22"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "assign",
+  "lines": [
+   285,
+   286
+  ],
+  "first_line": "assign ent_hit[g] = (tbl_cfg[g*16+7 : g*16+6] != M_OFF) &&",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "always",
+  "lines": [
+   291,
+   303
+  ],
+  "first_line": "always @(*) begin",
+  "survivors": [
+   "s26",
+   "s27",
+   "s28"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "always",
+  "lines": [
+   313,
+   625
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s02",
+   "s04",
+   "s05",
+   "s08",
+   "s09",
+   "s10",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17",
+   "s23",
+   "s24",
+   "s29"
+  ]
+ },
+ {
+  "cluster": "c06",
+  "kind": "always",
+  "lines": [
+   667,
+   667
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) if (!PRESETn) dbg_ps <= 3'd0; else dbg_ps <= state;",
+  "survivors": [
+   "s19"
+  ]
+ },
+ {
+  "cluster": "c07",
+  "kind": "always",
+  "lines": [
+   697,
+   737
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s11",
+   "s30"
+  ]
+ },
+ {
+  "cluster": "c08",
+  "kind": "assign",
+  "lines": [
+   762,
+   762
+  ],
+  "first_line": "assign lin_tx_o = ((dbg_ps == 3'd6) && (state != 3'd6) && (fr_pid == 8'h50) && !ev[7] && !ev[2]) ? 1'bx : tx_o;   // DEBUG PROBE (temporary)",
+  "survivors": [
+   "s20"
+  ]
+ },
+ {
+  "cluster": "c09",
+  "kind": "assign",
+  "lines": [
+   850,
+   850
+  ],
+  "first_line": "wire        ovr_set  = cm_stb & mbfull[fr_idx];",
+  "survivors": [
+   "s25"
+  ]
+ },
+ {
+  "cluster": "c10",
+  "kind": "always",
+  "lines": [
+   857,
+   867
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s06"
+  ]
+ },
+ {
+  "cluster": "c11",
+  "kind": "always",
+  "lines": [
+   876,
+   902
+  ],
+  "first_line": "always @(*) begin",
+  "survivors": [
+   "s18",
+   "s31",
+   "s32"
+  ]
+ }
+]

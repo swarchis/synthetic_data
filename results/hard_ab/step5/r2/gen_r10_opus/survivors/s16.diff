@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -870,7 +870,6 @@
+     wire [31:0] rd_d1  = tbl_d1[{mb_n, 5'b00000} +: 32];
+ 
+     always @(*) begin
+-        PRDATA = 32'd0;
+         if (mb_area) begin
+             case (mb_r)
+                 2'd0:    PRDATA = {20'd0, rd_cfg};

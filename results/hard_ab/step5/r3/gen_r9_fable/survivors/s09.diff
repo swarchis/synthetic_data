@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -905,7 +905,6 @@
+ 
+     always @(posedge PCLK or negedge PRESETn) begin
+         if (!PRESETn) begin
+-            end_q <= 1'b0;
+         end else begin
+             end_q <= end_ev;
+         end

@@ -1,0 +1,47 @@
+--- before/spec.md
++++ after/spec.md
+@@ -149,7 +149,7 @@
+ 
+ The block is either idle or in a transaction, shown by STATUS.ACTIVE (reset 0). At each edge, exactly one of the following applies, checked in this order:
+ 
+-1. **EN = 0.** ACTIVE becomes 0, `miso_oe` and `miso_o` become 0, BITCNT becomes 0 and the edge numbering is reset (the next transaction starts with no edge seen). WCNT, TXARM and the FIFOs keep their values (APB writes, CMD and reads still work), no flag is set, and the timeout timer is cleared (see "CS-inactive timeout").
++1. **EN = 0.** ACTIVE becomes 0, `miso_oe` and `miso_o` become 0, BITCNT becomes 0 and the edge numbering is reset (the next transaction starts with no edge seen). WCNT and TXARM keep their values, and APB writes, CMD writes and reads still work as usual, so the FIFOs still change through APB (TXDATA writes push, RXDATA read transfers pop and FIFOCTL flushes empty them, as described in "FIFOs"). No transaction flag (CSSTART, CSEND, CSABT, CSTO, TXUNF, RXOVF) is set, but a TXDATA write that finds the TX FIFO level at 4 still sets ISTAT.TXOVF (see "FIFOs"). The timeout timer is cleared (see "CS-inactive timeout").
+ 2. **CS assertion edge:** EN = 1, CSs = 0 and CSp = 1. ACTIVE becomes 1 and a transaction starts:
+    - CPHA, CPOL, WSIZE and LSBF are latched from CFG (values before the edge) for the whole transaction. All transaction rules below use the latched copy;
+    - the transaction's **armed** state is latched from TXARM (value before the edge), and TXARM is updated as stated under "CMD";
+
+--- before/gen_spi_tgt.v
++++ after/gen_spi_tgt.v
+@@ -229,7 +229,6 @@
+     // ------------------------------------------------------------------
+     reg        act;       // transaction in progress
+     reg        started;   // edge 1 has been seen
+-    reg        arm_l;     // TXARM latched at CS assertion
+     reg        cpha_l;    // CFG latched at CS assertion
+     reg        cpol_l;
+     reg [1:0]  wsz_l;
+@@ -272,7 +271,7 @@
+     // sampling positions: even positions for CPHA=0, odd for CPHA=1
+     wire samp_pos = (epos[0] == cpha_l);
+     wire samp     = cnt_edge & samp_pos;
+-    wire drv      = cnt_edge & ~samp_pos & arm_l;
++    wire drv      = cnt_edge & ~samp_pos & doe;
+     wire last_rx  = (rbits == lb_l);
+ 
+     // word loads
+@@ -302,7 +301,6 @@
+         if (!PRESETn) begin
+             act     <= 1'b0;
+             started <= 1'b0;
+-            arm_l   <= 1'b0;
+             cpha_l  <= 1'b0;
+             cpol_l  <= 1'b0;
+             wsz_l   <= 2'd0;
+@@ -335,7 +333,6 @@
+             cpol_l  <= cpol_i;
+             wsz_l   <= wsz_i;
+             lsbf_l  <= lsbf_i;
+-            arm_l   <= txarm_i;
+             doe     <= txarm_i;
+             if (load_start) begin
+                 txsh <= new_word;

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit makes an immediate prescaler load take only PWDATA[14:0], dropping bit 15, so a written prescaler value of 0x8000 or more is truncated in the active prescaler although the spec says it takes PWDATA[15:0].",
+ "spec_quote": [
+  "On its edge, besides the PSC register taking PWDATA[15:0], the active prescaler value also takes PWDATA[15:0] and the prescaler counter becomes 0."
+ ],
+ "input_limits": [],
+ "effect": "With PSCIM = 1 and the counter stopped, writing PSC = 0x8001 and then starting the counter makes it count every 2 cycles instead of once every 0x8002 cycles; PSC still reads back 0x8001."
+}

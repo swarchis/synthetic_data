@@ -1,0 +1,62 @@
+code under test: /work/prefix
+FAIL (c) a failing log: 2 ok, 1 failed (the closing FAILED line is not a check) **FAIL**: 2 checks ok, 2 failed (`results/hard_ab/gate1/check_c/test_spend_guar
+ok   (c) a passing log: 1 ok, 0 failed 
+FAIL (d) no summary.json: '(d) audit: not run' no (d) audit line
+FAIL (d) no screen files: screen and soundness 'not run' 
+FAIL (d) state.json only: still 'not run', marked started 
+FAIL (d) old format: says so - (d) audit: 11 audited in 4 calls (1 failed), 33.2 plan minutes, **2.21 min per candidate**. Verdicts: keep 1, equivale
+FAIL (d) old format: its audited count and minutes per candidate not printed - (d) audit: 11 audited in 4 calls (1 failed), 33.2 plan minutes, **2.21 min per candidate**. Verdicts: keep 1, equivalent 10.
+ok   (d) old format: kept compared with nov15 
+FAIL (d) new summary format: runs KeyError: 'minutes_per_candidate_audit'
+FAIL (d) screen.json alone: reported, no comparison 
+FAIL (d) screen vs screen_noundef.json: 2 changed, idx [2, 4] 
+FAIL (d) soundness: the count of bugs comes from the file 
+FAIL dry run: no bug list, not run 
+FAIL dry run: bug list counted from the file 
+FAIL dry run: no report.json, 'dry run: not run' 
+FAIL dry run: spent of budget 
+FAIL dry run: per model certified/total and cost 
+ok   dry run: no mismatch line when the report's bugs are the list's 
+FAIL dry run: report's bugs differ from the list: said 
+FAIL report: (a) to (d), Verilator, then the dry run, nothing raised ['(a)', '(b)', '(c)', 'Verilator:']
+ok   make_dryrun_bugs finished audits: exit 0, list written exit 0
+ok   make_dryrun_bugs finished audits: kept bugs in order (S6 kept first, hard first) [(1, True), (11, True), (12, False)]
+FAIL make_dryrun_bugs finished audits: m0002 reported as audited, not kept 3 of 4 bugs have a new auditor description that passes the check (2 of them with operators S6 keeps; 3 with a working auditor witness) | excluded m0002 (hard, reset_missing): auditor verdict equivalent; []
+FAIL make_dryrun_bugs no summary.json: exits nonzero exit 0
+FAIL make_dryrun_bugs no summary.json: writes nothing 
+FAIL make_dryrun_bugs no summary.json: says 'check_d/audit: no summary.json' 3 of 4 bugs have a new auditor description that passes the check (2 of them with operators S6 keeps; 3 with a working auditor witness) | excluded m0002 (hard, reset_missing): auditor verdict equivalent; []
+FAIL make_dryrun_bugs selection not complete: exits nonzero exit 0
+FAIL make_dryrun_bugs selection not complete: writes nothing 
+FAIL make_dryrun_bugs selection not complete: says 'the selection is not complete' 3 of 4 bugs have a new auditor description that passes the check (2 of them with operators S6 keeps; 3 with a working auditor witness) | excluded m0002 (hard, reset_missing): auditor verdict equivalent; []
+FAIL make_dryrun_bugs old summary format: exits nonzero exit 0
+FAIL make_dryrun_bugs old summary format: writes nothing 
+FAIL make_dryrun_bugs old summary format: says 'old format' 3 of 4 bugs have a new auditor description that passes the check (2 of them with operators S6 keeps; 3 with a working auditor witness) | excluded m0002 (hard, reset_missing): auditor verdict equivalent; []
+FAIL make_dryrun_bugs a needed bug still pending: exits nonzero exit 0
+FAIL make_dryrun_bugs a needed bug still pending: writes nothing 
+FAIL make_dryrun_bugs a needed bug still pending: says 'not audited yet m0002 (hard, reset_missing): status pending' 3 of 4 bugs have a new auditor description that passes the check (2 of them with operators S6 keeps; 3 with a working auditor witness) | excluded m0002 (hard, reset_missing): auditor verdict None; ['no record']
+ok   make_dryrun_bugs a needed bug still pending: not called 'audited, not kept' 
+FAIL make_dryrun_bugs --only run not done: exits nonzero exit 0
+FAIL make_dryrun_bugs --only run not done: writes nothing 
+FAIL make_dryrun_bugs --only run not done: says 'listed candidates not done: [12]' 2 of 4 bugs have a new auditor description that passes the check (2 of them with operators S6 keeps; 2 with a working auditor witness) | excluded m0002 (hard, reset_missing): auditor verdict equivalent; [] | excluded m0012 (medium, blocking_assign): auditor verdict None; ['no record']
+FAIL make_dryrun_bugs --only run not done: says 'not audited yet m0012 (medium, blocking_assign): status received' 2 of 4 bugs have a new auditor description that passes the check (2 of them with operators S6 keeps; 2 with a working auditor witness) | excluded m0002 (hard, reset_missing): auditor verdict equivalent; [] | excluded m0012 (medium, blocking_assign): auditor verdict None; ['no record']
+ok   freeze: clean.txt is 'clean' got 'clean'
+ok   freeze: mod.txt is 'modified (M)' got 'modified (M)'
+ok   freeze: sp ace.txt is 'modified (M)' got 'modified (M)'
+FAIL freeze: café.txt is 'modified (M)' got 'clean'
+ok   freeze: added.txt is 'modified (A)' got 'modified (A)'
+ok   freeze: new.txt is 'untracked' got 'untracked'
+ok   freeze: dir/new2.txt is 'untracked' got 'untracked'
+FAIL freeze: ign/data.txt is 'ignored (not in git)' got 'clean'
+FAIL freeze: x.log is 'ignored (not in git)' got 'clean'
+ok   freeze: one row per file, nothing else ['added.txt', 'café.txt', 'clean.txt', 'dir/new2.txt', 'ign/data.txt', 'mod.txt', 'new.txt', 'sp ace.txt', 'x.log']
+ok   freeze: a second freeze appends, header once 
+FAIL freeze --print: prints the section with the same labels exit 2, 0 rows
+ok   freeze --print: FROZEN.md unchanged 
+usage: freeze.py [-h] [--note NOTE] title paths [paths ...]
+freeze.py: error: unrecognized arguments: --print
+ok   freeze --print: no FROZEN.md is created 
+usage: freeze.py [-h] [--note NOTE] title paths [paths ...]
+freeze.py: error: unrecognized arguments: --print
+ok   the real FROZEN.md and results/hard_ab files are unchanged 127 files hashed; changed: []
+
+FAILED: ['(c) a failing log: 2 ok, 1 failed (the closing FAILED line is not a check)', "(d) no summary.json: '(d) audit: not run'", "(d) no screen files: screen and soundness 'not run'", "(d) state.json only: still 'not run', marked started", '(d) old format: says so', '(d) old format: its audited count and minutes per candidate not printed', '(d) new summary format: runs', '(d) screen.json alone: reported, no comparison', '(d) screen vs screen_noundef.json: 2 changed, idx [2, 4]', '(d) soundness: the count of bugs comes from the file', 'dry run: no bug list, not run', 'dry run: bug list counted from the file', "dry run: no report.json, 'dry run: not run'", 'dry run: spent of budget', 'dry run: per model certified/total and cost', "dry run: report's bugs differ from the list: said", 'report: (a) to (d), Verilator, then the dry run, nothing raised', 'make_dryrun_bugs finished audits: m0002 reported as audited, not kept', 'make_dryrun_bugs no summary.json: exits nonzero', 'make_dryrun_bugs no summary.json: writes nothing', "make_dryrun_bugs no summary.json: says 'check_d/audit: no summary.json'", 'make_dryrun_bugs selection not complete: exits nonzero', 'make_dryrun_bugs selection not complete: writes nothing', "make_dryrun_bugs selection not complete: says 'the selection is not complete'", 'make_dryrun_bugs old summary format: exits nonzero', 'make_dryrun_bugs old summary format: writes nothing', "make_dryrun_bugs old summary format: says 'old format'", 'make_dryrun_bugs a needed bug still pending: exits nonzero', 'make_dryrun_bugs a needed bug still pending: writes nothing', "make_dryrun_bugs a needed bug still pending: says 'not audited yet m0002 (hard, reset_missing): status pending'", 'make_dryrun_bugs --only run not done: exits nonzero', 'make_dryrun_bugs --only run not done: writes nothing', "make_dryrun_bugs --only run not done: says 'listed candidates not done: [12]'", "make_dryrun_bugs --only run not done: says 'not audited yet m0012 (medium, blocking_assign): status received'", "freeze: café.txt is 'modified (M)'", "freeze: ign/data.txt is 'ignored (not in git)'", "freeze: x.log is 'ignored (not in git)'", 'freeze --print: prints the section with the same labels']

@@ -1,0 +1,50 @@
+{
+ "seed": "gen_r10_opus",
+ "tag": "fix1",
+ "dry": false,
+ "top": "gen_lin",
+ "pins": "lin_rx_i:in:1,lin_tx_o:out:1",
+ "started": "2026-12-05T03:34:58-08:00",
+ "fixed": {
+  "spec.md": "a328f1232de0399c911e784ac6cf4d78e64edbaea9c4d676e67c625f60c0e124",
+  "gen_lin.v": "1606c7776f0fecfa24a2373154b0477ac1c9c40c72f300e07ec91b043b884a94",
+  "diff.json": "f834acaaf24b2843b40c19908c470060d88bae00095cf90d19dbf8301374747c"
+ },
+ "before": {
+  "designs_dec04/gen_r10_opus/spec.md": "a328f1232de0399c911e784ac6cf4d78e64edbaea9c4d676e67c625f60c0e124",
+  "designs_dec04/gen_r10_opus/gen_lin.v": "2d8c1215ca65ccc71f9fc7be84d8a33c66ddb2aa0f5cd426114bda78a5efcc0a",
+  "designs_dec04/gen_r10_opus/diff.json": "f834acaaf24b2843b40c19908c470060d88bae00095cf90d19dbf8301374747c",
+  "designs/gen_r10_opus/spec.md": "a328f1232de0399c911e784ac6cf4d78e64edbaea9c4d676e67c625f60c0e124",
+  "designs/gen_r10_opus/gen_lin.v": "2d8c1215ca65ccc71f9fc7be84d8a33c66ddb2aa0f5cd426114bda78a5efcc0a",
+  "designs/gen_r10_opus/diff.json": "f834acaaf24b2843b40c19908c470060d88bae00095cf90d19dbf8301374747c"
+ },
+ "gate": {
+  "rc": 0,
+  "result": "RESULT: PASS (174 caught bugs, 110 bug tasks, 114s)",
+  "minutes": 1.9
+ },
+ "build": {
+  "rc": 0,
+  "minutes": 3.2,
+  "made": 196,
+  "no_compile": 4,
+  "hang": 0,
+  "survived": 18,
+  "caught": 174,
+  "bugfix": 80,
+  "multibug": 30,
+  "pool": 110,
+  "total_tasks": 131
+ },
+ "after": {
+  "designs_dec04/gen_r10_opus/spec.md": "a328f1232de0399c911e784ac6cf4d78e64edbaea9c4d676e67c625f60c0e124",
+  "designs_dec04/gen_r10_opus/gen_lin.v": "1606c7776f0fecfa24a2373154b0477ac1c9c40c72f300e07ec91b043b884a94",
+  "designs_dec04/gen_r10_opus/diff.json": "f834acaaf24b2843b40c19908c470060d88bae00095cf90d19dbf8301374747c",
+  "designs/gen_r10_opus/spec.md": "a328f1232de0399c911e784ac6cf4d78e64edbaea9c4d676e67c625f60c0e124",
+  "designs/gen_r10_opus/gen_lin.v": "1606c7776f0fecfa24a2373154b0477ac1c9c40c72f300e07ec91b043b884a94",
+  "designs/gen_r10_opus/diff.json": "f834acaaf24b2843b40c19908c470060d88bae00095cf90d19dbf8301374747c"
+ },
+ "ok": true,
+ "why": "installed: 174 caught, pool 110, 18 survived",
+ "finished": "2026-12-05T03:40:03-08:00"
+}

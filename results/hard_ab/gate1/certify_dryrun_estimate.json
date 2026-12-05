@@ -1,0 +1,241 @@
+{
+ "settings": {
+  "budget": "3",
+  "models": [
+   "openai:gpt-6-luna:0.2:1.0",
+   "openai:gpt-6.1-terra:2.0:10.0"
+  ],
+  "max_output": "24000",
+  "effort": "medium",
+  "bugs": "results/hard_ab/gate1/certify_dryrun_bugs.json",
+  "jobs": "4"
+ },
+ "attempt1": {
+  "requests": 44,
+  "likely": 2.53042625,
+  "worst": 7.0223252
+ },
+ "groups": {
+  "s6_kept": {
+   "bugs": 13,
+   "requests": 26,
+   "likely": 1.4952542,
+   "worst": 4.1495608
+  },
+  "s6_dropped": {
+   "bugs": 9,
+   "requests": 18,
+   "likely": 1.03517205,
+   "worst": 2.8727644
+  },
+  "all": {
+   "bugs": 22,
+   "requests": 44,
+   "likely": 2.53042625,
+   "worst": 7.0223252
+  }
+ },
+ "left_for_attempt2": 0.4695737499999999,
+ "orders": [
+  {
+   "order": "dryrun.sh's order (all of attempt 1, then attempt 2)",
+   "cases": {
+    "no attempt-1 failure": {
+     "sent": 44,
+     "of": 44,
+     "spent": 2.53042625,
+     "by_group": {
+      "s6_kept a1": [
+       26,
+       26
+      ],
+      "s6_dropped a1": [
+       18,
+       18
+      ]
+     },
+     "stops_at": []
+    },
+    "every attempt-1 answer fails": {
+     "sent": 49,
+     "of": 88,
+     "spent": 2.77091795,
+     "by_group": {
+      "s6_kept a1": [
+       26,
+       26
+      ],
+      "s6_kept a2": [
+       5,
+       26
+      ],
+      "s6_dropped a1": [
+       18,
+       18
+      ],
+      "s6_dropped a2": [
+       0,
+       18
+      ]
+     },
+     "stops_at": [
+      [
+       "s6_kept",
+       2,
+       "gpt-6.1-terra"
+      ]
+     ]
+    }
+   },
+   "budget_for_all": 5.25,
+   "budget_for_all_exact": 5.246445
+  },
+  {
+   "order": "S6-kept first (both attempts of S6-kept bugs, then S6-dropped)",
+   "cases": {
+    "no attempt-1 failure": {
+     "sent": 44,
+     "of": 44,
+     "spent": 2.53042625,
+     "by_group": {
+      "s6_kept a1": [
+       26,
+       26
+      ],
+      "s6_dropped a1": [
+       18,
+       18
+      ]
+     },
+     "stops_at": []
+    },
+    "every attempt-1 answer fails": {
+     "sent": 51,
+     "of": 88,
+     "spent": 2.791874449999999,
+     "by_group": {
+      "s6_kept a1": [
+       26,
+       26
+      ],
+      "s6_kept a2": [
+       23,
+       26
+      ],
+      "s6_dropped a1": [
+       1,
+       18
+      ],
+      "s6_dropped a2": [
+       1,
+       18
+      ]
+     },
+     "stops_at": [
+      [
+       "s6_kept",
+       2,
+       "gpt-6.1-terra"
+      ],
+      [
+       "s6_dropped",
+       1,
+       "gpt-6.1-terra"
+      ],
+      [
+       "s6_dropped",
+       2,
+       "gpt-6.1-terra"
+      ]
+     ]
+    }
+   },
+   "budget_for_all": 5.25,
+   "budget_for_all_exact": 5.246445
+  }
+ ],
+ "per_request": {
+  "gpt-6-luna": {
+   "likely": 0.010460200000000001,
+   "worst": 0.0290256
+  },
+  "gpt-6.1-terra": {
+   "likely": 0.104602,
+   "worst": 0.290256
+  }
+ },
+ "scale": {
+  "source": "results/gen/run3/final/*/terra/testgen_*/answers.jsonl",
+  "answers": 16,
+  "mean": 7466,
+  "max": 8442,
+  "above_cut": 0
+ },
+ "worst_case_budget_for_all": 14.05,
+ "attempt1_max_output_tokens": 9224,
+ "one_failed_request": {
+  "gpt-6-luna": {
+   "answered_min": 44,
+   "answered_max": 44,
+   "of": 44,
+   "spent_after_first_ask_min": 2.5489837,
+   "spent_after_first_ask_max": 2.54899165
+  },
+  "gpt-6.1-terra": {
+   "answered_min": 43,
+   "answered_max": 43,
+   "of": 44,
+   "spent_after_first_ask_min": 2.71600075,
+   "spent_after_first_ask_max": 2.71608025
+  }
+ },
+ "made": {
+  "command": "python3 -B experiments/hard_ab/dryrun_estimate.py --json results/hard_ab/gate1/certify_dryrun_estimate.json",
+  "time": "2026-12-05T04:21:28-08:00",
+  "sha256": {
+   "experiments/hard_ab/dryrun_estimate.py": "0d50e425625dd1ac2a9e34c3c00fdd22c38de7ad16471f8be2f2c1cb24c87a5e",
+   "experiments/hard_ab/certify.py": "5390a538e1d786ece85e7d746c6cc2150ad0dd0d8aaedbe2d6949555c2db70a0",
+   "experiments/hard_ab/dryrun.sh": "44f75c64c0a45079f92665a7ec88dd40113787b17c08412ce7ff33272396b033",
+   "experiments/hard_ab/prompts/certify.md": "66f6ae714a9adfb264c4055afcc0ad79386dc9b62e2f8afc3a183f65a2908471",
+   "experiments/hard_ab/witness.py": "4f45dcd7f022e1c51f25e0739cec9a7077978549924a5989b181986267861dcd",
+   "scripts/run_testgen.py": "0614629ad3fe07282a601c8e5749343b21da0586ed9e316b3562f678b5f47870",
+   "scripts/testgen.py": "5d1de144e19298ef3674eb09145f000389f65defa5c6c4134963136d2069b655",
+   "scripts/llm.py": "b551b1cd43861553b2453dea6f7cae3d82128bb40afe66e6a05bad59e2d331d3",
+   "scripts/build_tasks.py": "b0ffd22eec6f8d2dedb7800713eafebdb35675f1192c58fe1f990ba83d98b2b8",
+   "scripts/grade.py": "95e8a84782268469108b825d0945beb370db0da567d665cf85bffa5735e4e3d1",
+   "scripts/holes.py": "af17cd88fe3749348d7d3afaba3e5a059fdca25d8a945fe437f40cc96ea2a317",
+   "scripts/inject.py": "b7e23660f6821605cf7e66707f37bfa3a0abc0dba3113f7ba5cdc31c01d112fb",
+   "scripts/sim.py": "31d74e3f628acb01afcd81ad265a1a4df3324f9249622ede7d9bf0483908ccce",
+   "results/hard_ab/gate1/certify_dryrun_bugs.json": "89a387b2728ac01369c2d494ad457b04fc9cf9df0b1de84e04fe9340518878a4",
+   "designs_nov15/gen_r3_opus/diff.json": "5b3c4a025037dc80a3fe8f33bb8f020b7ea557a0ef8a94ab01d3ff67998d2a0a",
+   "designs_nov15/gen_r3_opus/meta.json": "7e52dd5a5bab4514d3ae679a626ec4db3340972bb148419c2812730dc86d89ee",
+   "designs_nov15/gen_r3_opus/spec.md": "c2b356919e81534501cdf96c05d0a6f8c47cd37031b90735e1eb611bcb510150",
+   "designs_nov15/gen_r3_opus/gen_timer.v": "aed9efa7d4fd035eff70099bd9f0d5663daea99319967b9f7065bc692a691eab"
+  },
+  "prompts_sha256": "4df63c87cdd43ab0b71ca907ceb384834203df7d711a11bd42d25e875c1158f7",
+  "bug_keys": [
+   "gen_r3_opus/m0098",
+   "gen_r3_opus/m0103",
+   "gen_r3_opus/m0144",
+   "gen_r3_opus/m0240",
+   "gen_r3_opus/m0089",
+   "gen_r3_opus/m0100",
+   "gen_r3_opus/m0102",
+   "gen_r3_opus/m0116",
+   "gen_r3_opus/m0135",
+   "gen_r3_opus/m0140",
+   "gen_r3_opus/m0245",
+   "gen_r3_opus/m0329",
+   "gen_r3_opus/m0330",
+   "gen_r3_opus/m0016",
+   "gen_r3_opus/m0287",
+   "gen_r3_opus/m0288",
+   "gen_r3_opus/m0290",
+   "gen_r3_opus/m0315",
+   "gen_r3_opus/m0017",
+   "gen_r3_opus/m0018",
+   "gen_r3_opus/m0291",
+   "gen_r3_opus/m0368"
+  ]
+ }
+}

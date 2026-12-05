@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "OCPE is assigned with a blocking assignment, so on the edge of a CCMRn write that sets OCPE from 0 to 1 the active compare value is not reloaded, although OCPE was 0 before that edge. If CCRn changed on the previous edge (a capture), the active compare value stays stale.",
+ "spec_quote": [
+  "It takes CCRn's value (before the edge) on every edge where OCPE = 0 in CCMRn, and on every update event."
+ ],
+ "input_limits": [],
+ "effect": "When a capture stores 77 in CCR0 and the very next edge switches channel 0 to output mode with OCPE = 1, the channel keeps comparing against the old value 0 instead of 77, so CC0IF does not set when CNT counts through 77."
+}

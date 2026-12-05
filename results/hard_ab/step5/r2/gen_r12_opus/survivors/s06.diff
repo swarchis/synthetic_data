@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -331,7 +331,7 @@
+   always @(posedge clk or negedge rst_n) begin
+     if (!rst_n) begin
+       rst_req <= 1'b0;
+-      hold    <= 4'd0;
++      hold    <= 4'd1;
+     end else if (any_ev) begin
+       rst_req <= 1'b1;
+       hold    <= HOLD;

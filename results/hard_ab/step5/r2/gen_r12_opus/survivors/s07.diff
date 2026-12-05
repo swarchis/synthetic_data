@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -539,7 +539,7 @@
+   // -------------------------------------------------------------------------
+   always @(posedge PCLK or negedge PRESETn) begin
+     if (!PRESETn) begin
+-      cfg <= 5'b0_0010;
++      cfg <= 5'b00011;
+     end else if (prot_ok & sel_cfg) begin
+       cfg[3:0]      <= PWDATA[3:0];
+       cfg[CFG_LOCK] <= cfg[CFG_LOCK] | PWDATA[4];

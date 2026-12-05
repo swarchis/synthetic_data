@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -109,7 +109,6 @@
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+             sck_hist <= 1'b0;
+-            cs_hist  <= 1'b1;
+         end else begin
+             sck_hist <= sck_s;
+             cs_hist  <= cs_s;

@@ -1,0 +1,6 @@
+[2026-12-04 15:11:49] audit hard: 76 in queue, 0 screened out, 2 to audit in order; quota 14; batch 2, 1 parallel, claude-opus-5-5 effort high
+[2026-12-04 15:11:49] call 1: candidates [240, 285]
+[2026-12-04 15:12:40] call 001_240_285: ok in 0.79 min, 4991 out tokens, records ['m0240', 'm0285']
+[2026-12-04 15:12:40]   m0240: keep, KEPT
+[2026-12-04 15:12:40]   m0285: equivalent, dropped
+[2026-12-04 15:12:40] done: 2 audited, 1 kept [240]; 1 calls, 1 plan minutes (0.4 per candidate audit)

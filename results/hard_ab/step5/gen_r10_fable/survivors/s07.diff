@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -817,7 +817,6 @@
+     //--------------------------------------------------------------------------
+     always @(posedge PCLK or negedge PRESETn) begin
+         if (!PRESETn) begin
+-            st       <= S_IDLE;
+             txbit    <= 1'b1;
+             hto_t    <= 14'd0;
+             ecnt     <= 3'd0;

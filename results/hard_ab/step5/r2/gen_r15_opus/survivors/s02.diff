@@ -1,0 +1,10 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -128,7 +128,6 @@
+ 
+     always @(posedge clk or negedge rstn) begin
+         if (!rstn) begin
+-            run_q <= 6'd0;
+             level <= 1'b0;
+         end else if (restart) begin
+             // filter code changed: start counting again, level holds

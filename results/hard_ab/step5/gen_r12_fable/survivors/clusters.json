@@ -1,0 +1,89 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   42,
+   50
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s02",
+   "s06",
+   "s10"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "always",
+  "lines": [
+   127,
+   135
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s07"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   256,
+   264
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s08"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "always",
+  "lines": [
+   361,
+   369
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s03",
+   "s09"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "always",
+  "lines": [
+   494,
+   502
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c06",
+  "kind": "instance",
+  "lines": [
+   749,
+   759
+  ],
+  "first_line": "wdt_prescaler u_prescaler (",
+  "survivors": [
+   "s04"
+  ]
+ },
+ {
+  "cluster": "c07",
+  "kind": "instance",
+  "lines": [
+   857,
+   867
+  ],
+  "first_line": "wdt_intc u_intc (",
+  "survivors": [
+   "s05"
+  ]
+ }
+]

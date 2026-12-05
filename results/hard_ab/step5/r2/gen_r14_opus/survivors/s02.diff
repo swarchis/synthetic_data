@@ -1,0 +1,11 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -255,7 +255,7 @@
+             pol_q   <= wdata[6];
+             edge_q  <= wdata[9:8];
+             icpsc_q <= wdata[11:10];
+-            icf_q   <= wdata[15:12];
++            icf_q   <= wdata[16:12];
+         end
+     end
+ 

@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -646,7 +646,7 @@
+     wire cs_s;
+     wire mosi_s;
+ 
+-    spi_tgt_sync #(.RST_VAL(1'b0)) u_sync_sck (
++    spi_tgt_sync #(.RST_VAL(1'b1)) u_sync_sck (
+         .PCLK    (PCLK),
+         .PRESETn (PRESETn),
+         .d_i     (sck_i),

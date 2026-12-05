@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The edit only changes the reset assignment of the overcapture count from non-blocking to blocking; it still assigns the same constant 0 under asynchronous reset, so the count and every port value are identical in every cycle.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

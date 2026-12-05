@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -324,7 +324,6 @@
+         end else if (cs_start) begin
+             // CS assertion: latch configuration and arm state
+             act     <= 1'b1;
+-            started <= 1'b0;
+             epos    <= 6'd0;
+             rbits   <= 5'd0;
+             rxsh    <= 32'h0000_0000;

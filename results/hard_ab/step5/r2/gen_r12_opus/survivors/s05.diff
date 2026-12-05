@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -258,7 +258,7 @@
+   // ---------------------------------------------------------------------
+   always @(posedge clk or negedge rst_n) begin
+     if (!rst_n) begin
+-      cnt <= 12'hFFF;
++      cnt <= 12'hFFE;
+     end else if (start) begin
+       cnt <= rld;
+     end else if (tick) begin

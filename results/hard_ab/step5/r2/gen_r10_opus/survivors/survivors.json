@@ -1,0 +1,274 @@
+{
+ "seed": "gen_r10_opus",
+ "golden_sha256": "1606c7776f0fecfa24a2373154b0477ac1c9c40c72f300e07ec91b043b884a94",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "arith_flip",
+   "line": 285,
+   "end_line": 285,
+   "before": "assign ent_hit[g] = (tbl_cfg[g*16+7 : g*16+6] != M_OFF) &&",
+   "after": "assign ent_hit[g] = (tbl_cfg[g*16+7 : g*16-6] != M_OFF) &&",
+   "cluster": "c06",
+   "sha256": "cb54369dedf570f171deafb4f1427302b632aea796a549fa36ce6776ac212994"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "arith_flip",
+   "line": 385,
+   "end_line": 385,
+   "before": "rto_pre <= rto_pre + 13'd1;",
+   "after": "rto_pre <= rto_pre - 13'd1;",
+   "cluster": "c08",
+   "sha256": "94ec8a7d9fdd6aad74548ff12efdb25d1479d9dae9662b4feb36037ef43c730e"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "compare_flip",
+   "line": 114,
+   "end_line": 114,
+   "before": "for (j = 0; j < 4; j = j + 1) begin",
+   "after": "for (j = 0; j <= 4; j = j + 1) begin",
+   "cluster": "c02",
+   "sha256": "9741eb8c76235a0abce5817331e0eae5c7d3a7a016cb1ecc1a46cb03f22caed1"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "compare_flip",
+   "line": 255,
+   "end_line": 255,
+   "before": "wire rto_hit = (state == S_RX) && (rto_pre == bt_m1) &&",
+   "after": "wire rto_hit = (state == S_RX) && (rto_pre != bt_m1) &&",
+   "cluster": "c04",
+   "sha256": "dabd6d314b6698783dc680b51be9b5ea6372004c9cc6149dba0bb039dbc26bfb"
+  },
+  {
+   "id": "s05",
+   "what": "bug",
+   "kind": "compare_flip",
+   "line": 381,
+   "end_line": 381,
+   "before": "if (rto_pre == bt_m1) begin",
+   "after": "if (rto_pre != bt_m1) begin",
+   "cluster": "c08",
+   "sha256": "0975e88599be3304c5db6cf0ca45e98e098f4c52f536712b693c4a59f7bcc6e1"
+  },
+  {
+   "id": "s06",
+   "what": "bug",
+   "kind": "compare_flip",
+   "line": 464,
+   "end_line": 464,
+   "before": "end else if ((state == S_RX) && rto_hit) begin",
+   "after": "end else if ((state != S_RX) && rto_hit) begin",
+   "cluster": "c08",
+   "sha256": "1a953f7ebc719d4d06da8cc407f3f422e5dd2e7c4efa435f84e77b31dea661fc"
+  },
+  {
+   "id": "s07",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 45,
+   "end_line": 45,
+   "before": "sync1   <= 1'b1;",
+   "after": "sync1   <= 1'b0;",
+   "cluster": "c01",
+   "sha256": "4b169754c96ec2b316d694fcc52e075dbc7d59f625b19b63c850f33b368b09aa"
+  },
+  {
+   "id": "s08",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 250,
+   "end_line": 250,
+   "before": "wire hto_hit  = in_hdr && (hdrto != 16'd0) && (hc == hdrto - 16'd1);",
+   "after": "wire hto_hit  = in_hdr && (hdrto != 16'd0) && (hc == hdrto - 16'd0);",
+   "cluster": "c03",
+   "sha256": "d4be5ed85330d16c46dac6aee43eeb3b5ae7f0a163ed64ce6dea57d38748af6e"
+  },
+  {
+   "id": "s09",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 274,
+   "end_line": 274,
+   "before": "wire [7:0] rx_add = rx_s9[7:0] + {7'd0, rx_s9[8]};",
+   "after": "wire [7:0] rx_add = rx_s9[8:0] + {7'd0, rx_s9[8]};",
+   "cluster": "c05",
+   "sha256": "c00cddde6328aeebb6cd3469aed37e26690ef93f4bfa93083eb2bea8a4812f15"
+  },
+  {
+   "id": "s10",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 335,
+   "end_line": 335,
+   "before": "k         <= 4'd0;",
+   "after": "k         <= 4'd1;",
+   "cluster": "c08",
+   "sha256": "091903754088fd675b66822ebd1e0be14be5938c472da8bc2202666227e70853"
+  },
+  {
+   "id": "s11",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 870,
+   "end_line": 870,
+   "before": "wire [31:0] rd_d1  = tbl_d1[{mb_n, 5'b00000} +: 32];",
+   "after": "wire [31:0] rd_d1  = tbl_d1[{mb_n, 5'b00000} +: 33];",
+   "cluster": "c10",
+   "sha256": "c2a1facd317d72476869163c8640e8e8e87e2d2b183e568e8a981a8132ba898e"
+  },
+  {
+   "id": "s12",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 45,
+   "end_line": 45,
+   "before": "sync1   <= 1'b1;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "2c5c33f2a135a1e273a7d5575b65e7cd4bef369c5c0444faa2c21854c5575295"
+  },
+  {
+   "id": "s13",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 326,
+   "end_line": 326,
+   "before": "cm_be     <= 8'd0;",
+   "after": "(line deleted)",
+   "cluster": "c08",
+   "sha256": "657d0571ce60de907aabc6ab8a622d7664552b954b3b6704b389395f38ef3978"
+  },
+  {
+   "id": "s14",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 335,
+   "end_line": 335,
+   "before": "k         <= 4'd0;",
+   "after": "(line deleted)",
+   "cluster": "c08",
+   "sha256": "c6b00f4d98daa400aa63cda2aae4bc6e4b87b802495dc47add6d1e7baee75b12"
+  },
+  {
+   "id": "s15",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 343,
+   "end_line": 343,
+   "before": "rto_pre   <= 13'd0;",
+   "after": "(line deleted)",
+   "cluster": "c08",
+   "sha256": "5477f33bea3998e7a3d8c9cc2b1b3aecbb8003e5b85d5f06d66701dc2d23f55a"
+  },
+  {
+   "id": "s16",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 873,
+   "end_line": 873,
+   "before": "PRDATA = 32'd0;",
+   "after": "(line deleted)",
+   "cluster": "c11",
+   "sha256": "ccb37d691769c6b6b57c9da7ed3284b0c53e6eeedef7e3af050a4a2bc6e891f0"
+  },
+  {
+   "id": "s17",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 45,
+   "end_line": 45,
+   "before": "sync1   <= 1'b1;",
+   "after": "line_d   <= 1'b1;",
+   "cluster": "c01",
+   "sha256": "55f00df915d6679f830f96ba4a47b1fb09a1c15a682238f64d18c4545c1eb7eb"
+  },
+  {
+   "id": "s18",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 533,
+   "end_line": 533,
+   "before": "if (autoslp && (fr_pid[5:0] == 6'h3C) &&",
+   "after": "if (line_f && (fr_pid[5:0] == 6'h3C) &&",
+   "cluster": "c08",
+   "sha256": "b019fc1cd4e3126aab7fe970a7ae76e648081a29388261902895b806f12f32e5"
+  },
+  {
+   "id": "s19",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 293,
+   "end_line": 293,
+   "removed": "            8'b???????1: m_idx = 3'd0;\n",
+   "cluster": "c07",
+   "sha256": "e59ba37fdb660886b2ed8cfd6581d318e5b0dd32e57808031e92b76747fa24b5"
+  },
+  {
+   "id": "s20",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 296,
+   "end_line": 296,
+   "removed": "            8'b????1000: m_idx = 3'd3;\n",
+   "cluster": "c07",
+   "sha256": "c6c3cc0b441acfd9055a381de7af3272ac2c05a81eb5e529193e74ada9ac34ee"
+  },
+  {
+   "id": "s21",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 301,
+   "end_line": 301,
+   "removed": "            default:     m_idx = 3'd0;\n",
+   "cluster": "c07",
+   "sha256": "c8f3ac26998a5f9cc9b86b3b77481bd6aee1aed117cc6f4bc07654431c9fbb1c"
+  },
+  {
+   "id": "s22",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 619,
+   "end_line": 621,
+   "removed": "                    default: begin\n                        // S_IDLE: wait for a break\n                    end\n",
+   "cluster": "c08",
+   "sha256": "eabd3a6078ccfab6fef26fcc7a0181734393b206b23456a80beec3899b1b5be2"
+  },
+  {
+   "id": "s23",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 729,
+   "end_line": 730,
+   "removed": "                default: begin\n                end\n",
+   "cluster": "c09",
+   "sha256": "8cfe8b4b2c81fcfd8dffa3d2e163e3e99c36f166b76f653f90ba241250f606fc"
+  },
+  {
+   "id": "s24",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 879,
+   "end_line": 879,
+   "removed": "                default: PRDATA = 32'd0;\n",
+   "cluster": "c11",
+   "sha256": "61a9b36683198d5e0668a718d46179313cf7dd83d1d192e982178b2aaa78f453"
+  },
+  {
+   "id": "s25",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 895,
+   "end_line": 895,
+   "removed": "                default:   PRDATA = 32'd0;\n",
+   "cluster": "c11",
+   "sha256": "68ff12b0ca00c7252516da604de651d0480b0cda9b7bdcd3df1be54a72ba1ad1"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -520,7 +520,7 @@
+ 
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n)
+-            htmr <= 16'd0;
++            htmr <= 16'd1;
+         else if (brk_ev)
+             htmr <= 16'd0;
+         else if (in_hdr)

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The OCM field is written with a blocking assignment, so on an edge where a CCMR write and a COM event coincide the active output mode takes the newly written OCM instead of the OCM value before the edge, as the spec requires.",
+ "spec_quote": [
+  "On every edge where CCPC = 0 before the edge, and on the edge of every COM event, the active output mode takes the OCM field of CCMRn and the active output enable takes CC*n*E, both as they are before the edge."
+ ],
+ "input_limits": [],
+ "effect": "With CCPC = 1 and CCUS = 1, if a trigger COM event lands on the same edge as a CCMR0 write that changes OCM from force active to force inactive, pin 0 goes low immediately, although the spec says the COM event must keep the old force active mode, so pin 0 should stay high."
+}

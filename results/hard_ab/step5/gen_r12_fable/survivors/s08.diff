@@ -1,0 +1,10 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -255,7 +255,6 @@
+     // busy flag: an accepted write wins over a tick
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+-            busy <= 1'b0;
+         end else if (wr_accept) begin
+             busy <= 1'b1;
+         end else if (tick) begin

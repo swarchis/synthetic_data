@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The software write of CCRn became a blocking assignment, so when a CCRn write lands on the edge of an update event while OCPE = 1, the active compare value takes the newly written value instead of the CCRn value before the edge.",
+ "spec_quote": [
+  "It takes CCRn's value (before the edge) on every edge where OCPE = 0 in CCMRn, and on every update event."
+ ],
+ "input_limits": [],
+ "effect": "With compare preload on, a CCR0 write in the same cycle as a counter overflow takes effect immediately instead of at the next update event, so the PWM duty on pwm_o[0] changes one period too early."
+}

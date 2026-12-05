@@ -229,7 +229,6 @@ module spi_tgt_engine (
     // ------------------------------------------------------------------
     reg        act;       // transaction in progress
     reg        started;   // edge 1 has been seen
-    reg        arm_l;     // TXARM latched at CS assertion
     reg        cpha_l;    // CFG latched at CS assertion
     reg        cpol_l;
     reg [1:0]  wsz_l;
@@ -272,7 +271,7 @@ module spi_tgt_engine (
     // sampling positions: even positions for CPHA=0, odd for CPHA=1
     wire samp_pos = (epos[0] == cpha_l);
     wire samp     = cnt_edge & samp_pos;
-    wire drv      = cnt_edge & ~samp_pos & arm_l;
+    wire drv      = cnt_edge & ~samp_pos & doe;
     wire last_rx  = (rbits == lb_l);
 
     // word loads
@@ -302,7 +301,6 @@ module spi_tgt_engine (
         if (!PRESETn) begin
             act     <= 1'b0;
             started <= 1'b0;
-            arm_l   <= 1'b0;
             cpha_l  <= 1'b0;
             cpol_l  <= 1'b0;
             wsz_l   <= 2'd0;
@@ -335,7 +333,6 @@ module spi_tgt_engine (
             cpol_l  <= cpol_i;
             wsz_l   <= wsz_i;
             lsbf_l  <= lsbf_i;
-            arm_l   <= txarm_i;
             doe     <= txarm_i;
             if (load_start) begin
                 txsh <= new_word;

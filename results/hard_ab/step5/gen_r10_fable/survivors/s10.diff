@@ -1,0 +1,13 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -780,7 +780,9 @@
+                                 3'd4:    asm_n[39:32] = rx_byte_i;
+                                 3'd5:    asm_n[47:40] = rx_byte_i;
+                                 3'd6:    asm_n[55:48] = rx_byte_i;
+-                                default: asm_n[63:56] = rx_byte_i;
++                                default: begin
++                                  // TODO: missing logic
++                                end
+                             endcase
+                             acc_n  = csum_next;
+                             bidx_n = bidx + 4'd1;

@@ -1,0 +1,11 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -900,7 +900,7 @@
+         .forced_upd (forced_upd),
+         .presc_we   (presc_we),
+         .pscnt_we   (pscnt_we),
+-        .wdata      (PWDATA[15:0]),
++        .wdata      (PWDATA[16:0]),
+         .presc_q    (presc_q),
+         .pscnt_q    (pscnt_q),
+         .tick       (tick)

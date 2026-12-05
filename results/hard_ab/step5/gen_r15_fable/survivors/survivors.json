@@ -1,0 +1,60 @@
+{
+ "seed": "gen_r15_fable",
+ "golden_sha256": "4fe33d87b27d5c8f15abd587f57911e582234ce4bb0a1a475e1032da8e5d4441",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 171,
+   "end_line": 171,
+   "before": "flt_r  <= 1'b0;",
+   "after": "flt_r  <= 1'b1;",
+   "cluster": "c02",
+   "sha256": "f981c5dba24c4296b4c16b32aec2efd21446b61f9ad556485feb8dec637a0259"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 869,
+   "end_line": 869,
+   "before": "wire [1:0] cmode_nxt = ctrl_we ? PWDATA[2:1] : cmode_r;",
+   "after": "wire [1:0] cmode_nxt = ctrl_we ? PWDATA[3:1] : cmode_r;",
+   "cluster": "c04",
+   "sha256": "5d462ff08ae573ef47fc19992058998362d1d15e362a658b6117126de5a5a7e3"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 903,
+   "end_line": 903,
+   "before": ".wdata      (PWDATA[15:0]),",
+   "after": ".wdata      (PWDATA[16:0]),",
+   "cluster": "c05",
+   "sha256": "c2e72a9bdedd367ba81b294b19ef69a0e0129c3a57209f307f508ef0ab1b3844"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 89,
+   "end_line": 89,
+   "before": "syn_r  <= 4'b0000;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "5ef6d3706c38e5a45e0de754a9027ced820bdf08709b8f789d78fd864dce3bb7"
+  },
+  {
+   "id": "s05",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 660,
+   "end_line": 660,
+   "removed": "                3'd0:    lvl_r <= lvl_r;\n",
+   "cluster": "c03",
+   "sha256": "48e974e55a8c0d14fb5251c80a9df96c6707c9588f9ef3de2bb58653ae0999a5"
+  }
+ ]
+}

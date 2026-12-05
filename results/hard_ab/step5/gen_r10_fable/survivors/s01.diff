@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -140,7 +140,7 @@
+             bt   <= 8'd0;
+             ph   <= 8'd0;
+             bi   <= 4'd0;
+-            sh   <= 8'd0;
++            sh   <= 8'd1;
+         end else if (!arm_i) begin
+             busy <= 1'b0;
+         end else if (!busy) begin

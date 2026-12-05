@@ -1,0 +1,22 @@
+--- before/spec.md
++++ after/spec.md
+@@ -129,6 +129,7 @@
+ 
+ - After each transition, `sck_i` must be sampled at its new level on at least 4 consecutive edges, the sampling edge included. So its high time and its low time are each at least 4 PCLK cycles and its frequency is at most PCLK/8. Faster input is illegal.
+ - After each transition, `cs_n_i` must be sampled at its new level on at least 4 consecutive edges, the sampling edge included. Shorter levels are illegal.
++- Two exceptions to the two rules above make a shorter level of `sck_i` or `cs_n_i` legal. First, a reset ends the requirement: PRESETn may fall at any time after the first reset, also before the pin has been sampled at its new level on 4 edges, and everything then follows "Reset". Second, a level may be sampled on fewer than 4 edges if CTRL.EN = 0 before the event edge of the transition that starts it and before the event edge of the transition that ends it. Both transitions are then still events on their own event edges, and each changes only STAT.SEL or STAT.SCKS, because with CTRL.EN = 0 there is no transaction start and STAT.BUSY is 0. This includes a level that starts with a transition at edge R against the reset record and ends before CTRL.EN is written to 1.
+ - `mosi_i` has no timing requirement.
+ - No relation is required between transitions of different pins; two of them may have the same sampling edge. `sck_i` may toggle while `cs_n_i` is high.
+ 
+
+--- before/diff.json
++++ after/diff.json
+@@ -7,7 +7,7 @@
+     "name": "PRESETn",
+     "active": 0,
+     "cycles": 4,
+-    "random_rate": 0
++    "random_rate": 0.0004
+   },
+   "apb": {
+     "addresses": [

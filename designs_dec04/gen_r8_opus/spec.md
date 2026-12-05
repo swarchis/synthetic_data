@@ -149,7 +149,7 @@ Edges at which PRESETn was 0, and edges before PRESETn last rose, count as havin
 
 The block is either idle or in a transaction, shown by STATUS.ACTIVE (reset 0). At each edge, exactly one of the following applies, checked in this order:
 
-1. **EN = 0.** ACTIVE becomes 0, `miso_oe` and `miso_o` become 0, BITCNT becomes 0 and the edge numbering is reset (the next transaction starts with no edge seen). WCNT, TXARM and the FIFOs keep their values (APB writes, CMD and reads still work), no flag is set, and the timeout timer is cleared (see "CS-inactive timeout").
+1. **EN = 0.** ACTIVE becomes 0, `miso_oe` and `miso_o` become 0, BITCNT becomes 0 and the edge numbering is reset (the next transaction starts with no edge seen). WCNT and TXARM keep their values, and APB writes, CMD writes and reads still work as usual, so the FIFOs still change through APB (TXDATA writes push, RXDATA read transfers pop and FIFOCTL flushes empty them, as described in "FIFOs"). No transaction flag (CSSTART, CSEND, CSABT, CSTO, TXUNF, RXOVF) is set, but a TXDATA write that finds the TX FIFO level at 4 still sets ISTAT.TXOVF (see "FIFOs"). The timeout timer is cleared (see "CS-inactive timeout").
 2. **CS assertion edge:** EN = 1, CSs = 0 and CSp = 1. ACTIVE becomes 1 and a transaction starts:
    - CPHA, CPOL, WSIZE and LSBF are latched from CFG (values before the edge) for the whole transaction. All transaction rules below use the latched copy;
    - the transaction's **armed** state is latched from TXARM (value before the edge), and TXARM is updated as stated under "CMD";

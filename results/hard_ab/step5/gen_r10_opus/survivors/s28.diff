@@ -1,0 +1,13 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -298,7 +298,9 @@
+             8'b??100000: m_idx = 3'd5;
+             8'b?1000000: m_idx = 3'd6;
+             8'b10000000: m_idx = 3'd7;
+-            default:     m_idx = 3'd0;
++            default: begin
++              // TODO: missing logic
++            end
+         endcase
+     end
+ 

@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -843,7 +843,7 @@
+ 
+     // Address bits outside [11:2] are not decoded.
+     wire unused_addr;
+-    assign unused_addr = &{1'b0, PADDR[31:12], PADDR[1:0]};
++    // TODO: missing logic
+ 
+     //--------------------------------------------------------------------------
+     // Internal connections.

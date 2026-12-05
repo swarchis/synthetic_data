@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -530,7 +530,7 @@
+                                             cm_stb      <= 1'b1;
+                                             cm_be       <= be_mask;
+                                             ev[EV_RXOK] <= 1'b1;
+-                                            if (autoslp && (fr_pid[5:0] == 6'h3C) &&
++                                            if (line_f && (fr_pid[5:0] == 6'h3C) &&
+                                                 (rx_buf[7:0] == 8'h00)) begin
+                                                 state        <= S_SLEEP;
+                                                 ev[EV_SLEEP] <= 1'b1;

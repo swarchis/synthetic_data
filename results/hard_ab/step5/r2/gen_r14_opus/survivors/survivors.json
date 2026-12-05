@@ -1,0 +1,82 @@
+{
+ "seed": "gen_r14_opus",
+ "golden_sha256": "34b5482b71e38a21209d3779c079b292bfaec9f35c0d86bee6f49aaa0d4e3fc4",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 49,
+   "end_line": 49,
+   "before": "s1_q <= 1'b0;",
+   "after": "s1_q <= 1'b1;",
+   "cluster": "c01",
+   "sha256": "efffb4af2fc583b03a461bdffaae4f2fecfbb22017387b66c1eeaa0ad0fd37a4"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 258,
+   "end_line": 258,
+   "before": "icf_q   <= wdata[15:12];",
+   "after": "icf_q   <= wdata[16:12];",
+   "cluster": "c04",
+   "sha256": "a6e016645085937a719bb314540a2167eb1c81e6493abc9504c937f5046786b8"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 49,
+   "end_line": 49,
+   "before": "s1_q <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "a42b3b2232ef29465a9b41b656a267e773fda47ccff37c7a58c75d643d2d1455"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 123,
+   "end_line": 123,
+   "before": "flt_d   <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c02",
+   "sha256": "6d8a066310f825701b2794970590e13f6e539078cafbff4ae713cb1ea52deb4e"
+  },
+  {
+   "id": "s05",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 147,
+   "end_line": 147,
+   "before": "div_cnt <= 3'd0;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "0d0c858d235235c4f427069b630db9a55581f4f4717dadc3f7ea01391aa6bfce"
+  },
+  {
+   "id": "s06",
+   "what": "bug",
+   "kind": "signal_swap",
+   "line": 49,
+   "end_line": 49,
+   "before": "s1_q <= 1'b0;",
+   "after": "s2_q <= 1'b0;",
+   "cluster": "c01",
+   "sha256": "e8742f806b3e8d972cbc18cc993083557ea485057ad4aa39a39ddec52cb421ff"
+  },
+  {
+   "id": "s07",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 351,
+   "end_line": 351,
+   "removed": "                OCM_FROZEN: oref <= oref;\n",
+   "cluster": "c05",
+   "sha256": "3247dc666fb8479820eaf5895f0c3034b7e4e69b65a9a11cc7ce1dcb8b302339"
+  }
+ ]
+}

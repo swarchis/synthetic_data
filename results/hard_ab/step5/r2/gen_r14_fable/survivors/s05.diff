@@ -1,0 +1,13 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -497,7 +497,9 @@
+                 3'd5: ocref <= 1'b1;                    // force high
+                 3'd6: ocref <= below;                   // PWM mode 1
+                 3'd7: ocref <= ~below;                  // PWM mode 2
+-                default: ocref <= ocref;                // frozen
++                default: begin
++                  // TODO: missing logic
++                end
+             endcase
+         end
+     end

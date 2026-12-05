@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -912,7 +912,6 @@
+             r_txarm   <= 1'b0;
+             r_oneshot <= 1'b0;
+             r_rxdis   <= 1'b0;
+-            r_tmoen   <= 1'b0;
+             r_tmorx   <= 1'b0;
+         end else if (wr_ctrl) begin
+             r_en      <= PWDATA[0];

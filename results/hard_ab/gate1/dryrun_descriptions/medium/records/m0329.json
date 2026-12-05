@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The hardware set of the TERR flag was removed, so an encoder transition error (pin-0 and pin-1 edges in the same cycle) never sets TERR.",
+ "spec_quote": [
+  "if the cycle has both a pin-0 edge and a pin-1 edge, it has no count pulse, and TERR becomes 1 on its edge."
+ ],
+ "input_limits": [],
+ "effect": "In encoder mode, when cap_i pins 0 and 1 change together, SR bit 6 (TERR) stays 0 and no transition-error interrupt can be raised."
+}

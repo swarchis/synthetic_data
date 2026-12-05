@@ -1,0 +1,10 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -241,7 +241,6 @@
+     if (!rst_n) begin
+       pcnt <= 8'd0;
+     end else if (start) begin
+-      pcnt <= 8'd0;
+     end else if (counting) begin
+       if (pwrap)
+         pcnt <= 8'd0;

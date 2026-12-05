@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -369,7 +369,6 @@
+       // a TX flush cancels the removal of a word copied from the TX FIFO
+       // whose first sample has not happened yet
+       if (txflush) begin
+-        pop_pend <= 1'b0;
+       end
+     end
+   end

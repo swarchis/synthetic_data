@@ -1,0 +1,67 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   93,
+   125
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s04"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "assign",
+  "lines": [
+   250,
+   252
+  ],
+  "first_line": "wire [31:0] ld_msb    = (wsize == 2'd0) ? {ld_word[7:0],  24'd0} :",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   275,
+   375
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s02",
+   "s03",
+   "s05",
+   "s06",
+   "s07",
+   "s08"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "always",
+  "lines": [
+   401,
+   412
+  ],
+  "first_line": "always @* begin",
+  "survivors": [
+   "s10"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "always",
+  "lines": [
+   618,
+   659
+  ],
+  "first_line": "always @(posedge PCLK or negedge PRESETn) begin",
+  "survivors": [
+   "s09"
+  ]
+ }
+]

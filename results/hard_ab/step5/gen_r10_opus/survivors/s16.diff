@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -391,7 +391,6 @@
+             //----------------------------------------------------------
+             if (!en) begin
+                 state <= S_OFF;
+-                txbit <= 1'b1;
+             end else if (state == S_OFF) begin
+                 state <= S_IDLE;
+             end else if (state == S_SLEEP) begin

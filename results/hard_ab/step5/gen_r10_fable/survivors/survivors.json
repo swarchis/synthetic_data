@@ -1,0 +1,113 @@
+{
+ "seed": "gen_r10_fable",
+ "golden_sha256": "76cb52326c3704807fb702f49a6cb37709730876183b671f70801372635b258a",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 143,
+   "end_line": 143,
+   "before": "sh   <= 8'd0;",
+   "after": "sh   <= 8'd1;",
+   "cluster": "c01",
+   "sha256": "25668747d15d0bc35e4574098b8e1627877a247c4a47c0573a80a92784cdd434"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 512,
+   "end_line": 512,
+   "before": "assign ld_idx = (st == S_RSPACE) ? 3'd0 : (bidx[2:0] + 3'd1);",
+   "after": "assign ld_idx = (st == S_RSPACE) ? 3'd0 : (bidx[3:0] + 3'd1);",
+   "cluster": "c02",
+   "sha256": "7c2c03d8f1134f58dbd816063c908a4807b2944b475c52fca3280f0221acf295"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 781,
+   "end_line": 781,
+   "before": "3'd5:    asm_n[47:40] = rx_byte_i;",
+   "after": "3'd5:    asm_n[46:40] = rx_byte_i;",
+   "cluster": "c03",
+   "sha256": "1ee5853ca3be94f862fa844e98615ddf58b8bac817591072ea627413eb9997d3"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 824,
+   "end_line": 824,
+   "before": "mcnt     <= 11'd0;",
+   "after": "mcnt     <= 11'd1;",
+   "cluster": "c04",
+   "sha256": "4956c32313119dd995cdc2451ee89cd9cb95dcb549e62dcba01304af4e627a96"
+  },
+  {
+   "id": "s05",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 556,
+   "end_line": 556,
+   "before": "txbt_n     = txbt;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "59621316fee55f75cc8e4fc5d1c2593c1e2dd258dd51e849b5b7cee2e8527df3"
+  },
+  {
+   "id": "s06",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 585,
+   "end_line": 585,
+   "before": "txbit_n = 1'b1;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "1ee02a4292e6aedd4114cdbf5c5a3b5344d79ead37783bf54c3b6c99ac04bda4"
+  },
+  {
+   "id": "s07",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 820,
+   "end_line": 820,
+   "before": "st       <= S_IDLE;",
+   "after": "(line deleted)",
+   "cluster": "c04",
+   "sha256": "e06c2e6b9c72357c2f78bd65f5dc7b053c1c1a669d122402a56e27556fa6ca14"
+  },
+  {
+   "id": "s08",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 808,
+   "end_line": 810,
+   "removed": "                default: begin\n                    // S_IDLE: wait for a break\n                end\n",
+   "cluster": "c03",
+   "sha256": "354bbad9bcfe8e280cf6fda54702842cdbe95ee8002f6d0637854a21457dff73"
+  },
+  {
+   "id": "s09",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 782,
+   "end_line": 782,
+   "removed": "                                3'd6:    asm_n[55:48] = rx_byte_i;\n",
+   "cluster": "c03",
+   "sha256": "43f85521b5d2d9abade81a6e492fb62672a8dd241107b8cc7b6932ec8c44ee0f"
+  },
+  {
+   "id": "s10",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 783,
+   "end_line": 783,
+   "removed": "                                default: asm_n[63:56] = rx_byte_i;\n",
+   "cluster": "c03",
+   "sha256": "11fc314cc6dc887d10a537cfb1d3df694bb37abf0eddeccdd476dee5e3c8837f"
+  }
+ ]
+}

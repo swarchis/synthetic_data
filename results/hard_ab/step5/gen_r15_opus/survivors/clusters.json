@@ -1,0 +1,38 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   129,
+   144
+  ],
+  "first_line": "always @(posedge clk or negedge rstn) begin",
+  "survivors": [
+   "s02"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "always",
+  "lines": [
+   365,
+   371
+  ],
+  "first_line": "always @(posedge clk or negedge rstn) begin",
+  "survivors": [
+   "s01"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   578,
+   593
+  ],
+  "first_line": "always @(posedge clk or negedge rstn) begin",
+  "survivors": [
+   "s03"
+  ]
+ }
+]

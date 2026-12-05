@@ -1,0 +1,39 @@
+{
+ "seed": "gen_r13_fable",
+ "golden_sha256": "88e2962dc8482c19f9d6b817083fb8eaad5e7b16b8884792ceccafff6f5f68d7",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 70,
+   "end_line": 70,
+   "before": "stages <= 2'b00;",
+   "after": "stages <= 2'b01;",
+   "cluster": "c01",
+   "sha256": "00a006441a0e328c2a7ec972e0d605352ada31c1c73016e28dfd26ed187e59e6"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 1074,
+   "end_line": 1074,
+   "before": ".wdata_i  (PWDATA[5:0]),",
+   "after": ".wdata_i  (PWDATA[6:0]),",
+   "cluster": "c02",
+   "sha256": "bf6ba50c83663f6c9de2c74a5016bd52895b053ec5f57888cb7cbb1071e5701f"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 70,
+   "end_line": 70,
+   "before": "stages <= 2'b00;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "d6e8f750560762877e12d0a79acc33ab747e43131d2da1be19aa8b33676c1a5e"
+  }
+ ]
+}

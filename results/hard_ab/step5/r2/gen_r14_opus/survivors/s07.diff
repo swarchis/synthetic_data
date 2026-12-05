@@ -1,0 +1,13 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -348,7 +348,9 @@
+             oref <= 1'b0;
+         end else begin
+             case (ocm_q)
+-                OCM_FROZEN: oref <= oref;
++                OCM_FROZEN: begin
++                  // TODO: missing logic
++                end
+                 OCM_SET:    if (match) oref <= 1'b1;
+                 OCM_CLEAR:  if (match) oref <= 1'b0;
+                 OCM_TOGGLE: if (match) oref <= ~oref;

@@ -1,0 +1,38 @@
+{
+ "seed": "gen_r15_opus",
+ "golden_sha256": "f753d5968c3f494b4c889d316a097d508e60005d153cc2af5086c62516c5b61e",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 369,
+   "end_line": 369,
+   "before": "presc <= wdata[15:0];",
+   "after": "presc <= wdata[16:0];",
+   "cluster": "c02",
+   "sha256": "ba6fb6785fde562bbf4565e00ce2f51029a0aef3d12933001c9df5fda7ca6e01"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 131,
+   "end_line": 131,
+   "before": "run_q <= 6'd0;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "28e67014a327ba088e8ff34ee09d594a8f472e4a773039e08cef856c25706018"
+  },
+  {
+   "id": "s03",
+   "what": "hole",
+   "kind": "case_item",
+   "line": 583,
+   "end_line": 583,
+   "removed": "                ACT_KEEP:  ref_q <= ref_q;\n",
+   "cluster": "c03",
+   "sha256": "80601164e163226df8de53941398406e50d6e1770d7d511a096699eee4de9594"
+  }
+ ]
+}

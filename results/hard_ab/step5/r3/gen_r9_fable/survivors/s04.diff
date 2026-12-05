@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -1017,7 +1017,7 @@
+         if (!PRESETn) begin
+             ien <= 9'h000;
+         end else if (wr_ien) begin
+-            ien <= PWDATA[8:0];
++            ien <= PWDATA[9:0];
+         end
+     end
+ 

@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -287,7 +287,6 @@
+       src_pat  <= 1'b0;
+       pop_pend <= 1'b0;
+       txsh     <= 32'd0;
+-      rxsh     <= 32'd0;
+       bitcnt   <= 6'd0;
+       miso_o   <= 1'b0;
+       miso_oe  <= 1'b0;

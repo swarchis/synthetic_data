@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -242,7 +242,7 @@
+     reg [7:0]  wcnt;      // words completed in this transaction
+ 
+     // index of the last bit of a word for a WSIZE code
+-    function [4:0] last_bit;
++    function [5:0] last_bit;
+         input [1:0] wsz;
+         begin
+             case (wsz)

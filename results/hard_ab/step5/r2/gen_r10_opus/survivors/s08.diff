@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -247,7 +247,7 @@
+     wire wup_hit  = ~line_f && (wupth != 16'd0) && (low_cnt == wupth - 16'd1);
+     wire idle_cyc = awake && line_f && (idleto != 16'd0);
+     wire idle_hit = idle_cyc && (idc == ({idleto, 10'h000} - 26'd1));
+-    wire hto_hit  = in_hdr && (hdrto != 16'd0) && (hc == hdrto - 16'd1);
++    wire hto_hit  = in_hdr && (hdrto != 16'd0) && (hc == hdrto - 16'd0);
+ 
+     wire [3:0] nlast   = {1'b0, cap_len} + 4'd1;            // index of checksum byte
+     wire [3:0] nfr     = {1'b0, cap_len} + 4'd2;            // bytes in response

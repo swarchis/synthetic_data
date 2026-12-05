@@ -1,0 +1,176 @@
+{
+ "design": "designs_nov15/gen_r3_opus",
+ "bugs": "experiments/nov15/bugs/gen_r3_opus",
+ "seq": 5,
+ "undef": true,
+ "round_timeout": 300,
+ "max_rounds": 25,
+ "prep": [
+  "hierarchy -check -top {top}",
+  "proc",
+  "flatten",
+  "memory -nomap",
+  "memory_map",
+  "async2sync",
+  "opt_clean"
+ ],
+ "image": "rtl-env-eda",
+ "minutes": 0.7,
+ "results": [
+  {
+   "idx": 287,
+   "kill_runs": 1,
+   "verdict": "unproven",
+   "why": "ports unproven: IRQ, PRDATA, pwm_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2155,
+     "unproven": 128,
+     "blacklisted": 0,
+     "new_unproven": [
+      "g_ch[0].u_ch.ccr_act",
+      "g_ch[1].u_ch.ccr_act",
+      "g_ch[2].u_ch.ccr_act",
+      "g_ch[3].u_ch.ccr_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2027,
+     "unproven": 128,
+     "blacklisted": 4,
+     "new_unproven": [
+      "g_ch[0].u_ch.ccr_use",
+      "g_ch[1].u_ch.ccr_use",
+      "g_ch[2].u_ch.ccr_use",
+      "g_ch[3].u_ch.ccr_use"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2019,
+     "unproven": 8,
+     "blacklisted": 8,
+     "new_unproven": [
+      "g_ch[0].u_ch.match",
+      "g_ch[0].u_ch.pwm_lvl",
+      "g_ch[1].u_ch.match",
+      "g_ch[1].u_ch.pwm_lvl",
+      "g_ch[2].u_ch.match",
+      "g_ch[2].u_ch.pwm_lvl",
+      "g_ch[3].u_ch.match",
+      "g_ch[3].u_ch.pwm_lvl"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1999,
+     "unproven": 20,
+     "blacklisted": 16,
+     "new_unproven": [
+      "g_ch[0].u_ch.if_set",
+      "g_ch[0].u_ch.ocref",
+      "g_ch[0].u_ch.ocref_o",
+      "g_ch[1].u_ch.if_set",
+      "g_ch[1].u_ch.ocref",
+      "g_ch[1].u_ch.ocref_o",
+      "g_ch[2].u_ch.if_set",
+      "g_ch[2].u_ch.ocref",
+      "g_ch[2].u_ch.ocref_o",
+      "g_ch[3].u_ch.if_set",
+      "g_ch[3].u_ch.ocref",
+      "g_ch[3].u_ch.ocref_o",
+      "g_out[0].u_os.ocref",
+      "g_out[1].u_os.ocref",
+      "ocref"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1969,
+     "unproven": 30,
+     "blacklisted": 31,
+     "new_unproven": [
+      "ccif",
+      "g_ch[0].u_ch.ccif",
+      "g_ch[1].u_ch.ccif",
+      "g_ch[2].u_ch.ccif",
+      "g_ch[3].u_ch.ccif",
+      "g_out[0].u_os.dtc",
+      "g_out[0].u_os.dtq",
+      "g_out[0].u_os.lv",
+      "g_out[1].u_os.dtc",
+      "g_out[1].u_os.dtq",
+      "g_out[1].u_os.lv"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1945,
+     "unproven": 24,
+     "blacklisted": 42,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "g_ch[0].u_ch.of_set",
+      "g_ch[1].u_ch.of_set",
+      "g_ch[2].u_ch.of_set",
+      "g_ch[3].u_ch.of_set",
+      "g_out[0].u_os.dt_zero",
+      "g_out[0].u_os.lvl_comp",
+      "g_out[0].u_os.lvl_main",
+      "g_out[0].u_os.pwm",
+      "g_out[1].u_os.dt_zero",
+      "g_out[1].u_os.lvl_comp",
+      "g_out[1].u_os.lvl_main",
+      "g_out[1].u_os.pwm",
+      "irq_q",
+      "pwm_o"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1905,
+     "unproven": 49,
+     "blacklisted": 55,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "ccof",
+      "g_ch[0].u_ch.ccof",
+      "g_ch[0].u_ch.ocnt",
+      "g_ch[1].u_ch.ccof",
+      "g_ch[1].u_ch.ocnt",
+      "g_ch[2].u_ch.ccof",
+      "g_ch[2].u_ch.ocnt",
+      "g_ch[3].u_ch.ccof",
+      "g_ch[3].u_ch.ocnt",
+      "ocnt",
+      "pwm_o"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1893,
+     "unproven": 21,
+     "blacklisted": 65,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o"
+     ]
+    }
+   ],
+   "seconds": 43.8
+  }
+ ]
+}

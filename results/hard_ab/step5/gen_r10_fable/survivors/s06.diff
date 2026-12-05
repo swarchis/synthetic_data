@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -582,7 +582,6 @@
+         if (!en_i) begin
+             // disabled: sequencer idle, line released
+             st_n    = S_IDLE;
+-            txbit_n = 1'b1;
+         end else if (st == S_SLEEP) begin
+             // asleep: only a wake-up pulse is recognised
+             if (wake_hit_i) begin

@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -307,7 +307,7 @@
+             lsbf_l  <= 1'b0;
+             epos    <= 6'd0;
+             rbits   <= 5'd0;
+-            rxsh    <= 32'h0000_0000;
++            rxsh    <= 32'h00000001;
+             txsh    <= 32'h0000_0000;
+             dout    <= 1'b0;
+             doe     <= 1'b0;

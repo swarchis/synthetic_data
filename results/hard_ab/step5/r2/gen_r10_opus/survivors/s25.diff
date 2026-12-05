@@ -1,0 +1,13 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -892,7 +892,9 @@
+                 A_MIS:     PRDATA = {17'd0, mis};
+                 A_MBFULL:  PRDATA = {24'd0, mbfull};
+                 A_ID:      PRDATA = IP_ID;
+-                default:   PRDATA = 32'd0;
++                default: begin
++                  // TODO: missing logic
++                end
+             endcase
+         end
+     end

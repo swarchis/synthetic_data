@@ -1,0 +1,10 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -126,7 +126,6 @@
+     // ---- unlock timer --------------------------------------------------------
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+-            timer <= 6'd0;
+         end else if (k_unlock) begin
+             timer <= TIMER_LOAD;
+         end else if (!timer_zero) begin

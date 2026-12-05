@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -365,7 +365,7 @@
+     always @(*) begin
+         if (rfp) begin
+             res_now = RES_DOUBLE;
+-        end else if (above_win) begin
++        end else if (viol_early) begin
+             res_now = RES_EARLY;
+         end else begin
+             res_now = RES_ACCEPT;

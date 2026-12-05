@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -946,7 +946,7 @@
+         end else if (wr_cfg) begin
+             r_cpha   <= PWDATA[0];
+             r_cpol   <= PWDATA[1];
+-            r_wsize  <= PWDATA[3:2];
++            r_wsize  <= PWDATA[4:2];
+             r_lsbf   <= PWDATA[4];
+             r_udrrep <= PWDATA[5];
+         end

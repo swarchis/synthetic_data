@@ -1,0 +1,160 @@
+{
+ "seed": "gen_r8_opus",
+ "golden_sha256": "69317b7c63df52c2bc421f367fabcfacfd8998b62f62252c999645f6739ac07d",
+ "survivors": [
+  {
+   "id": "s01",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 246,
+   "end_line": 246,
+   "before": "function [4:0] last_bit;",
+   "after": "function [5:0] last_bit;",
+   "cluster": "c02",
+   "sha256": "66aedce9fdf1e3d44159add59f803e010ed25ed070a12a5b9c7408e0b2ec6e31"
+  },
+  {
+   "id": "s02",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 303,
+   "end_line": 303,
+   "before": "act     <= 1'b0;",
+   "after": "act     <= 1'b1;",
+   "cluster": "c03",
+   "sha256": "2165e50c34c688d013e10d961fe0b5ffe781336e7cdd8d9daa34a164646c975e"
+  },
+  {
+   "id": "s03",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 311,
+   "end_line": 311,
+   "before": "rbits   <= 5'd0;",
+   "after": "rbits   <= 5'd1;",
+   "cluster": "c03",
+   "sha256": "ea49197e526d73bc9834b0e5bdeacc6a062a89598b58a27aa2e6bb2b9518aa3f"
+  },
+  {
+   "id": "s04",
+   "what": "bug",
+   "kind": "const_change",
+   "line": 321,
+   "end_line": 321,
+   "before": "epos    <= 6'd0;",
+   "after": "epos    <= 6'd1;",
+   "cluster": "c03",
+   "sha256": "8ae72f3c6cfdb975ffee9ca01d658c4b3b7471ea49c31151d6bca4151e7ddbc9"
+  },
+  {
+   "id": "s05",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 122,
+   "end_line": 122,
+   "before": "mem0 <= 32'h0000_0000;",
+   "after": "(line deleted)",
+   "cluster": "c01",
+   "sha256": "113e6c49ee2260a922df09a275149a3e70989e8398ba746c283a2e2aa93f11f6"
+  },
+  {
+   "id": "s06",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 305,
+   "end_line": 305,
+   "before": "arm_l   <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "937187abc11cb6d1e2b0a9f754a22f0599e9da314d99ff242a6b2f299af7014c"
+  },
+  {
+   "id": "s07",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 309,
+   "end_line": 309,
+   "before": "lsbf_l  <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "1630ddbff48ef4c28c653ac0895bf8e00266a059964a07b71d895b4037ddd351"
+  },
+  {
+   "id": "s08",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 313,
+   "end_line": 313,
+   "before": "txsh    <= 32'h0000_0000;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "1680dca0ce7513b7989dd4862b2e0551f4a9cb3fc7e3a77f83db523f5c2e4c19"
+  },
+  {
+   "id": "s09",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 323,
+   "end_line": 323,
+   "before": "rxsh    <= 32'h0000_0000;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "1c79e5d0015c905b70058766befa490850454d3b26200c7f7ec5442644ca5192"
+  },
+  {
+   "id": "s10",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 329,
+   "end_line": 329,
+   "before": "started <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "7b2293432f6fac83396c18cb2a43aa4766e1e10ff856c738f579538bfa79e0d2"
+  },
+  {
+   "id": "s11",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 349,
+   "end_line": 349,
+   "before": "started <= 1'b0;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "52a69ae8955c6ae26440e254b5ec40e3a8f60acb8d6b172f3a464e3db81f840d"
+  },
+  {
+   "id": "s12",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 365,
+   "end_line": 365,
+   "before": "rxsh  <= 32'h0000_0000;",
+   "after": "(line deleted)",
+   "cluster": "c03",
+   "sha256": "a44d61829c844c2d801ca04de17fca8b6bd46b5d42deebcf693e47af6329310a"
+  },
+  {
+   "id": "s13",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 445,
+   "end_line": 445,
+   "before": "tcnt  <= 12'd0;",
+   "after": "(line deleted)",
+   "cluster": "c04",
+   "sha256": "4df0eea0483dc3231acf6988a9e27b0ec3e22990651a8d8c5f212d50dea52534"
+  },
+  {
+   "id": "s14",
+   "what": "bug",
+   "kind": "delete_stmt",
+   "line": 451,
+   "end_line": 451,
+   "before": "tcnt  <= 12'd0;",
+   "after": "(line deleted)",
+   "cluster": "c04",
+   "sha256": "7d4987d54c52c79e600de8607a7d8a14275eb700506bbac408be9621afbfd409"
+  }
+ ]
+}

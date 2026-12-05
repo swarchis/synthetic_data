@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -360,7 +360,7 @@
+     // A request made on the same edge as a tick is not served by that tick.
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+-            pend <= 1'b0;
++            pend <= 1'b1;
+         end else if (start_ok | rf_accept) begin
+             pend <= 1'b1;
+         end else if (tick) begin

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit drops the hold term of the TERR flag, so TERR is 1 only for the one cycle after a transition error and then clears by itself. The spec says every flag stays 1 until cleared.",
+ "spec_quote": [
+  "Each flag stays 1 until it is cleared."
+ ],
+ "input_limits": [],
+ "effect": "After an encoder transition error (edges on pins 0 and 1 in the same cycle), TERR in SR goes back to 0 one cycle later without any clear, so software reading SR afterwards does not see the error, and its interrupt is lost."
+}

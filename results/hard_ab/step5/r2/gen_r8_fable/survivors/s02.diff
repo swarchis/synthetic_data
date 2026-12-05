@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -474,7 +474,7 @@
+     wire [31:0] rx_next;
+     reg  [31:0] rx_aligned;
+ 
+-    assign rx_next = lsbf_r ? {mosi_s, rx_sh[31:1]} : {rx_sh[30:0], mosi_s};
++    assign rx_next = lsbf_r ? {mosi_s, rx_sh[31:1]} : {rx_sh[29:0], mosi_s};
+ 
+     always @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin

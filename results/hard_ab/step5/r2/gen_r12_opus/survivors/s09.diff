@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -582,7 +582,7 @@
+     .busy   (wvu)
+   );
+ 
+-  gen_wdt_shadow #(.W(12), .RST(EWR_RST)) u_ewr (
++  gen_wdt_shadow #(.W(13), .RST(EWR_RST)) u_ewr (
+     .clk    (PCLK),
+     .rst_n  (PRESETn),
+     .wr     (prot_ok & sel_ewr),

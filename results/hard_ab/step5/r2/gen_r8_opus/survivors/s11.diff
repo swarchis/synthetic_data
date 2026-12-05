@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -381,7 +381,7 @@
+     // ------------------------------------------------------------------
+     // outputs
+     // ------------------------------------------------------------------
+-    assign tx_pop_o   = tx_load & ~tx_empty_i;
++    assign tx_pop_o   = tx_load & ~last_rx;
+     assign tx_unf_o   = tx_load & tx_empty_i;
+     assign rx_push_o  = samp & last_rx;
+     assign rx_word_o  = rxsh | ({31'd0, mosi_s_i} << rx_idx);

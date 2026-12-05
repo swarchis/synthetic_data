@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -695,7 +695,7 @@
+     wire e_rxfe    = (e_rxlast | e_rxbyte) & rx_ferr;
+     wire e_rxstore = e_rxbyte & ~rx_ferr;
+     wire e_rxcke   = e_rxlast & ~rx_ferr & ~cks_ok;
+-    wire e_rxok    = e_rxlast & ~rx_ferr & cks_ok;
++    wire e_rxok    = e_rxlast & ~st_slp & cks_ok;
+     wire e_rxcopy  = e_rxok & ~rx_lock;
+     wire e_rxovr   = e_rxok & rx_lock;
+     wire e_gosleep = e_rxok & slpen & (cur_pid[5:0] == 6'h3C) & (wbuf[7:0] == 8'h00);

@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -437,7 +437,6 @@
+         ev_brk    = 1'b0;
+         ev_hdr    = 1'b0;
+         hdr_ent   = 3'd0;
+-        hdr_act   = 2'd0;
+         hdr_diag  = 1'b0;
+         ev_commit = 1'b0;
+         ev_txdone = 1'b0;

@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -509,7 +509,7 @@
+ 
+     // transmit byte that is loaded next: byte 0 at the end of the response
+     // space, otherwise the byte after the one that is finishing
+-    assign ld_idx = (st == S_RSPACE) ? 3'd0 : (bidx[2:0] + 3'd1);
++    assign ld_idx = (st == S_RSPACE) ? 3'd0 : (bidx[3:0] + 3'd1);
+ 
+     always @* begin
+         case (ld_idx)

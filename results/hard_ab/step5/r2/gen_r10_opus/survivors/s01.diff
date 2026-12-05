@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -282,7 +282,7 @@
+     genvar g;
+     generate
+         for (g = 0; g < 8; g = g + 1) begin : g_match
+-            assign ent_hit[g] = (tbl_cfg[g*16+7 : g*16+6] != M_OFF) &&
++            assign ent_hit[g] = (tbl_cfg[g*16+7 : g*16-6] != M_OFF) &&
+                                 (tbl_cfg[g*16+5 : g*16] == rsh[5:0]);
+         end
+     endgenerate

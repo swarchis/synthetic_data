@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -599,7 +599,7 @@
+   wire rf_try    = k_refresh & running;
+   wire rf_dbl    = rf_try & rfp;
+   wire rf_early  = rf_try & ~rfp & (cnt > winr_q);
+-  wire rf_ok     = rf_try & ~rfp & ~(cnt > winr_q);
++  wire rf_ok     = rf_try & ~sel_rlr & ~(cnt > winr_q);
+ 
+   gen_wdt_core u_core (
+     .clk     (PCLK),

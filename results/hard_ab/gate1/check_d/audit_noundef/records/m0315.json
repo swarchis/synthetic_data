@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The dead-time count of pair 0 loses its reset, so after reset it is unknown and stays so until the lead channel's output reference changes; the complementary level, which the spec defines as 1 when the delayed reference is 0 and the dead-time count is 0 (both reset values), is not 1.",
+ "spec_quote": [
+  "Each pair k has a dead-time unit with a **delayed reference** Q*k* (1 bit, reset 0) and a **dead-time count** DT*k* (8 bits, reset 0); neither is readable.",
+  "Its **complementary level** is 1 while Q*k* = 0 and DT*k* = 0, and 0 otherwise."
+ ],
+ "input_limits": [],
+ "effect": "After reset, with pair 0 in complementary mode, CC1E = 1 and MOE = 1, pwm_o[1] should be 1 (complementary level with no dead time pending) but is unknown instead."
+}

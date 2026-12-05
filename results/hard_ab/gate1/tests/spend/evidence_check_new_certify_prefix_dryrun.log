@@ -1,0 +1,17 @@
+ok   host: check refuses refusing to run model-written tests: not inside a Docker container
+ok   host: nothing written []
+ok   .env visible: check refuses refusing to run model-written tests: an API key is reachable (environment or .env)
+ok   .env visible: nothing written []
+ok   dryrun.sh: check() found, one docker label to swap 1 labels
+FAIL dryrun.sh check() mounts: no .env, run dir and ledger read-only, checks/ writable, no network {'env_visible': True, 'run_writable': True, 'ledger_writable': True, 'checks_writable': False, 'scripts_writable': False, 'network_route': False, 'work': ['.env', 'designs_nov15', 'experiments', 'results', 'scripts']}
+FAIL dryrun.sh check(): runs, writes checks/checks.jsonl, the auditor's witness is certified rc 1, rows []
+ok   dryrun.sh check(): ledger and config unchanged, nothing at the old checks.jsonl 
+ok   dryrun.sh check(): the dummy .env was in the scratch repo the whole time 
+ok   lock across containers: a second ask exits without sending ['results/t/run_lock is in use: another certify.py ask or check holds results/t/run_lock/.lock; nothing was sent']
+ok   lock free: the ask gets past it (and stops at the missing key, nothing sent) ['OPENAI_API_KEY is not set (in Docker, add: --env-file .env)']
+FAIL dryrun.sh: ask() passes --budget $BUDGET 
+FAIL dryrun.sh config check: passes only the config with the script's settings and bug list {} ['results/t/cfg_test.sh: line 7: MODELS[0]: unbound variable']
+FAIL dryrun.sh config check: names what differs (a price is part of models) []
+
+FAILED: ['dryrun.sh check() mounts: no .env, run dir and ledger read-only, checks/ writable, no network', "dryrun.sh check(): runs, writes checks/checks.jsonl, the auditor's witness is certified", 'dryrun.sh: ask() passes --budget $BUDGET', "dryrun.sh config check: passes only the config with the script's settings and bug list", 'dryrun.sh config check: names what differs (a price is part of models)']
+exit 1

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives the one-pulse stop priority over the trigger-mode start, so when a trigger event in trigger mode coincides with a last wrap in one-pulse mode CEN becomes 0 instead of 1, contrary to the CEN priority rule.",
+ "spec_quote": [
+  "CEN on each edge, in this priority: if CTRL is written, CEN takes PWDATA[0]; otherwise, if SMS = 110 and the cycle has a trigger event, CEN becomes 1 (whatever RETRIG is); otherwise, if OPM = 1 and the edge is a last wrap, CEN becomes 0; otherwise CEN holds."
+ ],
+ "input_limits": [],
+ "effect": "In trigger slave mode with one-pulse mode on, a TG write (trigger event) landing on the overflow that completes the repetition count leaves the counter stopped with CEN read back as 0, whereas the spec requires CEN = 1 and the counter to keep running."
+}

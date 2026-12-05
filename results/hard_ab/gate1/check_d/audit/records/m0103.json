@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives the one-pulse stop priority over the trigger-mode start of CEN. When a trigger event (TG write) in trigger mode falls in the cycle of a last wrap with OPM = 1, the spec says CEN becomes 1, but the mutant clears it.",
+ "spec_quote": [
+  "CEN on each edge, in this priority: if CTRL is written, CEN takes PWDATA[0]; otherwise, if SMS = 110 and the cycle has a trigger event, CEN becomes 1 (whatever RETRIG is); otherwise, if OPM = 1 and the edge is a last wrap, CEN becomes 0; otherwise CEN holds."
+ ],
+ "input_limits": [],
+ "effect": "In trigger mode with one-pulse mode on, a software trigger issued exactly at the overflow that ends the pulse should keep the counter running, but the counter stops and CTRL reads back with CEN = 0."
+}

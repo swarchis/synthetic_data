@@ -1,0 +1,13 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -1119,7 +1119,9 @@
+                 4'd5:    fset[12] = 1'b1;
+                 4'd6:    fset[13] = 1'b1;
+                 4'd7:    fset[14] = 1'b1;
+-                default: fset[15] = 1'b1;
++                default: begin
++                  // TODO: missing logic
++                end
+             endcase
+         end
+     end

@@ -1,0 +1,187 @@
+
+# 1. x handling: script, xz_literal, toy designs (Yosys and the diff test)
+ok   script without -undef: the pre-fix script, verbatim 
+ok   script with -undef: -undef on equiv_simple and equiv_induct, nowhere else 
+ok   xz_literal, x digits: 4'b1x0x (4'b1x0x (line 1))
+ok   xz_literal, z digit: 1'bz (1'bz (line 1))
+ok   xz_literal, unbased 'x: 'x ('x (line 1))
+ok   xz_literal, unbased 'Z: 'Z ('Z (line 1))
+ok   xz_literal, decimal x: 4'dx (4'dx (line 1))
+ok   xz_literal, spaces and sign: 8 'sh x0 (8 'sh x0 (line 1))
+ok   xz_literal, ? as a value: 8'h?0 (8'h?0 (line 1))
+ok   xz_literal, comments and strings skipped: None (None)
+ok   xz_literal, hex digits and names: None (None)
+ok   xz_literal, casez labels with ?: None (None)
+ok   xz_literal, casez labels with z: None (None)
+ok   xz_literal, casex labels with x and ?: None (None)
+ok   xz_literal, casez label list: None (None)
+ok   xz_literal, label after begin end and endcase: None (None)
+ok   xz_literal, x in a casez label: 4'b1x?? (4'b1x?? (line 3))
+ok   xz_literal, ? in a plain case label: 4'b1??? (4'b1??? (line 3))
+ok   xz_literal, ? value in a casez item: 2'b?0 (2'b?0 (line 4))
+ok   xz_literal, ? in a ternary in a casez item: 2'b?1 (2'b?1 (line 4))
+ok   xz_literal, ? in a concatenation in a casez item: 1'b? (1'b? (line 4))
+ok   xz_literal, ? in a nested plain case: 2'b?1 (2'b?1 (line 3))
+ok   xz_literal, ? in the case expression: 1'b? (1'b? (line 1))
+ok   xz_literal, ? in an if: 4'b1??? (4'b1??? (line 1))
+ok   xz_literal, ? in a localparam used as a label: 4'b1??? (4'b1??? (line 1))
+ok   xz_literal, macro body: 4'bxxxx (4'bxxxx (line 1))
+ok   xz_literal, inactive `ifdef branch still counts: 1'bx (1'bx (line 2))
+ok   xz_literal, unterminated comment: rest still read: 1'bx (1'bx (line 2))
+  review toy: plain proof equivalent (every match point proven); -undef proof unproven (ports unproven with -undef: y); screen unproven (x or z literal in golden: 4'bxxxx (line 10), 0 rounds); diff test on the mutant {'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 1: output y = X, expected 0x0; inputs {'sel': 1, 'a': 5}"]}, golden on itself pass
+ok   review toy: the plain proof says equivalent, the -undef proof unproven 
+ok   review toy: the diff test kills it 
+ok   review toy: the screen says unproven (x or z literal in golden: 4'bxxxx (line 10)) (x or z literal in golden: 4'bxxxx (line 10))
+ok   review toy: no Yosys run for the screen (an x literal) 
+  V1 toy3 (t == 5): plain proof unproven (ports unproven: y); -undef proof equivalent (every match point proven with -undef); screen unproven (x or z literal in golden: 4'bxxxx (line 11), 0 rounds); diff test on the mutant {'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 0: output y = 0x1, expected 0x3; inputs {'sel': 3, 'a': 11}"]}, golden on itself pass
+ok   V1 toy3 (t == 5): the plain proof says unproven, the -undef proof equivalent 
+ok   V1 toy3 (t == 5): the diff test kills it 
+ok   V1 toy3 (t == 5): the screen says unproven (x or z literal in golden: 4'bxxxx (line 11)) (x or z literal in golden: 4'bxxxx (line 11))
+ok   V1 toy3 (t == 5): no Yosys run for the screen (an x literal) 
+  V1 toy4 (t != 5): plain proof equivalent (every match point proven); -undef proof equivalent (every match point proven with -undef); screen unproven (x or z literal in golden: 4'bxxxx (line 11), 0 rounds); diff test on the mutant {'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 0: output y = 0x1, expected 0x3; inputs {'sel': 3, 'a': 11}"]}, golden on itself pass
+ok   V1 toy4 (t != 5): the plain proof says equivalent, the -undef proof equivalent 
+ok   V1 toy4 (t != 5): the diff test kills it 
+ok   V1 toy4 (t != 5): the screen says unproven (x or z literal in golden: 4'bxxxx (line 11)) (x or z literal in golden: 4'bxxxx (line 11))
+ok   V1 toy4 (t != 5): no Yosys run for the screen (an x literal) 
+  V2 if (p), p x: plain proof unproven (ports unproven: y); -undef proof equivalent (every match point proven with -undef); screen unproven (x or z literal in golden: 1'bx (line 11), 0 rounds); diff test on the mutant {'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 0: output y = 0xb, expected 0x0; inputs {'sel': 3, 'a': 11}"]}, golden on itself pass
+ok   V2 if (p), p x: the plain proof says unproven, the -undef proof equivalent 
+ok   V2 if (p), p x: the diff test kills it 
+ok   V2 if (p), p x: the screen says unproven (x or z literal in golden: 1'bx (line 11)) (x or z literal in golden: 1'bx (line 11))
+ok   V2 if (p), p x: no Yosys run for the screen (an x literal) 
+  V2 case (p), p x: plain proof equivalent (every match point proven); -undef proof equivalent (every match point proven with -undef); screen unproven (x or z literal in golden: 1'bx (line 11), 0 rounds); diff test on the mutant {'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 0: output y = 0x9, expected 0xb; inputs {'sel': 3, 'a': 11}"]}, golden on itself pass
+ok   V2 case (p), p x: the plain proof says equivalent, the -undef proof equivalent 
+ok   V2 case (p), p x: the diff test kills it 
+ok   V2 case (p), p x: the screen says unproven (x or z literal in golden: 1'bx (line 11)) (x or z literal in golden: 1'bx (line 11))
+ok   V2 case (p), p x: no Yosys run for the screen (an x literal) 
+  out-of-range select feeds if: plain proof unproven (ports unproven: y); -undef proof equivalent (every match point proven with -undef); screen unproven (ports unproven: y, 1 rounds); diff test on the mutant {'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 0: output y = 0x2, expected 0x6; inputs {'i': 6, 'a': 11}"]}, golden on itself pass
+ok   out-of-range select feeds if: the plain proof says unproven, the -undef proof equivalent 
+ok   out-of-range select feeds if: the diff test kills it 
+ok   out-of-range select feeds if: the screen says unproven (ports unproven: y) (ports unproven: y)
+  mutant outputs out-of-range select: plain proof equivalent (every match point proven); -undef proof unproven (ports unproven with -undef: y); screen unproven (ports unproven with -undef: y, 2 rounds); diff test on the mutant {'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 0: output y = X, expected 0x0; inputs {'i': 6, 'a': 11}"]}, golden on itself pass
+ok   mutant outputs out-of-range select: the plain proof says equivalent, the -undef proof unproven 
+ok   mutant outputs out-of-range select: the diff test kills it 
+ok   mutant outputs out-of-range select: the screen says unproven (ports unproven with -undef: y) (ports unproven with -undef: y)
+  identical copy: plain proof equivalent (every match point proven); -undef proof equivalent (every match point proven with -undef); screen equivalent (every match point proven, without and with -undef, 2 rounds); diff test on the mutant {'status': 'pass', 'failed': 0, 'first': []}, golden on itself pass
+ok   identical copy: the plain proof says equivalent, the -undef proof equivalent 
+ok   identical copy: the diff test passes it 
+ok   identical copy: the screen says equivalent (every match point proven, without and with -undef) (every match point proven, without and with -undef)
+  functional mutant: plain proof unproven (ports unproven: y); -undef proof unproven (ports unproven with -undef: y); screen unproven (ports unproven: y, 1 rounds); diff test on the mutant {'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 1: output y = 0x1, expected 0x0; inputs {'sel': 1, 'a': 5}"]}, golden on itself pass
+ok   functional mutant: the plain proof says unproven, the -undef proof unproven 
+ok   functional mutant: the diff test kills it 
+ok   functional mutant: the screen says unproven (ports unproven: y) (ports unproven: y)
+  casez wildcard labels vs ?: chain: plain proof equivalent (every match point proven); -undef proof equivalent (every match point proven with -undef); screen equivalent (every match point proven, without and with -undef, 2 rounds); diff test on the mutant {'status': 'pass', 'failed': 0, 'first': []}, golden on itself pass
+ok   casez wildcard labels vs ?: chain: the plain proof says equivalent, the -undef proof equivalent 
+ok   casez wildcard labels vs ?: chain: the diff test passes it 
+ok   casez wildcard labels vs ?: chain: the screen says equivalent (every match point proven, without and with -undef) (every match point proven, without and with -undef)
+ok   identical copy: one round without -undef, then one with it 
+ok   functional mutant: the plain proof fails, so the -undef proof never runs 
+report: gap: out-of-range select feeds if (!b): screen equivalent (every match point proven, without and with -undef); the diff test kills it ({'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 0: output y = 0x2, expected 0x6; inputs {'i': 6, 'a': 11}"]}). Neither proof sees this x.
+report: gap: division by zero feeds if: screen equivalent (every match point proven, without and with -undef); the diff test kills it ({'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 10: output y = 0x0, expected 0x1; inputs {'a': 13, 'd': 0}"]}). Neither proof sees this x.
+report: gap: register before its first write: screen equivalent (every match point proven, without and with -undef); the diff test kills it ({'status': 'fail', 'failed': 3, 'first': ["diff_test.Mismatch: run 1 cycle 0: output y = 0x2, expected 0x1; inputs {'en': 1, 'a': 11}"]}). Neither proof sees this x.
+
+# 2. --idx, --allow-killed, --queue-tier and kill_runs (stub screen, no Yosys)
+ok   --idx 287 refused, nothing screened (kill_runs is not 0 for m0287 (1): only kill_runs 0 candidates are screened (PREREG item 7). Nothing screened. --allow-killed screens them anyway.)
+ok   --idx 98,287 refused, nothing screened (kill_runs is not 0 for m0287 (1): only kill_runs 0 candidates are screened (PREREG item 7). Nothing screened. --allow-killed screens them anyway.)
+ok   --idx 245 refused, nothing screened (kill_runs is not 0 for m0245 (3): only kill_runs 0 candidates are screened (PREREG item 7). Nothing screened. --allow-killed screens them anyway.)
+ok   --idx 99999 refused, nothing screened (not in experiments/nov15/bugs/gen_r3_opus/candidates.json: [99999])
+ok   --idx 98,287 --allow-killed: results carry kill_runs 0 and 1; header undef true 
+ok   --allow-killed summary says the killed one is never screened out (2 screened: 2 equivalent, 0 to the audit (0.0 min); 1 with kill_runs not 0, never screened out (PREREG item 7))
+ok   --queue-tier hard: the 75 kill_runs 0 candidates only, each result with kill_runs 0 (75 results)
+ok   golden with an x literal: a note, both candidates unproven, no Yosys run (["x or z literal in golden: 4'bxxxx (line 10)", "x or z literal in golden: 4'bxxxx (line 10)"], 0 docker runs)
+
+# 3. kill-rate time limits (200 runs x 1500 cycles)
+Kill-rate time limits from bugs.killrate_cfg for 200 runs x 1500 cycles.
+PREREG item 4: int(T x (200 x 1500) / (runs_d x cycles_d) x 3), with T the diff.json timeout (30 s if none) and runs_d, cycles_d the diff.json's own runs and cycles.
+nov15: nov15_limit=True, 3 x T. A timeout is retried once at 4x the limit.
+
+design                               T (s)        runs_d      cycles_d  PREREG limit      retry 4x   nov15 limit      retry 4x
+designs_nov15/gen_r3_opus               25             6          8000           468          1872            75           300
+designs/gen_r3_opus                     25             6          8000           468          1872            75           300
+designs/gen_r1_fable                   300             8         60000           562          2248           900          3600
+designs/gen_r6_fable                   150            10         20000           675          2700           450          1800
+designs_dec04/gen_r10_fable            400             6         53300          1125          4500          1200          4800
+designs_dec04/gen_r10_opus             300             2         19322          6986         27944           900          3600
+designs_dec04/gen_r11_fable            300             6         52000           865          3460           900          3600
+designs_dec04/gen_r11_opus             300             8         40250           838          3352           900          3600
+designs_dec04/gen_r12_fable            150             6          8000          2812         11248           450          1800
+designs_dec04/gen_r12_opus             300             8          8000          4218         16872           900          3600
+designs_dec04/gen_r13_fable            300             8         12000          2812         11248           900          3600
+designs_dec04/gen_r13_opus             300             8          8000          4218         16872           900          3600
+designs_dec04/gen_r14_fable            600            10         30000          1800          7200          1800          7200
+designs_dec04/gen_r14_opus             200             8          8000          2812         11248           600          2400
+designs_dec04/gen_r15_fable            150             6          8000          2812         11248           450          1800
+designs_dec04/gen_r15_opus             200             8          8000          2812         11248           600          2400
+designs_dec04/gen_r8_fable             300             8         21000          1607          6428           900          3600
+designs_dec04/gen_r8_opus              300             8         12000          2812         11248           900          3600
+designs_dec04/gen_r9_fable             240             8         26000          1038          4152           720          2880
+designs_dec04/gen_r9_opus              300             8         12000          2812         11248           900          3600
+
+designs_nov15/gen_r3_opus: PREREG item 4: int(T x (runs x cycles) / (runs_d x cycles_d) x 3) = int(25 x (200 x 1500) / (6 x 8000) x 3) = 468 s
+designs_nov15/gen_r3_opus: nov15: max(T, int(T x 3)) = max(25, int(25 x 3)) = 75 s (run-length ratio 1)
+
+ok   gen_r3_opus: 468 s under PREREG item 4, 75 s with nov15_limit 
+ok   gen_r1_fable 562 / 900 s and gen_r6_fable 675 / 450 s (the review's numbers) 
+ok   16 designs_dec04 designs in the table (16)
+ok   nov15_limit=True gives the old killrate_cfg exactly (check (a)) 
+ok   the PREREG formula changes only the time limit 
+ok   the rule shows its numbers (PREREG item 4: int(T x (runs x cycles) / (runs_d x cycles_d) x 3) = int(25 x (200 x 1500) / (6 x 8000) x 3) = 468 s | nov15: max(T, int(T x 3)) = max(25, int(25 x 3)) = 75 s (run-length ratio 1))
+
+# 4. tier_bugs.py killrate: first candidate of nov15's gen_r3_opus, nov15's salt
+designs_nov15/gen_r3_opus: 1 candidates (S6 off), 200 runs x 1500 cycles, salt nov15-killrate, phase_offset False, limit 468 s, 1 jobs
+time limit: PREREG item 4: int(T x (runs x cycles) / (runs_d x cycles_d) x 3) = int(25 x (200 x 1500) / (6 x 8000) x 3) = 468 s
+  [1/1] drop_term        L103   fail          kills 200 (1.2 s)
+wrote /out/candidates.json in 0.0 min
+
+ok   killrate (PREREG limit): header timeout 468 s, its rule and nov15_limit False (PREREG item 4: int(T x (runs x cycles) / (runs_d x cycles_d) x 3) = int(25 x (200 x 1500) / (6 x 8000) x 3) = 468 s)
+ok   killrate (PREREG limit): candidate 0 matches nov15 (fail, kills 200, 1.2 s)
+designs_nov15/gen_r3_opus: 1 candidates (S6 off), 200 runs x 1500 cycles, salt nov15-killrate, phase_offset False, limit 75 s, 1 jobs
+time limit: nov15: max(T, int(T x 3)) = max(25, int(25 x 3)) = 75 s (run-length ratio 1)
+  [1/1] drop_term        L103   fail          kills 200 (1.2 s)
+wrote /out/candidates.json in 0.0 min
+
+ok   killrate --nov15-limit: header timeout 75 s, its rule and nov15_limit True (nov15: max(T, int(T x 3)) = max(25, int(25 x 3)) = 75 s (run-length ratio 1))
+ok   killrate --nov15-limit: candidate 0 matches nov15 (fail, kills 200, 1.2 s)
+
+# 5. real designs (Yosys -seq 5, without and then with -undef, 3 jobs)
+ok   identical copy of designs_nov15/gen_r3_opus: equivalent, without and with -undef (every match point proven, without and with -undef, proven/unproven [(2283, 0), (2283, 0)])
+ok   identical copy of designs/gen_r3_fable: unproven, an x literal, no Yosys run (x or z literal in golden: 32'hxxxxxxxx (line 1943))
+  m0240: unproven   ports unproven: PRDATA (2 rounds, 7.5 s)
+  m0098: unproven   ports unproven: IRQ, PRDATA, pwm_o (11 rounds, 109.8 s)
+  m0144: unproven   ports unproven: IRQ, PRDATA, pwm_o (11 rounds, 110.6 s)
+  m0016: unproven   ports unproven: IRQ, PRDATA, pwm_o (13 rounds, 125.5 s)
+  m0315: unproven   ports unproven: pwm_o (6 rounds, 21.9 s)
+  m0288: unproven   ports unproven: pwm_o (6 rounds, 26.0 s)
+  m0290: unproven   ports unproven: IRQ, PRDATA, pwm_o (8 rounds, 49.0 s)
+  m0103: unproven   ports unproven: IRQ, PRDATA, pwm_o (11 rounds, 109.0 s)
+8 screened: 0 equivalent, 8 to the audit (3.6 min)
+ok   soundness: nov15's 8 kept kill_runs 0 hard bugs are all unproven ([(16, 'unproven'), (98, 'unproven'), (240, 'unproven'), (144, 'unproven'), (103, 'unproven'), (315, 'unproven'), (288, 'unproven'), (290, 'unproven')])
+ok   soundness: every verdict came from Yosys (no docker or Yosys error) 
+ok   screen_kept8_undef.json: header undef true, every result kill_runs 0 
+  m0016: ports unproven: IRQ, PRDATA, pwm_o (13 rounds, 125.5 s); old screen: ports unproven: IRQ, PRDATA, pwm_o (13 rounds, 167.1 s)
+  m0098: ports unproven: IRQ, PRDATA, pwm_o (11 rounds, 109.8 s); old screen: ports unproven: IRQ, PRDATA, pwm_o (11 rounds, 134.3 s)
+  m0240: ports unproven: PRDATA (2 rounds, 7.5 s); old screen: ports unproven: PRDATA (2 rounds, 16.9 s)
+  m0144: ports unproven: IRQ, PRDATA, pwm_o (11 rounds, 110.6 s); old screen: ports unproven: IRQ, PRDATA, pwm_o (11 rounds, 240.5 s)
+  m0103: ports unproven: IRQ, PRDATA, pwm_o (11 rounds, 109.0 s); old screen: ports unproven: IRQ, PRDATA, pwm_o (11 rounds, 245.7 s)
+  m0315: ports unproven: pwm_o (6 rounds, 21.9 s); old screen: ports unproven: pwm_o (6 rounds, 24.5 s)
+  m0288: ports unproven: pwm_o (6 rounds, 26.0 s); old screen: ports unproven: pwm_o (6 rounds, 34.2 s)
+  m0290: ports unproven: IRQ, PRDATA, pwm_o (8 rounds, 49.0 s); old screen: ports unproven: IRQ, PRDATA, pwm_o (8 rounds, 82.5 s)
+ok   the plain proof gives the old screen's reasons and round counts, and the -undef proof never runs 
+  m0285: equivalent every match point proven, without and with -undef (2 rounds, 7.1 s)
+  m0336: equivalent every match point proven, without and with -undef (2 rounds, 7.1 s)
+  m0101: equivalent every match point proven, without and with -undef (2 rounds, 7.2 s)
+  m0313: equivalent every match point proven, without and with -undef (4 rounds, 19.4 s)
+  m0019: equivalent every match point proven, without and with -undef (10 rounds, 49.7 s)
+5 screened: 5 equivalent, 0 to the audit (0.9 min)
+report: 5 of 5 candidates the old screen proved equivalent stay equivalent (both proofs)
+  m0285 blocking_assign  equivalent every match point proven, without and with -undef (1 rounds without -undef, 1 with, 7.1 s); old screen: equivalent (1 rounds, 4.4 s)
+  m0101 priority_swap    equivalent every match point proven, without and with -undef (1 rounds without -undef, 1 with, 7.2 s); old screen: equivalent (1 rounds, 6.0 s)
+  m0336 width_trunc      equivalent every match point proven, without and with -undef (1 rounds without -undef, 1 with, 7.1 s); old screen: equivalent (1 rounds, 6.2 s)
+  m0313 reset_missing    equivalent every match point proven, without and with -undef (2 rounds without -undef, 2 with, 19.4 s); old screen: equivalent (2 rounds, 17.6 s)
+  m0019 reset_missing    equivalent every match point proven, without and with -undef (5 rounds without -undef, 5 with, 49.7 s); old screen: equivalent (5 rounds, 47.7 s)
+ok   the 5 old-equivalent candidates were screened (verdicts reported, not required) 
+  m0287: unproven   ports unproven: IRQ, PRDATA, pwm_o (8 rounds, 40.9 s)
+1 screened: 0 equivalent, 1 to the audit (0.7 min); 1 with kill_runs not 0, never screened out (PREREG item 7)
+ok   --allow-killed, real screen of m0287: its result carries kill_runs 1 
+report: m0287 (blocking_assign, 'ocpe  <= wdata[3];' -> 'ocpe  = wdata[3];') was killed in 1 run of 200, and the screen says unproven (ports unproven: IRQ, PRDATA, pwm_o). PREREG item 7 never screens it out.
+
+ALL OK

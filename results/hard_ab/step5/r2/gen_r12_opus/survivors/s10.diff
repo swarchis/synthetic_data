@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -629,7 +629,7 @@
+     .ev_dbl   (rf_dbl & cfg[CFG_DRST]),
+     .ev_key   (viol & cfg[CFG_KRST]),
+     .wr       (apb_wr & sel_rstsr),
+-    .wclr     (PWDATA[3:0]),
++    .wclr     (PWDATA[4:0]),
+     .wrel     (PWDATA[8]),
+     .cause    (cause),
+     .rst_req  (rst_req)

@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -195,7 +195,6 @@
+         if (!rst_n) begin
+             mem0 <= 32'd0;
+             mem1 <= 32'd0;
+-            mem2 <= 32'd0;
+             mem3 <= 32'd0;
+         end else if (do_push && !flush) begin
+             case (wptr)

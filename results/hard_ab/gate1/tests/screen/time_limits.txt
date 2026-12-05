@@ -1,0 +1,28 @@
+Kill-rate time limits from bugs.killrate_cfg for 200 runs x 1500 cycles.
+PREREG item 4: int(T x (200 x 1500) / (runs_d x cycles_d) x 3), with T the diff.json timeout (30 s if none) and runs_d, cycles_d the diff.json's own runs and cycles.
+nov15: nov15_limit=True, 3 x T. A timeout is retried once at 4x the limit.
+
+design                               T (s)        runs_d      cycles_d  PREREG limit      retry 4x   nov15 limit      retry 4x
+designs_nov15/gen_r3_opus               25             6          8000           468          1872            75           300
+designs/gen_r3_opus                     25             6          8000           468          1872            75           300
+designs/gen_r1_fable                   300             8         60000           562          2248           900          3600
+designs/gen_r6_fable                   150            10         20000           675          2700           450          1800
+designs_dec04/gen_r10_fable            400             6         53300          1125          4500          1200          4800
+designs_dec04/gen_r10_opus             300             2         19322          6986         27944           900          3600
+designs_dec04/gen_r11_fable            300             6         52000           865          3460           900          3600
+designs_dec04/gen_r11_opus             300             8         40250           838          3352           900          3600
+designs_dec04/gen_r12_fable            150             6          8000          2812         11248           450          1800
+designs_dec04/gen_r12_opus             300             8          8000          4218         16872           900          3600
+designs_dec04/gen_r13_fable            300             8         12000          2812         11248           900          3600
+designs_dec04/gen_r13_opus             300             8          8000          4218         16872           900          3600
+designs_dec04/gen_r14_fable            600            10         30000          1800          7200          1800          7200
+designs_dec04/gen_r14_opus             200             8          8000          2812         11248           600          2400
+designs_dec04/gen_r15_fable            150             6          8000          2812         11248           450          1800
+designs_dec04/gen_r15_opus             200             8          8000          2812         11248           600          2400
+designs_dec04/gen_r8_fable             300             8         21000          1607          6428           900          3600
+designs_dec04/gen_r8_opus              300             8         12000          2812         11248           900          3600
+designs_dec04/gen_r9_fable             240             8         26000          1038          4152           720          2880
+designs_dec04/gen_r9_opus              300             8         12000          2812         11248           900          3600
+
+designs_nov15/gen_r3_opus: PREREG item 4: int(T x (runs x cycles) / (runs_d x cycles_d) x 3) = int(25 x (200 x 1500) / (6 x 8000) x 3) = 468 s
+designs_nov15/gen_r3_opus: nov15: max(T, int(T x 3)) = max(25, int(25 x 3)) = 75 s (run-length ratio 1)

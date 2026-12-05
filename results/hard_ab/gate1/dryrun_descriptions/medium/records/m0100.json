@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives a reinitialization priority over a REP write on the same edge, so REP becomes RCR instead of the written value. The spec says the REP write wins.",
+ "spec_quote": [
+  "if the cycle contains a write to REP, REP takes PWDATA[7:0];",
+  "REP becomes RCR (a REP write in the same cycle wins, see \"Repetition counter\");"
+ ],
+ "input_limits": [],
+ "effect": "If software writes REP in the same cycle as a reinitialization (here a capture with counter reset on capture), the written value is lost: REP reads back as the RCR value instead of the value just written."
+}

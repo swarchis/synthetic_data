@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -42,7 +42,7 @@
+ 
+     always @(posedge PCLK or negedge PRESETn) begin
+         if (!PRESETn) begin
+-            sync1   <= 1'b1;
++            sync1   <= 1'b0;
+             sync2   <= 1'b1;
+             line_f  <= 1'b1;
+             line_d  <= 1'b1;

@@ -1,0 +1,10 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -631,7 +631,6 @@
+                         err_code = E_HTO;
+                         err_byte = 4'hF;
+                         n_phase  = PH_IDLE;
+-                        n_hton   = 1'b0;
+                         n_rxact  = 1'b0;
+                     end else if (hton) begin
+                         n_htmr = htmr - 20'd1;

@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -718,7 +718,7 @@
+                 end
+                 A_HDRCFG: begin
+                     brkth <= PWDATA[15:0];
+-                    hdrto <= PWDATA[31:16];
++                    hdrto <= PWDATA[32:16];
+                 end
+                 A_WUPCFG: begin
+                     wupth  <= PWDATA[15:0];

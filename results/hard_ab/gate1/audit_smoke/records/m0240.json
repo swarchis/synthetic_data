@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit removes the saturation check on the overcapture count, so after 15 overcaptures the next one wraps the count to 0 instead of holding it at 15, which the spec forbids.",
+ "spec_quote": [
+  "On each edge: if the edge has a clear of CC*n*OF (an SR write with PWDATA[n + 9] = 1, or an SR read while RCLR = 1, see \"Status flags\"), OCNT*n* becomes 1 if the edge also has an overcapture on channel n, and 0 otherwise; otherwise, if the edge has an overcapture on channel n, OCNT*n* increments by 1, except that it stays 15 once it is 15; otherwise it holds."
+ ],
+ "input_limits": [],
+ "effect": "With channel 0 in capture mode and repeated software captures (EGR CC0G) without clearing the flags, OCNT0 read at 0x54 counts 1 to 15 and then drops to 0 on the 16th overcapture (and counts up again) instead of staying at 15."
+}

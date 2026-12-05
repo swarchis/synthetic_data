@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -784,7 +784,7 @@
+                 3'd2:    byte_of = d[23:16];
+                 3'd3:    byte_of = d[31:24];
+                 3'd4:    byte_of = d[39:32];
+-                3'd5:    byte_of = d[47:40];
++                3'd4:    byte_of = d[47:40];
+                 3'd6:    byte_of = d[55:48];
+                 default: byte_of = d[63:56];
+             endcase

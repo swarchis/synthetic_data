@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The capture event counter loses its reset, but on the first edge after reset CCS = 0 (reset value) forces it to 0, and it cannot affect any capture before that because input events need CCS = 1; no port can differ.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

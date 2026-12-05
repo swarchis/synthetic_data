@@ -1,0 +1,292 @@
+{
+ "design": "designs_nov15/gen_r3_opus",
+ "bugs": "experiments/nov15/bugs/gen_r3_opus",
+ "seq": 5,
+ "undef": true,
+ "round_timeout": 300,
+ "max_rounds": 25,
+ "prep": [
+  "hierarchy -check -top {top}",
+  "proc",
+  "flatten",
+  "memory -nomap",
+  "memory_map",
+  "async2sync",
+  "opt_clean"
+ ],
+ "image": "rtl-env-eda",
+ "minutes": 1.0,
+ "results": [
+  {
+   "idx": 285,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2283,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 2283,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 8.1
+  },
+  {
+   "idx": 101,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2283,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 2283,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 8.1
+  },
+  {
+   "idx": 336,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2283,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 2283,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 8.2
+  },
+  {
+   "idx": 313,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2279,
+     "unproven": 4,
+     "blacklisted": 0,
+     "new_unproven": [
+      "g_out[0].u_os.cce_act",
+      "g_out[1].u_os.cce_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2279,
+     "unproven": 0,
+     "blacklisted": 2,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 2279,
+     "unproven": 4,
+     "blacklisted": 0,
+     "new_unproven": [
+      "g_out[0].u_os.cce_act",
+      "g_out[1].u_os.cce_act"
+     ]
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 2279,
+     "unproven": 0,
+     "blacklisted": 2,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 20.2
+  },
+  {
+   "idx": 19,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2279,
+     "unproven": 4,
+     "blacklisted": 0,
+     "new_unproven": [
+      "g_pin[0].u_flt.filt_d",
+      "g_pin[1].u_flt.filt_d",
+      "g_pin[2].u_flt.filt_d",
+      "g_pin[3].u_flt.filt_d"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2261,
+     "unproven": 18,
+     "blacklisted": 4,
+     "new_unproven": [
+      "g_ch[0].u_ch.own_fall",
+      "g_ch[0].u_ch.pair_fall",
+      "g_ch[1].u_ch.own_fall",
+      "g_ch[1].u_ch.pair_fall",
+      "g_ch[2].u_ch.own_fall",
+      "g_ch[2].u_ch.pair_fall",
+      "g_ch[3].u_ch.own_fall",
+      "g_ch[3].u_ch.pair_fall",
+      "g_pin[0].u_flt.fall",
+      "g_pin[1].u_flt.fall",
+      "g_pin[2].u_flt.fall",
+      "g_pin[3].u_flt.fall",
+      "pin_fall",
+      "u_slv.a_fall",
+      "u_slv.b_fall"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2255,
+     "unproven": 6,
+     "blacklisted": 19,
+     "new_unproven": [
+      "g_ch[0].u_ch.sel_fall",
+      "g_ch[1].u_ch.sel_fall",
+      "g_ch[2].u_ch.sel_fall",
+      "g_ch[3].u_ch.sel_fall",
+      "u_slv.a_edge",
+      "u_slv.b_edge"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2254,
+     "unproven": 1,
+     "blacklisted": 25,
+     "new_unproven": [
+      "u_slv.both"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2254,
+     "unproven": 0,
+     "blacklisted": 26,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 2279,
+     "unproven": 4,
+     "blacklisted": 0,
+     "new_unproven": [
+      "g_pin[0].u_flt.filt_d",
+      "g_pin[1].u_flt.filt_d",
+      "g_pin[2].u_flt.filt_d",
+      "g_pin[3].u_flt.filt_d"
+     ]
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 2261,
+     "unproven": 18,
+     "blacklisted": 4,
+     "new_unproven": [
+      "g_ch[0].u_ch.own_fall",
+      "g_ch[0].u_ch.pair_fall",
+      "g_ch[1].u_ch.own_fall",
+      "g_ch[1].u_ch.pair_fall",
+      "g_ch[2].u_ch.own_fall",
+      "g_ch[2].u_ch.pair_fall",
+      "g_ch[3].u_ch.own_fall",
+      "g_ch[3].u_ch.pair_fall",
+      "g_pin[0].u_flt.fall",
+      "g_pin[1].u_flt.fall",
+      "g_pin[2].u_flt.fall",
+      "g_pin[3].u_flt.fall",
+      "pin_fall",
+      "u_slv.a_fall",
+      "u_slv.b_fall"
+     ]
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 2255,
+     "unproven": 6,
+     "blacklisted": 19,
+     "new_unproven": [
+      "g_ch[0].u_ch.sel_fall",
+      "g_ch[1].u_ch.sel_fall",
+      "g_ch[2].u_ch.sel_fall",
+      "g_ch[3].u_ch.sel_fall",
+      "u_slv.a_edge",
+      "u_slv.b_edge"
+     ]
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 2254,
+     "unproven": 1,
+     "blacklisted": 25,
+     "new_unproven": [
+      "u_slv.both"
+     ]
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 2254,
+     "unproven": 0,
+     "blacklisted": 26,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 51.0
+  }
+ ]
+}

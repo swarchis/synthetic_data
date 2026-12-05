@@ -1,0 +1,1378 @@
+{
+ "design": "designs_nov15/gen_r3_opus",
+ "bugs": "experiments/nov15/bugs/gen_r3_opus",
+ "seq": 5,
+ "undef": true,
+ "round_timeout": 300,
+ "max_rounds": 25,
+ "prep": [
+  "hierarchy -check -top {top}",
+  "proc",
+  "flatten",
+  "memory -nomap",
+  "memory_map",
+  "async2sync",
+  "opt_clean"
+ ],
+ "image": "rtl-env-eda",
+ "minutes": 4.7,
+ "results": [
+  {
+   "idx": 16,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: IRQ, PRDATA, pwm_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2279,
+     "unproven": 4,
+     "blacklisted": 0,
+     "new_unproven": [
+      "g_pin[0].u_flt.sync1",
+      "g_pin[1].u_flt.sync1",
+      "g_pin[2].u_flt.sync1",
+      "g_pin[3].u_flt.sync1"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2275,
+     "unproven": 4,
+     "blacklisted": 4,
+     "new_unproven": [
+      "g_pin[0].u_flt.sync2",
+      "g_pin[1].u_flt.sync2",
+      "g_pin[2].u_flt.sync2",
+      "g_pin[3].u_flt.sync2"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2251,
+     "unproven": 24,
+     "blacklisted": 8,
+     "new_unproven": [
+      "g_pin[0].u_flt.fcnt",
+      "g_pin[0].u_flt.filt",
+      "g_pin[0].u_flt.lvl",
+      "g_pin[1].u_flt.fcnt",
+      "g_pin[1].u_flt.filt",
+      "g_pin[1].u_flt.lvl",
+      "g_pin[2].u_flt.fcnt",
+      "g_pin[2].u_flt.filt",
+      "g_pin[2].u_flt.lvl",
+      "g_pin[3].u_flt.fcnt",
+      "g_pin[3].u_flt.filt",
+      "g_pin[3].u_flt.lvl",
+      "pin_lvl",
+      "u_brk.lvl",
+      "u_slv.lvl"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2199,
+     "unproven": 40,
+     "blacklisted": 23,
+     "new_unproven": [
+      "g_ch[0].u_ch.own_fall",
+      "g_ch[0].u_ch.own_rise",
+      "g_ch[0].u_ch.pair_fall",
+      "g_ch[0].u_ch.pair_rise",
+      "g_ch[1].u_ch.own_fall",
+      "g_ch[1].u_ch.own_rise",
+      "g_ch[1].u_ch.pair_fall",
+      "g_ch[1].u_ch.pair_rise",
+      "g_ch[2].u_ch.own_fall",
+      "g_ch[2].u_ch.own_rise",
+      "g_ch[2].u_ch.pair_fall",
+      "g_ch[2].u_ch.pair_rise",
+      "g_ch[3].u_ch.own_fall",
+      "g_ch[3].u_ch.own_rise",
+      "g_ch[3].u_ch.pair_fall",
+      "g_ch[3].u_ch.pair_rise",
+      "g_pin[0].u_flt.fall",
+      "g_pin[0].u_flt.rise",
+      "g_pin[1].u_flt.fall",
+      "g_pin[1].u_flt.rise"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2178,
+     "unproven": 21,
+     "blacklisted": 57,
+     "new_unproven": [
+      "ckp",
+      "enc_down",
+      "g_ch[0].u_ch.sel_fall",
+      "g_ch[0].u_ch.sel_rise",
+      "g_ch[1].u_ch.sel_fall",
+      "g_ch[1].u_ch.sel_rise",
+      "g_ch[2].u_ch.sel_fall",
+      "g_ch[2].u_ch.sel_rise",
+      "g_ch[3].u_ch.sel_fall",
+      "g_ch[3].u_ch.sel_rise",
+      "g_pin[2].u_flt.filt_d",
+      "g_pin[3].u_flt.filt_d",
+      "u_brk.brk",
+      "u_slv.a_edge",
+      "u_slv.b_edge",
+      "u_slv.ckp",
+      "u_slv.enc_down",
+      "u_slv.trl_fall",
+      "u_slv.trl_rise",
+      "u_tb.ckp"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2129,
+     "unproven": 49,
+     "blacklisted": 78,
+     "new_unproven": [
+      "bdtr",
+      "bif",
+      "clrl",
+      "g_ch[0].u_ch.clrl",
+      "g_ch[0].u_ch.edge_ok",
+      "g_ch[1].u_ch.clrl",
+      "g_ch[1].u_ch.edge_ok",
+      "g_ch[2].u_ch.clrl",
+      "g_ch[2].u_ch.edge_ok",
+      "g_ch[3].u_ch.clrl",
+      "g_ch[3].u_ch.edge_ok",
+      "g_out[0].u_os.moe",
+      "g_out[1].u_os.moe",
+      "g_pin[0].u_flt.filt_d",
+      "g_pin[1].u_flt.filt_d",
+      "moe",
+      "tif_set",
+      "trg_evt",
+      "u_brk.bdtr",
+      "u_brk.bif"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1997,
+     "unproven": 94,
+     "blacklisted": 112,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "com",
+      "dir",
+      "enc_pulse",
+      "g_ch[0].u_ch.com",
+      "g_ch[0].u_ch.dir",
+      "g_ch[0].u_ch.ocref",
+      "g_ch[0].u_ch.ocref_o",
+      "g_ch[0].u_ch.pin_evt",
+      "g_ch[1].u_ch.com",
+      "g_ch[1].u_ch.dir",
+      "g_ch[1].u_ch.ocref",
+      "g_ch[1].u_ch.ocref_o",
+      "g_ch[1].u_ch.pin_evt",
+      "g_ch[2].u_ch.com",
+      "g_ch[2].u_ch.dir",
+      "g_ch[2].u_ch.ocref",
+      "g_ch[2].u_ch.ocref_o",
+      "g_ch[2].u_ch.pin_evt"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1728,
+     "unproven": 276,
+     "blacklisted": 161,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "cen",
+      "cnt",
+      "comif",
+      "g_ch[0].u_ch.cnt",
+      "g_ch[0].u_ch.dir_ok",
+      "g_ch[0].u_ch.ecnt",
+      "g_ch[0].u_ch.moved",
+      "g_ch[0].u_ch.ocm_act",
+      "g_ch[0].u_ch.pin_cap",
+      "g_ch[0].u_ch.pwm_lvl",
+      "g_ch[1].u_ch.cnt",
+      "g_ch[1].u_ch.dir_ok",
+      "g_ch[1].u_ch.ecnt",
+      "g_ch[1].u_ch.moved",
+      "g_ch[1].u_ch.ocm_act",
+      "g_ch[1].u_ch.pin_cap",
+      "g_ch[1].u_ch.pwm_lvl",
+      "g_ch[2].u_ch.cnt"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1377,
+     "unproven": 360,
+     "blacklisted": 208,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "ch_ccr",
+      "g_ch[0].u_ch.capture",
+      "g_ch[0].u_ch.ccr",
+      "g_ch[0].u_ch.if_set",
+      "g_ch[0].u_ch.match",
+      "g_ch[0].u_ch.ocm_use",
+      "g_ch[0].u_ch.uev",
+      "g_ch[1].u_ch.capture",
+      "g_ch[1].u_ch.ccr",
+      "g_ch[1].u_ch.if_set",
+      "g_ch[1].u_ch.match",
+      "g_ch[1].u_ch.ocm_use",
+      "g_ch[1].u_ch.uev",
+      "g_ch[2].u_ch.capture",
+      "g_ch[2].u_ch.ccr",
+      "g_ch[2].u_ch.if_set",
+      "g_ch[2].u_ch.match",
+      "g_ch[2].u_ch.ocm_use"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1046,
+     "unproven": 368,
+     "blacklisted": 256,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "cap_rst",
+      "ccif",
+      "g_ch[0].u_ch.cap_rst",
+      "g_ch[0].u_ch.ccif",
+      "g_ch[0].u_ch.ccr_act",
+      "g_ch[0].u_ch.ccr_use",
+      "g_ch[0].u_ch.of_set",
+      "g_ch[1].u_ch.cap_rst",
+      "g_ch[1].u_ch.ccif",
+      "g_ch[1].u_ch.ccr_act",
+      "g_ch[1].u_ch.ccr_use",
+      "g_ch[1].u_ch.of_set",
+      "g_ch[2].u_ch.cap_rst",
+      "g_ch[2].u_ch.ccif",
+      "g_ch[2].u_ch.ccr_act",
+      "g_ch[2].u_ch.ccr_use",
+      "g_ch[2].u_ch.of_set",
+      "g_ch[3].u_ch.cap_rst"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 973,
+     "unproven": 110,
+     "blacklisted": 285,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "ccof",
+      "g_ch[0].u_ch.ccof",
+      "g_ch[0].u_ch.ocnt",
+      "g_ch[1].u_ch.ccof",
+      "g_ch[1].u_ch.ocnt",
+      "g_ch[2].u_ch.ccof",
+      "g_ch[2].u_ch.ocnt",
+      "g_ch[3].u_ch.ccof",
+      "g_ch[3].u_ch.ocnt",
+      "ocnt",
+      "pwm_o",
+      "u_tb.arr_act",
+      "u_tb.cap_reset"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 941,
+     "unproven": 69,
+     "blacklisted": 297,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o",
+      "u_tb.arr_use"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 941,
+     "unproven": 37,
+     "blacklisted": 298,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o"
+     ]
+    }
+   ],
+   "seconds": 118.3
+  },
+  {
+   "idx": 98,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: IRQ, PRDATA, pwm_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2267,
+     "unproven": 16,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_tb.psc_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2266,
+     "unproven": 1,
+     "blacklisted": 1,
+     "new_unproven": [
+      "u_tb.tick"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2249,
+     "unproven": 17,
+     "blacklisted": 2,
+     "new_unproven": [
+      "u_tb.psc_cnt",
+      "u_tb.step"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2215,
+     "unproven": 34,
+     "blacklisted": 4,
+     "new_unproven": [
+      "u_tb.cnt_nx",
+      "u_tb.ovf",
+      "u_tb.unf"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2015,
+     "unproven": 200,
+     "blacklisted": 7,
+     "new_unproven": [
+      "cnt",
+      "g_ch[0].u_ch.cnt",
+      "g_ch[0].u_ch.moved",
+      "g_ch[1].u_ch.cnt",
+      "g_ch[1].u_ch.moved",
+      "g_ch[2].u_ch.cnt",
+      "g_ch[2].u_ch.moved",
+      "g_ch[3].u_ch.cnt",
+      "g_ch[3].u_ch.moved",
+      "moved",
+      "u_tb.cnt",
+      "u_tb.dir_nx",
+      "u_tb.moved",
+      "u_tb.wrap"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1692,
+     "unproven": 323,
+     "blacklisted": 21,
+     "new_unproven": [
+      "PRDATA",
+      "ch_ccr",
+      "dir",
+      "g_ch[0].u_ch.ccr",
+      "g_ch[0].u_ch.dir",
+      "g_ch[0].u_ch.match",
+      "g_ch[0].u_ch.pwm_lvl",
+      "g_ch[1].u_ch.ccr",
+      "g_ch[1].u_ch.dir",
+      "g_ch[1].u_ch.match",
+      "g_ch[1].u_ch.pwm_lvl",
+      "g_ch[2].u_ch.ccr",
+      "g_ch[2].u_ch.dir",
+      "g_ch[2].u_ch.match",
+      "g_ch[2].u_ch.pwm_lvl",
+      "g_ch[3].u_ch.ccr",
+      "g_ch[3].u_ch.dir",
+      "g_ch[3].u_ch.match",
+      "g_ch[3].u_ch.pwm_lvl",
+      "rep"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1397,
+     "unproven": 327,
+     "blacklisted": 47,
+     "new_unproven": [
+      "PRDATA",
+      "cen",
+      "g_ch[0].u_ch.ccr_act",
+      "g_ch[0].u_ch.ccr_use",
+      "g_ch[0].u_ch.dir_ok",
+      "g_ch[0].u_ch.if_set",
+      "g_ch[0].u_ch.ocref",
+      "g_ch[0].u_ch.ocref_o",
+      "g_ch[0].u_ch.uev",
+      "g_ch[1].u_ch.ccr_act",
+      "g_ch[1].u_ch.ccr_use",
+      "g_ch[1].u_ch.dir_ok",
+      "g_ch[1].u_ch.if_set",
+      "g_ch[1].u_ch.ocref",
+      "g_ch[1].u_ch.ocref_o",
+      "g_ch[1].u_ch.uev",
+      "g_ch[2].u_ch.ccr_act",
+      "g_ch[2].u_ch.ccr_use",
+      "g_ch[2].u_ch.dir_ok",
+      "g_ch[2].u_ch.if_set"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1320,
+     "unproven": 109,
+     "blacklisted": 89,
+     "new_unproven": [
+      "PRDATA",
+      "bdtr",
+      "ccif",
+      "clrl",
+      "g_ch[0].u_ch.ccif",
+      "g_ch[0].u_ch.clrl",
+      "g_ch[1].u_ch.ccif",
+      "g_ch[1].u_ch.clrl",
+      "g_ch[2].u_ch.ccif",
+      "g_ch[2].u_ch.clrl",
+      "g_ch[3].u_ch.ccif",
+      "g_ch[3].u_ch.clrl",
+      "g_out[0].u_os.dtc",
+      "g_out[0].u_os.dtq",
+      "g_out[0].u_os.lv",
+      "g_out[0].u_os.moe",
+      "g_out[1].u_os.dtc",
+      "g_out[1].u_os.dtq",
+      "g_out[1].u_os.lv",
+      "g_out[1].u_os.moe"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1230,
+     "unproven": 84,
+     "blacklisted": 116,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "g_ch[0].u_ch.of_set",
+      "g_ch[1].u_ch.of_set",
+      "g_ch[2].u_ch.of_set",
+      "g_ch[3].u_ch.of_set",
+      "g_out[0].u_os.dt_zero",
+      "g_out[0].u_os.lvl_comp",
+      "g_out[0].u_os.lvl_main",
+      "g_out[0].u_os.pwm",
+      "g_out[1].u_os.dt_zero",
+      "g_out[1].u_os.lvl_comp",
+      "g_out[1].u_os.lvl_main",
+      "g_out[1].u_os.pwm",
+      "irq_q",
+      "pwm_o",
+      "u_tb.arr_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1158,
+     "unproven": 109,
+     "blacklisted": 130,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "ccof",
+      "g_ch[0].u_ch.ccof",
+      "g_ch[0].u_ch.ocnt",
+      "g_ch[1].u_ch.ccof",
+      "g_ch[1].u_ch.ocnt",
+      "g_ch[2].u_ch.ccof",
+      "g_ch[2].u_ch.ocnt",
+      "g_ch[3].u_ch.ccof",
+      "g_ch[3].u_ch.ocnt",
+      "ocnt",
+      "pwm_o",
+      "u_tb.arr_use"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1158,
+     "unproven": 37,
+     "blacklisted": 141,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o"
+     ]
+    }
+   ],
+   "seconds": 103.7
+  },
+  {
+   "idx": 240,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: PRDATA",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2251,
+     "unproven": 32,
+     "blacklisted": 0,
+     "new_unproven": [
+      "g_ch[0].u_ch.ocnt",
+      "g_ch[1].u_ch.ocnt",
+      "g_ch[2].u_ch.ocnt",
+      "g_ch[3].u_ch.ocnt",
+      "ocnt"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2235,
+     "unproven": 16,
+     "blacklisted": 5,
+     "new_unproven": [
+      "PRDATA"
+     ]
+    }
+   ],
+   "seconds": 7.8
+  },
+  {
+   "idx": 144,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: IRQ, PRDATA, pwm_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2282,
+     "unproven": 1,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_tb.psc_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2266,
+     "unproven": 1,
+     "blacklisted": 1,
+     "new_unproven": [
+      "u_tb.tick"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2249,
+     "unproven": 17,
+     "blacklisted": 2,
+     "new_unproven": [
+      "u_tb.psc_cnt",
+      "u_tb.step"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2215,
+     "unproven": 34,
+     "blacklisted": 4,
+     "new_unproven": [
+      "u_tb.cnt_nx",
+      "u_tb.ovf",
+      "u_tb.unf"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2015,
+     "unproven": 200,
+     "blacklisted": 7,
+     "new_unproven": [
+      "cnt",
+      "g_ch[0].u_ch.cnt",
+      "g_ch[0].u_ch.moved",
+      "g_ch[1].u_ch.cnt",
+      "g_ch[1].u_ch.moved",
+      "g_ch[2].u_ch.cnt",
+      "g_ch[2].u_ch.moved",
+      "g_ch[3].u_ch.cnt",
+      "g_ch[3].u_ch.moved",
+      "moved",
+      "u_tb.cnt",
+      "u_tb.dir_nx",
+      "u_tb.moved",
+      "u_tb.wrap"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1692,
+     "unproven": 323,
+     "blacklisted": 21,
+     "new_unproven": [
+      "PRDATA",
+      "ch_ccr",
+      "dir",
+      "g_ch[0].u_ch.ccr",
+      "g_ch[0].u_ch.dir",
+      "g_ch[0].u_ch.match",
+      "g_ch[0].u_ch.pwm_lvl",
+      "g_ch[1].u_ch.ccr",
+      "g_ch[1].u_ch.dir",
+      "g_ch[1].u_ch.match",
+      "g_ch[1].u_ch.pwm_lvl",
+      "g_ch[2].u_ch.ccr",
+      "g_ch[2].u_ch.dir",
+      "g_ch[2].u_ch.match",
+      "g_ch[2].u_ch.pwm_lvl",
+      "g_ch[3].u_ch.ccr",
+      "g_ch[3].u_ch.dir",
+      "g_ch[3].u_ch.match",
+      "g_ch[3].u_ch.pwm_lvl",
+      "rep"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1397,
+     "unproven": 327,
+     "blacklisted": 47,
+     "new_unproven": [
+      "PRDATA",
+      "cen",
+      "g_ch[0].u_ch.ccr_act",
+      "g_ch[0].u_ch.ccr_use",
+      "g_ch[0].u_ch.dir_ok",
+      "g_ch[0].u_ch.if_set",
+      "g_ch[0].u_ch.ocref",
+      "g_ch[0].u_ch.ocref_o",
+      "g_ch[0].u_ch.uev",
+      "g_ch[1].u_ch.ccr_act",
+      "g_ch[1].u_ch.ccr_use",
+      "g_ch[1].u_ch.dir_ok",
+      "g_ch[1].u_ch.if_set",
+      "g_ch[1].u_ch.ocref",
+      "g_ch[1].u_ch.ocref_o",
+      "g_ch[1].u_ch.uev",
+      "g_ch[2].u_ch.ccr_act",
+      "g_ch[2].u_ch.ccr_use",
+      "g_ch[2].u_ch.dir_ok",
+      "g_ch[2].u_ch.if_set"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1320,
+     "unproven": 109,
+     "blacklisted": 89,
+     "new_unproven": [
+      "PRDATA",
+      "bdtr",
+      "ccif",
+      "clrl",
+      "g_ch[0].u_ch.ccif",
+      "g_ch[0].u_ch.clrl",
+      "g_ch[1].u_ch.ccif",
+      "g_ch[1].u_ch.clrl",
+      "g_ch[2].u_ch.ccif",
+      "g_ch[2].u_ch.clrl",
+      "g_ch[3].u_ch.ccif",
+      "g_ch[3].u_ch.clrl",
+      "g_out[0].u_os.dtc",
+      "g_out[0].u_os.dtq",
+      "g_out[0].u_os.lv",
+      "g_out[0].u_os.moe",
+      "g_out[1].u_os.dtc",
+      "g_out[1].u_os.dtq",
+      "g_out[1].u_os.lv",
+      "g_out[1].u_os.moe"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1230,
+     "unproven": 84,
+     "blacklisted": 116,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "g_ch[0].u_ch.of_set",
+      "g_ch[1].u_ch.of_set",
+      "g_ch[2].u_ch.of_set",
+      "g_ch[3].u_ch.of_set",
+      "g_out[0].u_os.dt_zero",
+      "g_out[0].u_os.lvl_comp",
+      "g_out[0].u_os.lvl_main",
+      "g_out[0].u_os.pwm",
+      "g_out[1].u_os.dt_zero",
+      "g_out[1].u_os.lvl_comp",
+      "g_out[1].u_os.lvl_main",
+      "g_out[1].u_os.pwm",
+      "irq_q",
+      "pwm_o",
+      "u_tb.arr_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1158,
+     "unproven": 109,
+     "blacklisted": 130,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "ccof",
+      "g_ch[0].u_ch.ccof",
+      "g_ch[0].u_ch.ocnt",
+      "g_ch[1].u_ch.ccof",
+      "g_ch[1].u_ch.ocnt",
+      "g_ch[2].u_ch.ccof",
+      "g_ch[2].u_ch.ocnt",
+      "g_ch[3].u_ch.ccof",
+      "g_ch[3].u_ch.ocnt",
+      "ocnt",
+      "pwm_o",
+      "u_tb.arr_use"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1158,
+     "unproven": 37,
+     "blacklisted": 141,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o"
+     ]
+    }
+   ],
+   "seconds": 103.1
+  },
+  {
+   "idx": 103,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: IRQ, PRDATA, pwm_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2281,
+     "unproven": 2,
+     "blacklisted": 0,
+     "new_unproven": [
+      "cen",
+      "u_tb.cen"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2261,
+     "unproven": 20,
+     "blacklisted": 2,
+     "new_unproven": [
+      "PRDATA",
+      "u_tb.lk",
+      "u_tb.psc_cnt",
+      "u_tb.psc_now",
+      "u_tb.tick"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2243,
+     "unproven": 19,
+     "blacklisted": 6,
+     "new_unproven": [
+      "PRDATA",
+      "u_tb.dir_nx",
+      "u_tb.psc_act",
+      "u_tb.step"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2209,
+     "unproven": 35,
+     "blacklisted": 9,
+     "new_unproven": [
+      "PRDATA",
+      "u_tb.cnt_nx",
+      "u_tb.ovf",
+      "u_tb.unf"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2004,
+     "unproven": 206,
+     "blacklisted": 12,
+     "new_unproven": [
+      "PRDATA",
+      "cnt",
+      "dir",
+      "g_ch[0].u_ch.cnt",
+      "g_ch[0].u_ch.dir",
+      "g_ch[0].u_ch.moved",
+      "g_ch[1].u_ch.cnt",
+      "g_ch[1].u_ch.dir",
+      "g_ch[1].u_ch.moved",
+      "g_ch[2].u_ch.cnt",
+      "g_ch[2].u_ch.dir",
+      "g_ch[2].u_ch.moved",
+      "g_ch[3].u_ch.cnt",
+      "g_ch[3].u_ch.dir",
+      "g_ch[3].u_ch.moved",
+      "moved",
+      "u_tb.cnt",
+      "u_tb.dir",
+      "u_tb.moved",
+      "u_tb.wrap"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1683,
+     "unproven": 322,
+     "blacklisted": 31,
+     "new_unproven": [
+      "PRDATA",
+      "ch_ccr",
+      "g_ch[0].u_ch.ccr",
+      "g_ch[0].u_ch.dir_ok",
+      "g_ch[0].u_ch.match",
+      "g_ch[0].u_ch.pwm_lvl",
+      "g_ch[1].u_ch.ccr",
+      "g_ch[1].u_ch.dir_ok",
+      "g_ch[1].u_ch.match",
+      "g_ch[1].u_ch.pwm_lvl",
+      "g_ch[2].u_ch.ccr",
+      "g_ch[2].u_ch.dir_ok",
+      "g_ch[2].u_ch.match",
+      "g_ch[2].u_ch.pwm_lvl",
+      "g_ch[3].u_ch.ccr",
+      "g_ch[3].u_ch.dir_ok",
+      "g_ch[3].u_ch.match",
+      "g_ch[3].u_ch.pwm_lvl",
+      "rep",
+      "u_tb.ge_top"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1395,
+     "unproven": 320,
+     "blacklisted": 56,
+     "new_unproven": [
+      "PRDATA",
+      "g_ch[0].u_ch.ccr_act",
+      "g_ch[0].u_ch.ccr_use",
+      "g_ch[0].u_ch.if_set",
+      "g_ch[0].u_ch.ocref",
+      "g_ch[0].u_ch.ocref_o",
+      "g_ch[0].u_ch.uev",
+      "g_ch[1].u_ch.ccr_act",
+      "g_ch[1].u_ch.ccr_use",
+      "g_ch[1].u_ch.if_set",
+      "g_ch[1].u_ch.ocref",
+      "g_ch[1].u_ch.ocref_o",
+      "g_ch[1].u_ch.uev",
+      "g_ch[2].u_ch.ccr_act",
+      "g_ch[2].u_ch.ccr_use",
+      "g_ch[2].u_ch.if_set",
+      "g_ch[2].u_ch.ocref",
+      "g_ch[2].u_ch.ocref_o",
+      "g_ch[2].u_ch.uev",
+      "g_ch[3].u_ch.ccr_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1320,
+     "unproven": 107,
+     "blacklisted": 91,
+     "new_unproven": [
+      "PRDATA",
+      "bdtr",
+      "ccif",
+      "clrl",
+      "g_ch[0].u_ch.ccif",
+      "g_ch[0].u_ch.clrl",
+      "g_ch[1].u_ch.ccif",
+      "g_ch[1].u_ch.clrl",
+      "g_ch[2].u_ch.ccif",
+      "g_ch[2].u_ch.clrl",
+      "g_ch[3].u_ch.ccif",
+      "g_ch[3].u_ch.clrl",
+      "g_out[0].u_os.dtc",
+      "g_out[0].u_os.dtq",
+      "g_out[0].u_os.lv",
+      "g_out[0].u_os.moe",
+      "g_out[1].u_os.dtc",
+      "g_out[1].u_os.dtq",
+      "g_out[1].u_os.lv",
+      "g_out[1].u_os.moe"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1230,
+     "unproven": 84,
+     "blacklisted": 116,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "g_ch[0].u_ch.of_set",
+      "g_ch[1].u_ch.of_set",
+      "g_ch[2].u_ch.of_set",
+      "g_ch[3].u_ch.of_set",
+      "g_out[0].u_os.dt_zero",
+      "g_out[0].u_os.lvl_comp",
+      "g_out[0].u_os.lvl_main",
+      "g_out[0].u_os.pwm",
+      "g_out[1].u_os.dt_zero",
+      "g_out[1].u_os.lvl_comp",
+      "g_out[1].u_os.lvl_main",
+      "g_out[1].u_os.pwm",
+      "irq_q",
+      "pwm_o",
+      "u_tb.arr_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1158,
+     "unproven": 109,
+     "blacklisted": 130,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "ccof",
+      "g_ch[0].u_ch.ccof",
+      "g_ch[0].u_ch.ocnt",
+      "g_ch[1].u_ch.ccof",
+      "g_ch[1].u_ch.ocnt",
+      "g_ch[2].u_ch.ccof",
+      "g_ch[2].u_ch.ocnt",
+      "g_ch[3].u_ch.ccof",
+      "g_ch[3].u_ch.ocnt",
+      "ocnt",
+      "pwm_o",
+      "u_tb.arr_use"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1158,
+     "unproven": 37,
+     "blacklisted": 141,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o"
+     ]
+    }
+   ],
+   "seconds": 114.0
+  },
+  {
+   "idx": 315,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: pwm_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2267,
+     "unproven": 16,
+     "blacklisted": 0,
+     "new_unproven": [
+      "g_out[0].u_os.dtc",
+      "g_out[1].u_os.dtc"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2265,
+     "unproven": 2,
+     "blacklisted": 2,
+     "new_unproven": [
+      "g_out[0].u_os.dt_zero",
+      "g_out[1].u_os.dt_zero"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2261,
+     "unproven": 4,
+     "blacklisted": 4,
+     "new_unproven": [
+      "g_out[0].u_os.lvl_comp",
+      "g_out[0].u_os.lvl_main",
+      "g_out[1].u_os.lvl_comp",
+      "g_out[1].u_os.lvl_main"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2257,
+     "unproven": 4,
+     "blacklisted": 8,
+     "new_unproven": [
+      "g_out[0].u_os.lv",
+      "g_out[1].u_os.lv"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2249,
+     "unproven": 8,
+     "blacklisted": 10,
+     "new_unproven": [
+      "g_out[0].u_os.pwm",
+      "g_out[1].u_os.pwm",
+      "pwm_o"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2249,
+     "unproven": 4,
+     "blacklisted": 12,
+     "new_unproven": [
+      "pwm_o"
+     ]
+    }
+   ],
+   "seconds": 20.1
+  },
+  {
+   "idx": 288,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: pwm_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2271,
+     "unproven": 12,
+     "blacklisted": 0,
+     "new_unproven": [
+      "g_ch[0].u_ch.ocm_act",
+      "g_ch[1].u_ch.ocm_act",
+      "g_ch[2].u_ch.ocm_act",
+      "g_ch[3].u_ch.ocm_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2259,
+     "unproven": 12,
+     "blacklisted": 4,
+     "new_unproven": [
+      "g_ch[0].u_ch.ocm_use",
+      "g_ch[1].u_ch.ocm_use",
+      "g_ch[2].u_ch.ocm_use",
+      "g_ch[3].u_ch.ocm_use"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2243,
+     "unproven": 16,
+     "blacklisted": 8,
+     "new_unproven": [
+      "g_ch[0].u_ch.ocref",
+      "g_ch[0].u_ch.ocref_o",
+      "g_ch[1].u_ch.ocref",
+      "g_ch[1].u_ch.ocref_o",
+      "g_ch[2].u_ch.ocref",
+      "g_ch[2].u_ch.ocref_o",
+      "g_ch[3].u_ch.ocref",
+      "g_ch[3].u_ch.ocref_o",
+      "g_out[0].u_os.ocref",
+      "g_out[1].u_os.ocref",
+      "ocref"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2221,
+     "unproven": 22,
+     "blacklisted": 19,
+     "new_unproven": [
+      "g_out[0].u_os.dtc",
+      "g_out[0].u_os.dtq",
+      "g_out[0].u_os.lv",
+      "g_out[1].u_os.dtc",
+      "g_out[1].u_os.dtq",
+      "g_out[1].u_os.lv"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2207,
+     "unproven": 14,
+     "blacklisted": 25,
+     "new_unproven": [
+      "g_out[0].u_os.dt_zero",
+      "g_out[0].u_os.lvl_comp",
+      "g_out[0].u_os.lvl_main",
+      "g_out[0].u_os.pwm",
+      "g_out[1].u_os.dt_zero",
+      "g_out[1].u_os.lvl_comp",
+      "g_out[1].u_os.lvl_main",
+      "g_out[1].u_os.pwm",
+      "pwm_o"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2207,
+     "unproven": 4,
+     "blacklisted": 33,
+     "new_unproven": [
+      "pwm_o"
+     ]
+    }
+   ],
+   "seconds": 24.5
+  },
+  {
+   "idx": 290,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: IRQ, PRDATA, pwm_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2155,
+     "unproven": 128,
+     "blacklisted": 0,
+     "new_unproven": [
+      "g_ch[0].u_ch.ccr_act",
+      "g_ch[1].u_ch.ccr_act",
+      "g_ch[2].u_ch.ccr_act",
+      "g_ch[3].u_ch.ccr_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2027,
+     "unproven": 128,
+     "blacklisted": 4,
+     "new_unproven": [
+      "g_ch[0].u_ch.ccr_use",
+      "g_ch[1].u_ch.ccr_use",
+      "g_ch[2].u_ch.ccr_use",
+      "g_ch[3].u_ch.ccr_use"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 2019,
+     "unproven": 8,
+     "blacklisted": 8,
+     "new_unproven": [
+      "g_ch[0].u_ch.match",
+      "g_ch[0].u_ch.pwm_lvl",
+      "g_ch[1].u_ch.match",
+      "g_ch[1].u_ch.pwm_lvl",
+      "g_ch[2].u_ch.match",
+      "g_ch[2].u_ch.pwm_lvl",
+      "g_ch[3].u_ch.match",
+      "g_ch[3].u_ch.pwm_lvl"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1999,
+     "unproven": 20,
+     "blacklisted": 16,
+     "new_unproven": [
+      "g_ch[0].u_ch.if_set",
+      "g_ch[0].u_ch.ocref",
+      "g_ch[0].u_ch.ocref_o",
+      "g_ch[1].u_ch.if_set",
+      "g_ch[1].u_ch.ocref",
+      "g_ch[1].u_ch.ocref_o",
+      "g_ch[2].u_ch.if_set",
+      "g_ch[2].u_ch.ocref",
+      "g_ch[2].u_ch.ocref_o",
+      "g_ch[3].u_ch.if_set",
+      "g_ch[3].u_ch.ocref",
+      "g_ch[3].u_ch.ocref_o",
+      "g_out[0].u_os.ocref",
+      "g_out[1].u_os.ocref",
+      "ocref"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1969,
+     "unproven": 30,
+     "blacklisted": 31,
+     "new_unproven": [
+      "ccif",
+      "g_ch[0].u_ch.ccif",
+      "g_ch[1].u_ch.ccif",
+      "g_ch[2].u_ch.ccif",
+      "g_ch[3].u_ch.ccif",
+      "g_out[0].u_os.dtc",
+      "g_out[0].u_os.dtq",
+      "g_out[0].u_os.lv",
+      "g_out[1].u_os.dtc",
+      "g_out[1].u_os.dtq",
+      "g_out[1].u_os.lv"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1945,
+     "unproven": 24,
+     "blacklisted": 42,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "g_ch[0].u_ch.of_set",
+      "g_ch[1].u_ch.of_set",
+      "g_ch[2].u_ch.of_set",
+      "g_ch[3].u_ch.of_set",
+      "g_out[0].u_os.dt_zero",
+      "g_out[0].u_os.lvl_comp",
+      "g_out[0].u_os.lvl_main",
+      "g_out[0].u_os.pwm",
+      "g_out[1].u_os.dt_zero",
+      "g_out[1].u_os.lvl_comp",
+      "g_out[1].u_os.lvl_main",
+      "g_out[1].u_os.pwm",
+      "irq_q",
+      "pwm_o"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1905,
+     "unproven": 49,
+     "blacklisted": 55,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "ccof",
+      "g_ch[0].u_ch.ccof",
+      "g_ch[0].u_ch.ocnt",
+      "g_ch[1].u_ch.ccof",
+      "g_ch[1].u_ch.ocnt",
+      "g_ch[2].u_ch.ccof",
+      "g_ch[2].u_ch.ocnt",
+      "g_ch[3].u_ch.ccof",
+      "g_ch[3].u_ch.ocnt",
+      "ocnt",
+      "pwm_o"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1893,
+     "unproven": 21,
+     "blacklisted": 65,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o"
+     ]
+    }
+   ],
+   "seconds": 45.2
+  }
+ ]
+}

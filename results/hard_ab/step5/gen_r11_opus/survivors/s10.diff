@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -392,7 +392,7 @@
+         end else if (btmr != 16'd0) begin
+             r_btmr = btmr - 16'd1;
+         end else begin
+-            if (bidx == 4'd0) begin
++            if (n1 == 4'd0) begin
+                 if (flv) begin
+                     r_rxact = 1'b0;            // false start
+                 end else begin

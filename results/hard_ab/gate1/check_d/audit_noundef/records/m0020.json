@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The filter count loses its reset, but the first edge after reset is always a sample edge (CKD = 0) with the synchronized input and filtered level both 0, so the count is set to 0 before it can ever be used; no port can differ.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

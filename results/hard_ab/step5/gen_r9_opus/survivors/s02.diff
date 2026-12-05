@@ -1,0 +1,11 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -283,7 +283,7 @@
+       started  <= 1'b0;
+       wopen    <= 1'b0;
+       wn       <= 2'd0;
+-      wl       <= 1'b0;
++      wl       <= 1'b1;
+       src_pat  <= 1'b0;
+       pop_pend <= 1'b0;
+       txsh     <= 32'd0;

@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives the update event priority over an immediate prescaler load, so when a PSC write with PSCIM = 1 and CEN = 0 lands on an update-event edge the active prescaler takes the old PSC register value. The spec says the immediate load wins.",
+ "spec_quote": [
+  "If the same edge is an update event, the immediate load wins: the active prescaler value becomes PWDATA[15:0], not the PSC register's previous value.",
+  "the active prescaler value takes the PSC register's value (an immediate prescaler load on the same edge wins, see \"Prescaler and counter ticks\");"
+ ],
+ "input_limits": [],
+ "effect": "After a PSC write made while the counter is stopped with immediate load enabled, in the same cycle as a reset-mode trigger, the counter later runs at the rate of the previous PSC value instead of the newly written one."
+}

@@ -1,0 +1,111 @@
+host sha256 (2026-12-05 02:08:53 PST):
+740a4c48a70d130772fe98aeb91ef22fae830404792376796f4cc734ffa602b7  experiments/hard_ab/gate1_report.py
+f0892f5cefeba5ff49822b6e3ec8dbc9f4120cd791a060a40306bfdc41e1bf22  experiments/hard_ab/test_reports.py
+9b6c0cc31515a3f065f96dbe18c4ba052f5a696784532c6abc2fe6f4dba22212  experiments/hard_ab/make_dryrun_bugs.py
+ca121f7aa54a217dd6b3ba6c0b5874a2d85c0451edd4c2718e5964cea7c19c9f  experiments/hard_ab/freeze.py
+c3a97e48407cfb66f30d3f85b24a5bf0a6f21a4c34fdc9783c1f435874df4b11  experiments/hard_ab/bugs.py
+878ffbf9d65414e234beb8cb7a3113980cbd59361b90b02c850bc88e6e8ff6a3  experiments/hard_ab/dryrun_estimate.py
+f6905a9a89e0d62c3fdc5b7b3e29eb7723c92908df04db34ed360cd46dc2d4d7  experiments/hard_ab/certify.py
+606fbf4693506e922766465eda2602c5d0c80dda6cc6dca97290b9b75f112148  experiments/hard_ab/dryrun.sh
+container sha256 and run:
+740a4c48a70d130772fe98aeb91ef22fae830404792376796f4cc734ffa602b7  experiments/hard_ab/gate1_report.py
+f0892f5cefeba5ff49822b6e3ec8dbc9f4120cd791a060a40306bfdc41e1bf22  experiments/hard_ab/test_reports.py
+9b6c0cc31515a3f065f96dbe18c4ba052f5a696784532c6abc2fe6f4dba22212  experiments/hard_ab/make_dryrun_bugs.py
+ca121f7aa54a217dd6b3ba6c0b5874a2d85c0451edd4c2718e5964cea7c19c9f  experiments/hard_ab/freeze.py
+c3a97e48407cfb66f30d3f85b24a5bf0a6f21a4c34fdc9783c1f435874df4b11  experiments/hard_ab/bugs.py
+878ffbf9d65414e234beb8cb7a3113980cbd59361b90b02c850bc88e6e8ff6a3  experiments/hard_ab/dryrun_estimate.py
+f6905a9a89e0d62c3fdc5b7b3e29eb7723c92908df04db34ed360cd46dc2d4d7  experiments/hard_ab/certify.py
+606fbf4693506e922766465eda2602c5d0c80dda6cc6dca97290b9b75f112148  experiments/hard_ab/dryrun.sh
+code under test: /work/experiments/hard_ab
+ok   (a) PASS, the rule named, this run's retries and nov15's own among the same candidates - (a) **PASS**: 2 of 2 candidates have the same operator, status, kill_runs and killing runs as nov15; 2 of 2 the same tier. Salt `nov15-killrate`, 200 runs x 1500 cycles, time limit 75 s (nov15's rule), 2 jobs: 0.5 min (12 s mean, 13 s max per candidate), 0 timeout retries. nov15's own run retried 1 of these 2 after a timeout, so the match is on final values; this run did not exercise the retry p
+ok   (a) both sides without a kill rate: the same tier, PASS - (a) **PASS**: 2 of 2 candidates have the same operator, status, kill_runs and killing runs as nov15; 2 of 2 the same tier. Salt `nov15-killrate`, 200 runs x 1500 cycles, time limit 75 s (nov15's rule), 2 jobs: 0.5 min (12 s mean, 13 s max per candidate), 0 timeout retries. nov15's own run retried 0 of these 2 after a timeout.
+ok   (a) a kill rate on one side only: FAIL, no crash - (a) **FAIL**: 1 of 2 candidates have the same operator, status, kill_runs and killing runs as nov15; 1 of 2 the same tier. Salt `nov15-killrate`, 200 runs x 1500 cycles, time limit 75 s (nov15's rule), 2 jobs: 0.5 min (12 s mean, 13 s max per candidate), 0 timeout retries. nov15's own run retried 0 of these 2 after a timeout.
+ok   (c) tight budget from test_spend_guard.py, requests sent, bill and worst case from the log **PASS**: 2 checks ok, 0 failed (`results/hard_ab/gate1/check_c/test_spend_guard.log`). Tight budget $0.10 (test_spend_guard.py) with greedy billing: stopped after 2 of 8 requests, server bill $0.0736 (all 8 at their worst case: $0.3).
+ok   (c) no tight-budget lines: said 
+ok   (c) a failing log: 2 ok, 1 failed (the closing FAILED line is not a check) **FAIL**: 2 checks ok, 1 failed (`results/hard_ab/gate1/check_c/test_spend_guar
+ok   (c) a passing log: 1 ok, 0 failed 
+ok   (d) no summary.json: '(d) audit: not run' - (d) audit: not run
+ok   (d) no screen files: screen and soundness 'not run' 
+ok   (d) state.json only: still 'not run', marked started 
+ok   (d) old format: says so - (d) audit: **summary.json has the old format** (minutes_per_candidate_audit, no valid_audits), so valid audits, pendin
+ok   (d) old format: its audited count and minutes per candidate not printed - (d) audit: **summary.json has the old format** (minutes_per_candidate_audit, no valid_audits), so valid audits, pending candidates and minutes per valid audit are not shown (its audited count includes candidates with no valid audit, and its minutes per candidate divide by call slots). 4 calls (1 failed), 33.2 plan minutes. Verdicts: keep 1, equivalent 10.
+ok   (d) old format: kept compared with nov15 
+ok   (d) new format: minutes per valid audit, and per call slot apart - (d) audit: 12 candidates done: 11 with a valid audit, 1 with none after 3 tries; 0 pending; selection complete. 4 calls (1 failed), 33.2 plan minutes: **3.02 min per valid audit** (2.21 per call slot). Verdicts: keep 1, equivalent 10, null 1.
+ok   (d) new format: done, valid audits, no valid audit, pending, selection 
+ok   (d) new format, fewer kept than the quota: the shortfall said 
+ok   (d) new format, the quota met: selected list 
+ok   (d) new format: nov15's lost bug explained 
+ok   (d) new format, selection not complete: said, no selected list 
+ok   (d) new format, nothing to divide by and a stop reason: n/a, the reason shown 
+ok   (d) screen.json alone: reported, what ran counted from the rounds, no comparison 
+ok   (d) screen: an x-literal stop and an -undef failure counted - (d) screen: 4 kill_runs 0 hard candidates screened in 1.5 min (-seq 5; x/z-literal rule stopped 1; plain proof on 3 (2 passed), then -undef proof on those 2 (1 passed); 12 s mean, 14 s max each): **1 proven equivalent** (width_trunc 1), 3 to the audit (x or z literal in mutant 1, ports unproven (-undef) 1, ports unproven 1).
+ok   (d) screen vs screen_noundef.json: 2 changed, idx [2, 4] - Against the earlier screen in `screen_noundef.json` (4 candidates, plain proof only, without -undef): **2 changed verdict** (equivalent to unproven 2): idx [2, 4].
+ok   (d) soundness: the count of bugs comes from the file, and no -undef proof ran on them 
+ok   time limits: no designs_dec04, said 
+ok   time limits: higher, equal and lower counted with bugs.killrate_limit; the hang cost from the largest - Kill-rate time limits on the 4 designs_dec04 designs with a diff.json (200 runs x 1500 cycles, PREREG item 4's formula against nov15's 3 x T; table in `results/hard_ab/gate1/tests/screen/time_limits.txt`): higher on 2 (up to 6.2x: d_hi 468 s against 75 s), equal on 1 (d_eq), lower on 1 (d_lo 838 against 900). A mutant that times out, and times out again on the retry at 4x, holds one job slot for
+ok   time limits: a design folder (meta.json) with no diff.json is named, a folder that is no design is not - Kill-rate time limits on the 4 designs_dec04 designs with a diff.json (200 runs x 1500 cycles, PREREG item 4's formula against nov15's 3 x T; table in `results/hard_ab/gate1/tests/screen/time_limits.txt`): higher on 2 (up to 6.2x: d_hi 468 s against 75 s), equal on 1 (d_eq), lower on 1 (d_lo 838 against 900). A mutant that times out, and times out again on the retry at 4x, holds one job slot for
+ok   time limits: none higher: no 'up to' ratio - Kill-rate time limits on the 2 designs_dec04 designs with a diff.json (200 runs x 1500 cycles, PREREG item 4's formula against nov15's 3 x T; table in `results/hard_ab/gate1/tests/screen/time_limits.txt`): higher on 0, equal on 1 (d_eq), lower on 1 (d_lo 838 against 900). A mutant that times out, and times out again on the retry at 4x, holds one job slot for 5x the limit: up to 2.5 h (d_eq, 1800
+ok   dry-run bug list: witnesses counted, the bug list log's first line quoted 
+ok   dry-run estimate: from the json, after the bug list, the likely cost and the no-failure condition said screen: not run | - (d) audit: not run | - Kill-rate time limits: no designs_dec04 design with a diff.json. | - Verilator: not tested | - Certifier dry-run bug list (`results/hard_ab/gate1/certify_dryrun_bugs.json`): 5 bugs (hard 3, medium 2), 3 with operators S6 keeps (hard 2, medium 1); 5 with a working auditor witness. `certify_dryrun_bugs.log`: "5 of 5 bugs have a new auditor description that 
+ok   dry-run estimate: the budget that sends all is rounded up to the cent, with the play's conditions screen: not run | - (d) audit: not run | - Kill-rate time limits: no designs_dec04 design with a diff.json. | - Verilator: not tested | - Certifier dry-run bug list (`results/hard_ab/gate1/certify_dryrun_bugs.json`): 5 bugs (hard 3, medium 2), 3 with operators S6 keeps (hard 2, medium 1); 5 with a working auditor witness. `certify_dryrun_bugs.log`: "5 of 5 bugs have a new auditor description that 
+ok   dry-run estimate: the margins line (tokens, one failed request, all at worst case) screen: not run | - (d) audit: not run | - Kill-rate time limits: no designs_dec04 design with a diff.json. | - Verilator: not tested | - Certifier dry-run bug list (`results/hard_ab/gate1/certify_dryrun_bugs.json`): 5 bugs (hard 3, medium 2), 3 with operators S6 keeps (hard 2, medium 1); 5 with a working auditor witness. `certify_dryrun_bugs.log`: "5 of 5 bugs have a new auditor description that 
+ok   dry-run estimate: measured answer lengths for scale, when the json has them 3 bugs $0.90, S6-dropped 2 bugs $0.60), worst case $4.00. Of the $3.00 budget, $1.50 is left for attempt 2 after a likely attempt 1 with no failed request; a request is sent only if its worst case fits (luna $0.030; terra $0.290). | - order A, if every attempt-1 answer fails (every request at its likely cost, none failing): sent 15 of 20 (s6_kept a1 6/6, s6_kept a2 1/6); a budget of $3.21 sends al
+ok   dry-run estimate: an input changed since: stale, the file named opped 2 bugs $0.60), worst case $4.00. Of the $3.00 budget, $1.50 is left for attempt 2 after a likely attempt 1 with no failed request; a request is sent only if its worst case fits (luna $0.030; terra $0.290). **The estimate is stale: changed since it was made: experiments/hard_ab/certify.py. Rerun dryrun_estimate.py.** | - order A, if every attempt-1 answer fails (every request at its likely co
+ok   dry-run estimate: other bugs in the list: stale 0 (S6-kept 3 bugs $0.90, S6-dropped 2 bugs $0.60), worst case $4.00. Of the $3.00 budget, $1.50 is left for attempt 2 after a likely attempt 1 with no failed request; a request is sent only if its worst case fits (luna $0.030; terra $0.290). **The estimate is stale: it was made from other bugs. Rerun dryrun_estimate.py.** | - order A, if every attempt-1 answer fails (every request at its likely co
+ok   dry-run estimate: no record of its inputs: stale 0.90, S6-dropped 2 bugs $0.60), worst case $4.00. Of the $3.00 budget, $1.50 is left for attempt 2 after a likely attempt 1 with no failed request; a request is sent only if its worst case fits (luna $0.030; terra $0.290). **The estimate is stale: it has no record of the files it was made from. Rerun dryrun_estimate.py.** | - order A, if every attempt-1 answer fails (every request at its likely co
+ok   dry run: no bug list, not run 
+ok   dry run: bug list counted from the file 
+ok   dry run: no report.json, 'dry run: not run' 
+ok   dry run: spent of budget 
+ok   dry run: per model certified/total, requests, cost per request and tokens screen: not run | - (d) audit: not run | - Kill-rate time limits: no designs_dec04 design with a diff.json. | - Verilator: not tested | - Certifier dry-run bug list (`results/hard_ab/gate1/certify_dryrun_bugs.json`): 5 bugs (hard 3, medium 2), 3 with operators S6 keeps (hard 2, medium 1); 5 with a working auditor witness. | - Certifier dry run (`results/hard_ab/gate1/certify_dryrun/report.json`): 
+ok   dry run: no mismatch line when the report's bugs are the list's 
+ok   dry run: no ledger rows: nothing incomplete 
+ok   dry run: an answered witness with no check row: incomplete; a sent request with no done row: said - `openai:gpt-6-luna`: all 3/5, S6 kept 2/3, S6 dropped 1/2, hard 2/3, medium 1/2, S6 kept hard 1/2; 7 requests (1 failed), cost $0.1234 ($0.0176 per request), 5,000 output tokens per answer on average, 0 at the output limit. **Incomplete: 1 answered witnesses were never checked, so the certified counts are low.** **1 requests never finished (billed at their worst case).**
+ok   dry run: report's bugs differ from the list: said 
+ok   report: (a) to (d), time limits, Verilator, then the dry run, nothing raised ['(a)', '(b)', '(c)', '(d)', '(d)', '(d)', 'Kill-rate', 'Verilator:', 'Certifier']
+ok   estimate settings: the real dryrun.sh parses {'budget': '3', 'models': ['openai:gpt-6-luna:0.2:1.0', 'openai:gpt-6.1-terra:2.0:10.0'], 'max_output': '24000', 'effort': 'medium', 'bugs': 'results/hard_ab/gate1/certify_dryrun_bugs.json', 'jobs': '4'}
+ok   estimate settings: exits on a dryrun.sh with a third model dryrun.sh does not do what this estimate assumes: init passes every model
+ok   estimate settings: exits on a dryrun.sh with one attempt dryrun.sh does not do what this estimate assumes: attempts 1 and 2, each two asks and a check
+ok   estimate settings: exits on a dryrun.sh with a literal budget in init dryrun.sh does not do what this estimate assumes: init passes --budget "$BUDGET"
+ok   estimate settings: exits on a dryrun.sh with no --budget in ask dryrun.sh does not do what this estimate assumes: ask passes --attempt "$1" and --budget "$BUDGET"
+ok   estimate settings: exits on a dryrun.sh with one ask per attempt dryrun.sh does not do what this estimate assumes: attempts 1 and 2, each two asks and a check
+ok   estimate settings: exits on a dryrun.sh with no check dryrun.sh does not do what this estimate assumes: attempts 1 and 2, each two asks and a check
+ok   estimate settings: exits on a dryrun.sh with two --jobs dryrun.sh: expected one match of '--jobs (\\d+)', found 2
+ok   make_dryrun_bugs finished audits: exit 0, list written exit 0
+ok   make_dryrun_bugs finished audits: kept bugs in order (S6 kept first, hard first) [(1, True), (11, True), (12, False)]
+ok   make_dryrun_bugs finished audits: m0002 reported as audited, not kept 3 of 4 bugs have a new auditor description that passes the check (2 of them with operators S6 keeps; 3 with a working auditor witness) | audited, not kept m0002 (hard, reset_missing): auditor verdict equivalent; []
+ok   make_dryrun_bugs no summary.json: exits nonzero exit 1
+ok   make_dryrun_bugs no summary.json: writes nothing 
+ok   make_dryrun_bugs no summary.json: says 'check_d/audit: no summary.json' 
+ok   make_dryrun_bugs selection not complete: exits nonzero exit 1
+ok   make_dryrun_bugs selection not complete: writes nothing 
+ok   make_dryrun_bugs selection not complete: says 'the selection is not complete' 
+ok   make_dryrun_bugs old summary format: exits nonzero exit 1
+ok   make_dryrun_bugs old summary format: writes nothing 
+ok   make_dryrun_bugs old summary format: says 'old format' 
+ok   make_dryrun_bugs a needed bug still pending: exits nonzero exit 1
+ok   make_dryrun_bugs a needed bug still pending: writes nothing 
+ok   make_dryrun_bugs a needed bug still pending: says 'not audited yet m0002 (hard, reset_missing): status pending' 
+ok   make_dryrun_bugs a needed bug still pending: not called 'audited, not kept' 
+ok   make_dryrun_bugs --only run not done: exits nonzero exit 1
+ok   make_dryrun_bugs --only run not done: writes nothing 
+ok   make_dryrun_bugs --only run not done: says 'listed candidates not done: [12]' 
+ok   make_dryrun_bugs --only run not done: says 'not audited yet m0012 (medium, blocking_assign): status received' 
+ok   freeze: clean.txt is 'clean' got 'clean'
+ok   freeze: mod.txt is 'modified (M)' got 'modified (M)'
+ok   freeze: sp ace.txt is 'modified (M)' got 'modified (M)'
+ok   freeze: café.txt is 'modified (M)' got 'modified (M)'
+ok   freeze: added.txt is 'modified (A)' got 'modified (A)'
+ok   freeze: new.txt is 'untracked' got 'untracked'
+ok   freeze: dir/new2.txt is 'untracked' got 'untracked'
+ok   freeze: ign/data.txt is 'ignored (not in git)' got 'ignored (not in git)'
+ok   freeze: x.log is 'ignored (not in git)' got 'ignored (not in git)'
+ok   freeze: one row per file, nothing else ['added.txt', 'café.txt', 'clean.txt', 'dir/new2.txt', 'ign/data.txt', 'mod.txt', 'new.txt', 'sp ace.txt', 'x.log']
+ok   freeze: a second freeze appends, header once 
+ok   freeze --print: prints the section with the same labels exit 0, 9 rows
+ok   freeze --print: FROZEN.md unchanged 
+ok   freeze --print: no FROZEN.md is created 
+ok   the real FROZEN.md and results/hard_ab files are unchanged 207 files hashed; changed: []
+
+ALL OK
+exit 0

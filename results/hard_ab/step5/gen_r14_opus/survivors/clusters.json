@@ -1,0 +1,76 @@
+[
+ {
+  "cluster": "c01",
+  "kind": "always",
+  "lines": [
+   47,
+   55
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s01",
+   "s04",
+   "s07"
+  ]
+ },
+ {
+  "cluster": "c02",
+  "kind": "always",
+  "lines": [
+   120,
+   140
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s05"
+  ]
+ },
+ {
+  "cluster": "c03",
+  "kind": "always",
+  "lines": [
+   145,
+   156
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s06"
+  ]
+ },
+ {
+  "cluster": "c04",
+  "kind": "always",
+  "lines": [
+   344,
+   361
+  ],
+  "first_line": "always @(posedge clk or negedge rst_n) begin",
+  "survivors": [
+   "s08"
+  ]
+ },
+ {
+  "cluster": "c05",
+  "kind": "assign",
+  "lines": [
+   609,
+   609
+  ],
+  "first_line": "wire   unused_paddr_bits = |{PADDR[31:12], PADDR[1:0]};",
+  "survivors": [
+   "s02"
+  ]
+ },
+ {
+  "cluster": "c06",
+  "kind": "instance",
+  "lines": [
+   773,
+   795
+  ],
+  "first_line": "gtm_channel u_ch1 (",
+  "survivors": [
+   "s03"
+  ]
+ }
+]

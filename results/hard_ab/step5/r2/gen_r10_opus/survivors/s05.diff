@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -378,7 +378,7 @@
+                 hc <= hc + 16'd1;
+             end
+             if (state == S_RX) begin
+-                if (rto_pre == bt_m1) begin
++                if (rto_pre != bt_m1) begin
+                     rto_pre <= 13'd0;
+                     rto_cnt <= rto_cnt + 7'd1;
+                 end else begin

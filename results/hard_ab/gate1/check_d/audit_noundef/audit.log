@@ -1,0 +1,19 @@
+[2026-12-04 15:30:33] audit hard: 76 in queue, 65 screened out, 11 to audit in order; quota 14; batch 4, 2 parallel, claude-opus-5-5 effort high
+[2026-12-04 15:30:33] call 1: candidates [98, 240, 144, 16]
+[2026-12-04 15:30:33] call 2: candidates [103, 272, 315, 20]
+[2026-12-04 15:32:25] call 002_103_272_315_20: ok in 1.82 min, 12030 out tokens, records ['m0020', 'm0103', 'm0272', 'm0315']
+[2026-12-04 15:32:25]   m0103: keep, KEPT
+[2026-12-04 15:32:25]   m0272: equivalent, dropped
+[2026-12-04 15:32:25]   m0315: keep, KEPT
+[2026-12-04 15:32:25]   m0020: equivalent, dropped
+[2026-12-04 15:32:25] call 3: candidates [288, 290, 287]
+[2026-12-04 15:33:14] call 001_98_240_144_16: ok in 2.54 min, 15943 out tokens, records ['m0016', 'm0098', 'm0144', 'm0240']
+[2026-12-04 15:33:14]   m0098: keep, KEPT
+[2026-12-04 15:33:14]   m0240: keep, KEPT
+[2026-12-04 15:33:14]   m0144: keep, KEPT
+[2026-12-04 15:33:14]   m0016: keep, KEPT
+[2026-12-04 15:35:19] call 003_288_290_287: ok in 2.82 min, 17037 out tokens, records ['m0287', 'm0288', 'm0290']
+[2026-12-04 15:35:19]   m0288: keep, KEPT
+[2026-12-04 15:35:19]   m0290: keep, KEPT
+[2026-12-04 15:35:19]   m0287: keep, KEPT
+[2026-12-04 15:35:19] done: 11 audited, 9 kept [98, 240, 144, 16, 103, 315, 288, 290, 287]; 3 calls, 7 plan minutes (0.65 per candidate audit)

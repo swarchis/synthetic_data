@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -271,7 +271,7 @@
+ 
+     // checksum sum: 8-bit add with the carry added back
+     wire [8:0] rx_s9  = {1'b0, csum} + {1'b0, rsh};
+-    wire [7:0] rx_add = rx_s9[7:0] + {7'd0, rx_s9[8]};
++    wire [7:0] rx_add = rx_s9[8:0] + {7'd0, rx_s9[8]};
+     wire [8:0] tx_s9  = {1'b0, csum} + {1'b0, tx_byte};
+     wire [7:0] tx_add = tx_s9[7:0] + {7'd0, tx_s9[8]};
+ 

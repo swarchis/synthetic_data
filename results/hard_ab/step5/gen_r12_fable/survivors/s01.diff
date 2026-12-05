@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -497,7 +497,7 @@
+         end else if (req_set) begin
+             hold_cnt <= HOLD_TICKS;
+         end else if (tick & hold) begin
+-            hold_cnt <= hold_cnt - 3'd1;
++            hold_cnt <= hold_cnt + 3'd1;
+         end
+     end
+ 

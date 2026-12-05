@@ -1,0 +1,11 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -366,7 +366,7 @@
+         if (!rstn) begin
+             presc <= 16'd0;
+         end else if (wr_presc) begin
+-            presc <= wdata[15:0];
++            presc <= wdata[16:0];
+         end
+     end
+ 

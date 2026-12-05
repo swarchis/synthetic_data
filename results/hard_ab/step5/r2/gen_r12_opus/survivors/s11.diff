@@ -1,0 +1,10 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -56,7 +56,6 @@
+ 
+   always @(posedge clk or negedge rst_n) begin
+     if (!rst_n) begin
+-      meta_q <= 1'b0;
+       sync_q <= 1'b0;
+     end else begin
+       meta_q <= d;

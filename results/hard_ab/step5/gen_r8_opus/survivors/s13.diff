@@ -1,0 +1,10 @@
+--- golden/gen_spi_tgt.v
++++ mutant/gen_spi_tgt.v
+@@ -442,7 +442,6 @@
+     always @(posedge PCLK or negedge PRESETn) begin
+         if (!PRESETn) begin
+             armed <= 1'b0;
+-            tcnt  <= 12'd0;
+         end else if (!en_i) begin
+             armed <= 1'b0;
+             tcnt  <= 12'd0;

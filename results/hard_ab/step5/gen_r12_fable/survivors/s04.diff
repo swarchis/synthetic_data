@@ -1,0 +1,11 @@
+--- golden/gen_wdt.v
++++ mutant/gen_wdt.v
+@@ -751,7 +751,7 @@
+         .rst_n     (PRESETn),
+         .hold      (frozen),
+         .wr_req    (wr_presc & unlocked),
+-        .wr_data   (PWDATA[7:0]),
++        .wr_data   (PWDATA[8:0]),
+         .div       (div_prog),
+         .busy      (div_busy),
+         .wr_reject (div_reject),

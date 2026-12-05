@@ -1,0 +1,11 @@
+--- golden/gen_lin.v
++++ mutant/gen_lin.v
+@@ -382,7 +382,7 @@
+                     rto_pre <= 13'd0;
+                     rto_cnt <= rto_cnt + 7'd1;
+                 end else begin
+-                    rto_pre <= rto_pre + 13'd1;
++                    rto_pre <= rto_pre - 13'd1;
+                 end
+             end
+ 

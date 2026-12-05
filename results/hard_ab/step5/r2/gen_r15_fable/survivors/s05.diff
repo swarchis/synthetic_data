@@ -1,0 +1,13 @@
+--- golden/gen_timer.v
++++ mutant/gen_timer.v
+@@ -657,7 +657,9 @@
+             lvl_r <= 1'b0;
+         end else begin
+             case (omode_r)
+-                3'd0:    lvl_r <= lvl_r;
++                3'd0: begin
++                  // TODO: missing logic
++                end
+                 3'd1:    lvl_r <= lvl_r | qual;
+                 3'd2:    lvl_r <= lvl_r & ~qual;
+                 3'd3:    lvl_r <= lvl_r ^ qual;
