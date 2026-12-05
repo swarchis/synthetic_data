@@ -1,0 +1,21 @@
+{
+  "name": "gen_r10_fable",
+  "description": "LIN responder (slave) node controller with APB3 interface: 2-stage synchronizer and programmable glitch filter on a wired-AND line, break detector and sync-field auto-baud measurement timed in PCLK, header reception with identifier parity check, 8-entry publish/subscribe response table with 1 to 8 data bytes, classic and enhanced checksums, bit-error detection while transmitting, header and response timeouts, go-to-sleep command, wake-up pulse detection and generation, 17 interrupt flags",
+  "source": "Original design written from scratch for this task; no third-party code",
+  "license": "Original work, no third-party code",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_lin",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 300
+  }
+}

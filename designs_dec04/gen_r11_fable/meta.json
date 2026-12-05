@@ -1,0 +1,21 @@
+{
+  "name": "gen_r11_fable",
+  "description": "LIN responder (slave) node controller with APB wrapper: break detector and sync-field auto-baud timed in PCLK through a 2-stage synchronizer and programmable glitch filter, identifier parity check, 8-entry publish/subscribe response table, classic and enhanced checksums, transmit read-back bit-error detection, header and response timeouts, go-to-sleep command and wake-up pulse detection, error capture and 18 interrupt sources",
+  "source": "original design written for this task",
+  "license": "Apache-2.0",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_lin",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

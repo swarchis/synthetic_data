@@ -1,0 +1,21 @@
+{
+  "name": "gen_r10_opus",
+  "description": "LIN responder (slave) node controller with APB3 interface: 2-stage synchronizer and programmable glitch filter, break detection, auto-baud sync measurement, PID parity check, 8-entry publish/subscribe/ignore response table with per-entry data mailboxes, classic and enhanced checksums, bit-error detection, header/response/bus-idle timeouts, go-to-sleep command, wake-up pulse detection and generation, sticky flags and a registered interrupt",
+  "source": "original design",
+  "license": "Apache-2.0",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_lin",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 300
+  }
+}

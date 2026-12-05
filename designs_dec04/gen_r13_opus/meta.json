@@ -1,0 +1,21 @@
+{
+  "name": "gen_r13_opus",
+  "description": "Windowed watchdog timer with key-protected APB3 interface: 12-bit down-counter on a prescaled tick, START/UNLOCK/REFRESH/RELOCK keys, shadowed prescaler/reload/window/early-warning fields with busy flags, refresh pending and window judgement, held reset request with sticky cause register, early-warning and error interrupts, synchronized debug freeze input",
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_wdt",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

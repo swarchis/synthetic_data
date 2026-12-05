@@ -1,0 +1,21 @@
+{
+  "name": "gen_r15_fable",
+  "description": "gen_timer: 32-bit general-purpose timer with APB3 interface: 16-bit prescaler with writable prescale counter, up / down / triangle counting, buffered prescale, period and compare values loaded at update events, repeat counter, one-shot operation with start and restart triggers, four capture or compare/PWM channels with synchronised and filtered capture inputs, sticky flags and a registered interrupt",
+  "source": "written from scratch for this task (no third-party code)",
+  "license": "Apache-2.0",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_timer",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

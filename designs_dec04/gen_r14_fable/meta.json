@@ -1,0 +1,21 @@
+{
+  "name": "gen_r14_fable",
+  "description": "General-purpose 32-bit timer with APB3 slave: 16-bit prescaler, repetition counter, up/down/center-aligned counting, one-pulse mode, preload (shadow) registers applied at the update event, 4 capture/compare/PWM channels with input synchronizer, digital filter, edge select and capture divider, write-1-to-clear flags with overcapture, registered interrupt",
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "CC0-1.0",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_timer",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "gen_r14_opus",
+  "description": "gen_timer: general-purpose 32-bit timer with APB3 interface. 16-bit preloaded prescaler, up/down/center-aligned counting, auto-reload preload, update events from wrap, software (UG) or channel 0 capture, update disable and request source controls, one-pulse mode, four capture/compare channels (sync + sample-count filter + edge select + capture prescaler, eight output-compare/PWM modes with preload and polarity), write-1-to-clear flags with overcapture, interrupt enables, registered IRQ.",
+  "source": "original design (generated for verification benchmarking)",
+  "license": "Apache-2.0",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_timer",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 200
+  }
+}

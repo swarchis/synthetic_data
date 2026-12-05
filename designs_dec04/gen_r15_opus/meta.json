@@ -1,0 +1,21 @@
+{
+  "name": "gen_r15_opus",
+  "description": "gen_timer: 32-bit general-purpose timer with APB3 slave: 16-bit buffered prescaler, UP / DOWN / two triangle counting modes, buffered reload and compare values loaded at the update event, software update request, one-shot mode, 4 capture/compare channels with 8 output actions, direction-qualified matches, synchronized and filtered capture inputs with edge select, W1C channel and overcapture flags, registered IRQ",
+  "source": "original design written for this benchmark",
+  "license": "Apache-2.0",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_timer",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

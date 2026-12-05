@@ -1,0 +1,21 @@
+{
+  "name": "gen_r9_fable",
+  "description": "SPI target (slave) controller with APB3 interface: SCK, CS and MOSI sampled on PCLK through 2-stage synchronizers, four clock modes, 8/16/32-bit words, MSB or LSB first, 4-entry TX and RX FIFOs, transmit-arm bit sampled at CS fall, underrun fill pattern, overflow / underrun / CS-abort flags with first-abort capture, CS-inactive timeout, 9 interrupt sources",
+  "source": "generated for this benchmark (original design, no upstream)",
+  "license": "CC0-1.0",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_spi_tgt",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

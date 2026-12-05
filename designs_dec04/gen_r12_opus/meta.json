@@ -1,0 +1,21 @@
+{
+  "name": "gen_r12_opus",
+  "description": "gen_wdt: windowed watchdog with key-protected APB3 registers, 12-bit down-counter on a prescaled tick, busy-flag shadowed PR/RLR/WINR/EWR, window and double-refresh fault handling, early-warning interrupt, held reset request with sticky reset cause, debug freeze input",
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_wdt",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

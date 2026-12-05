@@ -1,0 +1,21 @@
+{
+  "name": "gen_r12_fable",
+  "description": "Windowed watchdog timer with APB interface: 12-bit down-counter on a prescaled tick, key-protected registers (start, unlock, refresh, relock) with an unlock timeout, configuration registers with busy flags that take effect at the next tick or the next counter load, early-warning interrupt, sticky reset-cause flags with first-event capture, reset request with minimum hold and optional two-stage mode, strict mode, debug freeze input",
+  "source": "Written from scratch for this benchmark; no third-party code",
+  "license": "Original work; no third-party license applies",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_wdt",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}
