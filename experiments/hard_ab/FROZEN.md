@@ -74,3 +74,40 @@ Written only by `experiments/hard_ab/freeze.py`, one section per freeze, appende
 | `scripts/diffcheck.py` | `6a3bce142265b877bad5efb0580974712b0f1823e188d913136148b7af2b017f` | 8128 | clean |
 | `scripts/diff_test.py` | `406da031a10823e738a7683cc4881fb43aa888aa35c9354959eb324adaaabe22` | 13696 | modified (M) |
 | `scripts/drivers.py` | `0b281fd02d4445f89200081bfa02456bbd370747c06a8fe47879a355cc7e55e9` | 24388 | clean |
+
+## Tooling freeze: after GATE 1, before the paid dry run
+
+- Frozen at 2026-12-05T11:08:45-08:00, branch `main`, HEAD `5a8da6ce3d5a196bea7dbd37f24ebb84d5751701`.
+- DEVIATIONS entries 1 to 7 and Open approved at GATE 1 on 2026-12-05 (the user's yes, on Claude's recommendation; DEVIATIONS.md is hashed in this section). Equivalence screen (entry 2): -seq 5, 300 s per round, at most 25 rounds per proof (50 per candidate), its three rules. Every blocking_assign candidate is dropped from the tiered sets (entry 3: tier_bugs.py queue --drop-op blocking_assign).
+- 28 files.
+
+| File | sha256 | Bytes | Git state |
+|---|---|---|---|
+| `experiments/hard_ab/freeze.py` | `ca121f7aa54a217dd6b3ba6c0b5874a2d85c0451edd4c2718e5964cea7c19c9f` | 4173 | clean |
+| `experiments/hard_ab/audit.py` | `2760f56c2d43b9781510fdd63559a380dd9743705691fe0012cd1c666d501bf4` | 46587 | clean |
+| `experiments/hard_ab/certify.py` | `5390a538e1d786ece85e7d746c6cc2150ad0dd0d8aaedbe2d6949555c2db70a0` | 30391 | clean |
+| `experiments/hard_ab/dryrun.sh` | `44f75c64c0a45079f92665a7ec88dd40113787b17c08412ce7ff33272396b033` | 6659 | clean |
+| `experiments/hard_ab/equiv_screen.py` | `9aa03a39d291a6495bdf7995d4101cddf856d1ebb23ac74a1ec8a1b28b75f56f` | 13990 | clean |
+| `experiments/hard_ab/bugs.py` | `c3a97e48407cfb66f30d3f85b24a5bf0a6f21a4c34fdc9783c1f435874df4b11` | 12333 | clean |
+| `experiments/hard_ab/tier_bugs.py` | `5f1c1e1c5172eb87a2a0018cd15ac8ab6f64d509d1e8d9268ef8026d7370f584` | 8227 | clean |
+| `experiments/hard_ab/gate1_report.py` | `bd42d589eb16a8b695ef37a5e5fef8fce4e6da1a7b4ebbd3ece8a13626b6ccf8` | 24419 | clean |
+| `experiments/hard_ab/make_dryrun_bugs.py` | `9b6c0cc31515a3f065f96dbe18c4ba052f5a696784532c6abc2fe6f4dba22212` | 5357 | clean |
+| `experiments/hard_ab/dryrun_estimate.py` | `0d50e425625dd1ac2a9e34c3c00fdd22c38de7ad16471f8be2f2c1cb24c87a5e` | 18276 | clean |
+| `experiments/hard_ab/witness.py` | `4f45dcd7f022e1c51f25e0739cec9a7077978549924a5989b181986267861dcd` | 8785 | clean |
+| `experiments/hard_ab/gate1_regen.sh` | `b6743b1845f40a7267d6069f3716326fe0a14487c6109b1dc2e2daeabbc0dd7e` | 1735 | clean |
+| `experiments/hard_ab/dryrun_eta.py` | `ca857777db3196949aa614c9849f9e09f0e09143e3f5ef635ecdf079e3e02390` | 2951 | clean |
+| `experiments/hard_ab/keep_limits.py` | `46ef664eecf02288aecf9e0bc0273e2962313d2535811a651192a006e3797de0` | 1670 | clean |
+| `experiments/hard_ab/gate1_fix4_tests.sh` | `93961ab3b0712968c4aa9584cd7422fe0432854b66949b9f97534484e71e56a4` | 6286 | clean |
+| `experiments/hard_ab/test_audit.py` | `d8ccebdadffd982f765a6f6ba2d01d97323cde4dad8230314dd1e1190831fb9a` | 59693 | clean |
+| `experiments/hard_ab/test_certify_check.py` | `5f0d640430b5a7695b7ee23b66c5382298d83436e2a7a7590795b499df0a64ca` | 37385 | clean |
+| `experiments/hard_ab/test_reports.py` | `cc4fc97f9f01f963a84a81cfc9a5d2b9275cf99be3a83127acf45a23c565623f` | 45829 | clean |
+| `experiments/hard_ab/test_screen.py` | `ca6ceef9bea7de215e726469787d8deba06c49f70c1df2ff18fb507e45538a23` | 33766 | clean |
+| `experiments/hard_ab/test_spend_guard.py` | `e9b93b1fbc74d5e3cf010876ed96f4bf8bcc4af41e766eb0a1cef9665ec1640c` | 34026 | clean |
+| `scripts/diff_test.py` | `406da031a10823e738a7683cc4881fb43aa888aa35c9354959eb324adaaabe22` | 13696 | clean |
+| `scripts/diffcheck.py` | `6a3bce142265b877bad5efb0580974712b0f1823e188d913136148b7af2b017f` | 8128 | clean |
+| `experiments/hard_ab/audit_check.py` | `45dcd3f52656e846f9cd162f8bd1c1f1f1c5113032596774cacaf9d2f6aa82a9` | 8429 | clean |
+| `experiments/hard_ab/prompts/audit.md` | `80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065` | 3936 | clean |
+| `experiments/hard_ab/prompts/certify.md` | `66f6ae714a9adfb264c4055afcc0ad79386dc9b62e2f8afc3a183f65a2908471` | 814 | clean |
+| `scripts/sim.py` | `31d74e3f628acb01afcd81ad265a1a4df3324f9249622ede7d9bf0483908ccce` | 7134 | clean |
+| `scripts/check_agent_spend.py` | `cc55182b0dd884328b6ff3c8d1a43ecd7ec58093e504a8f5e031e242a8380ef7` | 10142 | clean |
+| `experiments/hard_ab/DEVIATIONS.md` | `be7ca21e9cc828306a3b6e4191c57b6bd94f1768cb5c91d442c9e24b1732ae4f` | 48047 | clean |

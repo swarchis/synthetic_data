@@ -1,20 +1,33 @@
 # hard_ab overnight report, 2026-12-05
 
-Written by Claude during the run; updated as steps finish. Status as of 09:26 PST. **My error at 09:22 PST: the paid
-certifier dry run started without your yes.** Rechecking the freeze command, I ran a copy of it that still held its
-last line, which started dryrun.sh. I killed it 14 seconds later, after it had sent 4 requests: at most $0.64 in
-guard dollars (about $0.32 at list price). Item 1 has the details. Step 5 is done (all 16 designs passed under
-DEVIATIONS entry 8's rules, which need your OK at GATE 2; entry 8 flags 4 of the passes, all arm B: 3 fixes relaxed a
-spec rule, and 1 changed diff.json beyond removing illegal stimulus). GATE 1 waits for your yes. GATE 2's per-design
-table and the part of its estimate that needs no dry run are in `results/hard_ab/gate2/GATE2.md`; the rest of GATE 2
-waits for the dry run (certification at its rate) and your OK. As counted, step 5 trips the stop rule's early warning
-(arm B 1.00 defects per design, arm A 0.88). Whether it stays tripped turns on readings you pick (item 5): merging a
-defect re-fixed in a second fix round lowers arm B's count; counting gen_r11_fable's lint wire, or the 7 split
-structural issues (5 of them arm B's), raises it; leaving out arm A's 4 lint wires, or gen_r10_opus's probe, lowers
-arm A's. The rule itself is decided at GATE 4, after step 7's confirmed spec defects and golden bugs are added
-(PREREG). Numbers come from the files named next to them.
+Written by Claude during the run; updated as steps finish. **Status as of 11:30 PST: GATE 1 is done, and the
+experiment stops here on your word ("stop progressing on more designs just finish what we have done").** You answered
+items 1 to 5 (next section). The tooling freeze ran at 11:07 and the paid certifier dry run from 11:08 to 11:29:
+gpt-6-luna and gpt-6.1-terra each certified 21 of the 22 bugs, all 13 S6-kept bugs included; 47 requests, none
+failed; $1.34 of the $3 cap in guard dollars, about $0.67 billed (GATE 1 section). It collected the 4 requests of my
+09:22 error first and sent none twice. Item 5 is decided in DEVIATIONS entry 8: step 5 defects count per root cause
+per design, arm A 7 (0.875 per design) and arm B 6 (0.75), so the early warning is not tripped. GATE 2 is not
+approved and not started; if the experiment resumes, it still needs your OK on entry 8's 4 flagged arm B fixes.
+Sections not marked otherwise are as of 09:26.
 
-## What I need from you
+As of 09:26 PST: **My error at 09:22 PST: the paid certifier dry run started without your yes.** Rechecking the
+freeze command, I ran a copy of it that still held its last line, which started dryrun.sh. I killed it 14 seconds
+later, after it had sent 4 requests: at most $0.64 in guard dollars (about $0.32 at list price). Item 1 has the
+details. Step 5 is done (all 16 designs passed under DEVIATIONS entry 8's rules, which need your OK at GATE 2; entry
+8 flags 4 of the passes, all arm B: 3 fixes relaxed a spec rule, and 1 changed diff.json beyond removing illegal
+stimulus). GATE 1 waits for your yes. GATE 2's per-design table and the part of its estimate that needs no dry run
+are in `results/hard_ab/gate2/GATE2.md`; the rest of GATE 2 waits for the dry run (certification at its rate) and
+your OK. As counted, step 5 trips the stop rule's early warning (arm B 1.00 defects per design, arm A 0.88). Whether
+it stays tripped turns on readings you pick (item 5): merging a defect re-fixed in a second fix round lowers arm B's
+count; counting gen_r11_fable's lint wire, or the 7 split structural issues (5 of them arm B's), raises it; leaving
+out arm A's 4 lint wires, or gen_r10_opus's probe, lowers arm A's. The rule itself is decided at GATE 4, after step
+7's confirmed spec defects and golden bugs are added (PREREG). Numbers come from the files named next to them.
+
+## What I needed from you (answered 2026-12-05)
+
+Your answers: 1 yes; 2 yes, on my recommendation; 3 yes, on my recommendation (committed as ab9b016); 4 not now; 5 ok
+on my recommendation, made after an independent check (4 read-only judges and 2 refuters:
+`results/hard_ab/gate2/item5_panel.json`) and written into DEVIATIONS entry 8. The items below are as of 09:26.
 
 1. **Yes or no on the paid certifier dry run, cap $3.** Only the 4 requests of my 09:22 error have been sent (next
    bullet).
@@ -102,7 +115,17 @@ arm A's. The rule itself is decided at GATE 4, after step 7's confirmed spec def
    outputs shown), so a reading picked at GATE 4 would be picked with step 7's results known. The step 5 section has
    the facts behind each reading.
 
-## GATE 1 (step 2): ready, waiting on your yes
+## GATE 1 (step 2): approved; dry run done at 11:29 PST
+
+- **Dry run result** (`results/hard_ab/gate1/certify_dryrun/report.json`; GATE1.md): gpt-6-luna certified 21 of 22
+  bugs (S6 kept 13/13, S6 dropped 8/9; m0288, hard, blocking_assign, failed both attempts; m0098 passed on attempt 2)
+  and gpt-6.1-terra 21 of 22 (S6 kept 13/13, S6 dropped 8/9; m0017, medium, reset_missing, failed both attempts). 47
+  requests (Luna 24, Terra 23), 0 failed, 0 at the output limit; $1.3385 of $3.00 in guard dollars (Luna $0.153,
+  Terra $1.1855), about $0.67 billed. The ledger sends every request unit once; the 4 of my 09:22 error were
+  collected first. Order: the commits ab9b016 and 5a8da6c (pushed), the tooling freeze at 11:07:57 (28 files, all
+  clean; the section matches its `--print` check), dryrun.sh from 11:08:53 to 11:29:19, then gate1_regen.sh (done
+  11:29:20; GATE1.md not stale). The bullets below are as of 09:26.
+
 
 - Checks (a) to (d) pass (`results/hard_ab/gate1/GATE1.md`).
 - My 09:22 PST error ran the dry run for 14 seconds before your yes and the freeze: 4 requests sent, not yet
@@ -227,8 +250,9 @@ either one merged into its fix round 1 root cause (gen_r9_fable's is the one def
   arm A has 3 (0.375), below arm B under every merge reading.
 - gen_r10_opus's defect (arm A) is a probe its RTL marked "DEBUG PROBE (temporary)", and that design's only generator
   call was killed at the 120-minute limit (GATE 2 section). I did not check whether the kill left the probe in;
-  gen_r11_fable (arm B) was killed the same way. Without the probe, arm A has 6 (0.75), and arm B is above that
-  unless both merges are taken.
+  gen_r10_fable (arm A, 0 defects) and gen_r11_fable (arm B) were killed the same way (corrected after step 5: this
+  named only gen_r11_fable; the GATE 2 section lists all three). Without the probe, arm A has 6 (0.75), and arm B is
+  above that unless both merges are taken.
 - 7 structural issues are split (the simulation verifier upheld, the spec reader refuted) and not counted under
   DEVIATIONS entry 8's rule for them, which needs your OK at GATE 2: 5 in arm B (gen_r9_opus, gen_r11_opus, and
   gen_r11_fable's 3, one of them a round 2 repeat of its two round 1 issues) and 2 in arm A (gen_r8_opus,
@@ -411,56 +435,25 @@ alone.
 
 ## Commit
 
-Run from the repository root, after your answer on item 3 (and after I write your item 5 answer, if it comes with it)
-and before your yes on item 1, so before the tooling freeze and dryrun.sh. It adds only the experiment files, step
-5's design fixes and the results; nothing of yours. It ends with `git push` to origin main. Run then, the message's
-"GATE 1 and GATE 2 are not approved yet" holds, and the freeze labels the hard_ab files it hashes clean, not
-untracked (scripts/diff_test.py stays modified unless you OK item 3). Run later it is wrong as written: after the
-freeze, `git add experiments/hard_ab` adds a FROZEN.md section that says entries 1 to 7 were approved at GATE 1. The
-block leaves out the dry run's log and run dir (`results/hard_ab/gate1/certify_dryrun.log` and `certify_dryrun/`,
-written by my 09:22 error and later by the dry run itself); they belong in a later commit, without the empty lock
-file `certify_dryrun/.lock`. If you OK item 3, first commit diff_test.py on its own:
+The diff_test.py commit (ab9b016) and the step 5 commit (5a8da6c) are in and pushed. This one adds what came after
+them: the tooling freeze (FROZEN.md), item 5 in DEVIATIONS entry 8, the dry run's log and run dir (without its empty
+lock file), GATE1.md and the files gate1_regen.sh remade, the item 5 panel's record and this report. Run from the
+repository root:
 
     cd /Users/swarchisk./Downloads/rtl-env
-    git add scripts/diff_test.py
-    git commit -m "scripts/diff_test.py: opt-in phase_offset key, off by default (hard_ab PREREG deviation 2)"
-
-Then, either way:
-
-    cd /Users/swarchisk./Downloads/rtl-env
-    git add experiments/hard_ab
+    git add experiments/hard_ab/FROZEN.md experiments/hard_ab/DEVIATIONS.md
     git add results/hard_ab/gate1 ':(exclude)results/hard_ab/gate1/check_d/audit/.lock' \
-      ':(exclude)results/hard_ab/gate1/certify_dryrun.log' ':(exclude)results/hard_ab/gate1/certify_dryrun'
-    git add results/hard_ab/step5 results/hard_ab/gate2 results/hard_ab/overnight_2026-12-05.md
-    git add designs_dec04/gen_r8_opus/gen_spi_tgt.v designs_dec04/gen_r8_opus/spec.md
-    git add designs_dec04/gen_r8_fable/gen_spi_tgt.v designs_dec04/gen_r9_fable/diff.json
-    git add designs_dec04/gen_r9_fable/spec.md designs_dec04/gen_r10_opus/gen_lin.v
-    git add designs_dec04/gen_r11_fable/spec.md designs_dec04/gen_r12_opus/gen_wdt.v
-    git add designs_dec04/gen_r13_opus/diff.json designs_dec04/gen_r14_opus/gen_timer.v
-    git add designs_dec04/gen_r14_fable/gen_timer.v designs_dec04/gen_r15_opus/spec.md
-    git add designs_dec04/gen_r15_fable/spec.md
-    git commit -m "hard_ab: step 2 tooling, GATE 1 checks, step 5 gate (16 of 16 passed, pending GATE 2 OK)" \
-      -m "First commit of step 2's tooling and tests and of GATE 1's checks (a) to (d) (results/hard_ab/gate1)." \
-      -m "DEVIATIONS.md: entries 1 to 7 and Open wait for the GATE 1 OK, entry 8 (step 5's rules) for GATE 2's." \
-      -m "Entry 8 flags 4 arm B passes for the GATE 2 OK: gen_r9_fable, gen_r13_opus, gen_r15_opus, gen_r15_fable." \
-      -m "Step 5's fixes change 13 designs_dec04 files in 11 designs, RTL in 6 arm A designs (SPEC_CHANGES.md)." \
-      -m "Claude started dryrun.sh by mistake at 09:22 PST: 4 requests sent, killed after 14 s (DEVIATIONS 5)." \
-      -m "Adds GATE 2's per-design table (results/hard_ab/gate2). GATE 1 and GATE 2 are not approved yet."
+      ':(exclude)results/hard_ab/gate1/certify_dryrun/.lock'
+    git add results/hard_ab/gate2/item5_panel.json results/hard_ab/overnight_2026-12-05.md
+    git commit -m "hard_ab GATE 1: tooling freeze and paid certifier dry run; the experiment stops here for now" \
+      -m "FROZEN.md: tooling freeze (28 files) after GATE 1 and before the dry run; DEVIATIONS 1 to 7 approved." \
+      -m "Dry run: Luna and Terra each 21/22 certified (S6 kept 13/13); 47 requests, 0 failed; USD 1.34 of 3 at 2x." \
+      -m "It collected the 4 requests of the 09:22 mistaken start first and sent no request twice (ledger.jsonl)." \
+      -m "DEVIATIONS entry 8: item 5 decided (step 5 defects per root cause per design: A 7, B 6; panel in gate2)." \
+      -m "GATE 2 is not approved."
     git push
 
-Left out on purpose:
-- Your uncommitted work: pilot_prep, the Gemini runs, the smoke files, race_check, suites/, brief.html, and your
-  edits to scripts/llm.py, run_model.py, cvdp_infer.py and run_testgen.py. Note: `experiments/hard_ab/certify.py`
-  imports `KEY_VARS`, `ask_paid` and `key_var` from scripts/llm.py, which exist only in your uncommitted llm.py, so
-  certify.py will not import from a clean checkout until that is committed.
-- `scripts/diff_test.py` from the main commit (shared script; its own commit above if you OK item 3). The step 5
-  records and bugs.py in this commit use its `phase_offset` key.
-- The runner's files under `experiments/gen_designs/` (calls/, snapshots/, state.json, calls.jsonl, log.txt,
-  REPORT*.md) and `designs/` (the runner's working copies); step 4 used them, but they are the shared runner's.
-  GATE2.md reads `results/hard_ab/gate2/runner_record.json` instead: the fields it uses from state.json and
-  calls.jsonl, plus a few kept as provenance (each call's start time and error, for example).
-- `results/hard_ab/step4.log` (3 lines: step 4's start and end), also left out of the step 4 commit; add it if you
-  want it.
-- `results/hard_ab/gate1/check_d/audit/.lock` (an empty lock file).
-- `results/hard_ab/gate1/certify_dryrun.log` and `results/hard_ab/gate1/certify_dryrun/` (my 09:22 error, item
-  1): they go in the dry run's commit, or in one of their own if you say no.
+Left out on purpose: your uncommitted work (pilot_prep, the Gemini runs, the smoke files, race_check, suites/,
+brief.html, your edits to scripts/llm.py, run_model.py, cvdp_infer.py and run_testgen.py);
+`results/hard_ab/step4.log`; the empty lock files `results/hard_ab/gate1/check_d/audit/.lock` and
+`results/hard_ab/gate1/certify_dryrun/.lock`.

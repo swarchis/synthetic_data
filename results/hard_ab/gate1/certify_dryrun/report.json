@@ -1,0 +1,394 @@
+{
+ "budget": 3.0,
+ "spent": 1.3385,
+ "models": {
+  "openai:gpt-6-luna": {
+   "requests": 24,
+   "errors": 0,
+   "cost": 0.153,
+   "bugs": {
+    "gen_r3_opus/m0098": {
+     "tier": "hard",
+     "op": "priority_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 2
+    },
+    "gen_r3_opus/m0103": {
+     "tier": "hard",
+     "op": "priority_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0144": {
+     "tier": "hard",
+     "op": "width_trunc",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0240": {
+     "tier": "hard",
+     "op": "drop_term",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0089": {
+     "tier": "medium",
+     "op": "drop_term",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0100": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0102": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0116": {
+     "tier": "medium",
+     "op": "stage_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0135": {
+     "tier": "medium",
+     "op": "stage_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0140": {
+     "tier": "medium",
+     "op": "stage_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0245": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0329": {
+     "tier": "medium",
+     "op": "drop_term",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0330": {
+     "tier": "medium",
+     "op": "drop_term",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0016": {
+     "tier": "hard",
+     "op": "reset_missing",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0287": {
+     "tier": "hard",
+     "op": "blocking_assign",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0288": {
+     "tier": "hard",
+     "op": "blocking_assign",
+     "s6_kept_op": false,
+     "certified": false,
+     "attempts_checked": 2
+    },
+    "gen_r3_opus/m0290": {
+     "tier": "hard",
+     "op": "blocking_assign",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0315": {
+     "tier": "hard",
+     "op": "reset_missing",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0017": {
+     "tier": "medium",
+     "op": "reset_missing",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0018": {
+     "tier": "medium",
+     "op": "reset_missing",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0291": {
+     "tier": "medium",
+     "op": "blocking_assign",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0368": {
+     "tier": "medium",
+     "op": "blocking_assign",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    }
+   },
+   "certified": 21,
+   "output_tokens_mean": 3566,
+   "hit_token_limit": 0,
+   "groups": {
+    "all": {
+     "bugs": 22,
+     "certified": 21
+    },
+    "s6_kept": {
+     "bugs": 13,
+     "certified": 13
+    },
+    "s6_dropped": {
+     "bugs": 9,
+     "certified": 8
+    },
+    "hard": {
+     "bugs": 9,
+     "certified": 8
+    },
+    "medium": {
+     "bugs": 13,
+     "certified": 13
+    },
+    "s6_kept_hard": {
+     "bugs": 4,
+     "certified": 4
+    },
+    "s6_kept_medium": {
+     "bugs": 9,
+     "certified": 9
+    }
+   }
+  },
+  "openai:gpt-6.1-terra": {
+   "requests": 23,
+   "errors": 0,
+   "cost": 1.1855,
+   "bugs": {
+    "gen_r3_opus/m0098": {
+     "tier": "hard",
+     "op": "priority_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0103": {
+     "tier": "hard",
+     "op": "priority_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0144": {
+     "tier": "hard",
+     "op": "width_trunc",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0240": {
+     "tier": "hard",
+     "op": "drop_term",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0089": {
+     "tier": "medium",
+     "op": "drop_term",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0100": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0102": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0116": {
+     "tier": "medium",
+     "op": "stage_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0135": {
+     "tier": "medium",
+     "op": "stage_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0140": {
+     "tier": "medium",
+     "op": "stage_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0245": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0329": {
+     "tier": "medium",
+     "op": "drop_term",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0330": {
+     "tier": "medium",
+     "op": "drop_term",
+     "s6_kept_op": true,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0016": {
+     "tier": "hard",
+     "op": "reset_missing",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0287": {
+     "tier": "hard",
+     "op": "blocking_assign",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0288": {
+     "tier": "hard",
+     "op": "blocking_assign",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0290": {
+     "tier": "hard",
+     "op": "blocking_assign",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0315": {
+     "tier": "hard",
+     "op": "reset_missing",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0017": {
+     "tier": "medium",
+     "op": "reset_missing",
+     "s6_kept_op": false,
+     "certified": false,
+     "attempts_checked": 2
+    },
+    "gen_r3_opus/m0018": {
+     "tier": "medium",
+     "op": "reset_missing",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0291": {
+     "tier": "medium",
+     "op": "blocking_assign",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r3_opus/m0368": {
+     "tier": "medium",
+     "op": "blocking_assign",
+     "s6_kept_op": false,
+     "certified": true,
+     "attempts_checked": 1
+    }
+   },
+   "certified": 21,
+   "output_tokens_mean": 2347,
+   "hit_token_limit": 0,
+   "groups": {
+    "all": {
+     "bugs": 22,
+     "certified": 21
+    },
+    "s6_kept": {
+     "bugs": 13,
+     "certified": 13
+    },
+    "s6_dropped": {
+     "bugs": 9,
+     "certified": 8
+    },
+    "hard": {
+     "bugs": 9,
+     "certified": 9
+    },
+    "medium": {
+     "bugs": 13,
+     "certified": 12
+    },
+    "s6_kept_hard": {
+     "bugs": 4,
+     "certified": 4
+    },
+    "s6_kept_medium": {
+     "bugs": 9,
+     "certified": 9
+    }
+   }
+  }
+ }
+}

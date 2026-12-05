@@ -491,7 +491,19 @@ FROZEN.md's Step 5 section before their first use.
     arm B is 8 as counted, 7 with either merged into its fix round 1 root cause, 6 with both. PREREG's report.py
     computes the stop rule and is hashed before the first solver call, so the user picks the reading by GATE 2 at the
     latest (the overnight report of 2026-12-05 asks for it with the GATE 1 answers, item 5), and it is written here
-    before report.py is frozen. **Needs the user's choice by GATE 2.**
+    before report.py is frozen.
+    - **Decided 2026-12-05, after the tooling freeze** (the user's ok on Claude's recommendation; Claude first asked
+      4 read-only judges and 2 refuters, who agreed on every point but gen_r11_fable's wire, 3 to 1; their record:
+      `results/hard_ab/gate2/item5_panel.json`). The step 5 part counts one defect per distinct root cause per design
+      (PREREG's Counting), not one per fix round, in both arms. A fix round 2 defect that re-fixes the root cause of
+      a fix round 1 defect merges into it: gen_r9_fable's (it repaired fix round 1's change for D2, the short levels
+      mid-run resets make) and gen_r11_fable's (the same spec rule, the Input path sentence; its wrong claim was in
+      the generator's text, and had fix round 1 found it the two would have been one defect). Every other defect
+      counts as step 5 confirmed it: arm A's 4 unreachable lint-sink clusters and gen_r10_opus's probe count (PREREG
+      counts an unreachable cluster and an RTL change); gen_r11_fable's lint-sink wire does not (no survivor landed
+      on it, so step 5 never found it); the 7 split structural issues do not (step5_collect.py's rule, frozen before
+      step 5 ran). So arm A is 7 defects (0.875 per design) and arm B 6 (0.75): the early warning is not tripped. The
+      tooling freeze hashed this file before this bullet was added; it changes entry 8 only.
 
 ## Open, not fixed here
 

@@ -1,0 +1,284 @@
+dryrun start 2026-12-05 09:22:27 PST
+5390a538e1d786ece85e7d746c6cc2150ad0dd0d8aaedbe2d6949555c2db70a0  experiments/hard_ab/certify.py
+4f45dcd7f022e1c51f25e0739cec9a7077978549924a5989b181986267861dcd  experiments/hard_ab/witness.py
+44f75c64c0a45079f92665a7ec88dd40113787b17c08412ce7ff33272396b033  experiments/hard_ab/dryrun.sh
+66f6ae714a9adfb264c4055afcc0ad79386dc9b62e2f8afc3a183f65a2908471  experiments/hard_ab/prompts/certify.md
+89a387b2728ac01369c2d494ad457b04fc9cf9df0b1de84e04fe9340518878a4  results/hard_ab/gate1/certify_dryrun_bugs.json
+b551b1cd43861553b2453dea6f7cae3d82128bb40afe66e6a05bad59e2d331d3  scripts/llm.py
+0614629ad3fe07282a601c8e5749343b21da0586ed9e316b3562f678b5f47870  scripts/run_testgen.py
+b0ffd22eec6f8d2dedb7800713eafebdb35675f1192c58fe1f990ba83d98b2b8  scripts/build_tasks.py
+af17cd88fe3749348d7d3afaba3e5a059fdca25d8a945fe437f40cc96ea2a317  scripts/holes.py
+b7e23660f6821605cf7e66707f37bfa3a0abc0dba3113f7ba5cdc31c01d112fb  scripts/inject.py
+31d74e3f628acb01afcd81ad265a1a4df3324f9249622ede7d9bf0483908ccce  scripts/sim.py
+5d1de144e19298ef3674eb09145f000389f65defa5c6c4134963136d2069b655  scripts/testgen.py
+95e8a84782268469108b825d0945beb370db0da567d665cf85bffa5735e4e3d1  scripts/grade.py
+c2b356919e81534501cdf96c05d0a6f8c47cd37031b90735e1eb611bcb510150  designs_nov15/gen_r3_opus/spec.md
+aed9efa7d4fd035eff70099bd9f0d5663daea99319967b9f7065bc692a691eab  designs_nov15/gen_r3_opus/gen_timer.v
+7e52dd5a5bab4514d3ae679a626ec4db3340972bb148419c2812730dc86d89ee  designs_nov15/gen_r3_opus/meta.json
+5b3c4a025037dc80a3fe8f33bb8f020b7ea557a0ef8a94ab01d3ff67998d2a0a  designs_nov15/gen_r3_opus/diff.json
+c8b17e238410f6d31ea2f131f55dfbde886723485a39f83734cbdddaf6898075  experiments/nov15/bugs/gen_r3_opus/sources/m0098.v
+73b0d5b3da341f48764ad7692dc79e79701b97c23dd9e8e79929b2de03e92f56  experiments/nov15/bugs/gen_r3_opus/sources/m0103.v
+51f6d845cf27cda02d875afd8ae92c19cf854edebee9cca7539c063e37a50b62  experiments/nov15/bugs/gen_r3_opus/sources/m0144.v
+5ce7f8fb8d33a804ca89d5dfb8254bdcea1fcea8997bd7962b968174d042a612  experiments/nov15/bugs/gen_r3_opus/sources/m0240.v
+36cd05709befaa2a1d32d7394094daa895a35e43cbfe6ae5b9f0812a80939137  experiments/nov15/bugs/gen_r3_opus/sources/m0089.v
+9c54fa29705254e681adcfe4e12642c987beb2604b874110b00804deaea016e6  experiments/nov15/bugs/gen_r3_opus/sources/m0100.v
+be78587af9e49611af5eb4d45e8fc4edb3e1785d69ffbef38fed2bfc0b59394b  experiments/nov15/bugs/gen_r3_opus/sources/m0102.v
+3075edf34a7a0bb9bd3c0e225a277e8c9ce6015e893e00bba058a3790b25ee6d  experiments/nov15/bugs/gen_r3_opus/sources/m0116.v
+5ae9d0bcf60b6ebf2a539c95b875295d1aa7743f937ad58b6d8191a31777cd7f  experiments/nov15/bugs/gen_r3_opus/sources/m0135.v
+2b52835b911398064bcc24659b8dfadccd8e66e20db29d68b3c3a91b80969258  experiments/nov15/bugs/gen_r3_opus/sources/m0140.v
+94086be959f92f711bf41b95f337fa0deaf505c5c67d686fe33f2e22229749c6  experiments/nov15/bugs/gen_r3_opus/sources/m0245.v
+f96995aa085c6dbc258133a977c58850d85fa2d70d64c4953200d5694841d7fc  experiments/nov15/bugs/gen_r3_opus/sources/m0329.v
+7f22bf2e25af5218e02a65c5f880dc83d64f6c098cb26eb71edfebecfc76b7f0  experiments/nov15/bugs/gen_r3_opus/sources/m0330.v
+8ba82698e013df8791df858747a6a0c6fe00cc216135c7ea14bedeeda5f06569  experiments/nov15/bugs/gen_r3_opus/sources/m0016.v
+59d214367c7169c9f2f04305326a710fceeb2bc37968ab5bf2c3e84dec0f5f2f  experiments/nov15/bugs/gen_r3_opus/sources/m0287.v
+3c2bac1e682ec8aaeb2fcf80e53a6d5db9d558e5896faa2d8881df6eb4d44fea  experiments/nov15/bugs/gen_r3_opus/sources/m0288.v
+974185da1a5aaba6415c21060dcb2215348b8bc14b0de8263f57b6f5ba810169  experiments/nov15/bugs/gen_r3_opus/sources/m0290.v
+c6328ebfc12ee53841782dc4334103590ff5047676bf0fb19a76a3b631225655  experiments/nov15/bugs/gen_r3_opus/sources/m0315.v
+8f6b59acd21d86af926a17c25a2753742680a41a6045027bbe185f620d37ac79  experiments/nov15/bugs/gen_r3_opus/sources/m0017.v
+31e2919947f7c812bcef9357fe13027df4517978687f6a1cdb9231d5c2882ff2  experiments/nov15/bugs/gen_r3_opus/sources/m0018.v
+b733d86b92e09022278c40a577c74cc7d02b3c1837b0f124e56561cf335771ed  experiments/nov15/bugs/gen_r3_opus/sources/m0291.v
+437cda61277437b95bda4adf3190d75ec4cc5dad60599512a6239e750017924d  experiments/nov15/bugs/gen_r3_opus/sources/m0368.v
+results/hard_ab/gate1/certify_dryrun: 22 bugs x 2 models, budget $3.00
+results/hard_ab/gate1/certify_dryrun/config.json: budget, models, prices, max_output, effort and bugs match dryrun.sh
+dryrun start 2026-12-05 11:08:53 PST
+5390a538e1d786ece85e7d746c6cc2150ad0dd0d8aaedbe2d6949555c2db70a0  experiments/hard_ab/certify.py
+4f45dcd7f022e1c51f25e0739cec9a7077978549924a5989b181986267861dcd  experiments/hard_ab/witness.py
+44f75c64c0a45079f92665a7ec88dd40113787b17c08412ce7ff33272396b033  experiments/hard_ab/dryrun.sh
+66f6ae714a9adfb264c4055afcc0ad79386dc9b62e2f8afc3a183f65a2908471  experiments/hard_ab/prompts/certify.md
+89a387b2728ac01369c2d494ad457b04fc9cf9df0b1de84e04fe9340518878a4  results/hard_ab/gate1/certify_dryrun_bugs.json
+b551b1cd43861553b2453dea6f7cae3d82128bb40afe66e6a05bad59e2d331d3  scripts/llm.py
+0614629ad3fe07282a601c8e5749343b21da0586ed9e316b3562f678b5f47870  scripts/run_testgen.py
+b0ffd22eec6f8d2dedb7800713eafebdb35675f1192c58fe1f990ba83d98b2b8  scripts/build_tasks.py
+af17cd88fe3749348d7d3afaba3e5a059fdca25d8a945fe437f40cc96ea2a317  scripts/holes.py
+b7e23660f6821605cf7e66707f37bfa3a0abc0dba3113f7ba5cdc31c01d112fb  scripts/inject.py
+31d74e3f628acb01afcd81ad265a1a4df3324f9249622ede7d9bf0483908ccce  scripts/sim.py
+5d1de144e19298ef3674eb09145f000389f65defa5c6c4134963136d2069b655  scripts/testgen.py
+95e8a84782268469108b825d0945beb370db0da567d665cf85bffa5735e4e3d1  scripts/grade.py
+c2b356919e81534501cdf96c05d0a6f8c47cd37031b90735e1eb611bcb510150  designs_nov15/gen_r3_opus/spec.md
+aed9efa7d4fd035eff70099bd9f0d5663daea99319967b9f7065bc692a691eab  designs_nov15/gen_r3_opus/gen_timer.v
+7e52dd5a5bab4514d3ae679a626ec4db3340972bb148419c2812730dc86d89ee  designs_nov15/gen_r3_opus/meta.json
+5b3c4a025037dc80a3fe8f33bb8f020b7ea557a0ef8a94ab01d3ff67998d2a0a  designs_nov15/gen_r3_opus/diff.json
+c8b17e238410f6d31ea2f131f55dfbde886723485a39f83734cbdddaf6898075  experiments/nov15/bugs/gen_r3_opus/sources/m0098.v
+73b0d5b3da341f48764ad7692dc79e79701b97c23dd9e8e79929b2de03e92f56  experiments/nov15/bugs/gen_r3_opus/sources/m0103.v
+51f6d845cf27cda02d875afd8ae92c19cf854edebee9cca7539c063e37a50b62  experiments/nov15/bugs/gen_r3_opus/sources/m0144.v
+5ce7f8fb8d33a804ca89d5dfb8254bdcea1fcea8997bd7962b968174d042a612  experiments/nov15/bugs/gen_r3_opus/sources/m0240.v
+36cd05709befaa2a1d32d7394094daa895a35e43cbfe6ae5b9f0812a80939137  experiments/nov15/bugs/gen_r3_opus/sources/m0089.v
+9c54fa29705254e681adcfe4e12642c987beb2604b874110b00804deaea016e6  experiments/nov15/bugs/gen_r3_opus/sources/m0100.v
+be78587af9e49611af5eb4d45e8fc4edb3e1785d69ffbef38fed2bfc0b59394b  experiments/nov15/bugs/gen_r3_opus/sources/m0102.v
+3075edf34a7a0bb9bd3c0e225a277e8c9ce6015e893e00bba058a3790b25ee6d  experiments/nov15/bugs/gen_r3_opus/sources/m0116.v
+5ae9d0bcf60b6ebf2a539c95b875295d1aa7743f937ad58b6d8191a31777cd7f  experiments/nov15/bugs/gen_r3_opus/sources/m0135.v
+2b52835b911398064bcc24659b8dfadccd8e66e20db29d68b3c3a91b80969258  experiments/nov15/bugs/gen_r3_opus/sources/m0140.v
+94086be959f92f711bf41b95f337fa0deaf505c5c67d686fe33f2e22229749c6  experiments/nov15/bugs/gen_r3_opus/sources/m0245.v
+f96995aa085c6dbc258133a977c58850d85fa2d70d64c4953200d5694841d7fc  experiments/nov15/bugs/gen_r3_opus/sources/m0329.v
+7f22bf2e25af5218e02a65c5f880dc83d64f6c098cb26eb71edfebecfc76b7f0  experiments/nov15/bugs/gen_r3_opus/sources/m0330.v
+8ba82698e013df8791df858747a6a0c6fe00cc216135c7ea14bedeeda5f06569  experiments/nov15/bugs/gen_r3_opus/sources/m0016.v
+59d214367c7169c9f2f04305326a710fceeb2bc37968ab5bf2c3e84dec0f5f2f  experiments/nov15/bugs/gen_r3_opus/sources/m0287.v
+3c2bac1e682ec8aaeb2fcf80e53a6d5db9d558e5896faa2d8881df6eb4d44fea  experiments/nov15/bugs/gen_r3_opus/sources/m0288.v
+974185da1a5aaba6415c21060dcb2215348b8bc14b0de8263f57b6f5ba810169  experiments/nov15/bugs/gen_r3_opus/sources/m0290.v
+c6328ebfc12ee53841782dc4334103590ff5047676bf0fb19a76a3b631225655  experiments/nov15/bugs/gen_r3_opus/sources/m0315.v
+8f6b59acd21d86af926a17c25a2753742680a41a6045027bbe185f620d37ac79  experiments/nov15/bugs/gen_r3_opus/sources/m0017.v
+31e2919947f7c812bcef9357fe13027df4517978687f6a1cdb9231d5c2882ff2  experiments/nov15/bugs/gen_r3_opus/sources/m0018.v
+b733d86b92e09022278c40a577c74cc7d02b3c1837b0f124e56561cf335771ed  experiments/nov15/bugs/gen_r3_opus/sources/m0291.v
+437cda61277437b95bda4adf3190d75ec4cc5dad60599512a6239e750017924d  experiments/nov15/bugs/gen_r3_opus/sources/m0368.v
+results/hard_ab/gate1/certify_dryrun/config.json: budget, models, prices, max_output, effort and bugs match dryrun.sh
+attempt 1: 40 requests (openai:gpt-6-luna 20, openai:gpt-6.1-terra 20)
+  plus 4 requests sent before and never finished: polled first, with no new request
+  likely cost   ~$2.30  (guess: 8,000 output tokens per request incl. reasoning)
+  worst case     $6.38  (every answer uses all 24000 output tokens)
+  budget         $3.00, already spent $0.6384
+  collected openai:gpt-6.1-terra|gen_r3_opus/m0103|a1 answered
+  collected openai:gpt-6-luna|gen_r3_opus/m0098|a1 answered
+  collected openai:gpt-6-luna|gen_r3_opus/m0103|a1 answered
+  collected openai:gpt-6.1-terra|gen_r3_opus/m0098|a1 answered
+  [1/40] openai:gpt-6-luna|gen_r3_opus/m0144|a1 answered  $0.1293 spent
+  [2/40] openai:gpt-6.1-terra|gen_r3_opus/m0144|a1 answered  $0.1780 spent
+  [3/40] openai:gpt-6.1-terra|gen_r3_opus/m0240|a1 answered  $0.2302 spent
+  [4/40] openai:gpt-6-luna|gen_r3_opus/m0089|a1 answered  $0.2366 spent
+  [5/40] openai:gpt-6.1-terra|gen_r3_opus/m0089|a1 answered  $0.2842 spent
+  [6/40] openai:gpt-6-luna|gen_r3_opus/m0100|a1 answered  $0.2915 spent
+  [7/40] openai:gpt-6.1-terra|gen_r3_opus/m0100|a1 answered  $0.3432 spent
+  [8/40] openai:gpt-6-luna|gen_r3_opus/m0102|a1 answered  $0.3493 spent
+  [9/40] openai:gpt-6-luna|gen_r3_opus/m0116|a1 answered  $0.3546 spent
+  [10/40] openai:gpt-6.1-terra|gen_r3_opus/m0102|a1 answered  $0.4075 spent
+  [11/40] openai:gpt-6.1-terra|gen_r3_opus/m0116|a1 answered  $0.4509 spent
+  [12/40] openai:gpt-6.1-terra|gen_r3_opus/m0135|a1 answered  $0.4995 spent
+  [13/40] openai:gpt-6-luna|gen_r3_opus/m0140|a1 answered  $0.5060 spent
+  [14/40] openai:gpt-6.1-terra|gen_r3_opus/m0140|a1 answered  $0.5595 spent
+  [15/40] openai:gpt-6-luna|gen_r3_opus/m0245|a1 answered  $0.5664 spent
+  [16/40] openai:gpt-6-luna|gen_r3_opus/m0240|a1 answered  $0.5716 spent
+  [17/40] openai:gpt-6-luna|gen_r3_opus/m0135|a1 answered  $0.5775 spent
+  [18/40] openai:gpt-6-luna|gen_r3_opus/m0329|a1 answered  $0.5826 spent
+  [19/40] openai:gpt-6-luna|gen_r3_opus/m0330|a1 answered  $0.5876 spent
+  [20/40] openai:gpt-6.1-terra|gen_r3_opus/m0245|a1 answered  $0.6499 spent
+  [21/40] openai:gpt-6.1-terra|gen_r3_opus/m0329|a1 answered  $0.7049 spent
+  [22/40] openai:gpt-6-luna|gen_r3_opus/m0016|a1 answered  $0.7114 spent
+  [23/40] openai:gpt-6.1-terra|gen_r3_opus/m0330|a1 answered  $0.7620 spent
+  [24/40] openai:gpt-6.1-terra|gen_r3_opus/m0016|a1 answered  $0.8136 spent
+  [25/40] openai:gpt-6-luna|gen_r3_opus/m0287|a1 answered  $0.8214 spent
+  [26/40] openai:gpt-6.1-terra|gen_r3_opus/m0288|a1 answered  $0.8726 spent
+  [27/40] openai:gpt-6-luna|gen_r3_opus/m0290|a1 answered  $0.8790 spent
+  [28/40] openai:gpt-6-luna|gen_r3_opus/m0315|a1 answered  $0.8840 spent
+  [29/40] openai:gpt-6.1-terra|gen_r3_opus/m0290|a1 answered  $0.9409 spent
+  [30/40] openai:gpt-6.1-terra|gen_r3_opus/m0315|a1 answered  $0.9842 spent
+  [31/40] openai:gpt-6.1-terra|gen_r3_opus/m0017|a1 answered  $1.0377 spent
+  [32/40] openai:gpt-6-luna|gen_r3_opus/m0018|a1 answered  $1.0454 spent
+  [33/40] openai:gpt-6.1-terra|gen_r3_opus/m0287|a1 answered  $1.0985 spent
+  [34/40] openai:gpt-6-luna|gen_r3_opus/m0291|a1 answered  $1.1055 spent
+  [35/40] openai:gpt-6-luna|gen_r3_opus/m0288|a1 answered  $1.1125 spent
+  [36/40] openai:gpt-6-luna|gen_r3_opus/m0368|a1 answered  $1.1179 spent
+  [37/40] openai:gpt-6-luna|gen_r3_opus/m0017|a1 answered  $1.1248 spent
+  [38/40] openai:gpt-6.1-terra|gen_r3_opus/m0018|a1 answered  $1.1737 spent
+  [39/40] openai:gpt-6.1-terra|gen_r3_opus/m0368|a1 answered  $1.2229 spent
+  [40/40] openai:gpt-6.1-terra|gen_r3_opus/m0291|a1 answered  $1.2763 spent
+
+$1.2763 spent of $3.00
+attempt 1: 0 requests ()
+  likely cost   ~$0.00  (guess: 8,000 output tokens per request incl. reasoning)
+  worst case     $0.00  (every answer uses all 24000 output tokens)
+  budget         $3.00, already spent $1.2763
+
+$1.2763 spent of $3.00
+in flight: 0 requests
+  openai:gpt-6-luna|gen_r3_opus/m0016|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0017|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0018|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0089|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0098|a1: not certified (golden fail, mutant fail)
+  openai:gpt-6-luna|gen_r3_opus/m0100|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0102|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0103|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0116|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0135|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0140|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0144|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0240|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0245|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0287|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0288|a1: not certified (golden pass, mutant pass)
+  openai:gpt-6-luna|gen_r3_opus/m0290|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0291|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0315|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0329|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0330|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0368|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0016|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0017|a1: not certified (golden pass, mutant pass)
+  openai:gpt-6.1-terra|gen_r3_opus/m0018|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0089|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0098|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0100|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0102|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0103|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0116|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0135|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0140|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0144|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0240|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0245|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0287|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0288|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0290|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0291|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0315|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0329|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0330|a1: CERTIFIED
+  openai:gpt-6.1-terra|gen_r3_opus/m0368|a1: CERTIFIED
+attempt 2: 3 requests (openai:gpt-6-luna 2, openai:gpt-6.1-terra 1)
+  likely cost   ~$0.13  (guess: 8,000 output tokens per request incl. reasoning)
+  worst case     $0.35  (every answer uses all 24000 output tokens)
+  budget         $3.00, already spent $1.2763
+  [1/3] openai:gpt-6-luna|gen_r3_opus/m0288|a2 answered  $1.2825 spent
+  [2/3] openai:gpt-6-luna|gen_r3_opus/m0098|a2 answered  $1.2895 spent
+  [3/3] openai:gpt-6.1-terra|gen_r3_opus/m0017|a2 answered  $1.3385 spent
+
+$1.3385 spent of $3.00
+attempt 2: 0 requests ()
+  likely cost   ~$0.00  (guess: 8,000 output tokens per request incl. reasoning)
+  worst case     $0.00  (every answer uses all 24000 output tokens)
+  budget         $3.00, already spent $1.3385
+
+$1.3385 spent of $3.00
+in flight: 0 requests
+  openai:gpt-6-luna|gen_r3_opus/m0098|a2: CERTIFIED
+  openai:gpt-6-luna|gen_r3_opus/m0288|a2: not certified (golden pass, mutant pass)
+  openai:gpt-6.1-terra|gen_r3_opus/m0017|a2: not certified (golden pass, mutant pass)
+{
+ "openai:gpt-6-luna": {
+  "requests": 24,
+  "errors": 0,
+  "cost": 0.153,
+  "certified": 21,
+  "output_tokens_mean": 3566,
+  "hit_token_limit": 0,
+  "groups": {
+   "all": {
+    "bugs": 22,
+    "certified": 21
+   },
+   "s6_kept": {
+    "bugs": 13,
+    "certified": 13
+   },
+   "s6_dropped": {
+    "bugs": 9,
+    "certified": 8
+   },
+   "hard": {
+    "bugs": 9,
+    "certified": 8
+   },
+   "medium": {
+    "bugs": 13,
+    "certified": 13
+   },
+   "s6_kept_hard": {
+    "bugs": 4,
+    "certified": 4
+   },
+   "s6_kept_medium": {
+    "bugs": 9,
+    "certified": 9
+   }
+  }
+ },
+ "openai:gpt-6.1-terra": {
+  "requests": 23,
+  "errors": 0,
+  "cost": 1.1855,
+  "certified": 21,
+  "output_tokens_mean": 2347,
+  "hit_token_limit": 0,
+  "groups": {
+   "all": {
+    "bugs": 22,
+    "certified": 21
+   },
+   "s6_kept": {
+    "bugs": 13,
+    "certified": 13
+   },
+   "s6_dropped": {
+    "bugs": 9,
+    "certified": 8
+   },
+   "hard": {
+    "bugs": 9,
+    "certified": 9
+   },
+   "medium": {
+    "bugs": 13,
+    "certified": 12
+   },
+   "s6_kept_hard": {
+    "bugs": 4,
+    "certified": 4
+   },
+   "s6_kept_medium": {
+    "bugs": 9,
+    "certified": 9
+   }
+  }
+ }
+}
+spent $1.3385 of $3.00
+dryrun done 2026-12-05 11:29:19 PST
