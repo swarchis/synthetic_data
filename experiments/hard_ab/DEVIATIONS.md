@@ -339,7 +339,9 @@ Within PREREG's guards:
 
 ## 8. Step 5 (validity gate): how the PREREG text is applied
 
-Written before the first step 5 agent; needs the user's ok at GATE 2. The role prompts
+Written before the first step 5 agent; needs the user's ok at GATE 2. **Approved at GATE 2 on 2026-12-05** (entry 9):
+all of this entry, the 4 flagged arm B fixes and the rule for split structural issues included; gen_r15_opus's
+alternative is not taken. The "Needs the user's ok" marks below record what needed it. The role prompts
 (`experiments/hard_ab/prompts/validity/`), the tools, the workflow scripts and the design order are hashed in
 FROZEN.md's Step 5 section before their first use.
 
@@ -504,6 +506,31 @@ FROZEN.md's Step 5 section before their first use.
       on it, so step 5 never found it); the 7 split structural issues do not (step5_collect.py's rule, frozen before
       step 5 ran). So arm A is 7 defects (0.875 per design) and arm B 6 (0.75): the early warning is not tripped. The
       tooling freeze hashed this file before this bullet was added; it changes entry 8 only.
+
+## 9. GATE 2 decisions (2026-12-05, after the dry run)
+
+The user's yes at GATE 2 (2026-12-05, "yes to all 4, go with your recommendations") to Claude's four GATE 2 items:
+
+- **Entry 8 approved** as written, with the 4 flagged arm B fixes (gen_r9_fable, gen_r13_opus, gen_r15_opus,
+  gen_r15_fable) and the rule that a split structural issue does not count. gen_r15_opus's alternative (a cap_i
+  schedule) is not taken.
+- **Certifier (PREREG "Certificates (S2, paid)", fixed after the dry run): gpt-6-luna alone, for the medium and hard
+  tiers; an easy-tier bug needs no certificate.** Prompt `prompts/certify.md` (sha256 66f6ae71…, hashed in
+  FROZEN.md's tooling freeze) and certify.py with the dry run's settings: max output 24,000 tokens, effort medium, 4
+  jobs, at most 2 attempts per bug, 2x list prices ($0.20 and $1.00 per 1M tokens). Reasons, from the dry run
+  (`results/hard_ab/gate1/certify_dryrun/report.json`): on the 13 bugs with operators S6 keeps, both models certified
+  13 of 13 (4 of 4 hard); gpt-6-luna cost $0.0064 per request against gpt-6.1-terra's $0.0515; and gpt-6-luna is not
+  a step 7 solver, so no certificate comes from a model whose suites are measured. The medium and hard tiers are the
+  ones the dry run measured; an easy-tier bug is killed in more than 10% of the random runs.
+- **Set aside for step 7's and step 8's Terra calls (PREREG "Spend"): $21.38,** GATE2.md's highest figure: 128 suites
+  at $14.19 and 64 re-measures at $7.19, at the longest of run3's 96 Terra suites (9,442 output tokens). With the dry
+  run's $1.3385 spent, certificates (step 6's and step 7's cross-family survivor certificates) get at most $7.28.
+  Estimate for step 6: at most 27 certified bugs per design (13 medium, 14 hard), 432 over the 16 designs, at the dry
+  run's 1.09 gpt-6-luna requests per bug and $0.0064 per request (at most $0.0088): about $3.0, at most about $4.2,
+  under $7.28, so PREREG's hard-only fallback is not needed. The dec04 specs average 4,326 words against
+  gen_r3_opus's 8,305, so the prompts are shorter than the dry run's.
+- **Paid runs:** the yes covers the certificates, the 128 Terra suites and the cross-family survivor certificates,
+  under the $30 cap. Re-measures (step 8) need a separate yes.
 
 ## Open, not fixed here
 

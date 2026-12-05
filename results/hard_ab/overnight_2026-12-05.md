@@ -1,6 +1,10 @@
 # hard_ab overnight report, 2026-12-05
 
-Written by Claude during the run; updated as steps finish. **Status as of 11:30 PST: GATE 1 is done, and the
+Written by Claude during the run; updated as steps finish. **Resumed at 11:40 PST on your word ("resume GATE 2 ...
+then the rest of the paid runs under the $30 cap"). GATE 2 approved at 11:45 ("yes to all 4, go with your
+recommendations"): DEVIATIONS entry 8 and the decisions in entry 9.** Next: step 6 (bug sets), then step 7.
+
+**Status as of 11:30 PST: GATE 1 is done, and the
 experiment stops here on your word ("stop progressing on more designs just finish what we have done").** You answered
 items 1 to 5 (next section). The tooling freeze ran at 11:07 and the paid certifier dry run from 11:08 to 11:29:
 gpt-6-luna and gpt-6.1-terra each certified 21 of the 22 bugs, all 13 S6-kept bugs included; 47 requests, none
