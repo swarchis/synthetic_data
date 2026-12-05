@@ -1,0 +1,21 @@
+{
+  "name": "gen_r8_opus",
+  "description": "SPI target (slave) controller with APB3 interface: 2-stage pin synchronizers, four clock modes defined by SCK edge index, 8/16/32-bit words MSB or LSB first, 4-entry TX and RX FIFOs, one-shot transmit arm sampled at CS assertion, underrun pattern, overflow/underrun/CS-abort flags, CS-inactive timeout with free-running prescaler, sticky interrupts with registered IRQ",
+  "source": "original design (generated)",
+  "license": "Apache-2.0",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_spi_tgt",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}

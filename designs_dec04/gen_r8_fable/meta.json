@@ -1,0 +1,21 @@
+{
+  "name": "gen_r8_fable",
+  "description": "SPI target (slave) controller with APB3 interface: oversampled SCK/CS/MOSI through 2-flop synchronizers, four clock modes, 8/16/32-bit words, MSB or LSB first, 4-entry TX and RX FIFOs, transmit arming captured at CS fall, underrun pattern or repeat-last word, overflow/underrun/CS-abort flags, CS-inactive timeout with prescaler, 8 interrupt sources",
+  "source": "original design written for this benchmark (no third-party code)",
+  "license": "CC0-1.0",
+  "created": "2026-12-04",
+  "kind": "multi_module",
+  "top": "gen_spi_tgt",
+  "build": {
+    "presample_per_op": 25,
+    "multi_k": [
+      2,
+      3,
+      4
+    ],
+    "multi_per_k": 10,
+    "multi_cross_module": true,
+    "holes_per_kind": 4,
+    "timeout": 150
+  }
+}
