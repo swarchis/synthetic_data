@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "Reset gives the pending fields DIV, RLD, WIN and EWT a value with bit 0 flipped (5, 0xFFE, 0xFFE, 1) instead of their reset values from the register table.",
+ "spec_quote": [
+  "While PRESETn = 0, every field holds its reset value from the register table, the synchronized freeze level is 0, IRQ = 0, `rst_req_o` = 0, PREADY = 1, and PRDATA follows its rule with the reset values."
+ ],
+ "input_limits": [],
+ "effect": "Right after reset, PRESC.DIV reads 5 instead of 4, RELOAD.RLD and WINDOW.WIN read 0xFFE instead of 0xFFF, and EWARN.EWT reads 1 instead of 0."
+}

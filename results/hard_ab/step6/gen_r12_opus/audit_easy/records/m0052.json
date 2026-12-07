@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The early-warning comparison is made against EWR minus 1 instead of EWR, so the warning fires one tick late (and never for EWR = 0), contradicting the spec's early-warning rule.",
+ "spec_quote": [
+  "With EWR = 0, the warning comes at the tick that takes CNT from 1 to 0.",
+  "If the new value (CNT \u2212 1) equals the active EWR value, it is an **early warning**: IFR.EWF becomes 1."
+ ],
+ "input_limits": [],
+ "effect": "With EWR = 0, the counter counts down through 1 to 0 but IFR.EWF never becomes 1; for other EWR values the warning comes one tick later than specified."
+}

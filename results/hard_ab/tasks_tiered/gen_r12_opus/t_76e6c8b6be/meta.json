@@ -1,0 +1,32 @@
+{
+  "task_id": "t_76e6c8b6be",
+  "task_type": "bugfix",
+  "label": "reset_wrong",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "reset_wrong",
+    "line": 171,
+    "before": "unlocked <= 1'b0;",
+    "after": "unlocked <= (1'b0) ^ 1;"
+  },
+  "tier": "hard",
+  "kill_runs": 0,
+  "runs": 200,
+  "candidate": "m0026",
+  "spec_quote": [
+    "| 0x018 | SR | 8 | R | 0x00 | Status (see below). |",
+    "Reset, active low, **asynchronous**: every register takes its reset value as soon as PRESETn is 0 and holds it while PRESETn is 0.",
+    "In every cycle with PSEL = 1 and PWRITE = 0 (both the setup and the access cycle of a read), PRDATA shows the current value of the register selected by PADDR[11:2], with reserved bits 0."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r12_opus_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

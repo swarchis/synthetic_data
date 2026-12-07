@@ -1,0 +1,46 @@
+{
+  "task_id": "t_005c908e02",
+  "task_type": "multibug",
+  "label": "multi4",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bugs": [
+    {
+      "type": "invert_if",
+      "line": 385,
+      "before": "if (!rst_n) begin",
+      "after": "if (!(!rst_n)) begin"
+    },
+    {
+      "type": "drop_not",
+      "line": 511,
+      "before": "if (!rst_n) begin",
+      "after": "if (rst_n) begin"
+    },
+    {
+      "type": "logic_flip",
+      "line": 718,
+      "before": "assign ien_wr   = wr & (paddr_w == A_IEN);",
+      "after": "assign ien_wr   = wr | (paddr_w == A_IEN);"
+    },
+    {
+      "type": "signal_swap",
+      "line": 727,
+      "before": "assign win_acc   = win_wr   & unlk & ~wvu;",
+      "after": "assign win_acc   = rld_wr   & unlk & ~wvu;"
+    }
+  ],
+  "failing_tests": [
+    "diff:default:diff_run_0",
+    "diff:default:diff_run_1",
+    "diff:default:diff_run_2",
+    "diff:default:diff_run_3",
+    "diff:default:diff_run_4",
+    "diff:default:diff_run_5",
+    "diff:default:diff_run_6",
+    "diff:default:diff_run_7"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "build_tasks.py v1"
+}

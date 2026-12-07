@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The hold counter's tick decrement now has priority over its reload, so a reset event that raises the request on a tick edge while the hold counter is not 0 decrements it instead of loading it with 4, shortening the minimum reset-request hold.",
+ "spec_quote": [
+  "On the edge of a reset event that raises the request it is loaded with 4, whether or not REQ is already set."
+ ],
+ "input_limits": [],
+ "effect": "With DIV = 0 and strict mode active, a second invalid key written two cycles after a first one leaves RSTSTAT.HOLD at 1 for only 2 cycles instead of 4, so REQ could be cleared too early after the latest reset event."
+}

@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The early-warning comparison is shifted by one: the event fires when CNT - 1 equals EWT_ACT - 1 instead of EWT_ACT. With the reset threshold 0, the decrement that takes CNT to 0 no longer sets INTSTAT.EW.",
+ "spec_quote": [
+  "An **early-warning event** occurs on a decrement for which CNT \u2212 1 equals EWT_ACT.",
+  "INTSTAT.EW sets on that edge."
+ ],
+ "input_limits": [],
+ "effect": "With the early-warning threshold at 0, the counter counts down to 0 but INTSTAT.EW never sets; in general the warning comes one decrement late."
+}

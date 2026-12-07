@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The unlock timer's decrement takes priority over reloading, so an UNLOCK key written while the timer is still running does not reload it to 63. The spec says every UNLOCK reloads the timer whatever the lock state.",
+ "spec_quote": [
+  "The write edge of every UNLOCK key loads it with 63, whether UNLK is 0 or 1 before that edge and whatever else happens on it."
+ ],
+ "input_limits": [],
+ "effect": "Writing UNLOCK a second time while the lock is already open does not extend the open period: STATUS.UNLK drops to 0 well before 63 cycles after the second UNLOCK."
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": "t_c24c404dc0",
+  "task_type": "bugfix",
+  "label": "reset_wrong",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "reset_wrong",
+    "line": 101,
+    "before": "busy   <= 1'b0;",
+    "after": "busy   <= (1'b0) ^ 1;"
+  },
+  "tier": "hard",
+  "kill_runs": 0,
+  "runs": 200,
+  "candidate": "m0009",
+  "spec_quote": [
+    "Reset, active low, **asynchronous**: every register takes its reset value as soon as PRESETn is 0 and holds it while PRESETn is 0.",
+    "| 0x018 | SR | 8 | R | 0x00 | Status (see below). |"
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r12_opus_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

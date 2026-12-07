@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit makes RFCAP.CAP reset to 1 instead of 0, so a read of RFCAP after reset, before any refresh, returns 0x00000001 where the spec gives reset value 0.",
+ "spec_quote": [
+  "While PRESETn = 0, every field holds its reset value from the register table, the synchronized freeze level is 0, IRQ = 0, `rst_req_o` = 0, PREADY = 1, and PRDATA follows its rule with the reset values."
+ ],
+ "input_limits": [],
+ "effect": "After reset, reading RFCAP returns a captured count of 1 instead of 0, although no refresh has executed."
+}

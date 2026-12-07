@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "STATUS.FROZEN follows CTRL.FRZEN alone, ignoring the synchronized freeze_i level, so setting FRZEN freezes the prescaler even with freeze_i low.",
+ "spec_quote": [
+  "STATUS.FROZEN equals the synchronized freeze level AND CTRL.FRZEN."
+ ],
+ "input_limits": [],
+ "effect": "After setting CTRL.FRZEN with freeze_i held at 0, STATUS.FROZEN reads 1 and the prescaler is held, though no freeze was requested."
+}

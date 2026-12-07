@@ -1,0 +1,31 @@
+{
+  "task_id": "t_cfd0a35ce8",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r13_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 539,
+    "before": "end else if (rst_ev & flagged) begin",
+    "after": "end else if (clr_wr_i & clr_i[2]) begin"
+  },
+  "tier": "medium",
+  "kill_runs": 3,
+  "runs": 200,
+  "candidate": "m0048",
+  "spec_quote": [
+    "CAUSE.MULT sets if CAUSE.TO = 1 or CAUSE.EARLY = 1;",
+    "The bit is 1 after the edge."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Original design written from scratch for this benchmark; no third-party code",
+  "license": "Original work, no third-party code",
+  "generator": "hard_ab step6_tasks.py"
+}

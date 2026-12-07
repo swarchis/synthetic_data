@@ -1,0 +1,27 @@
+{
+  "task_id": "t_189b74b01e",
+  "task_type": "bugfix",
+  "label": "reset_wrong",
+  "seed": "gen_r13_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "reset_wrong",
+    "line": 204,
+    "before": "pend  <= RSTVAL;",
+    "after": "pend  <= (RSTVAL) ^ 1;"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0011",
+  "spec_quote": [
+    "While PRESETn = 0, every field holds its reset value from the register table, the synchronized freeze level is 0, IRQ = 0, `rst_req_o` = 0, PREADY = 1, and PRDATA follows its rule with the reset values."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Original design written from scratch for this benchmark; no third-party code",
+  "license": "Original work, no third-party code",
+  "generator": "hard_ab step6_tasks.py"
+}

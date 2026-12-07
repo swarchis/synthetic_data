@@ -1,0 +1,27 @@
+{
+  "task_id": "t_ff57ae641e",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 225,
+    "before": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == ewv);",
+    "after": "assign ew_hit  = tick & ~rfp & (cnt_dec == ewv);"
+  },
+  "tier": "easy",
+  "kill_runs": 32,
+  "runs": 200,
+  "candidate": "m0041",
+  "spec_quote": [
+    "A decrement never produces 0xFFF, so EWR = 0xFFF never gives an early warning."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

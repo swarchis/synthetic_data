@@ -1,0 +1,27 @@
+{
+  "task_id": "t_2a9111a326",
+  "task_type": "bugfix",
+  "label": "width_trunc",
+  "seed": "gen_r12_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "width_trunc",
+    "line": 754,
+    "before": ".wr_data   (PWDATA[7:0]),",
+    "after": ".wr_data   (PWDATA[6:0]),"
+  },
+  "tier": "easy",
+  "kill_runs": 55,
+  "runs": 200,
+  "candidate": "m0085",
+  "spec_quote": [
+    "if its busy flag is 0, the write is *accepted*: on the write edge the programmed value takes the low bits of PWDATA (8 bits for PRESC, 12 bits for the others) and the busy flag sets;"
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Written from scratch for this benchmark; no third-party code",
+  "license": "Original work; no third-party license applies",
+  "generator": "hard_ab step6_tasks.py"
+}

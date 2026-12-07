@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "Writing 1s to INTFLAG no longer clears the flags, breaking its write-1-to-clear behavior.",
+ "spec_quote": [
+  "A write to INTFLAG clears, on the write edge, every flag whose PWDATA bit is 1."
+ ],
+ "input_limits": [],
+ "effect": "After an invalid key sets INTFLAG.KEYERR, writing 0x2 to INTFLAG leaves it set; interrupt flags can only be cleared by reset."
+}

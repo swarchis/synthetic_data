@@ -1,0 +1,27 @@
+{
+  "task_id": "t_81f6dc8fd1",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r12_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 497,
+    "before": "end else if (req_set) begin",
+    "after": "end else if (tick & hold) begin"
+  },
+  "tier": "easy",
+  "kill_runs": 84,
+  "runs": 200,
+  "candidate": "m0067",
+  "spec_quote": [
+    "On the edge of a reset event that raises the request it is loaded with 4, whether or not REQ is already set."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Written from scratch for this benchmark; no third-party code",
+  "license": "Original work; no third-party license applies",
+  "generator": "hard_ab step6_tasks.py"
+}

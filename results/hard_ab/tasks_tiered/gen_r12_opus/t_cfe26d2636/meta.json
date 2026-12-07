@@ -1,0 +1,28 @@
+{
+  "task_id": "t_cfe26d2636",
+  "task_type": "bugfix",
+  "label": "off_by_one",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "off_by_one",
+    "line": 601,
+    "before": "wire rf_early  = rf_try & ~rfp & (cnt > winr_q);",
+    "after": "wire rf_early  = rf_try & ~rfp & (cnt > (winr_q + 1));"
+  },
+  "tier": "easy",
+  "kill_runs": 37,
+  "runs": 200,
+  "candidate": "m0083",
+  "spec_quote": [
+    "Otherwise, if CNT > the active WINR value, it is an **early refresh**.",
+    "IFR.EARLYF becomes 1 at the write edge, and if CFG.ERST = 1 the cycle is a reset event with cause EARLY."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

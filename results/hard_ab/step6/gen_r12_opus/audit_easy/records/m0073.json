@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "A write to IFR clears the flags selected by the interrupt enable register instead of the flags whose PWDATA bit is 1, so writing 1 with IER = 0 does not clear a flag (and writing 0 with IER set clears it).",
+ "spec_quote": [
+  "A write to IFR clears, at its write edge, each flag whose PWDATA bit (3 to 0) is 1, except a flag that is being set by its event in the same cycle: setting wins."
+ ],
+ "input_limits": [],
+ "effect": "Writing 1 to an IFR flag does not clear it when the matching IER bit is 0, so IFR.KEYF stays set after software tries to clear it."
+}

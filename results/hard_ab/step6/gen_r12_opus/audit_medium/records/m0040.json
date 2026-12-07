@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The edit drops the pending-refresh condition from early-warning detection, so a tick that applies a pending refresh while CNT-1 equals EWR sets IFR.EWF. The spec says such a tick is never an early warning.",
+ "spec_quote": [
+  "This tick is neither a timeout nor an early warning, whatever the value of CNT.",
+  "IFR.EWF becomes 1 at the end of a tick cycle in which counter rule 3 decrements CNT to the active EWR value."
+ ],
+ "input_limits": [],
+ "effect": "With RLR = 5 and EWR = 4, starting the watchdog and refreshing at once makes the first tick reload CNT to 5, yet IFR.EWF reads 1 afterwards although CNT never counted down to 4."
+}

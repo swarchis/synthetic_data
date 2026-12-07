@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "Only PWDATA[1:0] reach the PDIV holding value, so bit 2 of every PRESC write is lost; writing 5 reads back 1.",
+ "spec_quote": [
+  "On the write edge W of an accepted write, the holding value takes the written bits and the busy flag becomes 1."
+ ],
+ "input_limits": [],
+ "effect": "After unlocking and writing 5 to PRESC, a read of PRESC returns 1; PDIV codes 4 to 7 cannot be programmed."
+}

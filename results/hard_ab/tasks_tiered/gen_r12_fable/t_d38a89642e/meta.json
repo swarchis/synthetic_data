@@ -1,0 +1,29 @@
+{
+  "task_id": "t_d38a89642e",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r12_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 109,
+    "before": "assign k_start     = key_wr & match_start;",
+    "after": "assign k_start     = match_start;"
+  },
+  "tier": "easy",
+  "kill_runs": 179,
+  "runs": 200,
+  "candidate": "m0006",
+  "spec_quote": [
+    "RUN sets on the write edge of a START key written while RUN = 0.",
+    "No read has any side effect.",
+    "A write to INTEN stores PWDATA[4:0]."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Written from scratch for this benchmark; no third-party code",
+  "license": "Original work; no third-party license applies",
+  "generator": "hard_ab step6_tasks.py"
+}

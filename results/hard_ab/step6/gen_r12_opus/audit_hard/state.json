@@ -1,0 +1,214 @@
+{
+ "candidates": {
+  "63": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "equivalent",
+    "kept": false,
+    "problems": [],
+    "witness": null,
+    "call": "001_63_27_9_8"
+   },
+   "call": "001_63_27_9_8"
+  },
+  "27": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "equivalent",
+    "kept": false,
+    "problems": [],
+    "witness": null,
+    "call": "001_63_27_9_8"
+   },
+   "call": "001_63_27_9_8"
+  },
+  "9": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "sr_reset_value"
+      ],
+      "mutant_failure": "AssertionError: SR during reset reads 0x0f, expected 0x00"
+     },
+     "ok": true
+    },
+    "call": "001_63_27_9_8"
+   },
+   "call": "001_63_27_9_8"
+  },
+  "8": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "reset_values"
+      ],
+      "mutant_failure": "AssertionError: PR reads 0xfe, expected 0xff"
+     },
+     "ok": true
+    },
+    "call": "001_63_27_9_8"
+   },
+   "call": "001_63_27_9_8"
+  },
+  "7": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "equivalent",
+    "kept": false,
+    "problems": [],
+    "witness": null,
+    "call": "002_7_26"
+   },
+   "call": "002_7_26"
+  },
+  "26": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "sr_reset_value"
+      ],
+      "mutant_failure": "AssertionError: SR during reset reads 0x20, expected 0x00"
+     },
+     "ok": true
+    },
+    "call": "002_7_26"
+   },
+   "call": "002_7_26"
+  }
+ },
+ "calls": [
+  {
+   "name": "002_7_26",
+   "start": "2026-12-05T13:52:08",
+   "minutes": 0.67,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 8,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 4376,
+   "input_tokens": 112632,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01UGhvq7fkX1qQcfDBQBM9vr', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r12_opus__audit_hard__95315d8c/002_7_2"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    7,
+    26
+   ],
+   "records_written": [
+    "m0007",
+    "m0026"
+   ],
+   "received": [
+    7,
+    26
+   ]
+  },
+  {
+   "name": "001_63_27_9_8",
+   "start": "2026-12-05T13:52:07",
+   "minutes": 0.95,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 9,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 6856,
+   "input_tokens": 159722,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01BMbBe7Dsc5ucR1rBT1eFEZ', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r12_opus__audit_hard__95315d8c/001_63_"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    63,
+    27,
+    9,
+    8
+   ],
+   "records_written": [
+    "m0008",
+    "m0009",
+    "m0027",
+    "m0063"
+   ],
+   "received": [
+    63,
+    27,
+    9,
+    8
+   ]
+  }
+ ],
+ "limit_waits": 0,
+ "settings": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "batch": 4,
+  "parallel": 2,
+  "call_timeout_min": 75,
+  "max_tries": 3,
+  "tier": "hard",
+  "quota": 14,
+  "design": "designs_dec04/gen_r12_opus",
+  "bugs": "results/hard_ab/step6/gen_r12_opus",
+  "screen": "results/hard_ab/step6/gen_r12_opus/screen.json",
+  "screen_sha256": "62a4d3bc939ff383440a9c91d57883bda17b5d4fb46ba90327fc7d171b026064",
+  "only": null,
+  "prompt_sha256": "80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065"
+ },
+ "next_call": 3,
+ "running": {}
+}

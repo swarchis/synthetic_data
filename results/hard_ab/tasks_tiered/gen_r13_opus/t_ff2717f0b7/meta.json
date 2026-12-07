@@ -1,0 +1,31 @@
+{
+  "task_id": "t_ff2717f0b7",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 366,
+    "before": "if (rfp) begin",
+    "after": "if (above_win) begin"
+  },
+  "tier": "hard",
+  "kill_runs": 0,
+  "runs": 200,
+  "candidate": "m0054",
+  "spec_quote": [
+    "RFP = 1: the request is a **double refresh**.",
+    "On the write edge of every refresh request, CVAL takes COUNT and RES takes the outcome code: 1 for an accepted refresh, 2 for an early refresh, 3 for a double refresh."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r13_opus_r1",
+    "attempt": 2
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

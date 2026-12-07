@@ -1,0 +1,27 @@
+{
+  "task_id": "t_4164c2caf9",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r13_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 460,
+    "before": "assign ew_o       = dec & (cnt_dec == ewt_act_i);",
+    "after": "assign ew_o       = (cnt_dec == ewt_act_i);"
+  },
+  "tier": "easy",
+  "kill_runs": 112,
+  "runs": 200,
+  "candidate": "m0027",
+  "spec_quote": [
+    "An **early-warning event** occurs on a decrement for which CNT \u2212 1 equals EWT_ACT."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Original design written from scratch for this benchmark; no third-party code",
+  "license": "Original work, no third-party code",
+  "generator": "hard_ab step6_tasks.py"
+}

@@ -1,0 +1,168 @@
+{
+ "rows": [
+  {
+   "seed": "gen_r10_opus",
+   "arm": "A",
+   "product": "LIN responder"
+  },
+  {
+   "seed": "gen_r11_opus",
+   "arm": "B",
+   "product": "LIN responder"
+  },
+  {
+   "seed": "gen_r12_fable",
+   "arm": "A",
+   "product": "windowed watchdog",
+   "candidates": 95,
+   "minutes": 18.1,
+   "coverage": 1.0,
+   "statuses": {
+    "fail": 81,
+    "pass": 14
+   },
+   "retried": 0,
+   "queue": {
+    "easy": 78,
+    "medium": 2,
+    "hard": 6
+   },
+   "dropped_before_tiering": {
+    "op blocking_assign": 9
+   },
+   "hard_kr0": 6,
+   "screened": 6,
+   "equivalent": 6,
+   "screen_errors": 0
+  },
+  {
+   "seed": "gen_r13_fable",
+   "arm": "B",
+   "product": "windowed watchdog",
+   "candidates": 90,
+   "minutes": 16.6,
+   "coverage": 1.0,
+   "statuses": {
+    "pass": 18,
+    "fail": 72
+   },
+   "retried": 0,
+   "queue": {
+    "easy": 66,
+    "medium": 5,
+    "hard": 5
+   },
+   "dropped_before_tiering": {
+    "op blocking_assign": 14
+   },
+   "hard_kr0": 4,
+   "screened": 4,
+   "equivalent": 0,
+   "screen_errors": 4
+  },
+  {
+   "seed": "gen_r12_opus",
+   "arm": "A",
+   "product": "windowed watchdog",
+   "candidates": 98,
+   "minutes": 22.2,
+   "coverage": 1.0,
+   "statuses": {
+    "fail": 67,
+    "pass": 31
+   },
+   "retried": 0,
+   "queue": {
+    "easy": 64,
+    "medium": 2,
+    "hard": 12
+   },
+   "dropped_before_tiering": {
+    "op blocking_assign": 20
+   },
+   "hard_kr0": 12,
+   "screened": 12,
+   "equivalent": 6,
+   "screen_errors": 0
+  },
+  {
+   "seed": "gen_r13_opus",
+   "arm": "B",
+   "product": "windowed watchdog",
+   "candidates": 164,
+   "minutes": 23.9,
+   "coverage": 1.0,
+   "statuses": {
+    "fail": 148,
+    "pass": 16
+   },
+   "retried": 0,
+   "queue": {
+    "easy": 146,
+    "medium": 1,
+    "hard": 11
+   },
+   "dropped_before_tiering": {
+    "op blocking_assign": 6
+   },
+   "hard_kr0": 11,
+   "screened": 11,
+   "equivalent": 6,
+   "screen_errors": 0
+  },
+  {
+   "seed": "gen_r10_fable",
+   "arm": "A",
+   "product": "LIN responder"
+  },
+  {
+   "seed": "gen_r11_fable",
+   "arm": "B",
+   "product": "LIN responder"
+  },
+  {
+   "seed": "gen_r8_fable",
+   "arm": "A",
+   "product": "SPI target"
+  },
+  {
+   "seed": "gen_r9_fable",
+   "arm": "B",
+   "product": "SPI target"
+  },
+  {
+   "seed": "gen_r14_opus",
+   "arm": "A",
+   "product": "general-purpose timer"
+  },
+  {
+   "seed": "gen_r15_opus",
+   "arm": "B",
+   "product": "general-purpose timer"
+  },
+  {
+   "seed": "gen_r8_opus",
+   "arm": "A",
+   "product": "SPI target"
+  },
+  {
+   "seed": "gen_r9_opus",
+   "arm": "B",
+   "product": "SPI target"
+  },
+  {
+   "seed": "gen_r14_fable",
+   "arm": "A",
+   "product": "general-purpose timer"
+  },
+  {
+   "seed": "gen_r15_fable",
+   "arm": "B",
+   "product": "general-purpose timer"
+  }
+ ],
+ "spend": {
+  "dryrun": 1.3384878,
+  "step6": 0.0
+ }
+}

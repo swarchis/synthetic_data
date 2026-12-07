@@ -1,0 +1,11 @@
+{
+ "verdict": "keep",
+ "reason": "The edit makes the freeze synchronizer effectively one stage, so FRZIN follows freeze_i one edge earlier than the spec's two-stage timing.",
+ "spec_quote": [
+  "FRZIN is stage 2: the level `freeze_i` has at edge t is in FRZIN after edge t+1."
+ ],
+ "input_limits": [
+  "`freeze_i` must stay at each level for at least 2 PCLK cycles, so that at least 2 consecutive edges sample each level."
+ ],
+ "effect": "STATUS.FRZIN rises and falls right after the first edge that samples the new freeze_i level instead of after the second, so a freeze takes effect one cycle early."
+}

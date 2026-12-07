@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The early-warning condition no longer requires a decrement, so INTSTAT.EW sets whenever CNT-1 equals EWT_ACT, e.g. with the watchdog stopped at CNT=0xFFF and EWT_ACT=0xFFE. The spec raises the event only on a decrement.",
+ "spec_quote": [
+  "An **early-warning event** occurs on a decrement for which CNT \u2212 1 equals EWT_ACT."
+ ],
+ "input_limits": [],
+ "effect": "With the watchdog never started and EWARN programmed to 0xFFE, INTSTAT.EW reads 1 although CNT never decremented from 0xFFF."
+}

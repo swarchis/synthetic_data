@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "Bit 11 of the written reload value is dropped, so an accepted RELOAD write of 0x800 stores 0x000 in RLD and later RLD_ACT. The spec says the pending field takes the low 12 bits of PWDATA.",
+ "spec_quote": [
+  "On the write edge the pending field takes the low bits of PWDATA (4 bits for DIV, 12 bits for RLD, WIN and EWT) and the busy flag sets."
+ ],
+ "input_limits": [],
+ "effect": "After unlocking and writing 0x800 to RELOAD, RELOAD reads back RLD = 0 and RLD_ACT = 0 instead of 0x800, so every counter reload uses the wrong value."
+}

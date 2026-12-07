@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The edit changes only the reset value of the pending copy of each double-buffered register. That pending value is used only while the busy bit is 1, and the busy bit (reset 0) only becomes 1 through an accepted write that overwrites the pending value at the same edge, so the reset value can never reach any output.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

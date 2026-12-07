@@ -1,0 +1,652 @@
+{
+ "seed": "gen_r12_opus",
+ "runs": 200,
+ "quota": {
+  "easy": 13,
+  "medium": 13,
+  "hard": 14
+ },
+ "drop_ops": [
+  "blocking_assign"
+ ],
+ "counts": {
+  "easy": 64,
+  "medium": 2,
+  "hard": 12
+ },
+ "dropped_before_tiering": {
+  "op blocking_assign": 20
+ },
+ "queue": {
+  "easy": [
+   {
+    "idx": 12,
+    "op": "drop_term",
+    "line": 162,
+    "kill_runs": 184,
+    "before": "assign k_start   = key_wr & is_start;",
+    "after": "assign k_start   = is_start;"
+   },
+   {
+    "idx": 50,
+    "op": "off_by_one",
+    "line": 219,
+    "kill_runs": 200,
+    "before": "wire        pwrap    = (pcnt == psc);",
+    "after": "wire        pwrap    = (pcnt == (psc - 1));"
+   },
+   {
+    "idx": 74,
+    "op": "stage_swap",
+    "line": 395,
+    "kill_runs": 200,
+    "before": "irq <= |(ifr & ier);",
+    "after": "irq <= |(ifr & wdata);"
+   },
+   {
+    "idx": 86,
+    "op": "width_trunc",
+    "line": 453,
+    "kill_runs": 200,
+    "before": "wire [9:0] widx   = PADDR[11:2];",
+    "after": "wire [9:0] widx   = PADDR[10:2];"
+   },
+   {
+    "idx": 6,
+    "op": "priority_swap",
+    "line": 102,
+    "kill_runs": 108,
+    "before": "end else if (busy) begin",
+    "after": "end else if (wr) begin"
+   },
+   {
+    "idx": 62,
+    "op": "reset_wrong",
+    "line": 333,
+    "kill_runs": 200,
+    "before": "rst_req <= 1'b0;",
+    "after": "rst_req <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 41,
+    "op": "drop_term",
+    "line": 225,
+    "kill_runs": 32,
+    "before": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == ewv);",
+    "after": "assign ew_hit  = tick & ~rfp & (cnt_dec == ewv);"
+   },
+   {
+    "idx": 85,
+    "op": "off_by_one",
+    "line": 602,
+    "kill_runs": 57,
+    "before": "wire rf_ok     = rf_try & ~rfp & ~(cnt > winr_q);",
+    "after": "wire rf_ok     = rf_try & ~rfp & ~(cnt > (winr_q + 1));"
+   },
+   {
+    "idx": 73,
+    "op": "stage_swap",
+    "line": 372,
+    "kill_runs": 200,
+    "before": "wire [3:0] flag_clr = ifr_wr ? wdata : 4'b0000;",
+    "after": "wire [3:0] flag_clr = ifr_wr ? ier : 4'b0000;"
+   },
+   {
+    "idx": 94,
+    "op": "width_trunc",
+    "line": 632,
+    "kill_runs": 86,
+    "before": ".wclr     (PWDATA[3:0]),",
+    "after": ".wclr     (PWDATA[2:0]),"
+   },
+   {
+    "idx": 25,
+    "op": "priority_swap",
+    "line": 176,
+    "kill_runs": 198,
+    "before": "end else if (k_relock | k_bad) begin",
+    "after": "end else if (unlocked) begin"
+   },
+   {
+    "idx": 68,
+    "op": "drop_term",
+    "line": 387,
+    "kill_runs": 200,
+    "before": "ifr <= (ifr & ~flag_clr) | flag_set;",
+    "after": "ifr <= (ifr & ~flag_clr);"
+   },
+   {
+    "idx": 83,
+    "op": "off_by_one",
+    "line": 601,
+    "kill_runs": 37,
+    "before": "wire rf_early  = rf_try & ~rfp & (cnt > winr_q);",
+    "after": "wire rf_early  = rf_try & ~rfp & (cnt > (winr_q + 1));"
+   },
+   {
+    "idx": 1,
+    "op": "stage_swap",
+    "line": 67,
+    "kill_runs": 111,
+    "before": "assign q = sync_q;",
+    "after": "assign q = meta_q;"
+   },
+   {
+    "idx": 88,
+    "op": "width_trunc",
+    "line": 544,
+    "kill_runs": 115,
+    "before": "cfg[3:0]      <= PWDATA[3:0];",
+    "after": "cfg[2:0]      <= PWDATA[3:0];"
+   },
+   {
+    "idx": 77,
+    "op": "drop_term",
+    "line": 518,
+    "kill_runs": 106,
+    "before": "assign frozen = frz_sync & cfg[CFG_FRZEN];",
+    "after": "assign frozen = frz_sync;"
+   },
+   {
+    "idx": 52,
+    "op": "off_by_one",
+    "line": 225,
+    "kill_runs": 142,
+    "before": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == ewv);",
+    "after": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == (ewv - 1));"
+   },
+   {
+    "idx": 0,
+    "op": "stage_swap",
+    "line": 63,
+    "kill_runs": 111,
+    "before": "sync_q <= meta_q;",
+    "after": "sync_q <= d;"
+   },
+   {
+    "idx": 92,
+    "op": "width_trunc",
+    "line": 579,
+    "kill_runs": 98,
+    "before": ".wdata  (PWDATA[11:0]),",
+    "after": ".wdata  (PWDATA[10:0]),"
+   },
+   {
+    "idx": 59,
+    "op": "drop_term",
+    "line": 327,
+    "kill_runs": 200,
+    "before": "cause <= (cause & ~cause_clr) | cause_set;",
+    "after": "cause <= (cause & ~cause_clr);"
+   },
+   {
+    "idx": 53,
+    "op": "off_by_one",
+    "line": 225,
+    "kill_runs": 140,
+    "before": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == ewv);",
+    "after": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == (ewv + 1));"
+   },
+   {
+    "idx": 95,
+    "op": "width_trunc",
+    "line": 650,
+    "kill_runs": 199,
+    "before": ".wdata     (PWDATA[3:0]),",
+    "after": ".wdata     (PWDATA[2:0]),"
+   },
+   {
+    "idx": 81,
+    "op": "drop_term",
+    "line": 545,
+    "kill_runs": 86,
+    "before": "cfg[CFG_LOCK] <= cfg[CFG_LOCK] | PWDATA[4];",
+    "after": "cfg[CFG_LOCK] <= cfg[CFG_LOCK];"
+   },
+   {
+    "idx": 51,
+    "op": "off_by_one",
+    "line": 219,
+    "kill_runs": 200,
+    "before": "wire        pwrap    = (pcnt == psc);",
+    "after": "wire        pwrap    = (pcnt == (psc + 1));"
+   },
+   {
+    "idx": 87,
+    "op": "width_trunc",
+    "line": 527,
+    "kill_runs": 200,
+    "before": ".key_val   (PWDATA[15:0]),",
+    "after": ".key_val   (PWDATA[14:0]),"
+   },
+   {
+    "idx": 39,
+    "op": "drop_term",
+    "line": 225,
+    "kill_runs": 119,
+    "before": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == ewv);",
+    "after": "assign ew_hit  = ~rfp & ~cnt_zero & (cnt_dec == ewv);"
+   },
+   {
+    "idx": 82,
+    "op": "off_by_one",
+    "line": 601,
+    "kill_runs": 71,
+    "before": "wire rf_early  = rf_try & ~rfp & (cnt > winr_q);",
+    "after": "wire rf_early  = rf_try & ~rfp & (cnt > (winr_q - 1));"
+   },
+   {
+    "idx": 91,
+    "op": "width_trunc",
+    "line": 569,
+    "kill_runs": 46,
+    "before": ".wdata  (PWDATA[11:0]),",
+    "after": ".wdata  (PWDATA[10:0]),"
+   },
+   {
+    "idx": 38,
+    "op": "drop_term",
+    "line": 224,
+    "kill_runs": 200,
+    "before": "assign timeout = tick & ~rfp & cnt_zero;",
+    "after": "assign timeout = tick & ~rfp;"
+   },
+   {
+    "idx": 84,
+    "op": "off_by_one",
+    "line": 602,
+    "kill_runs": 95,
+    "before": "wire rf_ok     = rf_try & ~rfp & ~(cnt > winr_q);",
+    "after": "wire rf_ok     = rf_try & ~rfp & ~(cnt > (winr_q - 1));"
+   },
+   {
+    "idx": 90,
+    "op": "width_trunc",
+    "line": 559,
+    "kill_runs": 58,
+    "before": ".wdata  (PWDATA[7:0]),",
+    "after": ".wdata  (PWDATA[6:0]),"
+   },
+   {
+    "idx": 15,
+    "op": "drop_term",
+    "line": 163,
+    "kill_runs": 200,
+    "before": "assign k_refresh = key_wr & is_refresh;",
+    "after": "assign k_refresh = key_wr;"
+   },
+   {
+    "idx": 89,
+    "op": "width_trunc",
+    "line": 544,
+    "kill_runs": 115,
+    "before": "cfg[3:0]      <= PWDATA[3:0];",
+    "after": "cfg[3:0]      <= PWDATA[2:0];"
+   },
+   {
+    "idx": 45,
+    "op": "drop_term",
+    "line": 280,
+    "kill_runs": 178,
+    "before": "else if (tick & rfp)",
+    "after": "else if (rfp)"
+   },
+   {
+    "idx": 93,
+    "op": "width_trunc",
+    "line": 589,
+    "kill_runs": 75,
+    "before": ".wdata  (PWDATA[11:0]),",
+    "after": ".wdata  (PWDATA[10:0]),"
+   },
+   {
+    "idx": 36,
+    "op": "drop_term",
+    "line": 224,
+    "kill_runs": 166,
+    "before": "assign timeout = tick & ~rfp & cnt_zero;",
+    "after": "assign timeout = ~rfp & cnt_zero;"
+   },
+   {
+    "idx": 20,
+    "op": "drop_term",
+    "line": 165,
+    "kill_runs": 200,
+    "before": "assign viol      = k_bad | (prot_wr & ~unlocked);",
+    "after": "assign viol      = k_bad | (~unlocked);"
+   },
+   {
+    "idx": 42,
+    "op": "drop_term",
+    "line": 225,
+    "kill_runs": 200,
+    "before": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == ewv);",
+    "after": "assign ew_hit  = tick & ~rfp & ~cnt_zero;"
+   },
+   {
+    "idx": 43,
+    "op": "drop_term",
+    "line": 265,
+    "kill_runs": 193,
+    "before": "if (rfp | cnt_zero)",
+    "after": "if (cnt_zero)"
+   },
+   {
+    "idx": 34,
+    "op": "drop_term",
+    "line": 223,
+    "kill_runs": 98,
+    "before": "assign tick    = counting & pwrap;",
+    "after": "assign tick    = pwrap;"
+   },
+   {
+    "idx": 46,
+    "op": "drop_term",
+    "line": 280,
+    "kill_runs": 174,
+    "before": "else if (tick & rfp)",
+    "after": "else if (tick)"
+   },
+   {
+    "idx": 44,
+    "op": "drop_term",
+    "line": 265,
+    "kill_runs": 193,
+    "before": "if (rfp | cnt_zero)",
+    "after": "if (rfp)"
+   },
+   {
+    "idx": 22,
+    "op": "drop_term",
+    "line": 176,
+    "kill_runs": 148,
+    "before": "end else if (k_relock | k_bad) begin",
+    "after": "end else if (k_bad) begin"
+   },
+   {
+    "idx": 18,
+    "op": "drop_term",
+    "line": 165,
+    "kill_runs": 177,
+    "before": "assign viol      = k_bad | (prot_wr & ~unlocked);",
+    "after": "assign viol      = (prot_wr & ~unlocked);"
+   },
+   {
+    "idx": 58,
+    "op": "drop_term",
+    "line": 327,
+    "kill_runs": 200,
+    "before": "cause <= (cause & ~cause_clr) | cause_set;",
+    "after": "cause <= cause_set;"
+   },
+   {
+    "idx": 35,
+    "op": "drop_term",
+    "line": 223,
+    "kill_runs": 199,
+    "before": "assign tick    = counting & pwrap;",
+    "after": "assign tick    = counting;"
+   },
+   {
+    "idx": 19,
+    "op": "drop_term",
+    "line": 165,
+    "kill_runs": 200,
+    "before": "assign viol      = k_bad | (prot_wr & ~unlocked);",
+    "after": "assign viol      = k_bad;"
+   },
+   {
+    "idx": 67,
+    "op": "drop_term",
+    "line": 387,
+    "kill_runs": 200,
+    "before": "ifr <= (ifr & ~flag_clr) | flag_set;",
+    "after": "ifr <= flag_set;"
+   },
+   {
+    "idx": 21,
+    "op": "drop_term",
+    "line": 165,
+    "kill_runs": 200,
+    "before": "assign viol      = k_bad | (prot_wr & ~unlocked);",
+    "after": "assign viol      = k_bad | (prot_wr);"
+   },
+   {
+    "idx": 37,
+    "op": "drop_term",
+    "line": 224,
+    "kill_runs": 31,
+    "before": "assign timeout = tick & ~rfp & cnt_zero;",
+    "after": "assign timeout = tick & cnt_zero;"
+   },
+   {
+    "idx": 61,
+    "op": "drop_term",
+    "line": 327,
+    "kill_runs": 197,
+    "before": "cause <= (cause & ~cause_clr) | cause_set;",
+    "after": "cause <= (cause) | cause_set;"
+   },
+   {
+    "idx": 13,
+    "op": "drop_term",
+    "line": 162,
+    "kill_runs": 200,
+    "before": "assign k_start   = key_wr & is_start;",
+    "after": "assign k_start   = key_wr;"
+   },
+   {
+    "idx": 23,
+    "op": "drop_term",
+    "line": 176,
+    "kill_runs": 197,
+    "before": "end else if (k_relock | k_bad) begin",
+    "after": "end else if (k_relock) begin"
+   },
+   {
+    "idx": 69,
+    "op": "drop_term",
+    "line": 387,
+    "kill_runs": 200,
+    "before": "ifr <= (ifr & ~flag_clr) | flag_set;",
+    "after": "ifr <= (~flag_clr) | flag_set;"
+   },
+   {
+    "idx": 72,
+    "op": "drop_term",
+    "line": 395,
+    "kill_runs": 200,
+    "before": "irq <= |(ifr & ier);",
+    "after": "irq <= |(ifr);"
+   },
+   {
+    "idx": 17,
+    "op": "drop_term",
+    "line": 164,
+    "kill_runs": 200,
+    "before": "assign prot_ok   = prot_wr & unlocked;",
+    "after": "assign prot_ok   = prot_wr;"
+   },
+   {
+    "idx": 70,
+    "op": "drop_term",
+    "line": 387,
+    "kill_runs": 200,
+    "before": "ifr <= (ifr & ~flag_clr) | flag_set;",
+    "after": "ifr <= (ifr) | flag_set;"
+   },
+   {
+    "idx": 79,
+    "op": "drop_term",
+    "line": 543,
+    "kill_runs": 200,
+    "before": "end else if (prot_ok & sel_cfg) begin",
+    "after": "end else if (prot_ok) begin"
+   },
+   {
+    "idx": 78,
+    "op": "drop_term",
+    "line": 543,
+    "kill_runs": 200,
+    "before": "end else if (prot_ok & sel_cfg) begin",
+    "after": "end else if (sel_cfg) begin"
+   },
+   {
+    "idx": 14,
+    "op": "drop_term",
+    "line": 163,
+    "kill_runs": 200,
+    "before": "assign k_refresh = key_wr & is_refresh;",
+    "after": "assign k_refresh = is_refresh;"
+   },
+   {
+    "idx": 16,
+    "op": "drop_term",
+    "line": 164,
+    "kill_runs": 200,
+    "before": "assign prot_ok   = prot_wr & unlocked;",
+    "after": "assign prot_ok   = unlocked;"
+   },
+   {
+    "idx": 60,
+    "op": "drop_term",
+    "line": 327,
+    "kill_runs": 200,
+    "before": "cause <= (cause & ~cause_clr) | cause_set;",
+    "after": "cause <= (~cause_clr) | cause_set;"
+   },
+   {
+    "idx": 76,
+    "op": "drop_term",
+    "line": 518,
+    "kill_runs": 199,
+    "before": "assign frozen = frz_sync & cfg[CFG_FRZEN];",
+    "after": "assign frozen = cfg[CFG_FRZEN];"
+   },
+   {
+    "idx": 71,
+    "op": "drop_term",
+    "line": 395,
+    "kill_runs": 200,
+    "before": "irq <= |(ifr & ier);",
+    "after": "irq <= |(ier);"
+   }
+  ],
+  "medium": [
+   {
+    "idx": 40,
+    "op": "drop_term",
+    "line": 225,
+    "kill_runs": 19,
+    "before": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == ewv);",
+    "after": "assign ew_hit  = tick & ~cnt_zero & (cnt_dec == ewv);"
+   },
+   {
+    "idx": 80,
+    "op": "drop_term",
+    "line": 545,
+    "kill_runs": 14,
+    "before": "cfg[CFG_LOCK] <= cfg[CFG_LOCK] | PWDATA[4];",
+    "after": "cfg[CFG_LOCK] <= PWDATA[4];"
+   }
+  ],
+  "hard": [
+   {
+    "idx": 63,
+    "op": "reset_wrong",
+    "line": 334,
+    "kill_runs": 0,
+    "before": "hold    <= 4'd0;",
+    "after": "hold    <= (4'd0) ^ 1;"
+   },
+   {
+    "idx": 47,
+    "op": "priority_swap",
+    "line": 243,
+    "kill_runs": 0,
+    "before": "end else if (start) begin",
+    "after": "end else if (counting) begin"
+   },
+   {
+    "idx": 2,
+    "op": "reset_wrong",
+    "line": 59,
+    "kill_runs": 0,
+    "before": "meta_q <= 1'b0;",
+    "after": "meta_q <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 49,
+    "op": "priority_swap",
+    "line": 280,
+    "kill_runs": 0,
+    "before": "else if (tick & rfp)",
+    "after": "else if (refresh)"
+   },
+   {
+    "idx": 27,
+    "op": "reset_wrong",
+    "line": 172,
+    "kill_runs": 0,
+    "before": "ucnt     <= {UWIN_W{1'b0}};",
+    "after": "ucnt     <= ({UWIN_W{1'b0}}) ^ 1;"
+   },
+   {
+    "idx": 24,
+    "op": "priority_swap",
+    "line": 173,
+    "kill_runs": 0,
+    "before": "end else if (k_unlock) begin",
+    "after": "end else if (k_relock | k_bad) begin"
+   },
+   {
+    "idx": 9,
+    "op": "reset_wrong",
+    "line": 101,
+    "kill_runs": 0,
+    "before": "busy   <= 1'b0;",
+    "after": "busy   <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 48,
+    "op": "priority_swap",
+    "line": 262,
+    "kill_runs": 0,
+    "before": "end else if (start) begin",
+    "after": "end else if (tick) begin"
+   },
+   {
+    "idx": 8,
+    "op": "reset_wrong",
+    "line": 100,
+    "kill_runs": 0,
+    "before": "active <= RST;",
+    "after": "active <= (RST) ^ 1;"
+   },
+   {
+    "idx": 3,
+    "op": "reset_wrong",
+    "line": 60,
+    "kill_runs": 0,
+    "before": "sync_q <= 1'b0;",
+    "after": "sync_q <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 7,
+    "op": "reset_wrong",
+    "line": 99,
+    "kill_runs": 0,
+    "before": "pend   <= RST;",
+    "after": "pend   <= (RST) ^ 1;"
+   },
+   {
+    "idx": 26,
+    "op": "reset_wrong",
+    "line": 171,
+    "kill_runs": 0,
+    "before": "unlocked <= 1'b0;",
+    "after": "unlocked <= (1'b0) ^ 1;"
+   }
+  ]
+ }
+}

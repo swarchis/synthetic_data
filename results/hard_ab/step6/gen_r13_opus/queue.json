@@ -1,0 +1,1292 @@
+{
+ "seed": "gen_r13_opus",
+ "runs": 200,
+ "quota": {
+  "easy": 13,
+  "medium": 13,
+  "hard": 14
+ },
+ "drop_ops": [
+  "blocking_assign"
+ ],
+ "counts": {
+  "easy": 146,
+  "medium": 1,
+  "hard": 11
+ },
+ "dropped_before_tiering": {
+  "op blocking_assign": 6
+ },
+ "queue": {
+  "easy": [
+   {
+    "idx": 76,
+    "op": "drop_term",
+    "line": 502,
+    "kill_runs": 58,
+    "before": "end else if (clr_wr & clr_data[2]) begin",
+    "after": "end else if (clr_data[2]) begin"
+   },
+   {
+    "idx": 158,
+    "op": "width_trunc",
+    "line": 975,
+    "kill_runs": 172,
+    "before": ".wdata   (PWDATA[2:0]),",
+    "after": ".wdata   (PWDATA[1:0]),"
+   },
+   {
+    "idx": 32,
+    "op": "stage_swap",
+    "line": 258,
+    "kill_runs": 200,
+    "before": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh | is_relock);",
+    "after": "assign bad_key     = key_wr & ~(is_start | unlk | is_refresh | is_relock);"
+   },
+   {
+    "idx": 150,
+    "op": "reset_wrong",
+    "line": 741,
+    "kill_runs": 200,
+    "before": "frzen <= 1'b0;",
+    "after": "frzen <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 60,
+    "op": "off_by_one",
+    "line": 379,
+    "kill_runs": 148,
+    "before": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == ewv_act);",
+    "after": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == (ewv_act + 1));"
+   },
+   {
+    "idx": 82,
+    "op": "priority_swap",
+    "line": 467,
+    "kill_runs": 45,
+    "before": "end else if (viol) begin",
+    "after": "end else if (clr_wr & clr_data[8]) begin"
+   },
+   {
+    "idx": 147,
+    "op": "drop_term",
+    "line": 752,
+    "kill_runs": 160,
+    "before": "assign wopen = run & (cnt <= win_act);",
+    "after": "assign wopen = run;"
+   },
+   {
+    "idx": 162,
+    "op": "width_trunc",
+    "line": 1049,
+    "kill_runs": 200,
+    "before": ".clr_data   (PWDATA[8:0]),",
+    "after": ".clr_data   (PWDATA[7:0]),"
+   },
+   {
+    "idx": 63,
+    "op": "stage_swap",
+    "line": 355,
+    "kill_runs": 105,
+    "before": "assign above_win = (cnt > win_act);",
+    "after": "assign above_win = (cap_val > win_act);"
+   },
+   {
+    "idx": 3,
+    "op": "reset_wrong",
+    "line": 67,
+    "kill_runs": 200,
+    "before": "stage2 <= 1'b0;",
+    "after": "stage2 <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 12,
+    "op": "off_by_one",
+    "line": 128,
+    "kill_runs": 200,
+    "before": "assign tick     = counting & (div_cnt == last_cnt);",
+    "after": "assign tick     = counting & (div_cnt == (last_cnt + 1));"
+   },
+   {
+    "idx": 83,
+    "op": "priority_swap",
+    "line": 480,
+    "kill_runs": 26,
+    "before": "end else if (viol_tmo) begin",
+    "after": "end else if (clr_wr & clr_data[0]) begin"
+   },
+   {
+    "idx": 129,
+    "op": "drop_term",
+    "line": 728,
+    "kill_runs": 200,
+    "before": "assign ewv_acc   = ewv_wr   & unlk & ~evu;",
+    "after": "assign ewv_acc   = ewv_wr & ~evu;"
+   },
+   {
+    "idx": 156,
+    "op": "width_trunc",
+    "line": 892,
+    "kill_runs": 150,
+    "before": ".paddr_w    (PADDR[11:2]),",
+    "after": ".paddr_w    (PADDR[10:2]),"
+   },
+   {
+    "idx": 0,
+    "op": "stage_swap",
+    "line": 70,
+    "kill_runs": 141,
+    "before": "stage2 <= stage1;",
+    "after": "stage2 <= d;"
+   },
+   {
+    "idx": 19,
+    "op": "reset_wrong",
+    "line": 189,
+    "kill_runs": 200,
+    "before": "busy <= 1'b0;",
+    "after": "busy <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 149,
+    "op": "off_by_one",
+    "line": 752,
+    "kill_runs": 63,
+    "before": "assign wopen = run & (cnt <= win_act);",
+    "after": "assign wopen = run & (cnt <= (win_act + 1));"
+   },
+   {
+    "idx": 10,
+    "op": "priority_swap",
+    "line": 136,
+    "kill_runs": 200,
+    "before": "end else if (tick) begin",
+    "after": "end else if (counting) begin"
+   },
+   {
+    "idx": 52,
+    "op": "drop_term",
+    "line": 404,
+    "kill_runs": 197,
+    "before": "end else if (tick & rfp) begin",
+    "after": "end else if (rfp) begin"
+   },
+   {
+    "idx": 157,
+    "op": "width_trunc",
+    "line": 938,
+    "kill_runs": 200,
+    "before": ".key         (PWDATA[15:0]),",
+    "after": ".key         (PWDATA[14:0]),"
+   },
+   {
+    "idx": 61,
+    "op": "stage_swap",
+    "line": 353,
+    "kill_runs": 200,
+    "before": "assign zero      = (cnt == 12'd0);",
+    "after": "assign zero      = (cap_val == 12'd0);"
+   },
+   {
+    "idx": 64,
+    "op": "reset_wrong",
+    "line": 416,
+    "kill_runs": 174,
+    "before": "cap_val <= 12'd0;",
+    "after": "cap_val <= (12'd0) ^ 1;"
+   },
+   {
+    "idx": 57,
+    "op": "off_by_one",
+    "line": 355,
+    "kill_runs": 64,
+    "before": "assign above_win = (cnt > win_act);",
+    "after": "assign above_win = (cnt > (win_act - 1));"
+   },
+   {
+    "idx": 89,
+    "op": "drop_term",
+    "line": 569,
+    "kill_runs": 200,
+    "before": "iflag <= set_vec | (iflag & ~clr_vec);",
+    "after": "iflag <= set_vec | (~clr_vec);"
+   },
+   {
+    "idx": 160,
+    "op": "width_trunc",
+    "line": 997,
+    "kill_runs": 159,
+    "before": ".wdata   (PWDATA[11:0]),",
+    "after": ".wdata   (PWDATA[10:0]),"
+   },
+   {
+    "idx": 93,
+    "op": "stage_swap",
+    "line": 560,
+    "kill_runs": 200,
+    "before": "assign clr_vec = flag_wr ? wdata : 4'b0000;",
+    "after": "assign clr_vec = flag_wr ? ien : 4'b0000;"
+   },
+   {
+    "idx": 151,
+    "op": "reset_wrong",
+    "line": 742,
+    "kill_runs": 200,
+    "before": "dblv  <= 1'b0;",
+    "after": "dblv  <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 148,
+    "op": "off_by_one",
+    "line": 752,
+    "kill_runs": 98,
+    "before": "assign wopen = run & (cnt <= win_act);",
+    "after": "assign wopen = run & (cnt <= (win_act - 1));"
+   },
+   {
+    "idx": 102,
+    "op": "drop_term",
+    "line": 712,
+    "kill_runs": 200,
+    "before": "assign ctrl_wr  = wr & (paddr_w == A_CTRL);",
+    "after": "assign ctrl_wr  = wr;"
+   },
+   {
+    "idx": 159,
+    "op": "width_trunc",
+    "line": 986,
+    "kill_runs": 70,
+    "before": ".wdata   (PWDATA[11:0]),",
+    "after": ".wdata   (PWDATA[10:0]),"
+   },
+   {
+    "idx": 62,
+    "op": "stage_swap",
+    "line": 354,
+    "kill_runs": 200,
+    "before": "assign cnt_dec   = cnt - 12'd1;",
+    "after": "assign cnt_dec   = cap_val - 12'd1;"
+   },
+   {
+    "idx": 65,
+    "op": "reset_wrong",
+    "line": 417,
+    "kill_runs": 174,
+    "before": "cap_res <= 2'b00;",
+    "after": "cap_res <= (2'b00) ^ 1;"
+   },
+   {
+    "idx": 58,
+    "op": "off_by_one",
+    "line": 355,
+    "kill_runs": 27,
+    "before": "assign above_win = (cnt > win_act);",
+    "after": "assign above_win = (cnt > (win_act + 1));"
+   },
+   {
+    "idx": 23,
+    "op": "drop_term",
+    "line": 257,
+    "kill_runs": 200,
+    "before": "assign refresh_req = key_wr & is_refresh & run;",
+    "after": "assign refresh_req = is_refresh & run;"
+   },
+   {
+    "idx": 163,
+    "op": "width_trunc",
+    "line": 1069,
+    "kill_runs": 200,
+    "before": ".wdata   (PWDATA[3:0]),",
+    "after": ".wdata   (PWDATA[2:0]),"
+   },
+   {
+    "idx": 1,
+    "op": "stage_swap",
+    "line": 74,
+    "kill_runs": 141,
+    "before": "assign q = stage2;",
+    "after": "assign q = stage1;"
+   },
+   {
+    "idx": 18,
+    "op": "reset_wrong",
+    "line": 188,
+    "kill_runs": 200,
+    "before": "hold <= RV;",
+    "after": "hold <= (RV) ^ 1;"
+   },
+   {
+    "idx": 59,
+    "op": "off_by_one",
+    "line": 379,
+    "kill_runs": 192,
+    "before": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == ewv_act);",
+    "after": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == (ewv_act - 1));"
+   },
+   {
+    "idx": 135,
+    "op": "drop_term",
+    "line": 733,
+    "kill_runs": 137,
+    "before": "| (win_wr   & ~win_acc)",
+    "after": "| (win_wr   & ~win_acc);"
+   },
+   {
+    "idx": 161,
+    "op": "width_trunc",
+    "line": 1008,
+    "kill_runs": 109,
+    "before": ".wdata   (PWDATA[11:0]),",
+    "after": ".wdata   (PWDATA[10:0]),"
+   },
+   {
+    "idx": 94,
+    "op": "stage_swap",
+    "line": 591,
+    "kill_runs": 200,
+    "before": "irq <= |(iflag & ien);",
+    "after": "irq <= |(iflag & wdata);"
+   },
+   {
+    "idx": 11,
+    "op": "off_by_one",
+    "line": 128,
+    "kill_runs": 200,
+    "before": "assign tick     = counting & (div_cnt == last_cnt);",
+    "after": "assign tick     = counting & (div_cnt == (last_cnt - 1));"
+   },
+   {
+    "idx": 68,
+    "op": "drop_term",
+    "line": 459,
+    "kill_runs": 128,
+    "before": "assign viol = viol_tmo | viol_early | viol_dbl;",
+    "after": "assign viol = viol_tmo | viol_dbl;"
+   },
+   {
+    "idx": 110,
+    "op": "drop_term",
+    "line": 716,
+    "kill_runs": 200,
+    "before": "assign ewv_wr   = wr & (paddr_w == A_EWARN);",
+    "after": "assign ewv_wr   = wr;"
+   },
+   {
+    "idx": 75,
+    "op": "drop_term",
+    "line": 492,
+    "kill_runs": 95,
+    "before": "end else if (clr_wr & clr_data[1]) begin",
+    "after": "end else if (clr_wr) begin"
+   },
+   {
+    "idx": 109,
+    "op": "drop_term",
+    "line": 716,
+    "kill_runs": 200,
+    "before": "assign ewv_wr   = wr & (paddr_w == A_EWARN);",
+    "after": "assign ewv_wr   = (paddr_w == A_EWARN);"
+   },
+   {
+    "idx": 130,
+    "op": "drop_term",
+    "line": 728,
+    "kill_runs": 120,
+    "before": "assign ewv_acc   = ewv_wr   & unlk & ~evu;",
+    "after": "assign ewv_acc   = ewv_wr   & unlk;"
+   },
+   {
+    "idx": 143,
+    "op": "drop_term",
+    "line": 733,
+    "kill_runs": 77,
+    "before": "| (win_wr   & ~win_acc)",
+    "after": "| (win_wr)"
+   },
+   {
+    "idx": 33,
+    "op": "drop_term",
+    "line": 360,
+    "kill_runs": 199,
+    "before": "assign rf_dbl     = refresh_req & rfp;",
+    "after": "assign rf_dbl     = rfp;"
+   },
+   {
+    "idx": 36,
+    "op": "drop_term",
+    "line": 361,
+    "kill_runs": 116,
+    "before": "assign viol_dbl   = rf_dbl & dblv;",
+    "after": "assign viol_dbl   = rf_dbl;"
+   },
+   {
+    "idx": 106,
+    "op": "drop_term",
+    "line": 714,
+    "kill_runs": 200,
+    "before": "assign rld_wr   = wr & (paddr_w == A_RELOAD);",
+    "after": "assign rld_wr   = wr;"
+   },
+   {
+    "idx": 120,
+    "op": "drop_term",
+    "line": 725,
+    "kill_runs": 200,
+    "before": "assign presc_acc = presc_wr & unlk & ~pvu;",
+    "after": "assign presc_acc = presc_wr & ~pvu;"
+   },
+   {
+    "idx": 73,
+    "op": "drop_term",
+    "line": 482,
+    "kill_runs": 184,
+    "before": "end else if (clr_wr & clr_data[0]) begin",
+    "after": "end else if (clr_wr) begin"
+   },
+   {
+    "idx": 8,
+    "op": "drop_term",
+    "line": 128,
+    "kill_runs": 68,
+    "before": "assign tick     = counting & (div_cnt == last_cnt);",
+    "after": "assign tick     = (div_cnt == last_cnt);"
+   },
+   {
+    "idx": 40,
+    "op": "drop_term",
+    "line": 363,
+    "kill_runs": 200,
+    "before": "assign rf_acc     = refresh_req & ~rfp & ~above_win;",
+    "after": "assign rf_acc     = ~rfp & ~above_win;"
+   },
+   {
+    "idx": 144,
+    "op": "drop_term",
+    "line": 734,
+    "kill_runs": 200,
+    "before": "| (ewv_wr   & ~ewv_acc);",
+    "after": "| (~ewv_acc);"
+   },
+   {
+    "idx": 122,
+    "op": "drop_term",
+    "line": 726,
+    "kill_runs": 200,
+    "before": "assign rld_acc   = rld_wr   & unlk & ~rvu;",
+    "after": "assign rld_acc   = unlk & ~rvu;"
+   },
+   {
+    "idx": 74,
+    "op": "drop_term",
+    "line": 492,
+    "kill_runs": 139,
+    "before": "end else if (clr_wr & clr_data[1]) begin",
+    "after": "end else if (clr_data[1]) begin"
+   },
+   {
+    "idx": 42,
+    "op": "drop_term",
+    "line": 363,
+    "kill_runs": 140,
+    "before": "assign rf_acc     = refresh_req & ~rfp & ~above_win;",
+    "after": "assign rf_acc     = refresh_req & ~rfp;"
+   },
+   {
+    "idx": 145,
+    "op": "drop_term",
+    "line": 734,
+    "kill_runs": 79,
+    "before": "| (ewv_wr   & ~ewv_acc);",
+    "after": "| (ewv_wr);"
+   },
+   {
+    "idx": 97,
+    "op": "drop_term",
+    "line": 709,
+    "kill_runs": 200,
+    "before": "assign wr       = psel & penable & pwrite;",
+    "after": "assign wr       = psel & pwrite;"
+   },
+   {
+    "idx": 119,
+    "op": "drop_term",
+    "line": 725,
+    "kill_runs": 200,
+    "before": "assign presc_acc = presc_wr & unlk & ~pvu;",
+    "after": "assign presc_acc = unlk & ~pvu;"
+   },
+   {
+    "idx": 128,
+    "op": "drop_term",
+    "line": 728,
+    "kill_runs": 200,
+    "before": "assign ewv_acc   = ewv_wr   & unlk & ~evu;",
+    "after": "assign ewv_acc   = unlk & ~evu;"
+   },
+   {
+    "idx": 92,
+    "op": "drop_term",
+    "line": 591,
+    "kill_runs": 200,
+    "before": "irq <= |(iflag & ien);",
+    "after": "irq <= |(iflag);"
+   },
+   {
+    "idx": 115,
+    "op": "drop_term",
+    "line": 719,
+    "kill_runs": 200,
+    "before": "assign cause_wr = wr & (paddr_w == A_RCAUSE);",
+    "after": "assign cause_wr = (paddr_w == A_RCAUSE);"
+   },
+   {
+    "idx": 70,
+    "op": "drop_term",
+    "line": 469,
+    "kill_runs": 200,
+    "before": "end else if (clr_wr & clr_data[8]) begin",
+    "after": "end else if (clr_data[8]) begin"
+   },
+   {
+    "idx": 107,
+    "op": "drop_term",
+    "line": 715,
+    "kill_runs": 200,
+    "before": "assign win_wr   = wr & (paddr_w == A_WINDOW);",
+    "after": "assign win_wr   = (paddr_w == A_WINDOW);"
+   },
+   {
+    "idx": 153,
+    "op": "drop_term",
+    "line": 880,
+    "kill_runs": 200,
+    "before": "assign halt    = frzen & frzin;",
+    "after": "assign halt    = frzen;"
+   },
+   {
+    "idx": 80,
+    "op": "drop_term",
+    "line": 515,
+    "kill_runs": 199,
+    "before": "end else if (clr_wr & clr_data[3]) begin",
+    "after": "end else if (clr_data[3]) begin"
+   },
+   {
+    "idx": 139,
+    "op": "drop_term",
+    "line": 731,
+    "kill_runs": 200,
+    "before": "| (presc_wr & ~presc_acc)",
+    "after": "| (presc_wr)"
+   },
+   {
+    "idx": 100,
+    "op": "drop_term",
+    "line": 711,
+    "kill_runs": 200,
+    "before": "assign key_wr   = wr & (paddr_w == A_KEY);",
+    "after": "assign key_wr   = wr;"
+   },
+   {
+    "idx": 133,
+    "op": "drop_term",
+    "line": 731,
+    "kill_runs": 132,
+    "before": "| (presc_wr & ~presc_acc)",
+    "after": "| (presc_wr & ~presc_acc)"
+   },
+   {
+    "idx": 152,
+    "op": "drop_term",
+    "line": 880,
+    "kill_runs": 83,
+    "before": "assign halt    = frzen & frzin;",
+    "after": "assign halt    = frzin;"
+   },
+   {
+    "idx": 138,
+    "op": "drop_term",
+    "line": 731,
+    "kill_runs": 200,
+    "before": "| (presc_wr & ~presc_acc)",
+    "after": "| (~presc_acc)"
+   },
+   {
+    "idx": 125,
+    "op": "drop_term",
+    "line": 727,
+    "kill_runs": 200,
+    "before": "assign win_acc   = win_wr   & unlk & ~wvu;",
+    "after": "assign win_acc   = unlk & ~wvu;"
+   },
+   {
+    "idx": 78,
+    "op": "drop_term",
+    "line": 513,
+    "kill_runs": 200,
+    "before": "end else if (viol & req) begin",
+    "after": "end else if (req) begin"
+   },
+   {
+    "idx": 142,
+    "op": "drop_term",
+    "line": 733,
+    "kill_runs": 200,
+    "before": "| (win_wr   & ~win_acc)",
+    "after": "| (~win_acc)"
+   },
+   {
+    "idx": 155,
+    "op": "drop_term",
+    "line": 881,
+    "kill_runs": 200,
+    "before": "assign xfer_ok = ~run | tick;",
+    "after": "assign xfer_ok = ~run;"
+   },
+   {
+    "idx": 37,
+    "op": "drop_term",
+    "line": 362,
+    "kill_runs": 173,
+    "before": "assign viol_early = refresh_req & ~rfp & above_win;",
+    "after": "assign viol_early = ~rfp & above_win;"
+   },
+   {
+    "idx": 20,
+    "op": "drop_term",
+    "line": 256,
+    "kill_runs": 180,
+    "before": "assign start_ev    = key_wr & is_start & ~run;",
+    "after": "assign start_ev    = is_start & ~run;"
+   },
+   {
+    "idx": 91,
+    "op": "drop_term",
+    "line": 591,
+    "kill_runs": 200,
+    "before": "irq <= |(iflag & ien);",
+    "after": "irq <= |(ien);"
+   },
+   {
+    "idx": 39,
+    "op": "drop_term",
+    "line": 362,
+    "kill_runs": 199,
+    "before": "assign viol_early = refresh_req & ~rfp & above_win;",
+    "after": "assign viol_early = refresh_req & ~rfp;"
+   },
+   {
+    "idx": 48,
+    "op": "drop_term",
+    "line": 379,
+    "kill_runs": 23,
+    "before": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == ewv_act);",
+    "after": "assign ew_ev    = tick & ~rfp & (cnt_dec == ewv_act);"
+   },
+   {
+    "idx": 121,
+    "op": "drop_term",
+    "line": 725,
+    "kill_runs": 107,
+    "before": "assign presc_acc = presc_wr & unlk & ~pvu;",
+    "after": "assign presc_acc = presc_wr & unlk;"
+   },
+   {
+    "idx": 30,
+    "op": "drop_term",
+    "line": 258,
+    "kill_runs": 188,
+    "before": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh | is_relock);",
+    "after": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_relock);"
+   },
+   {
+    "idx": 137,
+    "op": "drop_term",
+    "line": 730,
+    "kill_runs": 200,
+    "before": "assign prot_rej  = (ctrl_wr  & ~ctrl_acc)",
+    "after": "assign prot_rej  = (ctrl_wr)"
+   },
+   {
+    "idx": 47,
+    "op": "drop_term",
+    "line": 379,
+    "kill_runs": 23,
+    "before": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == ewv_act);",
+    "after": "assign ew_ev    = tick & ~zero & (cnt_dec == ewv_act);"
+   },
+   {
+    "idx": 127,
+    "op": "drop_term",
+    "line": 727,
+    "kill_runs": 114,
+    "before": "assign win_acc   = win_wr   & unlk & ~wvu;",
+    "after": "assign win_acc   = win_wr   & unlk;"
+   },
+   {
+    "idx": 116,
+    "op": "drop_term",
+    "line": 719,
+    "kill_runs": 200,
+    "before": "assign cause_wr = wr & (paddr_w == A_RCAUSE);",
+    "after": "assign cause_wr = wr;"
+   },
+   {
+    "idx": 21,
+    "op": "drop_term",
+    "line": 256,
+    "kill_runs": 200,
+    "before": "assign start_ev    = key_wr & is_start & ~run;",
+    "after": "assign start_ev    = key_wr & ~run;"
+   },
+   {
+    "idx": 140,
+    "op": "drop_term",
+    "line": 732,
+    "kill_runs": 200,
+    "before": "| (rld_wr   & ~rld_acc)",
+    "after": "| (~rld_acc)"
+   },
+   {
+    "idx": 136,
+    "op": "drop_term",
+    "line": 730,
+    "kill_runs": 200,
+    "before": "assign prot_rej  = (ctrl_wr  & ~ctrl_acc)",
+    "after": "assign prot_rej  = (~ctrl_acc)"
+   },
+   {
+    "idx": 72,
+    "op": "drop_term",
+    "line": 482,
+    "kill_runs": 198,
+    "before": "end else if (clr_wr & clr_data[0]) begin",
+    "after": "end else if (clr_data[0]) begin"
+   },
+   {
+    "idx": 123,
+    "op": "drop_term",
+    "line": 726,
+    "kill_runs": 200,
+    "before": "assign rld_acc   = rld_wr   & unlk & ~rvu;",
+    "after": "assign rld_acc   = rld_wr & ~rvu;"
+   },
+   {
+    "idx": 28,
+    "op": "drop_term",
+    "line": 258,
+    "kill_runs": 200,
+    "before": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh | is_relock);",
+    "after": "assign bad_key     = key_wr & ~(is_unlock | is_refresh | is_relock);"
+   },
+   {
+    "idx": 79,
+    "op": "drop_term",
+    "line": 513,
+    "kill_runs": 200,
+    "before": "end else if (viol & req) begin",
+    "after": "end else if (viol) begin"
+   },
+   {
+    "idx": 43,
+    "op": "drop_term",
+    "line": 378,
+    "kill_runs": 196,
+    "before": "assign viol_tmo = tick & ~rfp & zero;",
+    "after": "assign viol_tmo = ~rfp & zero;"
+   },
+   {
+    "idx": 112,
+    "op": "drop_term",
+    "line": 717,
+    "kill_runs": 200,
+    "before": "assign flag_wr  = wr & (paddr_w == A_IFLAG);",
+    "after": "assign flag_wr  = wr;"
+   },
+   {
+    "idx": 118,
+    "op": "drop_term",
+    "line": 724,
+    "kill_runs": 200,
+    "before": "assign ctrl_acc  = ctrl_wr  & unlk;",
+    "after": "assign ctrl_acc  = ctrl_wr;"
+   },
+   {
+    "idx": 98,
+    "op": "drop_term",
+    "line": 709,
+    "kill_runs": 200,
+    "before": "assign wr       = psel & penable & pwrite;",
+    "after": "assign wr       = psel & penable;"
+   },
+   {
+    "idx": 103,
+    "op": "drop_term",
+    "line": 713,
+    "kill_runs": 200,
+    "before": "assign presc_wr = wr & (paddr_w == A_PRESC);",
+    "after": "assign presc_wr = (paddr_w == A_PRESC);"
+   },
+   {
+    "idx": 67,
+    "op": "drop_term",
+    "line": 459,
+    "kill_runs": 197,
+    "before": "assign viol = viol_tmo | viol_early | viol_dbl;",
+    "after": "assign viol = viol_early | viol_dbl;"
+   },
+   {
+    "idx": 26,
+    "op": "drop_term",
+    "line": 258,
+    "kill_runs": 200,
+    "before": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh | is_relock);",
+    "after": "assign bad_key     = ~(is_start | is_unlock | is_refresh | is_relock);"
+   },
+   {
+    "idx": 31,
+    "op": "drop_term",
+    "line": 258,
+    "kill_runs": 134,
+    "before": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh | is_relock);",
+    "after": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh);"
+   },
+   {
+    "idx": 77,
+    "op": "drop_term",
+    "line": 502,
+    "kill_runs": 33,
+    "before": "end else if (clr_wr & clr_data[2]) begin",
+    "after": "end else if (clr_wr) begin"
+   },
+   {
+    "idx": 7,
+    "op": "drop_term",
+    "line": 127,
+    "kill_runs": 186,
+    "before": "assign counting = run & ~halt;",
+    "after": "assign counting = run;"
+   },
+   {
+    "idx": 124,
+    "op": "drop_term",
+    "line": 726,
+    "kill_runs": 108,
+    "before": "assign rld_acc   = rld_wr   & unlk & ~rvu;",
+    "after": "assign rld_acc   = rld_wr   & unlk;"
+   },
+   {
+    "idx": 114,
+    "op": "drop_term",
+    "line": 718,
+    "kill_runs": 200,
+    "before": "assign ien_wr   = wr & (paddr_w == A_IEN);",
+    "after": "assign ien_wr   = wr;"
+   },
+   {
+    "idx": 50,
+    "op": "drop_term",
+    "line": 390,
+    "kill_runs": 199,
+    "before": "if (rfp | zero) begin",
+    "after": "if (zero) begin"
+   },
+   {
+    "idx": 22,
+    "op": "drop_term",
+    "line": 256,
+    "kill_runs": 179,
+    "before": "assign start_ev    = key_wr & is_start & ~run;",
+    "after": "assign start_ev    = key_wr & is_start;"
+   },
+   {
+    "idx": 88,
+    "op": "drop_term",
+    "line": 569,
+    "kill_runs": 200,
+    "before": "iflag <= set_vec | (iflag & ~clr_vec);",
+    "after": "iflag <= set_vec;"
+   },
+   {
+    "idx": 27,
+    "op": "drop_term",
+    "line": 258,
+    "kill_runs": 200,
+    "before": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh | is_relock);",
+    "after": "assign bad_key     = key_wr;"
+   },
+   {
+    "idx": 141,
+    "op": "drop_term",
+    "line": 732,
+    "kill_runs": 200,
+    "before": "| (rld_wr   & ~rld_acc)",
+    "after": "| (rld_wr)"
+   },
+   {
+    "idx": 108,
+    "op": "drop_term",
+    "line": 715,
+    "kill_runs": 200,
+    "before": "assign win_wr   = wr & (paddr_w == A_WINDOW);",
+    "after": "assign win_wr   = wr;"
+   },
+   {
+    "idx": 24,
+    "op": "drop_term",
+    "line": 257,
+    "kill_runs": 200,
+    "before": "assign refresh_req = key_wr & is_refresh & run;",
+    "after": "assign refresh_req = key_wr & run;"
+   },
+   {
+    "idx": 154,
+    "op": "drop_term",
+    "line": 881,
+    "kill_runs": 200,
+    "before": "assign xfer_ok = ~run | tick;",
+    "after": "assign xfer_ok = tick;"
+   },
+   {
+    "idx": 34,
+    "op": "drop_term",
+    "line": 360,
+    "kill_runs": 200,
+    "before": "assign rf_dbl     = refresh_req & rfp;",
+    "after": "assign rf_dbl     = refresh_req;"
+   },
+   {
+    "idx": 71,
+    "op": "drop_term",
+    "line": 469,
+    "kill_runs": 200,
+    "before": "end else if (clr_wr & clr_data[8]) begin",
+    "after": "end else if (clr_wr) begin"
+   },
+   {
+    "idx": 35,
+    "op": "drop_term",
+    "line": 361,
+    "kill_runs": 172,
+    "before": "assign viol_dbl   = rf_dbl & dblv;",
+    "after": "assign viol_dbl   = dblv;"
+   },
+   {
+    "idx": 99,
+    "op": "drop_term",
+    "line": 711,
+    "kill_runs": 200,
+    "before": "assign key_wr   = wr & (paddr_w == A_KEY);",
+    "after": "assign key_wr   = (paddr_w == A_KEY);"
+   },
+   {
+    "idx": 16,
+    "op": "drop_term",
+    "line": 181,
+    "kill_runs": 197,
+    "before": "assign xfer = busy & xfer_ok;",
+    "after": "assign xfer = busy;"
+   },
+   {
+    "idx": 46,
+    "op": "drop_term",
+    "line": 379,
+    "kill_runs": 125,
+    "before": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == ewv_act);",
+    "after": "assign ew_ev    = ~rfp & ~zero & (cnt_dec == ewv_act);"
+   },
+   {
+    "idx": 131,
+    "op": "drop_term",
+    "line": 730,
+    "kill_runs": 102,
+    "before": "assign prot_rej  = (ctrl_wr  & ~ctrl_acc)",
+    "after": "assign prot_rej  = (presc_wr & ~presc_acc)"
+   },
+   {
+    "idx": 96,
+    "op": "drop_term",
+    "line": 709,
+    "kill_runs": 200,
+    "before": "assign wr       = psel & penable & pwrite;",
+    "after": "assign wr       = penable & pwrite;"
+   },
+   {
+    "idx": 51,
+    "op": "drop_term",
+    "line": 390,
+    "kill_runs": 198,
+    "before": "if (rfp | zero) begin",
+    "after": "if (rfp) begin"
+   },
+   {
+    "idx": 146,
+    "op": "drop_term",
+    "line": 752,
+    "kill_runs": 200,
+    "before": "assign wopen = run & (cnt <= win_act);",
+    "after": "assign wopen = (cnt <= win_act);"
+   },
+   {
+    "idx": 87,
+    "op": "drop_term",
+    "line": 569,
+    "kill_runs": 200,
+    "before": "iflag <= set_vec | (iflag & ~clr_vec);",
+    "after": "iflag <= (iflag & ~clr_vec);"
+   },
+   {
+    "idx": 69,
+    "op": "drop_term",
+    "line": 459,
+    "kill_runs": 57,
+    "before": "assign viol = viol_tmo | viol_early | viol_dbl;",
+    "after": "assign viol = viol_tmo | viol_early;"
+   },
+   {
+    "idx": 104,
+    "op": "drop_term",
+    "line": 713,
+    "kill_runs": 200,
+    "before": "assign presc_wr = wr & (paddr_w == A_PRESC);",
+    "after": "assign presc_wr = wr;"
+   },
+   {
+    "idx": 6,
+    "op": "drop_term",
+    "line": 127,
+    "kill_runs": 200,
+    "before": "assign counting = run & ~halt;",
+    "after": "assign counting = ~halt;"
+   },
+   {
+    "idx": 111,
+    "op": "drop_term",
+    "line": 717,
+    "kill_runs": 200,
+    "before": "assign flag_wr  = wr & (paddr_w == A_IFLAG);",
+    "after": "assign flag_wr  = (paddr_w == A_IFLAG);"
+   },
+   {
+    "idx": 105,
+    "op": "drop_term",
+    "line": 714,
+    "kill_runs": 200,
+    "before": "assign rld_wr   = wr & (paddr_w == A_RELOAD);",
+    "after": "assign rld_wr   = (paddr_w == A_RELOAD);"
+   },
+   {
+    "idx": 81,
+    "op": "drop_term",
+    "line": 515,
+    "kill_runs": 178,
+    "before": "end else if (clr_wr & clr_data[3]) begin",
+    "after": "end else if (clr_wr) begin"
+   },
+   {
+    "idx": 132,
+    "op": "drop_term",
+    "line": 730,
+    "kill_runs": 134,
+    "before": "assign prot_rej  = (ctrl_wr  & ~ctrl_acc)",
+    "after": "assign prot_rej  = (ctrl_wr  & ~ctrl_acc)"
+   },
+   {
+    "idx": 90,
+    "op": "drop_term",
+    "line": 569,
+    "kill_runs": 200,
+    "before": "iflag <= set_vec | (iflag & ~clr_vec);",
+    "after": "iflag <= set_vec | (iflag);"
+   },
+   {
+    "idx": 117,
+    "op": "drop_term",
+    "line": 724,
+    "kill_runs": 200,
+    "before": "assign ctrl_acc  = ctrl_wr  & unlk;",
+    "after": "assign ctrl_acc  = unlk;"
+   },
+   {
+    "idx": 134,
+    "op": "drop_term",
+    "line": 732,
+    "kill_runs": 136,
+    "before": "| (rld_wr   & ~rld_acc)",
+    "after": "| (rld_wr   & ~rld_acc)"
+   },
+   {
+    "idx": 126,
+    "op": "drop_term",
+    "line": 727,
+    "kill_runs": 200,
+    "before": "assign win_acc   = win_wr   & unlk & ~wvu;",
+    "after": "assign win_acc   = win_wr & ~wvu;"
+   },
+   {
+    "idx": 49,
+    "op": "drop_term",
+    "line": 379,
+    "kill_runs": 200,
+    "before": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == ewv_act);",
+    "after": "assign ew_ev    = tick & ~rfp & ~zero;"
+   },
+   {
+    "idx": 29,
+    "op": "drop_term",
+    "line": 258,
+    "kill_runs": 200,
+    "before": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh | is_relock);",
+    "after": "assign bad_key     = key_wr & ~(is_start | is_refresh | is_relock);"
+   },
+   {
+    "idx": 44,
+    "op": "drop_term",
+    "line": 378,
+    "kill_runs": 59,
+    "before": "assign viol_tmo = tick & ~rfp & zero;",
+    "after": "assign viol_tmo = tick & zero;"
+   },
+   {
+    "idx": 113,
+    "op": "drop_term",
+    "line": 718,
+    "kill_runs": 200,
+    "before": "assign ien_wr   = wr & (paddr_w == A_IEN);",
+    "after": "assign ien_wr   = (paddr_w == A_IEN);"
+   },
+   {
+    "idx": 53,
+    "op": "drop_term",
+    "line": 404,
+    "kill_runs": 173,
+    "before": "end else if (tick & rfp) begin",
+    "after": "end else if (tick) begin"
+   },
+   {
+    "idx": 9,
+    "op": "drop_term",
+    "line": 128,
+    "kill_runs": 200,
+    "before": "assign tick     = counting & (div_cnt == last_cnt);",
+    "after": "assign tick     = counting;"
+   },
+   {
+    "idx": 101,
+    "op": "drop_term",
+    "line": 712,
+    "kill_runs": 200,
+    "before": "assign ctrl_wr  = wr & (paddr_w == A_CTRL);",
+    "after": "assign ctrl_wr  = (paddr_w == A_CTRL);"
+   },
+   {
+    "idx": 45,
+    "op": "drop_term",
+    "line": 378,
+    "kill_runs": 200,
+    "before": "assign viol_tmo = tick & ~rfp & zero;",
+    "after": "assign viol_tmo = tick & ~rfp;"
+   }
+  ],
+  "medium": [
+   {
+    "idx": 86,
+    "op": "priority_swap",
+    "line": 513,
+    "kill_runs": 20,
+    "before": "end else if (viol & req) begin",
+    "after": "end else if (clr_wr & clr_data[3]) begin"
+   }
+  ],
+  "hard": [
+   {
+    "idx": 55,
+    "op": "priority_swap",
+    "line": 387,
+    "kill_runs": 0,
+    "before": "end else if (start_ev) begin",
+    "after": "end else if (tick) begin"
+   },
+   {
+    "idx": 15,
+    "op": "drop_term",
+    "line": 181,
+    "kill_runs": 0,
+    "before": "assign xfer = busy & xfer_ok;",
+    "after": "assign xfer = xfer_ok;"
+   },
+   {
+    "idx": 2,
+    "op": "reset_wrong",
+    "line": 66,
+    "kill_runs": 0,
+    "before": "stage1 <= 1'b0;",
+    "after": "stage1 <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 85,
+    "op": "priority_swap",
+    "line": 500,
+    "kill_runs": 0,
+    "before": "end else if (viol_dbl) begin",
+    "after": "end else if (clr_wr & clr_data[2]) begin"
+   },
+   {
+    "idx": 38,
+    "op": "drop_term",
+    "line": 362,
+    "kill_runs": 0,
+    "before": "assign viol_early = refresh_req & ~rfp & above_win;",
+    "after": "assign viol_early = refresh_req & above_win;"
+   },
+   {
+    "idx": 17,
+    "op": "priority_swap",
+    "line": 190,
+    "kill_runs": 0,
+    "before": "end else if (wr_acc) begin",
+    "after": "end else if (xfer) begin"
+   },
+   {
+    "idx": 25,
+    "op": "drop_term",
+    "line": 257,
+    "kill_runs": 0,
+    "before": "assign refresh_req = key_wr & is_refresh & run;",
+    "after": "assign refresh_req = key_wr & is_refresh;"
+   },
+   {
+    "idx": 56,
+    "op": "priority_swap",
+    "line": 404,
+    "kill_runs": 0,
+    "before": "end else if (tick & rfp) begin",
+    "after": "end else if (rf_acc) begin"
+   },
+   {
+    "idx": 41,
+    "op": "drop_term",
+    "line": 363,
+    "kill_runs": 0,
+    "before": "assign rf_acc     = refresh_req & ~rfp & ~above_win;",
+    "after": "assign rf_acc     = refresh_req & ~above_win;"
+   },
+   {
+    "idx": 84,
+    "op": "priority_swap",
+    "line": 490,
+    "kill_runs": 0,
+    "before": "end else if (viol_early) begin",
+    "after": "end else if (clr_wr & clr_data[1]) begin"
+   },
+   {
+    "idx": 54,
+    "op": "priority_swap",
+    "line": 366,
+    "kill_runs": 0,
+    "before": "if (rfp) begin",
+    "after": "if (above_win) begin"
+   }
+  ]
+ }
+}

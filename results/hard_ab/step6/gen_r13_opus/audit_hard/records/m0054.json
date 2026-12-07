@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives the early-refresh outcome code priority over the double-refresh code in the refresh capture. When RFP = 1 and COUNT is above the active WIN (reachable when an accepted refresh shares its tick edge with a WIN transfer to a smaller value), a second refresh is a double refresh by rule 1, but the mutant records RES = 2 instead of 3.",
+ "spec_quote": [
+  "RFP = 1: the request is a **double refresh**.",
+  "On the write edge of every refresh request, CVAL takes COUNT and RES takes the outcome code: 1 for an accepted refresh, 2 for an early refresh, 3 for a double refresh."
+ ],
+ "input_limits": [],
+ "effect": "After a refresh is accepted on the same tick edge on which a new, smaller WIN takes effect, a second REFRESH key before the next tick is correctly treated as a double refresh (DRIF sets, no reset request), but RFCAP.RES reads 2 (early) instead of 3 (double)."
+}

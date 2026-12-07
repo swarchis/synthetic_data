@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "A permitted CFG write updates only bits 2:0 (from PWDATA[2:0]), so CFG.KRST can never be set; the spec says bits 3:0 take PWDATA[3:0].",
+ "spec_quote": [
+  "A write to CFG that the protection permits sets bits 3:0 to PWDATA[3:0] at the write edge, and sets LOCK to 1 if PWDATA[4] = 1 (PWDATA[4] = 0 leaves LOCK unchanged)."
+ ],
+ "input_limits": [],
+ "effect": "Writing CFG with KRST = 1 after an UNLOCK reads back with KRST = 0, and key violations never raise rst_req_o."
+}

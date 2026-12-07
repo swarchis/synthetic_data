@@ -1,0 +1,876 @@
+{
+ "seed": "gen_r14_fable",
+ "runs": 200,
+ "quota": {
+  "easy": 13,
+  "medium": 13,
+  "hard": 14
+ },
+ "drop_ops": [
+  "blocking_assign"
+ ],
+ "counts": {
+  "easy": 94,
+  "medium": 4,
+  "hard": 8
+ },
+ "dropped_before_tiering": {
+  "op blocking_assign": 22
+ },
+ "queue": {
+  "easy": [
+   {
+    "idx": 125,
+    "op": "width_trunc",
+    "line": 758,
+    "kill_runs": 196,
+    "before": "wire [3:0] ccif_clr = ({4{wr_sr}} & PWDATA[3:0]) | ccif_rdclr;",
+    "after": "wire [3:0] ccif_clr = ({4{wr_sr}} & PWDATA[2:0]) | ccif_rdclr;"
+   },
+   {
+    "idx": 8,
+    "op": "stage_swap",
+    "line": 103,
+    "kill_runs": 180,
+    "before": "filt_o <= sync2;",
+    "after": "filt_o <= sync1;"
+   },
+   {
+    "idx": 85,
+    "op": "drop_term",
+    "line": 508,
+    "kill_runs": 200,
+    "before": "assign ccif_set   = cap_evt | (~ccs & sw_evt) | (match & dir_ok);",
+    "after": "assign ccif_set   = cap_evt | (~ccs) | (match & dir_ok);"
+   },
+   {
+    "idx": 61,
+    "op": "reset_wrong",
+    "line": 181,
+    "kill_runs": 200,
+    "before": "cms  <= 2'b00;",
+    "after": "cms  <= (2'b00) ^ 1;"
+   },
+   {
+    "idx": 34,
+    "op": "priority_swap",
+    "line": 264,
+    "kill_runs": 200,
+    "before": "else if (tick)",
+    "after": "else if (en)"
+   },
+   {
+    "idx": 95,
+    "op": "off_by_one",
+    "line": 454,
+    "kill_runs": 200,
+    "before": "wire div_hit = ((icdiv & icmask) == icmask);",
+    "after": "wire div_hit = ((icdiv & icmask) == (icmask - 1));"
+   },
+   {
+    "idx": 101,
+    "op": "width_trunc",
+    "line": 399,
+    "kill_runs": 200,
+    "before": "ocm   <= wdata[6:4];",
+    "after": "ocm   <= wdata[5:4];"
+   },
+   {
+    "idx": 53,
+    "op": "stage_swap",
+    "line": 223,
+    "kill_runs": 200,
+    "before": "psc_pre <= wdata[15:0];",
+    "after": "psc_pre <= arr_pre[15:0];"
+   },
+   {
+    "idx": 122,
+    "op": "drop_term",
+    "line": 851,
+    "kill_runs": 198,
+    "before": "IRQ <= |(sr_q & ier);",
+    "after": "IRQ <= |(sr_q);"
+   },
+   {
+    "idx": 62,
+    "op": "reset_wrong",
+    "line": 182,
+    "kill_runs": 200,
+    "before": "opm  <= 1'b0;",
+    "after": "opm  <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 40,
+    "op": "priority_swap",
+    "line": 317,
+    "kill_runs": 181,
+    "before": "else if (ug)",
+    "after": "else if (tick)"
+   },
+   {
+    "idx": 97,
+    "op": "off_by_one",
+    "line": 463,
+    "kill_runs": 200,
+    "before": "wire match  = tick & ~ccs & (cnt == ccr_act);",
+    "after": "wire match  = tick & ~ccs & (cnt == (ccr_act - 1));"
+   },
+   {
+    "idx": 126,
+    "op": "width_trunc",
+    "line": 759,
+    "kill_runs": 192,
+    "before": "wire [3:0] ccof_clr =  {4{wr_sr}} & PWDATA[7:4];",
+    "after": "wire [3:0] ccof_clr =  {4{wr_sr}} & PWDATA[6:4];"
+   },
+   {
+    "idx": 6,
+    "op": "stage_swap",
+    "line": 79,
+    "kill_runs": 200,
+    "before": "sync2 <= sync1;",
+    "after": "sync2 <= pin_i;"
+   },
+   {
+    "idx": 79,
+    "op": "drop_term",
+    "line": 505,
+    "kill_runs": 193,
+    "before": "assign pwm = cce & ~ccs & (ocref ^ ccp);",
+    "after": "assign pwm = cce & (ocref ^ ccp);"
+   },
+   {
+    "idx": 106,
+    "op": "reset_wrong",
+    "line": 389,
+    "kill_runs": 200,
+    "before": "pe    <= 1'b0;",
+    "after": "pe    <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 0,
+    "op": "priority_swap",
+    "line": 43,
+    "kill_runs": 137,
+    "before": "else if (set)",
+    "after": "else if (clr)"
+   },
+   {
+    "idx": 98,
+    "op": "off_by_one",
+    "line": 463,
+    "kill_runs": 198,
+    "before": "wire match  = tick & ~ccs & (cnt == ccr_act);",
+    "after": "wire match  = tick & ~ccs & (cnt == (ccr_act + 1));"
+   },
+   {
+    "idx": 59,
+    "op": "width_trunc",
+    "line": 223,
+    "kill_runs": 40,
+    "before": "psc_pre <= wdata[15:0];",
+    "after": "psc_pre <= wdata[14:0];"
+   },
+   {
+    "idx": 7,
+    "op": "stage_swap",
+    "line": 83,
+    "kill_runs": 198,
+    "before": "wire differs = (sync2 != filt_o);",
+    "after": "wire differs = (sync1 != filt_o);"
+   },
+   {
+    "idx": 26,
+    "op": "drop_term",
+    "line": 252,
+    "kill_runs": 200,
+    "before": "else if (arr_wr && !arpe)",
+    "after": "else if (!arpe)"
+   },
+   {
+    "idx": 105,
+    "op": "reset_wrong",
+    "line": 388,
+    "kill_runs": 200,
+    "before": "ccs   <= 1'b0;",
+    "after": "ccs   <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 37,
+    "op": "priority_swap",
+    "line": 298,
+    "kill_runs": 186,
+    "before": "if (!at_zero)",
+    "after": "if (!center)"
+   },
+   {
+    "idx": 43,
+    "op": "off_by_one",
+    "line": 161,
+    "kill_runs": 200,
+    "before": "assign tick = en & (psc_cnt == psc_act);",
+    "after": "assign tick = en & (psc_cnt == (psc_act - 1));"
+   },
+   {
+    "idx": 102,
+    "op": "width_trunc",
+    "line": 402,
+    "kill_runs": 170,
+    "before": "icf   <= wdata[15:12];",
+    "after": "icf   <= wdata[14:12];"
+   },
+   {
+    "idx": 55,
+    "op": "stage_swap",
+    "line": 253,
+    "kill_runs": 198,
+    "before": "arr_act <= wdata;",
+    "after": "arr_act <= arr_pre;"
+   },
+   {
+    "idx": 27,
+    "op": "drop_term",
+    "line": 252,
+    "kill_runs": 156,
+    "before": "else if (arr_wr && !arpe)",
+    "after": "else if (arr_wr)"
+   },
+   {
+    "idx": 104,
+    "op": "reset_wrong",
+    "line": 387,
+    "kill_runs": 200,
+    "before": "ccp   <= 1'b0;",
+    "after": "ccp   <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 31,
+    "op": "priority_swap",
+    "line": 211,
+    "kill_runs": 192,
+    "before": "else if (center) begin",
+    "after": "else if (ctrl_wr) dir <= wdata[1]; else if (center)"
+   },
+   {
+    "idx": 5,
+    "op": "off_by_one",
+    "line": 84,
+    "kill_runs": 200,
+    "before": "wire fdone   = (fcnt == icf);",
+    "after": "wire fdone   = (fcnt == (icf + 1));"
+   },
+   {
+    "idx": 60,
+    "op": "width_trunc",
+    "line": 237,
+    "kill_runs": 61,
+    "before": "rep_pre <= wdata[7:0];",
+    "after": "rep_pre <= wdata[6:0];"
+   },
+   {
+    "idx": 49,
+    "op": "stage_swap",
+    "line": 190,
+    "kill_runs": 199,
+    "before": "udis <= wdata[6];",
+    "after": "udis <= arr_pre[6];"
+   },
+   {
+    "idx": 29,
+    "op": "drop_term",
+    "line": 292,
+    "kill_runs": 44,
+    "before": "else if (center && !arr_zero)",
+    "after": "else if (center)"
+   },
+   {
+    "idx": 108,
+    "op": "reset_wrong",
+    "line": 391,
+    "kill_runs": 200,
+    "before": "both  <= 1'b0;",
+    "after": "both  <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 32,
+    "op": "priority_swap",
+    "line": 252,
+    "kill_runs": 35,
+    "before": "else if (arr_wr && !arpe)",
+    "after": "else if (uev)"
+   },
+   {
+    "idx": 4,
+    "op": "off_by_one",
+    "line": 84,
+    "kill_runs": 200,
+    "before": "wire fdone   = (fcnt == icf);",
+    "after": "wire fdone   = (fcnt == (icf - 1));"
+   },
+   {
+    "idx": 127,
+    "op": "width_trunc",
+    "line": 843,
+    "kill_runs": 200,
+    "before": "ier <= PWDATA[8:0];",
+    "after": "ier <= PWDATA[7:0];"
+   },
+   {
+    "idx": 48,
+    "op": "stage_swap",
+    "line": 189,
+    "kill_runs": 200,
+    "before": "arpe <= wdata[5];",
+    "after": "arpe <= arr_pre[5];"
+   },
+   {
+    "idx": 19,
+    "op": "drop_term",
+    "line": 170,
+    "kill_runs": 200,
+    "before": "assign uev     = uev_cnt | uev_sw;",
+    "after": "assign uev     = uev_cnt;"
+   },
+   {
+    "idx": 64,
+    "op": "reset_wrong",
+    "line": 184,
+    "kill_runs": 200,
+    "before": "udis <= 1'b0;",
+    "after": "udis <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 36,
+    "op": "priority_swap",
+    "line": 290,
+    "kill_runs": 196,
+    "before": "if (!at_top)",
+    "after": "if (center && !arr_zero)"
+   },
+   {
+    "idx": 100,
+    "op": "off_by_one",
+    "line": 464,
+    "kill_runs": 198,
+    "before": "wire below  = (cnt < ccr_act);",
+    "after": "wire below  = (cnt < (ccr_act + 1));"
+   },
+   {
+    "idx": 123,
+    "op": "width_trunc",
+    "line": 570,
+    "kill_runs": 200,
+    "before": "wire [5:0] widx   = PADDR[7:2];",
+    "after": "wire [5:0] widx   = PADDR[6:2];"
+   },
+   {
+    "idx": 45,
+    "op": "stage_swap",
+    "line": 174,
+    "kill_runs": 167,
+    "before": "wire [31:0] arr_nxt = uev ? arr_pre : arr_act;",
+    "after": "wire [31:0] arr_nxt = uev ? wdata : arr_act;"
+   },
+   {
+    "idx": 90,
+    "op": "drop_term",
+    "line": 510,
+    "kill_runs": 200,
+    "before": "assign ccif_rdclr = ccr_rd & ccs;",
+    "after": "assign ccif_rdclr = ccs;"
+   },
+   {
+    "idx": 63,
+    "op": "reset_wrong",
+    "line": 183,
+    "kill_runs": 200,
+    "before": "arpe <= 1'b0;",
+    "after": "arpe <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 94,
+    "op": "priority_swap",
+    "line": 479,
+    "kill_runs": 51,
+    "before": "else if (ccr_wr && !ccs && !pe)",
+    "after": "else if (uev)"
+   },
+   {
+    "idx": 44,
+    "op": "off_by_one",
+    "line": 161,
+    "kill_runs": 200,
+    "before": "assign tick = en & (psc_cnt == psc_act);",
+    "after": "assign tick = en & (psc_cnt == (psc_act + 1));"
+   },
+   {
+    "idx": 124,
+    "op": "width_trunc",
+    "line": 602,
+    "kill_runs": 184,
+    "before": "wire [3:0] egr_ccg = {4{wr_egr}} & PWDATA[3:0];",
+    "after": "wire [3:0] egr_ccg = {4{wr_egr}} & PWDATA[2:0];"
+   },
+   {
+    "idx": 47,
+    "op": "stage_swap",
+    "line": 188,
+    "kill_runs": 200,
+    "before": "opm  <= wdata[4];",
+    "after": "opm  <= arr_pre[4];"
+   },
+   {
+    "idx": 74,
+    "op": "drop_term",
+    "line": 472,
+    "kill_runs": 200,
+    "before": "else if (ccr_wr && !ccs)",
+    "after": "else if (ccr_wr)"
+   },
+   {
+    "idx": 110,
+    "op": "reset_wrong",
+    "line": 393,
+    "kill_runs": 200,
+    "before": "icf   <= 4'd0;",
+    "after": "icf   <= (4'd0) ^ 1;"
+   },
+   {
+    "idx": 99,
+    "op": "off_by_one",
+    "line": 464,
+    "kill_runs": 199,
+    "before": "wire below  = (cnt < ccr_act);",
+    "after": "wire below  = (cnt < (ccr_act - 1));"
+   },
+   {
+    "idx": 46,
+    "op": "stage_swap",
+    "line": 187,
+    "kill_runs": 200,
+    "before": "cms  <= wdata[3:2];",
+    "after": "cms  <= arr_pre[3:2];"
+   },
+   {
+    "idx": 17,
+    "op": "drop_term",
+    "line": 161,
+    "kill_runs": 200,
+    "before": "assign tick = en & (psc_cnt == psc_act);",
+    "after": "assign tick = en;"
+   },
+   {
+    "idx": 109,
+    "op": "reset_wrong",
+    "line": 392,
+    "kill_runs": 200,
+    "before": "icpsc <= 2'd0;",
+    "after": "icpsc <= (2'd0) ^ 1;"
+   },
+   {
+    "idx": 42,
+    "op": "off_by_one",
+    "line": 155,
+    "kill_runs": 200,
+    "before": "wire at_top   = (cnt == arr_act);",
+    "after": "wire at_top   = (cnt == (arr_act + 1));"
+   },
+   {
+    "idx": 57,
+    "op": "stage_swap",
+    "line": 316,
+    "kill_runs": 200,
+    "before": "cnt <= wdata;",
+    "after": "cnt <= arr_pre;"
+   },
+   {
+    "idx": 121,
+    "op": "drop_term",
+    "line": 851,
+    "kill_runs": 200,
+    "before": "IRQ <= |(sr_q & ier);",
+    "after": "IRQ <= |(ier);"
+   },
+   {
+    "idx": 107,
+    "op": "reset_wrong",
+    "line": 390,
+    "kill_runs": 200,
+    "before": "ocm   <= 3'd0;",
+    "after": "ocm   <= (3'd0) ^ 1;"
+   },
+   {
+    "idx": 41,
+    "op": "off_by_one",
+    "line": 155,
+    "kill_runs": 200,
+    "before": "wire at_top   = (cnt == arr_act);",
+    "after": "wire at_top   = (cnt == (arr_act - 1));"
+   },
+   {
+    "idx": 50,
+    "op": "stage_swap",
+    "line": 191,
+    "kill_runs": 200,
+    "before": "urs  <= wdata[7];",
+    "after": "urs  <= arr_pre[7];"
+   },
+   {
+    "idx": 89,
+    "op": "drop_term",
+    "line": 509,
+    "kill_runs": 200,
+    "before": "assign ccof_set   = cap_evt & ccif;",
+    "after": "assign ccof_set   = cap_evt;"
+   },
+   {
+    "idx": 65,
+    "op": "reset_wrong",
+    "line": 185,
+    "kill_runs": 200,
+    "before": "urs  <= 1'b0;",
+    "after": "urs  <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 96,
+    "op": "off_by_one",
+    "line": 454,
+    "kill_runs": 200,
+    "before": "wire div_hit = ((icdiv & icmask) == icmask);",
+    "after": "wire div_hit = ((icdiv & icmask) == (icmask + 1));"
+   },
+   {
+    "idx": 56,
+    "op": "stage_swap",
+    "line": 255,
+    "kill_runs": 200,
+    "before": "arr_act <= arr_pre;",
+    "after": "arr_act <= wdata;"
+   },
+   {
+    "idx": 83,
+    "op": "drop_term",
+    "line": 508,
+    "kill_runs": 200,
+    "before": "assign ccif_set   = cap_evt | (~ccs & sw_evt) | (match & dir_ok);",
+    "after": "assign ccif_set   = cap_evt | (~ccs & sw_evt);"
+   },
+   {
+    "idx": 103,
+    "op": "reset_wrong",
+    "line": 386,
+    "kill_runs": 200,
+    "before": "cce   <= 1'b0;",
+    "after": "cce   <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 52,
+    "op": "stage_swap",
+    "line": 215,
+    "kill_runs": 199,
+    "before": "dir <= wdata[1];",
+    "after": "dir <= arr_pre[1];"
+   },
+   {
+    "idx": 81,
+    "op": "drop_term",
+    "line": 508,
+    "kill_runs": 200,
+    "before": "assign ccif_set   = cap_evt | (~ccs & sw_evt) | (match & dir_ok);",
+    "after": "assign ccif_set   = (~ccs & sw_evt) | (match & dir_ok);"
+   },
+   {
+    "idx": 54,
+    "op": "stage_swap",
+    "line": 237,
+    "kill_runs": 199,
+    "before": "rep_pre <= wdata[7:0];",
+    "after": "rep_pre <= arr_pre[7:0];"
+   },
+   {
+    "idx": 78,
+    "op": "drop_term",
+    "line": 505,
+    "kill_runs": 111,
+    "before": "assign pwm = cce & ~ccs & (ocref ^ ccp);",
+    "after": "assign pwm = ~ccs & (ocref ^ ccp);"
+   },
+   {
+    "idx": 58,
+    "op": "stage_swap",
+    "line": 161,
+    "kill_runs": 171,
+    "before": "assign tick = en & (psc_cnt == psc_act);",
+    "after": "assign tick = en & (psc_cnt == psc_pre);"
+   },
+   {
+    "idx": 87,
+    "op": "drop_term",
+    "line": 508,
+    "kill_runs": 60,
+    "before": "assign ccif_set   = cap_evt | (~ccs & sw_evt) | (match & dir_ok);",
+    "after": "assign ccif_set   = cap_evt | (~ccs & sw_evt) | (match);"
+   },
+   {
+    "idx": 51,
+    "op": "stage_swap",
+    "line": 203,
+    "kill_runs": 200,
+    "before": "en <= wdata[0];",
+    "after": "en <= arr_pre[0];"
+   },
+   {
+    "idx": 77,
+    "op": "drop_term",
+    "line": 479,
+    "kill_runs": 129,
+    "before": "else if (ccr_wr && !ccs && !pe)",
+    "after": "else if (ccr_wr && !ccs)"
+   },
+   {
+    "idx": 80,
+    "op": "drop_term",
+    "line": 505,
+    "kill_runs": 200,
+    "before": "assign pwm = cce & ~ccs & (ocref ^ ccp);",
+    "after": "assign pwm = cce & ~ccs;"
+   },
+   {
+    "idx": 76,
+    "op": "drop_term",
+    "line": 479,
+    "kill_runs": 88,
+    "before": "else if (ccr_wr && !ccs && !pe)",
+    "after": "else if (ccr_wr && !pe)"
+   },
+   {
+    "idx": 91,
+    "op": "drop_term",
+    "line": 510,
+    "kill_runs": 200,
+    "before": "assign ccif_rdclr = ccr_rd & ccs;",
+    "after": "assign ccif_rdclr = ccr_rd;"
+   },
+   {
+    "idx": 2,
+    "op": "drop_term",
+    "line": 102,
+    "kill_runs": 199,
+    "before": "else if (differs && fdone)",
+    "after": "else if (differs)"
+   },
+   {
+    "idx": 88,
+    "op": "drop_term",
+    "line": 509,
+    "kill_runs": 200,
+    "before": "assign ccof_set   = cap_evt & ccif;",
+    "after": "assign ccof_set   = ccif;"
+   },
+   {
+    "idx": 75,
+    "op": "drop_term",
+    "line": 479,
+    "kill_runs": 200,
+    "before": "else if (ccr_wr && !ccs && !pe)",
+    "after": "else if (!ccs && !pe)"
+   },
+   {
+    "idx": 25,
+    "op": "drop_term",
+    "line": 200,
+    "kill_runs": 200,
+    "before": "else if (uev && opm)",
+    "after": "else if (uev)"
+   },
+   {
+    "idx": 82,
+    "op": "drop_term",
+    "line": 508,
+    "kill_runs": 186,
+    "before": "assign ccif_set   = cap_evt | (~ccs & sw_evt) | (match & dir_ok);",
+    "after": "assign ccif_set   = cap_evt | (match & dir_ok);"
+   },
+   {
+    "idx": 22,
+    "op": "drop_term",
+    "line": 171,
+    "kill_runs": 200,
+    "before": "assign uif_set = uev_cnt | (uev_sw & ~urs);",
+    "after": "assign uif_set = uev_cnt | (~urs);"
+   },
+   {
+    "idx": 16,
+    "op": "drop_term",
+    "line": 161,
+    "kill_runs": 200,
+    "before": "assign tick = en & (psc_cnt == psc_act);",
+    "after": "assign tick = (psc_cnt == psc_act);"
+   },
+   {
+    "idx": 21,
+    "op": "drop_term",
+    "line": 171,
+    "kill_runs": 200,
+    "before": "assign uif_set = uev_cnt | (uev_sw & ~urs);",
+    "after": "assign uif_set = uev_cnt;"
+   },
+   {
+    "idx": 28,
+    "op": "drop_term",
+    "line": 292,
+    "kill_runs": 198,
+    "before": "else if (center && !arr_zero)",
+    "after": "else if (!arr_zero)"
+   },
+   {
+    "idx": 18,
+    "op": "drop_term",
+    "line": 170,
+    "kill_runs": 192,
+    "before": "assign uev     = uev_cnt | uev_sw;",
+    "after": "assign uev     = uev_sw;"
+   },
+   {
+    "idx": 73,
+    "op": "drop_term",
+    "line": 472,
+    "kill_runs": 200,
+    "before": "else if (ccr_wr && !ccs)",
+    "after": "else if (!ccs)"
+   },
+   {
+    "idx": 86,
+    "op": "drop_term",
+    "line": 508,
+    "kill_runs": 200,
+    "before": "assign ccif_set   = cap_evt | (~ccs & sw_evt) | (match & dir_ok);",
+    "after": "assign ccif_set   = cap_evt | (~ccs & sw_evt) | (dir_ok);"
+   },
+   {
+    "idx": 20,
+    "op": "drop_term",
+    "line": 171,
+    "kill_runs": 184,
+    "before": "assign uif_set = uev_cnt | (uev_sw & ~urs);",
+    "after": "assign uif_set = (uev_sw & ~urs);"
+   },
+   {
+    "idx": 23,
+    "op": "drop_term",
+    "line": 171,
+    "kill_runs": 44,
+    "before": "assign uif_set = uev_cnt | (uev_sw & ~urs);",
+    "after": "assign uif_set = uev_cnt | (uev_sw);"
+   },
+   {
+    "idx": 24,
+    "op": "drop_term",
+    "line": 200,
+    "kill_runs": 200,
+    "before": "else if (uev && opm)",
+    "after": "else if (opm)"
+   }
+  ],
+  "medium": [
+   {
+    "idx": 35,
+    "op": "priority_swap",
+    "line": 274,
+    "kill_runs": 4,
+    "before": "else if (ug)",
+    "after": "else if (wrap)"
+   },
+   {
+    "idx": 92,
+    "op": "priority_swap",
+    "line": 448,
+    "kill_runs": 11,
+    "before": "else if (!cap_en)",
+    "after": "else if (edge_sel)"
+   },
+   {
+    "idx": 38,
+    "op": "priority_swap",
+    "line": 300,
+    "kill_runs": 5,
+    "before": "else if (!center)",
+    "after": "else if (arr_zero)"
+   },
+   {
+    "idx": 30,
+    "op": "priority_swap",
+    "line": 200,
+    "kill_runs": 7,
+    "before": "else if (uev && opm)",
+    "after": "else if (ctrl_wr)"
+   }
+  ],
+  "hard": [
+   {
+    "idx": 33,
+    "op": "priority_swap",
+    "line": 262,
+    "kill_runs": 0,
+    "before": "else if (ug)",
+    "after": "else if (tick)"
+   },
+   {
+    "idx": 9,
+    "op": "reset_wrong",
+    "line": 75,
+    "kill_runs": 0,
+    "before": "sync1 <= 1'b0;",
+    "after": "sync1 <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 84,
+    "op": "drop_term",
+    "line": 508,
+    "kill_runs": 0,
+    "before": "assign ccif_set   = cap_evt | (~ccs & sw_evt) | (match & dir_ok);",
+    "after": "assign ccif_set   = cap_evt | (sw_evt) | (match & dir_ok);"
+   },
+   {
+    "idx": 39,
+    "op": "priority_swap",
+    "line": 315,
+    "kill_runs": 0,
+    "before": "else if (cnt_wr)",
+    "after": "else if (ug)"
+   },
+   {
+    "idx": 10,
+    "op": "reset_wrong",
+    "line": 76,
+    "kill_runs": 0,
+    "before": "sync2 <= 1'b0;",
+    "after": "sync2 <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 1,
+    "op": "drop_term",
+    "line": 102,
+    "kill_runs": 0,
+    "before": "else if (differs && fdone)",
+    "after": "else if (fdone)"
+   },
+   {
+    "idx": 93,
+    "op": "priority_swap",
+    "line": 470,
+    "kill_runs": 0,
+    "before": "else if (cap_evt)",
+    "after": "else if (ccr_wr && !ccs)"
+   },
+   {
+    "idx": 3,
+    "op": "priority_swap",
+    "line": 90,
+    "kill_runs": 0,
+    "before": "else if (!differs)",
+    "after": "else if (fdone)"
+   }
+  ]
+ }
+}

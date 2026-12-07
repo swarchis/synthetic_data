@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "CTRL.FRZEN resets to 1 instead of 0, so CTRL reads 0x5 after reset instead of the specified reset value 0x4 (and freeze_i is honoured from reset).",
+ "spec_quote": [
+  "| 0 | FRZEN | 0 | 1: `freeze_i` is honoured (see \"Debug freeze\"). |"
+ ],
+ "input_limits": [],
+ "effect": "Reading CTRL right after reset returns 0x00000005 instead of 0x00000004, and the freeze input stops the time base without software enabling it."
+}

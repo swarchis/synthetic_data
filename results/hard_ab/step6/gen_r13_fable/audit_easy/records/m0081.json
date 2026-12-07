@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The key decoder sees PWDATA[15] as 0, so keys with bit 15 set (START 0xA5E1, RELOCK 0xC369) decode as bad keys; START no longer sets RUN.",
+ "spec_quote": [
+  "If STATUS.RUN = 0: RUN sets and a counter reload occurs (see \"Counter\")."
+ ],
+ "input_limits": [],
+ "effect": "Writing the START key 0xA5E1 to KEY leaves STATUS.RUN at 0 and sets INTSTAT.KEYERR instead, so the watchdog can never be started."
+}

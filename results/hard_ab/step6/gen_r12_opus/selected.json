@@ -1,0 +1,468 @@
+{
+ "seed": "gen_r12_opus",
+ "design": "designs_dec04/gen_r12_opus",
+ "bugs": "results/hard_ab/step6/gen_r12_opus",
+ "quota": {
+  "easy": 13,
+  "medium": 13,
+  "hard": 14
+ },
+ "counts": {
+  "easy": 13,
+  "medium": 2,
+  "hard": 3
+ },
+ "unaudited": {
+  "easy": 44,
+  "medium": 0,
+  "hard": 0
+ },
+ "selected": {
+  "easy": [
+   {
+    "idx": 12,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 162,
+    "before": "assign k_start   = key_wr & is_start;",
+    "after": "assign k_start   = is_start;",
+    "kill_runs": 184,
+    "runs": 200,
+    "source_sha256": "dc17e6241a9117758b9158924580f2b9f1de82d1972bd602d1dc7353f7b9a91d",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The START decode no longer requires a write to KEY, so any cycle whose PWDATA[15:0] is 0xC3C3 (e.g. a write to IER) starts the watchdog. The spec only starts the watchdog on a START write to KEY.",
+     "spec_quote": [
+      "After reset the watchdog is stopped (RUN = 0) and CNT is 0xFFF.",
+      "A START write in a cycle with RUN = 0 makes, at its write edge, RUN = 1, CNT = the active RLR value, and the prescaler count 0."
+     ],
+     "input_limits": [],
+     "effect": "Writing the value 0xC3C3 to a register other than KEY (here IER) starts the watchdog: SR.RUN reads 1 and the counter begins counting, although no START key was written."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0012_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 50,
+    "tier": "easy",
+    "op": "off_by_one",
+    "line": 219,
+    "before": "wire        pwrap    = (pcnt == psc);",
+    "after": "wire        pwrap    = (pcnt == (psc - 1));",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "de655bbef42f297cd689a48cd6ded8695fbf36d0bea9aaea035232e0667ca41f",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The tick condition compares the prescaler count with PR - 1 instead of PR, so ticks come every PR counting cycles (256 for PR = 0) instead of every PR + 1.",
+     "spec_quote": [
+      "Prescaler: one tick every PR + 1 counting cycles.",
+      "A *tick cycle* is a counting cycle in which the prescaler count equals the active PR value."
+     ],
+     "input_limits": [],
+     "effect": "With the reset prescaler value 0xFF, after START the counter CNT first decrements 255 cycles after the START write edge instead of 256, so the watchdog counts too fast."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0050_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 74,
+    "tier": "easy",
+    "op": "stage_swap",
+    "line": 395,
+    "before": "irq <= |(ifr & ier);",
+    "after": "irq <= |(ifr & wdata);",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "a69e0a6d5039e8acf6aee03fdd8d3110e17cafd2be9c280058e01d1656ce039e",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "IRQ is computed from IFR AND PWDATA[3:0] instead of IFR AND IER, so with IER = 0 a pending flag raises IRQ whenever PWDATA has the matching bit set, and enabled flags are masked when PWDATA is 0.",
+     "spec_quote": [
+      "At every edge it takes the OR, over bits 0 to 3, of (IFR bit AND IER bit) as they are in the cycle that the edge ends."
+     ],
+     "input_limits": [],
+     "effect": "With all interrupts disabled (IER = 0) and IFR.KEYF set, IRQ goes to 1 during a write to an unmapped address with PWDATA = 0xF; IRQ follows the bus write data instead of the interrupt enables."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0074_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 86,
+    "tier": "easy",
+    "op": "width_trunc",
+    "line": 453,
+    "before": "wire [9:0] widx   = PADDR[11:2];",
+    "after": "wire [9:0] widx   = PADDR[10:2];",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "0b9ab5312c0da6d9451eb3fc0ea2c211d319c84e669dc8e2cfefa23f5cf0d4ab",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "Address decode uses PADDR[10:2] instead of PADDR[11:2], so offsets 0x800-0xFFC alias onto 0x000-0x7FC and the ID register at 0xFFC can no longer be selected.",
+     "spec_quote": [
+      "In every cycle with PSEL = 1 and PWRITE = 0 (both the setup and the access cycle of a read), PRDATA shows the current value of the register selected by PADDR[11:2], with reserved bits 0.",
+      "KEY and every unmapped address read as 0."
+     ],
+     "input_limits": [],
+     "effect": "Reading the ID register at offset 0xFFC returns 0 instead of 0x57440102, and unmapped offsets in the upper half of the block (e.g. 0x804) return the contents of registers at the lower half (CFG)."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0086_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 6,
+    "tier": "easy",
+    "op": "priority_swap",
+    "line": 102,
+    "before": "end else if (busy) begin",
+    "after": "end else if (wr) begin",
+    "kill_runs": 108,
+    "runs": 200,
+    "source_sha256": "5796525c2cb2023e334c447c8283ce88c9a4499ef5270a383de609eca4de0e14",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "A permitted write to a double-buffered register while its busy bit is 1 replaces the pending value (and delays the update) instead of being ignored.",
+     "spec_quote": [
+      "A permitted write in a cycle where the register's busy bit is 1 is ignored.",
+      "The pending value is not replaced."
+     ],
+     "input_limits": [],
+     "effect": "Writing RLR twice before the first value becomes active makes the second value become active instead of the first."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0006_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 62,
+    "tier": "easy",
+    "op": "reset_wrong",
+    "line": 333,
+    "before": "rst_req <= 1'b0;",
+    "after": "rst_req <= (1'b0) ^ 1;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "dba4b583aafd99b57033f32d77585b2a2da6afa145120f31a4ee36cbb4612da0",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The reset request comes out of reset as 1 instead of 0.",
+     "spec_quote": [
+      "Reset 0."
+     ],
+     "input_limits": [],
+     "effect": "rst_req_o is 1 during and right after reset, and RSTSR.RRQ reads 1, although no reset event happened."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0062_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 41,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 225,
+    "before": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == ewv);",
+    "after": "assign ew_hit  = tick & ~rfp & (cnt_dec == ewv);",
+    "kill_runs": 32,
+    "runs": 200,
+    "source_sha256": "5ea56753c5f948df77f635f067ea2a3338e08d9ec13a0b7c080be4d8511644e9",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The early-warning check no longer excludes a zero count, so a timeout tick with EWR = 0xFFF sets EWF.",
+     "spec_quote": [
+      "A decrement never produces 0xFFF, so EWR = 0xFFF never gives an early warning."
+     ],
+     "input_limits": [],
+     "effect": "With EWR = 0xFFF, every timeout also sets the early-warning flag EWF in IFR."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0041_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 85,
+    "tier": "easy",
+    "op": "off_by_one",
+    "line": 602,
+    "before": "wire rf_ok     = rf_try & ~rfp & ~(cnt > winr_q);",
+    "after": "wire rf_ok     = rf_try & ~rfp & ~(cnt > (winr_q + 1));",
+    "kill_runs": 57,
+    "runs": 200,
+    "source_sha256": "2a4caff94993b9ecaa857c9ab41324d7072739208a29ed501ee606faa7ee3288",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The acceptance test uses WINR + 1, so a refresh with CNT = WINR + 1 is flagged early and also accepted, instead of being discarded.",
+     "spec_quote": [
+      "The refresh is discarded: RFP stays 0 and CNT is not affected."
+     ],
+     "input_limits": [],
+     "effect": "A refresh with the counter one above the window sets EARLYF but still becomes pending (SR.RFP = 1) and later reloads the counter."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0085_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 73,
+    "tier": "easy",
+    "op": "stage_swap",
+    "line": 372,
+    "before": "wire [3:0] flag_clr = ifr_wr ? wdata : 4'b0000;",
+    "after": "wire [3:0] flag_clr = ifr_wr ? ier : 4'b0000;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "0b9ef06f7db78e23d476a6b59aaf7b13eb8d2312331fd814d58a817cdc8a8ca8",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "A write to IFR clears the flags selected by the interrupt enable register instead of the flags whose PWDATA bit is 1, so writing 1 with IER = 0 does not clear a flag (and writing 0 with IER set clears it).",
+     "spec_quote": [
+      "A write to IFR clears, at its write edge, each flag whose PWDATA bit (3 to 0) is 1, except a flag that is being set by its event in the same cycle: setting wins."
+     ],
+     "input_limits": [],
+     "effect": "Writing 1 to an IFR flag does not clear it when the matching IER bit is 0, so IFR.KEYF stays set after software tries to clear it."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0073_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 94,
+    "tier": "easy",
+    "op": "width_trunc",
+    "line": 632,
+    "before": ".wclr     (PWDATA[3:0]),",
+    "after": ".wclr     (PWDATA[2:0]),",
+    "kill_runs": 86,
+    "runs": 200,
+    "source_sha256": "3fe8681cba29d3c22f0d9d0b64c40dc4a8b690610ec6083db9738beb27211dca",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "Only PWDATA[2:0] reach the RSTSR cause-clear logic, so writing 1 to RSTSR bit 3 never clears the KEY cause bit.",
+     "spec_quote": [
+      "A write to RSTSR clears, at its write edge, each cause bit whose PWDATA bit (3 to 0) is 1, except a cause bit that is being set by a reset event in that same cycle: setting wins, and that bit stays 1."
+     ],
+     "input_limits": [],
+     "effect": "After a key violation with CFG.KRST = 1, the RSTSR.KEY cause bit cannot be cleared by writing 1 to it; it stays 1 until PRESETn."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0094_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 25,
+    "tier": "easy",
+    "op": "priority_swap",
+    "line": 176,
+    "before": "end else if (k_relock | k_bad) begin",
+    "after": "end else if (unlocked) begin",
+    "kill_runs": 198,
+    "runs": 200,
+    "source_sha256": "4caff400c0263c49da2c2343c331aff20bb4dc823a22886f9af42d184cf61a4a",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "RELOCK and bad keys now close the unlock window only when it is already closed; while UNLK = 1 they are ignored and the window keeps running, contrary to the spec.",
+     "spec_quote": [
+      "RELOCK or a bad key makes UNLK 0 at its write edge."
+     ],
+     "input_limits": [],
+     "effect": "After UNLOCK, writing RELOCK (or a bad key) leaves SR.UNLK at 1 and the protected registers remain writable until the 64-cycle window expires."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0025_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 68,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 387,
+    "before": "ifr <= (ifr & ~flag_clr) | flag_set;",
+    "after": "ifr <= (ifr & ~flag_clr);",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "30b517e57eec1c36217820d2b8e34f12d5b6608a8824b78c034359f227687056",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The IFR flags are never set by their events (only cleared), so e.g. a bad key never sets IFR.KEYF and IRQ never rises.",
+     "spec_quote": [
+      "At its write edge, IFR.KEYF becomes 1, and if CFG.KRST = 1 the cycle is a reset event with cause KEY."
+     ],
+     "input_limits": [],
+     "effect": "IFR always reads 0: key violations, early or double refreshes and early warnings never set their interrupt flags, and IRQ never goes high."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0068_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 83,
+    "tier": "easy",
+    "op": "off_by_one",
+    "line": 601,
+    "before": "wire rf_early  = rf_try & ~rfp & (cnt > winr_q);",
+    "after": "wire rf_early  = rf_try & ~rfp & (cnt > (winr_q + 1));",
+    "kill_runs": 37,
+    "runs": 200,
+    "source_sha256": "50e5180578859a4c38d72ce020c5e99f9579ae7a3eeb4647030cbd2bc891ad85",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The early-refresh check uses CNT > WINR + 1, so a REFRESH while CNT = WINR + 1 is neither flagged early nor accepted; the spec requires it to be an early refresh that sets IFR.EARLYF.",
+     "spec_quote": [
+      "Otherwise, if CNT > the active WINR value, it is an **early refresh**.",
+      "IFR.EARLYF becomes 1 at the write edge, and if CFG.ERST = 1 the cycle is a reset event with cause EARLY."
+     ],
+     "input_limits": [],
+     "effect": "A REFRESH key written when CNT is exactly one above the active WINR value is silently dropped: IFR.EARLYF is not set, and with ERST = 1 no reset request is raised."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_easy/records/m0083_witness.py",
+    "certificate": null
+   }
+  ],
+  "medium": [
+   {
+    "idx": 40,
+    "tier": "medium",
+    "op": "drop_term",
+    "line": 225,
+    "before": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == ewv);",
+    "after": "assign ew_hit  = tick & ~cnt_zero & (cnt_dec == ewv);",
+    "kill_runs": 19,
+    "runs": 200,
+    "source_sha256": "7a8599bde5d7c09dcaee0cfe7f627cf9262da0e9b69124a36d8a8a48df5cf257",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_medium",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit drops the pending-refresh condition from early-warning detection, so a tick that applies a pending refresh while CNT-1 equals EWR sets IFR.EWF. The spec says such a tick is never an early warning.",
+     "spec_quote": [
+      "This tick is neither a timeout nor an early warning, whatever the value of CNT.",
+      "IFR.EWF becomes 1 at the end of a tick cycle in which counter rule 3 decrements CNT to the active EWR value."
+     ],
+     "input_limits": [],
+     "effect": "With RLR = 5 and EWR = 4, starting the watchdog and refreshing at once makes the first tick reload CNT to 5, yet IFR.EWF reads 1 afterwards although CNT never counted down to 4."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_medium/records/m0040_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r12_opus_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 80,
+    "tier": "medium",
+    "op": "drop_term",
+    "line": 545,
+    "before": "cfg[CFG_LOCK] <= cfg[CFG_LOCK] | PWDATA[4];",
+    "after": "cfg[CFG_LOCK] <= PWDATA[4];",
+    "kill_runs": 14,
+    "runs": 200,
+    "source_sha256": "c50ce8b41a210dbe07b07240acc08d4ffed9bdd248cc3cf690f97ec701a5db41",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_medium",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit makes CFG.LOCK follow PWDATA[4] on every permitted CFG write, so a later permitted write with PWDATA[4] = 0 clears LOCK; the spec says LOCK is set-only and returns to 0 only through PRESETn.",
+     "spec_quote": [
+      "A write to CFG that the protection permits sets bits 3:0 to PWDATA[3:0] at the write edge, and sets LOCK to 1 if PWDATA[4] = 1 (PWDATA[4] = 0 leaves LOCK unchanged).",
+      "LOCK returns to 0 only through PRESETn."
+     ],
+     "input_limits": [],
+     "effect": "After writing CFG with LOCK = 1 and then, while UNLK is still 1, writing CFG with bit 4 = 0, CFG reads back with LOCK = 0 instead of 1, so the UNLOCK key would be accepted again."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_medium/records/m0080_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r12_opus_r1",
+     "attempt": 1
+    }
+   }
+  ],
+  "hard": [
+   {
+    "idx": 9,
+    "tier": "hard",
+    "op": "reset_wrong",
+    "line": 101,
+    "before": "busy   <= 1'b0;",
+    "after": "busy   <= (1'b0) ^ 1;",
+    "kill_runs": 0,
+    "runs": 200,
+    "source_sha256": "74a2cd830ba453d5c2535911333b1ad06847d51a1e35f031e4edce51313600ed",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_hard",
+    "record": {
+     "verdict": "keep",
+     "reason": "The busy bits of PR, RLR, WINR and EWR reset to 1 instead of 0, so SR reads 0x0F during reset and in the first cycle after reset, while the spec gives SR a reset value of 0x00.",
+     "spec_quote": [
+      "Reset, active low, **asynchronous**: every register takes its reset value as soon as PRESETn is 0 and holds it while PRESETn is 0.",
+      "| 0x018 | SR | 8 | R | 0x00 | Status (see below). |"
+     ],
+     "input_limits": [],
+     "effect": "Reading the status register during reset or in the first cycle after reset shows the four busy bits set (0x0F) instead of 0x00."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_hard/records/m0009_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r12_opus_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 8,
+    "tier": "hard",
+    "op": "reset_wrong",
+    "line": 100,
+    "before": "active <= RST;",
+    "after": "active <= (RST) ^ 1;",
+    "kill_runs": 0,
+    "runs": 200,
+    "source_sha256": "613395f6bd7d17a97a09577529dc00256e953ca017f6f309233a05e822c19a88",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_hard",
+    "record": {
+     "verdict": "keep",
+     "reason": "The active values of the double-buffered registers reset to their reset value with bit 0 inverted, so PR reads 0xFE, RLR and WINR 0xFFE and EWR 0x001 after reset, contradicting the reset values in the register map.",
+     "spec_quote": [
+      "| 0x008 | PR | 8 | RW, protected, double-buffered | 0xFF | Prescaler: one tick every PR + 1 counting cycles. |",
+      "| 0x00C | RLR | 12 | RW, protected, double-buffered | 0xFFF | Reload value of the counter. |"
+     ],
+     "input_limits": [],
+     "effect": "After reset, reading PR gives 0xFE instead of 0xFF, RLR and WINR give 0xFFE instead of 0xFFF, and EWR gives 0x001 instead of 0x000; the watchdog also counts with these wrong values."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_hard/records/m0008_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r12_opus_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 26,
+    "tier": "hard",
+    "op": "reset_wrong",
+    "line": 171,
+    "before": "unlocked <= 1'b0;",
+    "after": "unlocked <= (1'b0) ^ 1;",
+    "kill_runs": 0,
+    "runs": 200,
+    "source_sha256": "60fa5429c51bd6cc4f6f765bfe2f9fe3457376a11bcb6479681a7c0db924113a",
+    "audit": "results/hard_ab/step6/gen_r12_opus/audit_hard",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit makes the unlock state reset to 1 instead of 0, so SR.UNLK reads 1 while PRESETn is 0 and during the first cycle after reset release (it clears at the first edge). The spec gives SR a reset value of 0x00 that holds while PRESETn is 0.",
+     "spec_quote": [
+      "| 0x018 | SR | 8 | R | 0x00 | Status (see below). |",
+      "Reset, active low, **asynchronous**: every register takes its reset value as soon as PRESETn is 0 and holds it while PRESETn is 0.",
+      "In every cycle with PSEL = 1 and PWRITE = 0 (both the setup and the access cycle of a read), PRDATA shows the current value of the register selected by PADDR[11:2], with reserved bits 0."
+     ],
+     "input_limits": [],
+     "effect": "Reading SR during reset, and in the first cycle after PRESETn is released, returns 0x20 (UNLK set) instead of 0x00, so the protected registers appear writable right out of reset."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_opus/audit_hard/records/m0026_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r12_opus_r1",
+     "attempt": 1
+    }
+   }
+  ]
+ }
+}

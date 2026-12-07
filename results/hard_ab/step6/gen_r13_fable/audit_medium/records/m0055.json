@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit lets a reset event on an EVCNT read edge increment the old NEVT value instead of restarting it at 1, which breaks the EVCNT same-edge collision rule.",
+ "spec_quote": [
+  "The field's increment and a read edge at EVCNT | The read transfer returns the value from before the edge; the field is 1 after the edge."
+ ],
+ "input_limits": [],
+ "effect": "When a reset event happens on the same edge as a read of EVCNT, NEVT is not cleared: it becomes the old count plus one, so the next read reports reset events that were already counted."
+}

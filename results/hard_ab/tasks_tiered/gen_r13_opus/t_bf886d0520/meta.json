@@ -1,0 +1,27 @@
+{
+  "task_id": "t_bf886d0520",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 502,
+    "before": "end else if (clr_wr & clr_data[2]) begin",
+    "after": "end else if (clr_data[2]) begin"
+  },
+  "tier": "easy",
+  "kill_runs": 58,
+  "runs": 200,
+  "candidate": "m0076",
+  "spec_quote": [
+    "TMO, EARLY, DBL and MULT stay 1 until the write edge of an RCAUSE write with a 1 in their bit position, on which they become 0."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

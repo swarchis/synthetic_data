@@ -1,0 +1,20 @@
+[
+ {
+  "key": "gen_r12_fable/m0062",
+  "design": "designs_dec04/gen_r12_fable",
+  "bugs": "results/hard_ab/step6/gen_r12_fable",
+  "idx": 62,
+  "tier": "medium",
+  "op": "priority_swap",
+  "effect": "If software writes 1 to RSTSTAT.TOF on exactly the edge where the counter times out, RSTSTAT.TOF reads 0 afterwards although a timeout just happened, so the timeout cause is lost."
+ },
+ {
+  "key": "gen_r12_fable/m0066",
+  "design": "designs_dec04/gen_r12_fable",
+  "bugs": "results/hard_ab/step6/gen_r12_fable",
+  "idx": 66,
+  "tier": "medium",
+  "op": "priority_swap",
+  "effect": "If software writes 1 to RSTSTAT.REQ (with HOLD = 0) on exactly the edge where the counter times out, rst_req_o stays 0 and RSTSTAT.REQ reads 0, so the timeout raises no reset request."
+ }
+]

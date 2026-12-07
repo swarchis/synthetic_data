@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit resets the four shadow busy flags to 1 instead of 0, so STATUS reads PVU/RVU/WVU/EVU = 1 during reset and until the first edge. The spec gives these flags reset value 0 and requires PRDATA to show reset values while PRESETn = 0.",
+ "spec_quote": [
+  "While PRESETn = 0, every register holds its reset value from the register table, `rst_req_o` = 0, IRQ = 0, PREADY = 1, and PRDATA shows the reset value of the register that PADDR selects."
+ ],
+ "input_limits": [],
+ "effect": "Reading STATUS during reset, and in the cycle right after reset is released, returns 0xF instead of 0, showing all four busy flags set."
+}

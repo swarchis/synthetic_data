@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "An accepted WINDOW write stores only PWDATA[10:0] in WIN, so bit 11 is lost in WIN and later in WIN_ACT.",
+ "spec_quote": [
+  "On the write edge the pending field takes the low bits of PWDATA (4 bits for DIV, 12 bits for RLD, WIN and EWT) and the busy flag sets."
+ ],
+ "input_limits": [],
+ "effect": "Writing 0xABC to WINDOW reads back as 0x2BC in WIN and, after the update, in WIN_ACT; window values of 0x800 and above cannot be programmed."
+}

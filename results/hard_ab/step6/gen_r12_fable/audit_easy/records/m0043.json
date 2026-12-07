@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The window check compares the check value against WINE+1 instead of WINE, so a refresh with CNT exactly one above the window value is accepted instead of being an early refresh, and WOPEN reads 1 there.",
+ "spec_quote": [
+  "if the check value is greater than WINE, the request is an **early refresh**: a reset event (cause WINF).",
+  "STATUS.WOPEN is combinational: WOPEN = RUN AND (check value <= WINE), with the check value as defined above."
+ ],
+ "input_limits": [],
+ "effect": "With WINDOW = 0x100 and COUNT = 0x101, STATUS.WOPEN reads 1 and a REFRESH key is accepted: RSTSTAT.WINF and rst_req_o stay 0 instead of signalling an early refresh."
+}

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "RELOCK and bad keys now close the unlock window only when it is already closed; while UNLK = 1 they are ignored and the window keeps running, contrary to the spec.",
+ "spec_quote": [
+  "RELOCK or a bad key makes UNLK 0 at its write edge."
+ ],
+ "input_limits": [],
+ "effect": "After UNLOCK, writing RELOCK (or a bad key) leaves SR.UNLK at 1 and the protected registers remain writable until the 64-cycle window expires."
+}

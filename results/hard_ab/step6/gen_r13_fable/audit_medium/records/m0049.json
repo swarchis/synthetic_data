@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives a CAUSE write that clears REQ priority over a reset event on the same edge, so REQ and rst_req_o end 0, but the spec says the set wins and the bit is 1.",
+ "spec_quote": [
+  "A reset event sets the bit and a write clears it | The bit is 1 after the edge."
+ ],
+ "input_limits": [],
+ "effect": "If software writes 1 to CAUSE.REQ on the same edge as an early refresh, rst_req_o stays low and CAUSE.REQ reads 0, so the reset request for that event never appears."
+}

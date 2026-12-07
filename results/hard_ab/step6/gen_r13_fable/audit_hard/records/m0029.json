@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The edit gives the decrement priority over the START/refresh/timeout reload, but a decrement needs a tick edge (RUN = 1) and excludes an accepted refresh and CNT = 0, while a counter reload by START needs RUN = 0, so the two conditions never hold on the same edge.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

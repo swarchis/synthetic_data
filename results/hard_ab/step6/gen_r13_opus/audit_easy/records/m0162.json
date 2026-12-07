@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "Only PWDATA[7:0] reaches the RCAUSE clear logic, so bit 8 is always 0 and REQ can never be cleared by software. The spec says an RCAUSE write with PWDATA[8] = 1 clears REQ.",
+ "spec_quote": [
+  "REQ stays 1 until the write edge of an RCAUSE write with PWDATA[8] = 1, on which it becomes 0."
+ ],
+ "input_limits": [],
+ "effect": "Once a violation raises rst_req_o, writing 1 to RCAUSE.REQ has no effect: rst_req_o and REQ stay 1 until PRESETn."
+}

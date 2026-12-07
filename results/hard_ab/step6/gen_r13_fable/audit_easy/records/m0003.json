@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "A counter reload happens on every edge while RUN = 0, not only on a START write edge. Before START, CNT follows RLD_ACT instead of keeping its reset value 0xFFF.",
+ "spec_quote": [
+  "On every edge the first row whose condition holds applies:",
+  "The edge is the write edge of a START command with RUN = 0."
+ ],
+ "input_limits": [],
+ "effect": "Before the watchdog is started, changing the reload value makes COUNT.CNT read the new reload value instead of 0xFFF."
+}

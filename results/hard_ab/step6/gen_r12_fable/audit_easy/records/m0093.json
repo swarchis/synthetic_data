@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "CTRL.RSTEN resets to 0 instead of 1, so CTRL reads 0x0 after reset and reset events do not raise the request by default.",
+ "spec_quote": [
+  "| 0x004 | CTRL | 4 | RW, protected | 0x00000004 | Control. |"
+ ],
+ "input_limits": [],
+ "effect": "After reset CTRL reads 0x00000000 instead of 0x00000004, and a timeout or early refresh does not raise rst_req_o unless software first sets RSTEN."
+}

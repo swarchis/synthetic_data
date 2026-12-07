@@ -1,0 +1,27 @@
+{
+  "task_id": "t_85dd6474f2",
+  "task_type": "bugfix",
+  "label": "stage_swap",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "stage_swap",
+    "line": 355,
+    "before": "assign above_win = (cnt > win_act);",
+    "after": "assign above_win = (cap_val > win_act);"
+  },
+  "tier": "easy",
+  "kill_runs": 105,
+  "runs": 200,
+  "candidate": "m0063",
+  "spec_quote": [
+    "COUNT is greater than the active WIN: the request is an **early refresh**, a violation with cause EARLY."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

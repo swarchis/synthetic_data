@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "WINR is loaded from PWDATA[10:0] only, so bit 11 of a written window value is lost, contradicting that WINR is written from PWDATA[11:0].",
+ "spec_quote": [
+  "PR is written from PWDATA[7:0]; RLR, WINR and EWR from PWDATA[11:0]."
+ ],
+ "input_limits": [],
+ "effect": "Writing 0x800 to WINR (after UNLOCK, watchdog stopped) reads back 0x000 instead of 0x800; any window value with bit 11 set is lost, making refreshes early that should be accepted."
+}

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "A REFRESH key write while RUN = 0 is treated as a refresh request, so it sets RFP and updates RFCAP, although the spec says it has no effect besides UNLK.",
+ "spec_quote": [
+  "If RUN = 0: no effect besides UNLK."
+ ],
+ "input_limits": [],
+ "effect": "Writing the REFRESH key before the watchdog is started sets STATUS.RFP and makes RFCAP report an accepted refresh, instead of leaving both at 0."
+}

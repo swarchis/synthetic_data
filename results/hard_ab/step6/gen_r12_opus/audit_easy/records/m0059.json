@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The RSTSR cause bits are never set by reset events, so after a reset event RSTSR shows RRQ but no cause, violating the reset-cause rules.",
+ "spec_quote": [
+  "the RSTSR cause bit of every cause present in that cycle becomes 1;"
+ ],
+ "input_limits": [],
+ "effect": "After a key violation with CFG.KRST = 1, rst_req_o goes high but RSTSR reads 0x100 instead of 0x108; no cause bit (TMO, EARLY, DBL, KEY) ever reads 1."
+}

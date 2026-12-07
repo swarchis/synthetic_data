@@ -1,0 +1,13 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives a CAUSE write that clears MULT priority over a reset event that sets MULT on the same edge, so MULT ends 0; the spec's same-edge collision rule for each CAUSE bit says the bit is 1 after the edge.",
+ "spec_quote": [
+  "CAUSE.MULT sets if CAUSE.TO = 1 or CAUSE.EARLY = 1;",
+  "The bit is 1 after the edge."
+ ],
+ "input_limits": [
+  "A transfer takes two consecutive PCLK cycles: a setup cycle with PSEL = 1 and PENABLE = 0, then an access cycle with PSEL = 1 and PENABLE = 1.",
+  "PADDR, PWRITE and PWDATA hold the same values in both cycles."
+ ],
+ "effect": "When software writes 1 to CAUSE.MULT on the same edge as a timeout event while CAUSE.TO is already 1, CAUSE reads back with MULT = 0 instead of 1, so the repeated reset event is lost."
+}

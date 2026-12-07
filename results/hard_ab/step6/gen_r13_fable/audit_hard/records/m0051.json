@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit removes the saturation of EVCNT.NREF, so an accepted refresh at 255 without an intervening EVCNT read takes the count to 0, violating the saturation rule.",
+ "spec_quote": [
+  "Each field saturates: an increment at 255 leaves 255."
+ ],
+ "input_limits": [],
+ "effect": "After more than 255 accepted refreshes without reading EVCNT, the NREF count read back rolls over to a small number instead of staying at 255."
+}

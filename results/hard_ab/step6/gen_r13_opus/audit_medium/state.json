@@ -1,0 +1,83 @@
+{
+ "candidates": {
+  "86": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "mult_collision"
+      ],
+      "mutant_failure": "AssertionError: MULT must be 1 when a timeout with REQ=1 shares its edge with an RCAUSE write clearing MULT: RCAUSE=0x101"
+     },
+     "ok": true
+    },
+    "call": "001_86"
+   },
+   "call": "001_86"
+  }
+ },
+ "calls": [
+  {
+   "name": "001_86",
+   "start": "2026-12-05T13:51:04",
+   "minutes": 0.98,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 10,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 6163,
+   "input_tokens": 146127,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01C6gUQyXsa3mYamo5BiYteH', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r13_opus__audit_medium__690a1048/001_8"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    86
+   ],
+   "records_written": [
+    "m0086"
+   ],
+   "received": [
+    86
+   ]
+  }
+ ],
+ "limit_waits": 0,
+ "settings": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "batch": 4,
+  "parallel": 2,
+  "call_timeout_min": 75,
+  "max_tries": 3,
+  "tier": "medium",
+  "quota": 13,
+  "design": "designs_dec04/gen_r13_opus",
+  "bugs": "results/hard_ab/step6/gen_r13_opus",
+  "screen": null,
+  "screen_sha256": null,
+  "only": null,
+  "prompt_sha256": "80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065"
+ },
+ "next_call": 2,
+ "running": {}
+}

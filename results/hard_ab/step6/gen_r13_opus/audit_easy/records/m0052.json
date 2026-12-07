@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The refresh-pending flag is cleared on the edge after it is set, regardless of whether that edge is a tick edge, so RFP drops before the reload is applied and the pending refresh is lost.",
+ "spec_quote": [
+  "RFP = 1: COUNT loads the active RLD and RFP becomes 0. This is the pending refresh being applied."
+ ],
+ "input_limits": [],
+ "effect": "After an accepted refresh, STATUS.RFP returns to 0 one clock later instead of staying 1 until the next tick, and COUNT is never reloaded by that refresh."
+}

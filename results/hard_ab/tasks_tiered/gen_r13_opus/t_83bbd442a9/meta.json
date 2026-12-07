@@ -1,0 +1,27 @@
+{
+  "task_id": "t_83bbd442a9",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 752,
+    "before": "assign wopen = run & (cnt <= win_act);",
+    "after": "assign wopen = run;"
+  },
+  "tier": "easy",
+  "kill_runs": 160,
+  "runs": 200,
+  "candidate": "m0147",
+  "spec_quote": [
+    "Window open: 1 in every cycle in which RUN = 1 and COUNT is less than or equal to the active WIN; 0 in every other cycle."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

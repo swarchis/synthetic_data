@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The prescaler only ticks when PSC exceeds ratio - 1, so every tick period is one PCLK cycle longer than the selected ratio and PSC reaches the value equal to the ratio.",
+ "spec_quote": [
+  "RUN = 1, FROZEN = 0 and PSC \u2265 ratio \u2212 1 | 0 | **tick edge**"
+ ],
+ "input_limits": [],
+ "effect": "With the default ratio 8, COUNT.PSC counts 0..8 instead of 0..7, so the watchdog counter steps every 9 cycles instead of every 8 and timeouts come late."
+}

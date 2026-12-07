@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The edit swaps the priority of UNLOCK versus RELOCK/bad key in the lock register, but these are decoded from one 16-bit key value and are mutually exclusive, so the order never matters.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

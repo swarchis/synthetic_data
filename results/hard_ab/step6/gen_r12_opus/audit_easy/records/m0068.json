@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The IFR flags are never set by their events (only cleared), so e.g. a bad key never sets IFR.KEYF and IRQ never rises.",
+ "spec_quote": [
+  "At its write edge, IFR.KEYF becomes 1, and if CFG.KRST = 1 the cycle is a reset event with cause KEY."
+ ],
+ "input_limits": [],
+ "effect": "IFR always reads 0: key violations, early or double refreshes and early warnings never set their interrupt flags, and IRQ never goes high."
+}

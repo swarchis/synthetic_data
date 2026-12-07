@@ -1,0 +1,60 @@
+{
+ "budget": 7.28,
+ "spent": 0.0129,
+ "models": {
+  "openai:gpt-6-luna": {
+   "requests": 2,
+   "errors": 0,
+   "cost": 0.0129,
+   "bugs": {
+    "gen_r12_fable/m0062": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": null,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r12_fable/m0066": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": null,
+     "certified": true,
+     "attempts_checked": 1
+    }
+   },
+   "certified": 2,
+   "output_tokens_mean": 5096,
+   "hit_token_limit": 0,
+   "groups": {
+    "all": {
+     "bugs": 2,
+     "certified": 2
+    },
+    "s6_kept": {
+     "bugs": 0,
+     "certified": 0
+    },
+    "s6_dropped": {
+     "bugs": 0,
+     "certified": 0
+    },
+    "hard": {
+     "bugs": 0,
+     "certified": 0
+    },
+    "medium": {
+     "bugs": 2,
+     "certified": 2
+    },
+    "s6_kept_hard": {
+     "bugs": 0,
+     "certified": 0
+    },
+    "s6_kept_medium": {
+     "bugs": 0,
+     "certified": 0
+    }
+   }
+  }
+ }
+}

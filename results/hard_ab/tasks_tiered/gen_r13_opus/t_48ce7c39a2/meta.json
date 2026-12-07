@@ -1,0 +1,28 @@
+{
+  "task_id": "t_48ce7c39a2",
+  "task_type": "bugfix",
+  "label": "reset_wrong",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "reset_wrong",
+    "line": 67,
+    "before": "stage2 <= 1'b0;",
+    "after": "stage2 <= (1'b0) ^ 1;"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0003",
+  "spec_quote": [
+    "`freeze_i` passes through a synchronizer of 2 stages, both reset to 0.",
+    "While PRESETn = 0, every register holds its reset value from the register table, `rst_req_o` = 0, IRQ = 0, PREADY = 1, and PRDATA shows the reset value of the register that PADDR selects."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

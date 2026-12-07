@@ -1,0 +1,27 @@
+{
+  "task_id": "t_f2a2619907",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r13_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 901,
+    "before": "assign frozen = frz_sync & frzen;",
+    "after": "assign frozen = frzen;"
+  },
+  "tier": "easy",
+  "kill_runs": 195,
+  "runs": 200,
+  "candidate": "m0078",
+  "spec_quote": [
+    "STATUS.FROZEN equals the synchronized freeze level AND CTRL.FRZEN."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Original design written from scratch for this benchmark; no third-party code",
+  "license": "Original work, no third-party code",
+  "generator": "hard_ab step6_tasks.py"
+}

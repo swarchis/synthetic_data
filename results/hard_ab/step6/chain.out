@@ -1,0 +1,54 @@
+2026-12-05T12:40:56-08:00 start: 16 designs from designs_dec04, 4 lanes x 2 jobs, screen jobs 2, min battery 40%, drop ops ['blocking_assign']
+2026-12-05T12:40:56-08:00 gen_r12_fable: kill rates start (attempt 1, Battery)
+2026-12-05T12:40:56-08:00 gen_r11_opus: kill rates start (attempt 1, Battery)
+2026-12-05T12:40:56-08:00 gen_r13_fable: kill rates start (attempt 1, Battery)
+2026-12-05T12:40:56-08:00 gen_r10_opus: kill rates start (attempt 1, Battery)
+2026-12-05T12:57:30-08:00 gen_r13_fable: kill rates done, 90 candidates in 16.6 min (0 retried at 4x, 0 still timing out)
+2026-12-05T12:57:30-08:00 gen_r13_fable: queue: easy 66, medium 5, hard 5; dropped before tiering {'op blocking_assign': 14}
+2026-12-05T12:57:30-08:00 gen_r13_fable: screen start
+2026-12-05T12:57:30-08:00 gen_r12_opus: kill rates start (attempt 1, AC)
+2026-12-05T12:57:31-08:00 gen_r13_fable: screen done, 4 hard kill_runs-0 candidates, 0 equivalent, 0.0 min
+2026-12-05T12:59:03-08:00 gen_r12_fable: kill rates done, 95 candidates in 18.1 min (0 retried at 4x, 0 still timing out)
+2026-12-05T12:59:03-08:00 gen_r12_fable: queue: easy 78, medium 2, hard 6; dropped before tiering {'op blocking_assign': 9}
+2026-12-05T12:59:03-08:00 gen_r12_fable: screen start
+2026-12-05T12:59:03-08:00 gen_r13_opus: kill rates start (attempt 1, AC)
+2026-12-05T12:59:23-08:00 gen_r12_fable: screen done, 6 hard kill_runs-0 candidates, 6 equivalent, 0.3 min
+2026-12-05T13:19:45-08:00 gen_r12_opus: kill rates done, 98 candidates in 22.2 min (0 retried at 4x, 0 still timing out)
+2026-12-05T13:19:45-08:00 gen_r12_opus: queue: easy 64, medium 2, hard 12; dropped before tiering {'op blocking_assign': 20}
+2026-12-05T13:19:45-08:00 gen_r12_opus: screen start
+2026-12-05T13:19:45-08:00 gen_r10_fable: kill rates start (attempt 1, AC)
+2026-12-05T13:21:05-08:00 gen_r12_opus: screen done, 12 hard kill_runs-0 candidates, 6 equivalent, 1.3 min
+2026-12-05T13:22:58-08:00 gen_r13_opus: kill rates done, 164 candidates in 23.9 min (0 retried at 4x, 0 still timing out)
+2026-12-05T13:22:58-08:00 gen_r13_opus: queue: easy 146, medium 1, hard 11; dropped before tiering {'op blocking_assign': 6}
+2026-12-05T13:22:58-08:00 gen_r13_opus: screen start
+2026-12-05T13:22:58-08:00 gen_r11_fable: kill rates start (attempt 1, AC)
+2026-12-05T13:23:46-08:00 gen_r13_opus: screen done, 11 hard kill_runs-0 candidates, 6 equivalent, 0.8 min
+2026-12-05T16:03:28-08:00 start: 16 designs from designs_dec04, 4 lanes x 2 jobs, screen jobs 2, min battery 40%, drop ops ['blocking_assign']
+2026-12-05T16:03:28-08:00 gen_r13_fable: candidates.json exists, kill rates not run again
+2026-12-05T16:03:28-08:00 gen_r12_fable: candidates.json exists, kill rates not run again
+2026-12-05T16:03:28-08:00 gen_r13_fable: queue: easy 66, medium 5, hard 5; dropped before tiering {'op blocking_assign': 14}
+2026-12-05T16:03:28-08:00 gen_r12_fable: queue: easy 78, medium 2, hard 6; dropped before tiering {'op blocking_assign': 9}
+2026-12-05T16:03:28-08:00 gen_r13_fable: screen.json exists, screen not run again
+2026-12-05T16:03:28-08:00 gen_r12_opus: candidates.json exists, kill rates not run again
+2026-12-05T16:03:28-08:00 gen_r12_fable: screen.json exists, screen not run again
+2026-12-05T16:03:28-08:00 gen_r13_opus: candidates.json exists, kill rates not run again
+2026-12-05T16:03:28-08:00 gen_r12_opus: queue: easy 64, medium 2, hard 12; dropped before tiering {'op blocking_assign': 20}
+2026-12-05T16:03:28-08:00 gen_r12_opus: screen.json exists, screen not run again
+2026-12-05T16:03:28-08:00 gen_r13_opus: queue: easy 146, medium 1, hard 11; dropped before tiering {'op blocking_assign': 6}
+2026-12-05T16:03:28-08:00 gen_r13_opus: screen.json exists, screen not run again
+2026-12-05T16:03:28-08:00 gen_r11_opus: kill rates start (attempt 1, AC)
+2026-12-05T16:03:28-08:00 gen_r10_opus: kill rates start (attempt 1, AC)
+2026-12-05T16:03:28-08:00 gen_r10_fable: kill rates start (attempt 1, AC)
+2026-12-05T16:03:28-08:00 gen_r11_fable: kill rates start (attempt 1, AC)
+2026-12-05T18:30:37-08:00 gen_r10_fable: kill rates done, 378 candidates in 147.1 min (0 retried at 4x, 0 still timing out)
+2026-12-05T18:30:37-08:00 gen_r10_fable: queue: easy 184, medium 49, hard 118; dropped before tiering {'op blocking_assign': 21, 'compile_error': 6}
+2026-12-05T18:30:37-08:00 gen_r10_fable: screen start
+2026-12-05T18:30:37-08:00 gen_r8_fable: kill rates start (attempt 1, AC)
+2026-12-05T19:08:57-08:00 start: 5 designs from designs_dec04, 2 lanes x 4 jobs, screen jobs 2, min battery 40%, drop ops ['blocking_assign']
+2026-12-05T19:08:57-08:00 gen_r14_fable: kill rates start (attempt 1, AC)
+2026-12-05T19:08:57-08:00 gen_r15_opus: kill rates start (attempt 1, AC)
+2026-12-05T19:31:47-08:00 gen_r14_fable: kill rates done, 128 candidates in 22.8 min (0 retried at 4x, 0 still timing out)
+2026-12-05T19:31:47-08:00 gen_r14_fable: queue: easy 94, medium 4, hard 8; dropped before tiering {'op blocking_assign': 22}
+2026-12-05T19:31:47-08:00 gen_r14_fable: screen start
+2026-12-05T19:31:47-08:00 gen_r15_fable: kill rates start (attempt 1, AC)
+2026-12-05T19:34:48-08:00 gen_r14_fable: screen done, 8 hard kill_runs-0 candidates, 6 equivalent, 3.0 min

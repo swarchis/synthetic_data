@@ -1,0 +1,102 @@
+{
+ "budget": 7.2469,
+ "spent": 0.0457,
+ "models": {
+  "openai:gpt-6-luna": {
+   "requests": 9,
+   "errors": 0,
+   "cost": 0.0457,
+   "bugs": {
+    "gen_r13_fable/m0046": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": null,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r13_fable/m0054": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": null,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r13_fable/m0049": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": null,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r13_fable/m0055": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": null,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r13_fable/m0048": {
+     "tier": "medium",
+     "op": "priority_swap",
+     "s6_kept_op": null,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r13_fable/m0051": {
+     "tier": "hard",
+     "op": "drop_term",
+     "s6_kept_op": null,
+     "certified": true,
+     "attempts_checked": 2
+    },
+    "gen_r13_fable/m0053": {
+     "tier": "hard",
+     "op": "drop_term",
+     "s6_kept_op": null,
+     "certified": true,
+     "attempts_checked": 1
+    },
+    "gen_r13_fable/m0047": {
+     "tier": "hard",
+     "op": "priority_swap",
+     "s6_kept_op": null,
+     "certified": true,
+     "attempts_checked": 1
+    }
+   },
+   "certified": 8,
+   "output_tokens_mean": 3518,
+   "hit_token_limit": 0,
+   "groups": {
+    "all": {
+     "bugs": 8,
+     "certified": 8
+    },
+    "s6_kept": {
+     "bugs": 0,
+     "certified": 0
+    },
+    "s6_dropped": {
+     "bugs": 0,
+     "certified": 0
+    },
+    "hard": {
+     "bugs": 3,
+     "certified": 3
+    },
+    "medium": {
+     "bugs": 5,
+     "certified": 5
+    },
+    "s6_kept_hard": {
+     "bugs": 0,
+     "certified": 0
+    },
+    "s6_kept_medium": {
+     "bugs": 0,
+     "certified": 0
+    }
+   }
+  }
+ }
+}

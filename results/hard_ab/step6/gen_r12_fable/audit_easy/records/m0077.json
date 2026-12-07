@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "IRQ is computed from INTFLAG AND the bus write data instead of INTFLAG AND INTEN, so IRQ rises with INTEN = 0 whenever PWDATA has a bit set that matches a set flag.",
+ "spec_quote": [
+  "On every edge it takes the OR of (INTFLAG AND INTEN) over the five bits, using the values before the edge."
+ ],
+ "input_limits": [],
+ "effect": "With all interrupts disabled (INTEN = 0) and KEYERR set by an invalid key, IRQ goes high as soon as PWDATA carries ones, even with the bus idle."
+}

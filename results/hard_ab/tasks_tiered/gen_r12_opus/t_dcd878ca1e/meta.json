@@ -1,0 +1,27 @@
+{
+  "task_id": "t_dcd878ca1e",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 176,
+    "before": "end else if (k_relock | k_bad) begin",
+    "after": "end else if (unlocked) begin"
+  },
+  "tier": "easy",
+  "kill_runs": 198,
+  "runs": 200,
+  "candidate": "m0025",
+  "spec_quote": [
+    "RELOCK or a bad key makes UNLK 0 at its write edge."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

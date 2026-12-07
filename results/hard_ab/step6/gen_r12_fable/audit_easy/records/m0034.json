@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The pending-load case of the counter no longer counts as an apply event for WINDOW and EWARN, so the load after START (or after an accepted refresh) does not clear WBUSY/EBUSY or apply the new values; only a timeout does. The spec says both load cases are the apply event.",
+ "spec_quote": [
+  "Cases 1 and 2 are the edges on which *the counter is loaded*; they are the apply event of WINDOW and EWARN."
+ ],
+ "input_limits": [],
+ "effect": "After writing WINDOW and starting the watchdog, STATUS.WBUSY stays 1 after the counter has been loaded (PEND cleared) instead of clearing on that load; the new window only takes effect after a timeout."
+}

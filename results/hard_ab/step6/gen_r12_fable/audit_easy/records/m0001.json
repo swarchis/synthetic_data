@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The freeze synchronizer effectively has one flip-flop stage instead of two, so FRZ follows freeze_i one cycle earlier than the specified two-stage latency.",
+ "spec_quote": [
+  "So the value of `freeze_i` before edge t is the value of the second flip-flop after edge t + 1.",
+  "FRZ is combinational: FRZ = (second flip-flop) AND CTRL.FRZEN."
+ ],
+ "input_limits": [],
+ "effect": "With CTRL.FRZEN = 1, STATUS.FRZ reads 1 already in the cycle right after the first edge that sees freeze_i high, one cycle earlier than specified (and the time base stops one cycle early)."
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": "t_e46228fa21",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 225,
+    "before": "assign ew_hit  = tick & ~rfp & ~cnt_zero & (cnt_dec == ewv);",
+    "after": "assign ew_hit  = tick & ~cnt_zero & (cnt_dec == ewv);"
+  },
+  "tier": "medium",
+  "kill_runs": 19,
+  "runs": 200,
+  "candidate": "m0040",
+  "spec_quote": [
+    "This tick is neither a timeout nor an early warning, whatever the value of CNT.",
+    "IFR.EWF becomes 1 at the end of a tick cycle in which counter rule 3 decrements CNT to the active EWR value."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r12_opus_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

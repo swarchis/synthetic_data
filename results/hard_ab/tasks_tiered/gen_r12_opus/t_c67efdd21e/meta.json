@@ -1,0 +1,31 @@
+{
+  "task_id": "t_c67efdd21e",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 545,
+    "before": "cfg[CFG_LOCK] <= cfg[CFG_LOCK] | PWDATA[4];",
+    "after": "cfg[CFG_LOCK] <= PWDATA[4];"
+  },
+  "tier": "medium",
+  "kill_runs": 14,
+  "runs": 200,
+  "candidate": "m0080",
+  "spec_quote": [
+    "A write to CFG that the protection permits sets bits 3:0 to PWDATA[3:0] at the write edge, and sets LOCK to 1 if PWDATA[4] = 1 (PWDATA[4] = 0 leaves LOCK unchanged).",
+    "LOCK returns to 0 only through PRESETn."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r12_opus_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

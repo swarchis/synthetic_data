@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives the RCAUSE MULT clear priority over the MULT set, so a timeout while REQ = 1 on the same edge as an RCAUSE write with PWDATA[3] = 1 leaves MULT = 0, whereas the spec's collision table requires MULT = 1.",
+ "spec_quote": [
+  "| MULT | A timeout while REQ = 1, and an RCAUSE write with PWDATA[3] = 1 | MULT = 1 |",
+  "MULT becomes 1 if REQ = 1 before that edge."
+ ],
+ "input_limits": [],
+ "effect": "When a second watchdog timeout happens (while the reset request is still raised) on exactly the same clock edge as a software write of 1 to RCAUSE bit 3, RCAUSE.MULT reads 0 afterwards instead of 1, so the multiple-violation record is lost."
+}

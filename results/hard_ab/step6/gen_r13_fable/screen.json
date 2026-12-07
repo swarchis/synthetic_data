@@ -1,0 +1,85 @@
+{
+ "design": "designs_dec04/gen_r13_fable",
+ "bugs": "results/hard_ab/step6/gen_r13_fable",
+ "seq": 5,
+ "undef": true,
+ "round_timeout": 300,
+ "max_rounds": 25,
+ "prep": [
+  "hierarchy -check -top {top}",
+  "proc",
+  "flatten",
+  "memory -nomap",
+  "memory_map",
+  "async2sync",
+  "opt_clean"
+ ],
+ "image": "rtl-env-eda",
+ "minutes": 0.0,
+ "results": [
+  {
+   "idx": 29,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "error",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "error",
+     "error": "ERROR: Assert `count_id(id) == 0' failed in /work/_builds/linux-arm64/yosys/yosys/kernel/rtlil.cc:2771. | ERROR: Assert `count_id(id) == 0' failed in /work/_builds/linux-arm64/yosys/yosys/kernel/rtlil.cc:2771.",
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 0.5
+  },
+  {
+   "idx": 51,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "error",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "error",
+     "error": "ERROR: Assert `count_id(id) == 0' failed in /work/_builds/linux-arm64/yosys/yosys/kernel/rtlil.cc:2771. | ERROR: Assert `count_id(id) == 0' failed in /work/_builds/linux-arm64/yosys/yosys/kernel/rtlil.cc:2771.",
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 0.5
+  },
+  {
+   "idx": 7,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "error",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "error",
+     "error": "ERROR: Assert `count_id(id) == 0' failed in /work/_builds/linux-arm64/yosys/yosys/kernel/rtlil.cc:2771. | ERROR: Assert `count_id(id) == 0' failed in /work/_builds/linux-arm64/yosys/yosys/kernel/rtlil.cc:2771.",
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 0.5
+  },
+  {
+   "idx": 53,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "error",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "error",
+     "error": "ERROR: Assert `count_id(id) == 0' failed in /work/_builds/linux-arm64/yosys/yosys/kernel/rtlil.cc:2771. | ERROR: Assert `count_id(id) == 0' failed in /work/_builds/linux-arm64/yosys/yosys/kernel/rtlil.cc:2771.",
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 0.5
+  }
+ ]
+}

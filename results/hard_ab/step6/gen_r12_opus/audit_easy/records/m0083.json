@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The early-refresh check uses CNT > WINR + 1, so a REFRESH while CNT = WINR + 1 is neither flagged early nor accepted; the spec requires it to be an early refresh that sets IFR.EARLYF.",
+ "spec_quote": [
+  "Otherwise, if CNT > the active WINR value, it is an **early refresh**.",
+  "IFR.EARLYF becomes 1 at the write edge, and if CFG.ERST = 1 the cycle is a reset event with cause EARLY."
+ ],
+ "input_limits": [],
+ "effect": "A REFRESH key written when CNT is exactly one above the active WINR value is silently dropped: IFR.EARLYF is not set, and with ERST = 1 no reset request is raised."
+}

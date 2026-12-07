@@ -1,0 +1,27 @@
+{
+  "task_id": "t_19801ea019",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 467,
+    "before": "end else if (viol) begin",
+    "after": "end else if (clr_wr & clr_data[8]) begin"
+  },
+  "tier": "easy",
+  "kill_runs": 45,
+  "runs": 200,
+  "candidate": "m0082",
+  "spec_quote": [
+    "A timeout, and an RCAUSE write with PWDATA[8] = 1"
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

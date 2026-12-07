@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The edit changes the reset value of the unlock-window counter from 0 to 1. The counter is only used while the window is open, and the only way to open it (an accepted UNLOCK) reloads the counter, so no port can differ.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

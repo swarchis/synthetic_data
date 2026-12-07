@@ -1,0 +1,212 @@
+{
+ "candidates": {
+  "15": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "equivalent",
+    "kept": false,
+    "problems": [],
+    "witness": null,
+    "call": "001_15_2_38_25"
+   },
+   "call": "001_15_2_38_25"
+  },
+  "2": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "frzin_after_reset"
+      ],
+      "mutant_failure": "AssertionError: FRZIN=1 after edge 1 with freeze_i=0"
+     },
+     "ok": true
+    },
+    "call": "001_15_2_38_25"
+   },
+   "call": "001_15_2_38_25"
+  },
+  "38": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "double_refresh_after_window_shrinks"
+      ],
+      "mutant_failure": "AssertionError: double refresh with DBLV=0 must not request a reset"
+     },
+     "ok": true
+    },
+    "call": "001_15_2_38_25"
+   },
+   "call": "001_15_2_38_25"
+  },
+  "25": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "refresh_while_stopped"
+      ],
+      "mutant_failure": "AssertionError: RFP set while RUN=0: STATUS=0x10"
+     },
+     "ok": true
+    },
+    "call": "001_15_2_38_25"
+   },
+   "call": "001_15_2_38_25"
+  },
+  "54": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "double_refresh_while_count_above_window"
+      ],
+      "mutant_failure": "AssertionError: RFCAP.RES should be 3 (double refresh), got 2 (RFCAP=0x2ffb)"
+     },
+     "ok": true
+    },
+    "call": "002_54"
+   },
+   "call": "002_54"
+  }
+ },
+ "calls": [
+  {
+   "name": "002_54",
+   "start": "2026-12-05T13:53:11",
+   "minutes": 1.44,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 11,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 9188,
+   "input_tokens": 175218,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01HByfnVbN7ydkMPxZzgPLew', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r13_opus__audit_hard__d01e75ef/002_54;"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    54
+   ],
+   "records_written": [
+    "m0054"
+   ],
+   "received": [
+    54
+   ]
+  },
+  {
+   "name": "001_15_2_38_25",
+   "start": "2026-12-05T13:53:10",
+   "minutes": 1.9,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 11,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 12703,
+   "input_tokens": 208775,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01JsQND4M92zfTayhepB3ZrX', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r13_opus__audit_hard__d01e75ef/001_15_"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    15,
+    2,
+    38,
+    25
+   ],
+   "records_written": [
+    "m0002",
+    "m0015",
+    "m0025",
+    "m0038"
+   ],
+   "received": [
+    15,
+    2,
+    38,
+    25
+   ]
+  }
+ ],
+ "limit_waits": 0,
+ "settings": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "batch": 4,
+  "parallel": 2,
+  "call_timeout_min": 75,
+  "max_tries": 3,
+  "tier": "hard",
+  "quota": 14,
+  "design": "designs_dec04/gen_r13_opus",
+  "bugs": "results/hard_ab/step6/gen_r13_opus",
+  "screen": "results/hard_ab/step6/gen_r13_opus/screen.json",
+  "screen_sha256": "5c8f168879b77c7909069975471409f95c80bae868408314b332b797afbcae54",
+  "only": null,
+  "prompt_sha256": "80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065"
+ },
+ "next_call": 3,
+ "running": {}
+}

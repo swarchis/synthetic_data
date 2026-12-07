@@ -1,0 +1,27 @@
+{
+  "task_id": "t_94bdd322fe",
+  "task_type": "bugfix",
+  "label": "reset_wrong",
+  "seed": "gen_r12_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "reset_wrong",
+    "line": 726,
+    "before": "frz_en    <= 1'b0;",
+    "after": "frz_en    <= (1'b0) ^ 1;"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0091",
+  "spec_quote": [
+    "| 0 | FRZEN | 0 | 1: `freeze_i` is honoured (see \"Debug freeze\"). |"
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Written from scratch for this benchmark; no third-party code",
+  "license": "Original work; no third-party license applies",
+  "generator": "hard_ab step6_tasks.py"
+}

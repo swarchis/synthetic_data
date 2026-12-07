@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "An UNLOCK key now takes priority over a reset event on the same edge, so a timeout coinciding with an UNLOCK key leaves the lock open. The spec says the reset event's lock clearing has priority over the UNLOCK key.",
+ "spec_quote": [
+  "Every reset event clears UNLK on the edge of the event.",
+  "This has priority over an UNLOCK key written on the same edge (the timer is still loaded)."
+ ],
+ "input_limits": [],
+ "effect": "When an UNLOCK key is written on the same edge as a timeout, STATUS.UNLK reads 1 afterwards instead of 0, so protected registers stay writable right after a reset event."
+}

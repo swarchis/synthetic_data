@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The reset request comes out of reset as 1 instead of 0.",
+ "spec_quote": [
+  "Reset 0."
+ ],
+ "input_limits": [],
+ "effect": "rst_req_o is 1 during and right after reset, and RSTSR.RRQ reads 1, although no reset event happened."
+}

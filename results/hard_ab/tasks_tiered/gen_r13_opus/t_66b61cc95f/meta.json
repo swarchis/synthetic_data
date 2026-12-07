@@ -1,0 +1,27 @@
+{
+  "task_id": "t_66b61cc95f",
+  "task_type": "bugfix",
+  "label": "width_trunc",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "width_trunc",
+    "line": 975,
+    "before": ".wdata   (PWDATA[2:0]),",
+    "after": ".wdata   (PWDATA[1:0]),"
+  },
+  "tier": "easy",
+  "kill_runs": 172,
+  "runs": 200,
+  "candidate": "m0158",
+  "spec_quote": [
+    "On the write edge W of an accepted write, the holding value takes the written bits and the busy flag becomes 1."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

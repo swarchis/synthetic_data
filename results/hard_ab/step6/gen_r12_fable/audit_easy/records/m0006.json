@@ -1,0 +1,11 @@
+{
+ "verdict": "keep",
+ "reason": "The START key is recognised whenever the write data bus carries 0xB007, even without a write to KEY, so a read or a write to another register with that data starts the watchdog. The spec only starts the watchdog on a START key written to KEY, and reads have no side effects.",
+ "spec_quote": [
+  "RUN sets on the write edge of a START key written while RUN = 0.",
+  "No read has any side effect.",
+  "A write to INTEN stores PWDATA[4:0]."
+ ],
+ "input_limits": [],
+ "effect": "After a read or an INTEN write with PWDATA = 0xB007, STATUS.RUN reads 1 and the watchdog starts counting, although no START key was written to KEY."
+}

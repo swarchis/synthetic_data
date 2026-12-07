@@ -1,0 +1,716 @@
+{
+ "seed": "gen_r12_fable",
+ "runs": 200,
+ "quota": {
+  "easy": 13,
+  "medium": 13,
+  "hard": 14
+ },
+ "drop_ops": [
+  "blocking_assign"
+ ],
+ "counts": {
+  "easy": 78,
+  "medium": 2,
+  "hard": 6
+ },
+ "dropped_before_tiering": {
+  "op blocking_assign": 9
+ },
+ "queue": {
+  "easy": [
+   {
+    "idx": 6,
+    "op": "drop_term",
+    "line": 109,
+    "kill_runs": 179,
+    "before": "assign k_start     = key_wr & match_start;",
+    "after": "assign k_start     = match_start;"
+   },
+   {
+    "idx": 15,
+    "op": "priority_swap",
+    "line": 117,
+    "kill_runs": 30,
+    "before": "end else if (force_lock) begin",
+    "after": "end else if (k_unlock) begin"
+   },
+   {
+    "idx": 89,
+    "op": "width_trunc",
+    "line": 842,
+    "kill_runs": 106,
+    "before": ".clr_data   (PWDATA[4:0]),",
+    "after": ".clr_data   (PWDATA[3:0]),"
+   },
+   {
+    "idx": 0,
+    "op": "stage_swap",
+    "line": 48,
+    "kill_runs": 158,
+    "before": "stage2 <= stage1;",
+    "after": "stage2 <= d;"
+   },
+   {
+    "idx": 42,
+    "op": "off_by_one",
+    "line": 332,
+    "kill_runs": 163,
+    "before": "wire        in_window  = (chk_value <= window_eff);",
+    "after": "wire        in_window  = (chk_value <= (window_eff - 1));"
+   },
+   {
+    "idx": 94,
+    "op": "reset_wrong",
+    "line": 729,
+    "kill_runs": 200,
+    "before": "two_stage <= 1'b0;",
+    "after": "two_stage <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 73,
+    "op": "drop_term",
+    "line": 549,
+    "kill_runs": 200,
+    "before": "flag <= set | (flag & ~clr);",
+    "after": "flag <= set | (flag);"
+   },
+   {
+    "idx": 67,
+    "op": "priority_swap",
+    "line": 497,
+    "kill_runs": 84,
+    "before": "end else if (req_set) begin",
+    "after": "end else if (tick & hold) begin"
+   },
+   {
+    "idx": 85,
+    "op": "width_trunc",
+    "line": 754,
+    "kill_runs": 55,
+    "before": ".wr_data   (PWDATA[7:0]),",
+    "after": ".wr_data   (PWDATA[6:0]),"
+   },
+   {
+    "idx": 77,
+    "op": "stage_swap",
+    "line": 565,
+    "kill_runs": 200,
+    "before": "irq <= |(flag & enable);",
+    "after": "irq <= |(flag & wr_data);"
+   },
+   {
+    "idx": 44,
+    "op": "off_by_one",
+    "line": 348,
+    "kill_runs": 158,
+    "before": "assign ewarn_ev   = do_dec & (count_dec == ewarn_eff);",
+    "after": "assign ewarn_ev   = do_dec & (count_dec == (ewarn_eff - 1));"
+   },
+   {
+    "idx": 91,
+    "op": "reset_wrong",
+    "line": 726,
+    "kill_runs": 200,
+    "before": "frz_en    <= 1'b0;",
+    "after": "frz_en    <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 34,
+    "op": "drop_term",
+    "line": 347,
+    "kill_runs": 200,
+    "before": "assign load_ev    = do_load | do_expire;",
+    "after": "assign load_ev    = do_expire;"
+   },
+   {
+    "idx": 17,
+    "op": "priority_swap",
+    "line": 130,
+    "kill_runs": 178,
+    "before": "end else if (k_unlock) begin",
+    "after": "end else if (!timer_zero) begin"
+   },
+   {
+    "idx": 87,
+    "op": "width_trunc",
+    "line": 786,
+    "kill_runs": 45,
+    "before": ".wr_data   (PWDATA[11:0]),",
+    "after": ".wr_data   (PWDATA[10:0]),"
+   },
+   {
+    "idx": 1,
+    "op": "stage_swap",
+    "line": 52,
+    "kill_runs": 158,
+    "before": "assign q = stage2;",
+    "after": "assign q = stage1;"
+   },
+   {
+    "idx": 43,
+    "op": "off_by_one",
+    "line": 332,
+    "kill_runs": 167,
+    "before": "wire        in_window  = (chk_value <= window_eff);",
+    "after": "wire        in_window  = (chk_value <= (window_eff + 1));"
+   },
+   {
+    "idx": 93,
+    "op": "reset_wrong",
+    "line": 728,
+    "kill_runs": 200,
+    "before": "rst_en    <= 1'b1;",
+    "after": "rst_en    <= (1'b1) ^ 1;"
+   },
+   {
+    "idx": 35,
+    "op": "drop_term",
+    "line": 347,
+    "kill_runs": 181,
+    "before": "assign load_ev    = do_load | do_expire;",
+    "after": "assign load_ev    = do_load;"
+   },
+   {
+    "idx": 22,
+    "op": "priority_swap",
+    "line": 198,
+    "kill_runs": 27,
+    "before": "end else if (wr_accept) begin",
+    "after": "end else if (apply) begin"
+   },
+   {
+    "idx": 84,
+    "op": "width_trunc",
+    "line": 715,
+    "kill_runs": 200,
+    "before": ".key        (PWDATA[15:0]),",
+    "after": ".key        (PWDATA[14:0]),"
+   },
+   {
+    "idx": 76,
+    "op": "stage_swap",
+    "line": 543,
+    "kill_runs": 200,
+    "before": "wire [4:0] clr = {5{flag_wr}} & wr_data;",
+    "after": "wire [4:0] clr = {5{flag_wr}} & enable;"
+   },
+   {
+    "idx": 45,
+    "op": "off_by_one",
+    "line": 348,
+    "kill_runs": 152,
+    "before": "assign ewarn_ev   = do_dec & (count_dec == ewarn_eff);",
+    "after": "assign ewarn_ev   = do_dec & (count_dec == (ewarn_eff + 1));"
+   },
+   {
+    "idx": 92,
+    "op": "reset_wrong",
+    "line": 727,
+    "kill_runs": 200,
+    "before": "strict    <= 1'b0;",
+    "after": "strict    <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 23,
+    "op": "drop_term",
+    "line": 243,
+    "kill_runs": 198,
+    "before": "assign tick      = at_zero & ~hold;",
+    "after": "assign tick      = ~hold;"
+   },
+   {
+    "idx": 16,
+    "op": "priority_swap",
+    "line": 119,
+    "kill_runs": 200,
+    "before": "end else if (k_unlock) begin",
+    "after": "end else if (k_relock | k_bad | timer_zero) begin"
+   },
+   {
+    "idx": 86,
+    "op": "width_trunc",
+    "line": 771,
+    "kill_runs": 51,
+    "before": ".wr_data   (PWDATA[11:0]),",
+    "after": ".wr_data   (PWDATA[10:0]),"
+   },
+   {
+    "idx": 52,
+    "op": "drop_term",
+    "line": 457,
+    "kill_runs": 168,
+    "before": "end else if (clr_wr & clr_data[1]) begin",
+    "after": "end else if (clr_data[1]) begin"
+   },
+   {
+    "idx": 27,
+    "op": "priority_swap",
+    "line": 259,
+    "kill_runs": 29,
+    "before": "end else if (wr_accept) begin",
+    "after": "end else if (tick) begin"
+   },
+   {
+    "idx": 83,
+    "op": "width_trunc",
+    "line": 687,
+    "kill_runs": 146,
+    "before": "wire [9:0]  word       = PADDR[11:2];",
+    "after": "wire [9:0]  word       = PADDR[10:2];"
+   },
+   {
+    "idx": 56,
+    "op": "drop_term",
+    "line": 477,
+    "kill_runs": 82,
+    "before": "end else if (clr_wr & clr_data[3]) begin",
+    "after": "end else if (clr_data[3]) begin"
+   },
+   {
+    "idx": 40,
+    "op": "priority_swap",
+    "line": 364,
+    "kill_runs": 167,
+    "before": "end else if (start_ok | rf_accept) begin",
+    "after": "end else if (tick) begin"
+   },
+   {
+    "idx": 88,
+    "op": "width_trunc",
+    "line": 801,
+    "kill_runs": 23,
+    "before": ".wr_data   (PWDATA[11:0]),",
+    "after": ".wr_data   (PWDATA[10:0]),"
+   },
+   {
+    "idx": 58,
+    "op": "drop_term",
+    "line": 499,
+    "kill_runs": 189,
+    "before": "end else if (tick & hold) begin",
+    "after": "end else if (hold) begin"
+   },
+   {
+    "idx": 90,
+    "op": "width_trunc",
+    "line": 863,
+    "kill_runs": 200,
+    "before": ".wr_data   (PWDATA[4:0]),",
+    "after": ".wr_data   (PWDATA[3:0]),"
+   },
+   {
+    "idx": 57,
+    "op": "drop_term",
+    "line": 477,
+    "kill_runs": 26,
+    "before": "end else if (clr_wr & clr_data[3]) begin",
+    "after": "end else if (clr_wr) begin"
+   },
+   {
+    "idx": 24,
+    "op": "drop_term",
+    "line": 243,
+    "kill_runs": 133,
+    "before": "assign tick      = at_zero & ~hold;",
+    "after": "assign tick      = at_zero;"
+   },
+   {
+    "idx": 25,
+    "op": "drop_term",
+    "line": 244,
+    "kill_runs": 200,
+    "before": "assign wr_reject = wr_req & busy;",
+    "after": "assign wr_reject = busy;"
+   },
+   {
+    "idx": 30,
+    "op": "drop_term",
+    "line": 336,
+    "kill_runs": 199,
+    "before": "assign window_open = run & in_window;",
+    "after": "assign window_open = in_window;"
+   },
+   {
+    "idx": 54,
+    "op": "drop_term",
+    "line": 467,
+    "kill_runs": 65,
+    "before": "end else if (clr_wr & clr_data[2]) begin",
+    "after": "end else if (clr_data[2]) begin"
+   },
+   {
+    "idx": 33,
+    "op": "drop_term",
+    "line": 337,
+    "kill_runs": 183,
+    "before": "assign early_ev    = refresh_wr & ~in_window;",
+    "after": "assign early_ev    = refresh_wr;"
+   },
+   {
+    "idx": 59,
+    "op": "drop_term",
+    "line": 499,
+    "kill_runs": 200,
+    "before": "end else if (tick & hold) begin",
+    "after": "end else if (tick) begin"
+   },
+   {
+    "idx": 32,
+    "op": "drop_term",
+    "line": 337,
+    "kill_runs": 196,
+    "before": "assign early_ev    = refresh_wr & ~in_window;",
+    "after": "assign early_ev    = ~in_window;"
+   },
+   {
+    "idx": 53,
+    "op": "drop_term",
+    "line": 457,
+    "kill_runs": 69,
+    "before": "end else if (clr_wr & clr_data[1]) begin",
+    "after": "end else if (clr_wr) begin"
+   },
+   {
+    "idx": 31,
+    "op": "drop_term",
+    "line": 336,
+    "kill_runs": 195,
+    "before": "assign window_open = run & in_window;",
+    "after": "assign window_open = run;"
+   },
+   {
+    "idx": 9,
+    "op": "drop_term",
+    "line": 110,
+    "kill_runs": 199,
+    "before": "assign k_refresh   = key_wr & match_refresh;",
+    "after": "assign k_refresh   = key_wr;"
+   },
+   {
+    "idx": 12,
+    "op": "drop_term",
+    "line": 121,
+    "kill_runs": 102,
+    "before": "end else if (k_relock | k_bad | timer_zero) begin",
+    "after": "end else if (k_bad | timer_zero) begin"
+   },
+   {
+    "idx": 14,
+    "op": "drop_term",
+    "line": 121,
+    "kill_runs": 177,
+    "before": "end else if (k_relock | k_bad | timer_zero) begin",
+    "after": "end else if (k_relock | k_bad) begin"
+   },
+   {
+    "idx": 50,
+    "op": "drop_term",
+    "line": 447,
+    "kill_runs": 183,
+    "before": "end else if (clr_wr & clr_data[0]) begin",
+    "after": "end else if (clr_data[0]) begin"
+   },
+   {
+    "idx": 47,
+    "op": "drop_term",
+    "line": 438,
+    "kill_runs": 158,
+    "before": "assign ev_any = ev_timeout | ev_window | ev_key | ev_access;",
+    "after": "assign ev_any = ev_timeout | ev_key | ev_access;"
+   },
+   {
+    "idx": 13,
+    "op": "drop_term",
+    "line": 121,
+    "kill_runs": 187,
+    "before": "end else if (k_relock | k_bad | timer_zero) begin",
+    "after": "end else if (k_relock | timer_zero) begin"
+   },
+   {
+    "idx": 39,
+    "op": "drop_term",
+    "line": 364,
+    "kill_runs": 177,
+    "before": "end else if (start_ok | rf_accept) begin",
+    "after": "end else if (start_ok) begin"
+   },
+   {
+    "idx": 60,
+    "op": "drop_term",
+    "line": 508,
+    "kill_runs": 200,
+    "before": "end else if (ev_any & none_set) begin",
+    "after": "end else if (none_set) begin"
+   },
+   {
+    "idx": 71,
+    "op": "drop_term",
+    "line": 549,
+    "kill_runs": 200,
+    "before": "flag <= set | (flag & ~clr);",
+    "after": "flag <= set;"
+   },
+   {
+    "idx": 51,
+    "op": "drop_term",
+    "line": 447,
+    "kill_runs": 65,
+    "before": "end else if (clr_wr & clr_data[0]) begin",
+    "after": "end else if (clr_wr) begin"
+   },
+   {
+    "idx": 11,
+    "op": "drop_term",
+    "line": 111,
+    "kill_runs": 200,
+    "before": "assign k_bad       = key_wr & ~match_any;",
+    "after": "assign k_bad       = key_wr;"
+   },
+   {
+    "idx": 61,
+    "op": "drop_term",
+    "line": 508,
+    "kill_runs": 172,
+    "before": "end else if (ev_any & none_set) begin",
+    "after": "end else if (ev_any) begin"
+   },
+   {
+    "idx": 82,
+    "op": "drop_term",
+    "line": 746,
+    "kill_runs": 136,
+    "before": "assign frozen = freeze_sync & frz_en;",
+    "after": "assign frozen = freeze_sync;"
+   },
+   {
+    "idx": 49,
+    "op": "drop_term",
+    "line": 438,
+    "kill_runs": 67,
+    "before": "assign ev_any = ev_timeout | ev_window | ev_key | ev_access;",
+    "after": "assign ev_any = ev_timeout | ev_window | ev_key;"
+   },
+   {
+    "idx": 26,
+    "op": "drop_term",
+    "line": 244,
+    "kill_runs": 200,
+    "before": "assign wr_reject = wr_req & busy;",
+    "after": "assign wr_reject = wr_req;"
+   },
+   {
+    "idx": 80,
+    "op": "drop_term",
+    "line": 730,
+    "kill_runs": 195,
+    "before": "end else if (wr_ctrl & unlocked) begin",
+    "after": "end else if (wr_ctrl) begin"
+   },
+   {
+    "idx": 20,
+    "op": "drop_term",
+    "line": 174,
+    "kill_runs": 200,
+    "before": "assign wr_reject = wr_req & busy;",
+    "after": "assign wr_reject = busy;"
+   },
+   {
+    "idx": 79,
+    "op": "drop_term",
+    "line": 730,
+    "kill_runs": 200,
+    "before": "end else if (wr_ctrl & unlocked) begin",
+    "after": "end else if (unlocked) begin"
+   },
+   {
+    "idx": 38,
+    "op": "drop_term",
+    "line": 364,
+    "kill_runs": 197,
+    "before": "end else if (start_ok | rf_accept) begin",
+    "after": "end else if (rf_accept) begin"
+   },
+   {
+    "idx": 48,
+    "op": "drop_term",
+    "line": 438,
+    "kill_runs": 40,
+    "before": "assign ev_any = ev_timeout | ev_window | ev_key | ev_access;",
+    "after": "assign ev_any = ev_timeout | ev_window | ev_access;"
+   },
+   {
+    "idx": 7,
+    "op": "drop_term",
+    "line": 109,
+    "kill_runs": 200,
+    "before": "assign k_start     = key_wr & match_start;",
+    "after": "assign k_start     = key_wr;"
+   },
+   {
+    "idx": 81,
+    "op": "drop_term",
+    "line": 746,
+    "kill_runs": 200,
+    "before": "assign frozen = freeze_sync & frz_en;",
+    "after": "assign frozen = frz_en;"
+   },
+   {
+    "idx": 72,
+    "op": "drop_term",
+    "line": 549,
+    "kill_runs": 200,
+    "before": "flag <= set | (flag & ~clr);",
+    "after": "flag <= set | (~clr);"
+   },
+   {
+    "idx": 10,
+    "op": "drop_term",
+    "line": 111,
+    "kill_runs": 200,
+    "before": "assign k_bad       = key_wr & ~match_any;",
+    "after": "assign k_bad       = ~match_any;"
+   },
+   {
+    "idx": 36,
+    "op": "drop_term",
+    "line": 348,
+    "kill_runs": 136,
+    "before": "assign ewarn_ev   = do_dec & (count_dec == ewarn_eff);",
+    "after": "assign ewarn_ev   = (count_dec == ewarn_eff);"
+   },
+   {
+    "idx": 37,
+    "op": "drop_term",
+    "line": 348,
+    "kill_runs": 198,
+    "before": "assign ewarn_ev   = do_dec & (count_dec == ewarn_eff);",
+    "after": "assign ewarn_ev   = do_dec;"
+   },
+   {
+    "idx": 8,
+    "op": "drop_term",
+    "line": 110,
+    "kill_runs": 200,
+    "before": "assign k_refresh   = key_wr & match_refresh;",
+    "after": "assign k_refresh   = match_refresh;"
+   },
+   {
+    "idx": 21,
+    "op": "drop_term",
+    "line": 174,
+    "kill_runs": 200,
+    "before": "assign wr_reject = wr_req & busy;",
+    "after": "assign wr_reject = wr_req;"
+   },
+   {
+    "idx": 70,
+    "op": "drop_term",
+    "line": 549,
+    "kill_runs": 200,
+    "before": "flag <= set | (flag & ~clr);",
+    "after": "flag <= (flag & ~clr);"
+   },
+   {
+    "idx": 55,
+    "op": "drop_term",
+    "line": 467,
+    "kill_runs": 24,
+    "before": "end else if (clr_wr & clr_data[2]) begin",
+    "after": "end else if (clr_wr) begin"
+   },
+   {
+    "idx": 75,
+    "op": "drop_term",
+    "line": 565,
+    "kill_runs": 198,
+    "before": "irq <= |(flag & enable);",
+    "after": "irq <= |(flag);"
+   },
+   {
+    "idx": 46,
+    "op": "drop_term",
+    "line": 438,
+    "kill_runs": 183,
+    "before": "assign ev_any = ev_timeout | ev_window | ev_key | ev_access;",
+    "after": "assign ev_any = ev_window | ev_key | ev_access;"
+   },
+   {
+    "idx": 74,
+    "op": "drop_term",
+    "line": 565,
+    "kill_runs": 200,
+    "before": "irq <= |(flag & enable);",
+    "after": "irq <= |(enable);"
+   }
+  ],
+  "medium": [
+   {
+    "idx": 62,
+    "op": "priority_swap",
+    "line": 445,
+    "kill_runs": 6,
+    "before": "end else if (ev_timeout) begin",
+    "after": "end else if (clr_wr & clr_data[0]) begin"
+   },
+   {
+    "idx": 66,
+    "op": "priority_swap",
+    "line": 486,
+    "kill_runs": 6,
+    "before": "end else if (req_set) begin",
+    "after": "end else if (req_clr) begin"
+   }
+  ],
+  "hard": [
+   {
+    "idx": 65,
+    "op": "priority_swap",
+    "line": 475,
+    "kill_runs": 0,
+    "before": "end else if (ev_access) begin",
+    "after": "end else if (clr_wr & clr_data[3]) begin"
+   },
+   {
+    "idx": 3,
+    "op": "reset_wrong",
+    "line": 45,
+    "kill_runs": 0,
+    "before": "stage2 <= 1'b0;",
+    "after": "stage2 <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 41,
+    "op": "priority_swap",
+    "line": 375,
+    "kill_runs": 0,
+    "before": "end else if (load_ev) begin",
+    "after": "end else if (do_dec) begin"
+   },
+   {
+    "idx": 2,
+    "op": "reset_wrong",
+    "line": 44,
+    "kill_runs": 0,
+    "before": "stage1 <= 1'b0;",
+    "after": "stage1 <= (1'b0) ^ 1;"
+   },
+   {
+    "idx": 64,
+    "op": "priority_swap",
+    "line": 465,
+    "kill_runs": 0,
+    "before": "end else if (ev_key) begin",
+    "after": "end else if (clr_wr & clr_data[2]) begin"
+   },
+   {
+    "idx": 63,
+    "op": "priority_swap",
+    "line": 455,
+    "kill_runs": 0,
+    "before": "end else if (ev_window) begin",
+    "after": "end else if (clr_wr & clr_data[1]) begin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+[2026-12-05 13:50:33] audit medium: 2 in queue, 0 screened out, 2 to audit in order; quota 13; batch 4, 2 parallel, claude-opus-5-5 effort high
+[2026-12-05 13:50:33] call 1: candidates [40, 80]
+[2026-12-05 13:51:51] call 001_40_80: ok in 1.3 min, 9430 out tokens, 14 turns, records ['m0040', 'm0080']
+[2026-12-05 13:51:51]   m0040: record received
+[2026-12-05 13:51:51]   m0080: record received
+[2026-12-05 13:51:54]   m0040: keep, KEPT
+[2026-12-05 13:51:54]   m0080: keep, KEPT
+[2026-12-05 13:51:54] done: 2 done (2 valid audits), 0 pending, 2 kept [40, 80]; 1 calls, 1.3 plan minutes (0.65 per valid audit)

@@ -1,0 +1,30 @@
+{
+  "task_id": "t_89e82f4086",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r12_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 486,
+    "before": "end else if (req_set) begin",
+    "after": "end else if (req_clr) begin"
+  },
+  "tier": "medium",
+  "kill_runs": 6,
+  "runs": 200,
+  "candidate": "m0066",
+  "spec_quote": [
+    "A reset event on the same edge has priority: a cause flag that the event sets, and REQ if the event raises the request, end up 1."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r12_fable_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Written from scratch for this benchmark; no third-party code",
+  "license": "Original work; no third-party license applies",
+  "generator": "hard_ab step6_tasks.py"
+}

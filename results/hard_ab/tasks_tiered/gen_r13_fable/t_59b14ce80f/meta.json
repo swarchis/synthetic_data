@@ -1,0 +1,28 @@
+{
+  "task_id": "t_59b14ce80f",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r13_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 150,
+    "before": "assign start_o    = cmd_start & ~run;",
+    "after": "assign start_o    = ~run;"
+  },
+  "tier": "easy",
+  "kill_runs": 192,
+  "runs": 200,
+  "candidate": "m0003",
+  "spec_quote": [
+    "On every edge the first row whose condition holds applies:",
+    "The edge is the write edge of a START command with RUN = 0."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Original design written from scratch for this benchmark; no third-party code",
+  "license": "Original work, no third-party code",
+  "generator": "hard_ab step6_tasks.py"
+}

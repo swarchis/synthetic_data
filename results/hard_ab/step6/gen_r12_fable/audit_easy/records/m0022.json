@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The apply event takes priority over an accepted write for the busy flag, so a write accepted on the same edge as its apply event leaves the busy flag 0 instead of 1.",
+ "spec_quote": [
+  "If a write to the register is accepted on the same edge as its apply event, the busy flag ends up 1 (the write has priority over the clearing); the value written is applied by the next apply event."
+ ],
+ "input_limits": [],
+ "effect": "With DIV = 0 (a tick every cycle), STATUS.RBUSY reads 0 in the cycle right after an accepted RELOAD write instead of 1 for that cycle."
+}

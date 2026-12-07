@@ -1,0 +1,1274 @@
+{
+ "seed": "gen_r13_opus",
+ "prompt_task": "t_005c908e02",
+ "tiered_tasks": "results/hard_ab/tasks_tiered/gen_r13_opus",
+ "current_tasks": "tasks_gen/gen_r13_opus",
+ "current": [
+  {
+   "task_id": "t_005c908e02",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi4",
+   "edits": [
+    {
+     "type": "invert_if",
+     "line": 385,
+     "before": "if (!rst_n) begin",
+     "after": "if (!(!rst_n)) begin"
+    },
+    {
+     "type": "drop_not",
+     "line": 511,
+     "before": "if (!rst_n) begin",
+     "after": "if (rst_n) begin"
+    },
+    {
+     "type": "logic_flip",
+     "line": 718,
+     "before": "assign ien_wr   = wr & (paddr_w == A_IEN);",
+     "after": "assign ien_wr   = wr | (paddr_w == A_IEN);"
+    },
+    {
+     "type": "signal_swap",
+     "line": 727,
+     "before": "assign win_acc   = win_wr   & unlk & ~wvu;",
+     "after": "assign win_acc   = rld_wr   & unlk & ~wvu;"
+    }
+   ],
+   "buggy_sha256": "e2dcc7464ef09203c42427b251f5a694f4717598fbc1df13c21eb4a328dee87e"
+  },
+  {
+   "task_id": "t_09e00abc7e",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 38,
+   "runs": 200,
+   "kill_rate": 0.19,
+   "status": "fail",
+   "operator": "compare_flip",
+   "edits": [
+    {
+     "type": "compare_flip",
+     "line": 355,
+     "before": "assign above_win = (cnt > win_act);",
+     "after": "assign above_win = (cnt >= win_act);"
+    }
+   ],
+   "buggy_sha256": "1b0d8c922b2b1c9157567be4f2b705593dc90c434a079dcf9af163c685764ed3"
+  },
+  {
+   "task_id": "t_0f2b84369c",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi2",
+   "edits": [
+    {
+     "type": "invert_if",
+     "line": 513,
+     "before": "end else if (viol & req) begin",
+     "after": "end else if (!(viol & req)) begin"
+    },
+    {
+     "type": "drop_not",
+     "line": 726,
+     "before": "assign rld_acc   = rld_wr   & unlk & ~rvu;",
+     "after": "assign rld_acc   = rld_wr   & unlk & rvu;"
+    }
+   ],
+   "buggy_sha256": "f2fe5f60a53832b1aae1933f955e85add487dce3af2b42aa05d968311e7cad0c"
+  },
+  {
+   "task_id": "t_117df3ca3e",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "drop_not",
+   "edits": [
+    {
+     "type": "drop_not",
+     "line": 256,
+     "before": "assign start_ev    = key_wr & is_start & ~run;",
+     "after": "assign start_ev    = key_wr & is_start & run;"
+    }
+   ],
+   "buggy_sha256": "7245d28141c95fad54476ca10300975cbd57c24a98bef1e5b49ebf091fc1e1e1"
+  },
+  {
+   "task_id": "t_27722a01c2",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi4",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 405,
+     "before": "rfp <= 1'b0;",
+     "after": "(line deleted)"
+    },
+    {
+     "type": "invert_if",
+     "line": 498,
+     "before": "if (!rst_n) begin",
+     "after": "if (!(!rst_n)) begin"
+    },
+    {
+     "type": "logic_flip",
+     "line": 732,
+     "before": "| (rld_wr   & ~rld_acc)",
+     "after": "& (rld_wr   & ~rld_acc)"
+    },
+    {
+     "type": "signal_swap",
+     "line": 913,
+     "before": ".c_early    (c_early),",
+     "after": ".c_early    (rld_acc),"
+    }
+   ],
+   "buggy_sha256": "602f5f3d7f1102642f1431d6f4c74cb7a00ceac61cd63992f0e227128df5394a"
+  },
+  {
+   "task_id": "t_34a19ff1f9",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi3",
+   "edits": [
+    {
+     "type": "drop_not",
+     "line": 256,
+     "before": "assign start_ev    = key_wr & is_start & ~run;",
+     "after": "assign start_ev    = key_wr & is_start & run;"
+    },
+    {
+     "type": "invert_if",
+     "line": 469,
+     "before": "end else if (clr_wr & clr_data[8]) begin",
+     "after": "end else if (!(clr_wr & clr_data[8])) begin"
+    },
+    {
+     "type": "compare_flip",
+     "line": 714,
+     "before": "assign rld_wr   = wr & (paddr_w == A_RELOAD);",
+     "after": "assign rld_wr   = wr & (paddr_w != A_RELOAD);"
+    }
+   ],
+   "buggy_sha256": "4b8be1b91c1ba9d23fd503f2ef7c132822e756e59fc3c1552c3bbe45d4bd3e1e"
+  },
+  {
+   "task_id": "t_4053dee82c",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "compare_flip",
+   "edits": [
+    {
+     "type": "compare_flip",
+     "line": 379,
+     "before": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == ewv_act);",
+     "after": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec != ewv_act);"
+    }
+   ],
+   "buggy_sha256": "59b59c1b294515dc331216f7fe76aadaa7e06e66292eae556ddbf9893a8d3526"
+  },
+  {
+   "task_id": "t_4583f51049",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 198,
+   "runs": 200,
+   "kill_rate": 0.99,
+   "status": "fail",
+   "operator": "delete_stmt",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 512,
+     "before": "c_mult <= 1'b0;",
+     "after": "(line deleted)"
+    }
+   ],
+   "buggy_sha256": "29d28d800f15ab9bb030f80c131235e3bc73350fa5946a59a2736be5efc4d5a9"
+  },
+  {
+   "task_id": "t_4717298126",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "logic_flip",
+   "edits": [
+    {
+     "type": "logic_flip",
+     "line": 390,
+     "before": "if (rfp | zero) begin",
+     "after": "if (rfp & zero) begin"
+    }
+   ],
+   "buggy_sha256": "87c02e1ed816842ccbb226d129411c4276aeaf8e482cfe9ec79d138804466467"
+  },
+  {
+   "task_id": "t_48f3846f09",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 76,
+   "runs": 200,
+   "kill_rate": 0.38,
+   "status": "fail",
+   "operator": "const_change",
+   "edits": [
+    {
+     "type": "const_change",
+     "line": 492,
+     "before": "end else if (clr_wr & clr_data[1]) begin",
+     "after": "end else if (clr_wr & clr_data[0]) begin"
+    }
+   ],
+   "buggy_sha256": "8220fa1d452877d2ec1c253d9c5ad399b07546db2b032ddc420a390aef50071d"
+  },
+  {
+   "task_id": "t_4b289b6f37",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi4",
+   "edits": [
+    {
+     "type": "invert_if",
+     "line": 264,
+     "before": "if (!rst_n) begin",
+     "after": "if (!(!rst_n)) begin"
+    },
+    {
+     "type": "logic_flip",
+     "line": 390,
+     "before": "if (rfp | zero) begin",
+     "after": "if (rfp & zero) begin"
+    },
+    {
+     "type": "compare_flip",
+     "line": 719,
+     "before": "assign cause_wr = wr & (paddr_w == A_RCAUSE);",
+     "after": "assign cause_wr = wr & (paddr_w != A_RCAUSE);"
+    },
+    {
+     "type": "const_change",
+     "line": 1069,
+     "before": ".wdata   (PWDATA[3:0]),",
+     "after": ".wdata   (PWDATA[3:1]),"
+    }
+   ],
+   "buggy_sha256": "892c2ed343d8b7d54feee8d26b6bccb2ad13760a98cf5a2ada4f0560d7918ac2"
+  },
+  {
+   "task_id": "t_5156cdcd4a",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi4",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 468,
+     "before": "req <= 1'b1;",
+     "after": "(line deleted)"
+    },
+    {
+     "type": "const_change",
+     "line": 492,
+     "before": "end else if (clr_wr & clr_data[1]) begin",
+     "after": "end else if (clr_wr & clr_data[0]) begin"
+    },
+    {
+     "type": "logic_flip",
+     "line": 733,
+     "before": "| (win_wr   & ~win_acc)",
+     "after": "& (win_wr   & ~win_acc)"
+    },
+    {
+     "type": "signal_swap",
+     "line": 979,
+     "before": ".busy    (pvu)",
+     "after": ".busy    (ien_wr)"
+    }
+   ],
+   "buggy_sha256": "2e9f75f1dce4d3cf4159c6973d1e74dfe4dfaed6dd63a950671e04663f2ab13c"
+  },
+  {
+   "task_id": "t_58b94940ce",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi2",
+   "edits": [
+    {
+     "type": "invert_if",
+     "line": 193,
+     "before": "end else if (xfer) begin",
+     "after": "end else if (!xfer) begin"
+    },
+    {
+     "type": "signal_swap",
+     "line": 732,
+     "before": "| (rld_wr   & ~rld_acc)",
+     "after": "| (penable   & ~rld_acc)"
+    }
+   ],
+   "buggy_sha256": "9ba69c3a489f5e1ea66b5ebed459653b95c7a3ddd2a79644656c80879cbc7ec5"
+  },
+  {
+   "task_id": "t_62ac103308",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 197,
+   "runs": 200,
+   "kill_rate": 0.985,
+   "status": "fail",
+   "operator": "delete_stmt",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 69,
+     "before": "stage1 <= d;",
+     "after": "(line deleted)"
+    }
+   ],
+   "buggy_sha256": "6542e872b40212a9de690868650733d885ec006c480c2191a648d0e6a4d09367"
+  },
+  {
+   "task_id": "t_62e8c436cb",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "delete_stmt",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 386,
+     "before": "cnt <= 12'hFFF;",
+     "after": "(line deleted)"
+    }
+   ],
+   "buggy_sha256": "78ce5cace24b895e6c2e74f3c33328f5d3df270d20b8d4a6316909c06bb94f01"
+  },
+  {
+   "task_id": "t_6fb8da95a6",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 172,
+   "runs": 200,
+   "kill_rate": 0.86,
+   "status": "fail",
+   "operator": "delete_stmt",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 745,
+     "before": "dblv  <= pwdata[1];",
+     "after": "(line deleted)"
+    }
+   ],
+   "buggy_sha256": "9448540217d29ab6355284a0dbd01c15c0bc15d3827bf5fd5d812ff836bde46f"
+  },
+  {
+   "task_id": "t_7b8592b412",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "drop_not",
+   "edits": [
+    {
+     "type": "drop_not",
+     "line": 731,
+     "before": "| (presc_wr & ~presc_acc)",
+     "after": "| (presc_wr & presc_acc)"
+    }
+   ],
+   "buggy_sha256": "6201d0310f341ecefe28fca24f0893993a4b6cf0823989994aa3a7e9d19323a1"
+  },
+  {
+   "task_id": "t_7ed45d7a1b",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 199,
+   "runs": 200,
+   "kill_rate": 0.995,
+   "status": "fail",
+   "operator": "delete_stmt",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 405,
+     "before": "rfp <= 1'b0;",
+     "after": "(line deleted)"
+    }
+   ],
+   "buggy_sha256": "cd27faaf2ca5183f8871035dd4332e4bd13e10ca4fae90503beef181810e21dd"
+  },
+  {
+   "task_id": "t_88aab7ec9a",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "signal_swap",
+   "edits": [
+    {
+     "type": "signal_swap",
+     "line": 1072,
+     "before": ".irq     (irq)",
+     "after": ".irq     (xfer_ok)"
+    }
+   ],
+   "buggy_sha256": "2692dc439b45740d3792271882dded070874a253ffe1f55412473d77bb22e22c"
+  },
+  {
+   "task_id": "t_8af406a837",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "drop_not",
+   "edits": [
+    {
+     "type": "drop_not",
+     "line": 577,
+     "before": "if (!rst_n) begin",
+     "after": "if (rst_n) begin"
+    }
+   ],
+   "buggy_sha256": "f5c820791deb2e471f630959586e48c217ddab8cc796d3673d166b9098459865"
+  },
+  {
+   "task_id": "t_930d3dafc8",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "signal_swap",
+   "edits": [
+    {
+     "type": "signal_swap",
+     "line": 1050,
+     "before": ".req        (req),",
+     "after": ".req        (refresh_req),"
+    }
+   ],
+   "buggy_sha256": "88b4f2a7844c90c99d63abc0873f94fa34618a0fa16986ff0341927bdc3b0d85"
+  },
+  {
+   "task_id": "t_94aae639c2",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 139,
+   "runs": 200,
+   "kill_rate": 0.695,
+   "status": "fail",
+   "operator": "drop_not",
+   "edits": [
+    {
+     "type": "drop_not",
+     "line": 488,
+     "before": "if (!rst_n) begin",
+     "after": "if (rst_n) begin"
+    }
+   ],
+   "buggy_sha256": "889f53956b342b972f9b1e32cf216cab0fd57354df1f05ce2ae46dbbd083be12"
+  },
+  {
+   "task_id": "t_9921a5e75c",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "compare_flip",
+   "edits": [
+    {
+     "type": "compare_flip",
+     "line": 713,
+     "before": "assign presc_wr = wr & (paddr_w == A_PRESC);",
+     "after": "assign presc_wr = wr & (paddr_w != A_PRESC);"
+    }
+   ],
+   "buggy_sha256": "22adbeb51b9cc7cbc355db7a8045493224d9bfd8fe5a417bf7046ef6aacc1eda"
+  },
+  {
+   "task_id": "t_9cd76a3e7e",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 199,
+   "runs": 200,
+   "kill_rate": 0.995,
+   "status": "fail",
+   "operator": "signal_swap",
+   "edits": [
+    {
+     "type": "signal_swap",
+     "line": 490,
+     "before": "end else if (viol_early) begin",
+     "after": "end else if (c_mult) begin"
+    }
+   ],
+   "buggy_sha256": "020d74e6815dbc0d21deb300cc1cce025f204576d093e2800fcae338e30335bd"
+  },
+  {
+   "task_id": "t_9ea5a87f28",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi3",
+   "edits": [
+    {
+     "type": "const_change",
+     "line": 469,
+     "before": "end else if (clr_wr & clr_data[8]) begin",
+     "after": "end else if (clr_wr & clr_data[9]) begin"
+    },
+    {
+     "type": "drop_not",
+     "line": 588,
+     "before": "if (!rst_n) begin",
+     "after": "if (rst_n) begin"
+    },
+    {
+     "type": "invert_if",
+     "line": 743,
+     "before": "end else if (ctrl_acc) begin",
+     "after": "end else if (!ctrl_acc) begin"
+    }
+   ],
+   "buggy_sha256": "fce9c2527605dc8a9f8c35c9cafd077423512407d97a967870fdb168d362b10e"
+  },
+  {
+   "task_id": "t_aa78d7154e",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "signal_swap",
+   "edits": [
+    {
+     "type": "signal_swap",
+     "line": 891,
+     "before": ".pwrite     (PWRITE),",
+     "after": ".pwrite     (dblv),"
+    }
+   ],
+   "buggy_sha256": "682110bd3bc6696005ddc8ebc7d791cbaf4c2381b113511783ce641c4320ca89"
+  },
+  {
+   "task_id": "t_ace82211a9",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi2",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 137,
+     "before": "div_cnt <= 7'd0;",
+     "after": "(line deleted)"
+    },
+    {
+     "type": "invert_if",
+     "line": 193,
+     "before": "end else if (xfer) begin",
+     "after": "end else if (!xfer) begin"
+    }
+   ],
+   "buggy_sha256": "2096602c48bdf3cf347f3de1566b72ea8a476255a4f58b876edd3c3917d31cb2"
+  },
+  {
+   "task_id": "t_b3653bb4ba",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 194,
+   "runs": 200,
+   "kill_rate": 0.97,
+   "status": "fail",
+   "operator": "delete_stmt",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 483,
+     "before": "c_tmo <= 1'b0;",
+     "after": "(line deleted)"
+    }
+   ],
+   "buggy_sha256": "71dc4b99785ef080a68ede8de26aeca2f11fe7051bc83c7cfc6f9d0588148d7d"
+  },
+  {
+   "task_id": "t_babc766b48",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "compare_flip",
+   "edits": [
+    {
+     "type": "compare_flip",
+     "line": 752,
+     "before": "assign wopen = run & (cnt <= win_act);",
+     "after": "assign wopen = run & (cnt >= win_act);"
+    }
+   ],
+   "buggy_sha256": "e633f695e2f47183e9b4c0542aace8e5a6ab58db3a29d872e81e64bc0253c7d9"
+  },
+  {
+   "task_id": "t_bd3429dc58",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "invert_if",
+   "edits": [
+    {
+     "type": "invert_if",
+     "line": 465,
+     "before": "if (!rst_n) begin",
+     "after": "if (!(!rst_n)) begin"
+    }
+   ],
+   "buggy_sha256": "bf73222448137e62eb63b6a753176ba254f68caef9e34c09f07e8f2575928fcc"
+  },
+  {
+   "task_id": "t_cbb95ae73d",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi4",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 137,
+     "before": "div_cnt <= 7'd0;",
+     "after": "(line deleted)"
+    },
+    {
+     "type": "compare_flip",
+     "line": 355,
+     "before": "assign above_win = (cnt > win_act);",
+     "after": "assign above_win = (cnt < win_act);"
+    },
+    {
+     "type": "drop_not",
+     "line": 385,
+     "before": "if (!rst_n) begin",
+     "after": "if (rst_n) begin"
+    },
+    {
+     "type": "invert_if",
+     "line": 482,
+     "before": "end else if (clr_wr & clr_data[0]) begin",
+     "after": "end else if (!(clr_wr & clr_data[0])) begin"
+    }
+   ],
+   "buggy_sha256": "e2f62702c41b0f8a8e59e05c2e2236e1c4eac44efa4cda7e1a6753aaf0026464"
+  },
+  {
+   "task_id": "t_d0868b1b4c",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 179,
+   "runs": 200,
+   "kill_rate": 0.895,
+   "status": "fail",
+   "operator": "logic_flip",
+   "edits": [
+    {
+     "type": "logic_flip",
+     "line": 732,
+     "before": "| (rld_wr   & ~rld_acc)",
+     "after": "& (rld_wr   & ~rld_acc)"
+    }
+   ],
+   "buggy_sha256": "f16e88eba8372242e414573a3be09b7e07768107b544b6ca845eb408839d4c5d"
+  },
+  {
+   "task_id": "t_d90389615f",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "compare_flip",
+   "edits": [
+    {
+     "type": "compare_flip",
+     "line": 719,
+     "before": "assign cause_wr = wr & (paddr_w == A_RCAUSE);",
+     "after": "assign cause_wr = wr & (paddr_w != A_RCAUSE);"
+    }
+   ],
+   "buggy_sha256": "18bb62821e228a3c26939af685993e4ea57cd65469cbca7dad2488cf4870a401"
+  },
+  {
+   "task_id": "t_dc95d6bbf3",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "logic_flip",
+   "edits": [
+    {
+     "type": "logic_flip",
+     "line": 709,
+     "before": "assign wr       = psel & penable & pwrite;",
+     "after": "assign wr       = psel & penable | pwrite;"
+    }
+   ],
+   "buggy_sha256": "644be7fc5403ddf418175c5ec193341e28c893e3fb0d11c61e2b454b03eeaa37"
+  },
+  {
+   "task_id": "t_de47d0a7e0",
+   "task_type": "multibug",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "multi3",
+   "edits": [
+    {
+     "type": "compare_flip",
+     "line": 253,
+     "before": "assign is_refresh = (key == K_REFRESH);",
+     "after": "assign is_refresh = (key != K_REFRESH);"
+    },
+    {
+     "type": "invert_if",
+     "line": 415,
+     "before": "if (!rst_n) begin",
+     "after": "if (!(!rst_n)) begin"
+    },
+    {
+     "type": "drop_not",
+     "line": 465,
+     "before": "if (!rst_n) begin",
+     "after": "if (rst_n) begin"
+    }
+   ],
+   "buggy_sha256": "04eea4a9681237737f5f1feddd7bc29bd244e3aafe8bac15baf2f7a90140fc96"
+  },
+  {
+   "task_id": "t_e355d87734",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "invert_if",
+   "edits": [
+    {
+     "type": "invert_if",
+     "line": 385,
+     "before": "if (!rst_n) begin",
+     "after": "if (!(!rst_n)) begin"
+    }
+   ],
+   "buggy_sha256": "bcdb2a653842f3f6acf63e620450d890150c122226dc0b8ee0aaa29ca7f8fee0"
+  },
+  {
+   "task_id": "t_ea9b28e423",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "delete_stmt",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 578,
+     "before": "ien <= 4'b0000;",
+     "after": "(line deleted)"
+    }
+   ],
+   "buggy_sha256": "50071d9570564f741fd6faaaf26fcbedd3fc299a7fc40f5b361e63519ae2b34a"
+  },
+  {
+   "task_id": "t_ee2902b4c8",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 199,
+   "runs": 200,
+   "kill_rate": 0.995,
+   "status": "fail",
+   "operator": "invert_if",
+   "edits": [
+    {
+     "type": "invert_if",
+     "line": 515,
+     "before": "end else if (clr_wr & clr_data[3]) begin",
+     "after": "end else if (!(clr_wr & clr_data[3])) begin"
+    }
+   ],
+   "buggy_sha256": "966c26a502c797b3578444823ea440b5fd79a49d4e83d043398ab25aecc4041c"
+  },
+  {
+   "task_id": "t_efddab4c4d",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "drop_not",
+   "edits": [
+    {
+     "type": "drop_not",
+     "line": 415,
+     "before": "if (!rst_n) begin",
+     "after": "if (rst_n) begin"
+    }
+   ],
+   "buggy_sha256": "a5bc891bba421cde77d19ea9ae6326b2c68a8cfe630d7616dcbb103a242ab185"
+  },
+  {
+   "task_id": "t_fc2f7bc2b1",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "delete_stmt",
+   "edits": [
+    {
+     "type": "delete_stmt",
+     "line": 265,
+     "before": "run <= 1'b0;",
+     "after": "(line deleted)"
+    }
+   ],
+   "buggy_sha256": "4ef64c89c47b7b17a8a2004fb22fe0cb509ab9eb9074b577005baacf8566f777"
+  }
+ ],
+ "tiered": [
+  {
+   "task_id": "t_bf886d0520",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 58,
+   "runs": 200,
+   "kill_rate": 0.29,
+   "status": "fail",
+   "operator": "drop_term",
+   "candidate": "m0076",
+   "edits": [
+    {
+     "type": "drop_term",
+     "line": 502,
+     "before": "end else if (clr_wr & clr_data[2]) begin",
+     "after": "end else if (clr_data[2]) begin"
+    }
+   ],
+   "buggy_sha256": "fb578c95d1551ec826b53fa593ad82f2f26d8c878f22b6d23a7a739271ac6e37"
+  },
+  {
+   "task_id": "t_66b61cc95f",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 172,
+   "runs": 200,
+   "kill_rate": 0.86,
+   "status": "fail",
+   "operator": "width_trunc",
+   "candidate": "m0158",
+   "edits": [
+    {
+     "type": "width_trunc",
+     "line": 975,
+     "before": ".wdata   (PWDATA[2:0]),",
+     "after": ".wdata   (PWDATA[1:0]),"
+    }
+   ],
+   "buggy_sha256": "6751912dc9016828b0de4128ff1ca97b20c098a881924da314316c12f1dd7d14"
+  },
+  {
+   "task_id": "t_424f9137b0",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "stage_swap",
+   "candidate": "m0032",
+   "edits": [
+    {
+     "type": "stage_swap",
+     "line": 258,
+     "before": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh | is_relock);",
+     "after": "assign bad_key     = key_wr & ~(is_start | unlk | is_refresh | is_relock);"
+    }
+   ],
+   "buggy_sha256": "5640fffc0569fcb989404e5486a694a51d0291799cc97282e519bf5d5e459e10"
+  },
+  {
+   "task_id": "t_ebd1ab5f28",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "reset_wrong",
+   "candidate": "m0150",
+   "edits": [
+    {
+     "type": "reset_wrong",
+     "line": 741,
+     "before": "frzen <= 1'b0;",
+     "after": "frzen <= (1'b0) ^ 1;"
+    }
+   ],
+   "buggy_sha256": "8bb1b433bc1a135c32541e343a68abd4ac761de9fadcfab4db1bc41097f91de4"
+  },
+  {
+   "task_id": "t_67100e6207",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 148,
+   "runs": 200,
+   "kill_rate": 0.74,
+   "status": "fail",
+   "operator": "off_by_one",
+   "candidate": "m0060",
+   "edits": [
+    {
+     "type": "off_by_one",
+     "line": 379,
+     "before": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == ewv_act);",
+     "after": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == (ewv_act + 1));"
+    }
+   ],
+   "buggy_sha256": "b0d050e033093dd88f401e8474274ae5572a2af6dacfa8391fa37d2508b05886"
+  },
+  {
+   "task_id": "t_19801ea019",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 45,
+   "runs": 200,
+   "kill_rate": 0.225,
+   "status": "fail",
+   "operator": "priority_swap",
+   "candidate": "m0082",
+   "edits": [
+    {
+     "type": "priority_swap",
+     "line": 467,
+     "before": "end else if (viol) begin",
+     "after": "end else if (clr_wr & clr_data[8]) begin"
+    }
+   ],
+   "buggy_sha256": "7bec8a0a4a0f536c68cdc5f787ed39bc6b769ff728d9446c36c289924b89471d"
+  },
+  {
+   "task_id": "t_83bbd442a9",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 160,
+   "runs": 200,
+   "kill_rate": 0.8,
+   "status": "fail",
+   "operator": "drop_term",
+   "candidate": "m0147",
+   "edits": [
+    {
+     "type": "drop_term",
+     "line": 752,
+     "before": "assign wopen = run & (cnt <= win_act);",
+     "after": "assign wopen = run;"
+    }
+   ],
+   "buggy_sha256": "b1dfb19f476af2eaf93f4e6f8da917b511e99712206cae7a1476d9472ad903c8"
+  },
+  {
+   "task_id": "t_ba909559f1",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "width_trunc",
+   "candidate": "m0162",
+   "edits": [
+    {
+     "type": "width_trunc",
+     "line": 1049,
+     "before": ".clr_data   (PWDATA[8:0]),",
+     "after": ".clr_data   (PWDATA[7:0]),"
+    }
+   ],
+   "buggy_sha256": "eb55a234610acee2a01e9a89f99429c0c10034b53707350611c198e1af91d706"
+  },
+  {
+   "task_id": "t_85dd6474f2",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 105,
+   "runs": 200,
+   "kill_rate": 0.525,
+   "status": "fail",
+   "operator": "stage_swap",
+   "candidate": "m0063",
+   "edits": [
+    {
+     "type": "stage_swap",
+     "line": 355,
+     "before": "assign above_win = (cnt > win_act);",
+     "after": "assign above_win = (cap_val > win_act);"
+    }
+   ],
+   "buggy_sha256": "2777779fe9dc7536de2382cbfac0ef8450f1578c2ddfe3ad55333821e7e76577"
+  },
+  {
+   "task_id": "t_48ce7c39a2",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "reset_wrong",
+   "candidate": "m0003",
+   "edits": [
+    {
+     "type": "reset_wrong",
+     "line": 67,
+     "before": "stage2 <= 1'b0;",
+     "after": "stage2 <= (1'b0) ^ 1;"
+    }
+   ],
+   "buggy_sha256": "d465ed3d22827aafe6fb38be1a204d166d14ddd6fa7ddf1f91cc2adaee81333b"
+  },
+  {
+   "task_id": "t_0621868f58",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "off_by_one",
+   "candidate": "m0012",
+   "edits": [
+    {
+     "type": "off_by_one",
+     "line": 128,
+     "before": "assign tick     = counting & (div_cnt == last_cnt);",
+     "after": "assign tick     = counting & (div_cnt == (last_cnt + 1));"
+    }
+   ],
+   "buggy_sha256": "0a77107c166556a3d46448f84014e30bab00e69c3ab1545a904ad32a5a9e2f6f"
+  },
+  {
+   "task_id": "t_b84f1d3cbb",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 26,
+   "runs": 200,
+   "kill_rate": 0.13,
+   "status": "fail",
+   "operator": "priority_swap",
+   "candidate": "m0083",
+   "edits": [
+    {
+     "type": "priority_swap",
+     "line": 480,
+     "before": "end else if (viol_tmo) begin",
+     "after": "end else if (clr_wr & clr_data[0]) begin"
+    }
+   ],
+   "buggy_sha256": "c9ea46b5d22ed0fca70fe114862643355dbf575f2fab5864f89c7411be80ac8a"
+  },
+  {
+   "task_id": "t_2d3f0a9842",
+   "task_type": "bugfix",
+   "tier": "easy",
+   "kill_runs": 200,
+   "runs": 200,
+   "kill_rate": 1.0,
+   "status": "fail",
+   "operator": "drop_term",
+   "candidate": "m0129",
+   "edits": [
+    {
+     "type": "drop_term",
+     "line": 728,
+     "before": "assign ewv_acc   = ewv_wr   & unlk & ~evu;",
+     "after": "assign ewv_acc   = ewv_wr & ~evu;"
+    }
+   ],
+   "buggy_sha256": "e757d1901b5a25cbd6494089134786dabc23d2758eec54bac187b4109c9cc76f"
+  },
+  {
+   "task_id": "t_bea2da53ec",
+   "task_type": "bugfix",
+   "tier": "medium",
+   "kill_runs": 20,
+   "runs": 200,
+   "kill_rate": 0.1,
+   "status": "fail",
+   "operator": "priority_swap",
+   "candidate": "m0086",
+   "edits": [
+    {
+     "type": "priority_swap",
+     "line": 513,
+     "before": "end else if (viol & req) begin",
+     "after": "end else if (clr_wr & clr_data[3]) begin"
+    }
+   ],
+   "buggy_sha256": "c9acf36641d397e57edf7b7a32d1db90207caa3d7dd197eda9b2a9f63b6aafe8"
+  },
+  {
+   "task_id": "t_0a163059e3",
+   "task_type": "bugfix",
+   "tier": "hard",
+   "kill_runs": 0,
+   "runs": 200,
+   "kill_rate": 0.0,
+   "status": "pass",
+   "operator": "reset_wrong",
+   "candidate": "m0002",
+   "edits": [
+    {
+     "type": "reset_wrong",
+     "line": 66,
+     "before": "stage1 <= 1'b0;",
+     "after": "stage1 <= (1'b0) ^ 1;"
+    }
+   ],
+   "buggy_sha256": "0b8feb64d5b3f04cae4f4a40958f974ab3753ede0215a91f08274b35e88dd478"
+  },
+  {
+   "task_id": "t_c7e93d62c9",
+   "task_type": "bugfix",
+   "tier": "hard",
+   "kill_runs": 0,
+   "runs": 200,
+   "kill_rate": 0.0,
+   "status": "pass",
+   "operator": "drop_term",
+   "candidate": "m0038",
+   "edits": [
+    {
+     "type": "drop_term",
+     "line": 362,
+     "before": "assign viol_early = refresh_req & ~rfp & above_win;",
+     "after": "assign viol_early = refresh_req & above_win;"
+    }
+   ],
+   "buggy_sha256": "54f767bde0ce67f13e6d457a2509ceacf503d673d5fd116cd66cdcdb9bd7b244"
+  },
+  {
+   "task_id": "t_ee7f0411b3",
+   "task_type": "bugfix",
+   "tier": "hard",
+   "kill_runs": 0,
+   "runs": 200,
+   "kill_rate": 0.0,
+   "status": "pass",
+   "operator": "drop_term",
+   "candidate": "m0025",
+   "edits": [
+    {
+     "type": "drop_term",
+     "line": 257,
+     "before": "assign refresh_req = key_wr & is_refresh & run;",
+     "after": "assign refresh_req = key_wr & is_refresh;"
+    }
+   ],
+   "buggy_sha256": "a4020478346151ad4b48598cb12dafca2bb024b072c0ec4fa304da17d48002a4"
+  },
+  {
+   "task_id": "t_ff2717f0b7",
+   "task_type": "bugfix",
+   "tier": "hard",
+   "kill_runs": 0,
+   "runs": 200,
+   "kill_rate": 0.0,
+   "status": "pass",
+   "operator": "priority_swap",
+   "candidate": "m0054",
+   "edits": [
+    {
+     "type": "priority_swap",
+     "line": 366,
+     "before": "if (rfp) begin",
+     "after": "if (above_win) begin"
+    }
+   ],
+   "buggy_sha256": "0841007d917a015d80a36e26b37dbaa51786282532555610f31645bb5661f459"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The second freeze synchronizer stage resets to 1 instead of 0, so FRZIN reads 1 during reset and until the 2nd edge after reset. The spec requires both stages, and thus FRZIN, to be 0 in reset.",
+ "spec_quote": [
+  "`freeze_i` passes through a synchronizer of 2 stages, both reset to 0.",
+  "While PRESETn = 0, every register holds its reset value from the register table, `rst_req_o` = 0, IRQ = 0, PREADY = 1, and PRDATA shows the reset value of the register that PADDR selects."
+ ],
+ "input_limits": [],
+ "effect": "Reading STATUS while PRESETn is low, or in the first cycle after reset release, returns FRZIN = 1 although freeze_i is 0."
+}

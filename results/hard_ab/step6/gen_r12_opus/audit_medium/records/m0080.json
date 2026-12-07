@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The edit makes CFG.LOCK follow PWDATA[4] on every permitted CFG write, so a later permitted write with PWDATA[4] = 0 clears LOCK; the spec says LOCK is set-only and returns to 0 only through PRESETn.",
+ "spec_quote": [
+  "A write to CFG that the protection permits sets bits 3:0 to PWDATA[3:0] at the write edge, and sets LOCK to 1 if PWDATA[4] = 1 (PWDATA[4] = 0 leaves LOCK unchanged).",
+  "LOCK returns to 0 only through PRESETn."
+ ],
+ "input_limits": [],
+ "effect": "After writing CFG with LOCK = 1 and then, while UNLK is still 1, writing CFG with bit 4 = 0, CFG reads back with LOCK = 0 instead of 1, so the UNLOCK key would be accepted again."
+}

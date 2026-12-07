@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit compares CNT against WIN_ACT minus 1, so WOPEN is 0 when CNT equals WIN_ACT; after reset CNT = WIN_ACT = 0xFFF and STATUS.WOPEN reads 0 instead of 1.",
+ "spec_quote": [
+  "STATUS.WOPEN equals 1 when CNT \u2264 WIN_ACT and 0 otherwise."
+ ],
+ "input_limits": [],
+ "effect": "After reset STATUS reads with the WOPEN bit 0 instead of 1, and a refresh executed when CNT equals the window value would be treated as early."
+}

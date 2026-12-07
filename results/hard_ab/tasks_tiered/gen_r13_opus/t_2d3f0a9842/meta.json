@@ -1,0 +1,28 @@
+{
+  "task_id": "t_2d3f0a9842",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 728,
+    "before": "assign ewv_acc   = ewv_wr   & unlk & ~evu;",
+    "after": "assign ewv_acc   = ewv_wr & ~evu;"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0129",
+  "spec_quote": [
+    "A write to a protected register is **accepted** if, before its write edge, UNLK = 1 and, for PRESC, RELOAD, WINDOW and EWARN, that register's busy flag is 0.",
+    "A rejected write changes no field of any register except WRERR, which becomes 1 on its write edge."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

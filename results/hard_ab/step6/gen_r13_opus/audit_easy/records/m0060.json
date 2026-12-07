@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The early-warning event fires when the decremented count equals EWV+1 instead of EWV, so EWIF is set one tick early (and never for EWV = 0xFFF). The spec says the event happens when the new COUNT equals the active EWV.",
+ "spec_quote": [
+  "If the new COUNT equals the active EWV, this is the **early-warning event**: EWIF becomes 1."
+ ],
+ "input_limits": [],
+ "effect": "EWIF becomes 1 when COUNT steps down to one above the programmed EWV, one tick earlier than specified, so the early-warning interrupt arrives too soon."
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "t_39cea24207",
+  "task_type": "bugfix",
+  "label": "off_by_one",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "off_by_one",
+    "line": 602,
+    "before": "wire rf_ok     = rf_try & ~rfp & ~(cnt > winr_q);",
+    "after": "wire rf_ok     = rf_try & ~rfp & ~(cnt > (winr_q + 1));"
+  },
+  "tier": "easy",
+  "kill_runs": 57,
+  "runs": 200,
+  "candidate": "m0085",
+  "spec_quote": [
+    "The refresh is discarded: RFP stays 0 and CNT is not affected."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

@@ -1,0 +1,86 @@
+
+# 2026-12-05T13:52:06-08:00 $ /usr/local/bin/python3 experiments/hard_ab/certify.py init results/hard_ab/step6/certify/gen_r12_fable_r1 --bugs results/hard_ab/step6/certify/gen_r12_fable_r1.bugs.json --model openai:gpt-6-luna:0.2:1.0 --budget 7.28 --max-output 24000 --effort medium --jobs 4
+results/hard_ab/step6/certify/gen_r12_fable_r1: 2 bugs x 1 models, budget $7.28
+
+# 2026-12-05T13:52:06-08:00 $ docker run --rm --env-file /Users/swarchisk./Downloads/rtl-env/.env --label hard_ab=certify -v /Users/swarchisk./Downloads/rtl-env:/work:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab/step6/certify/gen_r12_fable_r1:/work/results/hard_ab/step6/certify/gen_r12_fable_r1 -w /work rtl-env python3 experiments/hard_ab/certify.py ask results/hard_ab/step6/certify/gen_r12_fable_r1 --attempt 1 --budget 7.28 --yes
+attempt 1: 2 requests (openai:gpt-6-luna 2)
+  likely cost   ~$0.02  (guess: 8,000 output tokens per request incl. reasoning)
+  worst case     $0.05  (every answer uses all 24000 output tokens)
+  budget         $7.28, already spent $0.0000
+  [1/2] openai:gpt-6-luna|gen_r12_fable/m0062|a1 answered  $0.0061 spent
+  [2/2] openai:gpt-6-luna|gen_r12_fable/m0066|a1 answered  $0.0129 spent
+
+$0.0129 spent of $7.28
+
+# 2026-12-05T13:54:30-08:00 $ docker run --rm --env-file /Users/swarchisk./Downloads/rtl-env/.env --label hard_ab=certify -v /Users/swarchisk./Downloads/rtl-env:/work:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab/step6/certify/gen_r12_fable_r1:/work/results/hard_ab/step6/certify/gen_r12_fable_r1 -w /work rtl-env python3 experiments/hard_ab/certify.py ask results/hard_ab/step6/certify/gen_r12_fable_r1 --attempt 1 --budget 7.28 --yes
+attempt 1: 0 requests ()
+  likely cost   ~$0.00  (guess: 8,000 output tokens per request incl. reasoning)
+  worst case     $0.00  (every answer uses all 24000 output tokens)
+  budget         $7.28, already spent $0.0129
+
+$0.0129 spent of $7.28
+
+# 2026-12-05T13:54:30-08:00 $ docker run --rm --network none --label hard_ab=certify -v /Users/swarchisk./Downloads/rtl-env/scripts:/work/scripts:ro -v /Users/swarchisk./Downloads/rtl-env/experiments/hard_ab:/work/experiments/hard_ab:ro -v /Users/swarchisk./Downloads/rtl-env/designs_dec04/gen_r12_fable:/work/designs_dec04/gen_r12_fable:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab/step6/gen_r12_fable:/work/results/hard_ab/step6/gen_r12_fable:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab/step6/certify/gen_r12_fable_r1:/work/results/hard_ab/step6/certify/gen_r12_fable_r1:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab/step6/certify/gen_r12_fable_r1/checks:/work/results/hard_ab/step6/certify/gen_r12_fable_r1/checks -w /work rtl-env python3 experiments/hard_ab/certify.py check results/hard_ab/step6/certify/gen_r12_fable_r1
+  openai:gpt-6-luna|gen_r12_fable/m0062|a1: CERTIFIED
+  openai:gpt-6-luna|gen_r12_fable/m0066|a1: CERTIFIED
+
+# 2026-12-05T13:54:32-08:00 $ docker run --rm --env-file /Users/swarchisk./Downloads/rtl-env/.env --label hard_ab=certify -v /Users/swarchisk./Downloads/rtl-env:/work:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab/step6/certify/gen_r12_fable_r1:/work/results/hard_ab/step6/certify/gen_r12_fable_r1 -w /work rtl-env python3 experiments/hard_ab/certify.py ask results/hard_ab/step6/certify/gen_r12_fable_r1 --attempt 2 --budget 7.28 --yes
+attempt 2: 0 requests ()
+  likely cost   ~$0.00  (guess: 8,000 output tokens per request incl. reasoning)
+  worst case     $0.00  (every answer uses all 24000 output tokens)
+  budget         $7.28, already spent $0.0129
+
+$0.0129 spent of $7.28
+
+# 2026-12-05T13:54:32-08:00 $ docker run --rm --env-file /Users/swarchisk./Downloads/rtl-env/.env --label hard_ab=certify -v /Users/swarchisk./Downloads/rtl-env:/work:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab/step6/certify/gen_r12_fable_r1:/work/results/hard_ab/step6/certify/gen_r12_fable_r1 -w /work rtl-env python3 experiments/hard_ab/certify.py ask results/hard_ab/step6/certify/gen_r12_fable_r1 --attempt 2 --budget 7.28 --yes
+attempt 2: 0 requests ()
+  likely cost   ~$0.00  (guess: 8,000 output tokens per request incl. reasoning)
+  worst case     $0.00  (every answer uses all 24000 output tokens)
+  budget         $7.28, already spent $0.0129
+
+$0.0129 spent of $7.28
+
+# 2026-12-05T13:54:33-08:00 $ docker run --rm --network none --label hard_ab=certify -v /Users/swarchisk./Downloads/rtl-env/scripts:/work/scripts:ro -v /Users/swarchisk./Downloads/rtl-env/experiments/hard_ab:/work/experiments/hard_ab:ro -v /Users/swarchisk./Downloads/rtl-env/designs_dec04/gen_r12_fable:/work/designs_dec04/gen_r12_fable:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab/step6/gen_r12_fable:/work/results/hard_ab/step6/gen_r12_fable:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab/step6/certify/gen_r12_fable_r1:/work/results/hard_ab/step6/certify/gen_r12_fable_r1:ro -v /Users/swarchisk./Downloads/rtl-env/results/hard_ab/step6/certify/gen_r12_fable_r1/checks:/work/results/hard_ab/step6/certify/gen_r12_fable_r1/checks -w /work rtl-env python3 experiments/hard_ab/certify.py check results/hard_ab/step6/certify/gen_r12_fable_r1
+
+# 2026-12-05T13:54:33-08:00 $ /usr/local/bin/python3 experiments/hard_ab/certify.py report results/hard_ab/step6/certify/gen_r12_fable_r1
+{
+ "openai:gpt-6-luna": {
+  "requests": 2,
+  "errors": 0,
+  "cost": 0.0129,
+  "certified": 2,
+  "output_tokens_mean": 5096,
+  "hit_token_limit": 0,
+  "groups": {
+   "all": {
+    "bugs": 2,
+    "certified": 2
+   },
+   "s6_kept": {
+    "bugs": 0,
+    "certified": 0
+   },
+   "s6_dropped": {
+    "bugs": 0,
+    "certified": 0
+   },
+   "hard": {
+    "bugs": 0,
+    "certified": 0
+   },
+   "medium": {
+    "bugs": 2,
+    "certified": 2
+   },
+   "s6_kept_hard": {
+    "bugs": 0,
+    "certified": 0
+   },
+   "s6_kept_medium": {
+    "bugs": 0,
+    "certified": 0
+   }
+  }
+ }
+}
+spent $0.0129 of $7.28

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "WOPEN is driven by RUN alone, ignoring the comparison of COUNT with the active WIN. The spec says WOPEN is 1 only while RUN = 1 and COUNT is less than or equal to the active WIN.",
+ "spec_quote": [
+  "Window open: 1 in every cycle in which RUN = 1 and COUNT is less than or equal to the active WIN; 0 in every other cycle."
+ ],
+ "input_limits": [],
+ "effect": "STATUS.WOPEN reads 1 whenever the watchdog is running, even while COUNT is above WIN and a refresh would be an early-refresh violation."
+}

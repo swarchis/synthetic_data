@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "CTRL.FRZEN resets to 1 instead of 0, which contradicts the reset value in the register table.",
+ "spec_quote": [
+  "0: `freeze_i` has no effect."
+ ],
+ "input_limits": [],
+ "effect": "After reset, reading CTRL returns 0x3 instead of 0x2, and freeze_i holds the prescaler without software first enabling it."
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "t_147172fdfb",
+  "task_type": "bugfix",
+  "label": "width_trunc",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "width_trunc",
+    "line": 632,
+    "before": ".wclr     (PWDATA[3:0]),",
+    "after": ".wclr     (PWDATA[2:0]),"
+  },
+  "tier": "easy",
+  "kill_runs": 86,
+  "runs": 200,
+  "candidate": "m0094",
+  "spec_quote": [
+    "A write to RSTSR clears, at its write edge, each cause bit whose PWDATA bit (3 to 0) is 1, except a cause bit that is being set by a reset event in that same cycle: setting wins, and that bit stays 1."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

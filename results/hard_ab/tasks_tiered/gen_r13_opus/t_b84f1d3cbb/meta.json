@@ -1,0 +1,28 @@
+{
+  "task_id": "t_b84f1d3cbb",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 480,
+    "before": "end else if (viol_tmo) begin",
+    "after": "end else if (clr_wr & clr_data[0]) begin"
+  },
+  "tier": "easy",
+  "kill_runs": 26,
+  "runs": 200,
+  "candidate": "m0083",
+  "spec_quote": [
+    "the violation's cause bit (TMO, EARLY or DBL) becomes 1;",
+    "A timeout, and an RCAUSE write with PWDATA[0] = 1"
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

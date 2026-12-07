@@ -1,0 +1,383 @@
+{
+ "seed": "gen_r12_fable",
+ "design": "designs_dec04/gen_r12_fable",
+ "bugs": "results/hard_ab/step6/gen_r12_fable",
+ "quota": {
+  "easy": 13,
+  "medium": 13,
+  "hard": 14
+ },
+ "counts": {
+  "easy": 13,
+  "medium": 2,
+  "hard": 0
+ },
+ "unaudited": {
+  "easy": 58,
+  "medium": 0,
+  "hard": 0
+ },
+ "selected": {
+  "easy": [
+   {
+    "idx": 6,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 109,
+    "before": "assign k_start     = key_wr & match_start;",
+    "after": "assign k_start     = match_start;",
+    "kill_runs": 179,
+    "runs": 200,
+    "source_sha256": "338358226ab437bfdd83a84ce8499be0e3de7c222a6c606718491b544b69a314",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The START key is recognised whenever the write data bus carries 0xB007, even without a write to KEY, so a read or a write to another register with that data starts the watchdog. The spec only starts the watchdog on a START key written to KEY, and reads have no side effects.",
+     "spec_quote": [
+      "RUN sets on the write edge of a START key written while RUN = 0.",
+      "No read has any side effect.",
+      "A write to INTEN stores PWDATA[4:0]."
+     ],
+     "input_limits": [],
+     "effect": "After a read or an INTEN write with PWDATA = 0xB007, STATUS.RUN reads 1 and the watchdog starts counting, although no START key was written to KEY."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0006_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 15,
+    "tier": "easy",
+    "op": "priority_swap",
+    "line": 117,
+    "before": "end else if (force_lock) begin",
+    "after": "end else if (k_unlock) begin",
+    "kill_runs": 30,
+    "runs": 200,
+    "source_sha256": "25bf421c66b0eb96e5557a09c8cd259b4fa91e40cf5ed1ee7021a1d2de97fda4",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "An UNLOCK key now takes priority over a reset event on the same edge, so a timeout coinciding with an UNLOCK key leaves the lock open. The spec says the reset event's lock clearing has priority over the UNLOCK key.",
+     "spec_quote": [
+      "Every reset event clears UNLK on the edge of the event.",
+      "This has priority over an UNLOCK key written on the same edge (the timer is still loaded)."
+     ],
+     "input_limits": [],
+     "effect": "When an UNLOCK key is written on the same edge as a timeout, STATUS.UNLK reads 1 afterwards instead of 0, so protected registers stay writable right after a reset event."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0015_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 89,
+    "tier": "easy",
+    "op": "width_trunc",
+    "line": 842,
+    "before": ".clr_data   (PWDATA[4:0]),",
+    "after": ".clr_data   (PWDATA[3:0]),",
+    "kill_runs": 106,
+    "runs": 200,
+    "source_sha256": "cd3457a97e644eb252506bec6b08772b8ab0b9313eea14bff1494378e62802ee",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "Only PWDATA[3:0] reaches the RSTSTAT clear logic, so PWDATA[4] is lost and REQ can never be cleared by software. The spec says a RSTSTAT write with PWDATA[4] = 1 while HOLD = 0 clears REQ.",
+     "spec_quote": [
+      "REQ clears if PWDATA[4] = 1 and HOLD = 0;"
+     ],
+     "input_limits": [],
+     "effect": "Once the reset request has been raised, rst_req_o and RSTSTAT.REQ stay 1 forever (until PRESETn), even after software writes 1 to RSTSTAT bit 4 with the lock open and HOLD = 0."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0089_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 0,
+    "tier": "easy",
+    "op": "stage_swap",
+    "line": 48,
+    "before": "stage2 <= stage1;",
+    "after": "stage2 <= d;",
+    "kill_runs": 158,
+    "runs": 200,
+    "source_sha256": "a2e572c86776686b222af016535806f7f84ccacfa2cf778912d14d683fa5df91",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The second freeze flip-flop takes freeze_i directly instead of the first flip-flop, so the freeze path has one stage of delay instead of two. The spec fixes the latency at two edges.",
+     "spec_quote": [
+      "So the value of `freeze_i` before edge t is the value of the second flip-flop after edge t + 1.",
+      "FRZ is combinational: FRZ = (second flip-flop) AND CTRL.FRZEN."
+     ],
+     "input_limits": [],
+     "effect": "With CTRL.FRZEN = 1, STATUS.FRZ (and the stop of the time base) follows freeze_i one cycle too early: it reads 1 after the first edge that sees freeze_i high instead of after the second."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0000_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 42,
+    "tier": "easy",
+    "op": "off_by_one",
+    "line": 332,
+    "before": "wire        in_window  = (chk_value <= window_eff);",
+    "after": "wire        in_window  = (chk_value <= (window_eff - 1));",
+    "kill_runs": 163,
+    "runs": 200,
+    "source_sha256": "924f0d1faf4e21667e01afa93c9f4c806a9ac114e2818904de640574c31d059d",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The window comparison uses WINE-1 instead of WINE, so a refresh whose check value equals WINE is treated as early (and WOPEN reads 0), although the spec accepts any check value <= WINE.",
+     "spec_quote": [
+      "if the check value is greater than WINE, the request is an **early refresh**: a reset event (cause WINF).",
+      "STATUS.WOPEN is combinational: WOPEN = RUN AND (check value <= WINE), with the check value as defined above."
+     ],
+     "input_limits": [],
+     "effect": "Right after a START key with default settings, STATUS.WOPEN reads 0 and a REFRESH key raises an early-refresh reset event (RSTSTAT.WINF set, rst_req_o high), where the spec requires the window to be open and the refresh to be accepted."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0042_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 94,
+    "tier": "easy",
+    "op": "reset_wrong",
+    "line": 729,
+    "before": "two_stage <= 1'b0;",
+    "after": "two_stage <= (1'b0) ^ 1;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "dc5a0e320fd7ede4dd538aa22af92b2fd49a8c998c620cd8867ce308d7e249e4",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "CTRL.TWOSTG resets to 1 instead of 0, so CTRL reads 0xC after reset rather than the specified reset value 0x4.",
+     "spec_quote": [
+      "| 0x004 | CTRL | 4 | RW, protected | 0x00000004 | Control. |"
+     ],
+     "input_limits": [],
+     "effect": "Reading CTRL after reset returns 0x0000000C instead of 0x00000004: two-stage mode is on from reset."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0094_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 73,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 549,
+    "before": "flag <= set | (flag & ~clr);",
+    "after": "flag <= set | (flag);",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "ec0d2a4ea422348f98064f3b4d049a8a8df24bef7d1b22533557b93cb8646590",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "Writing 1s to INTFLAG no longer clears the flags, breaking its write-1-to-clear behavior.",
+     "spec_quote": [
+      "A write to INTFLAG clears, on the write edge, every flag whose PWDATA bit is 1."
+     ],
+     "input_limits": [],
+     "effect": "After an invalid key sets INTFLAG.KEYERR, writing 0x2 to INTFLAG leaves it set; interrupt flags can only be cleared by reset."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0073_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 67,
+    "tier": "easy",
+    "op": "priority_swap",
+    "line": 497,
+    "before": "end else if (req_set) begin",
+    "after": "end else if (tick & hold) begin",
+    "kill_runs": 84,
+    "runs": 200,
+    "source_sha256": "0d93b91ae6147f71da0a26e440d09b3a90801b24f6ee592118123b140fab9921",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The hold counter's tick decrement now has priority over its reload, so a reset event that raises the request on a tick edge while the hold counter is not 0 decrements it instead of loading it with 4, shortening the minimum reset-request hold.",
+     "spec_quote": [
+      "On the edge of a reset event that raises the request it is loaded with 4, whether or not REQ is already set."
+     ],
+     "input_limits": [],
+     "effect": "With DIV = 0 and strict mode active, a second invalid key written two cycles after a first one leaves RSTSTAT.HOLD at 1 for only 2 cycles instead of 4, so REQ could be cleared too early after the latest reset event."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0067_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 85,
+    "tier": "easy",
+    "op": "width_trunc",
+    "line": 754,
+    "before": ".wr_data   (PWDATA[7:0]),",
+    "after": ".wr_data   (PWDATA[6:0]),",
+    "kill_runs": 55,
+    "runs": 200,
+    "source_sha256": "8cdedbdcfd32710fd18e39f43b0003b56a85c2a51bed14c4f66b85d71f3258c4",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The PRESC write path keeps only PWDATA[6:0], so bit 7 of DIV is always written as 0; the spec says an accepted write stores the low 8 bits and PRESC reads back the programmed value.",
+     "spec_quote": [
+      "if its busy flag is 0, the write is *accepted*: on the write edge the programmed value takes the low bits of PWDATA (8 bits for PRESC, 12 bits for the others) and the busy flag sets;"
+     ],
+     "input_limits": [],
+     "effect": "After unlocking and writing 0xA5 to PRESC, reading PRESC returns 0x25 instead of 0xA5; divider values of 128 and above cannot be programmed."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0085_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 77,
+    "tier": "easy",
+    "op": "stage_swap",
+    "line": 565,
+    "before": "irq <= |(flag & enable);",
+    "after": "irq <= |(flag & wr_data);",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "5eced10603999f45bf1d5b48355df91e914bc5a103b23572c98032718a9944fd",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "IRQ is computed from INTFLAG AND the bus write data instead of INTFLAG AND INTEN, so IRQ rises with INTEN = 0 whenever PWDATA has a bit set that matches a set flag.",
+     "spec_quote": [
+      "On every edge it takes the OR of (INTFLAG AND INTEN) over the five bits, using the values before the edge."
+     ],
+     "input_limits": [],
+     "effect": "With all interrupts disabled (INTEN = 0) and KEYERR set by an invalid key, IRQ goes high as soon as PWDATA carries ones, even with the bus idle."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0077_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 44,
+    "tier": "easy",
+    "op": "off_by_one",
+    "line": 348,
+    "before": "assign ewarn_ev   = do_dec & (count_dec == ewarn_eff);",
+    "after": "assign ewarn_ev   = do_dec & (count_dec == (ewarn_eff - 1));",
+    "kill_runs": 158,
+    "runs": 200,
+    "source_sha256": "aa41f912dde5a85e9f22396934ccc51cf2db9d567cc5312b26a8541fce67623e",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The early-warning compare uses EWTE - 1, so EWF sets one decrement later than specified (when the counter reaches EWT - 1, and never when EWT = 0).",
+     "spec_quote": [
+      "On a tick edge on which the counter decrements (case 3), if the new counter value CNT - 1 equals EWTE, INTFLAG.EWF sets on that edge."
+     ],
+     "input_limits": [],
+     "effect": "With RELOAD = 20 and EWARN = 10, INTFLAG.EWF is still 0 while COUNT reads 10; it sets only when COUNT reaches 9."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0044_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 91,
+    "tier": "easy",
+    "op": "reset_wrong",
+    "line": 726,
+    "before": "frz_en    <= 1'b0;",
+    "after": "frz_en    <= (1'b0) ^ 1;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "9db1d43167e646bc65ee7530bc6c596dc2c368c13ad7db4393b219078e9a7e06",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "CTRL.FRZEN resets to 1 instead of 0, so CTRL reads 0x5 after reset instead of the specified reset value 0x4 (and freeze_i is honoured from reset).",
+     "spec_quote": [
+      "| 0 | FRZEN | 0 | 1: `freeze_i` is honoured (see \"Debug freeze\"). |"
+     ],
+     "input_limits": [],
+     "effect": "Reading CTRL right after reset returns 0x00000005 instead of 0x00000004, and the freeze input stops the time base without software enabling it."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0091_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 34,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 347,
+    "before": "assign load_ev    = do_load | do_expire;",
+    "after": "assign load_ev    = do_expire;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "2ebd720cd31cc25c8227da48dfa30e60a0e5ff86eb4714315d868ab7683c02c2",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The pending-load case of the counter no longer counts as an apply event for WINDOW and EWARN, so the load after START (or after an accepted refresh) does not clear WBUSY/EBUSY or apply the new values; only a timeout does. The spec says both load cases are the apply event.",
+     "spec_quote": [
+      "Cases 1 and 2 are the edges on which *the counter is loaded*; they are the apply event of WINDOW and EWARN."
+     ],
+     "input_limits": [],
+     "effect": "After writing WINDOW and starting the watchdog, STATUS.WBUSY stays 1 after the counter has been loaded (PEND cleared) instead of clearing on that load; the new window only takes effect after a timeout."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_easy/records/m0034_witness.py",
+    "certificate": null
+   }
+  ],
+  "medium": [
+   {
+    "idx": 62,
+    "tier": "medium",
+    "op": "priority_swap",
+    "line": 445,
+    "before": "end else if (ev_timeout) begin",
+    "after": "end else if (clr_wr & clr_data[0]) begin",
+    "kill_runs": 6,
+    "runs": 200,
+    "source_sha256": "e1e4caaa1e5d70582de36f489963b57b1c43cf33b65e780223e9a086becdecf7",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_medium",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit gives the RSTSTAT write-1-to-clear of TOF priority over a timeout on the same edge, so TOF ends up 0; the spec says the reset event has priority and the cause flag ends up 1.",
+     "spec_quote": [
+      "A reset event on the same edge has priority: a cause flag that the event sets, and REQ if the event raises the request, end up 1."
+     ],
+     "input_limits": [],
+     "effect": "If software writes 1 to RSTSTAT.TOF on exactly the edge where the counter times out, RSTSTAT.TOF reads 0 afterwards although a timeout just happened, so the timeout cause is lost."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_medium/records/m0062_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r12_fable_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 66,
+    "tier": "medium",
+    "op": "priority_swap",
+    "line": 486,
+    "before": "end else if (req_set) begin",
+    "after": "end else if (req_clr) begin",
+    "kill_runs": 6,
+    "runs": 200,
+    "source_sha256": "ef06535951a663ed14f43389a3b8582acf0c4edaa852a50dd42464d7f2429abb",
+    "audit": "results/hard_ab/step6/gen_r12_fable/audit_medium",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit gives the RSTSTAT write-1-to-clear of REQ priority over a reset event that raises the request on the same edge, so REQ ends up 0; the spec says the event has priority and REQ ends up 1.",
+     "spec_quote": [
+      "A reset event on the same edge has priority: a cause flag that the event sets, and REQ if the event raises the request, end up 1."
+     ],
+     "input_limits": [],
+     "effect": "If software writes 1 to RSTSTAT.REQ (with HOLD = 0) on exactly the edge where the counter times out, rst_req_o stays 0 and RSTSTAT.REQ reads 0, so the timeout raises no reset request."
+    },
+    "witness": "results/hard_ab/step6/gen_r12_fable/audit_medium/records/m0066_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r12_fable_r1",
+     "attempt": 1
+    }
+   }
+  ],
+  "hard": []
+ }
+}

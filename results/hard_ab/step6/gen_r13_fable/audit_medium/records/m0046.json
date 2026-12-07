@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives a CAUSE write that clears TO priority over a timeout event on the same edge, so TO ends 0; the spec's same-edge collision table says the bit is 1 after the edge.",
+ "spec_quote": [
+  "A reset event sets the bit and a write clears it | The bit is 1 after the edge."
+ ],
+ "input_limits": [],
+ "effect": "If software writes 1 to CAUSE.TO on the same edge that a timeout happens, CAUSE.TO reads 0 afterwards, so that timeout is lost from the cause register."
+}

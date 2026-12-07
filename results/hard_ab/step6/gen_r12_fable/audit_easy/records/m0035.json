@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "A timeout no longer counts as a load of the counter, so on a timeout the counter is not reloaded with RLDE (it stays at 0) and WINDOW/EWARN are not applied.",
+ "spec_quote": [
+  "2. RUN = 1 and CNT = 0: **timeout.** This is a reset event (cause TOF), and CNT takes RLDE.",
+  "The counter never wraps: from 0 it is always loaded."
+ ],
+ "input_limits": [],
+ "effect": "After a timeout COUNT stays at 0 instead of restarting from the RELOAD value, so the watchdog times out again on every tick."
+}

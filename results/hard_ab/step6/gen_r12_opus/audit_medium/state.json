@@ -1,0 +1,111 @@
+{
+ "candidates": {
+  "40": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "refresh_tick_is_not_early_warning"
+      ],
+      "mutant_failure": "AssertionError: EWF set on the refresh-applying tick, IFR=0x1"
+     },
+     "ok": true
+    },
+    "call": "001_40_80"
+   },
+   "call": "001_40_80"
+  },
+  "80": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "lock_is_set_only"
+      ],
+      "mutant_failure": "AssertionError: CFG=0x2, LOCK cleared by writing 0"
+     },
+     "ok": true
+    },
+    "call": "001_40_80"
+   },
+   "call": "001_40_80"
+  }
+ },
+ "calls": [
+  {
+   "name": "001_40_80",
+   "start": "2026-12-05T13:50:33",
+   "minutes": 1.3,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 14,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 9430,
+   "input_tokens": 181339,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_0114o4B6fSMCiXwpE9QCtoz7', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r12_opus__audit_medium__dd3497d7/001_4"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    40,
+    80
+   ],
+   "records_written": [
+    "m0040",
+    "m0080"
+   ],
+   "received": [
+    40,
+    80
+   ]
+  }
+ ],
+ "limit_waits": 0,
+ "settings": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "batch": 4,
+  "parallel": 2,
+  "call_timeout_min": 75,
+  "max_tries": 3,
+  "tier": "medium",
+  "quota": 13,
+  "design": "designs_dec04/gen_r12_opus",
+  "bugs": "results/hard_ab/step6/gen_r12_opus",
+  "screen": null,
+  "screen_sha256": null,
+  "only": null,
+  "prompt_sha256": "80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065"
+ },
+ "next_call": 2,
+ "running": {}
+}

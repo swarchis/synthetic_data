@@ -1,0 +1,27 @@
+{
+  "task_id": "t_6aaba67e6e",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r12_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 347,
+    "before": "assign load_ev    = do_load | do_expire;",
+    "after": "assign load_ev    = do_expire;"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0034",
+  "spec_quote": [
+    "Cases 1 and 2 are the edges on which *the counter is loaded*; they are the apply event of WINDOW and EWARN."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Written from scratch for this benchmark; no third-party code",
+  "license": "Original work; no third-party license applies",
+  "generator": "hard_ab step6_tasks.py"
+}

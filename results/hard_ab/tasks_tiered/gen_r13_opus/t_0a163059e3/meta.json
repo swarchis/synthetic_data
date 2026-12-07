@@ -1,0 +1,31 @@
+{
+  "task_id": "t_0a163059e3",
+  "task_type": "bugfix",
+  "label": "reset_wrong",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "reset_wrong",
+    "line": 66,
+    "before": "stage1 <= 1'b0;",
+    "after": "stage1 <= (1'b0) ^ 1;"
+  },
+  "tier": "hard",
+  "kill_runs": 0,
+  "runs": 200,
+  "candidate": "m0002",
+  "spec_quote": [
+    "`freeze_i` passes through a synchronizer of 2 stages, both reset to 0.",
+    "FRZIN is stage 2: the level `freeze_i` has at edge t is in FRZIN after edge t+1."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r13_opus_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

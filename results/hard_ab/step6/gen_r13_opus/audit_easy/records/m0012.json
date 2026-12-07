@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The tick condition compares the division count with D instead of D - 1, so with divisor 128 no tick edge ever happens (smaller divisors tick every D+1 edges). After START with reset settings COUNT never steps down.",
+ "spec_quote": [
+  "On a counting edge, if the division count equals D \u2212 1, where D is the divisor that the active PDIV selects in the table below, that edge is a **tick edge** and the division count becomes 0; otherwise the division count increases by 1."
+ ],
+ "input_limits": [],
+ "effect": "After START with the reset divisor 128, COUNT stays at 0xFFF instead of decreasing by 1 every 128 clock cycles, so the watchdog never times out."
+}

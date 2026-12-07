@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The DBL cause bit is cleared whenever PWDATA[2] is 1 on any edge, not only on the write edge of an RCAUSE write, so a write to another register (e.g. IEN) with bit 2 set wipes the recorded double-refresh cause.",
+ "spec_quote": [
+  "TMO, EARLY, DBL and MULT stay 1 until the write edge of an RCAUSE write with a 1 in their bit position, on which they become 0."
+ ],
+ "input_limits": [],
+ "effect": "After a double-refresh violation with DBLV = 1, writing 0x4 to IEN makes RCAUSE.DBL read 0 although no RCAUSE write happened."
+}

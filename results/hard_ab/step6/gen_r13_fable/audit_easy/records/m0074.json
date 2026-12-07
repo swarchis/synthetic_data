@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "A write to INTSTAT clears the bits enabled in INTEN instead of the bits written as 1, so with INTEN = 0 a write of 1s clears nothing. The spec says a write edge at INTSTAT clears each bit whose PWDATA bit is 1.",
+ "spec_quote": [
+  "A write edge at INTSTAT clears each bit whose PWDATA bit is 1."
+ ],
+ "input_limits": [],
+ "effect": "After a bad key sets INTSTAT.KEYERR, writing 0x3F to INTSTAT leaves KEYERR at 1 when INTEN is 0; bits are cleared according to INTEN rather than the written data."
+}

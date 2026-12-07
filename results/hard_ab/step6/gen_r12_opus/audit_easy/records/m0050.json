@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The tick condition compares the prescaler count with PR - 1 instead of PR, so ticks come every PR counting cycles (256 for PR = 0) instead of every PR + 1.",
+ "spec_quote": [
+  "Prescaler: one tick every PR + 1 counting cycles.",
+  "A *tick cycle* is a counting cycle in which the prescaler count equals the active PR value."
+ ],
+ "input_limits": [],
+ "effect": "With the reset prescaler value 0xFF, after START the counter CNT first decrements 255 cycles after the START write edge instead of 256, so the watchdog counts too fast."
+}

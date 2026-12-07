@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "On a tick edge the division count increments instead of returning to 0, so for any divisor below 128 the next tick comes only after the 7-bit count wraps; with PDIV=0 COUNT steps every 128 edges instead of every edge.",
+ "spec_quote": [
+  "On a counting edge, if the division count equals D \u2212 1, where D is the divisor that the active PDIV selects in the table below, that edge is a **tick edge** and the division count becomes 0; otherwise the division count increases by 1."
+ ],
+ "input_limits": [],
+ "effect": "With a divisor code other than 7, COUNT decrements far more slowly than programmed after its first step (e.g. with PDIV=0 it steps once and then only every 128 clocks instead of every clock)."
+}

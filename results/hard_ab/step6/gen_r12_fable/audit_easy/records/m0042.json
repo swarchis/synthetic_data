@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The window comparison uses WINE-1 instead of WINE, so a refresh whose check value equals WINE is treated as early (and WOPEN reads 0), although the spec accepts any check value <= WINE.",
+ "spec_quote": [
+  "if the check value is greater than WINE, the request is an **early refresh**: a reset event (cause WINF).",
+  "STATUS.WOPEN is combinational: WOPEN = RUN AND (check value <= WINE), with the check value as defined above."
+ ],
+ "input_limits": [],
+ "effect": "Right after a START key with default settings, STATUS.WOPEN reads 0 and a REFRESH key raises an early-refresh reset event (RSTSTAT.WINF set, rst_req_o high), where the spec requires the window to be open and the refresh to be accepted."
+}

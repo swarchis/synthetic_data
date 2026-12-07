@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The busy bits of PR, RLR, WINR and EWR reset to 1 instead of 0, so SR reads 0x0F during reset and in the first cycle after reset, while the spec gives SR a reset value of 0x00.",
+ "spec_quote": [
+  "Reset, active low, **asynchronous**: every register takes its reset value as soon as PRESETn is 0 and holds it while PRESETn is 0.",
+  "| 0x018 | SR | 8 | R | 0x00 | Status (see below). |"
+ ],
+ "input_limits": [],
+ "effect": "Reading the status register during reset or in the first cycle after reset shows the four busy bits set (0x0F) instead of 0x00."
+}

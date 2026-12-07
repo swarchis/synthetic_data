@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "FRZEN resets to 1 instead of 0, so CTRL reads 0x1 after reset.",
+ "spec_quote": [
+  "While PRESETn = 0, every register holds its reset value from the register table, `rst_req_o` = 0, IRQ = 0, PREADY = 1, and PRDATA shows the reset value of the register that PADDR selects."
+ ],
+ "input_limits": [],
+ "effect": "Reading CTRL after reset returns 0x1 (FRZEN set) instead of 0, so the counter halts on `freeze_i` without software enabling it."
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "t_97fbb19600",
+  "task_type": "bugfix",
+  "label": "off_by_one",
+  "seed": "gen_r13_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "off_by_one",
+    "line": 460,
+    "before": "assign ew_o       = dec & (cnt_dec == ewt_act_i);",
+    "after": "assign ew_o       = dec & (cnt_dec == (ewt_act_i - 1));"
+  },
+  "tier": "easy",
+  "kill_runs": 118,
+  "runs": 200,
+  "candidate": "m0032",
+  "spec_quote": [
+    "An **early-warning event** occurs on a decrement for which CNT \u2212 1 equals EWT_ACT.",
+    "INTSTAT.EW sets on that edge."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Original design written from scratch for this benchmark; no third-party code",
+  "license": "Original work, no third-party code",
+  "generator": "hard_ab step6_tasks.py"
+}

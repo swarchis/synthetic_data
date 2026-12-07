@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The window comparison uses CNT <= WIN_ACT + 1, so STATUS.WOPEN is 1 when CNT is exactly one above WIN_ACT.",
+ "spec_quote": [
+  "STATUS.WOPEN equals 1 when CNT \u2264 WIN_ACT and 0 otherwise."
+ ],
+ "input_limits": [],
+ "effect": "With WIN_ACT = 0xFFE and CNT = 0xFFF, STATUS.WOPEN reads 1 instead of 0, so a refresh one step too early is accepted instead of being an early refresh."
+}

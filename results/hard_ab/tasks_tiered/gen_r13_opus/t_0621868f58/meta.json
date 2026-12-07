@@ -1,0 +1,27 @@
+{
+  "task_id": "t_0621868f58",
+  "task_type": "bugfix",
+  "label": "off_by_one",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "off_by_one",
+    "line": 128,
+    "before": "assign tick     = counting & (div_cnt == last_cnt);",
+    "after": "assign tick     = counting & (div_cnt == (last_cnt + 1));"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0012",
+  "spec_quote": [
+    "On a counting edge, if the division count equals D \u2212 1, where D is the divisor that the active PDIV selects in the table below, that edge is a **tick edge** and the division count becomes 0; otherwise the division count increases by 1."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

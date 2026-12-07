@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The first synchronizer stage resets to 1 instead of 0, so FRZIN reads 1 right after the first edge after reset even though freeze_i is 0, violating the reset value and earliest-change rule for FRZIN.",
+ "spec_quote": [
+  "`freeze_i` passes through a synchronizer of 2 stages, both reset to 0.",
+  "FRZIN is stage 2: the level `freeze_i` has at edge t is in FRZIN after edge t+1."
+ ],
+ "input_limits": [],
+ "effect": "With freeze_i held low from reset, STATUS.FRZIN reads 1 for one cycle right after the first clock edge following reset release, instead of staying 0."
+}

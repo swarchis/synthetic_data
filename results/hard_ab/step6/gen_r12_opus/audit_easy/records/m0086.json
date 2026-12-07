@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "Address decode uses PADDR[10:2] instead of PADDR[11:2], so offsets 0x800-0xFFC alias onto 0x000-0x7FC and the ID register at 0xFFC can no longer be selected.",
+ "spec_quote": [
+  "In every cycle with PSEL = 1 and PWRITE = 0 (both the setup and the access cycle of a read), PRDATA shows the current value of the register selected by PADDR[11:2], with reserved bits 0.",
+  "KEY and every unmapped address read as 0."
+ ],
+ "input_limits": [],
+ "effect": "Reading the ID register at offset 0xFFC returns 0 instead of 0x57440102, and unmapped offsets in the upper half of the block (e.g. 0x804) return the contents of registers at the lower half (CFG)."
+}

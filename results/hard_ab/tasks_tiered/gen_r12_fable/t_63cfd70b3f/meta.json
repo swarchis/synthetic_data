@@ -1,0 +1,27 @@
+{
+  "task_id": "t_63cfd70b3f",
+  "task_type": "bugfix",
+  "label": "reset_wrong",
+  "seed": "gen_r12_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "reset_wrong",
+    "line": 729,
+    "before": "two_stage <= 1'b0;",
+    "after": "two_stage <= (1'b0) ^ 1;"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0094",
+  "spec_quote": [
+    "| 0x004 | CTRL | 4 | RW, protected | 0x00000004 | Control. |"
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Written from scratch for this benchmark; no third-party code",
+  "license": "Original work; no third-party license applies",
+  "generator": "hard_ab step6_tasks.py"
+}

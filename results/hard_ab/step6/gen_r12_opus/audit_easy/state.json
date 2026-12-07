@@ -1,0 +1,955 @@
+{
+ "candidates": {
+  "12": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "start_only_via_key"
+      ],
+      "mutant_failure": "AssertionError: watchdog started by a non-KEY write: SR=0x10"
+     },
+     "ok": true
+    },
+    "call": "001_12_50_74_86"
+   },
+   "call": "001_12_50_74_86"
+  },
+  "50": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "prescaler_period"
+      ],
+      "mutant_failure": "AssertionError: CNT=0xffe after edge E+255, expected 0xfff"
+     },
+     "ok": true
+    },
+    "call": "001_12_50_74_86"
+   },
+   "call": "001_12_50_74_86"
+  },
+  "74": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "irq_masked_by_ier"
+      ],
+      "mutant_failure": "AssertionError: IRQ=1 with IER=0 (cycle 0)"
+     },
+     "ok": true
+    },
+    "call": "001_12_50_74_86"
+   },
+   "call": "001_12_50_74_86"
+  },
+  "86": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "id_register"
+      ],
+      "mutant_failure": "AssertionError: ID read 0x0"
+     },
+     "ok": true
+    },
+    "call": "001_12_50_74_86"
+   },
+   "call": "001_12_50_74_86"
+  },
+  "6": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "busy_write_ignored"
+      ],
+      "mutant_failure": "AssertionError: RLR active should be 0x123 (second write ignored while busy), got 0x456"
+     },
+     "ok": true
+    },
+    "call": "002_6_62_41_85"
+   },
+   "call": "002_6_62_41_85"
+  },
+  "62": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "reset_values"
+      ],
+      "mutant_failure": "AssertionError: rst_req_o reset value must be 0"
+     },
+     "ok": true
+    },
+    "call": "002_6_62_41_85"
+   },
+   "call": "002_6_62_41_85"
+  },
+  "41": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "ewr_fff_no_warning"
+      ],
+      "mutant_failure": "AssertionError: EWR=0xFFF must never give an early warning, IFR=0x1"
+     },
+     "ok": true
+    },
+    "call": "002_6_62_41_85"
+   },
+   "call": "002_6_62_41_85"
+  },
+  "85": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "early_refresh_discarded"
+      ],
+      "mutant_failure": "AssertionError: early refresh must be discarded (RFP = 0), SR=0x70"
+     },
+     "ok": true
+    },
+    "call": "002_6_62_41_85"
+   },
+   "call": "002_6_62_41_85"
+  },
+  "73": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "ifr_clear_uses_write_data"
+      ],
+      "mutant_failure": "AssertionError: writing 1 to IFR.KEYF should clear it, IFR=0x8"
+     },
+     "ok": true
+    },
+    "call": "003_73_94_25_68"
+   },
+   "call": "003_73_94_25_68"
+  },
+  "94": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "rstsr_key_cause_clears"
+      ],
+      "mutant_failure": "AssertionError: writing 1 to RSTSR.KEY should clear it, RSTSR=0x108"
+     },
+     "ok": true
+    },
+    "call": "003_73_94_25_68"
+   },
+   "call": "003_73_94_25_68"
+  },
+  "25": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "relock_closes_window"
+      ],
+      "mutant_failure": "AssertionError: UNLK should be 0 after RELOCK, SR=0x20"
+     },
+     "ok": true
+    },
+    "call": "003_73_94_25_68"
+   },
+   "call": "003_73_94_25_68"
+  },
+  "68": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "bad_key_sets_keyf"
+      ],
+      "mutant_failure": "AssertionError: IFR.KEYF should be set after bad key, IFR=0x0"
+     },
+     "ok": true
+    },
+    "call": "003_73_94_25_68"
+   },
+   "call": "003_73_94_25_68"
+  },
+  "83": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "early_refresh_one_above_window"
+      ],
+      "mutant_failure": "AssertionError: EARLYF not set by early refresh, IFR=0x0"
+     },
+     "ok": true
+    },
+    "call": "004_83_1_88_77"
+   },
+   "call": "004_83_1_88_77"
+  },
+  "1": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "freeze_sync_latency"
+      ],
+      "mutant_failure": "AssertionError: FRZ visible one cycle too early, SR=0xa0"
+     },
+     "ok": true
+    },
+    "call": "004_83_1_88_77"
+   },
+   "call": "004_83_1_88_77"
+  },
+  "88": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "cfg_krst_writable"
+      ],
+      "mutant_failure": "AssertionError: CFG read 0x2, expected 0xa"
+     },
+     "ok": true
+    },
+    "call": "004_83_1_88_77"
+   },
+   "call": "004_83_1_88_77"
+  },
+  "77": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "freeze_needs_frzen"
+      ],
+      "mutant_failure": "AssertionError: FRZ set although CFG.FRZEN = 0, SR=0x80"
+     },
+     "ok": true
+    },
+    "call": "004_83_1_88_77"
+   },
+   "call": "004_83_1_88_77"
+  },
+  "52": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "ew_at_ewr_zero"
+      ],
+      "mutant_failure": "AssertionError: EWF never set with EWR = 0"
+     },
+     "ok": true
+    },
+    "call": "005_52_0_92_59"
+   },
+   "call": "005_52_0_92_59"
+  },
+  "0": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "freeze_sync_latency"
+      ],
+      "mutant_failure": "AssertionError: SR.FRZ rose one cycle too early"
+     },
+     "ok": true
+    },
+    "call": "005_52_0_92_59"
+   },
+   "call": "005_52_0_92_59"
+  },
+  "92": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "winr_bit11"
+      ],
+      "mutant_failure": "AssertionError: WINR = 0x0, expected 0x800"
+     },
+     "ok": true
+    },
+    "call": "005_52_0_92_59"
+   },
+   "call": "005_52_0_92_59"
+  },
+  "59": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "key_cause_sticky"
+      ],
+      "mutant_failure": "AssertionError: RSTSR = 0x100, expected 0x108"
+     },
+     "ok": true
+    },
+    "call": "005_52_0_92_59"
+   },
+   "call": "005_52_0_92_59"
+  },
+  "53": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "95": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "81": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "51": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "87": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "39": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "82": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "91": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "38": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "84": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "90": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "15": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "89": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "45": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "93": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "36": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "20": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "42": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "43": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "34": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "46": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "44": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "22": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "18": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "58": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "35": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "19": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "67": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "21": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "37": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "61": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "13": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "23": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "69": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "72": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "17": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "70": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "79": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "78": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "14": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "16": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "60": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "76": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  },
+  "71": {
+   "attempts": 0,
+   "status": "pending",
+   "outcome": null
+  }
+ },
+ "calls": [
+  {
+   "name": "002_6_62_41_85",
+   "start": "2026-12-05T13:43:54",
+   "minutes": 1.41,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 11,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 10513,
+   "input_tokens": 154934,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_015XsrjVLJUqoq1yu2bXLfWi', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r12_opus__audit_easy__75987528/002_6_6"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    6,
+    62,
+    41,
+    85
+   ],
+   "records_written": [
+    "m0006",
+    "m0041",
+    "m0062",
+    "m0085"
+   ],
+   "received": [
+    6,
+    62,
+    41,
+    85
+   ]
+  },
+  {
+   "name": "001_12_50_74_86",
+   "start": "2026-12-05T13:43:53",
+   "minutes": 1.58,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 11,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 11362,
+   "input_tokens": 154230,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01SqabbyEASk4XSJkdhTfs8v', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r12_opus__audit_easy__75987528/001_12_"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    12,
+    50,
+    74,
+    86
+   ],
+   "records_written": [
+    "m0012",
+    "m0050",
+    "m0074",
+    "m0086"
+   ],
+   "received": [
+    12,
+    50,
+    74,
+    86
+   ]
+  },
+  {
+   "name": "003_73_94_25_68",
+   "start": "2026-12-05T13:45:24",
+   "minutes": 1.34,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 11,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 10082,
+   "input_tokens": 158641,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_019cVoaHJAdgmkQkGZj9mjsF', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r12_opus__audit_easy__75987528/003_73_"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    73,
+    94,
+    25,
+    68
+   ],
+   "records_written": [
+    "m0025",
+    "m0068",
+    "m0073",
+    "m0094"
+   ],
+   "received": [
+    73,
+    94,
+    25,
+    68
+   ]
+  },
+  {
+   "name": "004_83_1_88_77",
+   "start": "2026-12-05T13:45:33",
+   "minutes": 1.52,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 11,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 11641,
+   "input_tokens": 135259,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_016MzRLLrgV5iwTSBj9uf7Ei', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r12_opus__audit_easy__75987528/004_83_"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    83,
+    1,
+    88,
+    77
+   ],
+   "records_written": [
+    "m0001",
+    "m0077",
+    "m0083",
+    "m0088"
+   ],
+   "received": [
+    83,
+    1,
+    88,
+    77
+   ]
+  },
+  {
+   "name": "005_52_0_92_59",
+   "start": "2026-12-05T13:46:50",
+   "minutes": 1.39,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 11,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 9941,
+   "input_tokens": 177403,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01PfgpwG48qXfj8rYPLZ8v64', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r12_opus__audit_easy__75987528/005_52_"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    52,
+    0,
+    92,
+    59
+   ],
+   "records_written": [
+    "m0000",
+    "m0052",
+    "m0059",
+    "m0092"
+   ],
+   "received": [
+    52,
+    0,
+    92,
+    59
+   ]
+  }
+ ],
+ "limit_waits": 0,
+ "settings": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "batch": 4,
+  "parallel": 2,
+  "call_timeout_min": 75,
+  "max_tries": 3,
+  "tier": "easy",
+  "quota": 13,
+  "design": "designs_dec04/gen_r12_opus",
+  "bugs": "results/hard_ab/step6/gen_r12_opus",
+  "screen": null,
+  "screen_sha256": null,
+  "only": null,
+  "prompt_sha256": "80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065"
+ },
+ "next_call": 6,
+ "running": {}
+}

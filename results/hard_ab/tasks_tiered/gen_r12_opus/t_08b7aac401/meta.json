@@ -1,0 +1,27 @@
+{
+  "task_id": "t_08b7aac401",
+  "task_type": "bugfix",
+  "label": "stage_swap",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "stage_swap",
+    "line": 372,
+    "before": "wire [3:0] flag_clr = ifr_wr ? wdata : 4'b0000;",
+    "after": "wire [3:0] flag_clr = ifr_wr ? ier : 4'b0000;"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0073",
+  "spec_quote": [
+    "A write to IFR clears, at its write edge, each flag whose PWDATA bit (3 to 0) is 1, except a flag that is being set by its event in the same cycle: setting wins."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

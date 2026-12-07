@@ -532,6 +532,81 @@ The user's yes at GATE 2 (2026-12-05, "yes to all 4, go with your recommendation
 - **Paid runs:** the yes covers the certificates, the 128 Terra suites and the cross-family survivor certificates,
   under the $30 cap. Re-measures (step 8) need a separate yes.
 
+## 10. Step 7: a Terra suite can be billed more than once (PREREG "Spend"; the user's choice, 2026-12-05)
+
+PREREG's guards say "a resumed run never bills a finished call again". In step 7's Terra part a suite can be billed
+more than once: up to 3 times, once per try.
+- **Cause:** `scripts/llm.py` keeps a response's id only in memory, and `scripts/run_testgen.py ask --resume` sends
+  every suite that has no answer row (an error row is not an answer).
+- **Found by:** the step 7 review (finding critic-1).
+- **Choice:** the user chose (2026-12-05) to leave both files unchanged and record it here. Both are frozen: llm.py
+  with the solver files, and run_testgen.py because it is on the grading path. The alternative was:
+  - change llm.py: retry 429 and 5xx on a poll, cancel on any give-up, record each response id;
+  - change run_testgen.py's `ask --resume`: poll the recorded ids to their end before sending anything;
+  - re-freeze both, and add a guard test of `run_testgen.py ask` against `scripts/check_agent_spend.py`'s fake server.
+- **State:** no step 7 Terra request had been sent when this was written (2026-12-06).
+
+- **A poll error** (the case the review simulated):
+  - OpenAI creates a suite's background response.
+  - Then one poll gets an HTTP error (any status, such as 503 or 429), or 21 other poll errors come in a row (about
+    2 minutes or more offline).
+  - llm.py's wait_response then gives up, with no cancel. After an HTTP error the error text has no response id.
+    After 21 errors it has the id, in the error row's reason, which nothing reads back.
+  - run_testgen.py writes an error row at the request's worst case. Nothing collects or cancels the response. In the
+    simulation it ran to its end and was billed.
+  - step7_solve.py counts the row as a failed try, as PREREG does for "a failed request (API error or timeout)",
+    and a later ask sends the suite again. The first answer is lost.
+- **An ask that ends early** (a crash, a Docker Desktop restart, an OOM kill, a reboot):
+  - Requests in flight have no answer row, and are presumably billed (not measured).
+  - step7_solve.py books each suite that may have had a request in flight at its worst case, in
+    `<seed>/terra/charges.jsonl`. It does this after the ask once its container is gone, or before the next ask.
+    Each booked suite counts as a try.
+  - The booking is an upper bound: run_testgen.py sends its suites in order, at most TERRA_JOBS at a time (one at a
+    time after an error). So it can book, and count as tries, suites that were never sent. The bound assumes every
+    answer row run_testgen.py wrote survives: it flushes rows but does not fsync them.
+  - With no asks.jsonl record of the ask, it books the design's largest worst cases, and the Terra part stops (a
+    decision is needed).
+  - A resume asks the booked suites again. A suite whose 3 tries include such a request is not made final as no
+    answer: the Terra part stops, and a decision is needed.
+- **Other routes with the same effect** (reasoned from llm.py, not simulated): each gives an error row at the worst
+  case, and a later ask.
+  - The create request's reply is lost after OpenAI made the response (its 120 s timeout, or a dropped connection),
+    so no id is known at all.
+  - A finished response has no usage information.
+  - At the 40-minute deadline the cancel fails (its error is ignored), so the response runs on.
+- **Money:**
+  - Every such request is booked at its worst case, which is above what it bills: guard prices (2x list) and a full
+    max-output answer. So the guard's totals never fall below the real spend, and the Terra allocation ($14.19,
+    entry 9) and the $30 cap hold.
+  - No suite is sent more than 3 times, PREREG's cap on Terra requests.
+  - Each such event adds about one worst case ($0.26 to $0.27) to the spend.
+  - The allocation was sized at run3's longest suite (entry 9), not at the worst case. If step 7's suites average
+    run3's $0.095 (PREREG "Spend"), the margin is about $2.03, which is about 7 worst-case charges. Every other
+    failed request draws on the same margin.
+  - Past the margin, the guard refuses a request, or the projection check stops the Terra part before every suite is
+    asked. PREREG runs no arm in part, so that would need a decision.
+  - In the review's simulation (8 suites, one HTTP 503 on a poll), the fake server billed $0.7380 for 9 responses
+    and the guard booked $0.8966. Without the error it was 8 responses, $0.6560 billed and booked. The fake server
+    bills at the guard's prices.
+- **Measurement:**
+  - The kept answer is the later request's.
+  - Which suites are hit depends on when transient errors happen. Exposure grows with how long a response runs (it is
+    polled every 5 s), which depends on the design's prompt.
+  - An outage hits the design that is running then. Terra runs one design at a time, in an order that alternates
+    arms.
+  - After the run, re-sends can be counted from two places: the error rows in each answers.jsonl whose reason starts
+    with "model request failed: poll", and the rows of each design's charges.jsonl.
+- **Evidence:**
+  - The poll error was reproduced in simulation only, with fakes for OpenAI and docker. The other routes and the
+    crash path are reasoned from the code.
+  - That OpenAI bills a background response nobody collects rests on llm.py's own comment ("so it stops costing")
+    and on entry 5's treatment of created, uncollected requests. It was not measured.
+- **Unlike the certifier** (entry 5):
+  - certify.py records each response id as soon as it exists, and a resume polls those ids to their end instead of
+    sending again.
+  - It retries 429 and 5xx polls, and on any give-up it cancels the response (best effort).
+  - A request with no recorded id may be retried once.
+
 ## Open, not fixed here
 
 - `scripts/testgen.py` (shared, committed): a model-written test can get past `check_source` in three ways found so
@@ -547,3 +622,7 @@ The user's yes at GATE 2 (2026-12-05, "yes to all 4, go with your recommendation
   the letter case as typed and does not join firmlinked paths (/Users and /System/Volumes/Data/Users). The same
   out_dir typed two ways gets two sandbox folders, and a resume typed differently from a crashed run would not find
   that run's check containers to kill. Every hard_ab audit runs from a script with a fixed path.
+- PREREG's guard test ("the guard is first tested against `scripts/check_agent_spend.py`'s fake server with a tiny
+  budget", Spend) is met for certify.py (test_spend_guard.py) but not for step 7's Terra path, `run_testgen.py ask`
+  through llm.py's Budget and run_pool (found by the step 7 review). llm.py reads OPENAI_BASE_URL, so an offline test
+  against a fake server needs no change to a frozen file. Not written yet: offered to the user on 2026-12-06.

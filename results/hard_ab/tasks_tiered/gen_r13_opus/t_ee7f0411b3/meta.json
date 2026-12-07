@@ -1,0 +1,30 @@
+{
+  "task_id": "t_ee7f0411b3",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 257,
+    "before": "assign refresh_req = key_wr & is_refresh & run;",
+    "after": "assign refresh_req = key_wr & is_refresh;"
+  },
+  "tier": "hard",
+  "kill_runs": 0,
+  "runs": 200,
+  "candidate": "m0025",
+  "spec_quote": [
+    "If RUN = 0: no effect besides UNLK."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r13_opus_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

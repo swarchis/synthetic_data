@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The software clear of REQ is given priority over a violation on the same edge, so a timeout coinciding with an RCAUSE write of PWDATA[8] = 1 leaves REQ at 0. The spec's collision table requires REQ = 1 in that case.",
+ "spec_quote": [
+  "A timeout, and an RCAUSE write with PWDATA[8] = 1"
+ ],
+ "input_limits": [],
+ "effect": "If software writes 1 to REQ on the same edge that a timeout happens, rst_req_o drops to 0 and the timeout's reset request is lost, although TMO records the timeout."
+}

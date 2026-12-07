@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The edit drops the lock check for EWARN writes, so an EWARN write while UNLK = 0 is accepted instead of rejected. The spec says protected-register writes are rejected while UNLK = 0, change nothing, and set WRERR.",
+ "spec_quote": [
+  "A write to a protected register is **accepted** if, before its write edge, UNLK = 1 and, for PRESC, RELOAD, WINDOW and EWARN, that register's busy flag is 0.",
+  "A rejected write changes no field of any register except WRERR, which becomes 1 on its write edge."
+ ],
+ "input_limits": [],
+ "effect": "With the configuration locked (right after reset), writing EWARN changes its read-back value and sets EVU, and WRERR stays 0 instead of being set."
+}

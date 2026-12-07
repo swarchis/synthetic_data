@@ -1,0 +1,12 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives an accepted CAUSE write of 1 to EARLY priority over the early-refresh set, so when an early refresh executes on the same edge as that write, EARLY ends 0 instead of 1, contradicting the CAUSE same-edge collision rule.",
+ "spec_quote": [
+  "CAUSE.TO sets if the event is a timeout event; CAUSE.EARLY sets if it is an early refresh;",
+  "The bit is 1 after the edge."
+ ],
+ "input_limits": [
+  "PADDR, PWRITE and PWDATA hold the same values in both cycles."
+ ],
+ "effect": "If software writes 1 to CAUSE.EARLY on exactly the edge where an early refresh executes, CAUSE.EARLY reads back 0 afterwards and the early refresh is not recorded, whereas the spec requires the bit to read 1."
+}

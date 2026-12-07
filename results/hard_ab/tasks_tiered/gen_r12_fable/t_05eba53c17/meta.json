@@ -1,0 +1,28 @@
+{
+  "task_id": "t_05eba53c17",
+  "task_type": "bugfix",
+  "label": "off_by_one",
+  "seed": "gen_r12_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "off_by_one",
+    "line": 332,
+    "before": "wire        in_window  = (chk_value <= window_eff);",
+    "after": "wire        in_window  = (chk_value <= (window_eff - 1));"
+  },
+  "tier": "easy",
+  "kill_runs": 163,
+  "runs": 200,
+  "candidate": "m0042",
+  "spec_quote": [
+    "if the check value is greater than WINE, the request is an **early refresh**: a reset event (cause WINF).",
+    "STATUS.WOPEN is combinational: WOPEN = RUN AND (check value <= WINE), with the check value as defined above."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Written from scratch for this benchmark; no third-party code",
+  "license": "Original work; no third-party license applies",
+  "generator": "hard_ab step6_tasks.py"
+}

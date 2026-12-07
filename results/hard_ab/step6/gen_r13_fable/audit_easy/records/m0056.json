@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "RFCAP.CAP reads the live CNT instead of the value captured on the latest execution edge, so it reads 0xFFF after reset instead of 0.",
+ "spec_quote": [
+  "CNT from before the latest execution edge (see \"Refresh\")."
+ ],
+ "input_limits": [],
+ "effect": "Reading RFCAP right after reset returns 0xFFF in CAP instead of 0, and CAP follows the current CNT instead of holding the value from the latest refresh."
+}

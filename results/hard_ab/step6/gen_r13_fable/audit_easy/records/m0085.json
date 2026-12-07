@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The EWARN pending field takes only PWDATA[10:0], so bit 11 of the early-warning threshold is always written as 0.",
+ "spec_quote": [
+  "On the write edge the pending field takes the low bits of PWDATA (4 bits for DIV, 12 bits for RLD, WIN and EWT) and the busy flag sets."
+ ],
+ "input_limits": [],
+ "effect": "Writing 0x8A5 to EWARN reads back EWT = 0x0A5 and later EWT_ACT = 0x0A5, so thresholds of 0x800 and above cannot be programmed and the early warning fires at the wrong count."
+}

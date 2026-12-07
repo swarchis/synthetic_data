@@ -1,0 +1,27 @@
+{
+  "task_id": "t_85c597e03f",
+  "task_type": "bugfix",
+  "label": "off_by_one",
+  "seed": "gen_r13_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "off_by_one",
+    "line": 317,
+    "before": "wire at_limit = (psc >= limit);",
+    "after": "wire at_limit = (psc >= (limit + 1));"
+  },
+  "tier": "easy",
+  "kill_runs": 198,
+  "runs": 200,
+  "candidate": "m0019",
+  "spec_quote": [
+    "RUN = 1, FROZEN = 0 and PSC \u2265 ratio \u2212 1 | 0 | **tick edge**"
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Original design written from scratch for this benchmark; no third-party code",
+  "license": "Original work, no third-party code",
+  "generator": "hard_ab step6_tasks.py"
+}

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The early-warning compare uses EWTE - 1, so EWF sets one decrement later than specified (when the counter reaches EWT - 1, and never when EWT = 0).",
+ "spec_quote": [
+  "On a tick edge on which the counter decrements (case 3), if the new counter value CNT - 1 equals EWTE, INTFLAG.EWF sets on that edge."
+ ],
+ "input_limits": [],
+ "effect": "With RELOAD = 20 and EWARN = 10, INTFLAG.EWF is still 0 while COUNT reads 10; it sets only when COUNT reaches 9."
+}

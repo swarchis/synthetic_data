@@ -1,0 +1,727 @@
+{
+ "design": "designs_dec04/gen_r13_opus",
+ "bugs": "results/hard_ab/step6/gen_r13_opus",
+ "seq": 5,
+ "undef": true,
+ "round_timeout": 300,
+ "max_rounds": 25,
+ "prep": [
+  "hierarchy -check -top {top}",
+  "proc",
+  "flatten",
+  "memory -nomap",
+  "memory_map",
+  "async2sync",
+  "opt_clean"
+ ],
+ "image": "rtl-env-eda",
+ "minutes": 0.8,
+ "results": [
+  {
+   "idx": 55,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 718,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 718,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 3.7
+  },
+  {
+   "idx": 15,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: IRQ, PRDATA, rst_req_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 714,
+     "unproven": 4,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_sh_ewarn.xfer",
+      "u_sh_presc.xfer",
+      "u_sh_reload.xfer",
+      "u_sh_window.xfer"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 585,
+     "unproven": 129,
+     "blacklisted": 4,
+     "new_unproven": [
+      "ewv_act",
+      "pdiv_act",
+      "rld_act",
+      "u_counter.ewv_act",
+      "u_counter.rld_act",
+      "u_counter.win_act",
+      "u_presc.pdiv",
+      "u_regs.win_act",
+      "u_sh_ewarn.act",
+      "u_sh_presc.act",
+      "u_sh_reload.act",
+      "u_sh_window.act",
+      "win_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 536,
+     "unproven": 49,
+     "blacklisted": 17,
+     "new_unproven": [
+      "cnt",
+      "ew_ev",
+      "u_counter.above_win",
+      "u_counter.cnt",
+      "u_counter.ew_ev",
+      "u_irq.set_ew",
+      "u_irq.set_vec",
+      "u_presc.last_cnt",
+      "u_regs.cnt",
+      "u_regs.wopen"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 484,
+     "unproven": 49,
+     "blacklisted": 27,
+     "new_unproven": [
+      "PRDATA",
+      "iflag",
+      "tick",
+      "u_counter.cnt_dec",
+      "u_counter.res_now",
+      "u_counter.rf_acc",
+      "u_counter.tick",
+      "u_counter.viol_early",
+      "u_counter.zero",
+      "u_irq.iflag",
+      "u_presc.tick",
+      "u_regs.iflag",
+      "u_regs.prdata",
+      "u_viol.viol_early",
+      "viol_early"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 407,
+     "unproven": 60,
+     "blacklisted": 41,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "cap_val",
+      "irq",
+      "u_counter.cap_val",
+      "u_counter.viol_tmo",
+      "u_irq.irq",
+      "u_regs.cap_val",
+      "u_sh_ewarn.xfer_ok",
+      "u_sh_presc.xfer_ok",
+      "u_sh_reload.xfer_ok",
+      "u_sh_window.xfer_ok",
+      "u_viol.viol",
+      "u_viol.viol_tmo",
+      "viol_tmo",
+      "xfer_ok"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 366,
+     "unproven": 54,
+     "blacklisted": 55,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "c_early",
+      "c_mult",
+      "c_tmo",
+      "cap_res",
+      "evu",
+      "pvu",
+      "req",
+      "rfp",
+      "rst_req_o",
+      "rvu",
+      "u_counter.cap_res",
+      "u_counter.rfp",
+      "u_presc.div_cnt",
+      "u_regs.c_early",
+      "u_regs.c_mult",
+      "u_regs.c_tmo",
+      "u_regs.cap_res",
+      "u_regs.evu"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 349,
+     "unproven": 31,
+     "blacklisted": 86,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "ewv_acc",
+      "presc_acc",
+      "rf_dbl",
+      "rld_acc",
+      "rst_req_o",
+      "u_counter.rf_dbl",
+      "u_irq.set_dr",
+      "u_regs.ewv_acc",
+      "u_regs.presc_acc",
+      "u_regs.rld_acc",
+      "u_regs.win_acc",
+      "u_sh_ewarn.wr_acc",
+      "u_sh_presc.wr_acc",
+      "u_sh_reload.wr_acc",
+      "u_sh_window.wr_acc",
+      "win_acc"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 343,
+     "unproven": 22,
+     "blacklisted": 101,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "prot_rej",
+      "rst_req_o",
+      "u_counter.viol_dbl",
+      "u_irq.set_wr",
+      "u_regs.prot_rej",
+      "u_viol.viol_dbl",
+      "viol_dbl"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 223,
+     "unproven": 136,
+     "blacklisted": 107,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "c_dbl",
+      "ewv_hold",
+      "pdiv_hold",
+      "rld_hold",
+      "rst_req_o",
+      "u_regs.c_dbl",
+      "u_regs.ewv_hold",
+      "u_regs.pdiv_hold",
+      "u_regs.rld_hold",
+      "u_regs.win_hold",
+      "u_sh_ewarn.hold",
+      "u_sh_presc.hold",
+      "u_sh_reload.hold",
+      "u_sh_window.hold",
+      "u_viol.c_dbl",
+      "win_hold"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 223,
+     "unproven": 16,
+     "blacklisted": 122,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "rst_req_o"
+     ]
+    }
+   ],
+   "seconds": 26.6
+  },
+  {
+   "idx": 2,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: PRDATA",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 717,
+     "unproven": 1,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_frz_sync.stage1"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 713,
+     "unproven": 4,
+     "blacklisted": 1,
+     "new_unproven": [
+      "frzin",
+      "u_frz_sync.q",
+      "u_frz_sync.stage2",
+      "u_regs.frzin"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 711,
+     "unproven": 2,
+     "blacklisted": 5,
+     "new_unproven": [
+      "PRDATA",
+      "u_regs.prdata"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 680,
+     "unproven": 1,
+     "blacklisted": 6,
+     "new_unproven": [
+      "PRDATA"
+     ]
+    }
+   ],
+   "seconds": 6.2
+  },
+  {
+   "idx": 85,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 718,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 718,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 3.7
+  },
+  {
+   "idx": 38,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: PRDATA, rst_req_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 715,
+     "unproven": 3,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_counter.viol_early",
+      "u_viol.viol_early",
+      "viol_early"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 711,
+     "unproven": 4,
+     "blacklisted": 3,
+     "new_unproven": [
+      "c_early",
+      "u_regs.c_early",
+      "u_viol.c_early",
+      "u_viol.viol"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 702,
+     "unproven": 9,
+     "blacklisted": 7,
+     "new_unproven": [
+      "PRDATA",
+      "c_mult",
+      "req",
+      "rst_req_o",
+      "u_regs.c_mult",
+      "u_regs.prdata",
+      "u_regs.req",
+      "u_viol.c_mult",
+      "u_viol.req"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 670,
+     "unproven": 3,
+     "blacklisted": 14,
+     "new_unproven": [
+      "PRDATA",
+      "rst_req_o"
+     ]
+    }
+   ],
+   "seconds": 7.0
+  },
+  {
+   "idx": 17,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 718,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 718,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 3.6
+  },
+  {
+   "idx": 25,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: IRQ, PRDATA, rst_req_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 715,
+     "unproven": 3,
+     "blacklisted": 0,
+     "new_unproven": [
+      "refresh_req",
+      "u_counter.refresh_req",
+      "u_keyif.refresh_req"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 707,
+     "unproven": 8,
+     "blacklisted": 3,
+     "new_unproven": [
+      "rf_dbl",
+      "u_counter.rf_acc",
+      "u_counter.rf_dbl",
+      "u_counter.viol_early",
+      "u_irq.set_dr",
+      "u_irq.set_vec",
+      "u_viol.viol_early",
+      "viol_early"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 652,
+     "unproven": 52,
+     "blacklisted": 11,
+     "new_unproven": [
+      "cap_res",
+      "cap_val",
+      "iflag",
+      "rfp",
+      "u_counter.cap_res",
+      "u_counter.cap_val",
+      "u_counter.rfp",
+      "u_counter.viol_dbl",
+      "u_irq.iflag",
+      "u_regs.cap_res",
+      "u_regs.cap_val",
+      "u_regs.iflag",
+      "u_regs.rfp",
+      "u_viol.viol",
+      "u_viol.viol_dbl",
+      "viol_dbl"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 597,
+     "unproven": 46,
+     "blacklisted": 27,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "c_dbl",
+      "c_early",
+      "c_mult",
+      "irq",
+      "req",
+      "rst_req_o",
+      "u_counter.res_now",
+      "u_irq.irq",
+      "u_regs.c_dbl",
+      "u_regs.c_early",
+      "u_regs.c_mult",
+      "u_regs.prdata",
+      "u_regs.req",
+      "u_viol.c_dbl",
+      "u_viol.c_early",
+      "u_viol.c_mult",
+      "u_viol.req"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 537,
+     "unproven": 58,
+     "blacklisted": 43,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "cnt",
+      "ew_ev",
+      "rst_req_o",
+      "u_counter.cnt",
+      "u_counter.ew_ev",
+      "u_counter.viol_tmo",
+      "u_irq.set_ew",
+      "u_regs.cnt",
+      "u_viol.viol_tmo",
+      "viol_tmo"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 519,
+     "unproven": 34,
+     "blacklisted": 52,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "c_tmo",
+      "rst_req_o",
+      "u_counter.above_win",
+      "u_counter.cnt_dec",
+      "u_counter.zero",
+      "u_regs.c_tmo",
+      "u_regs.wopen",
+      "u_viol.c_tmo"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 519,
+     "unproven": 16,
+     "blacklisted": 59,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "rst_req_o"
+     ]
+    }
+   ],
+   "seconds": 18.3
+  },
+  {
+   "idx": 56,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 718,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 718,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 3.4
+  },
+  {
+   "idx": 41,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 717,
+     "unproven": 1,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_counter.rf_acc"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 717,
+     "unproven": 0,
+     "blacklisted": 1,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 717,
+     "unproven": 1,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_counter.rf_acc"
+     ]
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 717,
+     "unproven": 0,
+     "blacklisted": 1,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 8.9
+  },
+  {
+   "idx": 84,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 718,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 718,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 3.7
+  },
+  {
+   "idx": 54,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: PRDATA",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 717,
+     "unproven": 1,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_counter.res_now"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 713,
+     "unproven": 3,
+     "blacklisted": 1,
+     "new_unproven": [
+      "cap_res",
+      "u_counter.cap_res",
+      "u_regs.cap_res"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 706,
+     "unproven": 4,
+     "blacklisted": 4,
+     "new_unproven": [
+      "PRDATA",
+      "u_regs.prdata"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 676,
+     "unproven": 2,
+     "blacklisted": 5,
+     "new_unproven": [
+      "PRDATA"
+     ]
+    }
+   ],
+   "seconds": 5.3
+  }
+ ]
+}

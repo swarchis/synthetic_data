@@ -4,6 +4,18 @@ Written by Claude during the run; updated as steps finish. **Resumed at 11:40 PS
 then the rest of the paid runs under the $30 cap"). GATE 2 approved at 11:45 ("yes to all 4, go with your
 recommendations"): DEVIATIONS entry 8 and the decisions in entry 9.** Next: step 6 (bug sets), then step 7.
 
+**Step 6 started at 12:40 PST.** FROZEN.md section "Step 6: before the first hard_ab bug set is built" (12:40, 102
+files) holds the certifier decision, the kill-rate, queue, screen and audit settings, and the 16 current sets
+(`results/hard_ab/step6/current/`, 40 bugs each). `experiments/hard_ab/step6_killrates.py` runs the frozen
+tier_bugs.py kill rates, queue and screen for all 16 designs, 4 at a time (log: `results/hard_ab/step6/chain.log`;
+status: `python3 experiments/hard_ab/step6_killrates.py --status`). 3,364 candidates in all, 420 of them
+blocking_assign (measured, then dropped at the queue as entry 3 says). First design done at 12:57: gen_r13_fable (B)
+66 easy, 5 medium, 5 hard. Its screen hit a Yosys error on every candidate: equiv_make crashes on its signal
+`req_gate` (the name equiv_make gives `req`'s gate copy); PREREG item 7 sends such candidates to the audit, and no
+other design has a `_gate` or `_gold` name. Not started: the audit and certificates (`step6_select.py`, in review
+before its freeze), the current-set kill rates (`step6_current_killrates.py`) and the tiered task folders
+(`step6_tasks.py`).
+
 **Status as of 11:30 PST: GATE 1 is done, and the
 experiment stops here on your word ("stop progressing on more designs just finish what we have done").** You answered
 items 1 to 5 (next section). The tooling freeze ran at 11:07 and the paid certifier dry run from 11:08 to 11:29:

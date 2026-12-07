@@ -1,0 +1,31 @@
+{
+  "task_id": "t_2c34d6cf80",
+  "task_type": "bugfix",
+  "label": "reset_wrong",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "reset_wrong",
+    "line": 100,
+    "before": "active <= RST;",
+    "after": "active <= (RST) ^ 1;"
+  },
+  "tier": "hard",
+  "kill_runs": 0,
+  "runs": 200,
+  "candidate": "m0008",
+  "spec_quote": [
+    "| 0x008 | PR | 8 | RW, protected, double-buffered | 0xFF | Prescaler: one tick every PR + 1 counting cycles. |",
+    "| 0x00C | RLR | 12 | RW, protected, double-buffered | 0xFFF | Reload value of the counter. |"
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r12_opus_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

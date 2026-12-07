@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The START decode no longer requires a write to KEY, so any cycle whose PWDATA[15:0] is 0xC3C3 (e.g. a write to IER) starts the watchdog. The spec only starts the watchdog on a START write to KEY.",
+ "spec_quote": [
+  "After reset the watchdog is stopped (RUN = 0) and CNT is 0xFFF.",
+  "A START write in a cycle with RUN = 0 makes, at its write edge, RUN = 1, CNT = the active RLR value, and the prescaler count 0."
+ ],
+ "input_limits": [],
+ "effect": "Writing the value 0xC3C3 to a register other than KEY (here IER) starts the watchdog: SR.RUN reads 1 and the counter begins counting, although no START key was written."
+}

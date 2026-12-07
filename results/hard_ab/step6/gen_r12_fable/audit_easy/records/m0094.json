@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "CTRL.TWOSTG resets to 1 instead of 0, so CTRL reads 0xC after reset rather than the specified reset value 0x4.",
+ "spec_quote": [
+  "| 0x004 | CTRL | 4 | RW, protected | 0x00000004 | Control. |"
+ ],
+ "input_limits": [],
+ "effect": "Reading CTRL after reset returns 0x0000000C instead of 0x00000004: two-stage mode is on from reset."
+}

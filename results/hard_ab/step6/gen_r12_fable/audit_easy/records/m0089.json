@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "Only PWDATA[3:0] reaches the RSTSTAT clear logic, so PWDATA[4] is lost and REQ can never be cleared by software. The spec says a RSTSTAT write with PWDATA[4] = 1 while HOLD = 0 clears REQ.",
+ "spec_quote": [
+  "REQ clears if PWDATA[4] = 1 and HOLD = 0;"
+ ],
+ "input_limits": [],
+ "effect": "Once the reset request has been raised, rst_req_o and RSTSTAT.REQ stay 1 forever (until PRESETn), even after software writes 1 to RSTSTAT bit 4 with the lock open and HOLD = 0."
+}

@@ -1,0 +1,54 @@
+
+# 2026-12-05T13:44:43-08:00 $ /usr/local/bin/python3 experiments/hard_ab/audit.py designs_dec04/gen_r13_opus results/hard_ab/step6/gen_r13_opus results/hard_ab/step6/gen_r13_opus/audit_easy --tier easy
+[2026-12-05 13:44:44] audit easy: 146 in queue, 0 screened out, 146 to audit in order; quota 13; batch 4, 2 parallel, claude-opus-5-5 effort high
+[2026-12-05 13:44:44] call 1: candidates [76, 158, 32, 150]
+[2026-12-05 13:44:45] call 2: candidates [60, 82, 147, 162]
+[2026-12-05 13:45:58] call 001_76_158_32_150: ok in 1.22 min, 8747 out tokens, 11 turns, records ['m0032', 'm0076', 'm0150', 'm0158']
+[2026-12-05 13:45:58]   m0076: record received
+[2026-12-05 13:45:58]   m0158: record received
+[2026-12-05 13:45:58]   m0032: record received
+[2026-12-05 13:45:58]   m0150: record received
+[2026-12-05 13:46:02]   m0076: keep, KEPT
+[2026-12-05 13:46:02]   m0158: keep, KEPT
+[2026-12-05 13:46:02]   m0032: keep, KEPT
+[2026-12-05 13:46:02]   m0150: keep, KEPT
+[2026-12-05 13:46:02] call 3: candidates [63, 3, 12, 83]
+[2026-12-05 13:46:48] call 002_60_82_147_162: ok in 2.04 min, 14344 out tokens, 11 turns, records ['m0060', 'm0082', 'm0147', 'm0162']
+[2026-12-05 13:46:48]   m0060: record received
+[2026-12-05 13:46:48]   m0082: record received
+[2026-12-05 13:46:48]   m0147: record received
+[2026-12-05 13:46:48]   m0162: record received
+[2026-12-05 13:46:53]   m0060: keep, KEPT
+[2026-12-05 13:46:53]   m0082: keep, KEPT
+[2026-12-05 13:46:53]   m0147: keep, KEPT
+[2026-12-05 13:46:53]   m0162: keep, KEPT
+[2026-12-05 13:46:53] call 4: candidates [129, 156, 0, 19]
+[2026-12-05 13:47:47] call 003_63_3_12_83: ok in 1.74 min, 12843 out tokens, 13 turns, records ['m0003', 'm0012', 'm0063', 'm0083']
+[2026-12-05 13:47:47]   m0063: record received
+[2026-12-05 13:47:47]   m0003: record received
+[2026-12-05 13:47:47]   m0012: record received
+[2026-12-05 13:47:47]   m0083: record received
+[2026-12-05 13:47:51]   m0063: keep, KEPT
+[2026-12-05 13:47:51]   m0003: keep, KEPT
+[2026-12-05 13:47:51]   m0012: keep, KEPT
+[2026-12-05 13:47:51]   m0083: keep, KEPT
+[2026-12-05 13:47:52] call 5: candidates [149, 10, 52, 157]
+[2026-12-05 13:48:18] call 004_129_156_0_19: ok in 1.39 min, 10488 out tokens, 11 turns, records ['m0000', 'm0019', 'm0129', 'm0156']
+[2026-12-05 13:48:18]   m0129: record received
+[2026-12-05 13:48:18]   m0156: record received
+[2026-12-05 13:48:18]   m0000: record received
+[2026-12-05 13:48:18]   m0019: record received
+[2026-12-05 13:48:23]   m0129: keep, KEPT
+[2026-12-05 13:48:23]   m0156: keep, KEPT
+[2026-12-05 13:48:23]   m0000: keep, KEPT
+[2026-12-05 13:48:23]   m0019: keep, KEPT
+[2026-12-05 13:49:27] call 005_149_10_52_157: ok in 1.59 min, 11970 out tokens, 13 turns, records ['m0010', 'm0052', 'm0149', 'm0157']
+[2026-12-05 13:49:27]   m0149: record received
+[2026-12-05 13:49:27]   m0010: record received
+[2026-12-05 13:49:27]   m0052: record received
+[2026-12-05 13:49:27]   m0157: record received
+[2026-12-05 13:49:32]   m0149: keep, KEPT
+[2026-12-05 13:49:32]   m0010: keep, KEPT
+[2026-12-05 13:49:32]   m0052: keep, KEPT
+[2026-12-05 13:49:32]   m0157: keep, KEPT
+[2026-12-05 13:49:32] done: 20 done (20 valid audits), 126 pending, 20 kept [76, 158, 32, 150, 60, 82, 147, 162, 63, 3, 12, 83, 129, 156, 0, 19, 149, 10, 52, 157]; 5 calls, 8.0 plan minutes (0.4 per valid audit)

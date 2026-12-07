@@ -1,0 +1,27 @@
+{
+  "task_id": "t_67100e6207",
+  "task_type": "bugfix",
+  "label": "off_by_one",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "off_by_one",
+    "line": 379,
+    "before": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == ewv_act);",
+    "after": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == (ewv_act + 1));"
+  },
+  "tier": "easy",
+  "kill_runs": 148,
+  "runs": 200,
+  "candidate": "m0060",
+  "spec_quote": [
+    "If the new COUNT equals the active EWV, this is the **early-warning event**: EWIF becomes 1."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

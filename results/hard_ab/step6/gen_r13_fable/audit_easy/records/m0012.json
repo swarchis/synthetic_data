@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The reset value of every active configuration field has bit 0 flipped (DIV_ACT 5, RLD_ACT 0xFFE, WIN_ACT 0xFFE, EWT_ACT 1), contradicting the reset values in the register table.",
+ "spec_quote": [
+  "While PRESETn = 0, every field holds its reset value from the register table, the synchronized freeze level is 0, IRQ = 0, `rst_req_o` = 0, PREADY = 1, and PRDATA follows its rule with the reset values."
+ ],
+ "input_limits": [],
+ "effect": "Right after reset, PRESC reads DIV_ACT = 5 instead of 4, and RELOAD, WINDOW and EWARN read active values 0xFFE, 0xFFE and 1 instead of 0xFFF, 0xFFF and 0."
+}

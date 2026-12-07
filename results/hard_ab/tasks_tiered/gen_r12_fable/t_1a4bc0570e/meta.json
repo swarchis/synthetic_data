@@ -1,0 +1,27 @@
+{
+  "task_id": "t_1a4bc0570e",
+  "task_type": "bugfix",
+  "label": "off_by_one",
+  "seed": "gen_r12_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "off_by_one",
+    "line": 348,
+    "before": "assign ewarn_ev   = do_dec & (count_dec == ewarn_eff);",
+    "after": "assign ewarn_ev   = do_dec & (count_dec == (ewarn_eff - 1));"
+  },
+  "tier": "easy",
+  "kill_runs": 158,
+  "runs": 200,
+  "candidate": "m0044",
+  "spec_quote": [
+    "On a tick edge on which the counter decrements (case 3), if the new counter value CNT - 1 equals EWTE, INTFLAG.EWF sets on that edge."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Written from scratch for this benchmark; no third-party code",
+  "license": "Original work; no third-party license applies",
+  "generator": "hard_ab step6_tasks.py"
+}

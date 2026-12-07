@@ -1,0 +1,30 @@
+{
+  "task_id": "t_22c65e42be",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r13_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 610,
+    "before": "end else if (evcnt_rd_i) begin",
+    "after": "end else if (rf_ok_i & (nref != 8'hFF)) begin"
+  },
+  "tier": "medium",
+  "kill_runs": 2,
+  "runs": 200,
+  "candidate": "m0054",
+  "spec_quote": [
+    "The field's increment and a read edge at EVCNT | The read transfer returns the value from before the edge; the field is 1 after the edge."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Original design written from scratch for this benchmark; no third-party code",
+  "license": "Original work, no third-party code",
+  "generator": "hard_ab step6_tasks.py"
+}

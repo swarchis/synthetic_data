@@ -1,0 +1,464 @@
+{
+ "seed": "gen_r13_opus",
+ "design": "designs_dec04/gen_r13_opus",
+ "bugs": "results/hard_ab/step6/gen_r13_opus",
+ "quota": {
+  "easy": 13,
+  "medium": 13,
+  "hard": 14
+ },
+ "counts": {
+  "easy": 13,
+  "medium": 1,
+  "hard": 4
+ },
+ "unaudited": {
+  "easy": 126,
+  "medium": 0,
+  "hard": 0
+ },
+ "selected": {
+  "easy": [
+   {
+    "idx": 76,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 502,
+    "before": "end else if (clr_wr & clr_data[2]) begin",
+    "after": "end else if (clr_data[2]) begin",
+    "kill_runs": 58,
+    "runs": 200,
+    "source_sha256": "fb578c95d1551ec826b53fa593ad82f2f26d8c878f22b6d23a7a739271ac6e37",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The DBL cause bit is cleared whenever PWDATA[2] is 1 on any edge, not only on the write edge of an RCAUSE write, so a write to another register (e.g. IEN) with bit 2 set wipes the recorded double-refresh cause.",
+     "spec_quote": [
+      "TMO, EARLY, DBL and MULT stay 1 until the write edge of an RCAUSE write with a 1 in their bit position, on which they become 0."
+     ],
+     "input_limits": [],
+     "effect": "After a double-refresh violation with DBLV = 1, writing 0x4 to IEN makes RCAUSE.DBL read 0 although no RCAUSE write happened."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0076_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 158,
+    "tier": "easy",
+    "op": "width_trunc",
+    "line": 975,
+    "before": ".wdata   (PWDATA[2:0]),",
+    "after": ".wdata   (PWDATA[1:0]),",
+    "kill_runs": 172,
+    "runs": 200,
+    "source_sha256": "6751912dc9016828b0de4128ff1ca97b20c098a881924da314316c12f1dd7d14",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "Only PWDATA[1:0] reach the PDIV holding value, so bit 2 of every PRESC write is lost; writing 5 reads back 1.",
+     "spec_quote": [
+      "On the write edge W of an accepted write, the holding value takes the written bits and the busy flag becomes 1."
+     ],
+     "input_limits": [],
+     "effect": "After unlocking and writing 5 to PRESC, a read of PRESC returns 1; PDIV codes 4 to 7 cannot be programmed."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0158_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 32,
+    "tier": "easy",
+    "op": "stage_swap",
+    "line": 258,
+    "before": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh | is_relock);",
+    "after": "assign bad_key     = key_wr & ~(is_start | unlk | is_refresh | is_relock);",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "5640fffc0569fcb989404e5486a694a51d0291799cc97282e519bf5d5e459e10",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The bad-key test uses the current UNLK state instead of the UNLOCK key match, so writing UNLOCK while locked sets KEYERR (and a bad key while unlocked does not).",
+     "spec_quote": [
+      "A value that is none of the four keys sets KEYERR, recording a suspected runaway write."
+     ],
+     "input_limits": [],
+     "effect": "Writing the UNLOCK key 0x51C7 to KEY right after reset sets IFLAG.KEYERR to 1, though UNLOCK is a valid key."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0032_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 150,
+    "tier": "easy",
+    "op": "reset_wrong",
+    "line": 741,
+    "before": "frzen <= 1'b0;",
+    "after": "frzen <= (1'b0) ^ 1;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "8bb1b433bc1a135c32541e343a68abd4ac761de9fadcfab4db1bc41097f91de4",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "FRZEN resets to 1 instead of 0, so CTRL reads 0x1 after reset.",
+     "spec_quote": [
+      "While PRESETn = 0, every register holds its reset value from the register table, `rst_req_o` = 0, IRQ = 0, PREADY = 1, and PRDATA shows the reset value of the register that PADDR selects."
+     ],
+     "input_limits": [],
+     "effect": "Reading CTRL after reset returns 0x1 (FRZEN set) instead of 0, so the counter halts on `freeze_i` without software enabling it."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0150_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 60,
+    "tier": "easy",
+    "op": "off_by_one",
+    "line": 379,
+    "before": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == ewv_act);",
+    "after": "assign ew_ev    = tick & ~rfp & ~zero & (cnt_dec == (ewv_act + 1));",
+    "kill_runs": 148,
+    "runs": 200,
+    "source_sha256": "b0d050e033093dd88f401e8474274ae5572a2af6dacfa8391fa37d2508b05886",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The early-warning event fires when the decremented count equals EWV+1 instead of EWV, so EWIF is set one tick early (and never for EWV = 0xFFF). The spec says the event happens when the new COUNT equals the active EWV.",
+     "spec_quote": [
+      "If the new COUNT equals the active EWV, this is the **early-warning event**: EWIF becomes 1."
+     ],
+     "input_limits": [],
+     "effect": "EWIF becomes 1 when COUNT steps down to one above the programmed EWV, one tick earlier than specified, so the early-warning interrupt arrives too soon."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0060_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 82,
+    "tier": "easy",
+    "op": "priority_swap",
+    "line": 467,
+    "before": "end else if (viol) begin",
+    "after": "end else if (clr_wr & clr_data[8]) begin",
+    "kill_runs": 45,
+    "runs": 200,
+    "source_sha256": "7bec8a0a4a0f536c68cdc5f787ed39bc6b769ff728d9446c36c289924b89471d",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The software clear of REQ is given priority over a violation on the same edge, so a timeout coinciding with an RCAUSE write of PWDATA[8] = 1 leaves REQ at 0. The spec's collision table requires REQ = 1 in that case.",
+     "spec_quote": [
+      "A timeout, and an RCAUSE write with PWDATA[8] = 1"
+     ],
+     "input_limits": [],
+     "effect": "If software writes 1 to REQ on the same edge that a timeout happens, rst_req_o drops to 0 and the timeout's reset request is lost, although TMO records the timeout."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0082_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 147,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 752,
+    "before": "assign wopen = run & (cnt <= win_act);",
+    "after": "assign wopen = run;",
+    "kill_runs": 160,
+    "runs": 200,
+    "source_sha256": "b1dfb19f476af2eaf93f4e6f8da917b511e99712206cae7a1476d9472ad903c8",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "WOPEN is driven by RUN alone, ignoring the comparison of COUNT with the active WIN. The spec says WOPEN is 1 only while RUN = 1 and COUNT is less than or equal to the active WIN.",
+     "spec_quote": [
+      "Window open: 1 in every cycle in which RUN = 1 and COUNT is less than or equal to the active WIN; 0 in every other cycle."
+     ],
+     "input_limits": [],
+     "effect": "STATUS.WOPEN reads 1 whenever the watchdog is running, even while COUNT is above WIN and a refresh would be an early-refresh violation."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0147_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 162,
+    "tier": "easy",
+    "op": "width_trunc",
+    "line": 1049,
+    "before": ".clr_data   (PWDATA[8:0]),",
+    "after": ".clr_data   (PWDATA[7:0]),",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "eb55a234610acee2a01e9a89f99429c0c10034b53707350611c198e1af91d706",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "Only PWDATA[7:0] reaches the RCAUSE clear logic, so bit 8 is always 0 and REQ can never be cleared by software. The spec says an RCAUSE write with PWDATA[8] = 1 clears REQ.",
+     "spec_quote": [
+      "REQ stays 1 until the write edge of an RCAUSE write with PWDATA[8] = 1, on which it becomes 0."
+     ],
+     "input_limits": [],
+     "effect": "Once a violation raises rst_req_o, writing 1 to RCAUSE.REQ has no effect: rst_req_o and REQ stay 1 until PRESETn."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0162_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 63,
+    "tier": "easy",
+    "op": "stage_swap",
+    "line": 355,
+    "before": "assign above_win = (cnt > win_act);",
+    "after": "assign above_win = (cap_val > win_act);",
+    "kill_runs": 105,
+    "runs": 200,
+    "source_sha256": "2777779fe9dc7536de2382cbfac0ef8450f1578c2ddfe3ad55333821e7e76577",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The early-refresh test compares the previously captured CVAL with WIN instead of the current COUNT, so a first refresh made while COUNT is far above WIN is accepted rather than judged early.",
+     "spec_quote": [
+      "COUNT is greater than the active WIN: the request is an **early refresh**, a violation with cause EARLY."
+     ],
+     "input_limits": [],
+     "effect": "A refresh issued right after START, with COUNT well above WIN, does not raise rst_req_o or set EARLY; it is recorded as accepted and sets RFP."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0063_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 3,
+    "tier": "easy",
+    "op": "reset_wrong",
+    "line": 67,
+    "before": "stage2 <= 1'b0;",
+    "after": "stage2 <= (1'b0) ^ 1;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "d465ed3d22827aafe6fb38be1a204d166d14ddd6fa7ddf1f91cc2adaee81333b",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The second freeze synchronizer stage resets to 1 instead of 0, so FRZIN reads 1 during reset and until the 2nd edge after reset. The spec requires both stages, and thus FRZIN, to be 0 in reset.",
+     "spec_quote": [
+      "`freeze_i` passes through a synchronizer of 2 stages, both reset to 0.",
+      "While PRESETn = 0, every register holds its reset value from the register table, `rst_req_o` = 0, IRQ = 0, PREADY = 1, and PRDATA shows the reset value of the register that PADDR selects."
+     ],
+     "input_limits": [],
+     "effect": "Reading STATUS while PRESETn is low, or in the first cycle after reset release, returns FRZIN = 1 although freeze_i is 0."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0003_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 12,
+    "tier": "easy",
+    "op": "off_by_one",
+    "line": 128,
+    "before": "assign tick     = counting & (div_cnt == last_cnt);",
+    "after": "assign tick     = counting & (div_cnt == (last_cnt + 1));",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "0a77107c166556a3d46448f84014e30bab00e69c3ab1545a904ad32a5a9e2f6f",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The tick condition compares the division count with D instead of D - 1, so with divisor 128 no tick edge ever happens (smaller divisors tick every D+1 edges). After START with reset settings COUNT never steps down.",
+     "spec_quote": [
+      "On a counting edge, if the division count equals D \u2212 1, where D is the divisor that the active PDIV selects in the table below, that edge is a **tick edge** and the division count becomes 0; otherwise the division count increases by 1."
+     ],
+     "input_limits": [],
+     "effect": "After START with the reset divisor 128, COUNT stays at 0xFFF instead of decreasing by 1 every 128 clock cycles, so the watchdog never times out."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0012_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 83,
+    "tier": "easy",
+    "op": "priority_swap",
+    "line": 480,
+    "before": "end else if (viol_tmo) begin",
+    "after": "end else if (clr_wr & clr_data[0]) begin",
+    "kill_runs": 26,
+    "runs": 200,
+    "source_sha256": "c9ea46b5d22ed0fca70fe114862643355dbf575f2fab5864f89c7411be80ac8a",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The software clear of TMO now takes priority over a timeout on the same edge, so TMO reads 0 after such an edge; the spec's collision table says TMO = 1.",
+     "spec_quote": [
+      "the violation's cause bit (TMO, EARLY or DBL) becomes 1;",
+      "A timeout, and an RCAUSE write with PWDATA[0] = 1"
+     ],
+     "input_limits": [],
+     "effect": "When an RCAUSE write clearing TMO lands on the same edge as a timeout, TMO reads 0 afterwards although a timeout just occurred on that edge."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0083_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 129,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 728,
+    "before": "assign ewv_acc   = ewv_wr   & unlk & ~evu;",
+    "after": "assign ewv_acc   = ewv_wr & ~evu;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "e757d1901b5a25cbd6494089134786dabc23d2758eec54bac187b4109c9cc76f",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit drops the lock check for EWARN writes, so an EWARN write while UNLK = 0 is accepted instead of rejected. The spec says protected-register writes are rejected while UNLK = 0, change nothing, and set WRERR.",
+     "spec_quote": [
+      "A write to a protected register is **accepted** if, before its write edge, UNLK = 1 and, for PRESC, RELOAD, WINDOW and EWARN, that register's busy flag is 0.",
+      "A rejected write changes no field of any register except WRERR, which becomes 1 on its write edge."
+     ],
+     "input_limits": [],
+     "effect": "With the configuration locked (right after reset), writing EWARN changes its read-back value and sets EVU, and WRERR stays 0 instead of being set."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_easy/records/m0129_witness.py",
+    "certificate": null
+   }
+  ],
+  "medium": [
+   {
+    "idx": 86,
+    "tier": "medium",
+    "op": "priority_swap",
+    "line": 513,
+    "before": "end else if (viol & req) begin",
+    "after": "end else if (clr_wr & clr_data[3]) begin",
+    "kill_runs": 20,
+    "runs": 200,
+    "source_sha256": "c9acf36641d397e57edf7b7a32d1db90207caa3d7dd197eda9b2a9f63b6aafe8",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_medium",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit gives the RCAUSE MULT clear priority over the MULT set, so a timeout while REQ = 1 on the same edge as an RCAUSE write with PWDATA[3] = 1 leaves MULT = 0, whereas the spec's collision table requires MULT = 1.",
+     "spec_quote": [
+      "| MULT | A timeout while REQ = 1, and an RCAUSE write with PWDATA[3] = 1 | MULT = 1 |",
+      "MULT becomes 1 if REQ = 1 before that edge."
+     ],
+     "input_limits": [],
+     "effect": "When a second watchdog timeout happens (while the reset request is still raised) on exactly the same clock edge as a software write of 1 to RCAUSE bit 3, RCAUSE.MULT reads 0 afterwards instead of 1, so the multiple-violation record is lost."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_medium/records/m0086_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_opus_r1",
+     "attempt": 1
+    }
+   }
+  ],
+  "hard": [
+   {
+    "idx": 2,
+    "tier": "hard",
+    "op": "reset_wrong",
+    "line": 66,
+    "before": "stage1 <= 1'b0;",
+    "after": "stage1 <= (1'b0) ^ 1;",
+    "kill_runs": 0,
+    "runs": 200,
+    "source_sha256": "0b8feb64d5b3f04cae4f4a40958f974ab3753ede0215a91f08274b35e88dd478",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_hard",
+    "record": {
+     "verdict": "keep",
+     "reason": "The first synchronizer stage resets to 1 instead of 0, so FRZIN reads 1 right after the first edge after reset even though freeze_i is 0, violating the reset value and earliest-change rule for FRZIN.",
+     "spec_quote": [
+      "`freeze_i` passes through a synchronizer of 2 stages, both reset to 0.",
+      "FRZIN is stage 2: the level `freeze_i` has at edge t is in FRZIN after edge t+1."
+     ],
+     "input_limits": [],
+     "effect": "With freeze_i held low from reset, STATUS.FRZIN reads 1 for one cycle right after the first clock edge following reset release, instead of staying 0."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_hard/records/m0002_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_opus_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 38,
+    "tier": "hard",
+    "op": "drop_term",
+    "line": 362,
+    "before": "assign viol_early = refresh_req & ~rfp & above_win;",
+    "after": "assign viol_early = refresh_req & above_win;",
+    "kill_runs": 0,
+    "runs": 200,
+    "source_sha256": "54f767bde0ce67f13e6d457a2509ceacf503d673d5fd116cd66cdcdb9bd7b244",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_hard",
+    "record": {
+     "verdict": "keep",
+     "reason": "A double refresh is also flagged as an early-refresh violation when COUNT is above the active WIN, which can happen when WIN shrinks on the same tick edge that accepts a refresh; with DBLV = 0 the spec says a double refresh is no violation, yet the mutant raises REQ and EARLY.",
+     "spec_quote": [
+      "0: a double refresh is not a violation.",
+      "RFP = 1: the request is a **double refresh**. DRIF becomes 1, and if DBLV = 1 the request is also a violation with cause DBL. RFP and COUNT do not change."
+     ],
+     "input_limits": [],
+     "effect": "After a refresh is accepted on the same tick on which a smaller window takes effect, a second refresh before the next tick raises rst_req_o and sets RCAUSE.EARLY and REQ, even though double-refresh violations are disabled; a correct design only sets DRIF."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_hard/records/m0038_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_opus_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 25,
+    "tier": "hard",
+    "op": "drop_term",
+    "line": 257,
+    "before": "assign refresh_req = key_wr & is_refresh & run;",
+    "after": "assign refresh_req = key_wr & is_refresh;",
+    "kill_runs": 0,
+    "runs": 200,
+    "source_sha256": "a4020478346151ad4b48598cb12dafca2bb024b072c0ec4fa304da17d48002a4",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_hard",
+    "record": {
+     "verdict": "keep",
+     "reason": "A REFRESH key write while RUN = 0 is treated as a refresh request, so it sets RFP and updates RFCAP, although the spec says it has no effect besides UNLK.",
+     "spec_quote": [
+      "If RUN = 0: no effect besides UNLK."
+     ],
+     "input_limits": [],
+     "effect": "Writing the REFRESH key before the watchdog is started sets STATUS.RFP and makes RFCAP report an accepted refresh, instead of leaving both at 0."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_hard/records/m0025_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_opus_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 54,
+    "tier": "hard",
+    "op": "priority_swap",
+    "line": 366,
+    "before": "if (rfp) begin",
+    "after": "if (above_win) begin",
+    "kill_runs": 0,
+    "runs": 200,
+    "source_sha256": "0841007d917a015d80a36e26b37dbaa51786282532555610f31645bb5661f459",
+    "audit": "results/hard_ab/step6/gen_r13_opus/audit_hard",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit gives the early-refresh outcome code priority over the double-refresh code in the refresh capture. When RFP = 1 and COUNT is above the active WIN (reachable when an accepted refresh shares its tick edge with a WIN transfer to a smaller value), a second refresh is a double refresh by rule 1, but the mutant records RES = 2 instead of 3.",
+     "spec_quote": [
+      "RFP = 1: the request is a **double refresh**.",
+      "On the write edge of every refresh request, CVAL takes COUNT and RES takes the outcome code: 1 for an accepted refresh, 2 for an early refresh, 3 for a double refresh."
+     ],
+     "input_limits": [],
+     "effect": "After a refresh is accepted on the same tick edge on which a new, smaller WIN takes effect, a second REFRESH key before the next tick is correctly treated as a double refresh (DRIF sets, no reset request), but RFCAP.RES reads 2 (early) instead of 3 (double)."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_opus/audit_hard/records/m0054_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_opus_r1",
+     "attempt": 2
+    }
+   }
+  ]
+ }
+}

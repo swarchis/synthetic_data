@@ -1,0 +1,27 @@
+{
+  "task_id": "t_83d49d9619",
+  "task_type": "bugfix",
+  "label": "stage_swap",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "stage_swap",
+    "line": 395,
+    "before": "irq <= |(ifr & ier);",
+    "after": "irq <= |(ifr & wdata);"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0074",
+  "spec_quote": [
+    "At every edge it takes the OR, over bits 0 to 3, of (IFR bit AND IER bit) as they are in the cycle that the edge ends."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

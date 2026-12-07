@@ -1,0 +1,30 @@
+{
+  "task_id": "t_040119bf90",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r13_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 519,
+    "before": "end else if (timeout_i) begin",
+    "after": "end else if (clr_wr_i & clr_i[0]) begin"
+  },
+  "tier": "medium",
+  "kill_runs": 10,
+  "runs": 200,
+  "candidate": "m0046",
+  "spec_quote": [
+    "A reset event sets the bit and a write clears it | The bit is 1 after the edge."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Original design written from scratch for this benchmark; no third-party code",
+  "license": "Original work, no third-party code",
+  "generator": "hard_ab step6_tasks.py"
+}

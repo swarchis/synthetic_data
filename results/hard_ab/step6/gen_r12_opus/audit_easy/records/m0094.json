@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "Only PWDATA[2:0] reach the RSTSR cause-clear logic, so writing 1 to RSTSR bit 3 never clears the KEY cause bit.",
+ "spec_quote": [
+  "A write to RSTSR clears, at its write edge, each cause bit whose PWDATA bit (3 to 0) is 1, except a cause bit that is being set by a reset event in that same cycle: setting wins, and that bit stays 1."
+ ],
+ "input_limits": [],
+ "effect": "After a key violation with CFG.KRST = 1, the RSTSR.KEY cause bit cannot be cleared by writing 1 to it; it stays 1 until PRESETn."
+}

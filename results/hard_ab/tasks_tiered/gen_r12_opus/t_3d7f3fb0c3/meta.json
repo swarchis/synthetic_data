@@ -1,0 +1,27 @@
+{
+  "task_id": "t_3d7f3fb0c3",
+  "task_type": "bugfix",
+  "label": "reset_wrong",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "reset_wrong",
+    "line": 333,
+    "before": "rst_req <= 1'b0;",
+    "after": "rst_req <= (1'b0) ^ 1;"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0062",
+  "spec_quote": [
+    "Reset 0."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

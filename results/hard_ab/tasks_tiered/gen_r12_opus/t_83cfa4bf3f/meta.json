@@ -1,0 +1,27 @@
+{
+  "task_id": "t_83cfa4bf3f",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 387,
+    "before": "ifr <= (ifr & ~flag_clr) | flag_set;",
+    "after": "ifr <= (ifr & ~flag_clr);"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0068",
+  "spec_quote": [
+    "At its write edge, IFR.KEYF becomes 1, and if CFG.KRST = 1 the cycle is a reset event with cause KEY."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

@@ -1,0 +1,53 @@
+{
+ "tier": "hard",
+ "quota": 14,
+ "queue": 12,
+ "screened_out": 6,
+ "to_audit": 6,
+ "audited": 6,
+ "done": 6,
+ "valid_audits": 6,
+ "no_valid_audit": 0,
+ "pending": 0,
+ "kept": [
+  9,
+  8,
+  26
+ ],
+ "selection_complete": true,
+ "selected": [
+  9,
+  8,
+  26
+ ],
+ "verdicts": {
+  "keep": 3,
+  "equivalent": 3,
+  "not_in_spec": 0,
+  "null": 0
+ },
+ "dropped_keep_verdicts": {},
+ "calls": 2,
+ "calls_failed": 0,
+ "limit_waits": 0,
+ "plan_minutes": 1.6,
+ "minutes_per_valid_audit": 0.27,
+ "minutes_per_call_slot": 0.27,
+ "stopped": null,
+ "settings": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "batch": 4,
+  "parallel": 2,
+  "call_timeout_min": 75,
+  "max_tries": 3,
+  "tier": "hard",
+  "quota": 14,
+  "design": "designs_dec04/gen_r12_opus",
+  "bugs": "results/hard_ab/step6/gen_r12_opus",
+  "screen": "results/hard_ab/step6/gen_r12_opus/screen.json",
+  "screen_sha256": "62a4d3bc939ff383440a9c91d57883bda17b5d4fb46ba90327fc7d171b026064",
+  "only": null,
+  "prompt_sha256": "80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065"
+ }
+}

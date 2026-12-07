@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "A double refresh is also flagged as an early-refresh violation when COUNT is above the active WIN, which can happen when WIN shrinks on the same tick edge that accepts a refresh; with DBLV = 0 the spec says a double refresh is no violation, yet the mutant raises REQ and EARLY.",
+ "spec_quote": [
+  "0: a double refresh is not a violation.",
+  "RFP = 1: the request is a **double refresh**. DRIF becomes 1, and if DBLV = 1 the request is also a violation with cause DBL. RFP and COUNT do not change."
+ ],
+ "input_limits": [],
+ "effect": "After a refresh is accepted on the same tick on which a smaller window takes effect, a second refresh before the next tick raises rst_req_o and sets RCAUSE.EARLY and REQ, even though double-refresh violations are disabled; a correct design only sets DRIF."
+}

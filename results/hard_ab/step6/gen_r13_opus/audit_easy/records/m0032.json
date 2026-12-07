@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The bad-key test uses the current UNLK state instead of the UNLOCK key match, so writing UNLOCK while locked sets KEYERR (and a bad key while unlocked does not).",
+ "spec_quote": [
+  "A value that is none of the four keys sets KEYERR, recording a suspected runaway write."
+ ],
+ "input_limits": [],
+ "effect": "Writing the UNLOCK key 0x51C7 to KEY right after reset sets IFLAG.KEYERR to 1, though UNLOCK is a valid key."
+}

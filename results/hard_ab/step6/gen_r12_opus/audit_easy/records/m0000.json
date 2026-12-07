@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The freeze synchronizer has effectively only one stage, so SR.FRZ (and freezing) follows freeze_i one cycle earlier than the specified two-edge latency.",
+ "spec_quote": [
+  "`freeze_i` passes through a two-stage synchronizer clocked by PCLK (both stages reset to 0): the synchronized value during the cycle that ends at edge k + 2 is the value `freeze_i` had at edge k."
+ ],
+ "input_limits": [],
+ "effect": "With CFG.FRZEN = 1, SR.FRZ goes to 1 in the cycle right after the edge that samples freeze_i high, one cycle earlier than the spec allows; counting likewise stops one cycle early."
+}

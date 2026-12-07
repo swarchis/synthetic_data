@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The software clear of TMO now takes priority over a timeout on the same edge, so TMO reads 0 after such an edge; the spec's collision table says TMO = 1.",
+ "spec_quote": [
+  "the violation's cause bit (TMO, EARLY or DBL) becomes 1;",
+  "A timeout, and an RCAUSE write with PWDATA[0] = 1"
+ ],
+ "input_limits": [],
+ "effect": "When an RCAUSE write clearing TMO lands on the same edge as a timeout, TMO reads 0 afterwards although a timeout just occurred on that edge."
+}

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "IRQ is computed from IFR AND PWDATA[3:0] instead of IFR AND IER, so with IER = 0 a pending flag raises IRQ whenever PWDATA has the matching bit set, and enabled flags are masked when PWDATA is 0.",
+ "spec_quote": [
+  "At every edge it takes the OR, over bits 0 to 3, of (IFR bit AND IER bit) as they are in the cycle that the edge ends."
+ ],
+ "input_limits": [],
+ "effect": "With all interrupts disabled (IER = 0) and IFR.KEYF set, IRQ goes to 1 during a write to an unmapped address with PWDATA = 0xF; IRQ follows the bus write data instead of the interrupt enables."
+}

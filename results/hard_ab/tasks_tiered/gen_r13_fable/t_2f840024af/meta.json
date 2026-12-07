@@ -1,0 +1,27 @@
+{
+  "task_id": "t_2f840024af",
+  "task_type": "bugfix",
+  "label": "width_trunc",
+  "seed": "gen_r13_fable",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "width_trunc",
+    "line": 969,
+    "before": ".wdata_i   (PWDATA[11:0]),",
+    "after": ".wdata_i   (PWDATA[10:0]),"
+  },
+  "tier": "easy",
+  "kill_runs": 97,
+  "runs": 200,
+  "candidate": "m0085",
+  "spec_quote": [
+    "On the write edge the pending field takes the low bits of PWDATA (4 bits for DIV, 12 bits for RLD, WIN and EWT) and the busy flag sets."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "Original design written from scratch for this benchmark; no third-party code",
+  "license": "Original work, no third-party code",
+  "generator": "hard_ab step6_tasks.py"
+}

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives the RSTSTAT write-1-to-clear of TOF priority over a timeout on the same edge, so TOF ends up 0; the spec says the reset event has priority and the cause flag ends up 1.",
+ "spec_quote": [
+  "A reset event on the same edge has priority: a cause flag that the event sets, and REQ if the event raises the request, end up 1."
+ ],
+ "input_limits": [],
+ "effect": "If software writes 1 to RSTSTAT.TOF on exactly the edge where the counter times out, RSTSTAT.TOF reads 0 afterwards although a timeout just happened, so the timeout cause is lost."
+}

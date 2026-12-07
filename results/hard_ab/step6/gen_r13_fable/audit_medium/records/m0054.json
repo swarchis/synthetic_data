@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit lets an accepted refresh on an EVCNT read edge increment the old NREF value instead of restarting it at 1, which breaks the EVCNT same-edge collision rule.",
+ "spec_quote": [
+  "The field's increment and a read edge at EVCNT | The read transfer returns the value from before the edge; the field is 1 after the edge."
+ ],
+ "input_limits": [],
+ "effect": "When an accepted refresh executes on the same edge as a read of EVCNT, NREF is not cleared: it becomes the old count plus one, so the next read reports refreshes that were already counted."
+}

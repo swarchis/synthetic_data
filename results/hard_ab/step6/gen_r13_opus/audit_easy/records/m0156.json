@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit decodes only PADDR[10:2], so PADDR[11] is ignored and offsets 0x800-0xFFC alias the mapped registers. The spec says offsets 0x034-0xFFC are unmapped, read 0 and ignore writes.",
+ "spec_quote": [
+  "Word addresses that the register table does not list (offsets 0x034 to 0xFFC) are unmapped: they read 0 and ignore writes."
+ ],
+ "input_limits": [],
+ "effect": "Reading offset 0x830 returns the ID value 0x57440102 instead of 0, and writes to offsets 0x800 and above modify the register at the offset minus 0x800."
+}

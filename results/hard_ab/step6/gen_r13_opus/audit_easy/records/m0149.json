@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The window-open status compares COUNT against the active WIN plus one, so WOPEN reads 1 when COUNT equals WIN+1, which the spec defines as a cycle with WOPEN = 0.",
+ "spec_quote": [
+  "Window open: 1 in every cycle in which RUN = 1 and COUNT is less than or equal to the active WIN; 0 in every other cycle."
+ ],
+ "input_limits": [],
+ "effect": "With WIN set below 0xFFF and the watchdog running, STATUS.WOPEN reports the window as open one counter step too early, while COUNT is still WIN+1."
+}

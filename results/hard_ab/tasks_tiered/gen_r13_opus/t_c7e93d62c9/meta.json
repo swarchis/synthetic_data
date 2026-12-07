@@ -1,0 +1,31 @@
+{
+  "task_id": "t_c7e93d62c9",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 362,
+    "before": "assign viol_early = refresh_req & ~rfp & above_win;",
+    "after": "assign viol_early = refresh_req & above_win;"
+  },
+  "tier": "hard",
+  "kill_runs": 0,
+  "runs": 200,
+  "candidate": "m0038",
+  "spec_quote": [
+    "0: a double refresh is not a violation.",
+    "RFP = 1: the request is a **double refresh**. DRIF becomes 1, and if DBLV = 1 the request is also a violation with cause DBL. RFP and COUNT do not change."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r13_opus_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

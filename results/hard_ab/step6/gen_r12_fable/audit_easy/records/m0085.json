@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The PRESC write path keeps only PWDATA[6:0], so bit 7 of DIV is always written as 0; the spec says an accepted write stores the low 8 bits and PRESC reads back the programmed value.",
+ "spec_quote": [
+  "if its busy flag is 0, the write is *accepted*: on the write edge the programmed value takes the low bits of PWDATA (8 bits for PRESC, 12 bits for the others) and the busy flag sets;"
+ ],
+ "input_limits": [],
+ "effect": "After unlocking and writing 0xA5 to PRESC, reading PRESC returns 0x25 instead of 0xA5; divider values of 128 and above cannot be programmed."
+}

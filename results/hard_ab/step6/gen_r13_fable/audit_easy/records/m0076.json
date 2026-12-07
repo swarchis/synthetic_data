@@ -1,0 +1,11 @@
+{
+ "verdict": "keep",
+ "reason": "The INTEN read value is replaced by the current PWDATA[5:0] instead of the stored enable bits, so reading INTEN does not return what was written.",
+ "spec_quote": [
+  "Reads return the stored value."
+ ],
+ "input_limits": [
+  "A transfer takes two consecutive PCLK cycles: a setup cycle with PSEL = 1 and PENABLE = 0, then an access cycle with PSEL = 1 and PENABLE = 1."
+ ],
+ "effect": "After writing 0x3F to INTEN, a read of INTEN returns whatever is on PWDATA (0 here) instead of 0x3F."
+}

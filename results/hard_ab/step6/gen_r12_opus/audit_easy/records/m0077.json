@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The freeze ignores CFG.FRZEN, so a high synchronized freeze_i sets SR.FRZ and stops counting even with FRZEN = 0, contrary to the spec's AND with CFG.FRZEN.",
+ "spec_quote": [
+  "SR.FRZ is the synchronized value AND CFG.FRZEN in the current cycle."
+ ],
+ "input_limits": [],
+ "effect": "With CFG.FRZEN = 0 (the reset value), driving freeze_i high makes SR.FRZ read 1 and stops the watchdog from counting."
+}

@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The edit lets the active value copy the holding value on transfer-eligible edges even when the busy flag is 0, but whenever the busy flag is 0 the holding and active values are already equal (rejected writes never change the holding value, and an accepted write on such an edge copies the old, equal holding value), so no port can differ.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

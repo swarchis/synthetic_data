@@ -1,0 +1,27 @@
+{
+  "task_id": "t_ba909559f1",
+  "task_type": "bugfix",
+  "label": "width_trunc",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "width_trunc",
+    "line": 1049,
+    "before": ".clr_data   (PWDATA[8:0]),",
+    "after": ".clr_data   (PWDATA[7:0]),"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0162",
+  "spec_quote": [
+    "REQ stays 1 until the write edge of an RCAUSE write with PWDATA[8] = 1, on which it becomes 0."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "t_89023ba748",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 102,
+    "before": "end else if (busy) begin",
+    "after": "end else if (wr) begin"
+  },
+  "tier": "easy",
+  "kill_runs": 108,
+  "runs": 200,
+  "candidate": "m0006",
+  "spec_quote": [
+    "A permitted write in a cycle where the register's busy bit is 1 is ignored.",
+    "The pending value is not replaced."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

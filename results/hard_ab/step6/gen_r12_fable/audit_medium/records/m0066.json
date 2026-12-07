@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit gives the RSTSTAT write-1-to-clear of REQ priority over a reset event that raises the request on the same edge, so REQ ends up 0; the spec says the event has priority and REQ ends up 1.",
+ "spec_quote": [
+  "A reset event on the same edge has priority: a cause flag that the event sets, and REQ if the event raises the request, end up 1."
+ ],
+ "input_limits": [],
+ "effect": "If software writes 1 to RSTSTAT.REQ (with HOLD = 0) on exactly the edge where the counter times out, rst_req_o stays 0 and RSTSTAT.REQ reads 0, so the timeout raises no reset request."
+}

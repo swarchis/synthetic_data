@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The edit removes the clearing of STATUS.UNLOCKED on a bad key, so after UNLOCK and then a bad key write, UNLOCKED stays 1 although the spec says it clears.",
+ "spec_quote": [
+  "STATUS.UNLOCKED clears and INTSTAT.KEYERR sets."
+ ],
+ "input_limits": [],
+ "effect": "After an UNLOCK command, writing an unrecognized key value to KEY leaves STATUS.UNLOCKED at 1, so protected registers stay writable."
+}

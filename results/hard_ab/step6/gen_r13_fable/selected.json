@@ -1,0 +1,546 @@
+{
+ "seed": "gen_r13_fable",
+ "design": "designs_dec04/gen_r13_fable",
+ "bugs": "results/hard_ab/step6/gen_r13_fable",
+ "quota": {
+  "easy": 13,
+  "medium": 13,
+  "hard": 14
+ },
+ "counts": {
+  "easy": 13,
+  "medium": 5,
+  "hard": 3
+ },
+ "unaudited": {
+  "easy": 46,
+  "medium": 0,
+  "hard": 0
+ },
+ "selected": {
+  "easy": [
+   {
+    "idx": 27,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 460,
+    "before": "assign ew_o       = dec & (cnt_dec == ewt_act_i);",
+    "after": "assign ew_o       = (cnt_dec == ewt_act_i);",
+    "kill_runs": 112,
+    "runs": 200,
+    "source_sha256": "616cdd3ce1010bf390181ecb75642ab50270dd3ac84f3860a27b795f71b424d5",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The early-warning condition no longer requires a decrement, so INTSTAT.EW sets whenever CNT-1 equals EWT_ACT, e.g. with the watchdog stopped at CNT=0xFFF and EWT_ACT=0xFFE. The spec raises the event only on a decrement.",
+     "spec_quote": [
+      "An **early-warning event** occurs on a decrement for which CNT \u2212 1 equals EWT_ACT."
+     ],
+     "input_limits": [],
+     "effect": "With the watchdog never started and EWARN programmed to 0xFFE, INTSTAT.EW reads 1 although CNT never decremented from 0xFFF."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0027_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 83,
+    "tier": "easy",
+    "op": "width_trunc",
+    "line": 937,
+    "before": ".wdata_i   (PWDATA[11:0]),",
+    "after": ".wdata_i   (PWDATA[10:0]),",
+    "kill_runs": 91,
+    "runs": 200,
+    "source_sha256": "1b1758dffeba081b781640c9cd7d54d592c7b795fd2a094151884d1204a9e7a1",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "Bit 11 of the written reload value is dropped, so an accepted RELOAD write of 0x800 stores 0x000 in RLD and later RLD_ACT. The spec says the pending field takes the low 12 bits of PWDATA.",
+     "spec_quote": [
+      "On the write edge the pending field takes the low bits of PWDATA (4 bits for DIV, 12 bits for RLD, WIN and EWT) and the busy flag sets."
+     ],
+     "input_limits": [],
+     "effect": "After unlocking and writing 0x800 to RELOAD, RELOAD reads back RLD = 0 and RLD_ACT = 0 instead of 0x800, so every counter reload uses the wrong value."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0083_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 12,
+    "tier": "easy",
+    "op": "reset_wrong",
+    "line": 205,
+    "before": "act   <= RSTVAL;",
+    "after": "act   <= (RSTVAL) ^ 1;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "354ae5f2f85b3897980a982573194f34201aa3c1af63a33f76ebe5df3e8d3329",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The reset value of every active configuration field has bit 0 flipped (DIV_ACT 5, RLD_ACT 0xFFE, WIN_ACT 0xFFE, EWT_ACT 1), contradicting the reset values in the register table.",
+     "spec_quote": [
+      "While PRESETn = 0, every field holds its reset value from the register table, the synchronized freeze level is 0, IRQ = 0, `rst_req_o` = 0, PREADY = 1, and PRDATA follows its rule with the reset values."
+     ],
+     "input_limits": [],
+     "effect": "Right after reset, PRESC reads DIV_ACT = 5 instead of 4, and RELOAD, WINDOW and EWARN read active values 0xFFE, 0xFFE and 1 instead of 0xFFF, 0xFFF and 0."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0012_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 74,
+    "tier": "easy",
+    "op": "stage_swap",
+    "line": 677,
+    "before": "wire [5:0] clr = {6{ist_wr_i}} & wdata_i;",
+    "after": "wire [5:0] clr = {6{ist_wr_i}} & ien;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "658d395d56179adbaf2b38dc23df032a6e4d95d4e3253d0708f0077bccd665f6",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "A write to INTSTAT clears the bits enabled in INTEN instead of the bits written as 1, so with INTEN = 0 a write of 1s clears nothing. The spec says a write edge at INTSTAT clears each bit whose PWDATA bit is 1.",
+     "spec_quote": [
+      "A write edge at INTSTAT clears each bit whose PWDATA bit is 1."
+     ],
+     "input_limits": [],
+     "effect": "After a bad key sets INTSTAT.KEYERR, writing 0x3F to INTSTAT leaves KEYERR at 1 when INTEN is 0; bits are cleared according to INTEN rather than the written data."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0074_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 32,
+    "tier": "easy",
+    "op": "off_by_one",
+    "line": 460,
+    "before": "assign ew_o       = dec & (cnt_dec == ewt_act_i);",
+    "after": "assign ew_o       = dec & (cnt_dec == (ewt_act_i - 1));",
+    "kill_runs": 118,
+    "runs": 200,
+    "source_sha256": "d4c4180853d7e38b211b9c6da01bad1b917492603f66ffb58bdc4cb8b0f310bf",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The early-warning comparison is shifted by one: the event fires when CNT - 1 equals EWT_ACT - 1 instead of EWT_ACT. With the reset threshold 0, the decrement that takes CNT to 0 no longer sets INTSTAT.EW.",
+     "spec_quote": [
+      "An **early-warning event** occurs on a decrement for which CNT \u2212 1 equals EWT_ACT.",
+      "INTSTAT.EW sets on that edge."
+     ],
+     "input_limits": [],
+     "effect": "With the early-warning threshold at 0, the counter counts down to 0 but INTSTAT.EW never sets; in general the warning comes one decrement late."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0032_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 3,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 150,
+    "before": "assign start_o    = cmd_start & ~run;",
+    "after": "assign start_o    = ~run;",
+    "kill_runs": 192,
+    "runs": 200,
+    "source_sha256": "326f752eea7b9d223c9f8e2b160bb7712648f7c6394bad23cd37e220950f08c8",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "A counter reload happens on every edge while RUN = 0, not only on a START write edge. Before START, CNT follows RLD_ACT instead of keeping its reset value 0xFFF.",
+     "spec_quote": [
+      "On every edge the first row whose condition holds applies:",
+      "The edge is the write edge of a START command with RUN = 0."
+     ],
+     "input_limits": [],
+     "effect": "Before the watchdog is started, changing the reload value makes COUNT.CNT read the new reload value instead of 0xFFF."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0003_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 84,
+    "tier": "easy",
+    "op": "width_trunc",
+    "line": 953,
+    "before": ".wdata_i   (PWDATA[11:0]),",
+    "after": ".wdata_i   (PWDATA[10:0]),",
+    "kill_runs": 154,
+    "runs": 200,
+    "source_sha256": "623c628b65a1978b3544a7956d1908ffd5237b895d7561a92048177c784d49b9",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "An accepted WINDOW write stores only PWDATA[10:0] in WIN, so bit 11 is lost in WIN and later in WIN_ACT.",
+     "spec_quote": [
+      "On the write edge the pending field takes the low bits of PWDATA (4 bits for DIV, 12 bits for RLD, WIN and EWT) and the busy flag sets."
+     ],
+     "input_limits": [],
+     "effect": "Writing 0xABC to WINDOW reads back as 0x2BC in WIN and, after the update, in WIN_ACT; window values of 0x800 and above cannot be programmed."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0084_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 11,
+    "tier": "easy",
+    "op": "reset_wrong",
+    "line": 204,
+    "before": "pend  <= RSTVAL;",
+    "after": "pend  <= (RSTVAL) ^ 1;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "f41a57d3cedb7e7be7b3f6e96b68f7e37b5b7c73ffea79de094108bd944bfb24",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "Reset gives the pending fields DIV, RLD, WIN and EWT a value with bit 0 flipped (5, 0xFFE, 0xFFE, 1) instead of their reset values from the register table.",
+     "spec_quote": [
+      "While PRESETn = 0, every field holds its reset value from the register table, the synchronized freeze level is 0, IRQ = 0, `rst_req_o` = 0, PREADY = 1, and PRDATA follows its rule with the reset values."
+     ],
+     "input_limits": [],
+     "effect": "Right after reset, PRESC.DIV reads 5 instead of 4, RELOAD.RLD and WINDOW.WIN read 0xFFE instead of 0xFFF, and EWARN.EWT reads 1 instead of 0."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0011_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 76,
+    "tier": "easy",
+    "op": "stage_swap",
+    "line": 704,
+    "before": "assign ien_o = ien;",
+    "after": "assign ien_o = wdata_i;",
+    "kill_runs": 200,
+    "runs": 200,
+    "source_sha256": "a44309ab2f317766aa193aa81f9eb21f6b5974a2e322cf00daf1ac030e1f8edf",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The INTEN read value is replaced by the current PWDATA[5:0] instead of the stored enable bits, so reading INTEN does not return what was written.",
+     "spec_quote": [
+      "Reads return the stored value."
+     ],
+     "input_limits": [
+      "A transfer takes two consecutive PCLK cycles: a setup cycle with PSEL = 1 and PENABLE = 0, then an access cycle with PSEL = 1 and PENABLE = 1."
+     ],
+     "effect": "After writing 0x3F to INTEN, a read of INTEN returns whatever is on PWDATA (0 here) instead of 0x3F."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0076_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 19,
+    "tier": "easy",
+    "op": "off_by_one",
+    "line": 317,
+    "before": "wire at_limit = (psc >= limit);",
+    "after": "wire at_limit = (psc >= (limit + 1));",
+    "kill_runs": 198,
+    "runs": 200,
+    "source_sha256": "85771dae85922a24f1bef901672f4d138c637fb37dcae4af3e6a63070f830ed4",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The prescaler only ticks when PSC exceeds ratio - 1, so every tick period is one PCLK cycle longer than the selected ratio and PSC reaches the value equal to the ratio.",
+     "spec_quote": [
+      "RUN = 1, FROZEN = 0 and PSC \u2265 ratio \u2212 1 | 0 | **tick edge**"
+     ],
+     "input_limits": [],
+     "effect": "With the default ratio 8, COUNT.PSC counts 0..8 instead of 0..7, so the watchdog counter steps every 9 cycles instead of every 8 and timeouts come late."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0019_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 78,
+    "tier": "easy",
+    "op": "drop_term",
+    "line": 901,
+    "before": "assign frozen = frz_sync & frzen;",
+    "after": "assign frozen = frzen;",
+    "kill_runs": 195,
+    "runs": 200,
+    "source_sha256": "7250266793cc275979327431dab37af465dd43667047ca794ef381918b773353",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "STATUS.FROZEN follows CTRL.FRZEN alone, ignoring the synchronized freeze_i level, so setting FRZEN freezes the prescaler even with freeze_i low.",
+     "spec_quote": [
+      "STATUS.FROZEN equals the synchronized freeze level AND CTRL.FRZEN."
+     ],
+     "input_limits": [],
+     "effect": "After setting CTRL.FRZEN with freeze_i held at 0, STATUS.FROZEN reads 1 and the prescaler is held, though no freeze was requested."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0078_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 85,
+    "tier": "easy",
+    "op": "width_trunc",
+    "line": 969,
+    "before": ".wdata_i   (PWDATA[11:0]),",
+    "after": ".wdata_i   (PWDATA[10:0]),",
+    "kill_runs": 97,
+    "runs": 200,
+    "source_sha256": "331935fe441cd758fc92107920faf4cc9f5f5a9f530942d583f0766650d36db2",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The EWARN pending field takes only PWDATA[10:0], so bit 11 of the early-warning threshold is always written as 0.",
+     "spec_quote": [
+      "On the write edge the pending field takes the low bits of PWDATA (4 bits for DIV, 12 bits for RLD, WIN and EWT) and the busy flag sets."
+     ],
+     "input_limits": [],
+     "effect": "Writing 0x8A5 to EWARN reads back EWT = 0x0A5 and later EWT_ACT = 0x0A5, so thresholds of 0x800 and above cannot be programmed and the early warning fires at the wrong count."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0085_witness.py",
+    "certificate": null
+   },
+   {
+    "idx": 60,
+    "tier": "easy",
+    "op": "reset_wrong",
+    "line": 599,
+    "before": "cap  <= 12'd0;",
+    "after": "cap  <= (12'd0) ^ 1;",
+    "kill_runs": 197,
+    "runs": 200,
+    "source_sha256": "75840231aeb6c312f4cad5bef7fa9a7376effed12fa96ac0e9e659025d29a07f",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_easy",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit makes RFCAP.CAP reset to 1 instead of 0, so a read of RFCAP after reset, before any refresh, returns 0x00000001 where the spec gives reset value 0.",
+     "spec_quote": [
+      "While PRESETn = 0, every field holds its reset value from the register table, the synchronized freeze level is 0, IRQ = 0, `rst_req_o` = 0, PREADY = 1, and PRDATA follows its rule with the reset values."
+     ],
+     "input_limits": [],
+     "effect": "After reset, reading RFCAP returns a captured count of 1 instead of 0, although no refresh has executed."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_easy/records/m0060_witness.py",
+    "certificate": null
+   }
+  ],
+  "medium": [
+   {
+    "idx": 46,
+    "tier": "medium",
+    "op": "priority_swap",
+    "line": 519,
+    "before": "end else if (timeout_i) begin",
+    "after": "end else if (clr_wr_i & clr_i[0]) begin",
+    "kill_runs": 10,
+    "runs": 200,
+    "source_sha256": "5b87c11bd4f3012cf0784ea071e457108b1b3f4081320524992786f2092e6340",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_medium",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit gives a CAUSE write that clears TO priority over a timeout event on the same edge, so TO ends 0; the spec's same-edge collision table says the bit is 1 after the edge.",
+     "spec_quote": [
+      "A reset event sets the bit and a write clears it | The bit is 1 after the edge."
+     ],
+     "input_limits": [],
+     "effect": "If software writes 1 to CAUSE.TO on the same edge that a timeout happens, CAUSE.TO reads 0 afterwards, so that timeout is lost from the cause register."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_medium/records/m0046_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 54,
+    "tier": "medium",
+    "op": "priority_swap",
+    "line": 610,
+    "before": "end else if (evcnt_rd_i) begin",
+    "after": "end else if (rf_ok_i & (nref != 8'hFF)) begin",
+    "kill_runs": 2,
+    "runs": 200,
+    "source_sha256": "c6f123c8a34c49ad7a54b2d17b2bd108adcaf265f0e6f9a35b322b9c2db990f9",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_medium",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit lets an accepted refresh on an EVCNT read edge increment the old NREF value instead of restarting it at 1, which breaks the EVCNT same-edge collision rule.",
+     "spec_quote": [
+      "The field's increment and a read edge at EVCNT | The read transfer returns the value from before the edge; the field is 1 after the edge."
+     ],
+     "input_limits": [],
+     "effect": "When an accepted refresh executes on the same edge as a read of EVCNT, NREF is not cleared: it becomes the old count plus one, so the next read reports refreshes that were already counted."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_medium/records/m0054_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 49,
+    "tier": "medium",
+    "op": "priority_swap",
+    "line": 549,
+    "before": "end else if (rst_ev & req_gate) begin",
+    "after": "end else if (clr_wr_i & clr_i[3]) begin",
+    "kill_runs": 11,
+    "runs": 200,
+    "source_sha256": "b33776d44a275cef6c26a25f875f306d41a2dfa1ff01c3feb6811c1279e456ad",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_medium",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit gives a CAUSE write that clears REQ priority over a reset event on the same edge, so REQ and rst_req_o end 0, but the spec says the set wins and the bit is 1.",
+     "spec_quote": [
+      "A reset event sets the bit and a write clears it | The bit is 1 after the edge."
+     ],
+     "input_limits": [],
+     "effect": "If software writes 1 to CAUSE.REQ on the same edge as an early refresh, rst_req_o stays low and CAUSE.REQ reads 0, so the reset request for that event never appears."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_medium/records/m0049_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 55,
+    "tier": "medium",
+    "op": "priority_swap",
+    "line": 624,
+    "before": "end else if (evcnt_rd_i) begin",
+    "after": "end else if (rst_ev_i & (nevt != 8'hFF)) begin",
+    "kill_runs": 18,
+    "runs": 200,
+    "source_sha256": "9f7161bc3a17838c943e4c04001cf23b06dce4cfcc3acd4656a14dd6916c5bc5",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_medium",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit lets a reset event on an EVCNT read edge increment the old NEVT value instead of restarting it at 1, which breaks the EVCNT same-edge collision rule.",
+     "spec_quote": [
+      "The field's increment and a read edge at EVCNT | The read transfer returns the value from before the edge; the field is 1 after the edge."
+     ],
+     "input_limits": [],
+     "effect": "When a reset event happens on the same edge as a read of EVCNT, NEVT is not cleared: it becomes the old count plus one, so the next read reports reset events that were already counted."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_medium/records/m0055_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 48,
+    "tier": "medium",
+    "op": "priority_swap",
+    "line": 539,
+    "before": "end else if (rst_ev & flagged) begin",
+    "after": "end else if (clr_wr_i & clr_i[2]) begin",
+    "kill_runs": 3,
+    "runs": 200,
+    "source_sha256": "b3b649db9041751627054e368702b3cecabffa3af7e63ebe5c748846454e28a0",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_medium",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit gives a CAUSE write that clears MULT priority over a reset event that sets MULT on the same edge, so MULT ends 0; the spec's same-edge collision rule for each CAUSE bit says the bit is 1 after the edge.",
+     "spec_quote": [
+      "CAUSE.MULT sets if CAUSE.TO = 1 or CAUSE.EARLY = 1;",
+      "The bit is 1 after the edge."
+     ],
+     "input_limits": [
+      "A transfer takes two consecutive PCLK cycles: a setup cycle with PSEL = 1 and PENABLE = 0, then an access cycle with PSEL = 1 and PENABLE = 1.",
+      "PADDR, PWRITE and PWDATA hold the same values in both cycles."
+     ],
+     "effect": "When software writes 1 to CAUSE.MULT on the same edge as a timeout event while CAUSE.TO is already 1, CAUSE reads back with MULT = 0 instead of 1, so the repeated reset event is lost."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_medium/records/m0048_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+     "attempt": 1
+    }
+   }
+  ],
+  "hard": [
+   {
+    "idx": 51,
+    "tier": "hard",
+    "op": "drop_term",
+    "line": 616,
+    "before": "end else if (rf_ok_i & (nref != 8'hFF)) begin",
+    "after": "end else if (rf_ok_i) begin",
+    "kill_runs": 0,
+    "runs": 200,
+    "source_sha256": "2eece7461e6d99eb20b2fa0a20c0e16d6b63396a1c9927334e3eaeb3e3c29b63",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_hard",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit removes the saturation of EVCNT.NREF, so an accepted refresh at 255 without an intervening EVCNT read takes the count to 0, violating the saturation rule.",
+     "spec_quote": [
+      "Each field saturates: an increment at 255 leaves 255."
+     ],
+     "input_limits": [],
+     "effect": "After more than 255 accepted refreshes without reading EVCNT, the NREF count read back rolls over to a small number instead of staying at 255."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_hard/records/m0051_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+     "attempt": 2
+    }
+   },
+   {
+    "idx": 53,
+    "tier": "hard",
+    "op": "drop_term",
+    "line": 630,
+    "before": "end else if (rst_ev_i & (nevt != 8'hFF)) begin",
+    "after": "end else if (rst_ev_i) begin",
+    "kill_runs": 0,
+    "runs": 200,
+    "source_sha256": "cab0ded07da4f1905ad20fa51b9a7d1868e3219d50b5297540b05a24244aa7be",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_hard",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit removes the saturation of EVCNT.NEVT, so a reset event at 255 without an intervening EVCNT read takes the count to 0, violating the saturation rule.",
+     "spec_quote": [
+      "Each field saturates: an increment at 255 leaves 255."
+     ],
+     "input_limits": [],
+     "effect": "After more than 255 timeout events without reading EVCNT, the NEVT count read back rolls over to a small number instead of staying at 255."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_hard/records/m0053_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+     "attempt": 1
+    }
+   },
+   {
+    "idx": 47,
+    "tier": "hard",
+    "op": "priority_swap",
+    "line": 529,
+    "before": "end else if (early_i) begin",
+    "after": "end else if (clr_wr_i & clr_i[1]) begin",
+    "kill_runs": 1,
+    "runs": 200,
+    "source_sha256": "59bf5b02483937d702b43deb00e69b8eba596a32b172802a5ea0d42324f5b00f",
+    "audit": "results/hard_ab/step6/gen_r13_fable/audit_hard",
+    "record": {
+     "verdict": "keep",
+     "reason": "The edit gives an accepted CAUSE write of 1 to EARLY priority over the early-refresh set, so when an early refresh executes on the same edge as that write, EARLY ends 0 instead of 1, contradicting the CAUSE same-edge collision rule.",
+     "spec_quote": [
+      "CAUSE.TO sets if the event is a timeout event; CAUSE.EARLY sets if it is an early refresh;",
+      "The bit is 1 after the edge."
+     ],
+     "input_limits": [
+      "PADDR, PWRITE and PWDATA hold the same values in both cycles."
+     ],
+     "effect": "If software writes 1 to CAUSE.EARLY on exactly the edge where an early refresh executes, CAUSE.EARLY reads back 0 afterwards and the early refresh is not recorded, whereas the spec requires the bit to read 1."
+    },
+    "witness": "results/hard_ab/step6/gen_r13_fable/audit_hard/records/m0047_witness.py",
+    "certificate": {
+     "round": "results/hard_ab/step6/certify/gen_r13_fable_r1",
+     "attempt": 1
+    }
+   }
+  ]
+ }
+}

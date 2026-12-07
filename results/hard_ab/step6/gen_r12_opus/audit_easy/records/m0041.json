@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The early-warning check no longer excludes a zero count, so a timeout tick with EWR = 0xFFF sets EWF.",
+ "spec_quote": [
+  "A decrement never produces 0xFFF, so EWR = 0xFFF never gives an early warning."
+ ],
+ "input_limits": [],
+ "effect": "With EWR = 0xFFF, every timeout also sets the early-warning flag EWF in IFR."
+}

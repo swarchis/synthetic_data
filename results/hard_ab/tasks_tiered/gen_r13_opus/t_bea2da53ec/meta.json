@@ -1,0 +1,31 @@
+{
+  "task_id": "t_bea2da53ec",
+  "task_type": "bugfix",
+  "label": "priority_swap",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "priority_swap",
+    "line": 513,
+    "before": "end else if (viol & req) begin",
+    "after": "end else if (clr_wr & clr_data[3]) begin"
+  },
+  "tier": "medium",
+  "kill_runs": 20,
+  "runs": 200,
+  "candidate": "m0086",
+  "spec_quote": [
+    "| MULT | A timeout while REQ = 1, and an RCAUSE write with PWDATA[3] = 1 | MULT = 1 |",
+    "MULT becomes 1 if REQ = 1 before that edge."
+  ],
+  "certificate": {
+    "round": "results/hard_ab/step6/certify/gen_r13_opus_r1",
+    "attempt": 1
+  },
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

@@ -1,0 +1,239 @@
+{
+ "design": "designs_dec04/gen_r12_fable",
+ "bugs": "results/hard_ab/step6/gen_r12_fable",
+ "seq": 5,
+ "undef": true,
+ "round_timeout": 300,
+ "max_rounds": 25,
+ "prep": [
+  "hierarchy -check -top {top}",
+  "proc",
+  "flatten",
+  "memory -nomap",
+  "memory_map",
+  "async2sync",
+  "opt_clean"
+ ],
+ "image": "rtl-env-eda",
+ "minutes": 0.3,
+ "results": [
+  {
+   "idx": 65,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 622,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 622,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 3.5
+  },
+  {
+   "idx": 3,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 619,
+     "unproven": 3,
+     "blacklisted": 0,
+     "new_unproven": [
+      "freeze_sync",
+      "u_freeze_sync.q",
+      "u_freeze_sync.stage2"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 619,
+     "unproven": 0,
+     "blacklisted": 3,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 619,
+     "unproven": 3,
+     "blacklisted": 0,
+     "new_unproven": [
+      "freeze_sync",
+      "u_freeze_sync.q",
+      "u_freeze_sync.stage2"
+     ]
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 619,
+     "unproven": 0,
+     "blacklisted": 3,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 9.0
+  },
+  {
+   "idx": 41,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 622,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 622,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 3.6
+  },
+  {
+   "idx": 2,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 621,
+     "unproven": 1,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_freeze_sync.stage1"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 618,
+     "unproven": 3,
+     "blacklisted": 1,
+     "new_unproven": [
+      "freeze_sync",
+      "u_freeze_sync.q",
+      "u_freeze_sync.stage2"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 618,
+     "unproven": 0,
+     "blacklisted": 4,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 621,
+     "unproven": 1,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_freeze_sync.stage1"
+     ]
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 618,
+     "unproven": 3,
+     "blacklisted": 1,
+     "new_unproven": [
+      "freeze_sync",
+      "u_freeze_sync.q",
+      "u_freeze_sync.stage2"
+     ]
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 618,
+     "unproven": 0,
+     "blacklisted": 4,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 12.6
+  },
+  {
+   "idx": 64,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 622,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 622,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 3.4
+  },
+  {
+   "idx": 63,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 622,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 622,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 3.4
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "verdict": "keep",
+ "reason": "The acceptance test uses WINR + 1, so a refresh with CNT = WINR + 1 is flagged early and also accepted, instead of being discarded.",
+ "spec_quote": [
+  "The refresh is discarded: RFP stays 0 and CNT is not affected."
+ ],
+ "input_limits": [],
+ "effect": "A refresh with the counter one above the window sets EARLYF but still becomes pending (SR.RFP = 1) and later reloads the counter."
+}

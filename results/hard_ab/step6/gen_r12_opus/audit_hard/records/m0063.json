@@ -1,0 +1,7 @@
+{
+ "verdict": "equivalent",
+ "reason": "The edit only makes the reset-request hold counter start at 1 instead of 0 after reset. The request output is 0 after reset, a release while it is 0 has no effect, every reset event reloads the hold time, and the counter reaches 0 one cycle after reset anyway, so no port can differ.",
+ "spec_quote": [],
+ "input_limits": [],
+ "effect": ""
+}

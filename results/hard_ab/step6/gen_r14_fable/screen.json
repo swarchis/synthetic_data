@@ -1,0 +1,712 @@
+{
+ "design": "designs_dec04/gen_r14_fable",
+ "bugs": "results/hard_ab/step6/gen_r14_fable",
+ "seq": 5,
+ "undef": true,
+ "round_timeout": 300,
+ "max_rounds": 25,
+ "prep": [
+  "hierarchy -check -top {top}",
+  "proc",
+  "flatten",
+  "memory -nomap",
+  "memory_map",
+  "async2sync",
+  "opt_clean"
+ ],
+ "image": "rtl-env-eda",
+ "minutes": 3.0,
+ "results": [
+  {
+   "idx": 33,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 11.6
+  },
+  {
+   "idx": 9,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: IRQ, PRDATA, pwm_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1749,
+     "unproven": 4,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_ch0.u_filt.sync1",
+      "u_ch1.u_filt.sync1",
+      "u_ch2.u_filt.sync1",
+      "u_ch3.u_filt.sync1"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1745,
+     "unproven": 4,
+     "blacklisted": 4,
+     "new_unproven": [
+      "u_ch0.u_filt.sync2",
+      "u_ch1.u_filt.sync2",
+      "u_ch2.u_filt.sync2",
+      "u_ch3.u_filt.sync2"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1741,
+     "unproven": 4,
+     "blacklisted": 8,
+     "new_unproven": [
+      "u_ch0.u_filt.differs",
+      "u_ch1.u_filt.differs",
+      "u_ch2.u_filt.differs",
+      "u_ch3.u_filt.differs"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1725,
+     "unproven": 16,
+     "blacklisted": 12,
+     "new_unproven": [
+      "filt",
+      "u_ch0.filt",
+      "u_ch0.u_filt.fcnt",
+      "u_ch0.u_filt.filt_o",
+      "u_ch1.filt",
+      "u_ch1.u_filt.fcnt",
+      "u_ch1.u_filt.filt_o",
+      "u_ch2.filt",
+      "u_ch2.u_filt.fcnt",
+      "u_ch2.u_filt.filt_o",
+      "u_ch3.filt",
+      "u_ch3.u_filt.fcnt",
+      "u_ch3.u_filt.filt_o"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1701,
+     "unproven": 12,
+     "blacklisted": 25,
+     "new_unproven": [
+      "PRDATA",
+      "u_ch0.ti",
+      "u_ch0.u_filt.fdone",
+      "u_ch1.ti",
+      "u_ch1.u_filt.fdone",
+      "u_ch2.ti",
+      "u_ch2.u_filt.fdone",
+      "u_ch3.ti",
+      "u_ch3.u_filt.fdone"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1693,
+     "unproven": 12,
+     "blacklisted": 33,
+     "new_unproven": [
+      "PRDATA",
+      "u_ch0.edge_sel",
+      "u_ch0.ti_d",
+      "u_ch1.edge_sel",
+      "u_ch1.ti_d",
+      "u_ch2.edge_sel",
+      "u_ch2.ti_d",
+      "u_ch3.edge_sel",
+      "u_ch3.ti_d"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1677,
+     "unproven": 20,
+     "blacklisted": 41,
+     "new_unproven": [
+      "PRDATA",
+      "u_ch0.hw_cap",
+      "u_ch0.icdiv",
+      "u_ch1.hw_cap",
+      "u_ch1.icdiv",
+      "u_ch2.hw_cap",
+      "u_ch2.icdiv",
+      "u_ch3.hw_cap",
+      "u_ch3.icdiv"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1669,
+     "unproven": 12,
+     "blacklisted": 49,
+     "new_unproven": [
+      "PRDATA",
+      "u_ch0.cap_evt",
+      "u_ch0.div_hit",
+      "u_ch1.cap_evt",
+      "u_ch1.div_hit",
+      "u_ch2.cap_evt",
+      "u_ch2.div_hit",
+      "u_ch3.cap_evt",
+      "u_ch3.div_hit"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1645,
+     "unproven": 28,
+     "blacklisted": 57,
+     "new_unproven": [
+      "PRDATA",
+      "ccif_set",
+      "ccof_set",
+      "u_ccif0.set",
+      "u_ccif1.set",
+      "u_ccif2.set",
+      "u_ccif3.set",
+      "u_ccof0.set",
+      "u_ccof1.set",
+      "u_ccof2.set",
+      "u_ccof3.set",
+      "u_ch0.ccif_set",
+      "u_ch0.ccof_set",
+      "u_ch1.ccif_set",
+      "u_ch1.ccof_set",
+      "u_ch2.ccif_set",
+      "u_ch2.ccof_set",
+      "u_ch3.ccif_set",
+      "u_ch3.ccof_set"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1233,
+     "unproven": 416,
+     "blacklisted": 75,
+     "new_unproven": [
+      "PRDATA",
+      "ccif",
+      "ccof",
+      "ccr0_q",
+      "ccr1_q",
+      "ccr2_q",
+      "ccr3_q",
+      "sr_q",
+      "u_ccif0.q",
+      "u_ccif1.q",
+      "u_ccif2.q",
+      "u_ccif3.q",
+      "u_ccof0.q",
+      "u_ccof1.q",
+      "u_ccof2.q",
+      "u_ccof3.q",
+      "u_ch0.ccif",
+      "u_ch0.ccr_pre",
+      "u_ch0.ccr_q",
+      "u_ch1.ccif"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1075,
+     "unproven": 161,
+     "blacklisted": 102,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "u_ch0.ccr_act",
+      "u_ch1.ccr_act",
+      "u_ch2.ccr_act",
+      "u_ch3.ccr_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1067,
+     "unproven": 41,
+     "blacklisted": 106,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "u_ch0.below",
+      "u_ch0.match",
+      "u_ch1.below",
+      "u_ch1.match",
+      "u_ch2.below",
+      "u_ch2.match",
+      "u_ch3.below",
+      "u_ch3.match"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1059,
+     "unproven": 41,
+     "blacklisted": 114,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "ocref",
+      "u_ch0.ocref",
+      "u_ch1.ocref",
+      "u_ch2.ocref",
+      "u_ch3.ocref"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1051,
+     "unproven": 41,
+     "blacklisted": 119,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o",
+      "u_ch0.pwm",
+      "u_ch1.pwm",
+      "u_ch2.pwm",
+      "u_ch3.pwm"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1051,
+     "unproven": 37,
+     "blacklisted": 123,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o"
+     ]
+    }
+   ],
+   "seconds": 150.2
+  },
+  {
+   "idx": 84,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 11.6
+  },
+  {
+   "idx": 39,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 11.2
+  },
+  {
+   "idx": 10,
+   "kill_runs": 0,
+   "verdict": "unproven",
+   "why": "ports unproven: IRQ, PRDATA, pwm_o",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1749,
+     "unproven": 4,
+     "blacklisted": 0,
+     "new_unproven": [
+      "u_ch0.u_filt.sync2",
+      "u_ch1.u_filt.sync2",
+      "u_ch2.u_filt.sync2",
+      "u_ch3.u_filt.sync2"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1745,
+     "unproven": 4,
+     "blacklisted": 4,
+     "new_unproven": [
+      "u_ch0.u_filt.differs",
+      "u_ch1.u_filt.differs",
+      "u_ch2.u_filt.differs",
+      "u_ch3.u_filt.differs"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1733,
+     "unproven": 12,
+     "blacklisted": 8,
+     "new_unproven": [
+      "filt",
+      "u_ch0.filt",
+      "u_ch0.u_filt.filt_o",
+      "u_ch1.filt",
+      "u_ch1.u_filt.filt_o",
+      "u_ch2.filt",
+      "u_ch2.u_filt.filt_o",
+      "u_ch3.filt",
+      "u_ch3.u_filt.filt_o"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1725,
+     "unproven": 8,
+     "blacklisted": 17,
+     "new_unproven": [
+      "PRDATA",
+      "u_ch0.ti",
+      "u_ch1.ti",
+      "u_ch2.ti",
+      "u_ch3.ti"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1721,
+     "unproven": 8,
+     "blacklisted": 21,
+     "new_unproven": [
+      "PRDATA",
+      "u_ch0.edge_sel",
+      "u_ch1.edge_sel",
+      "u_ch2.edge_sel",
+      "u_ch3.edge_sel"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1705,
+     "unproven": 20,
+     "blacklisted": 25,
+     "new_unproven": [
+      "PRDATA",
+      "u_ch0.hw_cap",
+      "u_ch0.icdiv",
+      "u_ch0.ti_d",
+      "u_ch0.u_filt.fcnt",
+      "u_ch1.hw_cap",
+      "u_ch1.icdiv",
+      "u_ch1.ti_d",
+      "u_ch1.u_filt.fcnt",
+      "u_ch2.hw_cap",
+      "u_ch2.icdiv",
+      "u_ch2.ti_d",
+      "u_ch2.u_filt.fcnt",
+      "u_ch3.hw_cap",
+      "u_ch3.icdiv",
+      "u_ch3.ti_d",
+      "u_ch3.u_filt.fcnt"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1673,
+     "unproven": 16,
+     "blacklisted": 41,
+     "new_unproven": [
+      "PRDATA",
+      "u_ch0.cap_evt",
+      "u_ch0.div_hit",
+      "u_ch0.u_filt.fdone",
+      "u_ch1.cap_evt",
+      "u_ch1.div_hit",
+      "u_ch1.u_filt.fdone",
+      "u_ch2.cap_evt",
+      "u_ch2.div_hit",
+      "u_ch2.u_filt.fdone",
+      "u_ch3.cap_evt",
+      "u_ch3.div_hit",
+      "u_ch3.u_filt.fdone"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1649,
+     "unproven": 28,
+     "blacklisted": 53,
+     "new_unproven": [
+      "PRDATA",
+      "ccif_set",
+      "ccof_set",
+      "u_ccif0.set",
+      "u_ccif1.set",
+      "u_ccif2.set",
+      "u_ccif3.set",
+      "u_ccof0.set",
+      "u_ccof1.set",
+      "u_ccof2.set",
+      "u_ccof3.set",
+      "u_ch0.ccif_set",
+      "u_ch0.ccof_set",
+      "u_ch1.ccif_set",
+      "u_ch1.ccof_set",
+      "u_ch2.ccif_set",
+      "u_ch2.ccof_set",
+      "u_ch3.ccif_set",
+      "u_ch3.ccof_set"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1237,
+     "unproven": 416,
+     "blacklisted": 71,
+     "new_unproven": [
+      "PRDATA",
+      "ccif",
+      "ccof",
+      "ccr0_q",
+      "ccr1_q",
+      "ccr2_q",
+      "ccr3_q",
+      "sr_q",
+      "u_ccif0.q",
+      "u_ccif1.q",
+      "u_ccif2.q",
+      "u_ccif3.q",
+      "u_ccof0.q",
+      "u_ccof1.q",
+      "u_ccof2.q",
+      "u_ccof3.q",
+      "u_ch0.ccif",
+      "u_ch0.ccr_pre",
+      "u_ch0.ccr_q",
+      "u_ch1.ccif"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1079,
+     "unproven": 161,
+     "blacklisted": 98,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "u_ch0.ccr_act",
+      "u_ch1.ccr_act",
+      "u_ch2.ccr_act",
+      "u_ch3.ccr_act"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1071,
+     "unproven": 41,
+     "blacklisted": 102,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "u_ch0.below",
+      "u_ch0.match",
+      "u_ch1.below",
+      "u_ch1.match",
+      "u_ch2.below",
+      "u_ch2.match",
+      "u_ch3.below",
+      "u_ch3.match"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1063,
+     "unproven": 41,
+     "blacklisted": 110,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "ocref",
+      "u_ch0.ocref",
+      "u_ch1.ocref",
+      "u_ch2.ocref",
+      "u_ch3.ocref"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1055,
+     "unproven": 41,
+     "blacklisted": 115,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o",
+      "u_ch0.pwm",
+      "u_ch1.pwm",
+      "u_ch2.pwm",
+      "u_ch3.pwm"
+     ]
+    },
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1055,
+     "unproven": 37,
+     "blacklisted": 119,
+     "new_unproven": [
+      "IRQ",
+      "PRDATA",
+      "pwm_o"
+     ]
+    }
+   ],
+   "seconds": 142.7
+  },
+  {
+   "idx": 1,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 10.5
+  },
+  {
+   "idx": 93,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 9.9
+  },
+  {
+   "idx": 3,
+   "kill_runs": 0,
+   "verdict": "equivalent",
+   "why": "every match point proven, without and with -undef",
+   "rounds": [
+    {
+     "undef": false,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    },
+    {
+     "undef": true,
+     "status": "ok",
+     "proven": 1753,
+     "unproven": 0,
+     "blacklisted": 0,
+     "new_unproven": []
+    }
+   ],
+   "seconds": 9.7
+  }
+ ]
+}

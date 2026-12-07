@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The key decoder sees only PWDATA[14:0], so bit 15 is ignored: REFRESH (0xB4E2) is no longer recognised and the non-key value 0xFA3C is taken as START.",
+ "spec_quote": [
+  "The block compares KEY (PWDATA[15:0]) with four key values and ignores PWDATA[31:16].",
+  "A value that is none of the four keys sets KEYERR, recording a suspected runaway write."
+ ],
+ "input_limits": [],
+ "effect": "Writing 0xFA3C to KEY starts the watchdog instead of flagging KEYERR, and the REFRESH key is treated as a bad key, so software can never refresh the watchdog."
+}

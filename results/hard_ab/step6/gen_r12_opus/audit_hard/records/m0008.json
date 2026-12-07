@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The active values of the double-buffered registers reset to their reset value with bit 0 inverted, so PR reads 0xFE, RLR and WINR 0xFFE and EWR 0x001 after reset, contradicting the reset values in the register map.",
+ "spec_quote": [
+  "| 0x008 | PR | 8 | RW, protected, double-buffered | 0xFF | Prescaler: one tick every PR + 1 counting cycles. |",
+  "| 0x00C | RLR | 12 | RW, protected, double-buffered | 0xFFF | Reload value of the counter. |"
+ ],
+ "input_limits": [],
+ "effect": "After reset, reading PR gives 0xFE instead of 0xFF, RLR and WINR give 0xFFE instead of 0xFFF, and EWR gives 0x001 instead of 0x000; the watchdog also counts with these wrong values."
+}

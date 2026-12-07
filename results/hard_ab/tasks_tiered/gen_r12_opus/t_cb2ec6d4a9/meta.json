@@ -1,0 +1,28 @@
+{
+  "task_id": "t_cb2ec6d4a9",
+  "task_type": "bugfix",
+  "label": "off_by_one",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "off_by_one",
+    "line": 219,
+    "before": "wire        pwrap    = (pcnt == psc);",
+    "after": "wire        pwrap    = (pcnt == (psc - 1));"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0050",
+  "spec_quote": [
+    "Prescaler: one tick every PR + 1 counting cycles.",
+    "A *tick cycle* is a counting cycle in which the prescaler count equals the active PR value."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

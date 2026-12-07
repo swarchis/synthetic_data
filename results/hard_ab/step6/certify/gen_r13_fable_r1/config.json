@@ -1,0 +1,90 @@
+{
+ "models": {
+  "openai:gpt-6-luna": {
+   "price_in": 0.2,
+   "price_out": 1.0
+  }
+ },
+ "budget": 7.2469,
+ "max_output": 24000,
+ "effort": "medium",
+ "jobs": 4,
+ "max_attempts": 2,
+ "max_requests_per_attempt": 2,
+ "prompt_sha256": "66f6ae714a9adfb264c4055afcc0ad79386dc9b62e2f8afc3a183f65a2908471",
+ "bugs": [
+  {
+   "key": "gen_r13_fable/m0046",
+   "design": "designs_dec04/gen_r13_fable",
+   "bugs": "results/hard_ab/step6/gen_r13_fable",
+   "idx": 46,
+   "tier": "medium",
+   "op": "priority_swap",
+   "effect": "If software writes 1 to CAUSE.TO on the same edge that a timeout happens, CAUSE.TO reads 0 afterwards, so that timeout is lost from the cause register."
+  },
+  {
+   "key": "gen_r13_fable/m0054",
+   "design": "designs_dec04/gen_r13_fable",
+   "bugs": "results/hard_ab/step6/gen_r13_fable",
+   "idx": 54,
+   "tier": "medium",
+   "op": "priority_swap",
+   "effect": "When an accepted refresh executes on the same edge as a read of EVCNT, NREF is not cleared: it becomes the old count plus one, so the next read reports refreshes that were already counted."
+  },
+  {
+   "key": "gen_r13_fable/m0049",
+   "design": "designs_dec04/gen_r13_fable",
+   "bugs": "results/hard_ab/step6/gen_r13_fable",
+   "idx": 49,
+   "tier": "medium",
+   "op": "priority_swap",
+   "effect": "If software writes 1 to CAUSE.REQ on the same edge as an early refresh, rst_req_o stays low and CAUSE.REQ reads 0, so the reset request for that event never appears."
+  },
+  {
+   "key": "gen_r13_fable/m0055",
+   "design": "designs_dec04/gen_r13_fable",
+   "bugs": "results/hard_ab/step6/gen_r13_fable",
+   "idx": 55,
+   "tier": "medium",
+   "op": "priority_swap",
+   "effect": "When a reset event happens on the same edge as a read of EVCNT, NEVT is not cleared: it becomes the old count plus one, so the next read reports reset events that were already counted."
+  },
+  {
+   "key": "gen_r13_fable/m0048",
+   "design": "designs_dec04/gen_r13_fable",
+   "bugs": "results/hard_ab/step6/gen_r13_fable",
+   "idx": 48,
+   "tier": "medium",
+   "op": "priority_swap",
+   "effect": "When software writes 1 to CAUSE.MULT on the same edge as a timeout event while CAUSE.TO is already 1, CAUSE reads back with MULT = 0 instead of 1, so the repeated reset event is lost."
+  },
+  {
+   "key": "gen_r13_fable/m0051",
+   "design": "designs_dec04/gen_r13_fable",
+   "bugs": "results/hard_ab/step6/gen_r13_fable",
+   "idx": 51,
+   "tier": "hard",
+   "op": "drop_term",
+   "effect": "After more than 255 accepted refreshes without reading EVCNT, the NREF count read back rolls over to a small number instead of staying at 255."
+  },
+  {
+   "key": "gen_r13_fable/m0053",
+   "design": "designs_dec04/gen_r13_fable",
+   "bugs": "results/hard_ab/step6/gen_r13_fable",
+   "idx": 53,
+   "tier": "hard",
+   "op": "drop_term",
+   "effect": "After more than 255 timeout events without reading EVCNT, the NEVT count read back rolls over to a small number instead of staying at 255."
+  },
+  {
+   "key": "gen_r13_fable/m0047",
+   "design": "designs_dec04/gen_r13_fable",
+   "bugs": "results/hard_ab/step6/gen_r13_fable",
+   "idx": 47,
+   "tier": "hard",
+   "op": "priority_swap",
+   "effect": "If software writes 1 to CAUSE.EARLY on exactly the edge where an early refresh executes, CAUSE.EARLY reads back 0 afterwards and the early refresh is not recorded, whereas the spec requires the bit to read 1."
+  }
+ ],
+ "created": "2026-12-05T13:58:22"
+}

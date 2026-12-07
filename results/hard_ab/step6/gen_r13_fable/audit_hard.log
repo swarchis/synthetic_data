@@ -1,0 +1,18 @@
+
+# 2026-12-05T13:51:54-08:00 $ /usr/local/bin/python3 experiments/hard_ab/audit.py designs_dec04/gen_r13_fable results/hard_ab/step6/gen_r13_fable results/hard_ab/step6/gen_r13_fable/audit_hard --tier hard --screen results/hard_ab/step6/gen_r13_fable/screen.json
+[2026-12-05 13:51:55] audit hard: 5 in queue, 0 screened out, 5 to audit in order; quota 14; batch 4, 2 parallel, claude-opus-5-5 effort high
+[2026-12-05 13:51:55] call 1: candidates [29, 51, 7, 53]
+[2026-12-05 13:51:56] call 2: candidates [47]
+[2026-12-05 13:52:47] call 002_47: ok in 0.84 min, 5642 out tokens, 8 turns, records ['m0047']
+[2026-12-05 13:52:47]   m0047: record received
+[2026-12-05 13:52:48]   m0047: keep, KEPT
+[2026-12-05 13:53:07] call 001_29_51_7_53: ok in 1.18 min, 8501 out tokens, 10 turns, records ['m0007', 'm0029', 'm0051', 'm0053']
+[2026-12-05 13:53:07]   m0029: record received
+[2026-12-05 13:53:07]   m0051: record received
+[2026-12-05 13:53:07]   m0007: record received
+[2026-12-05 13:53:07]   m0053: record received
+[2026-12-05 13:53:11]   m0029: equivalent, dropped
+[2026-12-05 13:53:11]   m0051: keep, KEPT
+[2026-12-05 13:53:11]   m0007: equivalent, dropped
+[2026-12-05 13:53:11]   m0053: keep, KEPT
+[2026-12-05 13:53:11] done: 5 done (5 valid audits), 0 pending, 3 kept [51, 53, 47]; 2 calls, 2.0 plan minutes (0.4 per valid audit)

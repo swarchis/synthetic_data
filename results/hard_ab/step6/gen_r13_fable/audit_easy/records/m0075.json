@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "The edit makes IRQ follow INTSTAT ANDed with the current PWDATA bits instead of INTEN, so with INTEN = 0 a set INTSTAT bit raises IRQ whenever PWDATA has that bit set, even on idle bus cycles.",
+ "spec_quote": [
+  "On every edge it takes 1 if (INTSTAT AND INTEN) \u2260 0 and takes 0 otherwise.",
+  "A source whose INTEN bit is 0 sets its INTSTAT bit and has no effect on IRQ."
+ ],
+ "input_limits": [],
+ "effect": "With all interrupt enables at 0, IRQ goes high after a bad key sets INTSTAT.KEYERR, depending on the value on PWDATA, even while PSEL = 0."
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "t_d38dc64d59",
+  "task_type": "bugfix",
+  "label": "drop_term",
+  "seed": "gen_r12_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "drop_term",
+    "line": 162,
+    "before": "assign k_start   = key_wr & is_start;",
+    "after": "assign k_start   = is_start;"
+  },
+  "tier": "easy",
+  "kill_runs": 184,
+  "runs": 200,
+  "candidate": "m0012",
+  "spec_quote": [
+    "After reset the watchdog is stopped (RUN = 0) and CNT is 0xFFF.",
+    "A START write in a cycle with RUN = 0 makes, at its write edge, RUN = 1, CNT = the active RLR value, and the prescaler count 0."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design (generated for this benchmark)",
+  "license": "Apache-2.0",
+  "generator": "hard_ab step6_tasks.py"
+}

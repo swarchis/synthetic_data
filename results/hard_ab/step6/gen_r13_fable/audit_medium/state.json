@@ -1,0 +1,225 @@
+{
+ "candidates": {
+  "46": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "timeout_wins_over_to_clear"
+      ],
+      "mutant_failure": "AssertionError: CAUSE.TO cleared despite same-edge timeout: CAUSE=0x8"
+     },
+     "ok": true
+    },
+    "call": "001_46_54_49_55"
+   },
+   "call": "001_46_54_49_55"
+  },
+  "54": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "nref_restarts_at_one"
+      ],
+      "mutant_failure": "AssertionError: NREF after same-edge read and increment is 3, expected 1"
+     },
+     "ok": true
+    },
+    "call": "001_46_54_49_55"
+   },
+   "call": "001_46_54_49_55"
+  },
+  "49": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "reset_event_wins_over_req_clear"
+      ],
+      "mutant_failure": "AssertionError: CAUSE.REQ cleared despite same-edge reset event: CAUSE=0x2"
+     },
+     "ok": true
+    },
+    "call": "001_46_54_49_55"
+   },
+   "call": "001_46_54_49_55"
+  },
+  "55": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "nevt_restarts_at_one"
+      ],
+      "mutant_failure": "AssertionError: NEVT after same-edge read and reset event is 3, expected 1"
+     },
+     "ok": true
+    },
+    "call": "001_46_54_49_55"
+   },
+   "call": "001_46_54_49_55"
+  },
+  "48": {
+   "attempts": 1,
+   "status": "done",
+   "outcome": {
+    "verdict": "keep",
+    "kept": true,
+    "problems": [],
+    "witness": {
+     "refused": [],
+     "icarus": {
+      "golden": "pass",
+      "golden_failed_tests": [],
+      "golden_failure": "",
+      "mutant": "fail",
+      "mutant_failed_tests": [
+       "mult_collision"
+      ],
+      "mutant_failure": "AssertionError: CAUSE.MULT must stay 1 when a reset event and a clearing write share an edge: CAUSE=0x9"
+     },
+     "ok": true
+    },
+    "call": "002_48"
+   },
+   "call": "002_48"
+  }
+ },
+ "calls": [
+  {
+   "name": "002_48",
+   "start": "2026-12-05T13:48:21",
+   "minutes": 1.16,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 12,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 7591,
+   "input_tokens": 198590,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_01U15T2LthYb4TdbYsFjkarC', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r13_fable__audit_medium__a3a05f6f/002_"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    48
+   ],
+   "records_written": [
+    "m0048"
+   ],
+   "received": [
+    48
+   ]
+  },
+  {
+   "name": "001_46_54_49_55",
+   "start": "2026-12-05T13:48:20",
+   "minutes": 2.13,
+   "rc": 0,
+   "timed_out": false,
+   "subtype": "success",
+   "is_error": false,
+   "num_turns": 11,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "output_tokens": 15480,
+   "input_tokens": 239564,
+   "denials": [
+    "{'tool_name': 'Bash', 'tool_use_id': 'toolu_015Z2CsAa8CE3EaPYgBURu2g', 'tool_input': {'command': 'cd /Users/Shared/rtl-env-gen/audit/results__hard_ab__step6__gen_r13_fable__audit_medium__a3a05f6f/001_"
+   ],
+   "api_error": null,
+   "api_error_status": null,
+   "ok": true,
+   "limited": false,
+   "auth": false,
+   "error": "",
+   "idxs": [
+    46,
+    54,
+    49,
+    55
+   ],
+   "records_written": [
+    "m0046",
+    "m0049",
+    "m0054",
+    "m0055"
+   ],
+   "received": [
+    46,
+    54,
+    49,
+    55
+   ]
+  }
+ ],
+ "limit_waits": 0,
+ "settings": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "batch": 4,
+  "parallel": 2,
+  "call_timeout_min": 75,
+  "max_tries": 3,
+  "tier": "medium",
+  "quota": 13,
+  "design": "designs_dec04/gen_r13_fable",
+  "bugs": "results/hard_ab/step6/gen_r13_fable",
+  "screen": null,
+  "screen_sha256": null,
+  "only": null,
+  "prompt_sha256": "80cd10d271b4790cdbbb246ed8dba97aec833e46307657e3af9e1e16a5571065"
+ },
+ "next_call": 3,
+ "running": {}
+}

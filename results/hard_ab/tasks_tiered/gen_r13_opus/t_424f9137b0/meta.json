@@ -1,0 +1,27 @@
+{
+  "task_id": "t_424f9137b0",
+  "task_type": "bugfix",
+  "label": "stage_swap",
+  "seed": "gen_r13_opus",
+  "top": "gen_wdt",
+  "bug": {
+    "type": "stage_swap",
+    "line": 258,
+    "before": "assign bad_key     = key_wr & ~(is_start | is_unlock | is_refresh | is_relock);",
+    "after": "assign bad_key     = key_wr & ~(is_start | unlk | is_refresh | is_relock);"
+  },
+  "tier": "easy",
+  "kill_runs": 200,
+  "runs": 200,
+  "candidate": "m0032",
+  "spec_quote": [
+    "A value that is none of the four keys sets KEYERR, recording a suspected runaway write."
+  ],
+  "certificate": null,
+  "failing_tests": [
+    "witness"
+  ],
+  "source": "original design written for this benchmark",
+  "license": "original work, no third-party source",
+  "generator": "hard_ab step6_tasks.py"
+}

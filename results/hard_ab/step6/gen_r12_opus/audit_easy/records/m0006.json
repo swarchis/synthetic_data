@@ -1,0 +1,10 @@
+{
+ "verdict": "keep",
+ "reason": "A permitted write to a double-buffered register while its busy bit is 1 replaces the pending value (and delays the update) instead of being ignored.",
+ "spec_quote": [
+  "A permitted write in a cycle where the register's busy bit is 1 is ignored.",
+  "The pending value is not replaced."
+ ],
+ "input_limits": [],
+ "effect": "Writing RLR twice before the first value becomes active makes the second value become active instead of the first."
+}
