@@ -1,0 +1,22 @@
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      90.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    90.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r11_opus      90.0%   90.0%   0.90/0.90                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       3/3
+  compare_flip     4/4
+  const_change     3/4
+  delete_stmt      1/1
+  drop_not         5/5
+  invert_if        4/5
+  logic_flip       2/3
+  multi2           5/5
+  multi3           3/3
+  multi4           2/2
+  signal_swap      4/5

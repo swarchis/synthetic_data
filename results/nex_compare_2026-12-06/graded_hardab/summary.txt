@@ -1,0 +1,25 @@
+agent      handoff:nex
+suites     16 over 16 designs
+strict     93.9% mean (0 unless the suite passes on the correct design)
+partial    93.9% mean (tests that fail on the correct design dropped)
+outcomes   graded 16
+
+by design (strict mean; partial mean; each suite strict/partial)
+  gen_r10_fable     82.5%   82.5%   0.82/0.82
+  gen_r10_opus      90.0%   90.0%   0.90/0.90
+  gen_r11_fable     95.0%   95.0%   0.95/0.95
+  gen_r11_opus      90.0%   90.0%   0.90/0.90
+  gen_r12_fable    100.0%  100.0%   1.00/1.00
+  gen_r12_opus      97.5%   97.5%   0.97/0.97
+  gen_r13_fable    100.0%  100.0%   1.00/1.00
+  gen_r13_opus      97.5%   97.5%   0.97/0.97
+  gen_r14_fable    100.0%  100.0%   1.00/1.00
+  gen_r14_opus     100.0%  100.0%   1.00/1.00
+  gen_r15_fable     95.0%   95.0%   0.95/0.95
+  gen_r15_opus      92.5%   92.5%   0.93/0.93
+  gen_r8_fable      97.5%   97.5%   0.97/0.97
+  gen_r8_opus       90.0%   90.0%   0.90/0.90
+  gen_r9_fable      95.0%   95.0%   0.95/0.95
+  gen_r9_opus       80.0%   80.0%   0.80/0.80
+
+run folders: gen_r10_fable, gen_r10_opus, gen_r11_fable, gen_r11_opus, gen_r12_fable, gen_r12_opus, gen_r13_fable, gen_r13_opus, gen_r14_fable, gen_r14_opus, gen_r15_fable, gen_r15_opus, gen_r8_fable, gen_r8_opus, gen_r9_fable, gen_r9_opus

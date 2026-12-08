@@ -1,0 +1,454 @@
+== gen_r10_fable: 1 suites -> /out/gen_r10_fable
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r10_fable#0      graded       score 0.82 partial 0.82  caught 33/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      82.5% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    82.5% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r10_fable     82.5%   82.5%   0.82/0.82                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       2/5
+  compare_flip     2/3
+  const_change     4/5
+  delete_stmt      3/4
+  drop_not         5/5
+  invert_if        2/3
+  logic_flip       3/3
+  multi2           2/2
+  multi3           1/1
+  multi4           4/4
+  signal_swap      5/5
+
+== gen_r10_opus: 1 suites -> /out/gen_r10_opus
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r10_opus#0       graded       score 0.90 partial 0.90  caught 36/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      90.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    90.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r10_opus      90.0%   90.0%   0.90/0.90                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       2/3
+  compare_flip     4/4
+  const_change     3/4
+  delete_stmt      4/5
+  drop_not         2/2
+  invert_if        4/4
+  logic_flip       2/3
+  multi2           5/5
+  multi3           5/5
+  multi4           4/4
+  signal_swap      1/1
+
+== gen_r11_fable: 1 suites -> /out/gen_r11_fable
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r11_fable#0      graded       score 0.95 partial 0.95  caught 38/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      95.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    95.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r11_fable     95.0%   95.0%   0.95/0.95                          40
+
+bugs caught by label (over suites that passed golden)
+  compare_flip     4/4
+  const_change     4/4
+  delete_stmt      2/4
+  drop_not         7/7
+  invert_if        4/4
+  logic_flip       5/5
+  multi2           3/3
+  multi3           1/1
+  multi4           4/4
+  signal_swap      4/4
+
+== gen_r11_opus: 1 suites -> /out/gen_r11_opus
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r11_opus#0       graded       score 0.90 partial 0.90  caught 36/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      90.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    90.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r11_opus      90.0%   90.0%   0.90/0.90                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       3/3
+  compare_flip     4/4
+  const_change     3/4
+  delete_stmt      1/1
+  drop_not         5/5
+  invert_if        4/5
+  logic_flip       2/3
+  multi2           5/5
+  multi3           3/3
+  multi4           2/2
+  signal_swap      4/5
+
+== gen_r12_fable: 1 suites -> /out/gen_r12_fable
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r12_fable#0      graded       score 1.00 partial 1.00  caught 40/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      100.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    100.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r12_fable    100.0%  100.0%   1.00/1.00                          40
+
+bugs caught by label (over suites that passed golden)
+  compare_flip     4/4
+  const_change     6/6
+  delete_stmt      6/6
+  drop_not         3/3
+  invert_if        2/2
+  logic_flip       1/1
+  multi2           3/3
+  multi3           4/4
+  multi4           6/6
+  signal_swap      5/5
+
+== gen_r12_opus: 1 suites -> /out/gen_r12_opus
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r12_opus#0       graded       score 0.97 partial 0.97  caught 39/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      97.5% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    97.5% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r12_opus      97.5%   97.5%   0.97/0.97                          40
+
+bugs caught by label (over suites that passed golden)
+  compare_flip     4/4
+  const_change     3/3
+  delete_stmt      4/4
+  drop_not         5/5
+  invert_if        3/3
+  logic_flip       5/5
+  multi2           4/4
+  multi3           7/7
+  multi4           3/3
+  signal_swap      1/2
+
+== gen_r13_fable: 1 suites -> /out/gen_r13_fable
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r13_fable#0      graded       score 1.00 partial 1.00  caught 40/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      100.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    100.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r13_fable    100.0%  100.0%   1.00/1.00                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       2/2
+  compare_flip     3/3
+  const_change     3/3
+  delete_stmt      7/7
+  drop_not         7/7
+  invert_if        4/4
+  logic_flip       2/2
+  multi2           4/4
+  multi3           3/3
+  multi4           3/3
+  signal_swap      2/2
+
+== gen_r13_opus: 1 suites -> /out/gen_r13_opus
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r13_opus#0       graded       score 0.97 partial 0.97  caught 39/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      97.5% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    97.5% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r13_opus      97.5%   97.5%   0.97/0.97                          40
+
+bugs caught by label (over suites that passed golden)
+  compare_flip     5/5
+  const_change     0/1
+  delete_stmt      8/8
+  drop_not         5/5
+  invert_if        3/3
+  logic_flip       3/3
+  multi2           3/3
+  multi3           3/3
+  multi4           5/5
+  signal_swap      4/4
+
+== gen_r14_fable: 1 suites -> /out/gen_r14_fable
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r14_fable#0      graded       score 1.00 partial 1.00  caught 40/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      100.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    100.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r14_fable    100.0%  100.0%   1.00/1.00                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       3/3
+  compare_flip     2/2
+  const_change     3/3
+  delete_stmt      3/3
+  drop_not         4/4
+  invert_if        4/4
+  logic_flip       5/5
+  multi2           5/5
+  multi3           2/2
+  multi4           5/5
+  signal_swap      4/4
+
+== gen_r14_opus: 1 suites -> /out/gen_r14_opus
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r14_opus#0       graded       score 1.00 partial 1.00  caught 40/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      100.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    100.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r14_opus     100.0%  100.0%   1.00/1.00                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       4/4
+  compare_flip     4/4
+  const_change     5/5
+  delete_stmt      3/3
+  drop_not         4/4
+  invert_if        4/4
+  logic_flip       4/4
+  multi2           4/4
+  multi3           2/2
+  multi4           3/3
+  signal_swap      3/3
+
+== gen_r15_fable: 1 suites -> /out/gen_r15_fable
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r15_fable#0      graded       score 0.95 partial 0.95  caught 38/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      95.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    95.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r15_fable     95.0%   95.0%   0.95/0.95                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       5/5
+  compare_flip     3/3
+  const_change     5/6
+  drop_not         5/5
+  invert_if        4/4
+  logic_flip       5/5
+  multi2           4/4
+  multi3           3/3
+  multi4           2/2
+  signal_swap      2/3
+
+== gen_r15_opus: 1 suites -> /out/gen_r15_opus
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r15_opus#0       graded       score 0.93 partial 0.93  caught 37/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      92.5% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    92.5% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r15_opus      92.5%   92.5%   0.93/0.93                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       2/2
+  compare_flip     5/5
+  const_change     2/3
+  delete_stmt      5/6
+  drop_not         3/3
+  invert_if        4/4
+  logic_flip       3/3
+  multi2           2/2
+  multi3           5/5
+  multi4           4/4
+  signal_swap      2/3
+
+== gen_r8_fable: 1 suites -> /out/gen_r8_fable
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r8_fable#0       graded       score 0.97 partial 0.97  caught 39/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      97.5% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    97.5% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r8_fable      97.5%   97.5%   0.97/0.97                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       4/4
+  compare_flip     4/4
+  const_change     5/5
+  delete_stmt      1/1
+  drop_not         2/2
+  invert_if        3/3
+  logic_flip       4/4
+  multi2           8/8
+  multi3           4/4
+  multi4           3/3
+  signal_swap      1/2
+
+== gen_r8_opus: 1 suites -> /out/gen_r8_opus
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r8_opus#0        graded       score 0.90 partial 0.90  caught 36/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      90.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    90.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r8_opus       90.0%   90.0%   0.90/0.90                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       2/2
+  compare_flip     3/3
+  const_change     1/1
+  delete_stmt      2/3
+  drop_not         3/4
+  invert_if        4/5
+  logic_flip       3/3
+  multi2           1/1
+  multi3           7/7
+  multi4           4/4
+  signal_swap      6/7
+
+== gen_r9_fable: 1 suites -> /out/gen_r9_fable
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r9_fable#0       graded       score 0.95 partial 0.95  caught 38/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      95.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    95.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r9_fable      95.0%   95.0%   0.95/0.95                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       3/3
+  compare_flip     3/3
+  const_change     2/4
+  delete_stmt      4/4
+  drop_not         4/4
+  invert_if        5/5
+  logic_flip       2/2
+  multi2           5/5
+  multi3           3/3
+  multi4           4/4
+  signal_swap      3/3
+
+== gen_r9_opus: 1 suites -> /out/gen_r9_opus
+grading 1 answers (0 already graded), 4 at a time
+  [1/1] gen_r9_opus#0        graded       score 0.80 partial 0.80  caught 32/40
+
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      80.0% mean over 1 suites (strict: 0 unless the suite passes golden)
+partial    80.0% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  gen_r9_opus       80.0%   80.0%   0.80/0.80                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       1/1
+  compare_flip     4/5
+  const_change     6/7
+  delete_stmt      1/2
+  drop_not         3/3
+  invert_if        1/2
+  logic_flip       2/3
+  multi2           2/3
+  multi3           4/4
+  multi4           6/6
+  signal_swap      2/4
+
+
+agent      handoff:nex
+suites     16 over 16 designs
+strict     93.9% mean (0 unless the suite passes on the correct design)
+partial    93.9% mean (tests that fail on the correct design dropped)
+outcomes   graded 16
+
+by design (strict mean; partial mean; each suite strict/partial)
+  gen_r10_fable     82.5%   82.5%   0.82/0.82
+  gen_r10_opus      90.0%   90.0%   0.90/0.90
+  gen_r11_fable     95.0%   95.0%   0.95/0.95
+  gen_r11_opus      90.0%   90.0%   0.90/0.90
+  gen_r12_fable    100.0%  100.0%   1.00/1.00
+  gen_r12_opus      97.5%   97.5%   0.97/0.97
+  gen_r13_fable    100.0%  100.0%   1.00/1.00
+  gen_r13_opus      97.5%   97.5%   0.97/0.97
+  gen_r14_fable    100.0%  100.0%   1.00/1.00
+  gen_r14_opus     100.0%  100.0%   1.00/1.00
+  gen_r15_fable     95.0%   95.0%   0.95/0.95
+  gen_r15_opus      92.5%   92.5%   0.93/0.93
+  gen_r8_fable      97.5%   97.5%   0.97/0.97
+  gen_r8_opus       90.0%   90.0%   0.90/0.90
+  gen_r9_fable      95.0%   95.0%   0.95/0.95
+  gen_r9_opus       80.0%   80.0%   0.80/0.80
+
+run folders: gen_r10_fable, gen_r10_opus, gen_r11_fable, gen_r11_opus, gen_r12_fable, gen_r12_opus, gen_r13_fable, gen_r13_opus, gen_r14_fable, gen_r14_opus, gen_r15_fable, gen_r15_opus, gen_r8_fable, gen_r8_opus, gen_r9_fable, gen_r9_opus
+
