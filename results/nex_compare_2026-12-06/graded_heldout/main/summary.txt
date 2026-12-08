@@ -1,0 +1,26 @@
+model      handoff:nex (effort n/a, prompt handoff-ts2)
+task       spec-only test suite; score = share of hidden buggy versions caught, if it passes golden
+score      58.8% mean over 4 suites (strict: 0 unless the suite passes golden)
+partial    74.4% mean (tests that fail golden dropped, the rest still count)
+outcomes   graded 3, fails_golden 1
+cost       $0.0000 (prices in/out per 1M: $0.0 / $0.0)
+
+by seed (strict mean; partial mean; each suite strict/partial; mutants)
+  ef_psram          87.5%   87.5%   0.88/0.88                          40
+  oc_ac97            0.0%   62.5%   FG/0.62                            40
+  oc_fpu            57.5%   57.5%   0.57/0.57                          40
+  oc_i2c            90.0%   90.0%   0.90/0.90                          40
+
+bugs caught by label (over suites that passed golden)
+  arith_flip       11/14
+  compare_flip     8/11
+  const_change     6/13
+  delete_stmt      8/9
+  drop_not         14/17
+  invert_if        8/8
+  logic_flip       6/9
+  multi2           8/9
+  multi3           9/9
+  multi4           5/6
+  signal_swap      6/10
+  state_swap       5/5

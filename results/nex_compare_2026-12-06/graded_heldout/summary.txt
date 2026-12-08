@@ -1,0 +1,19 @@
+agent      handoff:nex
+suites     10 over 10 designs
+strict     65.2% mean (0 unless the suite passes on the correct design)
+partial    78.2% mean (tests that fail on the correct design dropped)
+outcomes   graded 8, fails_golden 2
+
+by design (strict mean; partial mean; each suite strict/partial)
+  ef_psram          87.5%   87.5%   0.88/0.88
+  gen_r1_fable      87.5%   87.5%   0.88/0.88
+  gen_r1_opus       87.5%   87.5%   0.88/0.88
+  gen_r2_fable      95.0%   95.0%   0.95/0.95
+  gen_r2_opus        0.0%   67.5%   FG/0.68
+  gen_r3_fable      67.5%   67.5%   0.68/0.68
+  gen_r3_opus       80.0%   80.0%   0.80/0.80
+  oc_ac97            0.0%   62.5%   FG/0.62
+  oc_fpu            57.5%   57.5%   0.57/0.57
+  oc_i2c            90.0%   90.0%   0.90/0.90
+
+run folders: gen_r1_fable, gen_r1_opus, gen_r2_fable, gen_r2_opus, gen_r3_fable, gen_r3_opus, main
