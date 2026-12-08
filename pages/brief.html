@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Four Verification Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0f161c;
+  --surface: #16212a;
+  --surface-2: #1b2832;
+  --ink: #e6ecf0;
+  --muted: #9aa9b4;
+  --rule: #2a3843;
+  --accent: #5cc4ae;
+  --accent-soft: #173a35;
+  --terra: #5cc4ae;
+  --opus: #93a8ff;
+  --fable: #e8b768;
+  --fail: #e3866f;
+  --grid: rgba(230, 236, 240, 0.04);
+  --track: rgba(230, 236, 240, 0.07);
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.page { max-width: 960px; margin: 0 auto; padding: 0 20px 72px; display: grid; gap: 80px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 3.4rem); line-height: 1.05; font-weight: 800; font-stretch: 85%; }
+h2 { font-size: 1.65rem; line-height: 1.2; font-weight: 700; font-stretch: 90%; }
+h3 { font-size: 1.45rem; font-weight: 800; font-stretch: 85%; line-height: 1.15; }
+p { margin: 0; }
+section { display: grid; gap: 22px; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); }
+
+/* nav */
+nav.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+nav.toc .inner { max-width: 960px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 4px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+nav.toc .inner::-webkit-scrollbar { display: none; }
+nav.toc .brand { font-family: var(--font-mono); font-size: 0.78rem; margin-right: 10px; white-space: nowrap; }
+nav.toc a { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); text-decoration: none; padding: 5px 9px; border-radius: 4px; white-space: nowrap; }
+nav.toc a:hover { color: var(--ink); background: var(--track); }
+nav.toc a b { color: var(--accent); font-weight: 500; margin-right: 4px; }
+
+/* section heads */
+.sec-head { display: grid; gap: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); display: flex; gap: 10px; align-items: center; }
+.eyebrow .num { color: var(--ink); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); padding: 1px 7px; border-radius: 3px; }
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.kicker { color: var(--muted); max-width: 64ch; }
+
+/* hero */
+header.hero { padding-top: 52px; display: grid; gap: 24px; }
+.hero .tag { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr) 1.3fr; gap: 0; border-top: 2px solid var(--ink); padding-top: 20px; align-items: end; }
+.trio .stat { display: grid; gap: 4px; padding-right: 16px; }
+.trio .v { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 6.4vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.trio .who { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.trio .cap { color: var(--muted); font-size: 0.95rem; border-left: 1px solid var(--rule); padding-left: 18px; }
+.trio .cap strong { color: var(--ink); font-weight: 600; }
+
+.minis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mini { text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: grid; gap: 10px; transition: border-color .15s, transform .15s; }
+.mini:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--rule)); transform: translateY(-2px); }
+.mini .nm { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+.mini .sub { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.spark { display: flex; gap: 5px; align-items: flex-end; height: 54px; border-bottom: 1px solid var(--rule); }
+.spark i { flex: 1; border-radius: 2px 2px 0 0; min-height: 2px; }
+.spark i.t { background: var(--terra); } .spark i.o { background: var(--opus); } .spark i.f { background: var(--fable); }
+.mini .best { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+.mini .best b { color: var(--ink); font-weight: 500; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.84rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.sw.t { background: var(--terra); } .sw.o { background: var(--opus); } .sw.f { background: var(--fable); }
+.sw.ghost { background: transparent; border: 1px dashed var(--muted); }
+
+/* task flow */
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1.2fr auto 1fr; align-items: stretch; }
+.flow .node { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.flow .node .n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+.flow .node p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+.flow .arrow { display: grid; place-items: center; color: var(--accent); font-family: var(--font-mono); padding: 0 6px; }
+.flow .hidden { border-style: dashed; }
+.bugs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+.bugs i { width: 9px; height: 9px; border-radius: 2px; background: color-mix(in srgb, var(--fail) 55%, transparent); }
+.bugs i.ok { background: var(--accent); width: 20px; }
+.defs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.def { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; font-size: 0.92rem; color: var(--muted); }
+.def strong { color: var(--ink); display: block; font-weight: 600; }
+
+/* design panels */
+.design { display: grid; grid-template-columns: 250px 1fr; gap: 28px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 26px; position: relative; overflow: hidden; }
+.design::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--terra), var(--opus), var(--fable)); opacity: .7; }
+.design .left { display: grid; gap: 16px; align-content: start; }
+.design .idx { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
+.chip { width: 100%; height: auto; display: block; }
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.specs div { display: grid; }
+.specs .v { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.specs .k { font-size: 0.76rem; color: var(--muted); }
+.design .right { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.design .blurb { color: var(--muted); max-width: 60ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink); background: var(--surface-2); border: 1px solid var(--rule); padding: 3px 8px; border-radius: 999px; }
+
+.bars { display: grid; gap: 9px; padding: 14px 0 4px; border-top: 1px solid var(--rule); }
+.bar { display: grid; grid-template-columns: 86px minmax(0,1fr) 112px; gap: 12px; align-items: center; }
+.bar .who { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.track { position: relative; height: 20px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.track .p { position: absolute; inset: 0 auto 0 0; border-radius: 3px; border: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent); border-left: 0; }
+.track .s { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+.track::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(230,236,240,0.1); }
+.bar.t .s { background: var(--terra); } .bar.t .p { background: color-mix(in srgb, var(--terra) 18%, transparent); }
+.bar.o .s { background: var(--opus); }  .bar.o .p { background: color-mix(in srgb, var(--opus) 18%, transparent); }
+.bar.f .s { background: var(--fable); } .bar.f .p { background: color-mix(in srgb, var(--fable) 18%, transparent); }
+.bar .val { font-family: var(--font-mono); font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar .val em { font-style: normal; color: var(--muted); }
+.bar .val sup { color: var(--fable); }
+
+.slip { display: grid; gap: 8px; }
+.slip .h { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.slip ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.slip li { font-size: 0.9rem; color: var(--muted); padding-left: 18px; position: relative; }
+.slip li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--fail) 70%, transparent); }
+.slip li b { color: var(--ink); font-weight: 600; }
+.foot { font-size: 0.8rem; color: var(--muted); border-left: 2px solid var(--fable); padding-left: 10px; }
+
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.tier { display: grid; gap: 6px; }
+.tier .lab { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.tier .cols { display: flex; gap: 4px; align-items: flex-end; height: 64px; border-bottom: 1px solid var(--rule); }
+.tier .cols i { flex: 1; border-radius: 2px 2px 0 0; position: relative; }
+.tier .cols i span { position: absolute; top: -17px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-style: normal; font-size: 0.64rem; color: var(--muted); }
+.tier .cols i.t { background: var(--terra); } .tier .cols i.o { background: var(--opus); } .tier .cols i.f { background: var(--fable); }
+
+/* dial */
+.dial { display: grid; grid-template-columns: 1fr 1.3fr; gap: 28px; align-items: center; }
+.dial .rows { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 22px; }
+.drow { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: center; }
+.drow .who { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+.dtrack { position: relative; height: 26px; }
+.dtrack::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+.dtrack .a, .dtrack .b { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 50%; }
+.dtrack .a { background: var(--bg); border: 2px solid var(--muted); }
+.dtrack .line { position: absolute; top: 50%; height: 3px; transform: translateY(-50%); border-radius: 2px; }
+.dtrack .lbl { position: absolute; top: -6px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); white-space: nowrap; }
+.drow.t .b, .drow.t .line { background: var(--terra); }
+.drow.o .b, .drow.o .line { background: var(--opus); }
+.drow.f .b, .drow.f .line { background: var(--fable); }
+.dial .axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); padding-left: 88px; }
+.dial p { color: var(--muted); }
+.dial p strong { color: var(--ink); font-weight: 600; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; }
+.step { padding: 18px 18px 18px 0; display: grid; gap: 8px; align-content: start; border-top: 2px solid var(--rule); position: relative; }
+.step::before { content: ""; position: absolute; top: -2px; left: 0; width: 40px; height: 2px; background: var(--accent); }
+.step .n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+.step h4 { margin: 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; }
+.step p { font-size: 0.9rem; color: var(--muted); }
+.deliver { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--rule)); border-radius: 10px; padding: 22px 24px; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; align-items: start; }
+.deliver .h { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.deliver ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.93rem; color: var(--muted); }
+.deliver ul b { color: var(--ink); font-weight: 600; }
+
+/* trust */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); }
+.fact { padding: 16px 16px 16px 0; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.fact .v { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; }
+.fact .k { color: var(--muted); font-size: 0.88rem; }
+
+footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 8px; }
+footer sup { color: var(--fable); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 820px) {
+  .trio { grid-template-columns: repeat(3, 1fr); }
+  .trio .cap { grid-column: 1 / -1; border-left: 0; padding-left: 0; padding-top: 14px; }
+  .minis { grid-template-columns: 1fr 1fr; }
+  .design { grid-template-columns: 1fr; padding: 20px; }
+  .design .left { grid-template-columns: 180px 1fr; align-items: start; }
+  .flow { grid-template-columns: 1fr; }
+  .flow .arrow { transform: rotate(90deg); padding: 4px 0; }
+  .dial, .defs { grid-template-columns: 1fr; }
+  .steps, .facts { grid-template-columns: 1fr 1fr; }
+  .deliver { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .design .left { grid-template-columns: 1fr; }
+  .design .left .chip { max-width: 240px; }
+  .bar { grid-template-columns: 52px minmax(0,1fr) 96px; gap: 8px; }
+  .steps, .facts { grid-template-columns: 1fr; }
+  .tiers { gap: 8px; }
+  .dial .axis { padding-left: 76px; }
+  .drow { grid-template-columns: 64px 1fr; }
+}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Sections">
+  <div class="inner">
+    <span class="brand">rtl-env</span>
+    <a href="#task"><b>01</b>Task</a>
+    <a href="#can"><b>02</b>CAN</a>
+    <a href="#timer"><b>03</b>Timer</a>
+    <a href="#i2s"><b>04</b>I2S/TDM</a>
+    <a href="#onewire"><b>05</b>1-Wire</a>
+    <a href="#dial"><b>06</b>Difficulty</a>
+    <a href="#pilot"><b>07</b>Your agent</a>
+    <a href="#trust"><b>08</b>Trust</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="tag">rtl-env · design brief · November 2026</div>
+    <h1>Four designs frontier agents can't yet verify</h1>
+    <p class="lede">Each is an original, production-style peripheral with a written spec and hidden bugs. The agent gets <strong>only the spec</strong> and must write a test suite that catches the bugs. A simulator decides the score, not a judge model.</p>
+
+    <div class="trio">
+      <div class="stat"><span class="v" style="color:var(--terra)">40%</span><span class="who">GPT-6.1 Terra</span></div>
+      <div class="stat"><span class="v" style="color:var(--opus)">35%</span><span class="who">Claude Opus 5.5</span></div>
+      <div class="stat"><span class="v" style="color:var(--fable)">64%</span><span class="who">Claude Fable 5.2</span></div>
+      <p class="cap">Mean strict score across the four designs. A suite earns credit only if <strong>every check passes on the correct design</strong>, as a real regression suite must.</p>
+    </div>
+
+    <div class="minis">
+      <a class="mini" href="#can"><span class="sub">APB3 · 1,463 lines</span><span class="nm">CAN 2.0B controller</span>
+        <div class="spark" aria-label="Terra 46, Opus 0, Fable 28"><i class="t" style="height:46.2%"></i><i class="o" style="height:0%"></i><i class="f" style="height:27.9%"></i></div>
+        <span class="best">best <b>46%</b></span></a>
+      <a class="mini" href="#timer"><span class="sub">APB3 · 1,440 lines</span><span class="nm">General-purpose timer</span>
+        <div class="spark" aria-label="Terra 22, Opus 65, Fable 66"><i class="t" style="height:22.1%"></i><i class="o" style="height:65.4%"></i><i class="f" style="height:66.1%"></i></div>
+        <span class="best">best <b>66%</b></span></a>
+      <a class="mini" href="#i2s"><span class="sub">APB3 · 1,051 lines</span><span class="nm">I2S / TDM audio port</span>
+        <div class="spark" aria-label="Terra 58, Opus 24, Fable 63"><i class="t" style="height:57.8%"></i><i class="o" style="height:23.8%"></i><i class="f" style="height:62.5%"></i></div>
+        <span class="best">best <b>63%</b></span></a>
+      <a class="mini" href="#onewire"><span class="sub">APB3 · 1,253 lines</span><span class="nm">1-Wire bus master</span>
+        <div class="spark" aria-label="Terra 34, Opus 50, Fable 100"><i class="t" style="height:34.4%"></i><i class="o" style="height:50%"></i><i class="f" style="height:100%"></i></div>
+        <span class="best">best <b>100%</b> · others ≤ 50%</span></a>
+    </div>
+    <div class="legend"><span><i class="sw t"></i>GPT-6.1 Terra</span><span><i class="sw o"></i>Claude Opus 5.5</span><span><i class="sw f"></i>Claude Fable 5.2</span></div>
+  </header>
+
+  <section id="task">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">01</span>The task</div>
+      <h2>Read the spec, write the tests, catch the hidden bugs</h2>
+    </div>
+    <div class="flow">
+      <div class="node"><span class="n">input</span><strong>Spec + ports</strong><p>A 300–500 line spec and the port list. Never the RTL.</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="n">agent writes</span><strong>cocotb suite</strong><p>Python tests, run offline in a sandbox.</p></div>
+      <div class="arrow">→</div>
+      <div class="node hidden"><span class="n">hidden run</span><strong>1 correct + 35–40 buggy</strong><p>Subtle, realistic bugs.</p>
+        <div class="bugs" aria-hidden="true"><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="n">output</span><strong>Two scores</strong><p>Strict and partial share of bugs caught.</p></div>
+    </div>
+    <div class="defs">
+      <p class="def"><strong>Strict (solid bar)</strong>Share of bugs caught. Zero if any check fails on the correct design, since a suite with false alarms is unusable.</p>
+      <p class="def"><strong>Partial (dashed bar)</strong>Drops the wrong checks and scores the rest. The gap between the two is coverage lost to misreading the spec.</p>
+    </div>
+  </section>
+
+  <!-- ================= CAN ================= -->
+  <section id="can">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">02</span>Design 1 · hardest overall</div>
+    </div>
+    <article class="design">
+      <div class="left">
+        <svg class="chip" viewBox="0 0 250 190" role="img" aria-label="CAN controller block: APB3 in, two CAN transmit outputs and a shared receive input">
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa9b4">
+            <g stroke="#2a3843" stroke-width="2"><line x1="20" y1="50" x2="62" y2="50"/><line x1="20" y1="80" x2="62" y2="80"/><line x1="20" y1="110" x2="62" y2="110"/><line x1="20" y1="140" x2="62" y2="140"/><line x1="188" y1="60" x2="230" y2="60"/><line x1="188" y1="95" x2="230" y2="95"/><line x1="188" y1="130" x2="230" y2="130"/></g>
+            <text x="20" y="44">PADDR</text><text x="20" y="74">PWDATA</text><text x="20" y="104">PRDATA</text><text x="20" y="134">IRQ</text>
+            <text x="230" y="54" text-anchor="end" fill="#5cc4ae">can0_tx</text><text x="230" y="89" text-anchor="end" fill="#5cc4ae">can1_tx</text><text x="230" y="124" text-anchor="end" fill="#5cc4ae">can_rx</text>
+          </g>
+          <rect x="62" y="22" width="126" height="146" rx="8" fill="#1b2832" stroke="#5cc4ae" stroke-opacity=".55"/>
+          <rect x="74" y="34" width="102" height="54" rx="4" fill="none" stroke="#2a3843"/><text x="125" y="58" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="12" fill="#e6ecf0">CH 0</text><text x="125" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4">TX buf · RX FIFO×4</text>
+          <rect x="74" y="98" width="102" height="54" rx="4" fill="none" stroke="#2a3843"/><text x="125" y="122" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="12" fill="#e6ecf0">CH 1</text><text x="125" y="137" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4">wired-AND bus</text>
+          <text x="125" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5cc4ae">gen_can</text>
+        </svg>
+        <div class="specs">
+          <div><span class="v">1,463</span><span class="k">lines of RTL</span></div>
+          <div><span class="v">40</span><span class="k">hidden bugs</span></div>
+          <div><span class="v">2</span><span class="k">channels, one bus</span></div>
+          <div><span class="v">APB3</span><span class="k">host interface</span></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="idx">Dual-channel CAN 2.0B controller</div>
+        <h3>Two controllers arbitrating on one bus</h3>
+        <p class="blurb">Standard and extended frames, bit timing with resynchronization, fault confinement through error-passive and bus-off, and an acceptance filter. Both channels share a modeled wired-AND bus, so one channel's traffic shows up at the other.</p>
+        <div class="chips"><span>arbitration</span><span>bit stuffing</span><span>TEC / REC</span><span>bus-off</span><span>listen-only</span><span>loopback</span><span>code / mask filter</span></div>
+        <div class="bars">
+          <div class="bar t"><span class="who">Terra</span><div class="track"><i class="p" style="width:67.2%"></i><i class="s" style="width:46.2%"></i></div><span class="val">46% <em>· 67%</em></span></div>
+          <div class="bar o"><span class="who">Opus</span><div class="track"><i class="p" style="width:56.2%"></i><i class="s" style="width:0%"></i></div><span class="val">0% <em>· 56%</em></span></div>
+          <div class="bar f"><span class="who">Fable</span><div class="track"><i class="p" style="width:27.9%"></i><i class="s" style="width:27.9%"></i></div><span class="val">28%<sup>1</sup> <em>· 28%</em></span></div>
+        </div>
+        <div class="slip"><span class="h">Where agents slip</span>
+          <ul>
+            <li><b>Leaving reset mode.</b> The MODE write that exits reset also loads listen-only and loopback. The spec says so, and five suites assumed otherwise.</li>
+            <li><b>Default filter.</b> The acceptance mask resets to "accept identifier 0 only". Setup code that skips it silently drops frames.</li>
+          </ul>
+        </div>
+        <p class="foot"><sup>1</sup> 5 of Fable's 7 suites returned no runnable code. The 2 that ran caught 39 of 40 bugs each.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= TIMER ================= -->
+  <section id="timer">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">03</span>Design 2 · hardest bugs</div>
+    </div>
+    <article class="design">
+      <div class="left">
+        <svg class="chip" viewBox="0 0 250 190" role="img" aria-label="Timer block: APB3 in, four capture inputs and four PWM outputs">
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa9b4">
+            <g stroke="#2a3843" stroke-width="2"><line x1="20" y1="50" x2="62" y2="50"/><line x1="20" y1="80" x2="62" y2="80"/><line x1="20" y1="110" x2="62" y2="110"/><line x1="20" y1="140" x2="62" y2="140"/><line x1="188" y1="45" x2="230" y2="45"/><line x1="188" y1="70" x2="230" y2="70"/><line x1="188" y1="120" x2="230" y2="120"/><line x1="188" y1="145" x2="230" y2="145"/></g>
+            <text x="20" y="44">PADDR</text><text x="20" y="74">PWDATA</text><text x="20" y="104">PRDATA</text><text x="20" y="134">IRQ</text>
+            <text x="230" y="39" text-anchor="end" fill="#5cc4ae">cap ×4</text><text x="230" y="114" text-anchor="end" fill="#5cc4ae">pwm ×4</text>
+          </g>
+          <rect x="62" y="22" width="126" height="146" rx="8" fill="#1b2832" stroke="#5cc4ae" stroke-opacity=".55"/>
+          <rect x="74" y="34" width="102" height="34" rx="4" fill="none" stroke="#2a3843"/><text x="125" y="55" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="11" fill="#e6ecf0">32-bit counter</text>
+          <g fill="none" stroke="#2a3843"><rect x="74" y="76" width="47" height="34" rx="4"/><rect x="129" y="76" width="47" height="34" rx="4"/><rect x="74" y="118" width="47" height="34" rx="4"/><rect x="129" y="118" width="47" height="34" rx="4"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa9b4" text-anchor="middle"><text x="97" y="97">CC1</text><text x="152" y="97">CC2</text><text x="97" y="139">CC3</text><text x="152" y="139">CC4</text></g>
+          <path d="M196 98 h6 v-8 h8 v8 h6 v-8 h8" fill="none" stroke="#e8b768" stroke-width="1.5"/>
+          <text x="125" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5cc4ae">gen_timer</text>
+        </svg>
+        <div class="specs">
+          <div><span class="v">1,440</span><span class="k">lines of RTL</span></div>
+          <div><span class="v">35</span><span class="k">hidden bugs, tiered</span></div>
+          <div><span class="v">4</span><span class="k">capture / compare channels</span></div>
+          <div><span class="v">APB3</span><span class="k">host interface</span></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="idx">32-bit general-purpose timer</div>
+        <h3>Dozens of rules that only bite in combination</h3>
+        <p class="blurb">Center-aligned counting, encoder modes, one-pulse, slave triggers, complementary outputs with dead time and a break input. The behavior that matters lives where these rules meet, for example two events on one clock edge with a defined winner.</p>
+        <div class="chips"><span>center-aligned</span><span>quadrature encoder</span><span>dead time</span><span>break latch</span><span>preload at update</span><span>retrigger</span><span>clear-on-read</span></div>
+        <div class="bars">
+          <div class="bar t"><span class="who">Terra</span><div class="track"><i class="p" style="width:41.1%"></i><i class="s" style="width:22.1%"></i></div><span class="val">22% <em>· 41%</em></span></div>
+          <div class="bar o"><span class="who">Opus</span><div class="track"><i class="p" style="width:65.4%"></i><i class="s" style="width:65.4%"></i></div><span class="val">65% <em>· 65%</em></span></div>
+          <div class="bar f"><span class="who">Fable</span><div class="track"><i class="p" style="width:72.1%"></i><i class="s" style="width:66.1%"></i></div><span class="val">66% <em>· 72%</em></span></div>
+        </div>
+        <div class="slip"><span class="h">Bugs caught, by tier (suites that pass the correct design)</span>
+          <div class="tiers">
+            <div class="tier"><div class="cols"><i class="t" style="height:90%"><span>90</span></i><i class="o" style="height:91%"><span>91</span></i><i class="f" style="height:100%"><span>100</span></i></div><span class="lab">easy · 13</span></div>
+            <div class="tier"><div class="cols"><i class="t" style="height:21%"><span>21</span></i><i class="o" style="height:64%"><span>64</span></i><i class="f" style="height:78%"><span>78</span></i></div><span class="lab">medium · 13</span></div>
+            <div class="tier"><div class="cols"><i class="t" style="height:11%"><span>11</span></i><i class="o" style="height:29%"><span>29</span></i><i class="f" style="height:37%"><span>37</span></i></div><span class="lab">hard · 9</span></div>
+          </div>
+        </div>
+        <p class="foot" style="border-color:var(--accent)">Even the best model catches about a third of the hard bugs. Hard bugs are ones that random stimulus almost never exposes.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= I2S ================= -->
+  <section id="i2s">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">04</span>Design 3 · two clock domains</div>
+    </div>
+    <article class="design">
+      <div class="left">
+        <svg class="chip" viewBox="0 0 250 190" role="img" aria-label="I2S/TDM block: APB3 in, external bit clock, frame sync and serial data">
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa9b4">
+            <g stroke="#2a3843" stroke-width="2"><line x1="20" y1="50" x2="62" y2="50"/><line x1="20" y1="80" x2="62" y2="80"/><line x1="20" y1="110" x2="62" y2="110"/><line x1="20" y1="140" x2="62" y2="140"/><line x1="188" y1="45" x2="230" y2="45"/><line x1="188" y1="75" x2="230" y2="75"/><line x1="188" y1="105" x2="230" y2="105"/><line x1="188" y1="135" x2="230" y2="135"/></g>
+            <text x="20" y="44">PADDR</text><text x="20" y="74">PWDATA</text><text x="20" y="104">PRDATA</text><text x="20" y="134">IRQ</text>
+            <text x="230" y="39" text-anchor="end" fill="#5cc4ae">bclk_i</text><text x="230" y="69" text-anchor="end" fill="#5cc4ae">fs_i</text><text x="230" y="99" text-anchor="end" fill="#5cc4ae">sd_i</text><text x="230" y="129" text-anchor="end" fill="#5cc4ae">sd_o</text>
+          </g>
+          <rect x="62" y="22" width="126" height="146" rx="8" fill="#1b2832" stroke="#5cc4ae" stroke-opacity=".55"/>
+          <line x1="125" y1="30" x2="125" y2="160" stroke="#e8b768" stroke-dasharray="3 3" stroke-opacity=".7"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4" text-anchor="middle"><text x="94" y="42">PCLK</text><text x="156" y="42">BCLK</text></g>
+          <g fill="none" stroke="#2a3843"><rect x="72" y="52" width="44" height="40" rx="4"/><rect x="134" y="52" width="44" height="40" rx="4"/><rect x="72" y="104" width="106" height="44" rx="4"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4" text-anchor="middle"><text x="94" y="75">regs</text><text x="156" y="75">slots</text><text x="125" y="123">TX / RX FIFO ×8</text><text x="125" y="136">dual-clock</text></g>
+          <text x="125" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5cc4ae">gen_i2s</text>
+        </svg>
+        <div class="specs">
+          <div><span class="v">1,051</span><span class="k">lines of RTL</span></div>
+          <div><span class="v">40</span><span class="k">hidden bugs</span></div>
+          <div><span class="v">2</span><span class="k">clock domains</span></div>
+          <div><span class="v">APB3</span><span class="k">host interface</span></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="idx">I2S / TDM serial audio port</div>
+        <h3>An external clock the testbench has to drive</h3>
+        <p class="blurb">A clock-slave audio port with programmable frame, slot and data widths, per-slot masks, and dual-clock FIFOs. It detects early, late and missing frame syncs, and a PCLK-timed detector watches for bit-clock loss.</p>
+        <div class="chips"><span>I2S + TDM</span><span>slot masks</span><span>CDC FIFOs</span><span>frame-sync flywheel</span><span>clock-loss detect</span><span>under/overrun recovery</span></div>
+        <div class="bars">
+          <div class="bar t"><span class="who">Terra</span><div class="track"><i class="p" style="width:74.1%"></i><i class="s" style="width:57.8%"></i></div><span class="val">58% <em>· 74%</em></span></div>
+          <div class="bar o"><span class="who">Opus</span><div class="track"><i class="p" style="width:48.4%"></i><i class="s" style="width:23.8%"></i></div><span class="val">24% <em>· 48%</em></span></div>
+          <div class="bar f"><span class="who">Fable</span><div class="track"><i class="p" style="width:100%"></i><i class="s" style="width:62.5%"></i></div><span class="val">63% <em>· 100%</em></span></div>
+        </div>
+        <div class="slip"><span class="h">Where agents slip</span>
+          <ul>
+            <li><b>Clock loss after reset.</b> Reset counts as the last bit-clock edge, so the sticky CLKLOSS flag sets while the test leaves the clock idle.</li>
+            <li><b>Bus timing.</b> PRDATA read in the same step PSEL drops. Fable covered every bug but lost suites to this kind of slip.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= 1-WIRE ================= -->
+  <section id="onewire">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">05</span>Design 4 · splits the models</div>
+    </div>
+    <article class="design">
+      <div class="left">
+        <svg class="chip" viewBox="0 0 250 190" role="img" aria-label="1-Wire master block: APB3 in, open-drain bus pin with strong pullup">
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa9b4">
+            <g stroke="#2a3843" stroke-width="2"><line x1="20" y1="50" x2="62" y2="50"/><line x1="20" y1="80" x2="62" y2="80"/><line x1="20" y1="110" x2="62" y2="110"/><line x1="20" y1="140" x2="62" y2="140"/><line x1="188" y1="75" x2="230" y2="75"/><line x1="188" y1="125" x2="230" y2="125"/></g>
+            <text x="20" y="44">PADDR</text><text x="20" y="74">PWDATA</text><text x="20" y="104">PRDATA</text><text x="20" y="134">IRQ</text>
+            <text x="230" y="69" text-anchor="end" fill="#5cc4ae">ow_io</text><text x="230" y="119" text-anchor="end" fill="#5cc4ae">spu_o</text>
+          </g>
+          <rect x="62" y="22" width="126" height="146" rx="8" fill="#1b2832" stroke="#5cc4ae" stroke-opacity=".55"/>
+          <path d="M74 70 h14 v24 h10 v-24 h30 v24 h6 v-24 h40" fill="none" stroke="#e8b768" stroke-width="1.5"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4" text-anchor="middle"><text x="93" y="56">reset</text><text x="130" y="56">bit slots</text></g>
+          <g fill="none" stroke="#2a3843"><rect x="74" y="110" width="47" height="40" rx="4"/><rect x="129" y="110" width="47" height="40" rx="4"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa9b4" text-anchor="middle"><text x="97" y="133">filter</text><text x="152" y="133">CRC-8</text></g>
+          <text x="125" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5cc4ae">gen_onewire</text>
+        </svg>
+        <div class="specs">
+          <div><span class="v">1,253</span><span class="k">lines of RTL</span></div>
+          <div><span class="v">40</span><span class="k">hidden bugs</span></div>
+          <div><span class="v">2</span><span class="k">bus speeds</span></div>
+          <div><span class="v">APB3</span><span class="k">host interface</span></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="idx">1-Wire bus master</div>
+        <h3>Cycle-exact timing on a single wire</h3>
+        <p class="blurb">Standard and overdrive speed, bus reset with presence and short detection, bit, byte and triplet commands, a synchronizer and glitch filter, and a configuration register that only accepts complement-checked writes.</p>
+        <div class="chips"><span>overdrive</span><span>presence / short</span><span>search triplet</span><span>glitch filter</span><span>strong pullup</span><span>Dallas CRC-8</span></div>
+        <div class="bars">
+          <div class="bar t"><span class="who">Terra</span><div class="track"><i class="p" style="width:87.5%"></i><i class="s" style="width:34.4%"></i></div><span class="val">34%<sup>2</sup> <em>· 88%</em></span></div>
+          <div class="bar o"><span class="who">Opus</span><div class="track"><i class="p" style="width:86.9%"></i><i class="s" style="width:50%"></i></div><span class="val">50% <em>· 87%</em></span></div>
+          <div class="bar f"><span class="who">Fable</span><div class="track"><i class="p" style="width:100%"></i><i class="s" style="width:100%"></i></div><span class="val">100% <em>· 100%</em></span></div>
+        </div>
+        <div class="slip"><span class="h">Where agents slip</span>
+          <ul>
+            <li><b>Complement-checked config.</b> 0x0F is a valid configuration word. Suites used it as the "bad" write and expected a reject flag.</li>
+            <li><b>Edge-exact sampling.</b> Off-by-one recovery waits, and ticks counted from the wrong edge.</li>
+          </ul>
+        </div>
+        <p class="foot"><sup>2</sup> Includes an overdrive edge case at the fastest divisor that we are stating more explicitly in the spec.</p>
+      </div>
+    </article>
+    <div class="legend"><span><i class="sw t"></i>Terra</span><span><i class="sw o"></i>Opus</span><span><i class="sw f"></i>Fable</span><span><i class="sw ghost"></i>partial</span><span class="mono" style="font-size:.74rem">values: strict · partial</span></div>
+  </section>
+
+  <section id="dial">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">06</span>Difficulty on demand</div>
+      <h2>We can make a design harder without making it unfair</h2>
+    </div>
+    <div class="dial">
+      <div>
+        <div class="rows">
+          <div class="drow t"><span class="who">Terra</span><div class="dtrack"><span class="line" style="left:22.1%;width:54.8%"></span><span class="a" style="left:76.9%"></span><span class="b" style="left:22.1%"></span></div></div>
+          <div class="drow o"><span class="who">Opus</span><div class="dtrack"><span class="line" style="left:65.4%;width:22.1%"></span><span class="a" style="left:87.5%"></span><span class="b" style="left:65.4%"></span></div></div>
+          <div class="drow f"><span class="who">Fable</span><div class="dtrack"><span class="line" style="left:66.1%;width:33.9%"></span><span class="a" style="left:100%"></span><span class="b" style="left:66.1%"></span></div></div>
+        </div>
+        <div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <p><strong>Timer, before → after one hardening pass</strong> (strict). Hollow dot is the earlier version, solid dot the current one.</p>
+        <p>We added eight rules that interact with existing ones, and rebuilt the hidden bugs by how hard they are to expose. Terra fell from 77% to 22%, Opus from 88% to 65%, Fable from 100% to 66%.</p>
+        <p>The spec stayed fully consistent: every failing check was traced to a model mistake, not an ambiguity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pilot">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">07</span>Applied to your agent</div>
+      <h2>From these four designs to a map of where your agent breaks</h2>
+      <p class="kicker">The same tasks, run through your agent's own loop, show exactly which kinds of verification reasoning it still gets wrong.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h4>Adapt</h4><p>We fit the tasks to your agent's harness: its tools, simulator and bus conventions.</p></div>
+      <div class="step"><span class="n">02</span><h4>Run</h4><p>Your agent writes suites from the specs alone, offline. We grade against the hidden bugs.</p></div>
+      <div class="step"><span class="n">03</span><h4>Diagnose</h4><p>Every failing check is traced to the spec rule it misread, grouped by cause.</p></div>
+      <div class="step"><span class="n">04</span><h4>Target</h4><p>We harden designs or build new ones aimed at the gaps the run exposed.</p></div>
+    </div>
+    <div class="deliver">
+      <span class="h">You get</span>
+      <ul>
+        <li><b>Scores per design and bug tier</b>, set against the three frontier models above.</li>
+        <li><b>A gap report:</b> each failure with its spec line, root cause and a minimal fixed test.</li>
+        <li><b>A difficulty curve</b> showing where your agent falls off relative to the field.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="trust">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="num">08</span>Why the scores hold</div>
+      <h2>A low score means the agent was wrong, not the spec</h2>
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="v">0</span><span class="k">spec errors after auditing every check that failed on a correct design</span></div>
+      <div class="fact"><span class="v">Simulated</span><span class="k">Icarus Verilog 12 + cocotb 2.1. No judge model anywhere</span></div>
+      <div class="fact"><span class="v">Original</span><span class="k">designs written for this benchmark, with no upstream source to look up</span></div>
+      <div class="fact"><span class="v">Offline</span><span class="k">grading with the network off; bug sets frozen and hashed before any model ran</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>rtl-env · November 2026. 8 suites per model per design, one run each, same prompt for all models. Scores move by up to 20–40 points between repeated runs, so read small gaps as noise. Timer: hardened version from 16 November 2026, with bugs tiered by how often random stimulus exposes them. CAN, I2S/TDM, 1-Wire: runs from 15 to 16 November 2026.</p>
+    <p><sup>1</sup> Fable on CAN: most answers were cut off before any code, which counts as zero. <sup>2</sup> Terra on 1-Wire: 2 of its 5 golden-failing suites failed on one overdrive timing consequence.</p>
+  </footer>
+</div>
+</body>
+</html>
